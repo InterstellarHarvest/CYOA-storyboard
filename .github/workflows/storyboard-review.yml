@@ -27,6 +27,8 @@ jobs:
         run: node tools/sync/check-canon.mjs
       - name: Chapter 5 isolated later-section routes, inventory, state variants and preservation of earlier narrative
         run: python3 tools/storyboard/qa-ch5-later-section.py
+      - name: Chapter 5 whole-chapter routes, audit-69 baseline, exhaustive state exploration and scenario fixtures
+        run: node tools/storyboard/qa-ch5-chapter.mjs
       - name: Sync tool self-test (register-art refusals, status never lowered, regression detection)
         run: node tools/sync/qa-sync.mjs
       - name: Pages Batch D staging guard (23 approved-source references; only the recorded Paper Emergency v03 -> v04 replacement, with its preserved v03 copy)
@@ -47,6 +49,8 @@ jobs:
         run: node tools/storyboard/qa-browser.js
       - name: Timeline geometry, interactions and screenshots (Chromium + Firefox)
         run: node tools/storyboard/qa-timeline.js --out storyboard-timeline-qa
+      - name: Chapter 5 review timeline, fatal/terminal styling and inspector (Chromium + Firefox)
+        run: node tools/storyboard/qa-ch5-browser.js --out storyboard-timeline-qa/chapter-05
       - name: Selected-artwork previews (pixels, composites, states, items, zoom) (Chromium + Firefox)
         run: node tools/storyboard/qa-artwork-preview.js --out storyboard-timeline-qa/artwork-preview
       - name: Prologue Artwork Lab on the built Pages site, catalogue growth and scope fixtures (Chromium + Firefox)

@@ -70,7 +70,7 @@ async function run(name, base) {
   await page.goto(url);
   await ready(page, 29);
   const options = await page.evaluate(() => Array.from(document.querySelectorAll('#chapterSelect option')).map((o) => [o.value, o.textContent]));
-  check(b, 'header dropdown: all five manifest chapters including Chapter 4, in order', JSON.stringify(options) === JSON.stringify([['0', 'Prologue — The Last Good Day'], ['1', 'Chapter 1 — House of Tomorrow'], ['2', 'Chapter 2 — Biology Park'], ['3', "Chapter 3 — The People's Pavilion"], ['4', 'Chapter 4 — Something Old, Something Sold']]), options);
+  check(b, 'header dropdown: all six manifest chapters including Chapter 4 and the Chapter 5 review candidate, in order', JSON.stringify(options) === JSON.stringify([['0', 'Prologue — The Last Good Day'], ['1', 'Chapter 1 — House of Tomorrow'], ['2', 'Chapter 2 — Biology Park'], ['3', "Chapter 3 — The People's Pavilion"], ['4', 'Chapter 4 — Something Old, Something Sold'], ['5', 'Chapter 5 — Park Security (provisional title)']]), options);
   await choose(page, 4, 120);
   const ch4Heading = await page.textContent('#chapterTitle');
   check(b, 'main chapter dropdown opens all 120 Chapter 4 narrative nodes, as a draft chapter under gameplay integration (game issue #27)', ch4Heading.includes('Chapter 4') && ch4Heading.includes('draft'), ch4Heading);
@@ -174,10 +174,11 @@ async function run(name, base) {
   const want = [active.length + ' active shared art records (+' + nested + ' scene states / views / pages)', archived + ' retired historical records',
     ...Object.entries(byStatus).map(([s, n]) => n + ' ' + s)];
   const missing = want.filter((t) => !new RegExp('(^|[^0-9])' + t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).test(art));
-  check(b, 'zoom, Items and Artwork panels still work (' + active.length + ' active + ' + archived + ' retired = ' + records.length + ' shared art records incl. nine earlier + four Chapter 4 death screens; '
+  check(b, 'zoom, Items and Artwork panels still work (' + active.length + ' active + ' + archived + ' retired = ' + records.length + ' shared art records incl. nine earlier + four Chapter 4 + twelve unproduced Chapter 5 death screens; '
     + Object.entries(byStatus).map(([s, n]) => n + ' ' + s).join(', ') + '; ' + itemCount + ' items)', before !== await p2.evaluate(() => document.getElementById('stage').style.transform)
     && items === itemCount && !missing.length && active.length + archived === records.length
-    && Object.keys(catalog.deathScreens).filter((k) => !k.startsWith('grand_bellevue/')).length === 9
+    && Object.keys(catalog.deathScreens).filter((k) => !k.startsWith('grand_bellevue/') && !k.startsWith('security_park/')).length === 9
+    && Object.keys(catalog.deathScreens).filter((k) => k.startsWith('security_park/')).length === 12
     && Object.keys(catalog.deathScreens).filter((k) => k.startsWith('grand_bellevue/')).sort().join() === ['folded_for_convenience', 'final_occupancy', 'made_to_measure', 'pressed_and_steamed'].map((x) => 'grand_bellevue/' + x).sort().join(), [items, missing, art.slice(0, 400)]);
   await p2.screenshot({ path: path.join(OUT, name + '_3_imported.png') });
   await ctx2.close();

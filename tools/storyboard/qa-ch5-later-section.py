@@ -91,7 +91,10 @@ require(len([n for n in nodes.values() if n.get('end') and not n.get('deathPopup
 require('security_park/dont_whiz' in art['deathScreens'], 'earlier electric-shrub art direction carried in sidecar')
 require(all(r['status'] == 'not-started' and r.get('assetPath') is None for group in art.values() for r in group.values() if 'status' in r), 'no production artwork selected or integrated')
 
-base_items = set(json.loads((ROOT / 'story/items.draft.json').read_text()))
+# Original inventory = every pre-Chapter 5 catalog item. Chapter 5's own items (registered in the shared
+# catalog by the full-chapter assembly) are never held on arrival at this section.
+CH5_ITEMS = {'park_maintenance_cloth', 'park_teaspoon', 'park_boathook', 'broken_property_bits', 'ch5_foam_release_cartridge'}
+base_items = set(json.loads((ROOT / 'story/items.draft.json').read_text())) - CH5_ITEMS
 optional = ['rubber_band_ball', 'pavilion_temporary_staff_pass', 'acting_director_badge', 'expo_examiner_badge']
 sentinels = {'ch4_bridal_registration_fee_pending': True, 'spore_infected': True, 'thorn_infected': True, 'ch4_exit_route': 'bridal_lavatory_departure', 'ch5_property_claim_resolved': True, 'ch5_property_return_result': 'damaged', 'ch5_gate_passed': True}
 overall_reached = set()
