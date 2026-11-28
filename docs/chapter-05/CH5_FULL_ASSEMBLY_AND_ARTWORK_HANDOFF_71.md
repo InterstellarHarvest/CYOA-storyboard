@@ -341,7 +341,7 @@ Three schema bugs in the preserved section were fixed in the full chapter only (
 Short bridging lines were written only where an approved outcome had a direction but no prose. Listed for review; none adds an exhibit, NPC, item or mechanic. Notable: the park-map body around review 52's corrected line (52 approves the scene without quoting it), the pavilion arrival (approved in chat per 02/05 but unrecorded), and the representative footprints/refusal wording (02/03/05 record only the substance).
 
 - `ch5_park_edge` — One-line Ch4 exit recognitions (service gate / lobby / gown removed) are new; review 01 body is verbatim.
-- `ch5_pav_arrival` — Pavilion-arrival staging for review 02's three retained routes is not recorded verbatim: introduces the green-blazered representative, cable/packing cases, turning shrubs and the old man lifting his hat to the shrubs before appearing at the
+- `ch5_pav_arrival` — Pavilion-arrival staging for review 02's three retained routes is not recorded verbatim: introduces the green-blazered representative, cable/packing cases, turning shrubs and the old man entering the restroom. No hat-doffing gesture is shown before the player follows his path.
 - `ch5_pav_hat_gesture` — First paragraph (shrub rotates, chirps) expands review 02's terse route note; rest verbatim.
 - `ch5_pav_hat_options` — Two-line return point after putting paperwork away uncommitted.
 - `ch5_pav_hat_paper` — One-line paper-selection prompt; choice texts new (55 requires selection before commit).
