@@ -1,5 +1,7 @@
 # Chapter 5 — preserved narrative and later-section assembly / review 51
 
+> **Current whole-chapter review:** [Review 69 — approvals, route coverage, four ending entries, twelve fatalities and remaining assembly work](WHOLE_NARRATIVE_COVERAGE_AND_EXIT_AUDIT_69.md). This review-51 package is the historical 36-node section only. Its cartridge-payoff and two-exit status notes are superseded by later approvals; the structured section itself has not yet been expanded.
+
 ## Owner placement decision
 
 Nate explicitly selected **Preserve earlier material; add this section later** when asked whether the recent short draft should replace the earlier Chapter 5.
