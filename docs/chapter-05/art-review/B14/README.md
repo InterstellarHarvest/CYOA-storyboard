@@ -1,6 +1,8 @@
 # Chapter 5 — B14 keeper hut and runoff channel path (review only)
 
-**Status: proposed B14 V04 palette-matched scenes; awaiting Nate's visual approval.**
+**Status: B14 V04 APPROVED by Nate on 2026-11-29** (reply: “good. continue”).
+Approval applies to both palette-matched native scenes and their exact-4×
+review enlargements; V01–V03 remain superseded calibration pilots.
 This folder stages artwork proofs only. It makes no changes to the production art,
 scene registry, or Chapter 5 narrative, and does not select any asset for the game.
 
@@ -55,6 +57,6 @@ three approved sources.
 - Death/fatality art remains vignette work and is not included in this batch.
   Portrait backgrounds retain their different wider dimension and higher detail.
 
-Approval of these proofs, if given, does **not** itself authorize merging,
-registering, or exporting them to the production repository. Keep this PR draft
-and the review assets isolated until separately instructed.
+This visual approval does **not** authorize merging, registering, or exporting
+the images to the production repository. Keep this PR draft and the review
+assets isolated until separately instructed.
