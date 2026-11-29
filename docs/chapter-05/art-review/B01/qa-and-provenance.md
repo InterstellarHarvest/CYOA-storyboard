@@ -8,6 +8,12 @@ from-scratch pixel-by-pixel scene reconstruction or selected game art.
 
 ## New v03 candidate review — still unselected
 
+**Quick visual approval sheet:**
+[B01 native 1× / pixel-exact 4× / v02 comparison / Chapter 2 reference](b01_1x_4x_comparison_review_sheet.png).
+The sheet is rendered by [`render_b01_review_sheet.py`](render_b01_review_sheet.py)
+without resizing either the original 1× sprites or the exact 4× images.
+The sheet is presentation evidence only, not a game asset.
+
 | Scene | Native 314×206 candidate | Exact 4× pixel view |
 | --- | --- | --- |
 | Park Edge | ![Park Edge v03](park_edge_native_grid_review_v03_314x206.png) | [Inspect 4×](park_edge_native_grid_review_v03_4x.png) |
