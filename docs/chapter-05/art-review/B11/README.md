@@ -1,0 +1,54 @@
+# Out of Order / Chapter 5 / B11 — fence and foam fatality aftermath vignettes
+
+**Status: new visual candidates awaiting Nate's review, not yet approved.**
+Prepared against Chapter 5 narrative branch
+`story/ch5-later-section-assembly-20261127` (`c8c4e0f`), after Nate approved
+all three B10 main scenes on 2026-11-29. This branch is a **draft art-review
+handoff only**. Nothing is selected, registered, merged, published, or
+integrated into the game.
+
+## Review first
+
+1. [Both B11 fatality vignettes at native 1× alongside the approved B08 fatality
+   and selected Chapter 4 fatality precedents](b11_death_vignettes_vs_b08_ch4_native.png).
+2. [Perimeter Complete / native 1× and exact 4×](perimeter_complete_v01_1x_4x_review.png).
+3. [Please Remain Dispersed / native 1× and exact 4×](please_remain_dispersed_v01_1x_4x_review.png).
+
+## Fatality-to-narrative mapping
+
+| Candidate native artwork | Death-screen art key | Narrative cue and close-camera treatment |
+| --- | --- | --- |
+| `perimeter_complete_design_v01_314x206.png` | `deathScreens:security_park/perimeter_complete` | `fatal_perimeter_complete` — an already-joined, now-complete steel fence with a little trapped camel coat fabric at its joint and **one** dropped dark shoe on pavement. Neither a character nor the whole fenced park is shown. |
+| `please_remain_dispersed_design_v01_314x206.png` | `deathScreens:security_park/please_remain_dispersed` | `fatal_please_remain_dispersed` — an immobile white foam mound against a low gray-beige exhibit wall; only a camel coat sleeve, white cuff, and **one** pale hand emerge. No head, face, torso, wounds or gore. |
+
+The narrative titles are *PERIMETER COMPLETE* and *PLEASE REMAIN DISPERSED*,
+respectively. Titles, status copy and other UI are **not burned into the art**.
+
+## Composition and type distinctions
+
+- Both B11 images are deliberately **tight, sparse aftermath vignettes**, not
+  main-scene establishing shots. Their single-object jokes should register at
+  native 1×.
+- The approved B08 *Nothing to Hide* death vignette and selected Chapter 4
+  *Pressed and Steamed* and *Folded for Convenience* control the close still-life
+  scale. The approved B10 rising fence and foam lawn control materials, palette
+  and chapter continuity, **not camera width**.
+- Conversation portrait backgrounds are a **different, more-detailed 564×278
+  opaque RGB art type**, separate from **564×278 RGBA** foreground figures.
+  The portrait Focus A is **565×451**. Do not homogenize all image types.
+
+## Technical / provenance gates
+
+- Both native candidates are **314×206 opaque RGB and no more than 40
+  colors**, with undithered reductions of their larger ImageGen source
+  compositions.
+- Each 4× PNG is **1256×824 exactly nearest-neighbor**, verified by
+  `prepare_review.py` as byte-identical replication of native pixels.
+- These are source-derived design studies, **not** hand-pixel-authored masters.
+- All source PNGs, native candidates, exact 4× PNGs, independent 1×/4× review
+  boards and the B08/Chapter 4 comparison are preserved on this review branch.
+- Approved earlier chapters, B08–B10 artwork, and story/game files are left
+  unchanged; this branch contains B11 art review files only.
+
+**Next:** Obtain Nate's visual approval or revision notes. Do not merge,
+canonicalize or integrate from the review branch without a further instruction.
