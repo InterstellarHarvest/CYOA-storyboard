@@ -61,6 +61,8 @@ def label(draw: ImageDraw.ImageDraw, x: int, y: int, text: str) -> None:
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--b12-dir", type=Path, required=True)
+    parser.add_argument("--version", choices=("v01", "v02"), default="v01",
+                        help="v02 uses an older, stooped, spade-resting worker")
     args = parser.parse_args()
     background_source = Image.open(HERE / "park_keeper_background_source_v01.png").convert("RGB")
     assert background_source.width / background_source.height > 2.0
@@ -74,7 +76,7 @@ def main() -> None:
     save_new(background, HERE / "park_keeper_portrait_background_v01_564x278.png")
     nearest_4x(background, "park_keeper_portrait_background_v01_4x.png")
 
-    foreground_source = Image.open(HERE / "park_keeper_foreground_source_v01.png").convert("RGBA")
+    foreground_source = Image.open(HERE / f"park_keeper_foreground_source_{args.version}.png").convert("RGBA")
     assert foreground_source.width / foreground_source.height > 2.0
     native = foreground_source.resize(SIZE, Image.Resampling.NEAREST)
     rgb = native.convert("RGB").quantize(
@@ -91,12 +93,14 @@ def main() -> None:
     # The human is anchored on the right, leaving the service hut legible.
     bbox = foreground.getchannel("A").getbbox()
     assert bbox is not None and bbox[0] >= 260 and bbox[2] > 530, bbox
-    save_new(foreground, HERE / "park_keeper_portrait_foreground_v01_564x278.png")
-    nearest_4x(foreground, "park_keeper_portrait_foreground_v01_4x.png")
+    save_new(foreground, HERE / f"park_keeper_portrait_foreground_{args.version}_564x278.png")
+    nearest_4x(foreground, f"park_keeper_portrait_foreground_{args.version}_4x.png")
 
     composite = Image.alpha_composite(background.convert("RGBA"), foreground).convert("RGB")
-    save_new(composite, HERE / "park_keeper_portrait_composite_v01_564x278.png")
-    nearest_4x(composite, "park_keeper_portrait_composite_v01_4x.png")
+    save_new(composite, HERE / f"park_keeper_portrait_composite_{args.version}_564x278.png")
+    nearest_4x(composite, f"park_keeper_portrait_composite_{args.version}_4x.png")
+
+    sheet_suffix = "" if args.version == "v01" else f"_{args.version}"
 
     layers = Image.new("RGB", (1760, 404), BG)
     draw = ImageDraw.Draw(layers)
@@ -109,7 +113,7 @@ def main() -> None:
         x = 26 + 579 * index
         label(draw, x, 76, caption)
         layers.paste(part, (x, 111))
-    save_new(layers, HERE / "b13_portrait_separate_layers_native.png")
+    save_new(layers, HERE / f"b13_portrait_separate_layers_native{sheet_suffix}.png")
 
     proof = Image.new("RGB", (1775, 690), BG)
     draw = ImageDraw.Draw(proof)
@@ -118,12 +122,12 @@ def main() -> None:
     label(draw, 620, 90, "1128x556 / NEAREST-NEIGHBOR REVIEW")
     proof.paste(composite, (26, 124))
     proof.paste(composite.resize(ZOOM2, Image.Resampling.NEAREST), (620, 124))
-    save_new(proof, HERE / "b13_portrait_native_and_2x_review.png")
+    save_new(proof, HERE / f"b13_portrait_native_and_2x_review{sheet_suffix}.png")
 
     # B12 review images belong to a separate *draft* PR. The selected portrait
     # and existing story files are always read-only references here.
     b12_composite = Image.open(
-        args.b12_dir / "park_representative_portrait_composite_v01_564x278.png"
+        args.b12_dir / f"park_representative_portrait_composite_{args.version}_564x278.png"
     ).convert("RGB")
     selected_bg = Image.open(
         ROOT / "assets/selected/art/portraits/pavilion_reboot/backgrounds/human_verification_stage.png"
@@ -143,7 +147,21 @@ def main() -> None:
     ):
         label(draw, x, 82, caption)
         comparison.paste(part, (x, 117))
-    save_new(comparison, HERE / "b13_portrait_vs_b12_ch3_native.png")
+    save_new(comparison, HERE / f"b13_portrait_vs_b12_ch3_native{sheet_suffix}.png")
+
+    if args.version == "v02":
+        original = Image.open(HERE / "park_keeper_portrait_composite_v01_564x278.png").convert("RGB")
+        sheet = Image.new("RGB", (1760, 420), BG)
+        draw = ImageDraw.Draw(sheet)
+        title_line(draw, "B13 / KEEPER POSE CORRECTION VS B12 / NATIVE 564x278")
+        for x, caption, part in (
+            (26, "V01 / POINT + HAND ON HIP / RETIRED", original),
+            (605, "V02 / SPADE + RESTING HANDS / PROPOSED", composite),
+            (1184, "B12 V02 / HANDS BEHIND BACK", b12_composite),
+        ):
+            label(draw, x, 82, caption.upper())
+            sheet.paste(part, (x, 117))
+        save_new(sheet, HERE / "b13_v01_vs_v02_and_b12_v02_native.png")
 
     # Accent checks guard against inadvertent global desaturation.
     assert any(r > 165 and g > 120 and b < 90 for _, (r, g, b) in background.getcolors(1000000) or []), "missing yellow cloth"
