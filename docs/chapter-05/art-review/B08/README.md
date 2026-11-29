@@ -9,13 +9,13 @@ private game. Prepared against Chapter 5 narrative branch
 **Color follow-up (2026-11-29):** Nate noticed color loss in the approved burnt-bin
 death. The previously approved `nothing_to_hide_vignette_design_v01_314x206.png`
 is **unaltered**. The new `nothing_to_hide_vignette_design_v03_314x206.png`
-is a proposed correction **awaiting separate visual approval**, not a replacement
-approval. The v02 reduction is preserved as an intermediate test.
+was **approved by Nate on 2026-11-29** in his “yes, continue” response.
+It supersedes muted v01 for design review only; earlier approval/art pixels remain archived. The v02 reduction is preserved as an intermediate test.
 
 ### B08 death color review — actual gameplay display scale
 
-1. [Approved v01 versus proposed v03 at both native 314×206 and exact **in-game 2× / 628×412**](nothing_to_hide_v01_vs_v03_native_and_gameplay_2x.png).
-2. [Proposed v03 at native 1× and exact 4× detail inspection](nothing_to_hide_vignette_v03_1x_4x_review.png).
+1. [Earlier approved v01 versus newly approved v03 at both native 314×206 and exact **in-game 2× / 628×412**](nothing_to_hide_v01_vs_v03_native_and_gameplay_2x.png).
+2. [Approved v03 at native 1× and exact 4× detail inspection](nothing_to_hide_vignette_v03_1x_4x_review.png).
 
 ImageGen color-edited the original source composition to give the bin a clearer
 green finish, the shoes warm chestnut leather, and the ash a neutral gray. The
@@ -82,5 +82,5 @@ Focus A uses **565×451**. Every type gets a native-resolution check and exact
 4× nearest-neighbor review. Compare portrait art to previously approved portrait
 backgrounds and foregrounds, not only to 314×206 main scenes.
 
-**Next action:** preserve exact approved B08 design bytes in a draft review PR.
+**Next action:** preserve exact B08 v03 owner-approved design bytes in this draft review PR.
 The separate native-craft/selection/registration gate remains open.
