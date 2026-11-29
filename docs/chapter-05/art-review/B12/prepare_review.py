@@ -45,6 +45,8 @@ def checked_4x(native: Image.Image, filename: str) -> None:
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--b02-dir", type=Path, required=True)
+    parser.add_argument("--version", choices=("v01", "v02"), default="v01",
+                        help="v02 uses the non-presenting, hands-behind-back character")
     args = parser.parse_args()
     title = ImageFont.truetype(BOLD, 24)
     label = ImageFont.truetype(NORMAL, 16)
@@ -62,7 +64,7 @@ def main() -> None:
 
     # Native RGBA foreground: point-sample a dedicated transparent source,
     # quantize color without dithering, then hard-threshold alpha to 0 or 255.
-    src_fg = Image.open(HERE / "park_representative_foreground_source_v01.png").convert("RGBA")
+    src_fg = Image.open(HERE / f"park_representative_foreground_source_{args.version}.png").convert("RGBA")
     sampled_fg = src_fg.resize(SIZE, Image.Resampling.NEAREST)
     rgb = sampled_fg.convert("RGB").quantize(colors=COLORS,
             method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE).convert("RGB")
@@ -71,14 +73,16 @@ def main() -> None:
     colored.putalpha(alpha)
     foreground = Image.composite(colored, Image.new("RGBA", SIZE, (0, 0, 0, 0)), alpha)
     assert foreground.mode == "RGBA" and foreground.size == SIZE
-    assert set(foreground.getchannel("A").getdata()).issubset({0, 255})
+    assert set(foreground.getchannel("A").get_flattened_data()).issubset({0, 255})
     assert len(foreground.convert("RGB").getcolors(1000000) or []) <= COLORS + 1
-    save_new(foreground, HERE / "park_representative_portrait_foreground_v01_564x278.png")
-    checked_4x(foreground, "park_representative_portrait_foreground_v01_4x.png")
+    save_new(foreground, HERE / f"park_representative_portrait_foreground_{args.version}_564x278.png")
+    checked_4x(foreground, f"park_representative_portrait_foreground_{args.version}_4x.png")
 
     composite = Image.alpha_composite(background.convert("RGBA"), foreground).convert("RGB")
-    save_new(composite, HERE / "park_representative_portrait_composite_v01_564x278.png")
-    checked_4x(composite, "park_representative_portrait_composite_v01_4x.png")
+    save_new(composite, HERE / f"park_representative_portrait_composite_{args.version}_564x278.png")
+    checked_4x(composite, f"park_representative_portrait_composite_{args.version}_4x.png")
+
+    sheet_suffix = "" if args.version == "v01" else f"_{args.version}"
 
     # Show both reviewable layers and their exact assembled view on one canvas.
     sheet = Image.new("RGB", (1760, 404), BG)
@@ -92,7 +96,7 @@ def main() -> None:
         x = 26 + 579 * i
         d.text((x, 76), name, font=label, fill=MINT)
         sheet.paste(im, (x, 111))
-    save_new(sheet, HERE / "b12_portrait_separate_layers_native.png")
+    save_new(sheet, HERE / f"b12_portrait_separate_layers_native{sheet_suffix}.png")
 
     # Practical readability proof: composite at true 564x278 and exact 2x.
     sheet = Image.new("RGB", (1775, 690), BG)
@@ -102,7 +106,7 @@ def main() -> None:
     d.text((620, 90), "1128x556 / NEAREST-NEIGHBOR REVIEW", font=label, fill=MINT)
     sheet.paste(composite, (26, 124))
     sheet.paste(composite.resize(ZOOM2, Image.Resampling.NEAREST), (620, 124))
-    save_new(sheet, HERE / "b12_portrait_native_and_2x_review.png")
+    save_new(sheet, HERE / f"b12_portrait_native_and_2x_review{sheet_suffix}.png")
 
     selected_bg = Image.open(ROOT / "assets/selected/art/portraits/pavilion_reboot/backgrounds/human_verification_stage.png").convert("RGBA")
     selected_fg = Image.open(ROOT / "assets/selected/art/portraits/pavilion_reboot/pavilion_presenter/idle.png").convert("RGBA")
@@ -117,7 +121,19 @@ def main() -> None:
                         (1202, "B02 / MAIN SCENE", b02_scene)):
         d.text((x, 82), name, font=label, fill=MINT)
         sheet.paste(im, (x, 117))
-    save_new(sheet, HERE / "b12_portrait_vs_selected_ch3_b02_native.png")
+    save_new(sheet, HERE / f"b12_portrait_vs_selected_ch3_b02_native{sheet_suffix}.png")
+
+    if args.version == "v02":
+        original = Image.open(HERE / "park_representative_portrait_composite_v01_564x278.png").convert("RGB")
+        sheet = Image.new("RGB", (1760, 424), BG)
+        d = ImageDraw.Draw(sheet)
+        d.text((26, 20), "B12 / CHARACTER POSE CORRECTION / NATIVE 564x278", font=title, fill=INK)
+        for x, name, im in ((26, "V01 / WELCOMING GESTURE / RETIRED", original),
+                            (605, "V02 / HANDS BEHIND BACK / PROPOSED", composite),
+                            (1184, "CH3 PRESENTER / OPEN-PALM POSE", selected_composite)):
+            d.text((x, 82), name, font=label, fill=MINT)
+            sheet.paste(im, (x, 117))
+        save_new(sheet, HERE / "b12_v01_vs_v02_and_ch3_native.png")
 
     print("PASS B12 background: RGB 564x278, <=128 colors, exact nearest 4x")
     print("PASS B12 foreground: RGBA 564x278, binary alpha, <=129 RGB colors, exact nearest 4x")
