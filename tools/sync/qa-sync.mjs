@@ -40,7 +40,7 @@ function expectError(name, mutate, pattern) {
 {
   const dir = scratch(), r = check(dir);
   assert.equal(r.ok, true, 'committed state passes: ' + JSON.stringify(r.errors.slice(0, 5)));
-  assert.equal(r.stats.chapters, 5, 'five chapters including the published Chapter 4 narrative');
+  assert.equal(r.stats.chapters, 6, 'six chapters: the published Chapter 4 narrative plus the Chapter 5 review candidate (notForGameplay)');
   results.push('baseline passes (' + r.stats.previewed + ' previews)');
   fs.rmSync(dir, { recursive: true, force: true });
 }
