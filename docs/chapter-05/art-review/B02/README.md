@@ -1,8 +1,39 @@
 # Chapter 05 / B02 — pavilion lawn + original restroom exterior
 
-**Status:** newly prepared design references for Nate's next compact review,
-**not final native art, not approved or selected**, no artwork registration or
-gameplay integration. Branch/PR remains a draft.
+**Status:** Nate approved both **v01 compositions** in chat after the first
+contact-sheet review. He then flagged **softness** in the native-size images.
+The v02 hard-edge treatment below responds to that observation. It remains a
+**candidate, not final selected native-grid art**, with no artwork registration
+or gameplay integration. Branch/PR remains a draft.
+
+## V02 hard-edge review — 2026-11-28
+
+- [New 1× and exact 4× sheet with v01 softness comparison](b02_v02_1x_4x_crisp_review_sheet.png)
+- [Equal-scale 4× vs. selected Chapter 2 native scenes](b02_v02_equal_4x_ch2_craft_compare.png)
+- [Point vs. box vs. Lanczos sampling evidence](b02_v02_sampling_sharpness_review.png)
+
+The second-pass high-resolution pixel-style edit preserves both locked scene
+layouts and reduces bright greens toward olive/teal ramps. All three sampling
+methods were inspected at actual native resolution. **Point/nearest** keeps
+brick mortar, hard paving edges, bench contours, pavilion structure and leaf
+clusters visibly sharper than the other reductions; this is the method used
+for the v02 review candidates. The v02 314×206 images contain 64 RGB colors,
+without dither. Their 1256×824 sheets are exact 4× nearest-neighbor.
+
+| V02 native candidate | SHA-256 | Mode / colors |
+| --- | --- | --- |
+| `pavilion_lawn_native_sharp_candidate_v02_314x206.png` | `499d534f666e90bc9113bea4d7a3829ff8d675c6275983d04046362e7edc93e1` | RGB, 64 |
+| `brick_restroom_front_native_sharp_candidate_v02_314x206.png` | `b30aad4c8493d8715c372b4cecdb4fa2743e8201cf74d1ff67af89f342807a7f` | RGB, 64 |
+
+V02 provenance: each v01 concept was edited into a fresh detailed high-res
+pixel-style **source sketch**, then resampled by native-point sampling and
+palette-reduced without dither. Source sketches bundled as WebP;
+`sharp_native_review_v02.py` regenerates all three sampling candidates,
+and `render_b02_v02_checkpoint.py` produces the official v02 images and QA.
+This is a distinct pixel-style interpretation but still **source-guided**, not
+proof of a fully hand-authored native grid. The owner has approved v01
+**composition**, not v02 final-image bytes. Do not select/register/merge it
+until owner review and the permanent art-production quality gate are complete.
 
 ## One unchanged scene for multiple narrative states
 
