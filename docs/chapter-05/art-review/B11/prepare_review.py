@@ -10,6 +10,7 @@ from PIL import Image, ImageDraw, ImageFont
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[3]
 SIZE = (314, 206)
+DISPLAY_2X = (628, 412)
 ZOOM = (1256, 824)
 COLORS = 40
 VIGNETTES = (
@@ -130,6 +131,24 @@ def main() -> None:
         d.text((x, 76), name, font=small, fill=MINT)
         sheet.paste(im, (x, 106))
     save_new(sheet, HERE / "perimeter_complete_v01_vs_v03_native.png")
+
+    # Fatality popup convention: native 314x206 displays at exactly 2x
+    # (628x412), not the 4x detail-review enlargement above.
+    gameplay = (
+        ("PERIMETER COMPLETE V03", checked_native(HERE / "perimeter_complete_design_v03_314x206.png"), "perimeter_complete_design_v03_2x.png"),
+        ("PLEASE REMAIN DISPERSED V01", checked_native(HERE / "please_remain_dispersed_design_v01_314x206.png"), "please_remain_dispersed_design_v01_2x.png"),
+    )
+    sheet = Image.new("RGB", (1330, 530), BG)
+    d = ImageDraw.Draw(sheet)
+    d.text((26, 16), "B11 / FATALITY VIGNETTES / ACTUAL IN-GAME 2X DISPLAY / 628x412", font=title, fill=INK)
+    for i, (name, im, filename) in enumerate(gameplay):
+        enlarged = im.resize(DISPLAY_2X, Image.Resampling.NEAREST)
+        save_new(enlarged, HERE / filename)
+        assert Image.open(HERE / filename).convert("RGB").tobytes() == enlarged.tobytes()
+        x = 26 + i * 654
+        d.text((x, 74), name, font=label, fill=MINT)
+        sheet.paste(enlarged, (x, 107))
+    save_new(sheet, HERE / "b11_both_fatalities_actual_gameplay_2x.png")
 
 
 if __name__ == "__main__":

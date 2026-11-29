@@ -9,11 +9,12 @@ integrated into the game.
 
 ## Review first
 
-1. [Both active B11 fatality vignettes at native 1× alongside the approved B08
+1. [Both B11 fatalities at their **actual in-game 2× display (628×412)**](b11_both_fatalities_actual_gameplay_2x.png).
+2. [Both active B11 fatality vignettes at native 1× alongside the approved B08
    fatality and selected Chapter 4 fatality precedents](b11_v03_death_vignettes_vs_b08_ch4_native.png).
-2. [Perimeter Complete v03 / native 1× and exact 4×](perimeter_complete_v03_1x_4x_review.png).
-3. [Please Remain Dispersed / native 1× and exact 4×](please_remain_dispersed_v01_1x_4x_review.png).
-4. [Perimeter Complete initial desaturated v01 vs corrected v03 at native 1×,
+3. [Perimeter Complete v03 / native 1× and exact 4×](perimeter_complete_v03_1x_4x_review.png).
+4. [Please Remain Dispersed / native 1× and exact 4×](please_remain_dispersed_v01_1x_4x_review.png).
+5. [Perimeter Complete initial desaturated v01 vs corrected v03 at native 1×,
    alongside approved B10 fence and B08 death](perimeter_complete_v01_vs_v03_native.png).
 
 ## Fatality-to-narrative mapping
@@ -52,6 +53,10 @@ respectively. Titles, status copy and other UI are **not burned into the art**.
   compositions.
 - Each 4× PNG is **1256×824 exactly nearest-neighbor**, verified by
   `prepare_review.py` as byte-identical replication of native pixels.
+- Actual fatality popup image display is **628×412 (2× nearest-neighbor)**
+  within the centered 1360×640 popup. The 4× files are **inspection assets,
+  not in-game scale**. The dedicated 2× PNGs and shared B11 gameplay-scale
+  comparison are likewise byte-exact nearest-neighbor copies.
 - These are source-derived design studies, **not** hand-pixel-authored masters.
 - All source PNGs, native candidates, exact 4× PNGs, independent 1×/4× review
   boards and the B08/Chapter 4 comparison are preserved on this review branch.
