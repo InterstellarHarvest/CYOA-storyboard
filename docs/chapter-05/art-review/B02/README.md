@@ -1,5 +1,30 @@
 # Chapter 05 / B02 — pavilion lawn + original restroom exterior
 
+## V03 cleaner style direction after B04 approval
+
+Nate flagged the recent scenes as over-dithered and over-colored, then approved
+the low-speckle, reduced-palette B04 treatment as **“way better.”** The
+following new versions carry that approved *style direction* into the already
+accepted B02 compositions. Neither exact image is yet owner-selected as final.
+
+| Scene | Low-dither candidate | Key protected detail |
+| --- | --- | --- |
+| Pavilion lawn | `pavilion_lawn_clean_v03_314x206.png` / `_4x.png` | Expo canopy, fixed black cable, bench, distant same two-door restroom, park paths |
+| Front of restroom | `brick_restroom_front_clean_v03_314x206.png` / `_4x.png` | Exactly **two** front doors with pictograms, continuous brick side wall (an accidental extra side door was removed), upper shutter housing and sensors |
+
+`b02_clean_v03_compact_native_comparison.png` shows **v02 vs v03 vs selected
+Chapter 2** at true 314×206. Both v03 previews are RGB, opaque, **40 colors**
+without dithering; each `_4x.png` is exactly 1256×824 nearest-neighbor.
+Lossless composition/edit sources are retained as
+`pavilion_lawn_clean_v03_lossless_source.webp` and
+`brick_restroom_front_clean_v03_lossless_source.webp`.
+
+Generation method: built-in image edits using the selected B04 clean style as
+reference; then an explicit `-filter point -resize 314x206! -dither None
+-colors 40 -type TrueColor -depth 8` ImageMagick reduction. The large source
+and exact game-sized PNG are **design previews only**, not independently
+hand-painted native pixel masters. Do not select/register/merge yet.
+
 **Status:** Nate approved both **v01 compositions** in chat after the first
 contact-sheet review. He then flagged **softness** in the native-size images.
 The v02 hard-edge treatment below responds to that observation. It remains a
