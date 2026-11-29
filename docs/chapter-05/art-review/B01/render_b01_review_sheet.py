@@ -15,7 +15,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[3]
-OUT = HERE / "b01_1x_4x_comparison_review_sheet.png"
+OUT = HERE / "b01_v04_1x_4x_comparison_review_sheet.png"
 W, H = 2720, 1890
 BG = "#111b25"
 SURFACE = "#1d2c37"
@@ -50,21 +50,21 @@ def render() -> None:
     d.rounded_rectangle((40, 605, W - 40, 1516), radius=15, fill=SURFACE)
     d.rounded_rectangle((40, 1537, W - 40, 1833), radius=15, fill=SURFACE)
     label(d, (65, 35), "OUT OF ORDER  /  CHAPTER 05  /  B01", size=49, color=INK, bold=True)
-    label(d, (65, 109), "ART CHECKPOINT  •  CANDIDATES ONLY  •  NOT SELECTED", size=24, color=ORANGE, bold=True)
+    label(d, (65, 109), "V04 STYLE TRIAL  •  CANDIDATES ONLY  •  NOT SELECTED", size=24, color=ORANGE, bold=True)
 
     col_x = [75, 1388]
     ids = ["park_edge", "secluded_shrubs"]
     names = ["A  PARK EDGE", "B  SECLUDED SHRUBS"]
     for x, scene, title in zip(col_x, ids, names):
         label(d, (x, 182), title, size=34, color=INK, bold=True)
-        label(d, (x, 237), "ORIGINAL v02 — 1×", size=22)
-        label(d, (x + 350, 237), "REFINED v03 — 1×", size=22, color=MINT, bold=True)
-        paste_native(canvas, HERE / f"{scene}_concept_v02_314x206.png", (x, 274))
-        paste_native(canvas, HERE / f"{scene}_native_grid_review_v03_314x206.png", (x + 350, 274))
+        label(d, (x, 237), "PREVIOUS v03 — 1×", size=22)
+        label(d, (x + 350, 237), "STYLE v04 — 1×", size=22, color=MINT, bold=True)
+        paste_native(canvas, HERE / f"{scene}_native_grid_review_v03_314x206.png", (x, 274))
+        paste_native(canvas, HERE / f"{scene}_style_review_v04_314x206.png", (x + 350, 274))
         label(d, (x, 503), "Both 314 × 206 RGB. True source pixel size.", size=21)
-        label(d, (x, 624), title + "  /  REFINED v03", size=30, color=MINT, bold=True)
+        label(d, (x, 624), title + "  /  STYLE v04", size=30, color=MINT, bold=True)
         label(d, (x, 670), "4× nearest-neighbor  •  1256 × 824", size=22)
-        paste_native(canvas, HERE / f"{scene}_native_grid_review_v03_4x.png", (x, 712), (1256, 824))
+        paste_native(canvas, HERE / f"{scene}_style_review_v04_4x.png", (x, 712), (1256, 824))
 
     label(d, (75, 1555), "APPROVED CHAPTER 2 STYLE REFERENCE  /  ORIGINAL 1×", size=26, color=INK, bold=True)
     ref = ROOT / "assets/selected/art/scenes/biology_park"

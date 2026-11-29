@@ -6,6 +6,45 @@ unchanged. v03 adds a reproducible, palette-constrained pixel-detail pass
 over source-derived working layers; it is **not** evidence of independent
 from-scratch pixel-by-pixel scene reconstruction or selected game art.
 
+## v04 style correction trial — cross-chapter quality gate OPEN
+
+Nate correctly flagged that v03 is too brightly colored and chunky relative
+to the previously selected Chapter 2–4 scenes. Review **both** sheets before
+selecting artwork:
+
+1. [v03 vs v04, exact 1× and 4× candidate views](b01_v04_1x_4x_comparison_review_sheet.png)
+2. [**Equal-scale 4× comparison with approved Chapter 2, 3 and 4 scenes**](b01_v04_cross_chapter_style_compare_4x.png)
+
+v04 applies a restrained desaturation to sky/botanical color ramps and
+reintroduces fine native-resolution texture **only** inside vegetation/bark.
+The pavement, sky, clouds and pale wall deliberately avoid diffusion noise.
+See [`style_tune_native_review_v04.py`](style_tune_native_review_v04.py),
+the preserved `*_floyd_working_v04_314x206.png` working files and the untouched
+v03 reference files. This is a reproducible style experiment on
+**source-derived imagery**, not independent authored production art.
+
+| Scene | v03 saturation | v04 saturation | v03 pixel transitions | v04 pixel transitions | Native v04 SHA-256 |
+| --- | ---: | ---: | ---: | ---: | --- |
+| Park Edge | .458 | .412 | .403 | .501 | `55b2bdbac9e905b70c6233d4a433c0805979f66cef9e50a56d7fd76fec4a98ff` |
+| Secluded Shrubs | .531 | .482 | .440 | .532 | `0823f288a642244482886efb65edfcc0183ca7963827602c0e2583ed9191ec56` |
+| Ch2 Spore Garden (approved benchmark) | .328 | — | .614 | — | selected asset unchanged |
+| Ch2 Moving Forest (approved benchmark) | .322 | — | .608 | — | selected asset unchanged |
+
+Saturation is mean RGB HSV-style channel spread divided by peak channel;
+transition density is the mean fraction of differing adjacent RGB pixels,
+horizontally and vertically. These are diagnostic guides, **not** minimum
+numeric style targets: source scene composition (e.g. blue sky versus glass
+ceiling) differs. All v04 natives are **314×206 RGB**, with 1256×824
+pixel-exact nearest-neighbor 4× previews. v04 uses 72 colors on Park Edge
+and 71 on Secluded Shrubs; neither changes story staging or reuse mapping.
+
+**Ruling:** v04 is directionally closer and merits owner visual comparison,
+but the Chapter 2 craft gate **still has not passed**. Dithering itself is not
+native-shape authorship. Future production must improve deliberate leaf shape,
+contours, masonry and depth with independently rendered pixel clusters rather
+than optimizing for a transition statistic. Do not select/register either
+v03 or v04 merely on this numerical comparison.
+
 ## New v03 candidate review — still unselected
 
 **Quick visual approval sheet:**
