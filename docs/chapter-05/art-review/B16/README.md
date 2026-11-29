@@ -1,6 +1,10 @@
 # Chapter 5 — B16 refreshments-side restroom + dispatch yard (review only)
 
-**Status: NEW B16 PROPOSALS — awaiting Nate's visual approval.**
+**Status: B16 lower-texture revisions proposed — awaiting Nate's visual approval.**
+Nate rejected the earlier surface density as "far too detailed and dithered
+again". Earlier V01–V03 restroom and V01 dispatch remain as historical
+unapproved comparisons; **V06 restroom and V04 dispatch** are the active
+correction candidates, not approved art.
 Earlier B14 and B15 scenes are visually approved on their independent draft
 PRs. This batch modifies no narrative, production art registry, selected art,
 private game code, or earlier-approved files. No merging or integration.
@@ -9,37 +13,44 @@ private game code, or earlier-approved files. No merging or integration.
 
 | Story scene | Native artwork | Native + exact 4× review sheet |
 | --- | --- | --- |
-| `security_park/foam_rear_restroom` | [`foam_rear_restroom_design_v03_314x206.png`](foam_rear_restroom_design_v03_314x206.png) | [`foam_rear_restroom_v03_native_and_4x_review.png`](foam_rear_restroom_v03_native_and_4x_review.png) |
-| `security_park/dispatch_yard` | [`dispatch_yard_design_v01_314x206.png`](dispatch_yard_design_v01_314x206.png) | [`dispatch_yard_v01_native_and_4x_review.png`](dispatch_yard_v01_native_and_4x_review.png) |
+| `security_park/foam_rear_restroom` | [`foam_rear_restroom_design_v06_314x206.png`](foam_rear_restroom_design_v06_314x206.png) | [`foam_rear_restroom_v06_native_and_4x_review.png`](foam_rear_restroom_v06_native_and_4x_review.png) |
+| `security_park/dispatch_yard` | [`dispatch_yard_design_v04_314x206.png`](dispatch_yard_design_v04_314x206.png) | [`dispatch_yard_v04_native_and_4x_review.png`](dispatch_yard_v04_native_and_4x_review.png) |
 
 The six-way visual QA board is
-[`b16_v03_vs_approved_ch5_true_native.png`](b16_v03_vs_approved_ch5_true_native.png):
-B16 restroom + dispatch alongside B15 exterior/control and B07 WC/B10 depot,
+[`b16_v06_vs_approved_ch5_true_native.png`](b16_v06_vs_approved_ch5_true_native.png):
+B16 restroom + dispatch alongside B15 exterior/control, B07 WC and B03 pond,
 **all at true 314×206**, not resized to disguise density differences.
 
 ## Palette, scale and provenance
 
 - Both final PNGs are **opaque RGB, exactly 314×206 logical pixels**, with
-  **no more than 40 colors** and no spatial dithering.
+  **24 approved-reference RGB colors** and no spatial dithering.
 - The standard 40-color palette consists entirely of actual RGB pixels
   sampled from approved B03 `keeper_pond_clean_v02`, B07
   `boathouse_storage_design_v03`, and B09 `property_return_design_v02`.
   See [`b16_exact_approved_ch5_palette.png`](b16_exact_approved_ch5_palette.png).
-- **Restroom V03** additionally takes one light cool-blue shadow swatch
+- **Restroom V03 (superseded)** additionally took one light cool-blue shadow swatch
   `(176, 197, 223)` from the approved B10 `foam_lawn_design_v02` for 14
   tiny bubble-edge pixels, replacing a two-pixel redundant sky swatch so the
-  total remains **40 real approved Ch5 colors**. The restroom still shows a
-  nearly usable porcelain toilet, with small first foam intrusions in its
-  bowl and floor drain. Earlier V01 and V02 experiments are archived, not the
-  candidate for approval.
-- **Dispatch V01** uses only the standard 40-color reference palette, with
-  one readable yellow route line and naturally subdued greens.
+  total remained **40 real approved Ch5 colors**.
+- **Restroom V06** and **dispatch V04** are newly redrawn source compositions
+  with intentionally larger, contiguous surface areas: fewer tiny brick and
+  floor marks, simpler foliage/roof geometry, fewer alternating pixel specks.
+  The restroom keeps only the small first foam intrusions in bowl and drain;
+  the dispatch scene keeps its yellow route and contrasting worker silhouettes.
+  Both use a more widely separated **24-swatch subset** of real B03/B07/B09
+  colors **without computational dithering**. An additional native-pixel
+  cluster cleanup joins only small islands of similar colors into neighboring
+  surfaces, preserving dark contour lines and important foam/worker details.
+  This removes dither-like *appearance* too, which palette reduction alone
+  did not fix. Lower detail density is a visual redesign, not just a 40-color cap.
 - Each review zoom is **1256×824** and contains exactly the same native
   pixels enlarged **4× by nearest-neighbor**, with no smoothing or secondary
   redraw. `prepare_review.py` reconstructs and asserts these dimensions,
   colors and exact enlarge bytes from the approved reference inputs.
-- Original ImageGen source files are `*_source_v01.png` and targeted edit
-  `foam_rear_restroom_source_v02.png`; none of these source-size renders is
+- Original ImageGen source files are `*_source_v01.png` and their revision
+  sources include `foam_rear_restroom_source_v02.png` (old) and lower-texture
+  `foam_rear_restroom_source_v03.png` / `dispatch_yard_source_v02.png`; none is
   presented as native game art.
 
 ## Story continuity and distinct NPCs

@@ -5,6 +5,7 @@ import argparse
 from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
+from cluster_clean import clean_small_clusters
 
 
 HERE = Path(__file__).resolve().parent
@@ -58,6 +59,35 @@ def approved_palette(b03: Image.Image, b07: Image.Image, b09: Image.Image) -> tu
     assert len(chosen) == len(set(chosen)) == 40
     pal = Image.new("P", (1, 1))
     pal.putpalette([n for rgb in chosen for n in rgb] + list(chosen[0])*(256-40))
+    return pal, set(chosen)
+
+
+def economical_palette(b03: Image.Image, b07: Image.Image, b09: Image.Image) -> tuple[Image.Image, set[tuple[int, int, int]]]:
+    """Broadly separated subset of *actual* reference colors for flat redraws.
+
+    Dense 40-swatch palettes had too many near-neighbor cream and green tones;
+    smooth ImageGen gradients mapped them into single-pixel peppering. Use a
+    smaller reference-sourced palette rather than pretending no Floyd-Steinberg
+    diffusion alone guarantees clean pixel clusters.
+    """
+    all_colors = set()
+    for im in (b03, b07, b09):
+        all_colors.update(rgb for _n, rgb in im.getcolors(1000000) or [])
+    sample = Image.new("RGB", (628, 412))
+    for xy, im in zip(((0, 0), (314, 0), (0, 206), (314, 206)),
+                      (b03, b07, b09, b03)):
+        sample.paste(im, xy)
+    med = sample.quantize(colors=20, method=Image.Quantize.MEDIANCUT,
+                          dither=Image.Dither.NONE)
+    centers = [tuple(med.getpalette()[i*3:i*3+3]) for i in range(20)]
+    anchors = ((215, 177, 32), (54, 161, 222), (30, 128, 165), (32, 78, 57))
+    chosen = []
+    for c in (*anchors, *centers):
+        remaining = all_colors - set(chosen)
+        chosen.append(min(remaining, key=lambda p: sum((a-b)**2 for a, b in zip(c, p))))
+    assert len(set(chosen)) == 24
+    pal = Image.new("P", (1, 1))
+    pal.putpalette([v for rgb in chosen for v in rgb] + list(chosen[0])*232)
     return pal, set(chosen)
 
 
@@ -200,6 +230,122 @@ def main() -> None:
         final_compare.paste(native, (x, 108))
     save_new(final_compare, HERE / "b16_v03_vs_approved_ch5_true_native.png")
     print(f"PASS B16 foam_rear_restroom V03: {len(final_colors)} real approved Ch5 swatches, {accents} cool B10 foam-shadow pixels; {least_n} sky pixels remapped")
+
+    # V04 revision after owner flagged both B16 renders as too detailed and
+    # dither-like. These are redrawn sources with intentional flat contiguous
+    # shapes rather than another color-only reduction of the busy V01 inputs.
+    simpler = []
+    for stem, label, src_version, version in (
+        ("foam_rear_restroom", "FOAM RESTROOM", "v03", "v04"),
+        ("dispatch_yard", "DISPATCH YARD", "v02", "v02"),
+    ):
+        simple_source = Image.open(HERE / f"{stem}_source_{src_version}.png").convert("RGB")
+        simple = simple_source.resize(SIZE, Image.Resampling.NEAREST)
+        simple = simple.quantize(palette=palette, dither=Image.Dither.NONE).convert("RGB")
+        simple_colors = {rgb for _n, rgb in simple.getcolors(1000000) or []}
+        assert 0 < len(simple_colors) <= 40 and simple_colors <= swatches
+        save_new(simple, HERE / f"{stem}_design_{version}_314x206.png")
+        simple_zoom = simple.resize(ZOOM, Image.Resampling.NEAREST)
+        save_new(simple_zoom, HERE / f"{stem}_design_{version}_4x.png")
+        simple_sheet = Image.new("RGB", (1712, 994), BG)
+        sd = ImageDraw.Draw(simple_sheet)
+        sd.text((30, 20), f"B16 / {label} {version.upper()} / LOW-TEXTURE 1X + 4X", font=title, fill=INK)
+        sd.text((30, 94), "TRUE 314x206 / CH5 REFERENCE COLORS", font=small, fill=MINT)
+        sd.text((405, 94), "1256x824 / EXACT NEAREST-NEIGHBOR", font=small, fill=MINT)
+        simple_sheet.paste(simple, (30, 134))
+        simple_sheet.paste(simple_zoom, (405, 134))
+        save_new(simple_sheet, HERE / f"{stem}_{version}_native_and_4x_review.png")
+        simpler.append((f"B16 / {label} {version.upper()}", simple))
+        print(f"PASS B16 {stem} {version}: {len(simple_colors)} actual Ch5 colors, lower-texture redraw, exact 4x")
+
+    revision_cards = [*simpler,
+                      ("B15 / FENCE", b15_fence),
+                      ("B15 / CONTROL", b15_control),
+                      ("B07 / WC", b07_wc),
+                      ("B03 / POND", b03)]
+    revision_board = Image.new("RGB", (2060, 340), BG)
+    rd = ImageDraw.Draw(revision_board)
+    rd.text((26, 20), "B16 / LOWER-TEXTURE REVISIONS VS APPROVED / TRUE NATIVE 1X", font=title, fill=INK)
+    for i, (caption, art) in enumerate(revision_cards):
+        x = 26 + 340*i
+        rd.text((x, 77), caption, font=small, fill=MINT)
+        revision_board.paste(art, (x, 108))
+    save_new(revision_board, HERE / "b16_v04_vs_approved_ch5_true_native.png")
+
+    # V05/V03: actually remove speckled checkerboard remnants introduced
+    # by near-duplicate palette colors on superficially flat source areas.
+    clean_palette, clean_swatches = economical_palette(b03, b07, b09)
+    clean_scenes = []
+    for stem, label, src_version, version in (
+        ("foam_rear_restroom", "FOAM RESTROOM", "v03", "v05"),
+        ("dispatch_yard", "DISPATCH YARD", "v02", "v03"),
+    ):
+        src = Image.open(HERE / f"{stem}_source_{src_version}.png").convert("RGB")
+        art = src.resize(SIZE, Image.Resampling.NEAREST)
+        art = art.quantize(palette=clean_palette, dither=Image.Dither.NONE).convert("RGB")
+        colors = set(rgb for _n, rgb in art.getcolors(1000000) or [])
+        assert len(colors) <= 24 and colors <= clean_swatches
+        save_new(art, HERE / f"{stem}_design_{version}_314x206.png")
+        zoom = art.resize(ZOOM, Image.Resampling.NEAREST)
+        save_new(zoom, HERE / f"{stem}_design_{version}_4x.png")
+        sheet = Image.new("RGB", (1712, 994), BG)
+        sd = ImageDraw.Draw(sheet)
+        sd.text((30, 20), f"B16 / {label} {version.upper()} / CALM CLUSTERS / 1X + EXACT 4X", font=title, fill=INK)
+        sd.text((30, 94), "TRUE 314x206 / <=24 CH5 REFERENCE COLORS", font=small, fill=MINT)
+        sd.text((405, 94), "1256x824 / NEAREST-NEIGHBOR", font=small, fill=MINT)
+        sheet.paste(art, (30, 134))
+        sheet.paste(zoom, (405, 134))
+        save_new(sheet, HERE / f"{stem}_{version}_native_and_4x_review.png")
+        clean_scenes.append((f"B16 / {label} {version.upper()}", art))
+        print(f"PASS B16 {stem} {version}: {len(colors)} broad real Ch5 swatches, exact 4x")
+    native_compare = Image.new("RGB", (2060, 340), BG)
+    nc = ImageDraw.Draw(native_compare)
+    nc.text((26, 20), "B16 / CLEAN PIXEL-CLUSTER REVISION VS APPROVED / NATIVE 1X", font=title, fill=INK)
+    for i, (label, art) in enumerate([*clean_scenes, ("B15 / FENCE", b15_fence),
+                                     ("B15 / CONTROL", b15_control),
+                                     ("B07 / WC", b07_wc), ("B03 / POND", b03)]):
+        x = 26 + 340*i
+        nc.text((x, 77), label, font=small, fill=MINT)
+        native_compare.paste(art, (x, 108))
+    save_new(native_compare, HERE / "b16_v05_vs_approved_ch5_true_native.png")
+
+    # V06/V04: finish the native reduction by eliminating only disconnected
+    # 1–18-pixel islands of *similar* palette colors. Object contours, blue
+    # foam and thin dark features are protected by the color-distance gate.
+    very_clean = []
+    for stem, label, original_version, version in (
+        ("foam_rear_restroom", "FOAM RESTROOM", "v05", "v06"),
+        ("dispatch_yard", "DISPATCH YARD", "v03", "v04"),
+    ):
+        base = load_native(HERE / f"{stem}_design_{original_version}_314x206.png")
+        clean, n1 = clean_small_clusters(base, max_area=10, max_delta=56)
+        clean, n2 = clean_small_clusters(clean, max_area=18, max_delta=56)
+        final_swatches = set(rgb for _n, rgb in clean.getcolors(1000000) or [])
+        assert final_swatches <= clean_swatches and len(final_swatches) <= 24
+        save_new(clean, HERE / f"{stem}_design_{version}_314x206.png")
+        four_x = clean.resize(ZOOM, Image.Resampling.NEAREST)
+        save_new(four_x, HERE / f"{stem}_design_{version}_4x.png")
+        proof = Image.new("RGB", (1712, 994), BG)
+        pd = ImageDraw.Draw(proof)
+        pd.text((30, 20), f"B16 / {label} {version.upper()} / CLEAN CLUSTERS / 1X + EXACT 4X", font=title, fill=INK)
+        pd.text((30, 94), "TRUE 314x206 / <=24 ACTUAL CH5 RGB COLORS", font=small, fill=MINT)
+        pd.text((405, 94), "1256x824 / NO DITHER / NEAREST", font=small, fill=MINT)
+        proof.paste(clean, (30, 134))
+        proof.paste(four_x, (405, 134))
+        save_new(proof, HERE / f"{stem}_{version}_native_and_4x_review.png")
+        very_clean.append((f"B16 / {label} {version.upper()}", clean))
+        print(f"PASS B16 {stem} {version}: {len(final_swatches)} approved colors, cleaned {n1+n2} near-tone island pixels, crisp exact 4x")
+
+    final_compare = Image.new("RGB", (2060, 340), BG)
+    fc = ImageDraw.Draw(final_compare)
+    fc.text((26, 20), "B16 / CLEAN CLUSTERS VS APPROVED CH5 / TRUE NATIVE 1X", font=title, fill=INK)
+    for i, (label, art) in enumerate([*very_clean, ("B15 / FENCE", b15_fence),
+                                     ("B15 / CONTROL", b15_control),
+                                     ("B07 / WC", b07_wc), ("B03 / POND", b03)]):
+        x = 26 + 340*i
+        fc.text((x, 77), label, font=small, fill=MINT)
+        final_compare.paste(art, (x, 108))
+    save_new(final_compare, HERE / "b16_v06_vs_approved_ch5_true_native.png")
 
     swatch_sheet = Image.new("RGB", (760, 154), BG)
     d = ImageDraw.Draw(swatch_sheet)
