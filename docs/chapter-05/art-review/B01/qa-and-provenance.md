@@ -6,6 +6,21 @@ unchanged. v03 adds a reproducible, palette-constrained pixel-detail pass
 over source-derived working layers; it is **not** evidence of independent
 from-scratch pixel-by-pixel scene reconstruction or selected game art.
 
+## Owner ruling — v05 design APPROVED
+
+Nate's ruling on the Chapter 2-only v05 comparison: **"Much better for
+design let’s go with it."** The **composition, color direction and level of
+botanical detail shown by both v05 concepts are approved design masters** for
+the next production pass. Retain the exact v05 PNGs and their SHA-256 values;
+do not regenerate the creative layout or revert to the simpler v03/v04 look.
+
+This is **design approval, not asset selection**. v05 remains a source-derived
+314×206 concept and requires genuinely authored native-grid construction,
+pixel-cluster cleanup and a final 1×/4× side-by-side comparison with selected
+Chapter 2 art. Neither image may be registered, added to `assets/selected`,
+integrated or merged on the strength of design approval alone. See
+[`NATIVE_RECONSTRUCTION_BRIEF.md`](NATIVE_RECONSTRUCTION_BRIEF.md).
+
 ## v05 detail concept — Chapter 2 is the only style benchmark
 
 After Nate's further art-direction feedback, earlier v03/v04 foliage and
