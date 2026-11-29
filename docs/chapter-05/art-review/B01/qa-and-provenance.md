@@ -6,6 +6,55 @@ unchanged. v03 adds a reproducible, palette-constrained pixel-detail pass
 over source-derived working layers; it is **not** evidence of independent
 from-scratch pixel-by-pixel scene reconstruction or selected game art.
 
+## v05 detail concept — Chapter 2 is the only style benchmark
+
+After Nate's further art-direction feedback, earlier v03/v04 foliage and
+material detail were still insufficient. Chapter 4 was specifically
+**removed** from visual style comparison because its scene art is not a
+trusted style reference. Current review sheets:
+
+1. [**v05 vs approved Chapter 2 at exact equal 4×**](b01_v05_chapter2_only_style_compare_4x.png):
+   Park Edge versus Spore Garden, Secluded Shrubs versus Moving Forest,
+   and two more approved Chapter 2 master scenes.
+2. [**v04 versus v05: native 1× and exact 4×**](b01_v05_1x_4x_comparison_review_sheet.png).
+
+v05 uses high-resolution *image-edited* detail source concepts whose
+composition is based on previously approved B01 layouts and whose visual
+style references are only selected Chapter 2 Spore Garden and Moving
+Forest. The detailed new sources retain no people, signs or structures,
+and keep the B-only wire and two squirrels. Each 1548×1016 source was
+resampled once to 314×206 with Lanczos and constrained to 64 colors
+**solely to evaluate whether finer source detail survives at the game
+resolution**. The 1256×824 previews are exact nearest-neighbor enlargements
+of those 314×206 concepts. The source-derived downscale is **not** native
+authoring, and these must not be registered as selected assets.
+
+| Concept | 314×206 RGB SHA-256 | Colors | Saturation | Pixel transitions |
+| --- | --- | ---: | ---: | ---: |
+| Park Edge v05 | `9fa2120b184ebf367359ff71dba73e777e34bdeecc461ac134163ce97b32efba` | 64 | .405 | .683 |
+| Secluded Shrubs v05 | `57bd6b19119ec3d1e1a3c9b7fd477266cce74c564a21be5350bae8bf7599cbb6` | 64 | .454 | .764 |
+| Spore Garden (approved Ch2) | selected reference unchanged | 64 | .328 | .614 |
+| Moving Forest (approved Ch2) | selected reference unchanged | 64 | .322 | .608 |
+
+The differences partly reflect open sky versus greenhouse enclosure. The
+larger v05 transition density is not automatically better: some fine edge
+activity still comes from source resampling and needs deliberate cluster
+cleanup. This is **visual-direction progress only**, not a passed craft gate.
+
+High-resolution design-source identities (created by built-in image
+editing in this work session; originals are not added to the PR):
+
+- Park Edge source `generated_images/exec-e3adb776-81a5-43bf-8046-7685625b1db1.png`
+  (1548×1016; SHA-256 `7394dff39d09b840283ec24df60f5df752c7ee8f1a0db8fac77376ec32ef06ce`).
+- Secluded Shrubs source `generated_images/exec-4a6e5a96-4fed-4a41-865e-b2be8254a116.png`
+  (1548×1016; SHA-256 `faa11c07f3887dab6ca214099cb18d4fe297d71f6e9d3a77fdbfb15327f54dc9`).
+
+**Next:** native-grid reconstruction from the v05 composition/detail guide,
+specifically hand-rebuilt leaves, small branches, bark contours, pavement
+materials, and plot-critical B cable/squirrel silhouettes. Preserve earlier
+source concepts, do not erase provenance, and seek Nate's visual selection
+before registration.
+
 ## v04 style correction trial — cross-chapter quality gate OPEN
 
 Nate correctly flagged that v03 is too brightly colored and chunky relative

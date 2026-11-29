@@ -12,7 +12,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[3]
-OUT = HERE / "b01_v04_cross_chapter_style_compare_4x.png"
+OUT = HERE / "b01_v05_chapter2_only_style_compare_4x.png"
 WIDTH, HEIGHT = 2720, 3060
 
 
@@ -36,41 +36,41 @@ def fourfold(canvas, path, x, y):
 def main():
     canvas = Image.new("RGB", (WIDTH, HEIGHT), "#111c26")
     draw = ImageDraw.Draw(canvas)
-    text(draw, (70, 28), "OUT OF ORDER  /  CH05 B01 — CROSS-CHAPTER STYLE CHECK", size=43, color="#efe3cb", bold=True)
+    text(draw, (70, 28), "OUT OF ORDER  /  CH05 B01 — CHAPTER 2 STYLE CHECK", size=43, color="#efe3cb", bold=True)
     text(draw, (70, 95), "ALL FRAMES: original 314 × 206 rendered at exact 4× nearest-neighbor. Same scale in each column.", size=23)
 
     pairs = [
         (
             170,
-            "CH5  PARK EDGE  ·  v04 style trial",
-            HERE / "park_edge_style_review_v04_314x206.png",
+            "CH5  PARK EDGE  ·  v05 detail concept",
+            HERE / "park_edge_detail_concept_v05_314x206.png",
             "CH2  SPORE GARDEN  ·  approved",
             ROOT / "assets/selected/art/scenes/biology_park/spore_garden.png",
         ),
         (
             1110,
-            "CH5  SECLUDED SHRUBS  ·  v04 style trial",
-            HERE / "secluded_shrubs_style_review_v04_314x206.png",
+            "CH5  SECLUDED SHRUBS  ·  v05 detail concept",
+            HERE / "secluded_shrubs_detail_concept_v05_314x206.png",
             "CH2  MOVING FOREST  ·  approved",
             ROOT / "assets/selected/art/scenes/biology_park/moving_forest.png",
         ),
         (
             2050,
-            "CH3  EXTERIOR EXIT  ·  approved",
-            ROOT / "assets/selected/art/scenes/pavilion_reboot/exterior_exit.png",
-            "CH4  SERVICE ALLEY  ·  approved",
-            ROOT / "assets/selected/art/scenes/grand_bellevue/service_alley.png",
+            "CH2  JUNGLE JUNCTION  ·  approved",
+            ROOT / "assets/selected/art/scenes/biology_park/jungle_junction.png",
+            "CH2  FORMAL ENTRANCE  ·  approved",
+            ROOT / "assets/selected/art/scenes/biology_park/formal_entrance.png",
         ),
     ]
     for y, name_a, path_a, name_b, path_b in pairs:
         draw.rounded_rectangle((40, y, WIDTH - 40, y + 906), radius=15, fill="#1e2d38")
-        text(draw, (75, y + 17), name_a, size=29, color="#e6bc8f" if "style trial" in name_a else "#96d0b7", bold=True)
+        text(draw, (75, y + 17), name_a, size=29, color="#e6bc8f" if "detail concept" in name_a else "#96d0b7", bold=True)
         text(draw, (1388, y + 17), name_b, size=29, color="#96d0b7", bold=True)
         fourfold(canvas, path_a, 75, y + 70)
         fourfold(canvas, path_b, 1388, y + 70)
 
-    text(draw, (75, 2990), "v04 moves toward earlier palette/detail density, but complete independently authored native forms remain outstanding.", size=21)
-    text(draw, (75, 3022), "Review candidates remain UNSELECTED. Chapter 2–4 reference PNGs are unchanged and byte-identical to selected assets.", size=19)
+    text(draw, (75, 2990), "v05 has far finer structure, but is source-derived; native authorship and hand cleanup are still required.", size=21)
+    text(draw, (75, 3022), "Review candidates remain UNSELECTED. All Chapter 2 reference PNGs are unchanged approved assets.", size=19)
     canvas.save(OUT, optimize=True)
     print(f"{OUT}: {WIDTH}×{HEIGHT} RGB")
 

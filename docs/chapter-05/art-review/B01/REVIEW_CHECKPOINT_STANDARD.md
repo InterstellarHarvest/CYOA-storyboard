@@ -9,10 +9,12 @@ For **every asset** in a small batch, present:
    and candidate/version status.
 2. **Exactly 4× nearest-neighbor** enlargement, without interpolation; show
    the unchanged PNG as the source for approval.
-3. **Equal-scale side-by-side** with the closest **approved earlier-chapter
-   asset of the same image type and visual setting**, at both native and 4×
-   when useful. Chapter 2 Biology Park is essential for Chapter 5 botanical
-   materials; add Chapter 3/4 exterior views for sky/urban continuity.
+3. **Equal-scale side-by-side** with the closest **approved Chapter 2
+   Biology Park asset of the same type and visual setting**, at native and 4×
+   when useful. Chapter 2 is the controlling Chapter 5 style benchmark. Do
+   not use Chapter 4 as an art-style reference; Nate considers several of
+   those scenes potentially off-standard. Other chapters are continuity
+   evidence only when directly relevant, not the art-direction target.
 4. Earlier candidate versus latest candidate at 1× and/or 4×; unchanged
    approved assets must remain byte-identical. For portraits, include
    transparent NPC foreground, separate background, and final aligned
