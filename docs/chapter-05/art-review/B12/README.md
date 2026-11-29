@@ -1,13 +1,11 @@
 # Out of Order / Chapter 5 / B12 — Park Representative layered portrait kit
 
-**Status: V01 was approved by Nate on 2026-11-29, but its generic presenter
-gesture is now under a character-distinctiveness correction. V02 is an
-unapproved pose-only candidate.** Chapter 5 narrative source is
+**Status: V02 corrected portrait design approved by Nate on 2026-11-29 ("better. continue"). V01 preserved for comparison, not current preference.** Chapter 5 narrative source is
 `story/ch5-later-section-assembly-20261127` (`c8c4e0f`). This is a draft
 review branch only: no canonical art selection, registration, merge, public
 deployment or game integration. Approval covers the visual design only; the
 two portrait layers remain review assets rather than selected production art.
-The V01 visual approval does not automatically approve V02.
+The V02 pose correction is now visually approved; this does not select or register artwork.
 
 ## Review first
 
