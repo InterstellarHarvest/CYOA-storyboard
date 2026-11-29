@@ -2,6 +2,15 @@
 
 **Status:** unselected composition candidates for Chapter 5 art review. Do not copy into `assets/selected/` or bind to story nodes without a later production-art and owner-selection pass.
 
+**Revision response to owner feedback (v02/v03):** the owner found the recent scene treatment excessively dithered and too colorful, and the original demonstration dog far too large relative to the detachable heads. Two *additional*, unselected source-guided design candidates address those points without retiring v01:
+
+- `behind_stands_clean_v02_314x206.png` / `_4x.png`: cleaner, broad hard clusters, a reduced 40-color preview palette.
+- `demonstration_yard_clean_scaled_v03_314x206.png` / `_4x.png`: matching cleaner palette plus an approximately retriever-sized machine; its head now reads at a similar scale to each detachable head on the workbench.
+- `b04_clean_style_compact_1x_compare.png`: old vs. cleaned vs. selected Chapter 2 at the same native scale, in a smaller image for reliable viewing.
+- `prepare_clean_style_review.py` regenerates those PNGs from the *lossless* image-generated WebP sources and verifies the exact 4× resize. Both sources preserve their independent provenance.
+
+The clean revisions intentionally sacrifice some fine texture. Owner still needs to decide whether they now feel **too simplified** beside Chapter 2; B02 and B03 should receive consistent refinement only after that style decision. All candidates remain pending native-grid pixel craftsmanship and selection.
+
 | One static anchor | Reuses the same unaltered background for | Permanent visual elements |
 | --- | --- | --- |
 | `security_park/behind_the_stands` | `security_park/protector_assembly`, `security_park/stands_path`, original behind-stands walk | Expo stand backs, crates, access path, stationary adult-height Public Protector with **two arms and tank treads, no legs** |
