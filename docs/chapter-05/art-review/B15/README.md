@@ -1,6 +1,9 @@
 # Chapter 5 — B15 fence-side restroom + control hut (review only)
 
-**Status: NEW PROPOSALS — awaiting Nate's visual approval.**
+**Status: B15 APPROVED by Nate on 2026-11-29** (reply: “good keep going”).
+Approval covers fence-side restroom V02 and control hut V03, including their
+native PNGs and exact nearest-neighbor 4× review proofs. Earlier pilots stay
+archived and are not approved alternatives.
 The earlier B14 V04 park backgrounds are approved separately. These B15
 images are unselected art-review candidates only: no scene registry, narrative,
 production assets, private game repository, or previous approved artwork is
@@ -71,4 +74,5 @@ transparent figures. This batch contains **two main scenes only**.
 Nate previously granted blanket permission to **upload** artwork review
 branches and draft pull requests. This is not permission to **merge**, select
 canonical assets, edit the `story/artwork.draft.json` statuses, integrate in the
-private game, or deploy. Await visual approval for B15 V02/V03.
+private game, or deploy. B15's V02/V03 visual approval is now recorded, while
+merge and integration remain separately gated.
