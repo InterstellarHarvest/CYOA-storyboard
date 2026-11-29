@@ -1,8 +1,32 @@
 # Chapter 05 / B03 — rear service area + keeper pond
 
-**Status:** two new **unapproved composition references**, made with the crisp
-pixel direction Nate approved for B02 v02. **Not final/native-grid-authored,
-not selected/registered/integrated.** Draft PR review only.
+**Status:** Nate approved both B03 **compositions** (“excellent”), then asked
+for cleaner, less-dithered Chapter 5 rendering. B03 still has **no
+native-grid-authored final art**, selection, registration or integration.
+Draft PR review only.
+
+## V02 low-dither alternatives following B04 style approval
+
+Nate said the low-speckle, 40-color B04 refresh was **“way better.”** The
+same cleaner art direction has been applied without changing the two B03
+scene anchors or their story-critical fixed features:
+
+- `restroom_rear_clean_v02_314x206.png` / `_4x.png` — regular low-noise brick
+  courses, still-sealed low hatch, two vents, pipe, fixed drainage channel,
+  separate closed keeper tool shed, **stacked** planks.
+- `keeper_pond_clean_v02_314x206.png` / `_4x.png` — smaller ornamental pond,
+  readable stationary closed-beak duck display, quiet reflections and reeds,
+  same keeper shed and distant bench.
+- `b03_clean_v02_compact_native_comparison.png` — original B03, clean version,
+  selected Chapter 2, at true native 314×206 for both scenes.
+
+New alternative previews are RGB 314×206, **40 colors** without dithering,
+exact 1256×824 4× nearest-neighbor. Two lossless WebP source edits are
+retained (`restroom_rear_clean_v02_lossless_source.webp`,
+`keeper_pond_clean_v02_lossless_source.webp`). These came from built-in
+image editing with approved B04/B02 clean style references and point-sample
+reduction; they are **not independently crafted 314×206 pixel masters**.
+Final exact-byte approval/selection still required. No game mappings changed.
 
 ## Why these two backgrounds
 
