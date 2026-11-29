@@ -1,10 +1,8 @@
 # Out of Order / Chapter 5 / B10 — three routes beyond the park junction
 
-**Status: B10 design candidates for Nate's visual review; NOT YET APPROVED.**
+**Status: Nate approved all three active B10 visual designs on 2026-11-29** ("all good, continue"). These are source-derived design approvals, not native-grid hand-authorship or canonical selection sign-off.
 Prepared against Chapter 5 narrative branch
-`story/ch5-later-section-assembly-20261127` (`c8c4e0f`). The earlier B09
-three-way junction was approved on 2026-11-29; that approval does not extend
-to these new scenes. Nothing here is selected, registered, merged, published
+`story/ch5-later-section-assembly-20261127` (`c8c4e0f`). The earlier B09 three-way junction was approved on 2026-11-29 as well. Nothing here is selected, registered, merged, published
 or integrated into the private game.
 
 ## Review first
@@ -57,5 +55,4 @@ viewpoints; separate foreground figures use **564×278 RGBA binary alpha**.
 Focus A is **565×451**. Do not use B10's scene pixel density as a portrait
 template.
 
-**Next:** Nate's visual approval or corrections. Preserve these candidate bytes
-as-is until that decision; no selection or game integration.
+**Next:** Preserve exact approved B10 pixels and proceed to the separate fence/foam aftermath vignettes in B11. No canonical selection, merge or game integration.
