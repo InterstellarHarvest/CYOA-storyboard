@@ -1,7 +1,9 @@
 # Chapter 4 / Pilot 15: Staff Lavatory, three-state review
 
-Status: **UNSELECTED draft pixel-composition proxy**. Follows Service Alley
-v02 and covers three narrative nodes sharing `grand_bellevue/staff_lavatory`.
+Status: **SUPERSEDED / unselected historical draft**. Nate rejected the
+floating, flat-looking cartons and mismatched perspective in these overlays.
+See [pilot16](../pilot16/README.md) for v05 with integrated carton depth,
+ground contact and shadows. This earlier study is retained for comparison.
 
 ## State ledger
 
