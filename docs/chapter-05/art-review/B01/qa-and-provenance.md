@@ -6,6 +6,34 @@ unchanged. v03 adds a reproducible, palette-constrained pixel-detail pass
 over source-derived working layers; it is **not** evidence of independent
 from-scratch pixel-by-pixel scene reconstruction or selected game art.
 
+## v06 — native-resolution material paintover, final-art review candidates
+
+Nate authorized production of final art from the v05 design masters. The
+first separate native-grid candidate pass is now available:
+
+1. [v05 approved design versus v06 painted candidate: **native 1× and exact 4×**](b01_v06_1x_4x_production_review_sheet.png)
+2. [v06 at **equal 4×** beside selected Chapter 2 art](b01_v06_chapter2_native_quality_compare_4x.png)
+
+The reproducible script [`native_material_rebuild_v06.py`](native_material_rebuild_v06.py)
+performs scene-specific native-grid editing: reconstructs connected leaf
+clusters, small bark grooves, stone marks and flower centers through
+separate botanical/bark/pavement/blossom material masks, cleans isolated
+pixels, and reinforces the two squirrel silhouettes. No geometry or story
+props were intentionally added. Both remain exactly **314×206 opaque RGB**,
+**64 colors**, with **1256×824** pixel-exact nearest-neighbor previews.
+
+| Candidate | SHA-256 native | Edited pixels from v05 | Exact 4× |
+| --- | --- | ---: | --- |
+| Park Edge v06 | `284b0f5d561034467bf3e29fbfa4e61d1c0ff8a61db6a0a8306dc9db23aef207` | 5,778 (8.93%) | PASS |
+| Secluded Shrubs v06 | `cb66f44d1d7d920b189d553539a6f0bad2727050cb15c94be2a6b9f04c242399` | 6,584 (10.18%) | PASS |
+
+**Truthful authorship boundary:** This is material-aware, pixel-by-pixel
+native-resolution paintover of the **source-derived v05 base**. It is not an
+independent whole-scene redraw; percent-changed pixels are documentary,
+not a proxy for artistic quality. The native-production craft/selection gate
+remains open pending side-by-side owner review and, if needed, more extensive
+structural native rebuilding. **Do not silently select or register these.**
+
 ## Owner ruling — v05 design APPROVED
 
 Nate's ruling on the Chapter 2-only v05 comparison: **"Much better for

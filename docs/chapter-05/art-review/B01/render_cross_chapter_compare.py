@@ -12,7 +12,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[3]
-OUT = HERE / "b01_v05_chapter2_only_style_compare_4x.png"
+OUT = HERE / "b01_v06_chapter2_native_quality_compare_4x.png"
 WIDTH, HEIGHT = 2720, 3060
 
 
@@ -42,15 +42,15 @@ def main():
     pairs = [
         (
             170,
-            "CH5  PARK EDGE  ·  v05 detail concept",
-            HERE / "park_edge_detail_concept_v05_314x206.png",
+            "CH5  PARK EDGE  ·  v06 native material pass",
+            HERE / "park_edge_native_material_review_v06_314x206.png",
             "CH2  SPORE GARDEN  ·  approved",
             ROOT / "assets/selected/art/scenes/biology_park/spore_garden.png",
         ),
         (
             1110,
-            "CH5  SECLUDED SHRUBS  ·  v05 detail concept",
-            HERE / "secluded_shrubs_detail_concept_v05_314x206.png",
+            "CH5  SECLUDED SHRUBS  ·  v06 native material pass",
+            HERE / "secluded_shrubs_native_material_review_v06_314x206.png",
             "CH2  MOVING FOREST  ·  approved",
             ROOT / "assets/selected/art/scenes/biology_park/moving_forest.png",
         ),
@@ -64,12 +64,12 @@ def main():
     ]
     for y, name_a, path_a, name_b, path_b in pairs:
         draw.rounded_rectangle((40, y, WIDTH - 40, y + 906), radius=15, fill="#1e2d38")
-        text(draw, (75, y + 17), name_a, size=29, color="#e6bc8f" if "detail concept" in name_a else "#96d0b7", bold=True)
+        text(draw, (75, y + 17), name_a, size=29, color="#e6bc8f" if "native material pass" in name_a else "#96d0b7", bold=True)
         text(draw, (1388, y + 17), name_b, size=29, color="#96d0b7", bold=True)
         fourfold(canvas, path_a, 75, y + 70)
         fourfold(canvas, path_b, 1388, y + 70)
 
-    text(draw, (75, 2990), "v05 has far finer structure, but is source-derived; native authorship and hand cleanup are still required.", size=21)
+    text(draw, (75, 2990), "v06 includes a reproducible native material paintover; whole-scene independent authorship is not claimed.", size=21)
     text(draw, (75, 3022), "Review candidates remain UNSELECTED. All Chapter 2 reference PNGs are unchanged approved assets.", size=19)
     canvas.save(OUT, optimize=True)
     print(f"{OUT}: {WIDTH}×{HEIGHT} RGB")
