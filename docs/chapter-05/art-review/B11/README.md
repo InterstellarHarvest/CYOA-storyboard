@@ -9,16 +9,18 @@ integrated into the game.
 
 ## Review first
 
-1. [Both B11 fatality vignettes at native 1× alongside the approved B08 fatality
-   and selected Chapter 4 fatality precedents](b11_death_vignettes_vs_b08_ch4_native.png).
-2. [Perimeter Complete / native 1× and exact 4×](perimeter_complete_v01_1x_4x_review.png).
+1. [Both active B11 fatality vignettes at native 1× alongside the approved B08
+   fatality and selected Chapter 4 fatality precedents](b11_v03_death_vignettes_vs_b08_ch4_native.png).
+2. [Perimeter Complete v03 / native 1× and exact 4×](perimeter_complete_v03_1x_4x_review.png).
 3. [Please Remain Dispersed / native 1× and exact 4×](please_remain_dispersed_v01_1x_4x_review.png).
+4. [Perimeter Complete initial desaturated v01 vs corrected v03 at native 1×,
+   alongside approved B10 fence and B08 death](perimeter_complete_v01_vs_v03_native.png).
 
 ## Fatality-to-narrative mapping
 
 | Candidate native artwork | Death-screen art key | Narrative cue and close-camera treatment |
 | --- | --- | --- |
-| `perimeter_complete_design_v01_314x206.png` | `deathScreens:security_park/perimeter_complete` | `fatal_perimeter_complete` — an already-joined, now-complete steel fence with a little trapped camel coat fabric at its joint and **one** dropped dark shoe on pavement. Neither a character nor the whole fenced park is shown. |
+| `perimeter_complete_design_v03_314x206.png` | `deathScreens:security_park/perimeter_complete` | `fatal_perimeter_complete` — an already-joined, now-complete **sage-green painted steel** fence with a little trapped warm-camel coat fabric at its joint and **one chestnut leather shoe** on pavement. Neither a character nor the whole fenced park is shown. |
 | `please_remain_dispersed_design_v01_314x206.png` | `deathScreens:security_park/please_remain_dispersed` | `fatal_please_remain_dispersed` — an immobile white foam mound against a low gray-beige exhibit wall; only a camel coat sleeve, white cuff, and **one** pale hand emerge. No head, face, torso, wounds or gore. |
 
 The narrative titles are *PERIMETER COMPLETE* and *PLEASE REMAIN DISPERSED*,
@@ -33,6 +35,12 @@ respectively. Titles, status copy and other UI are **not burned into the art**.
   *Pressed and Steamed* and *Folded for Convenience* control the close still-life
   scale. The approved B10 rising fence and foam lawn control materials, palette
   and chapter continuity, **not camera width**.
+- Nate flagged the initial perimeter fence and shoe as too desaturated.
+  `perimeter_complete_source_v02.png` is the composition-locked green-fence
+  and chestnut-shoe edit. Native v02 exposed a global median-cut issue that
+  washed out the small shoe; **active native v03** preserves four deliberate
+  chestnut shades and two fabric highlights against an undithered 34-color
+  environment. V01 and v02 reductions remain as non-active history.
 - Conversation portrait backgrounds are a **different, more-detailed 564×278
   opaque RGB art type**, separate from **564×278 RGBA** foreground figures.
   The portrait Focus A is **565×451**. Do not homogenize all image types.
