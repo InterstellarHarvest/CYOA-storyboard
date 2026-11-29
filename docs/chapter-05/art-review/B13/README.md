@@ -1,7 +1,6 @@
 # Out of Order / Chapter 5 / B13 — Park Keeper layered portrait kit
 
-**Status: V01 keeper was rejected for resembling B12's presenter pose.
-V02 is the new, unapproved keeper design.** Made
+**Status: V02 distinctive keeper portrait design approved by Nate on 2026-11-29 ("better. continue"). V01 rejected and preserved for comparison.** Made
 against the Chapter 5 narrative branch `story/ch5-later-section-assembly-20261127`
 (`c8c4e0f`). The preceding B12 park representative V01 was earlier approved,
 but is also undergoing an unapproved pose correction. This is a **draft art-review branch**;
@@ -87,7 +86,7 @@ relevant existing portrait figures at true native resolution**, checking:
    scenes. Transparent RGBA cutouts, restrained palette and exact nearest
    previews are mandatory regardless of the character's individual style.
 
-The B12/B13 V02 pair is a proposed proof of this standard, **not yet approved**.
+Nate approved the B12/B13 V02 pair visually; these remain unselected draft-review assets.
 
 ## Boundaries
 
