@@ -1,11 +1,45 @@
-# CH05 B01 — Park Edge + Secluded Shrubs concept review
+# CH05 B01 — Park Edge + Secluded Shrubs art review
 
 **UNSELECTED, review-only art.** Nate approved the composition and visual
-direction, subject to native-grid production. The files here are downscaled
-concept QA images, not selected pixel-art assets. They are **not** a claim
-that high-resolution source imagery has been independently redrawn at 1×.
+direction, subject to native-grid production. The v02 concept files remain
+unchanged. v03 adds a reproducible, palette-constrained pixel-detail pass
+over source-derived working layers; it is **not** evidence of independent
+from-scratch pixel-by-pixel scene reconstruction or selected game art.
 
-## Exact 1× and 4× views
+## New v03 candidate review — still unselected
+
+| Scene | Native 314×206 candidate | Exact 4× pixel view |
+| --- | --- | --- |
+| Park Edge | ![Park Edge v03](park_edge_native_grid_review_v03_314x206.png) | [Inspect 4×](park_edge_native_grid_review_v03_4x.png) |
+| Secluded Shrubs | ![Secluded Shrubs v03](secluded_shrubs_native_grid_review_v03_314x206.png) | [Inspect 4×](secluded_shrubs_native_grid_review_v03_4x.png) |
+
+Both v03 candidates have an opaque RGB output of exactly **314×206** and
+exact **1256×824** nearest-neighbor 4× reviews (pixel equality checked by
+the script). Both have **70 unique colors**, constrained to one shared color
+system. The source-derived high-frequency softness was simplified at the
+native grid; deliberate short cluster strokes were then authored for leaf
+material, bark and paving. Secluded Shrubs additionally has one-pixel
+squirrel face/paw accents and subtle singed-ground flecks. Script:
+[`refine_native_grid_v03.py`](refine_native_grid_v03.py). Its exact working
+inputs, also retained here, are
+`park_edge_shared_palette_working_v03_314x206.png` and
+`secluded_shrubs_shared_palette_working_v03_314x206.png`.
+
+| v03 native file | SHA-256 | Colors |
+| --- | --- | --- |
+| `park_edge_native_grid_review_v03_314x206.png` | `f32eb82139a90c080c58a17ed121e1576def7474f09589432f5ffabf72c99956` | 70 |
+| `secluded_shrubs_native_grid_review_v03_314x206.png` | `c48dbc88fb22ef1af5383a94a955821b8f381beaee87c40192c7f2bf75cf8ce4` | 70 |
+
+**Craftsmanship status:** native pixel details, controlled palette and exact
+size/scale check pass. Approved v02 composition and required narrative cues
+remain intact. Because both v03 working layers still originate in resized
+AI concepts, the **independent Chapter 2 native-authoring gate remains open**.
+In particular, a palette-limited source image plus targeted material drawing
+is an intermediate craft candidate, not a substitute for tracing/rebuilding
+all scene structure at native pixel resolution. A further authoring pass is
+required before final art selection or game registration.
+
+## Original v02 concept — retained provenance
 
 | Park Edge | Secluded Shrubs |
 | --- | --- |
@@ -53,11 +87,11 @@ or the exposed cable/squirrel cues.
 
 ## Next production and safety boundary
 
-Create separate, deliberately composed/refined native-grid versions of both
-images under this review folder with exact 4× views, source/provenance and a
-side-by-side quality comparison against the selected Chapter 2 examples.
-Do not treat palette reduction or a downscale as final authorship. Keep these
-source concepts as history, not replacements. Do not change story JSON,
+Finish independent native-form reconstruction of each v03 candidate after
+the targeted native material-detail pass; compare with actual selected
+Chapter 2 images at both 1× and 4×, and only then seek creative selection.
+Do not treat palette reduction or a downscale as final authorship. Keep the
+v02 source concepts as history, not replacements. Do not change story JSON,
 `artwork.draft.json`, `assets/selected`, register art, merge, mark integrated,
 change asset paths or touch the private game before further approval.
 
