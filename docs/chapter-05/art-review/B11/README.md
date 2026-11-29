@@ -1,6 +1,6 @@
 # Out of Order / Chapter 5 / B11 — fence and foam fatality aftermath vignettes
 
-**Status: new visual candidates awaiting Nate's review, not yet approved.**
+**Status: Nate approved both active B11 death-vignette visual designs on 2026-11-29** ("yes, continue"), including the green-fence/chestnut-shoe v03 correction and unchanged foam v01.
 Prepared against Chapter 5 narrative branch
 `story/ch5-later-section-assembly-20261127` (`c8c4e0f`), after Nate approved
 all three B10 main scenes on 2026-11-29. This branch is a **draft art-review
@@ -63,5 +63,4 @@ respectively. Titles, status copy and other UI are **not burned into the art**.
 - Approved earlier chapters, B08–B10 artwork, and story/game files are left
   unchanged; this branch contains B11 art review files only.
 
-**Next:** Obtain Nate's visual approval or revision notes. Do not merge,
-canonicalize or integrate from the review branch without a further instruction.
+**Next:** Preserve the owner-approved B11 design bytes and proceed to the next distinct Chapter 5 asset batch. Do not merge, canonicalize or integrate from the review branch without a further instruction.
