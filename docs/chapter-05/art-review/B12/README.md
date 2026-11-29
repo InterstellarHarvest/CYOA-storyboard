@@ -1,10 +1,11 @@
 # Out of Order / Chapter 5 / B12 — Park Representative layered portrait kit
 
-**Status: two new portrait-layer design candidates awaiting Nate's visual
-approval.** Chapter 5 narrative source is
+**Status: Nate approved the B12 portrait design in conversation on 2026-11-29
+by saying to continue to the next batch.** Chapter 5 narrative source is
 `story/ch5-later-section-assembly-20261127` (`c8c4e0f`). This is a draft
 review branch only: no canonical art selection, registration, merge, public
-deployment or game integration.
+deployment or game integration. Approval covers the visual design only; the
+two portrait layers remain review assets rather than selected production art.
 
 ## Review first
 
