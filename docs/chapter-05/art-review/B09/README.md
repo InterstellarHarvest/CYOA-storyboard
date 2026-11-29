@@ -1,7 +1,10 @@
 # Out of Order / Chapter 5 / B09 — return cabinet, park junction, gate death
 
-**Status: B09 v02 revised visual review candidates — NOT YET OWNER APPROVED.** These are
-new studies, prepared against the Chapter 5 narrative branch
+**Status: Nate approved all three B09 v02 visual designs on 2026-11-29**
+("all good. lets continue"), following the targeted pavement/foliage and
+clothing-color revisions. These are source-derived design approvals, not a
+native-grid hand-authoring or canonical-selection sign-off. They were prepared
+against the Chapter 5 narrative branch
 `story/ch5-later-section-assembly-20261127` (`c8c4e0f`). They have not been
 selected in the canonical art registry, merged, published, or integrated into
 the game. Do not interpret the approved status of B08 as approval of B09.
@@ -56,5 +59,6 @@ Separate foreground portraits use **564×278 RGBA with 0/255 alpha**;
 Focus A is **565×451**. Deaths stay aftermath **vignettes**, not full-room
 duplicates. Compare each future type to its own selected/approved precedents.
 
-**Next action:** Nate's review/approval or requested changes. Do not canonically
-select, merge, or integrate these assets on the strength of this sheet.
+**Next action:** preserve the approved v02 design bytes and proceed to B10.
+Do not canonically select, merge, or integrate these assets on the strength of
+this approval alone.
