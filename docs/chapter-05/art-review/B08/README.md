@@ -6,6 +6,24 @@ not selected in the canonical registry, merged, published, or integrated into th
 private game. Prepared against Chapter 5 narrative branch
 `story/ch5-later-section-assembly-20261127` at `c8c4e0f`.
 
+**Color follow-up (2026-11-29):** Nate noticed color loss in the approved burnt-bin
+death. The previously approved `nothing_to_hide_vignette_design_v01_314x206.png`
+is **unaltered**. The new `nothing_to_hide_vignette_design_v03_314x206.png`
+is a proposed correction **awaiting separate visual approval**, not a replacement
+approval. The v02 reduction is preserved as an intermediate test.
+
+### B08 death color review — actual gameplay display scale
+
+1. [Approved v01 versus proposed v03 at both native 314×206 and exact **in-game 2× / 628×412**](nothing_to_hide_v01_vs_v03_native_and_gameplay_2x.png).
+2. [Proposed v03 at native 1× and exact 4× detail inspection](nothing_to_hide_vignette_v03_1x_4x_review.png).
+
+ImageGen color-edited the original source composition to give the bin a clearer
+green finish, the shoes warm chestnut leather, and the ash a neutral gray. The
+source-derived v03 native reduction retains four leather colors and two neutral
+ash colors, alongside 26 undithered environmental colors, preventing the small
+shoes and ash from collapsing into olive/gray. It remains **32 colors, opaque
+RGB, 314×206**, with byte-exact nearest-neighbor 2× and 4× copies.
+
 ## Review first
 
 1. [All three active B08 images at native 1× beside approved B07 and selected Chapter 2](b08_active_vignette_native_b07_ch2_comparison.png).
@@ -41,7 +59,9 @@ simple wall and paving. The rejected scenic death study is historical only.
 ## Technical/provenance gate
 
 - Active images are **314×206 opaque RGB**, exactly **32 colors** each.
-- Their display previews are **1256×824 exact 4× nearest-neighbor** with byte-exact pixel replication.
+- Their review enlargement previews are **1256×824 exact 4× nearest-neighbor**
+  with byte-exact pixel replication. Fatality images actually display **at 2×
+  (628×412)** inside the 1360×640 death popup; 4× is for art inspection only.
 - Source compositions and the death-vignette correction were generated with ImageGen.
   `prepare_review.py` point-samples and quantizes them without dithering. This is
   **source-derived** game-grid work, not independently hand-authored native-pixel
