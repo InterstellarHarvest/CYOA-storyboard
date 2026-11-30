@@ -1,7 +1,7 @@
 # Out of Order / Chapter 5 / B24 — five inventory item pairs
 
-**Status: all five V01 pairs prepared together for Nate's single review pass;
-none approved yet.** This batch follows Nate's instruction to generate every
+**Status: Nate approved all five V01 slot/inspection pairs on 2026-11-29
+(“ok, all good”).** This batch followed Nate's instruction to generate every
 Chapter 5 inventory item before asking for feedback. The B23 OFF TARGET
 fatality is separately approved and remains on its own unmerged draft PR.
 
@@ -38,12 +38,12 @@ fatality is separately approved and remains on its own unmerged draft PR.
   combined proof from the ten preserved source images. It refuses to overwrite
   existing files with different content. These are **source-derived image
   studies**, not a claim of hand-authored pixel-level masters.
-- This batch is deliberately presented all at once, so Nate can give one
-  consolidated set of corrections. Do not ask for individual approvals.
+- Nate reviewed all five together and accepted them without changes; the
+  individually archived V01 images are the approved review versions.
 
 ## Integration boundary
 
-**Draft review only, unapproved, unmerged.** No scene, fatality or portrait art
+**Artwork approved; PR remains draft and unmerged.** No scene, fatality or portrait art
 was changed. Do not alter `story/artwork.draft.json`, any selected-asset
 registry, the published storyboard, or the private game until owner review
 and a separate integration instruction.
