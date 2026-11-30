@@ -19,7 +19,7 @@ SLUGS = (
     "squeaky_clean", "read_only", "clear_the_deck",
     "bycatch", "under_cover", "padded_for_your_protection",
 )
-REVISIONS = {"clear_the_deck": 2, "bycatch": 2}
+REVISIONS = {"clear_the_deck": 4, "bycatch": 4}
 LABELS = (
     "SQUEAKY CLEAN", "READ ONLY", "CLEAR THE DECK",
     "BYCATCH", "UNDER COVER", "PADDED FOR YOUR PROTECTION",
@@ -100,7 +100,7 @@ def main():
         x, y = 24 + col * 344, 118 + row * 268
         d.text((x, y - 27), label, font=regular, fill=MINT)
         native_sheet.paste(native, (x, y))
-    save_checked(native_sheet, HERE / "b25_all_six_fatalities_true_native_review_v02.png")
+    save_checked(native_sheet, HERE / "b25_all_six_fatalities_true_native_review_v04.png")
 
     gameplay = Image.new("RGB", (1964, 1110), BG)
     d = ImageDraw.Draw(gameplay)
@@ -111,7 +111,7 @@ def main():
         x, y = 24 + col * 646, 113 + row * 503
         d.text((x, y - 27), label, font=regular, fill=MINT)
         gameplay.paste(double, (x, y))
-    save_checked(gameplay, HERE / "b25_all_six_actual_gameplay_2x_review_v02.png")
+    save_checked(gameplay, HERE / "b25_all_six_actual_gameplay_2x_review_v04.png")
 
     approved = [
         ("B08 / BIN", native_reference(args.b08_dir / "nothing_to_hide_vignette_design_v03_314x206.png")),
@@ -128,7 +128,7 @@ def main():
         x, y = 25 + col * 340, 124 + row * 278
         d.text((x, y - 27), label, font=regular, fill=MINT)
         comparison.paste(pic, (x, y))
-    save_checked(comparison, HERE / "b25_vs_approved_ch5_deaths_true_native_review_v02.png")
+    save_checked(comparison, HERE / "b25_vs_approved_ch5_deaths_true_native_review_v04.png")
     for slug, native in zip(SLUGS, natives):
         assert native.mode == "RGB" and native.size == NATIVE
         print(f"PASS {slug}: RGB {NATIVE[0]}x{NATIVE[1]}, "
