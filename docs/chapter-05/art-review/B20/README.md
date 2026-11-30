@@ -1,6 +1,8 @@
 # Out of Order / Chapter 5 / B20 — incident reception and Quiet Garden
 
-**Status: B20 V01 scene designs for Nate's visual review; not yet approved.**
+**Status: B20 V01 incident reception and Quiet Garden designs approved by Nate
+on 2026-11-29.** Approval covers the two pictured designs, not registration,
+merge or publication.
 The B19 intrusion underside V01 and cordon lawn V04 designs were approved on
 2026-11-29. That review remains on its own unmerged draft PR; B20 is independent.
 
@@ -42,8 +44,8 @@ readable interactions do not repeat B18–B19.
 
 ## Integration boundary
 
-Nate's standing upload approval covers **review branches**. B20 has not yet
-received visual approval. Keep the PR **draft and unmerged**; do not select
+Nate's standing upload approval covers **review branches** and the B20 V01
+designs have received visual approval. Keep the PR **draft and unmerged**; do not select
 or register new art in `story/artwork.draft.json`, publish it, or change the
 private game. All approved Chapter 5 scenes stay untouched. Fatality scenes
 remain distinct aftermath vignettes at their normal/native display size;
