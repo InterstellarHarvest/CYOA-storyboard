@@ -1,8 +1,8 @@
 # Out of Order / Chapter 5 / B18 — movement and intrusion demonstrations
 
-**Status: new review candidates; awaiting Nate's visual approval.**
-This batch follows Nate's approval of the B17 V02 gate art on 2026-11-29.
-Neither B18 scene has been approved or registered as active game art.
+**Status: Nate visually approved the B18 walkway V02 and intrusion yard V01 on 2026-11-29.**
+This batch follows Nate's approval of the B17 V02 gate art on that date.
+B18 remains review-branch art only; neither scene is registered as active game art.
 
 ## Review in native resolution first
 
