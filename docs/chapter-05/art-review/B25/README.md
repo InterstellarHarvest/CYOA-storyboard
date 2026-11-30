@@ -1,6 +1,6 @@
 # Out of Order / Chapter 5 / B25 — six missing fatality vignettes
 
-**Status: six unselected design candidates for Nate's visual approval.** No narrative rewrite, asset selection, merge, Chapter 5 registry edit, or private-game integration. All art is based on the owner-reviewed Chapter 5 handoff (`docs/chapter-05/CH5_FULL_ASSEMBLY_AND_ARTWORK_HANDOFF_71.md`, story commit `c8c4e0f`) and the approved B08/B11/B23 close-cropped death vignettes. B24's five inventory item pairs have already been separately approved; they are not part of this batch.
+**Status: Nate approved all six active B25 fatality vignette candidates on 2026-11-30 (lake pair V04; four others V01). VISUAL APPROVAL ONLY; not selected or integrated.** No narrative rewrite, asset selection, merge, Chapter 5 registry edit, or private-game integration. All art is based on the owner-reviewed Chapter 5 handoff (`docs/chapter-05/CH5_FULL_ASSEMBLY_AND_ARTWORK_HANDOFF_71.md`, story commit `c8c4e0f`) and the approved B08/B11/B23 close-cropped death vignettes. B24's five inventory item pairs have already been separately approved; they are not part of this batch.
 
 ## Review in this order
 
@@ -34,3 +34,7 @@ Run `prepare_review.py` with absolute paths to `--b08-dir`, `--b11-dir`, `--b23-
 - Image source files, active native files, zooms and contact sheets are kept in this B25 review directory. All v01–v03 lake revisions are preserved, not overwritten.
 
 The branch is a **draft review package only**, based directly on Chapter 5's story baseline, not B24 or another art branch. Approval of a preview does not by itself select an asset or authorize merging/integrating it.
+
+## Owner approval record — 2026-11-30
+
+Nate reviewed the corrected B25 V04 native/gameplay sheets and replied **“all good, contoinue”**. This approves the two revised lake death vignettes at **V04** and retains approval of the four unchanged **V01** candidates. Earlier lake V01–V03 revisions remain historical and are **not** the selected visual versions. Keep the review PR draft and unmerged. This approval is for visual design and does not authorize runtime art registry updates, story changes, private-game integration, or production-master claims.
