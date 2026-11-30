@@ -94,7 +94,11 @@ for(const record of productionRecords.filter(r=>r.status==='generated')){
   assert.equal(record.assetPath,null,'unselected candidate has no production path');
   assert.match(record.notes,/CANDIDATE GENERATED .*commit [0-9a-f]{40}; path review\/chapter-02-batch\d+-[^;]+; SHA-256 [0-9a-f]{64}\./,'generated candidate has full source provenance');
 }
-assert.equal(productionRecords.filter(r=>r.status==='reused').length,9,'approved reused records unchanged: the 5 earlier ones plus the 4 docs/137 C3 Chapter 4 reuse scene keys (game issue #27)');
+// Chapter 5 B30 intentionally aliases seventeen already-approved park scenes.
+// Keep the original nine reused records intact while admitting those aliases;
+// check-canon and the B31/B32 art audits pin their exact selected sources.
+assert.equal(productionRecords.filter(r=>r.status==='reused').length,9+17,'nine pre-Chapter 5 reuses plus seventeen intentional Chapter 5 scene aliases');
+assert.equal(Object.entries(artwork.scenes).filter(([id,r])=>id.startsWith('security_park/')&&r.status==='reused').length,17,'Chapter 5 has exactly seventeen intentional scene aliases');
 assert.deepEqual(['wedding_entry','refreshment_table','bridal_corridor','freight_lift'].map(k=>artwork.scenes['grand_bellevue/'+k]?.status),['reused','reused','reused','reused'],'Chapter 4 C3 reuse keys are registered reused');
 assert.equal(artwork.deathScreens['house_of_tomorrow/rest_assured_voluntary'],undefined,'one shared Rest Assured death record (owner ruling docs/104), no per-cause duplicate');
 assert.ok(['approved','integrated'].includes(artwork.deathScreens['house_of_tomorrow/rest_assured']?.status),'owner-approved Rest Assured death screen is selected, never pending');
@@ -117,10 +121,11 @@ assert.ok(artwork.deathScreens['pavilion/a_model_citizen']?.prompt,'death screen
 // death-art records stay exactly nine, and no other Chapter 4 death record may appear.
 const ch4DeathScreens=['final_occupancy','pressed_and_steamed','folded_for_convenience','made_to_measure'].map(x=>'grand_bellevue/'+x);
 assert.equal(Object.keys(artwork.deathScreens).filter(k=>!k.startsWith('grand_bellevue/')&&!k.startsWith('security_park/')).length,9,'nine pre-Chapter 4 fatal terminals and nine death-art source records');
-// Chapter 5 review candidate: exactly its twelve fatal presentations as unproduced death-art demands (audit 69).
+// Chapter 5 B27 selected the twelve fatality vignettes; the final B32 audit
+// retains their exact approved native PNGs, pending game integration.
 {const ch5Deaths=Object.entries(artwork.deathScreens).filter(([k])=>k.startsWith('security_park/'));
- assert.equal(ch5Deaths.length,12,'Chapter 5 registers exactly twelve death-art demands');
- assert.ok(ch5Deaths.every(([,r])=>r.status==='not-started'&&r.assetPath==null&&r.dimensions==='314x206'),'Chapter 5 death art is unproduced demand only');}
+ assert.equal(ch5Deaths.length,12,'Chapter 5 registers exactly twelve selected fatality vignettes');
+ assert.ok(ch5Deaths.every(([,r])=>r.status==='approved'&&r.assetPath==null&&r.dimensions==='314x206'),'Chapter 5 death art is approved at native 314x206, with no game paths yet');}
 assert.deepEqual(Object.keys(artwork.deathScreens).filter(k=>k.startsWith('grand_bellevue/')).sort(),[...ch4DeathScreens].sort(),'Chapter 4 death art is exactly the four owner-approved fatal aftermaths');
 assert.ok(['approved','integrated'].includes(artwork.deathScreens['house_of_tomorrow/rest_assured'].status),'selected Rest Assured picture is already approved (integrated once the game reports it)');
 assert.equal(artwork.deathScreens['house_of_tomorrow/rest_assured'].selectedSource.sha256,
