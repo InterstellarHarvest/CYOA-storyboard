@@ -3,7 +3,7 @@
 
 The base palette is sampled from approved B03/B07/B09 native artwork. Active
 V02+ designs preserve B10-approved red swatches for the lever and mats.
-The active apron V04 also uses one B03/B07/B09-approved olive cloth swatch.
+The active apron V06 also uses one B03/B07/B09-approved olive cloth swatch.
 The first V01 proof retains the accidental red loss for clear review history.
 Neither the game registry nor prior approved pixels are modified.
 """
@@ -180,7 +180,8 @@ def main():
         ("evacuation_apron", "EVACUATION SPRING BENCH", "v02", False),
         ("evacuation_apron", "EVACUATION SPRING BENCH", "v03", False),
         ("evacuation_apron", "EVACUATION SPRING BENCH", "v04", False),
-        ("evacuation_apron", "EVACUATION SPRING BENCH", "v05", True),
+        ("evacuation_apron", "EVACUATION SPRING BENCH", "v05", False),
+        ("evacuation_apron", "EVACUATION SPRING BENCH", "v06", True),
         ("service_road_landing", "SERVICE ROAD LANDING", "v01", False),
         ("service_road_landing", "SERVICE ROAD LANDING", "v02", True),
     ):
@@ -191,9 +192,9 @@ def main():
         if version != "v01":
             design, reds = preserve_approved_red(native_source, design, stem)
         olive = 0
-        if stem == "evacuation_apron" and version in ("v04", "v05"):
+        if stem == "evacuation_apron" and version in ("v04", "v05", "v06"):
             design, olive = preserve_approved_seat_olive(
-                native_source, design, remove_warm_flecks=version == "v05")
+                native_source, design, remove_warm_flecks=version in ("v05", "v06"))
         design, n1 = clean_near_tone_islands(design, 10)
         design, n2 = clean_near_tone_islands(design, 18)
         swatches = {rgb for _n, rgb in design.getcolors(1000000) or []}
@@ -231,7 +232,22 @@ def main():
         x = 26 + i*340
         draw.text((x, 77), label, font=small_font, fill=MINT)
         comparison.paste(art, (x, 108))
-    save_new(comparison, HERE / "b22_v05_vs_approved_ch5_true_native.png")
+    save_new(comparison, HERE / "b22_v06_vs_approved_ch5_true_native.png")
+
+    # The small lever plate is the only requested V06 change. This focused
+    # view is a nearest-neighbor enlargement of the actual native-grid pixels,
+    # not a sharpened or redrawn review picture.
+    plate = Image.new("RGB", (1170, 525), BG)
+    plate_draw = ImageDraw.Draw(plate)
+    plate_draw.text((24, 18), "B22 / LEVER PLATE / NATIVE CROP AT NEAREST 8X",
+                    font=large_font, fill=INK)
+    for i, version in enumerate(("v05", "v06")):
+        native = load_native(HERE / f"evacuation_apron_design_{version}_314x206.png")
+        crop = native.crop((181, 124, 249, 174)).resize((544, 400), Image.Resampling.NEAREST)
+        x = 24 + 580*i
+        plate_draw.text((x, 79), f"{version.upper()} / TRUE NATIVE PIXELS", font=small_font, fill=MINT)
+        plate.paste(crop, (x, 109))
+    save_new(plate, HERE / "b22_lever_plate_v05_vs_v06_native_crop_8x.png")
 
     accents = Image.new("RGB", (1740, 335), BG)
     draw = ImageDraw.Draw(accents)
