@@ -1,15 +1,15 @@
 # Chapter 5 — B16 refreshments-side restroom + dispatch yard (review only)
 
-**Status: B16 lower-texture revisions proposed — awaiting Nate's visual approval.**
+**Status: Nate approved B16 restroom V06 and dispatch V04 on 2026-11-29** ("ok, these are good to go"). This is a visual design approval, not native-grid hand-authorship or canonical selection.
 Nate rejected the earlier surface density as "far too detailed and dithered
 again". Earlier V01–V03 restroom and V01 dispatch remain as historical
-unapproved comparisons; **V06 restroom and V04 dispatch** are the active
-correction candidates, not approved art.
+unapproved comparisons; **V06 restroom and V04 dispatch** are the newly
+approved designs.
 Earlier B14 and B15 scenes are visually approved on their independent draft
 PRs. This batch modifies no narrative, production art registry, selected art,
 private game code, or earlier-approved files. No merging or integration.
 
-## Proposed B16 main scenes
+## Approved B16 main scene designs
 
 | Story scene | Native artwork | Native + exact 4× review sheet |
 | --- | --- | --- |
@@ -81,7 +81,7 @@ not an invented park exit or transport option.
 ## Approval boundary
 
 Nate's standing permission allows uploads to isolated art-review branches
-and draft pull requests. B16 is **not yet selected**, and this staging does
+and draft pull requests. B16 is **visually approved but not yet selected**, and this staging does
 not authorize merging, promoting `story/artwork.draft.json` statuses,
 integrating into `InterstellarHarvest/out-of-order`, or publishing. Death
 screens remain separate vignettes; independently authored NPC portrait
