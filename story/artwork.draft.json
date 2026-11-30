@@ -1523,10 +1523,14 @@
           "status": "approved",
           "dimensions": "314x206",
           "layer": "replace",
-          "selection": null,
+          "selection": {
+            "at": [
+              "chapter-05:ch5_boathouse_collapse_aftermath"
+            ]
+          },
           "assetPath": null,
           "suggestedFilename": "art/scenes/security_park/boathouse_restroom/states/collapse_aftermath.png",
-          "notes": "Owner-approved B07 aftermath V02: damaged partition, stored boat bow across the empty opening, splintered floorboards and lake below. This is an opaque scene replacement AFTER the collapse, never a death-screen image or the intact first-arrival view. B30 selection is preview-only; no runtime state trigger until separate presentation-timing review."
+          "notes": "Owner-approved B07 aftermath V02: damaged partition, stored boat bow across the empty opening, splintered floorboards and lake below. B31 storyboard timing: show the opaque replacement only on chapter-05:ch5_boathouse_collapse_aftermath after the impact; intact scene remains on ch5_boathouse_far_landing and ch5_boathouse_toilet_collapse. This is not a death vignette. Preview-only selected artwork; runtime assetPath stays null until separately verified game integration."
         }
       ]
     },
