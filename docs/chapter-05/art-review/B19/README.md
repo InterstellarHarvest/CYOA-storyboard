@@ -1,6 +1,6 @@
 # Out of Order / Chapter 5 / B19 — below the test yard and the cordon lawn
 
-**Status: B19 design candidates for Nate's review; not yet approved.**
+**Status: Nate visually approved B19 intrusion underside V01 and cordon lawn V04 on 2026-11-29.**
 B18 walkway V02 and intrusion-yard V01 were visually approved on 2026-11-29
 and remain on their own unmerged draft PR. This branch is independent.
 
@@ -49,8 +49,9 @@ Neither background depicts the protagonist or an invented NPC.
 
 ## Integration boundary
 
-Standing approval covers uploading **art-review branches** only. B19 has not
-received owner visual approval. Do not merge this PR, select, register in
+Standing approval covers uploading **art-review branches** only. B19 has
+visual design approval but no integration authorization. Do not merge this PR,
+select or register in
 `story/artwork.draft.json`, publish, or modify the private game. Fatality
 screens remain independent aftermath vignettes at their native presentation
 size, not 4× art; portrait conversation backdrops remain more detailed
