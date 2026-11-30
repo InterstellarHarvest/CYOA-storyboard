@@ -1,6 +1,6 @@
 # B29 — three held scenes, restrained color correction (REVIEW ONLY)
 
-**Status:** Nate commented that scenes 05–07 on the B28 sheet seemed a little dull. This isolated B29 branch proposes a **small shared palette lift** for exactly those three previously approved scene designs. No selection, registration, game integration, story edit or merge is authorized by these review assets.
+**Status: B29 V01 COLOR APPROVED by Nate on 2026-11-30** (reply: “better continue”). Nate first noted that B28 scenes 05–07 seemed a little dull; the subsequent native V01 correction was shown at 1× and exact 4× and approved. This approval covers the three color-only native revisions, **not** a game merge or runtime integration.
 
 ## Proof sheets
 
@@ -34,7 +34,7 @@ All three originals draw from the *same* 24-tone native palette (dispatch gate u
 - **PASS:** 24 distinct original colors mapped one-to-one to 24 distinct revised colors, with maximum component shift 14.
 - **PASS:** all native pixel positions and 1× edge shapes retained; 4× proofs use nearest-neighbor only.
 - **PASS:** the B27 storyboard registry remains unchanged; no existing owner-approved file overwritten.
-- **Outstanding:** Nate's visual choice of this B29 V01 palette before any replacement of the B28 held references or the B27 selection records. The separate Chapter 2/native-authorship production gate still applies.
+- **Owner color approval recorded:** V01 is the active B29 choice for subsequent selection proposals. Selection/runtime mapping and the separate Chapter 2/native-authorship production gate remain distinct actions.
 
 This branch does **not** imply the six distinct scene display choices from B28 have been authorized, nor does it make the boathouse aftermath a fatality vignette. See [B28 draft PR #79](https://github.com/InterstellarHarvest/CYOA-storyboard/pull/79) and [B27 selection draft PR #78](https://github.com/InterstellarHarvest/CYOA-storyboard/pull/78).
 
