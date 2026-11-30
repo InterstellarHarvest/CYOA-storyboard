@@ -1514,7 +1514,21 @@
       "assetPath": null,
       "suggestedFilename": "art/scenes/security_park/boathouse_restroom.png",
       "prompt": "Pixel art background authored directly at EXACT 314×206 logical pixels, opaque RGB, with an exact 4× nearest-neighbour 1256×824 review preview. Match the approved Chapter 2/Chapter 4 pixel craftsmanship: clean connected clusters, restrained palette, no noisy dithering, blurred gradients, faux tiny text, UI frame or baked dialogue. Outdoor municipal park turned 1960s security exposition (Brazil-like bureaucratic futurism, not steampunk). Readable 1–3 word signage only. Protagonist, if shown, is an ordinary clothed office worker with the face concealed. No delivery truck, band, patrol balloon, footbridge, lakeside workers, second boat or indoor surveillance pavilion. SCENE: Over-water boathouse cubicle seen from the main building's solid landing: thin timber floorboards over beams, toilet bolted to them, partition shared with final storage berth. Same doorway after collapse: stored boat's pointed bow through broken partition, torn floorboards, hole over lake water where toilet stood, final bubble; no protagonist face, no nudity. Read every source node in story/chapters/chapter-05.draft.json before composing; state differences are scene states of this master, not new scenes.",
-      "notes": "CH5 ARTWORK DEMAND — not generated, not selected, not production-approved (docs/chapter-05/CH5_FULL_ASSEMBLY_AND_ARTWORK_HANDOFF_71.md). Source nodes: ch5_boathouse_far_landing, ch5_boathouse_toilet_collapse."
+      "notes": "CH5 ARTWORK DEMAND — not generated, not selected, not production-approved (docs/chapter-05/CH5_FULL_ASSEMBLY_AND_ARTWORK_HANDOFF_71.md). Source nodes: ch5_boathouse_far_landing, ch5_boathouse_toilet_collapse.",
+      "states": [
+        {
+          "id": "collapse_aftermath",
+          "title": "OVER-WATER RESTROOM — AFTER THE STORED BOAT STRIKES",
+          "kind": "scene-state",
+          "status": "approved",
+          "dimensions": "314x206",
+          "layer": "replace",
+          "selection": null,
+          "assetPath": null,
+          "suggestedFilename": "art/scenes/security_park/boathouse_restroom/states/collapse_aftermath.png",
+          "notes": "Owner-approved B07 aftermath V02: damaged partition, stored boat bow across the empty opening, splintered floorboards and lake below. This is an opaque scene replacement AFTER the collapse, never a death-screen image or the intact first-arrival view. B30 selection is preview-only; no runtime state trigger until separate presentation-timing review."
+        }
+      ]
     },
     "security_park/boathouse_storage": {
       "title": "BOATHOUSE STORAGE",
@@ -1579,7 +1593,7 @@
     "security_park/canal_towpath": {
       "title": "CANAL TOWPATH",
       "kind": "scene",
-      "status": "reused",
+      "status": "approved",
       "dimensions": "314x206",
       "assetPath": null,
       "suggestedFilename": "art/scenes/security_park/canal_towpath.png",
@@ -1629,7 +1643,7 @@
     "security_park/dispatch_gate": {
       "title": "DISPATCH GATE",
       "kind": "scene",
-      "status": "reused",
+      "status": "approved",
       "dimensions": "314x206",
       "assetPath": null,
       "suggestedFilename": "art/scenes/security_park/dispatch_gate.png",
@@ -1769,7 +1783,7 @@
     "security_park/intrusion_underside": {
       "title": "INTRUSION UNDERSIDE",
       "kind": "scene",
-      "status": "reused",
+      "status": "approved",
       "dimensions": "314x206",
       "assetPath": null,
       "suggestedFilename": "art/scenes/security_park/intrusion_underside.png",
@@ -1789,7 +1803,7 @@
     "security_park/keeper_hut": {
       "title": "KEEPER HUT",
       "kind": "scene",
-      "status": "reused",
+      "status": "approved",
       "dimensions": "314x206",
       "assetPath": null,
       "suggestedFilename": "art/scenes/security_park/keeper_hut.png",
@@ -1989,7 +2003,7 @@
     "security_park/runoff_channel_path": {
       "title": "RUNOFF CHANNEL PATH",
       "kind": "scene",
-      "status": "reused",
+      "status": "approved",
       "dimensions": "314x206",
       "assetPath": null,
       "suggestedFilename": "art/scenes/security_park/runoff_channel_path.png",
@@ -2019,7 +2033,7 @@
     "security_park/service_gate": {
       "title": "SERVICE GATE",
       "kind": "scene",
-      "status": "reused",
+      "status": "approved",
       "dimensions": "314x206",
       "assetPath": null,
       "suggestedFilename": "art/scenes/security_park/service_gate.png",
