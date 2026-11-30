@@ -5,7 +5,7 @@
  "development": {
   "status": "full-chapter-assembly-review-candidate",
   "notForGameplay": true,
-  "reviewCheckpoint": "2026-11-28: complete Chapter 5 assembled from the approved records 01-69 (audit 69 is the coverage index) for Nate's assembled-story review in draft PR #48. Artwork is unproduced demand only; no game integration, merge or Pages publication.",
+  "reviewCheckpoint": "2026-11-28: complete Chapter 5 assembled from the approved records 01-69 (audit 69 is the coverage index) for Nate's assembled-story review in draft PR #48. 2026-11-30: B27/B30 stage 83 approved artwork records as review previews; B31 splits the boathouse impact/aftermath presentation without changing approved words or outcomes. Native-grid production-craft approval, final chapter title and gameplay integration remain separate; no merge or Pages publication.",
   "titleStatus": "Provisional display label. A Little Privacy remains a working title only; no final chapter title is approved.",
   "authority": [
    "docs/chapter-05/WHOLE_NARRATIVE_COVERAGE_AND_EXIT_AUDIT_69.md",
@@ -4182,6 +4182,22 @@
   "ch5_boathouse_toilet_collapse": {
    "mode": "narrative",
    "scene": "security_park/boathouse_restroom",
+   "text": [
+    "A motor starts in the storage bay immediately beside the cubicle.\n\nA cradle hauls one of the stored boats back into its berth.\n\nIt passes its painted stopping mark.\n\nThe pointed bow punches through the thin partition.\n\nIt strikes the cistern and shoves the toilet sideways.\n\nThe mounting bolts hold.\n\nThe floorboards don't."
+   ],
+   "choices": [
+    {
+     "id": "continue",
+     "kind": "continue",
+     "text": "CONTINUE",
+     "to": "ch5_boathouse_collapse_aftermath"
+    }
+   ],
+   "notes": "Review 42 (approved 43). Stored boat's cradle overshoots its mark (not the player's security boat), bow through partition shoves bolted toilet sideways, wet floorboards tear free around the bolts, fixture drops into the lake. Interrupts before undressing/relief; no extra roll, injury, forced fall, inventory loss or drenched state. Manual ratchet held the aisle only. No intact replacement toilet, no repair quest. B31 presentation split: this card keeps the intact background through the boat's strike; the aftermath is revealed on the next CONTINUE without changing the approved text."
+  },
+  "ch5_boathouse_collapse_aftermath": {
+   "mode": "narrative",
+   "scene": "security_park/boathouse_restroom",
    "effects": {
     "set": {
      "ch5_boathouse_toilet_destroyed": true,
@@ -4189,7 +4205,7 @@
     }
    },
    "text": [
-    "A motor starts in the storage bay immediately beside the cubicle.\n\nA cradle hauls one of the stored boats back into its berth.\n\nIt passes its painted stopping mark.\n\nThe pointed bow punches through the thin partition.\n\nIt strikes the cistern and shoves the toilet sideways.\n\nThe mounting bolts hold.\n\nThe floorboards don't.\n\nWood splinters around the bolts. A section of floor tears loose beneath the toilet.\n\nThe whole fixture drops through the opening.\n\nThere is a tremendous splash directly below you.\n\nThe cradle stops with the boat's bow protruding through the broken wall.\n\nYou look down from the doorway.\n\nLake water moves beneath the hole where the toilet stood.\n\nA final bubble rises.",
+    "Wood splinters around the bolts. A section of floor tears loose beneath the toilet.\n\nThe whole fixture drops through the opening.\n\nThere is a tremendous splash directly below you.\n\nThe cradle stops with the boat's bow protruding through the broken wall.\n\nYou look down from the doorway.\n\nLake water moves beneath the hole where the toilet stood.\n\nA final bubble rises.",
     {
      "say": "ALL PROPERTY SECURED.",
      "who": "park_recording"
@@ -4204,7 +4220,7 @@
      "to": "ch5_boathouse_rear_walk"
     }
    ],
-   "notes": "Review 42 (approved 43). Stored boat's cradle overshoots its mark (not the player's security boat), bow through partition shoves bolted toilet sideways, wet floorboards tear free around the bolts, fixture drops into the lake. Interrupts before undressing/relief; no extra roll, injury, forced fall, inventory loss or drenched state. Manual ratchet held the aisle only. No intact replacement toilet, no repair quest."
+   "notes": "B31 post-impact presentation of the same owner-approved Review 42/43 prose. This node enters only from ch5_boathouse_toilet_collapse, triggers the approved B07 opaque aftermath scene state, and commits the existing toilet-destroyed/rear-exit flags. A normal narrative aftermath, not a fatality or a new challenge."
   },
   "ch5_boathouse_rear_walk": {
    "mode": "narrative",
