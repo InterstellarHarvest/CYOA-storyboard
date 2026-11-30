@@ -1,6 +1,8 @@
 # Out of Order / Chapter 5 / B21 — boundary stair and canal towpath
 
-**Status: B21 candidates for Nate's visual review, not yet approved.** The
+**Status: B21 Boundary Walk V04 and Canal Towpath V01 designs visually approved
+by Nate on 2026-11-29.** Approval is for the pictured designs, not merge or
+integration. The
 B20 incident-reception V01 and Quiet Garden V01 designs were approved on
 2026-11-29 and remain in their own unmerged draft PR. B21 does not touch them.
 
@@ -48,7 +50,8 @@ narration, independent of what is readable at 314×206.
 ## Integration boundary
 
 Nate's standing authorization covers **upload to public art-review branches**,
-not integration. Keep this PR **draft and unmerged**; no selection or edits to
+and Nate has now approved B21 V04/V01 designs, but not integration. Keep this
+PR **draft and unmerged**; no selection or edits to
 `story/artwork.draft.json`, publication or private-game changes. No existing
 approved art has been modified. Fatalities remain separate native-size
 aftermath vignettes, not enlarged main backgrounds; the more detailed
