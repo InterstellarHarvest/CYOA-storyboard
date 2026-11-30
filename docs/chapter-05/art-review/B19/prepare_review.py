@@ -154,7 +154,8 @@ def main():
     for stem, label, version in (("intrusion_underside", "TEST-PLATFORM UNDERSIDE", "v01"),
                                  ("cordon_lawn", "AUTOMATED CORDON LAWN", "v01"),
                                  ("cordon_lawn", "AUTOMATED CORDON LAWN", "v02"),
-                                 ("cordon_lawn", "AUTOMATED CORDON LAWN", "v03")):
+                                 ("cordon_lawn", "AUTOMATED CORDON LAWN", "v03"),
+                                 ("cordon_lawn", "AUTOMATED CORDON LAWN", "v04")):
         source = Image.open(HERE / f"{stem}_source_{version}.png").convert("RGB")
         native_source = source.resize(SIZE, Image.Resampling.NEAREST)
         design = native_source.quantize(palette=palette, dither=Image.Dither.NONE).convert("RGB")
@@ -183,7 +184,7 @@ def main():
         proof.paste(zoom, (405, 134))
         save_new(proof, HERE / f"{stem}_{version}_native_and_4x_review.png")
         assert Image.open(HERE / f"{stem}_design_{version}_4x.png").convert("RGB").tobytes() == zoom.tobytes()
-        if stem == "cordon_lawn" and version != "v03":
+        if stem == "cordon_lawn" and version != "v04":
             rejected[version] = (label, design)
         else:
             reviewed.append((label, design))
@@ -197,13 +198,17 @@ def main():
           ("B18 / WALKWAY", b18_walkway), ("B09 / RETURN", b09), ("B03 / POND", b03)]),
         ("b19_active_vs_approved_ch5_true_native.png",
          "B19 / TWO NEW SCENES VS APPROVED CH5 / TRUE NATIVE 1X",
+         [reviewed[0], rejected["v03"], ("B18 / YARD", b18_yard),
+          ("B18 / WALKWAY", b18_walkway), ("B09 / RETURN", b09), ("B03 / POND", b03)]),
+        ("b19_v04_vs_approved_ch5_true_native.png",
+         "B19 / REEL DETAIL RESTORED VS APPROVED CH5 / NATIVE 1X",
          [*reviewed, ("B18 / YARD", b18_yard), ("B18 / WALKWAY", b18_walkway),
           ("B09 / RETURN", b09), ("B03 / POND", b03)]),
         ("b19_lawn_texture_correction_true_native.png",
          "B19 / CORDON LAWN TEXTURE EDITS VS APPROVED CH5 / NATIVE 1X",
          [("V01 / BUSY GROUND", rejected["v01"][1]),
           ("V02 / BLOB FOLIAGE", rejected["v02"][1]),
-          ("V03 / CURRENT", reviewed[1][1]),
+          ("V03 / CURRENT", rejected["v03"][1]),
           ("B18 / YARD", b18_yard), ("B09 / RETURN", b09), ("B03 / POND", b03)]),
     )
     for filename, title, cards in variants:
@@ -215,6 +220,19 @@ def main():
             draw.text((x, 77), label, font=small_font, fill=MINT)
             comparison.paste(art, (x, 108))
         save_new(comparison, HERE / filename)
+
+    reel_crop = (190, 84, 250, 136)
+    detail = Image.new("RGB", (1040, 530), BG)
+    d = ImageDraw.Draw(detail)
+    d.text((25, 20), "B19 / REEL DETAIL V03 VS V04 / TRUE NATIVE PIXELS AT 8X",
+           font=large_font, fill=INK)
+    for i, (label, art) in enumerate((("V03 / FLATTENED WINDING", rejected["v03"][1]),
+                                     ("V04 / RESTORED GROOVES + HUB", reviewed[1][1]))):
+        x = 25 + 510*i
+        d.text((x, 72), label, font=small_font, fill=MINT)
+        detail.paste(art.crop(reel_crop).resize((480, 416), Image.Resampling.NEAREST),
+                     (x, 105))
+    save_new(detail, HERE / "b19_reel_detail_v03_vs_v04_8x.png")
 
 
 if __name__ == "__main__":
