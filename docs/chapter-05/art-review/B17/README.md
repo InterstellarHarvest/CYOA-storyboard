@@ -1,8 +1,8 @@
 # Out of Order / Chapter 5 / B17 — two distinct exit gates
 
-**Status: V02 corrected artwork proposed; awaiting Nate's visual approval.**
+**Status: Nate approved the B17 dispatch-gate V02 and pedestrian service-gate V02 designs on 2026-11-29** ("Good. Keep going"). Visual design approval only, not canonical selection or native-grid hand-authorship.
 Nate approved the previous B16 restroom/dispatch and B10 service-depot
-designs on 2026-11-29. These **two new B17 scenes are not yet approved**.
+designs on 2026-11-29. These **two new B17 V02 scenes are now visually approved**.
 The first B17 V01 pilot was specifically challenged because the leaves and
 color did not look like previous approved Chapter 5 art. It remains as a
 rejected comparison, not a selected candidate. V02 changes foliage and color
@@ -48,7 +48,7 @@ one terminal narrative node, and no Chapter 6 setting is invented.
 ## Approval boundary
 
 Nate has granted standing permission for art-review branch and draft-PR
-uploads. Neither B17 image has visual sign-off yet. Do not merge, select,
+uploads. Both V02 B17 images have Nate's visual design sign-off. Do not merge, select,
 register in `story/artwork.draft.json`, publish, or integrate into the private
 game. Earlier approved B03/B07/B09/B10/B16 files stay untouched. Fatality
 screens are separate 314×206 *aftermath vignettes*, not 4× images; portrait
