@@ -1,6 +1,6 @@
 # Out of Order / Chapter 5 / B23 — OFF TARGET fatality aftermath
 
-**Status: V01 candidate for Nate's visual review; not yet approved.**
+**Status: Nate approved V01 on 2026-11-29 (“excellent”).**
 This is one distinct fatality vignette, not another normal location scene.
 The preceding B22 Evacuation Apron V07 and Service-Road Landing V02 remain
 on their separate draft review PR; their files are unchanged.
@@ -44,7 +44,7 @@ landing scene remains clean and supports safe arrival and walk-out paths.
 
 ## Integration boundary
 
-**Review-only.** Keep B23 draft, unapproved, and unmerged until Nate approves.
+**Review-only.** Keep B23 draft and unmerged despite the artwork approval.
 Do not touch `story/artwork.draft.json`, game artwork selection, the private
 game, published storyboard, prior approved review pixels, portraits, or main
 scene files. The B22 normal scene and this B23 fatality serve different
