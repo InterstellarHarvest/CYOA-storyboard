@@ -48,3 +48,7 @@ node tools/storyboard/qa-ch5-chapter.mjs
 ```
 
 The source native PNGs and prior B27 preview copies are not overwritten in their originating review branches; only the isolated B30 `assets/selected/pending-integration/` package changes.
+
+### Later Chapter 5 owner disposition (B32, 2026-11-30)
+
+The B30 review-era native-authoring hold above is superseded for the **same exact approved Chapter 5 bytes only** by the [B32 visual audit and disclosed source-method exception](../B32/README.md). B32 examines every selected unique native PNG against Chapter 2, keeps the 83 entries/66 sources immutable, and proposes no redrawing. It does **not** claim independently reconstructed pixels, change the global standard 129, authorize private-game integration or convert any previous draft PR to merged. B31 separately fixes the B07 aftermath display timing without changing the approved art.
