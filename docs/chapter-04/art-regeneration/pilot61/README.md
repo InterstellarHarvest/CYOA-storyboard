@@ -1,10 +1,12 @@
 # Pilot 61 — Restroom four-cable crane (unselected native-grid review)
 
-2026-11-30. This corrects **only** the hoisted-stall study at the upper-right
-of the conditional Restroom frame. Nate accepted the Pilot 06 muted empty
-layout and the Pilot 10 v08 contained/active/single-Eddie flood *working
-directions*, and agreed that the Pilot 10 crane needed a clearer four-cable
-read. **None of the five Restroom images has final native-grid art signoff.**
+2026-11-30. **Later owner decision: “All good. Keep going” approves v09 as the
+working review direction, not final native-grid artwork.** This corrects
+**only** the hoisted-stall study at the upper-right of the conditional
+Restroom frame. Nate accepted the Pilot 06 muted empty layout and the Pilot
+10 v08 contained/active/single-Eddie flood *working directions*, and agreed
+that the Pilot 10 crane needed a clearer four-cable read. **None of the five
+Restroom images has final native-grid art signoff.**
 
 ## Review artifacts
 
@@ -43,12 +45,11 @@ Overlay SHA-256: `d87d2925a187445155c8a4b0039fc2bdf8fbfb83e60f39bc22c2a8aaad6a0d
 
 ## Decision needed / limitations
 
-**Owner's next visual gate:** can the four cables, roof attachment, full
-suspended enclosure, and clearance from the permanently fixed toilet be read
-at 1× without visually overpowering the already approved muted room layout?
-This is a new **review option**, not presumed approval. The three other P10
-conditional directions are only provisionally held; actor anatomy, flood
-contact, and water-jet cleanup still need native-pixel finishing.
+**Working direction accepted:** owner approved the v09 crane study for
+continued review. No final native-grid production signoff was given. The
+three other P10 conditional directions remain provisional, and actor
+anatomy, flood contact and water-jet cleanup need more native-pixel
+finishing. Pilot 62 begins a six-image, single-review batch.
 
 No `assets/selected`, story JSON, registry, private game, or other canonical
 artwork was edited. Do not integrate until each required state has separate

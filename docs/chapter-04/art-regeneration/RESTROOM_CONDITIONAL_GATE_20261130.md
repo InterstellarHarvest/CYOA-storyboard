@@ -17,12 +17,14 @@ for composition and palette direction, **not final production artwork**.
 | Active | `pilot10/restroom_active_v08_1x.png` (57c) | **Working direction retained; UNSELECTED** | Same distinct workers with jet toward sinks. Beat-level transition needs a contract. |
 | Flood | `pilot10/restroom_flood_v08_1x.png` (57c) | **Working direction retained; UNSELECTED** | Older plumber by sinks, **only one Eddie**, riding towel basket; hand-clean contact and waterline. |
 | Crane v08 | `pilot10/restroom_crane_v08_1x.png` (57c) | **Superseded review option; UNSELECTED** | Upper-right lifting concept had cables, stall silhouette and cropped edge ambiguities at 1×. |
-| **Crane v09** | `pilot61/restroom_crane_four_cable_v09_1x.png` (57c) | **New native-grid review candidate; UNSELECTED** | Four separated cables, distinct hatch, single suspended enclosure, fixed toilet below, only upper-right pixels modified. Owner visual choice pending. |
+| **Crane v09** | `pilot61/restroom_crane_four_cable_v09_1x.png` (57c) | **Approved working direction; UNSELECTED** | Four separated cables, distinct hatch, single suspended enclosure, fixed toilet below, only upper-right pixels modified. No final signoff. |
 
 [Four-state v08 overview with approved Ch2 and Ch5 references](https://raw.githubusercontent.com/InterstellarHarvest/CYOA-storyboard/be0385189ec1e47fd6e772c5574057b8f15e2263/docs/chapter-04/art-regeneration/pilot10/restroom_v08_four_state_1x_overview.png)
 
-Nate's latest "Ok" retained the contained / active / single-Eddie flood
-directions **for working review only**, and authorized revising the crane.
+Nate's "Ok" retained the contained / active / single-Eddie flood directions
+**for working review only**, and authorized revising the crane. His subsequent
+**"All good. Keep going"** approved Pilot 61 v09 as a working review direction,
+not final native-grid production artwork.
 Pilot 61 authors the crane/hatch/stall overlay at actual 1× coordinates,
 preserving the established P10 contained scene outside the upper-right
 action box. [Pilot 61 overview with Ch2 / Ch5 references](pilot61/restroom_crane_four_cable_v09_ch2_1x_comparison.png)
@@ -83,10 +85,10 @@ v08 candidates and selected master are unchanged.
 
 ## Remaining production and integration gates
 
-1. **Owner crane decision:** compare Pilot 61 v09 with prior v08, especially
-   four cable attachments, the stall's relation to the original two closed
-   stalls and visible fixed toilet, and overall 1× silhouette. Other
-   conditional directions are provisionally retained; none final-art signed off.
+1. **Working-direction gate:** Pilot 61 v09 crane is accepted for review.
+   Other P10 conditional directions remain provisional; a new
+   [six-image native-touch Pilot 62 batch](pilot62/README.md) is being
+   presented in one consolidated review. None is final-art signed off.
 2. **Actual native-grid finish:** reduce isolated actor outlines/dither,
    hand-finish water jet/basket contact and hoist rig at exact native pixels,
    and preserve architecture byte-identically outside conditional masks.
