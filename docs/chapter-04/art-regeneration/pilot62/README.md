@@ -1,9 +1,11 @@
 # Pilot 62 — six-image native-grid finishing batch (unselected)
 
-**One consolidated owner review, 2026-11-30.** Nate requested batches of
-images and *one* round of feedback, rather than approval after each scene.
-This packet contains six new, source-derived + deliberately pixel-authored
-**review candidates** across three established Chapter 4 scene families.
+**OWNER APPROVED SIX REVIEW DIRECTIONS:** following the consolidated
+2026-11-30 packet, Nate replied **“Ok”**. This accepts all six limited native
+touch directions **for continued review only**, not final production artwork
+or integration. Nate requested batches of images and *one* round of feedback,
+rather than approval after each scene. The packet contains six source-derived
+and deliberately pixel-authored candidates across three established families.
 
 **[Native 1× six-image old/new contact sheet](pilot62_six_image_native_1x_batch_contact_sheet.png)**
 and **[exact nearest-4× detail sheet](pilot62_six_image_exact4x_detail_sheet.png)**
@@ -35,12 +37,12 @@ Service Passage actor from its existing locked binary-alpha RGBA. Rebuild:
 python docs/chapter-04/art-regeneration/pilot62/build_six_state_native_touch_batch.py
 ```
 
-## Owner batch question
+## Owner batch decision
 
-Please judge **all six as one group** at game size and exact 4×: the Restroom
-water jet, Eddie's wicker basket, the two STAFF signs, and the floating
-sign's flood contact. One set of notes is enough. An approval covers **review
-directions only**, not final production artwork.
+Nate's subsequent **“Ok”** accepted all six at once as working review
+directions: the Restroom water jet and wicker basket, the two Public Corridor
+STAFF states, and the Service Passage empty/action sign. These are not
+final production-art selections.
 
 These limited touches do **not** establish end-to-end manual native-grid
 authorship for source-derived architecture, people, water or materials.

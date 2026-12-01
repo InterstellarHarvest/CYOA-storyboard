@@ -31,6 +31,14 @@ action box. [Pilot 61 overview with Ch2 / Ch5 references](pilot61/restroom_crane
 and [full exact-4× review](pilot61/restroom_crane_four_cable_v09_1x_exact4x_review.png)
 show the new unselected option.
 
+**Later batch disposition:** Nate's next **“Ok”** accepted the six-image
+[Pilot 62 native-touch packet](pilot62/README.md) as *working review
+directions* in one approval. Its refined Restroom **active** jet and
+single-Eddie **flood** variants supersede P10 v08 for those particular
+finishing discussions, while leaving P10 v08 byte-identical as the
+reproducible baseline. This is **not** final artwork signoff or permission
+to integrate any Restroom state.
+
 The story calls out **four steel cables** tightening around the partitions,
 an occupied stall being lifted, and an opening through the ceiling. Pilot 61
 addresses the four-cable *read* with a separate native-pixel overlay. Whether
