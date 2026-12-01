@@ -7,6 +7,11 @@
 > **2/16 final visual-art selections, 0/16 replacement integrations.** The
 > selected canonical images, story, registry and private game remain unchanged.
 
+> **Next unresolved scene:** the Restroom's accepted muted empty base and
+> *unselected* four-state v08 family are now reconciled in
+> [`RESTROOM_CONDITIONAL_GATE_20261130.md`](RESTROOM_CONDITIONAL_GATE_20261130.md),
+> including exact 1×/4× and action-state difference-mask checks.
+
 **Draft PR #60 only. No canonical art selection or integration authorized.**
 This checkpoint resumes at Boiler Room Pilots 30/55 and Boiler Access Pilot 31,
 and reconciles the later owner reviews now present in the branch through Pilot 54.
