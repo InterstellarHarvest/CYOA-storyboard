@@ -1,0 +1,120 @@
+{
+  "status": "review-only, neither art-final nor engine integration",
+  "production_visual_signoff": "Boiler Room and Boiler Access only (2/16 environments)",
+  "selected_asset_integration": "0/16 new scene replacements",
+  "restroom_base": "pilot06/restroom_empty_approved_layout_muted_v04_1x.png",
+  "restroom_state_deltas": {
+    "contained": {
+      "path": "docs/chapter-04/art-regeneration/pilot73/restroom_contained_exact_base_delta_v01_rgba.png",
+      "base_sha256": "ed8508459669e3101fd1be0170a9acc875b3eb4a154a1825cf4acfc1fff6c66b",
+      "source_sha256": "8797b09ea804cba5911812ae3a3728fddfd86e8823c1d7ee5730ba21d2373150",
+      "source_path": "docs/chapter-04/art-regeneration/pilot65/restroom_contained_actor_contact_v01_1x.png",
+      "overlay_sha256": "498ea2aae0ca8a82084f185ec490d27916da35da0a9f2fffd614e2b65cb326f1",
+      "opaque_delta_pixels": 1907,
+      "alpha_bbox_exclusive": [
+        55,
+        115,
+        142,
+        177
+      ],
+      "palette_colors": 57,
+      "alpha": "binary, exact SHA-locked base delta only"
+    },
+    "active": {
+      "path": "docs/chapter-04/art-regeneration/pilot73/restroom_active_exact_base_delta_v01_rgba.png",
+      "base_sha256": "ed8508459669e3101fd1be0170a9acc875b3eb4a154a1825cf4acfc1fff6c66b",
+      "source_sha256": "b446ff9ff368c3962a14f40aa7d352e54617b97b5d55480898bfa3d14ea7354f",
+      "source_path": "docs/chapter-04/art-regeneration/pilot65/restroom_active_actor_contact_v01_1x.png",
+      "overlay_sha256": "9abc5fc2cf5ce1ccafc39fde10c29538779d4c880d3c7723886eb39fcc11fff1",
+      "opaque_delta_pixels": 2062,
+      "alpha_bbox_exclusive": [
+        55,
+        115,
+        142,
+        177
+      ],
+      "palette_colors": 57,
+      "alpha": "binary, exact SHA-locked base delta only"
+    },
+    "flood": {
+      "path": "docs/chapter-04/art-regeneration/pilot73/restroom_flood_exact_base_delta_v01_rgba.png",
+      "base_sha256": "ed8508459669e3101fd1be0170a9acc875b3eb4a154a1825cf4acfc1fff6c66b",
+      "source_sha256": "cf8c55fb0b6e90c41b4f1b62c7df63cc96d856d8b4807dfcd3c0ff25e5d2ea76",
+      "source_path": "docs/chapter-04/art-regeneration/pilot66/restroom_flood_eddie_basket_scale_v02_1x.png",
+      "overlay_sha256": "59f8aab41d3820eb8ee73a3e8e3e8ade1abdcf0f0c518ecbaeae3a3bcb8c9e09",
+      "opaque_delta_pixels": 14378,
+      "alpha_bbox_exclusive": [
+        0,
+        125,
+        314,
+        206
+      ],
+      "palette_colors": 57,
+      "alpha": "binary, exact SHA-locked base delta only"
+    },
+    "crane": {
+      "path": "docs/chapter-04/art-regeneration/pilot73/restroom_crane_exact_base_delta_v01_rgba.png",
+      "base_sha256": "ed8508459669e3101fd1be0170a9acc875b3eb4a154a1825cf4acfc1fff6c66b",
+      "source_sha256": "1649655c6b5a94984861831f398113c8b0551332d4c1f55b850496c05ca6b4f7",
+      "source_path": "docs/chapter-04/art-regeneration/pilot65/restroom_crane_anchor_contact_v01_1x.png",
+      "overlay_sha256": "92c1fb49586a3413ae2e5538da341737b8219149ef5e9ee53487e026e3ca699a",
+      "opaque_delta_pixels": 4267,
+      "alpha_bbox_exclusive": [
+        55,
+        5,
+        311,
+        177
+      ],
+      "palette_colors": 57,
+      "alpha": "binary, exact SHA-locked base delta only"
+    }
+  },
+  "restroom_transitions": {
+    "contained_to_active": {
+      "changed_pixels": 158,
+      "bbox_exclusive": [
+        86,
+        125,
+        132,
+        159
+      ]
+    },
+    "contained_to_crane": {
+      "changed_pixels": 2360,
+      "bbox_exclusive": [
+        265,
+        5,
+        311,
+        90
+      ]
+    }
+  },
+  "passage_semantic_actor": {
+    "source": "pilot65/passage_porter_contact_v01_1x.png",
+    "empty": "pilot62/passage_empty_native_touch_v01_1x.png",
+    "original_actor_mask": "pilot25/porter_chair_approved_scale_native_detail_v02_rgba.png",
+    "overlay_path": "docs/chapter-04/art-regeneration/pilot73/passage_porter_semantic_action_v01_rgba.png",
+    "alpha_bbox_exclusive": [
+      54,
+      84,
+      131,
+      160
+    ],
+    "overlay_sha256": "cd558092a77c669c2dc4afaefd341aa9627e47361813986713f7deb87d721442"
+  },
+  "restroom_proposed_node_beats": {
+    "hotel_restroom_entry": "contained",
+    "hotel_restroom_plumber": "contained->active [within node]",
+    "hotel_valve_braced": "contained",
+    "hotel_valve_flood": "flood",
+    "hotel_stall_lot_claimed": "contained->crane [within node]",
+    "hotel_wheel_buyer_lead": "active",
+    "hotel_lot_receipt_study": "active beneath Focus A",
+    "hotel_wheel_return": "active->contained [within node; leak persistence unresolved]",
+    "hotel_key_master_cabinet": "active->contained [within node; isolation unresolved]",
+    "hotel_stall_porter_protest": "crane",
+    "hotel_stall_crane_success": "crane [player not depicted]",
+    "fatal_stall_final_occupancy": "separate fatal art, not a main-scene state"
+  },
+  "story_sha256": "4ad3edc68c7486cd6c00c96bb730c6f4573ec49fdd8a8060b3757b2725811f90"
+}
