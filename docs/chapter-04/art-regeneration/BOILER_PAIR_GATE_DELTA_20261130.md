@@ -39,6 +39,27 @@ actors, construction joins, chain/lock, feet/chair hardware and finishing in
 other Chapter 4 scene/state families remain production work, with separate
 final owner art acceptance and integration authorization gates.
 
+## Pilot 60: story/state reuse and native-art acceptance inspection
+
+The read-only Pilot 60 gate verified the full 120-node Chapter 4 story and
+exactly **2 Access + 5 Room** nodes using these backgrounds. Both Access beats
+need two porters and Lot 31 chair; all four Room dialogue beats have the
+engineer, while its fatal node mentions the same engineer and uses *separate*
+fatal illustration art. No conditional empty/actor alternate is needed for
+this seven-node Boiler pair (unlike Service Passage). Registry points to the
+original selected master bytes and was not changed. Both P59 candidates still
+pass opaque 314×206 RGB 48-color / exact nearest 4× checks.
+
+The [Pilot 60 acceptance board](pilot60/boiler_pair_native_finish_readiness_1x_detail_board.png)
+inspects hand/rail, chair feet, chain/padlock and engineer at true 1× and
+nearest-enlarged crops beside Chapter 2/5 references. The chain, feet and
+hands are visually connected; no further high-confidence **automatic**
+silhouette repair was found. This is a **review readiness** result, not final
+native-grid authoring proof. The immediate unresolved decision is whether
+Nate accepts these selectively native-touched, source-derived frames as
+final production images or wants specific manual repainting before signoff.
+Either answer leaves canonical integration separately unauthorized.
+
 The cross-scene gate remains unchanged: **0 of 16** native replacement scene
 masters have final production selection or integration approval. Highest-risk
 remaining conditional contracts remain Restroom four action states, Service
