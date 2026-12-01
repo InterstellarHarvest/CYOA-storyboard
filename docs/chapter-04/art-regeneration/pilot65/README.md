@@ -5,6 +5,13 @@ Continue.”** on all six Pilot 64 directions, this batch makes narrowly
 located true-1× contact changes on six *already established* conditional
 states. No state change, new actors, layout change or integration is inferred.
 
+**Subsequent owner correction (2026-12-01):** Nate flagged the *flood* rider
+as too tiny, with his towel basket reading like a floating wooden sign.
+The 62-pixel flood touch below therefore remains an archived comparison;
+[Pilot 66](../pilot66/README.md) introduces a larger single-Eddie/basket
+**v02 unselected correction**. No Pilot 65 group-wide final art approval is
+inferred from this feedback.
+
 ## Review both scales as one packet
 
 - [Six full source-vs-touch frames at actual 314×206 1×](pilot65_six_conditional_1x_source_vs_native_review.png)

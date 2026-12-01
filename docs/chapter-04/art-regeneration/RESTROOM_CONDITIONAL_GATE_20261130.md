@@ -47,6 +47,14 @@ jet delta, adds tiny four-cable hook contact marks and retains single-Eddie
 flood staging. This does not override or complete the conditional mapping,
 actor anatomy approval, native-master authorship or final-art signoff gates.
 
+**2026-12-01 owner scale feedback:** Nate judged the person riding the
+floating towel basket in Pilot 65's flood comparison to be too small and
+the basket too much like a wooden sign. The new [Pilot 66 v02](pilot66/README.md)
+enlarges only the removable Eddie/basket pair by 22% and restores a curved
+wicker hull/water contact, with unchanged pixels outside the flood action
+ROI. This is an **unselected correction awaiting eyes**, not a final flood
+master, and it leaves contained/active/crane and all 12 node mappings alone.
+
 The story calls out **four steel cables** tightening around the partitions,
 an occupied stall being lifted, and an opening through the ceiling. Pilot 61
 addresses the four-cable *read* with a separate native-pixel overlay. Whether

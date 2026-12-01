@@ -23,6 +23,13 @@
 > actor/state isolation remains an explicit pre-integration gate. Both
 > signoff and integration counts remain unchanged.
 
+> **2026-12-01 flood scale correction:** [Pilot 66](pilot66/README.md)
+> addresses Nate's explicit Pilot 65 feedback that floating-basket Eddie
+> looked tiny and the basket looked like a sign. It enlarges only the
+> registered rider/basket at the approved flood waterline and adds curved
+> basket contact. It is a new *unselected* review alternative, with no
+> impact on 2/16 final visual signoffs or 0/16 integrations.
+
 > **Next unresolved scene:** the Restroom's accepted muted empty base and
 > *unselected* four-state v08 family are now reconciled in
 > [`RESTROOM_CONDITIONAL_GATE_20261130.md`](RESTROOM_CONDITIONAL_GATE_20261130.md),
