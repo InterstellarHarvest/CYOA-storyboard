@@ -6,6 +6,12 @@ read like a wooden sign in the six-image Pilot 65 comparison. This targeted
 v02 corrects **only the flood action**, not the already approved muted room,
 plumber, dry/contained/active/crane states, or storyline.
 
+**Subsequent owner disposition (2026-12-01):** Nate responded **“its ok,
+lets continue”** to the v02 comparison. This accepts the scale/basket
+correction as an ongoing **working review direction**, not final native-grid
+production-art signoff. [Pilot 67](../pilot67/README.md) continues with six
+new unselected action-state concepts.
+
 ## Compare
 
 - [True 1×: prior small Eddie, v02 enlargement, standing Eddie scale reference](restroom_flood_eddie_scale_v02_1x_comparison.png)

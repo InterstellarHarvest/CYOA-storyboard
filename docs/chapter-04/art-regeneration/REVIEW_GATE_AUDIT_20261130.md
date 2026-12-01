@@ -30,6 +30,16 @@
 > basket contact. It is a new *unselected* review alternative, with no
 > impact on 2/16 final visual signoffs or 0/16 integrations.
 
+> **2026-12-01 owner continuation:** Nate said **“its ok, lets continue”**
+> on the corrected Pilot 66 flood rider/basket scale. The new unselected
+> [Pilot 67 six-action packet](pilot67/README.md) explores distinct narrative
+> action states on the approved Alley, Loading Lane/Dock, Ballroom and Upper
+> Salvage backgrounds. Source-generated frames drifted globally, so the
+> recommended *registered v02 concepts* instead retain **exactly all
+> pixels outside explicit coarse action masks** and reuse each existing
+> background's 40/64-color palette. Character/prop mask isolation and
+> full native authorship are **still outstanding**, not implicitly approved.
+
 > **Next unresolved scene:** the Restroom's accepted muted empty base and
 > *unselected* four-state v08 family are now reconciled in
 > [`RESTROOM_CONDITIONAL_GATE_20261130.md`](RESTROOM_CONDITIONAL_GATE_20261130.md),
