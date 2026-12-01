@@ -1,10 +1,11 @@
 # Pilot 63 — hotel-prop six-image native-grid review batch
 
-**ONE CONSOLIDATED REVIEW PENDING.** This is the second six-image packet under
-Nate's batch cadence. Pilot 62's six prior directions have already received
-the owner's **“Ok”** as working *review directions*; they are not final art.
-This new Pilot 63 remains **UNSELECTED**. All six edit only the existing
-owner-approved 40-color source compositions.
+**OWNER-ACCEPTED WORKING REVIEW DIRECTIONS, NOT FINAL ART (2026-11-30).**
+Nate answered the six-image Pilot 63 packet with **“good keep going”**. This
+accepts all six targeted touches for continued review on the draft branch,
+without independently approving native-grid production masters or canonical
+selection. Pilot 62's six prior directions likewise received **“Ok”**. All
+six Pilot 63 images edit only owner-approved 40-color source compositions.
 
 ## Visual review
 

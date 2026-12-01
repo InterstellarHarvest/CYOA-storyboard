@@ -7,6 +7,15 @@
 > **2/16 final visual-art selections, 0/16 replacement integrations.** The
 > selected canonical images, story, registry and private game remain unchanged.
 
+> **Later six-image native-touch checkpoints:** Pilots **62 and 63** have
+> received Nate's working-direction acceptance (not final production-art
+> signoff). [Pilot 64](pilot64/README.md) adds a new **unselected** six-scene
+> prop/contact batch covering Lobby, Ballroom, Service Alley, Upper Salvage,
+> Bridal Dressing Room and Service Stairs. Each source is SHA-locked, all 1×
+> edits retain their source palette and have exact nearest 4× proofs. Neither
+> localized touches nor approvals change **2/16 final visual signoffs** or
+> **0/16 integrations**.
+
 > **Next unresolved scene:** the Restroom's accepted muted empty base and
 > *unselected* four-state v08 family are now reconciled in
 > [`RESTROOM_CONDITIONAL_GATE_20261130.md`](RESTROOM_CONDITIONAL_GATE_20261130.md),
