@@ -1,6 +1,9 @@
 # Pilot 64 — six-source hotel native-grid contact review
 
-**UNSELECTED, ONE BATCH AWAITING OWNER EYES.** Six targeted native-grid
+**OWNER-ACCEPTED WORKING REVIEW DIRECTIONS (2026-11-30), NOT FINAL ART.** Nate
+answered the six-image packet **“All good. Continue.”** All six touches may
+be carried forward on the draft review branch, not promoted to final native
+masters or canonical selections. These are six targeted native-grid
 finishing tests on **existing owner-approved review compositions**. No new
 scene concepts, character states, signage, palettes, or canonical replacement.
 This builds on the separately owner-accepted working touches in Pilots 62–63.

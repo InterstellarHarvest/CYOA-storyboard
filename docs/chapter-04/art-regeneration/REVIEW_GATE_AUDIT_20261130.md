@@ -16,6 +16,13 @@
 > localized touches nor approvals change **2/16 final visual signoffs** or
 > **0/16 integrations**.
 
+> **Latest 2026-11-30 owner direction and conditional packet:** Nate accepted
+> all six Pilot 64 directions with **“All good. Continue.”** for ongoing
+> review, **not final production-art signoff**. [Pilot 65](pilot65/README.md)
+> now proposes six new unselected source-locked *conditional* contact studies;
+> actor/state isolation remains an explicit pre-integration gate. Both
+> signoff and integration counts remain unchanged.
+
 > **Next unresolved scene:** the Restroom's accepted muted empty base and
 > *unselected* four-state v08 family are now reconciled in
 > [`RESTROOM_CONDITIONAL_GATE_20261130.md`](RESTROOM_CONDITIONAL_GATE_20261130.md),

@@ -39,6 +39,14 @@ finishing discussions, while leaving P10 v08 byte-identical as the
 reproducible baseline. This is **not** final artwork signoff or permission
 to integrate any Restroom state.
 
+**Later state-continuity diagnostic:** [Pilot 65](pilot65/README.md) is a new
+**unselected** six-image packet (four Restroom conditional candidates plus
+Service Passage porter and Public Corridor flood). It applies the exact
+same worker-pixel touch to contained, active and crane, preserves the active
+jet delta, adds tiny four-cable hook contact marks and retains single-Eddie
+flood staging. This does not override or complete the conditional mapping,
+actor anatomy approval, native-master authorship or final-art signoff gates.
+
 The story calls out **four steel cables** tightening around the partitions,
 an occupied stall being lifted, and an opening through the ceiling. Pilot 61
 addresses the four-cable *read* with a separate native-pixel overlay. Whether
