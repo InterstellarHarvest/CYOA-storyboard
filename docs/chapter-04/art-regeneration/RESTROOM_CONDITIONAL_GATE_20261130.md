@@ -1,6 +1,6 @@
 # Chapter 4 Restroom — four-state review gate (2026-11-30)
 
-**READ-ONLY QA. Do not select or integrate Pilot 10 v08 by inference.**
+**READ-ONLY QA. Do not select or integrate Pilot 10 v08 or Pilot 61 v09 by inference.**
 Following Nate's explicit final visual-art approval for the separate Boiler
 pair, the Restroom is the highest-risk unresolved Chapter 4 main-scene family.
 Nate previously rejected an oversaturated Restroom treatment and explicitly
@@ -13,19 +13,28 @@ for composition and palette direction, **not final production artwork**.
 | State | Review file | Current decision | Narrative role / uncertainty |
 | --- | --- | --- | --- |
 | Empty | `pilot06/restroom_empty_approved_layout_muted_v04_1x.png` (40c) | **Accepted working layout and muted color direction** | Three sinks, mirror, duct, two closed stalls and one visible toilet; keep this geometry byte-locked. |
-| Contained | `pilot10/restroom_contained_v08_1x.png` (57c) | **UNSELECTED** | Kneeling older plumber plus standing young Eddie, no water jet. Plausible for temporarily braced valve. |
-| Active | `pilot10/restroom_active_v08_1x.png` (57c) | **UNSELECTED** | Two distinct workers with pipe jet directed toward sinks. Confirm whether intended for first plumber encounter versus a later leak escalation. |
-| Flood | `pilot10/restroom_flood_v08_1x.png` (57c) | **UNSELECTED** | Older plumber by sinks, **only one Eddie**, now riding the towel basket. Distinct from rejected v06/v07 double-Eddie composition. |
-| Crane | `pilot10/restroom_crane_v08_1x.png` (57c) | **UNSELECTED** | Suspended stall at upper-right and temporary ceiling hatch; at 1× the **four cables** in the story and the stall's exact lifting geometry need the owner's eyes. |
+| Contained | `pilot10/restroom_contained_v08_1x.png` (57c) | **Working direction retained; UNSELECTED** | Kneeling older plumber plus standing young Eddie, no water jet. Native-grid actor finish still pending. |
+| Active | `pilot10/restroom_active_v08_1x.png` (57c) | **Working direction retained; UNSELECTED** | Same distinct workers with jet toward sinks. Beat-level transition needs a contract. |
+| Flood | `pilot10/restroom_flood_v08_1x.png` (57c) | **Working direction retained; UNSELECTED** | Older plumber by sinks, **only one Eddie**, riding towel basket; hand-clean contact and waterline. |
+| Crane v08 | `pilot10/restroom_crane_v08_1x.png` (57c) | **Superseded review option; UNSELECTED** | Upper-right lifting concept had cables, stall silhouette and cropped edge ambiguities at 1×. |
+| **Crane v09** | `pilot61/restroom_crane_four_cable_v09_1x.png` (57c) | **New native-grid review candidate; UNSELECTED** | Four separated cables, distinct hatch, single suspended enclosure, fixed toilet below, only upper-right pixels modified. Owner visual choice pending. |
 
 [Four-state v08 overview with approved Ch2 and Ch5 references](https://raw.githubusercontent.com/InterstellarHarvest/CYOA-storyboard/be0385189ec1e47fd6e772c5574057b8f15e2263/docs/chapter-04/art-regeneration/pilot10/restroom_v08_four_state_1x_overview.png)
 
-The story text calls out **four steel cables** tightening around the stall
-partitions, an occupied stall being lifted, and an opening through the
-ceiling. The current crane study conveys a hoisted cubicle, but a precise
-four-cable count and which of the three visible stalls is moving are not
-obvious at actual 314×206. This is a **review question**, not a claim that
-the generated-source image is false or permission to redraw its composition.
+Nate's latest "Ok" retained the contained / active / single-Eddie flood
+directions **for working review only**, and authorized revising the crane.
+Pilot 61 authors the crane/hatch/stall overlay at actual 1× coordinates,
+preserving the established P10 contained scene outside the upper-right
+action box. [Pilot 61 overview with Ch2 / Ch5 references](pilot61/restroom_crane_four_cable_v09_ch2_1x_comparison.png)
+and [full exact-4× review](pilot61/restroom_crane_four_cable_v09_1x_exact4x_review.png)
+show the new unselected option.
+
+The story calls out **four steel cables** tightening around the partitions,
+an occupied stall being lifted, and an opening through the ceiling. Pilot 61
+addresses the four-cable *read* with a separate native-pixel overlay. Whether
+the reduced enclosure reads as the correct one of the three stalls at
+314×206 remains a **creative owner review question**, not presumed acceptance
+or permission for wholesale room redesign.
 
 ## Story reuse audit
 
@@ -46,7 +55,7 @@ composite with an explicit node-state mapping.
 
 ## Machine-checked image contracts
 
-`verify_restroom_conditional_contract.py` passed against existing review PNGs:
+`verify_restroom_conditional_contract.py` passed against existing v08 review PNGs:
 
 - Empty v04: **314×206 opaque RGB, 40 colors**; original selected Restroom
   SHA-256 remains `83cf1f0df4d130f24c53c931cae83fd92abef8fdc7e8f80359c5657ce051ce06`.
@@ -65,21 +74,28 @@ Those difference bounds demonstrate a structurally useful action-layer
 contract. They do **not** constitute visual approval of Eddie anatomy,
 plumber identity, float physics, submerged depth, or crane/stall geometry.
 
+Separately, Pilot 61's reproducible native-grid builder asserts source input
+SHA-256s, an **opaque 314×206 RGB** v09 candidate with the same 57-color
+source palette and exact nearest 4× output, and a binary-alpha action layer.
+It changes **2,357 pixels** vs contained, half-open bbox
+`(265,5,311,90)`, with every other pixel byte-identical. The existing
+v08 candidates and selected master are unchanged.
+
 ## Remaining production and integration gates
 
-1. **Owner visual direction decision:** inspect Pilot 10 v08 at 1× and exact
-   4×. Specifically confirm the older plumber vs youthful Eddie, the single
-   flood Eddie/basket, and the right-edge crane stall/ceiling hatch/cables.
-   The v04 muted empty base is already accepted as a review direction.
+1. **Owner crane decision:** compare Pilot 61 v09 with prior v08, especially
+   four cable attachments, the stall's relation to the original two closed
+   stalls and visible fixed toilet, and overall 1× silhouette. Other
+   conditional directions are provisionally retained; none final-art signed off.
 2. **Actual native-grid finish:** reduce isolated actor outlines/dither,
    hand-finish water jet/basket contact and hoist rig at exact native pixels,
    and preserve architecture byte-identically outside conditional masks.
-3. **Conditional mapping:** write a proposed 12-node background-state matrix
-   for separate review, distinguish the two Focus A screens, and ensure
-   waterfall/flood/stall lifting do not appear in unrelated scenes.
+3. **Conditional mapping:** [a 12-node state/beat proposal](RESTROOM_12_NODE_STATE_PROPOSAL_20261130.md)
+   is drafted. Still decide the engine's per-beat changes, leak persistence,
+   two Focus A screens, and unrelated-scene isolation before integrating.
 4. **Final production signoff:** require explicit approval separately for the
    empty base **and each conditional state**. No such approval is currently
-   recorded for Pilot 10.
+   recorded for Pilot 10 or Pilot 61.
 5. **Integration:** separately authorized after artwork signoff. No selected
    art, story JSON, registry, private game, PR merge or publication change.
 
