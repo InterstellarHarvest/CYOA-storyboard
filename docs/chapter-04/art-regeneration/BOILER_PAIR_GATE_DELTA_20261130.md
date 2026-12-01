@@ -16,6 +16,29 @@ This is a documented micro-finish and quality-control experiment; it is **not**
 final native-grid authorship for either frame, and it does not authorize
 promoting P56/P57/P58 variants to canonical masters.
 
+## Follow-up: working variants chosen and Pilot 59 local material cleanup
+
+Nate replied **“Ok”** to the recommendation to carry the **P57/P58 quieter
+Boiler Room grille** and **P56/P58 porter/chair grip** forward as the *working
+bases*. The reply resolves the immediate design variant choice; **it is not
+final native-pixel master selection**.
+
+Pilot 59 subsequently made **120 material-contained 1× pixel corrections**:
+20 on the Access burgundy chair, 8 across porter coats and 92 on the Room door
+slate. An early 38-pixel engineer-region experiment was **excluded** after the
+enlarged change mask revealed background/floor pixels among the proposed
+changes. The engineer is untouched and remains a later manual craft task.
+Neighbor and color-family guards prevent
+any new colors, silhouette shifts, significant material changes or edits
+outside the documented target masks. Both 48c RGB 314×206 outputs have exact
+4× companions and Ch2/Ch5 B10 comparisons. See `pilot59/README.md`.
+
+Pilot 59 is still only a restrained material-tone cleanup; entire frames have
+**not** been comprehensively hand-painted on the native grid. Human-scale
+actors, construction joins, chain/lock, feet/chair hardware and finishing in
+other Chapter 4 scene/state families remain production work, with separate
+final owner art acceptance and integration authorization gates.
+
 The cross-scene gate remains unchanged: **0 of 16** native replacement scene
 masters have final production selection or integration approval. Highest-risk
 remaining conditional contracts remain Restroom four action states, Service
