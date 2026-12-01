@@ -1,5 +1,12 @@
 # Chapter 4 main-scene regeneration — 2026-11-30 review/production gate audit
 
+> **Later 2026-11-30 owner signoff:** Boiler Access and Boiler Room **Pilot 59**
+> have since received explicit **final visual production-art approval**, as
+> documented in [`BOILER_PAIR_FINAL_ART_SIGNOFF_20261130.md`](BOILER_PAIR_FINAL_ART_SIGNOFF_20261130.md).
+> This earlier snapshot's open Boiler gates and 0/16 count are now historical:
+> **2/16 final visual-art selections, 0/16 replacement integrations.** The
+> selected canonical images, story, registry and private game remain unchanged.
+
 **Draft PR #60 only. No canonical art selection or integration authorized.**
 This checkpoint resumes at Boiler Room Pilots 30/55 and Boiler Access Pilot 31,
 and reconciles the later owner reviews now present in the branch through Pilot 54.

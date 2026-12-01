@@ -66,3 +66,23 @@ remaining conditional contracts remain Restroom four action states, Service
 Alley sofa vs reversing truck, Staff Lavatory three prop states, Public
 Corridor dry/flood, and Service Passage empty vs chair/porter. Integration
 must be separately authorized after completed grid art and per-state signoff.
+
+## Final owner decision — supersedes the open Boiler signoff gate above
+
+After reviewing the Pilot 60 1×/nearest-detail board, Nate answered **“Yes”**
+to the explicit question whether the two P59 images were satisfactory as
+**final production artwork**, rather than requiring a comprehensive manual
+redraw. The exact P59 48c Boiler Access and Boiler Room PNGs are now **owner
+approved for final visual production use**. Source-derived provenance remains
+documented; no independent blank-canvas native authorship is claimed.
+
+The authoritative immutable asset paths, hashes, owner-decision wording and
+seven-node reuse ledger are in
+[`BOILER_PAIR_FINAL_ART_SIGNOFF_20261130.md`](BOILER_PAIR_FINAL_ART_SIGNOFF_20261130.md)
+and its matching JSON manifest.
+
+**Current aggregate:** 2/16 environments have final visual-art signoff;
+**0/16 are newly integrated**. The remaining 14 Chapter 4 environments/state
+families retain their prior review-only statuses. This approval does **not**
+authorize selected-art replacement, story/registry/private-game changes,
+PR merge, publication or any other integration action.

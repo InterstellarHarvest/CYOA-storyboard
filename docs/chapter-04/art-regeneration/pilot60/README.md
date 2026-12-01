@@ -1,5 +1,11 @@
 # Chapter 4 / Pilot 60 — Boiler pair native-finish acceptance gate
 
+> **Post-review owner decision:** Nate subsequently answered **“Yes”** to
+> accepting the exact two P59 images as *final visual production artwork*.
+> This supersedes the open signoff question recorded below. See
+> [`../BOILER_PAIR_FINAL_ART_SIGNOFF_20261130.md`](../BOILER_PAIR_FINAL_ART_SIGNOFF_20261130.md).
+> Canonical integration is still **not** authorized.
+
 **No new image regeneration or pixel painting in Pilot 60.** The purpose of
 this checkpoint is to inspect the *approved working bases* after Pilots 58–59,
 validate them against the actual Chapter 4 story/state contract, and establish
