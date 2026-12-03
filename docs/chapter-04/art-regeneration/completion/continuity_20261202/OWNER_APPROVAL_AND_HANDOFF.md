@@ -1,0 +1,11 @@
+# Chapter 4 continuity — owner approval and gameplay handoff
+
+Owner reply **“approve”**, 2026-12-02, to consolidated six-frame review at `f321f69f24f4a698dc888af1aa712957aa7e0b7b`, including four scene mappings and one wording change. See [review](REVIEW.md), [pixel receipt](CANDIDATE_PIXEL_RECEIPT.json), [integration receipt](OWNER_APPROVAL_RECEIPT.json).
+
+Six exact reviewed native PNGs registered as approved replacement states with null selections (game-owned beat dispatch). Four alias states are exact byte reuse of quiet approved backgrounds, with explicit six node selections. Historical base records and prior game integration evidence unchanged. New paths deliberately avoid duplicate registry-path ownership. No earlier chapter or other art surfaces changed.
+
+## Claude / gameplay PR #33
+
+After storyboard QA passes and this PR merges, pin the resulting storyboard main merge SHA. Import only Prologue–4. Replace six old conditional frame references with the exact new registered assets (source.record must name the corresponding state), keeping every existing dispatch rule, precedence, flag and authored text beat unchanged. Keep old PNGs and reference provenance; retain legacy references as unbound/superseded if needed. Do not select the beat-only states by node; do not advance the timing of the pod packed, door removal, boiler relief, hold or gate. Four alias states are node-selected; preserve existing portrait and scene timing. The only narrative change is the approved florist wording. Re-run canon/drift, route/rules, save migration, asset/registry/dispatch checks and Chapter 4 browser QA with Chromium and Firefox; show before/after exact 4× playable captures of late lobby, Lot 61, all three boiler outcomes, four aliases, and staff lavatory with its existing apologetic portrait. No new art, no Chapter 5 enablement, no portrait changes, no game PR merge or publication without owner signoff. Update docs/108 and explicitly identify historical baseline Firefox M2 failures without weakening tests. Verify new conditional states reachable with timing preserved and hashes match receipt.
+
+Storyboard QA and merge must precede gameplay intake. Game-integration report stays historical until an actual merged game build is verified.
