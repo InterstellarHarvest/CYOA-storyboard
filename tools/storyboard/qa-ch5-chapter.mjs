@@ -193,7 +193,9 @@ function rawSeen(id, b, raws) {
 const allowed = (lvl) => new Set([...(contract.runtimeFields[lvl] || []), ...(contract.storyboardOnlyFields[lvl] || [])]);
 const nodeF = allowed('node'), choiceF = allowed('choice'), entryF = allowed('entry');
 ok(N[chapter.start], 'start node exists: ' + chapter.start);
-ok(chapter.development && chapter.development.notForGameplay === true, 'Chapter 5 stays notForGameplay=true (unproduced art; not game-ready)');
+// docs/155 (game docs/109): the gameplay integration consumes Chapter 5, as Chapter 4 (docs/154). notForGameplay is stated
+// explicitly and is false; the chapter's narrative, checks and art are otherwise unchanged (the rest of this audit).
+ok(chapter.development && chapter.development.notForGameplay === false, 'Chapter 5 is consumed by the gameplay integration (notForGameplay stated false, docs/155)');
 const ROLE = ['say', 'act', 'desc', 'think'];
 function checkText(where, t) {
   if (typeof t === 'string') return ok(t.trim().length > 0, where + ': empty text');
@@ -486,7 +488,20 @@ for (const id of accept.newItems) {
   ok(art.items && art.items[id] && art.items[id].slot && art.items[id].inspect, 'item art demand (slot + inspect) for ' + id);
 }
 const exp = J('story/death-presentations.export.json');
-ok(!JSON.stringify(exp).includes('chapter-05') && !JSON.stringify(exp).includes('security_park/'), 'death export unchanged: notForGameplay Chapter 5 is skipped by the exporter');
+// docs/155: with notForGameplay false the exporter emits exactly the twelve Chapter 5 fatal popups, each from its node's
+// owner-approved deathPopup and its approved 314x206 death-screen record (art pending game integration: no selected path).
+{
+  const c5 = (exp.entries || []).filter((e) => String(e.id).startsWith('chapter-05:'));
+  const fatal = Object.entries(N).filter(([, n]) => n.deathPopup).map(([id]) => 'chapter-05:' + id).sort();
+  ok(fatal.length === 12 && JSON.stringify(c5.map((e) => e.id).sort()) === JSON.stringify(fatal), 'death export lists exactly the twelve Chapter 5 fatal popups');
+  for (const e of c5) {
+    const n = N[e.id.split(':')[1]], p = n.deathPopup, a = art.deathScreens[p.artRef];
+    ok(e.title === p.title && e.narrativeBeat === p.description && JSON.stringify(e.body) === JSON.stringify([p.description]) && e.subtitle === p.subtitle, e.id + ': popup copy is the node deathPopup verbatim');
+    ok(e.artwork.id === p.artRef && e.artwork.status === 'approved' && a.status === 'approved' && e.artwork.selectedPath === null && e.artwork.scale === 2, e.id + ': approved art, pending integration, drawn at 2x');
+    ok(e.popupStatus === 'owner-approved' && e.readyForGameplay === true, e.id + ': owner-approved popup ready for gameplay');
+  }
+  ok(!(exp.entries || []).some((e) => !String(e.id).startsWith('chapter-05:') && JSON.stringify(e).includes('security_park/')), 'no earlier chapter entry names Chapter 5 art');
+}
 for (const n of Object.values(N)) {
   if (n.endingArt) ok(art.deathScreens[n.endingArt], 'death art key resolves ' + n.endingArt);
   ok(art.scenes[n.scene], 'scene art demand registered ' + n.scene);

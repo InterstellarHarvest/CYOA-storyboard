@@ -192,6 +192,19 @@ const fatalIds={
 // The approved reboot has no fatal ending (docs/111): every Chapter 3 end is a surviving ending.
 assert.ok(Object.values(chapters[3].nodes).every(n=>!n.deathPopup&&!n.endingArt),'Chapter 3 has no fatal popup or death art');
 assert.equal(Object.values(chapters[3].nodes).filter(n=>n.end===true).length,7,'Chapter 3: seven surviving endings');
+// Chapter 4 -> 5 hand-off (docs/155, game docs/109; Chapter 3 -> 4 precedent above): each of the three park-bound surviving
+// endings offers exactly one CONTINUE into chapter-05 and keeps its own approved ch4_exit_route effect; no other Chapter 4
+// ending (the four fatal ones) leaves the chapter.
+{const parkExits={hotel_service_park_exit:'service_loading_dock',hotel_bridal_corridor_park_exit:'bridal_corridor_departure',hotel_bridal_lavatory_park_exit:'bridal_lavatory_departure'};
+ for(const [id,route] of Object.entries(parkExits)){
+  const n=chapters[4].nodes[id];
+  assert.ok(n?.end===true&&!n.deathPopup,'Chapter 4 surviving park exit: '+id);
+  assert.equal(n.effects?.set?.ch4_exit_route,route,id+' records ch4_exit_route='+route);
+  assert.deepEqual(n.choices,[{id:'continue_to_chapter_05_'+id,kind:'continue',text:'CONTINUE',chapter:'chapter-05'}],id+' hands off to Chapter 5 with one CONTINUE');
+ }
+ const leaving=Object.entries(chapters[4].nodes).filter(([,n])=>(n.choices||[]).some(c=>c.chapter)).map(([id])=>id).sort();
+ assert.deepEqual(leaving,Object.keys(parkExits).sort(),'only the three park exits leave Chapter 4');
+ assert.ok(chapters[5].nodes[chapters[5].start]&&chapters[5].start==='ch5_park_edge','Chapter 5 starts at ch5_park_edge');}
 for(const [i,entry] of manifest.chapters.entries()){
   for(const id of fatalIds[entry.id]||[]){
     const n=chapters[i].nodes[id];
@@ -220,7 +233,7 @@ for(const ch of chapters){
   }
 }
 assert.deepEqual(Object.keys(layoutSource.chapters),['prologue-00','chapter-01','chapter-02','chapter-03','chapter-04','chapter-05'],'layout includes Chapter 4 and the Chapter 5 review candidate');
-assert.equal(chapters[5].development.notForGameplay,true,'Chapter 5 is a review candidate, not consumed by the game');
+assert.equal(chapters[5].development.notForGameplay,false,'Chapter 5 is consumed by the gameplay integration (docs/155; Chapter 4 precedent docs/154)');
 assert.deepEqual(layoutSource.chapters['chapter-05'].timeline.incidents.flatMap(g=>g.nodes).slice().sort(),Object.keys(chapters[5].nodes).sort(),'Chapter 5 timeline covers every node once');
 assert.equal(Object.keys(chapters[4].nodes).length,120,'Chapter 4 owner-approved narrative has 120 nodes');
 assert.equal(chapters[4].development.notForGameplay,false,'Chapter 4 is consumed by the gameplay integration (docs/152 section 7B.6, game issue #27)');

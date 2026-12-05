@@ -4,8 +4,8 @@
  "scene": "security_park/park_edge",
  "development": {
   "status": "full-chapter-assembly-review-candidate",
-  "notForGameplay": true,
-  "reviewCheckpoint": "2026-11-28: complete Chapter 5 assembled from the approved records 01-69 (audit 69 is the coverage index) for Nate's assembled-story review in draft PR #48. 2026-11-30: B27/B30 stage 83 approved artwork records as review previews; B31 splits the boathouse impact/aftermath presentation without changing approved words or outcomes. Native-grid production-craft approval, final chapter title and gameplay integration remain separate; no merge or Pages publication.",
+  "notForGameplay": false,
+  "reviewCheckpoint": "2026-11-28: complete Chapter 5 assembled from the approved records 01-69 (audit 69 is the coverage index) for Nate's assembled-story review in draft PR #48. 2026-11-30: B27/B30 stage 83 approved artwork records as review previews; B31 splits the boathouse impact/aftermath presentation without changing approved words or outcomes. Native-grid production-craft approval, final chapter title and gameplay integration remain separate; no merge or Pages publication. 2026-12-04: notForGameplay lifted on the gameplay integration branch integration/ch05-gameplay-20261204 (docs/155; game docs/109), as for Chapter 4 (docs/154). No narrative, choice, check or image change.",
   "titleStatus": "Provisional display label. A Little Privacy remains a working title only; no final chapter title is approved.",
   "authority": [
    "docs/chapter-05/WHOLE_NARRATIVE_COVERAGE_AND_EXIT_AUDIT_69.md",
@@ -18,7 +18,7 @@
    "bridal_corridor_departure",
    "bridal_lavatory_departure"
   ],
-  "chapter4Transition": "Chapter 4's three park exits keep their approved BEGIN AGAIN terminal cards; no playable Chapter 4 to 5 hand-off is claimed. ch5_park_edge recognises ch4_exit_route in its opening variants.",
+  "chapter4Transition": "Chapter 4's three park exits hand off with one CONTINUE card into chapter-05 (docs/155; Chapter 3 -> 4 precedent, docs/154). Each exit keeps its approved narration and its ch4_exit_route effect; ch5_park_edge recognises ch4_exit_route in its opening variants.",
   "terminalEntries": {
    "service_pedestrian_gate": "service_gate_exit",
    "dispatch_gate": "dispatch_gate_exit",
@@ -29,7 +29,7 @@
   "presentation": "Second person present; long scenes split with CONTINUE; voice-only speakers in narration via say/who; only the representative and keeper have dialogue nodes (portrait demands). Hidden d6 with risk markers on checked cards only; base +1 commitment variants are separate mutually exclusive cards of one check family. Six visible inventory slots scroll; no capacity cap.",
   "engineRequirementCarried": "Item-gated and exhausted actions carry missingReason (REQUIRES ... / NOT IN INVENTORY, ALREADY ATTEMPTED). Showing them disabled rather than hidden is the outstanding engine presentation requirement (game issue #29); this annotation does not implement it.",
   "preservedSection": "story/review/chapter-05-later-park/ stays byte-identical as the approved 36-node subsection record; its nodes appear here with fence-side/foam toilet ids renamed and three schema fixes (see handoff 71).",
-  "deathExport": "story/death-presentations.export.json intentionally excludes this chapter while notForGameplay is true."
+  "deathExport": "story/death-presentations.export.json includes this chapter's twelve fatal popups now that notForGameplay is false (docs/155)."
  },
  "nodes": {
   "ch5_park_edge": {
