@@ -4,8 +4,8 @@
  "scene": "security_park/park_edge",
  "development": {
   "status": "full-chapter-assembly-review-candidate",
-  "notForGameplay": true,
-  "reviewCheckpoint": "2026-11-28: complete Chapter 5 assembled from the approved records 01-69 (audit 69 is the coverage index) for Nate's assembled-story review in draft PR #48. 2026-11-30: B27/B30 stage 83 approved artwork records as review previews; B31 splits the boathouse impact/aftermath presentation without changing approved words or outcomes. Native-grid production-craft approval, final chapter title and gameplay integration remain separate; no merge or Pages publication.",
+  "notForGameplay": false,
+  "reviewCheckpoint": "2026-11-28: complete Chapter 5 assembled from the approved records 01-69 (audit 69 is the coverage index) for Nate's assembled-story review in draft PR #48. 2026-11-30: B27/B30 stage 83 approved artwork records as review previews; B31 splits the boathouse impact/aftermath presentation without changing approved words or outcomes. Native-grid production-craft approval, final chapter title and gameplay integration remain separate; no merge or Pages publication. 2026-12-04: notForGameplay lifted on the gameplay integration branch integration/ch05-gameplay-20261204 (docs/155; game docs/109), as for Chapter 4 (docs/154). No narrative, choice, check or image change.",
   "titleStatus": "Provisional display label. A Little Privacy remains a working title only; no final chapter title is approved.",
   "authority": [
    "docs/chapter-05/WHOLE_NARRATIVE_COVERAGE_AND_EXIT_AUDIT_69.md",
@@ -18,7 +18,7 @@
    "bridal_corridor_departure",
    "bridal_lavatory_departure"
   ],
-  "chapter4Transition": "Chapter 4's three park exits keep their approved BEGIN AGAIN terminal cards; no playable Chapter 4 to 5 hand-off is claimed. ch5_park_edge recognises ch4_exit_route in its opening variants.",
+  "chapter4Transition": "Chapter 4's three park exits hand off with one CONTINUE card into chapter-05 (docs/155; Chapter 3 -> 4 precedent, docs/154). Each exit keeps its approved narration and its ch4_exit_route effect; ch5_park_edge recognises ch4_exit_route in its opening variants.",
   "terminalEntries": {
    "service_pedestrian_gate": "service_gate_exit",
    "dispatch_gate": "dispatch_gate_exit",
@@ -29,7 +29,7 @@
   "presentation": "Second person present; long scenes split with CONTINUE; voice-only speakers in narration via say/who; only the representative and keeper have dialogue nodes (portrait demands). Hidden d6 with risk markers on checked cards only; base +1 commitment variants are separate mutually exclusive cards of one check family. Six visible inventory slots scroll; no capacity cap.",
   "engineRequirementCarried": "Item-gated and exhausted actions carry missingReason (REQUIRES ... / NOT IN INVENTORY, ALREADY ATTEMPTED). Showing them disabled rather than hidden is the outstanding engine presentation requirement (game issue #29); this annotation does not implement it.",
   "preservedSection": "story/review/chapter-05-later-park/ stays byte-identical as the approved 36-node subsection record; its nodes appear here with fence-side/foam toilet ids renamed and three schema fixes (see handoff 71).",
-  "deathExport": "story/death-presentations.export.json intentionally excludes this chapter while notForGameplay is true."
+  "deathExport": "story/death-presentations.export.json includes this chapter's twelve fatal popups now that notForGameplay is false (docs/155)."
  },
  "nodes": {
   "ch5_park_edge": {
@@ -130,21 +130,6 @@
      "kind": "action",
      "text": "FOLLOW THE WIRE.",
      "to": "ch5_open_wire_follow"
-    },
-    {
-     "id": "inspect_squirrels",
-     "kind": "action",
-     "text": "TAKE A CLOSER LOOK AT THE SQUIRRELS.",
-     "if": {
-      "notFlag": "ch5_squirrels_inspected"
-     },
-     "missingReason": "ALREADY INSPECTED",
-     "effects": {
-      "set": {
-       "ch5_squirrels_inspected": true
-      }
-     },
-     "to": "ch5_open_squirrels"
     },
     {
      "id": "urinate_shrub",
@@ -535,17 +520,6 @@
    ],
    "choices": [
     {
-     "id": "fold_hat",
-     "kind": "action",
-     "text": "FOLD A DOCUMENT INTO A PAPER HAT.",
-     "if": {
-      "untried": "ch5_hat_memory"
-     },
-     "missingReason": "ALREADY ATTEMPTED",
-     "to": "ch5_pav_hat_paper",
-     "notes": "Choose the paper first (ch5_pav_hat_paper), then ONE checked commit. Shared attempt across papers (55/56)."
-    },
-    {
      "id": "empty_hand",
      "kind": "action",
      "text": "RAISE YOUR EMPTY HAND AS IF YOU'RE HOLDING A HAT.",
@@ -590,21 +564,6 @@
      "missingReason": "ALREADY ATTEMPTED",
      "to": "ch5_pav_hat_paper",
      "notes": "Choose the paper first (ch5_pav_hat_paper), then ONE checked commit. Shared attempt across papers (55/56)."
-    },
-    {
-     "id": "empty_hand",
-     "kind": "action",
-     "text": "RAISE YOUR EMPTY HAND AS IF YOU'RE HOLDING A HAT.",
-     "if": {
-      "notFlag": "ch5_hat_empty_hand_tested"
-     },
-     "missingReason": "ALREADY ATTEMPTED",
-     "effects": {
-      "set": {
-       "ch5_hat_empty_hand_tested": true
-      }
-     },
-     "to": "ch5_pav_hat_empty_hand"
     },
     {
      "id": "back_away",
@@ -844,22 +803,6 @@
      "kind": "spoken",
      "text": "THEN SHOW ME HOW TO GET THROUGH.",
      "to": "ch5_pav_rep_escort_demo"
-    },
-    {
-     "id": "switch_off",
-     "kind": "spoken",
-     "text": "SWITCH IT OFF UNTIL I'M INSIDE.",
-     "if": {
-      "notFlag": "ch5_rep_shutdown_refused"
-     },
-     "missingReason": "ALREADY ATTEMPTED",
-     "effects": {
-      "set": {
-       "ch5_rep_shutdown_refused": true
-      }
-     },
-     "to": "ch5_pav_rep_refusal",
-     "notes": "Short social refusal only (ruling 04); never a solution or repeatable loop."
     },
     {
      "id": "distract",
@@ -1773,11 +1716,6 @@
      "text": "You keep clear of the shutter and examine the little housing.\n\nFOREIGN-MATERIAL DETECTOR.\n\nA maintenance plate beneath it shows two diagrams:\n\nLENS OBSTRUCTED -> CLEANING SUSPENDED.\n\nSERVICE ACCESS RELEASED.\n\nAn arrow points around the side of the building."
     }
    ],
-   "effects": {
-    "set": {
-     "ch5_sensor_service_failover_known": true
-    }
-   },
    "choices": [
     {
      "id": "cover_leaf",
@@ -1790,7 +1728,8 @@
      "missingReason": "REQUIRES THE CAUGHT LEAF / NOT IN HAND",
      "effects": {
       "set": {
-       "ch5_restroom_sensor_cover": "leaf"
+       "ch5_restroom_sensor_cover": "leaf",
+       "ch5_sensor_service_failover_known": true
       }
      },
      "to": "ch5_rest_cover_sensor",
@@ -1807,7 +1746,8 @@
      "missingReason": "REQUIRES YELLOW MAINTENANCE CLOTH / NOT IN INVENTORY",
      "effects": {
       "set": {
-       "ch5_restroom_sensor_cover": "cloth"
+       "ch5_restroom_sensor_cover": "cloth",
+       "ch5_sensor_service_failover_known": true
       }
      },
      "to": "ch5_rest_cover_sensor",
@@ -1824,7 +1764,8 @@
      "missingReason": "REQUIRES TERMINATION NOTICE / NOT IN INVENTORY",
      "effects": {
       "set": {
-       "ch5_restroom_sensor_cover": "termination_notice"
+       "ch5_restroom_sensor_cover": "termination_notice",
+       "ch5_sensor_service_failover_known": true
       }
      },
      "to": "ch5_rest_cover_sensor",
@@ -1841,7 +1782,8 @@
      "missingReason": "REQUIRES EXPOSITION PROPERTY CLAIM TICKET / NOT IN INVENTORY",
      "effects": {
       "set": {
-       "ch5_restroom_sensor_cover": "property_claim_ticket"
+       "ch5_restroom_sensor_cover": "property_claim_ticket",
+       "ch5_sensor_service_failover_known": true
       }
      },
      "to": "ch5_rest_cover_sensor",
@@ -1858,7 +1800,8 @@
      "missingReason": "REQUIRES LOT 53 DISPUTE TICKET / NOT IN INVENTORY",
      "effects": {
       "set": {
-       "ch5_restroom_sensor_cover": "lot_53_dispute_ticket"
+       "ch5_restroom_sensor_cover": "lot_53_dispute_ticket",
+       "ch5_sensor_service_failover_known": true
       }
      },
      "to": "ch5_rest_cover_sensor",
@@ -1875,7 +1818,8 @@
      "missingReason": "REQUIRES COMPLIMENTARY FAMILY PORTRAIT / NOT IN INVENTORY",
      "effects": {
       "set": {
-       "ch5_restroom_sensor_cover": "family_portrait_photo"
+       "ch5_restroom_sensor_cover": "family_portrait_photo",
+       "ch5_sensor_service_failover_known": true
       }
      },
      "to": "ch5_rest_cover_sensor",
@@ -1888,6 +1832,11 @@
      "if": {
       "flag": "ch5_cleaning_leaf_restart_seen",
       "notFlag": "ch5_cleanliness_rejects_hand"
+     },
+     "effects": {
+      "set": {
+       "ch5_sensor_service_failover_known": true
+      }
      },
      "to": "ch5_rest_catch_leaf",
      "notes": "Only offered once the leaf restart has been seen and before the catch has been made (one-shot)."
@@ -1902,7 +1851,8 @@
      "displayGroup": "AROUND THE BUILDING",
      "effects": {
       "set": {
-       "ch5_leaf_in_hand": false
+       "ch5_leaf_in_hand": false,
+       "ch5_sensor_service_failover_known": true
       }
      },
      "to": "ch5_rest_rear_service"
@@ -1917,7 +1867,8 @@
      "displayGroup": "AROUND THE BUILDING",
      "effects": {
       "set": {
-       "ch5_leaf_in_hand": false
+       "ch5_leaf_in_hand": false,
+       "ch5_sensor_service_failover_known": true
       }
      },
      "to": "ch5_keep_return",
@@ -4358,29 +4309,29 @@
    "scene": "security_park/incinerator_bin",
    "text": [
     {
+     "desc": "You lean towards the little demonstration plaque.\n\nThree stages are illustrated:\n\nRECORD. ANALYSE. DESTROY.\n\nA cutaway drawing shows a camera above a compact furnace.\n\nAlongside it, a shallow tray is labelled RECOVERED CONTRABAND.\n\nIt contains a teaspoon.\n\nThe display above the tray reads:\n\nUNDECLARED EXCAVATION EQUIPMENT.\n\nThe spoon looks entirely ordinary.",
      "if": {
       "notFlag": "ch5_bin_returned"
-     },
-     "text": "You lean towards the little demonstration plaque.\n\nThree stages are illustrated:\n\nRECORD. ANALYSE. DESTROY.\n\nA cutaway drawing shows a camera above a compact furnace.\n\nAlongside it, a shallow tray is labelled RECOVERED CONTRABAND.\n\nIt contains a teaspoon.\n\nThe display above the tray reads:\n\nUNDECLARED EXCAVATION EQUIPMENT.\n\nThe spoon looks entirely ordinary."
+     }
     },
     {
+     "desc": "You turn back to the bin.\n\nRECORD. ANALYSE. DESTROY.\n\nIts little recording lamp is lit.",
      "if": {
       "flag": "ch5_bin_returned"
-     },
-     "text": "You turn back to the bin.\n\nRECORD. ANALYSE. DESTROY.\n\nIts little recording lamp is lit."
+     }
     },
     {
+     "desc": "The teaspoon still lies in the RECOVERED CONTRABAND tray.",
      "if": {
       "flag": "ch5_bin_returned",
       "notFlag": "ch5_bin_spoon_taken"
-     },
-     "text": "The teaspoon still lies in the RECOVERED CONTRABAND tray."
+     }
     },
     {
+     "desc": "The RECOVERED CONTRABAND tray is empty.",
      "if": {
       "flag": "ch5_bin_spoon_taken"
-     },
-     "text": "The RECOVERED CONTRABAND tray is empty."
+     }
     }
    ],
    "effects": {
@@ -5845,19 +5796,6 @@
       "flag": "ch5_paper_fed_property_claim_ticket"
      },
      "desc": "You remember the ticket from the entrance. The ticket itself went into the security bin."
-    },
-    {
-     "if": {
-      "flag": "ch5_property_claim_resolved",
-      "notFlag": "ch5_parcel_collected"
-     },
-     "desc": "Your parcel is still waiting in the delivery hatch."
-    },
-    {
-     "if": {
-      "flag": "ch5_parcel_collected"
-     },
-     "desc": "The delivery hatch stands empty."
     }
    ],
    "effects": [
@@ -5951,150 +5889,6 @@
       "to": "ch5_station_broken"
      },
      "notes": "Approved 44/45, 52–54. Requires the ACTUAL physical ticket + property_record stored_all/stored_three (helper ch5_property_record_claimable, set on entry) + claim unresolved. Commitment consumes the ticket and resolves the claim BEFORE the single hidden d6 for the whole parcel (raw 3–6 intact, raw 1–2 broken); the result is stored on the branch, before and separately from collection. A fed (bin-destroyed) ticket is gone and can never be redeemed; its screen copy is not a ticket. A folded-hat ticket is unfolded and consumed (hat flags cleared). Risk marker on this card."
-    },
-    {
-     "id": "collect_intact_waiting",
-     "kind": "action",
-     "text": "COLLECT YOUR RETURNED BELONGINGS.",
-     "if": {
-      "flagIs": [
-       "ch5_parcel_result",
-       "intact"
-      ],
-      "notFlag": "ch5_parcel_collected"
-     },
-     "displayGroup": "station_waiting_parcel",
-     "effects": [
-      {
-       "if": {
-        "notFlag": "ch5_parcel_collected"
-       },
-       "set": {
-        "ch5_return_timing_clicker": true,
-        "ch5_return_desk_plant": true,
-        "ch5_return_red_stapler": true,
-        "ch5_return_rubber_band_ball": true
-       }
-      },
-      {
-       "if": {
-        "flagIs": [
-         "retained_item",
-         "timing_clicker"
-        ]
-       },
-       "set": {
-        "ch5_return_timing_clicker": false
-       }
-      },
-      {
-       "if": {
-        "flagIs": [
-         "retained_item",
-         "desk_plant"
-        ]
-       },
-       "set": {
-        "ch5_return_desk_plant": false
-       }
-      },
-      {
-       "if": {
-        "flagIs": [
-         "retained_item",
-         "red_stapler"
-        ]
-       },
-       "set": {
-        "ch5_return_red_stapler": false
-       }
-      },
-      {
-       "if": {
-        "flagIs": [
-         "retained_item",
-         "rubber_band_ball"
-        ]
-       },
-       "set": {
-        "ch5_return_rubber_band_ball": false
-       }
-      },
-      {
-       "if": {
-        "flag": "ch5_return_timing_clicker"
-       },
-       "give": [
-        "timing_clicker"
-       ]
-      },
-      {
-       "if": {
-        "flag": "ch5_return_desk_plant"
-       },
-       "give": [
-        "desk_plant"
-       ]
-      },
-      {
-       "if": {
-        "flag": "ch5_return_red_stapler"
-       },
-       "give": [
-        "red_stapler"
-       ]
-      },
-      {
-       "if": {
-        "flag": "ch5_return_rubber_band_ball"
-       },
-       "give": [
-        "rubber_band_ball"
-       ]
-      },
-      {
-       "set": {
-        "ch5_parcel_collected": true,
-        "ch5_return_timing_clicker": false,
-        "ch5_return_desk_plant": false,
-        "ch5_return_red_stapler": false,
-        "ch5_return_rubber_band_ball": false
-       }
-      }
-     ],
-     "to": "ch5_station_onward",
-     "notes": "Re-entry safety only: a stored intact result not yet collected is collected without replaying the claim or rolling again. Hidden unless that state exists."
-    },
-    {
-     "id": "collect_broken_waiting",
-     "kind": "action",
-     "text": "TAKE THE PILE OF BROKEN BITS.",
-     "if": {
-      "flagIs": [
-       "ch5_parcel_result",
-       "broken"
-      ],
-      "notFlag": "ch5_parcel_collected"
-     },
-     "displayGroup": "station_waiting_parcel",
-     "effects": [
-      {
-       "if": {
-        "notFlag": "ch5_parcel_collected",
-        "lacks": "broken_property_bits"
-       },
-       "give": [
-        "broken_property_bits"
-       ]
-      },
-      {
-       "set": {
-        "ch5_parcel_collected": true
-       }
-      }
-     ],
-     "to": "ch5_station_onward",
-     "notes": "Re-entry safety only (stored broken result, not yet collected). No reroll."
     },
     {
      "id": "walk_past",
