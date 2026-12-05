@@ -63,3 +63,23 @@ Every storyboard-review CI step, run locally on the branch head:
 ## Not changed
 
 Narration (but the removals above), every other choice, condition, check, item, approved image and preview, Chapters 1–4 (but the three hand-off cards), the provisional title.
+
+## 6. Merge and integration-status reconciliation (2026-12-05)
+
+**Authorization (Nate's Gameplay PMO, 2026-12-05):** merge, re-pin, reconcile, verify; no public game deployment. Normal merges only.
+
+- **This branch** was merged as PR #87: storyboard `main` `65649e11f9a2384ca9caed7ac3c31fc4cf2f5ee8`, a normal merge locked to `ed029eb`, with the same tree. Pages run 47565267238: success; the live site matches `main`.
+- **Game #35** was re-pinned to `65649e1` (revision stamps only; content `a1b6b0d1e3cf` unchanged; content QA 20/20) and merged as game `main` `1e6d5d207ce74c43c2e8e8fb4bf24dd0d12fb78d` (normal merge, same tree as `4b60b2f`).
+
+Reconciliation branch `integration/ch05-art-reconciliation-20261205` (from `65649e1`; Chapter 4 precedent docs/154 + game docs/107 section 11):
+
+| Commit | What |
+|---|---|
+| `c6ac7ed` | Step A: `assetPath` = `suggestedFilename` (the game's verified installed path) for exactly the 83 Chapter 5 records; previews move out of `pending-integration/` through `register-art` (83 R100 renames, same source and bytes). |
+| `1f7e4f6` | Death export: the twelve Chapter 5 popup paths. |
+| `a1fa840` | The twelve fatal popups gain `selectedSource` (game `main` file, git blob, SHA-256 = the first one their notes name). |
+| `c1a4874` | Written by the game's `sync.js publish` **from merged game `main` `1e6d5d2`**: 66 records `integrated`, the 17 intentional reuses stay `reused`; `story/game-integration.json` names that commit (324 images + 23 conditional references). Every one of the 83 is shown in play (56 node-selected scenes, the B31 state, 2 poses + conversation backgrounds, 5 slots + 5 views, 12 popups). |
+| `9a587d6` | Death export: the twelve statuses `integrated`. |
+| this commit | QA: the Chapter 5 death records (`qa-smoke`, `qa-ch5-chapter`) and the B31 records each pass in exactly one of two states: approved/reused with no path, or integrated/reused at exactly `suggestedFilename` with `game-integration.json` listing the key once at that path with the SHA-256 the notes name first (precedent `643a941`). Negative controls (a path without integration; a wrong SHA in the report) fail all three. |
+
+check-canon: OK (299 integrated, 26 reused, 28 approved).

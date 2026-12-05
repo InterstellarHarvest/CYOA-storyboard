@@ -121,11 +121,21 @@ assert.ok(artwork.deathScreens['pavilion/a_model_citizen']?.prompt,'death screen
 // death-art records stay exactly nine, and no other Chapter 4 death record may appear.
 const ch4DeathScreens=['final_occupancy','pressed_and_steamed','folded_for_convenience','made_to_measure'].map(x=>'grand_bellevue/'+x);
 assert.equal(Object.keys(artwork.deathScreens).filter(k=>!k.startsWith('grand_bellevue/')&&!k.startsWith('security_park/')).length,9,'nine pre-Chapter 4 fatal terminals and nine death-art source records');
-// Chapter 5 B27 selected the twelve fatality vignettes; the final B32 audit
-// retains their exact approved native PNGs, pending game integration.
+// Chapter 5 B27 selected the twelve fatality vignettes; the final B32 audit retains their exact approved native
+// PNGs. Each is in exactly one of two states (game docs/109 section 10; same rule as the B2-17 views above):
+// approved with no game path, or integrated at exactly its suggestedFilename with story/game-integration.json
+// listing the key once, at that path, with the SHA-256 its approval notes name first.
 {const ch5Deaths=Object.entries(artwork.deathScreens).filter(([k])=>k.startsWith('security_park/'));
  assert.equal(ch5Deaths.length,12,'Chapter 5 registers exactly twelve selected fatality vignettes');
- assert.ok(ch5Deaths.every(([,r])=>r.status==='approved'&&r.assetPath==null&&r.dimensions==='314x206'),'Chapter 5 death art is approved at native 314x206, with no game paths yet');}
+ for(const [k,r] of ch5Deaths){
+   assert.equal(r.dimensions,'314x206',k+' is native 314x206');
+   if(r.status==='approved'){assert.equal(r.assetPath,null,k+' has no game path before gameplay integration');continue;}
+   assert.equal(r.status,'integrated',k+': approved, or integrated by a game build');
+   assert.equal(r.assetPath,r.suggestedFilename,k+' is integrated at exactly its suggestedFilename');
+   const named=(/SHA-256[^0-9a-f]{0,3}([0-9a-f]{64})/.exec(String(r.notes||''))||[])[1];
+   const used=(ch4Integration?.images||[]).filter((i)=>i.key==='deathScreens:'+k);
+   assert.ok(ch4Integration?.game?.repo==='InterstellarHarvest/out-of-order'&&/^[0-9a-f]{40}$/.test(ch4Integration?.game?.commit||'')
+     &&used.length===1&&used[0].path===r.assetPath&&used[0].sha256===named,k+': the game integration report used exactly its approved bytes at that path');}}
 assert.deepEqual(Object.keys(artwork.deathScreens).filter(k=>k.startsWith('grand_bellevue/')).sort(),[...ch4DeathScreens].sort(),'Chapter 4 death art is exactly the four owner-approved fatal aftermaths');
 assert.ok(['approved','integrated'].includes(artwork.deathScreens['house_of_tomorrow/rest_assured'].status),'selected Rest Assured picture is already approved (integrated once the game reports it)');
 assert.equal(artwork.deathScreens['house_of_tomorrow/rest_assured'].selectedSource.sha256,

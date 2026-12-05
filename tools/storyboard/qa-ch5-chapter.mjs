@@ -488,8 +488,9 @@ for (const id of accept.newItems) {
   ok(art.items && art.items[id] && art.items[id].slot && art.items[id].inspect, 'item art demand (slot + inspect) for ' + id);
 }
 const exp = J('story/death-presentations.export.json');
+const ch5Integration = fs.existsSync(path.join(ROOT, 'story/game-integration.json')) ? J('story/game-integration.json') : null;
 // docs/155: with notForGameplay false the exporter emits exactly the twelve Chapter 5 fatal popups, each from its node's
-// owner-approved deathPopup and its approved 314x206 death-screen record (art pending game integration: no selected path).
+// owner-approved deathPopup and its approved 314x206 death-screen record (art pending game integration, or integrated with proof).
 {
   const c5 = (exp.entries || []).filter((e) => String(e.id).startsWith('chapter-05:'));
   const fatal = Object.entries(N).filter(([, n]) => n.deathPopup).map(([id]) => 'chapter-05:' + id).sort();
@@ -497,7 +498,16 @@ const exp = J('story/death-presentations.export.json');
   for (const e of c5) {
     const n = N[e.id.split(':')[1]], p = n.deathPopup, a = art.deathScreens[p.artRef];
     ok(e.title === p.title && e.narrativeBeat === p.description && JSON.stringify(e.body) === JSON.stringify([p.description]) && e.subtitle === p.subtitle, e.id + ': popup copy is the node deathPopup verbatim');
-    ok(e.artwork.id === p.artRef && e.artwork.status === 'approved' && a.status === 'approved' && e.artwork.selectedPath === null && e.artwork.scale === 2, e.id + ': approved art, pending integration, drawn at 2x');
+    // Exactly one of two states (game docs/109 section 10; Chapter 4 precedent 643a941): approved with no path before
+    // gameplay integration, or integrated at exactly its suggestedFilename with story/game-integration.json listing the
+    // key once, at that path, with the SHA-256 its approval notes name first.
+    const named = (/SHA-256[^0-9a-f]{0,3}([0-9a-f]{64})/.exec(String(a.notes || '')) || [])[1];
+    const used = (ch5Integration?.images || []).filter((i) => i.key === 'deathScreens:' + p.artRef);
+    const pending = e.artwork.status === 'approved' && a.status === 'approved' && a.assetPath === null && e.artwork.selectedPath === null;
+    const integrated = e.artwork.status === 'integrated' && a.status === 'integrated' && a.assetPath === a.suggestedFilename && e.artwork.selectedPath === a.assetPath
+      && ch5Integration?.game?.repo === 'InterstellarHarvest/out-of-order' && /^[0-9a-f]{40}$/.test(ch5Integration?.game?.commit || '')
+      && used.length === 1 && used[0].path === a.assetPath && used[0].sha256 === named;
+    ok(e.artwork.id === p.artRef && (pending || integrated) && e.artwork.scale === 2, e.id + ': approved art pending integration, or integrated by a game build at its approved bytes; drawn at 2x');
     ok(e.popupStatus === 'owner-approved' && e.readyForGameplay === true, e.id + ': owner-approved popup ready for gameplay');
   }
   ok(!(exp.entries || []).some((e) => !String(e.id).startsWith('chapter-05:') && JSON.stringify(e).includes('security_park/')), 'no earlier chapter entry names Chapter 5 art');
