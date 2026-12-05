@@ -4358,29 +4358,29 @@
    "scene": "security_park/incinerator_bin",
    "text": [
     {
+     "desc": "You lean towards the little demonstration plaque.\n\nThree stages are illustrated:\n\nRECORD. ANALYSE. DESTROY.\n\nA cutaway drawing shows a camera above a compact furnace.\n\nAlongside it, a shallow tray is labelled RECOVERED CONTRABAND.\n\nIt contains a teaspoon.\n\nThe display above the tray reads:\n\nUNDECLARED EXCAVATION EQUIPMENT.\n\nThe spoon looks entirely ordinary.",
      "if": {
       "notFlag": "ch5_bin_returned"
-     },
-     "text": "You lean towards the little demonstration plaque.\n\nThree stages are illustrated:\n\nRECORD. ANALYSE. DESTROY.\n\nA cutaway drawing shows a camera above a compact furnace.\n\nAlongside it, a shallow tray is labelled RECOVERED CONTRABAND.\n\nIt contains a teaspoon.\n\nThe display above the tray reads:\n\nUNDECLARED EXCAVATION EQUIPMENT.\n\nThe spoon looks entirely ordinary."
+     }
     },
     {
+     "desc": "You turn back to the bin.\n\nRECORD. ANALYSE. DESTROY.\n\nIts little recording lamp is lit.",
      "if": {
       "flag": "ch5_bin_returned"
-     },
-     "text": "You turn back to the bin.\n\nRECORD. ANALYSE. DESTROY.\n\nIts little recording lamp is lit."
+     }
     },
     {
+     "desc": "The teaspoon still lies in the RECOVERED CONTRABAND tray.",
      "if": {
       "flag": "ch5_bin_returned",
       "notFlag": "ch5_bin_spoon_taken"
-     },
-     "text": "The teaspoon still lies in the RECOVERED CONTRABAND tray."
+     }
     },
     {
+     "desc": "The RECOVERED CONTRABAND tray is empty.",
      "if": {
       "flag": "ch5_bin_spoon_taken"
-     },
-     "text": "The RECOVERED CONTRABAND tray is empty."
+     }
     }
    ],
    "effects": {
