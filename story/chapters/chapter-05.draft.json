@@ -1716,11 +1716,6 @@
      "text": "You keep clear of the shutter and examine the little housing.\n\nFOREIGN-MATERIAL DETECTOR.\n\nA maintenance plate beneath it shows two diagrams:\n\nLENS OBSTRUCTED -> CLEANING SUSPENDED.\n\nSERVICE ACCESS RELEASED.\n\nAn arrow points around the side of the building."
     }
    ],
-   "effects": {
-    "set": {
-     "ch5_sensor_service_failover_known": true
-    }
-   },
    "choices": [
     {
      "id": "cover_leaf",
@@ -1733,7 +1728,8 @@
      "missingReason": "REQUIRES THE CAUGHT LEAF / NOT IN HAND",
      "effects": {
       "set": {
-       "ch5_restroom_sensor_cover": "leaf"
+       "ch5_restroom_sensor_cover": "leaf",
+       "ch5_sensor_service_failover_known": true
       }
      },
      "to": "ch5_rest_cover_sensor",
@@ -1750,7 +1746,8 @@
      "missingReason": "REQUIRES YELLOW MAINTENANCE CLOTH / NOT IN INVENTORY",
      "effects": {
       "set": {
-       "ch5_restroom_sensor_cover": "cloth"
+       "ch5_restroom_sensor_cover": "cloth",
+       "ch5_sensor_service_failover_known": true
       }
      },
      "to": "ch5_rest_cover_sensor",
@@ -1767,7 +1764,8 @@
      "missingReason": "REQUIRES TERMINATION NOTICE / NOT IN INVENTORY",
      "effects": {
       "set": {
-       "ch5_restroom_sensor_cover": "termination_notice"
+       "ch5_restroom_sensor_cover": "termination_notice",
+       "ch5_sensor_service_failover_known": true
       }
      },
      "to": "ch5_rest_cover_sensor",
@@ -1784,7 +1782,8 @@
      "missingReason": "REQUIRES EXPOSITION PROPERTY CLAIM TICKET / NOT IN INVENTORY",
      "effects": {
       "set": {
-       "ch5_restroom_sensor_cover": "property_claim_ticket"
+       "ch5_restroom_sensor_cover": "property_claim_ticket",
+       "ch5_sensor_service_failover_known": true
       }
      },
      "to": "ch5_rest_cover_sensor",
@@ -1801,7 +1800,8 @@
      "missingReason": "REQUIRES LOT 53 DISPUTE TICKET / NOT IN INVENTORY",
      "effects": {
       "set": {
-       "ch5_restroom_sensor_cover": "lot_53_dispute_ticket"
+       "ch5_restroom_sensor_cover": "lot_53_dispute_ticket",
+       "ch5_sensor_service_failover_known": true
       }
      },
      "to": "ch5_rest_cover_sensor",
@@ -1818,7 +1818,8 @@
      "missingReason": "REQUIRES COMPLIMENTARY FAMILY PORTRAIT / NOT IN INVENTORY",
      "effects": {
       "set": {
-       "ch5_restroom_sensor_cover": "family_portrait_photo"
+       "ch5_restroom_sensor_cover": "family_portrait_photo",
+       "ch5_sensor_service_failover_known": true
       }
      },
      "to": "ch5_rest_cover_sensor",
@@ -1831,6 +1832,11 @@
      "if": {
       "flag": "ch5_cleaning_leaf_restart_seen",
       "notFlag": "ch5_cleanliness_rejects_hand"
+     },
+     "effects": {
+      "set": {
+       "ch5_sensor_service_failover_known": true
+      }
      },
      "to": "ch5_rest_catch_leaf",
      "notes": "Only offered once the leaf restart has been seen and before the catch has been made (one-shot)."
@@ -1845,7 +1851,8 @@
      "displayGroup": "AROUND THE BUILDING",
      "effects": {
       "set": {
-       "ch5_leaf_in_hand": false
+       "ch5_leaf_in_hand": false,
+       "ch5_sensor_service_failover_known": true
       }
      },
      "to": "ch5_rest_rear_service"
@@ -1860,7 +1867,8 @@
      "displayGroup": "AROUND THE BUILDING",
      "effects": {
       "set": {
-       "ch5_leaf_in_hand": false
+       "ch5_leaf_in_hand": false,
+       "ch5_sensor_service_failover_known": true
       }
      },
      "to": "ch5_keep_return",

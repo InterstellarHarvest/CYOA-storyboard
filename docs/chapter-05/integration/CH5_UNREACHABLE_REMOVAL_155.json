@@ -275,5 +275,183 @@
     "desc": "The delivery hatch stands empty."
    }
   }
+ ],
+ "postRemoval": {
+  "revision": "e36ab5eb321d65e97f2c401253c0befa7b2e39f9",
+  "sha256": "6299e291b90f94db88c33e9dd87e83ad58df02d1329aacc070115e91bbcbcd4c"
+ },
+ "corrections": [
+  {
+   "node": "ch5_rest_lens",
+   "ruling": "Nate, 2026-12-04: the node set ch5_sensor_service_failover_known in its own arrival effects; the game applies arrival effects before choosing the text variant (docs/72), so the approved first-look description could never show. The flag-set moves from the node's arrival onto each of its nine outgoing choices. No words change.",
+   "flag": "ch5_sensor_service_failover_known",
+   "before": {
+    "mode": "narrative",
+    "scene": "security_park/brick_restroom_front",
+    "text": [
+     {
+      "if": {
+       "flag": "ch5_sensor_service_failover_known"
+      },
+      "text": "You look up at the little housing again.\n\nFOREIGN-MATERIAL DETECTOR.\n\nLENS OBSTRUCTED -> CLEANING SUSPENDED.\n\nSERVICE ACCESS RELEASED."
+     },
+     {
+      "text": "You keep clear of the shutter and examine the little housing.\n\nFOREIGN-MATERIAL DETECTOR.\n\nA maintenance plate beneath it shows two diagrams:\n\nLENS OBSTRUCTED -> CLEANING SUSPENDED.\n\nSERVICE ACCESS RELEASED.\n\nAn arrow points around the side of the building."
+     }
+    ],
+    "effects": {
+     "set": {
+      "ch5_sensor_service_failover_known": true
+     }
+    },
+    "choices": [
+     {
+      "id": "cover_leaf",
+      "kind": "action",
+      "text": "COVER THE LENS WITH THE LEAF.",
+      "if": {
+       "flag": "ch5_leaf_in_hand"
+      },
+      "displayGroup": "COVER THE LENS",
+      "missingReason": "REQUIRES THE CAUGHT LEAF / NOT IN HAND",
+      "effects": {
+       "set": {
+        "ch5_restroom_sensor_cover": "leaf"
+       }
+      },
+      "to": "ch5_rest_cover_sensor",
+      "notes": "Leaf is a temporary held scene prop (ch5_leaf_in_hand), not an inventory item (review 47)."
+     },
+     {
+      "id": "cover_cloth",
+      "kind": "action",
+      "text": "COVER THE LENS WITH THE YELLOW MAINTENANCE CLOTH.",
+      "if": {
+       "has": "park_maintenance_cloth"
+      },
+      "displayGroup": "COVER THE LENS",
+      "missingReason": "REQUIRES YELLOW MAINTENANCE CLOTH / NOT IN INVENTORY",
+      "effects": {
+       "set": {
+        "ch5_restroom_sensor_cover": "cloth"
+       }
+      },
+      "to": "ch5_rest_cover_sensor",
+      "notes": "Review 47 approved material. The item is NOT taken: the covering is retrieved in the result; identity, marks and any folded-hat state are preserved."
+     },
+     {
+      "id": "cover_termination_notice",
+      "kind": "action",
+      "text": "COVER THE LENS WITH THE TERMINATION NOTICE.",
+      "if": {
+       "has": "termination_notice"
+      },
+      "displayGroup": "COVER THE LENS",
+      "missingReason": "REQUIRES TERMINATION NOTICE / NOT IN INVENTORY",
+      "effects": {
+       "set": {
+        "ch5_restroom_sensor_cover": "termination_notice"
+       }
+      },
+      "to": "ch5_rest_cover_sensor",
+      "notes": "Review 47 approved material. The item is NOT taken: the covering is retrieved in the result; identity, marks and any folded-hat state are preserved."
+     },
+     {
+      "id": "cover_property_claim_ticket",
+      "kind": "action",
+      "text": "COVER THE LENS WITH THE PROPERTY CLAIM TICKET.",
+      "if": {
+       "has": "property_claim_ticket"
+      },
+      "displayGroup": "COVER THE LENS",
+      "missingReason": "REQUIRES EXPOSITION PROPERTY CLAIM TICKET / NOT IN INVENTORY",
+      "effects": {
+       "set": {
+        "ch5_restroom_sensor_cover": "property_claim_ticket"
+       }
+      },
+      "to": "ch5_rest_cover_sensor",
+      "notes": "Review 47 approved material. The item is NOT taken: the covering is retrieved in the result; identity, marks and any folded-hat state are preserved."
+     },
+     {
+      "id": "cover_lot_53_dispute_ticket",
+      "kind": "action",
+      "text": "COVER THE LENS WITH THE LOT 53 DISPUTE TICKET.",
+      "if": {
+       "has": "lot_53_dispute_ticket"
+      },
+      "displayGroup": "COVER THE LENS",
+      "missingReason": "REQUIRES LOT 53 DISPUTE TICKET / NOT IN INVENTORY",
+      "effects": {
+       "set": {
+        "ch5_restroom_sensor_cover": "lot_53_dispute_ticket"
+       }
+      },
+      "to": "ch5_rest_cover_sensor",
+      "notes": "Review 47 approved material. The item is NOT taken: the covering is retrieved in the result; identity, marks and any folded-hat state are preserved."
+     },
+     {
+      "id": "cover_family_portrait_photo",
+      "kind": "action",
+      "text": "COVER THE LENS WITH THE FAMILY PORTRAIT.",
+      "if": {
+       "has": "family_portrait_photo"
+      },
+      "displayGroup": "COVER THE LENS",
+      "missingReason": "REQUIRES COMPLIMENTARY FAMILY PORTRAIT / NOT IN INVENTORY",
+      "effects": {
+       "set": {
+        "ch5_restroom_sensor_cover": "family_portrait_photo"
+       }
+      },
+      "to": "ch5_rest_cover_sensor",
+      "notes": "Review 47 approved material. The item is NOT taken: the covering is retrieved in the result; identity, marks and any folded-hat state are preserved."
+     },
+     {
+      "id": "catch_leaf",
+      "kind": "action",
+      "text": "CATCH THE NEXT LEAF BEFORE IT BLOWS INSIDE.",
+      "if": {
+       "flag": "ch5_cleaning_leaf_restart_seen",
+       "notFlag": "ch5_cleanliness_rejects_hand"
+      },
+      "to": "ch5_rest_catch_leaf",
+      "notes": "Only offered once the leaf restart has been seen and before the catch has been made (one-shot)."
+     },
+     {
+      "id": "service",
+      "kind": "action",
+      "text": "LOOK FOR A SERVICE ENTRANCE AROUND THE BUILDING.",
+      "if": {
+       "notFlag": "ch5_keeper_met"
+      },
+      "displayGroup": "AROUND THE BUILDING",
+      "effects": {
+       "set": {
+        "ch5_leaf_in_hand": false
+       }
+      },
+      "to": "ch5_rest_rear_service"
+     },
+     {
+      "id": "service_keeper_again",
+      "kind": "action",
+      "text": "GO BACK ROUND TO THE KEEPER'S HUT.",
+      "if": {
+       "flag": "ch5_keeper_met"
+      },
+      "displayGroup": "AROUND THE BUILDING",
+      "effects": {
+       "set": {
+        "ch5_leaf_in_hand": false
+       }
+      },
+      "to": "ch5_keep_return",
+      "notes": "State variant of the rear-service card for a player who has already met the keeper (took the cloth and came back). Does not replay the first meeting or re-offer the cloth."
+     }
+    ],
+    "notes": "Review 47 approved materials: held leaf, park_maintenance_cloth, loose termination_notice / property_claim_ticket / lot_53_dispute_ticket, family_portrait_photo. No key/card/badge/Staff Pass as substitute. Missing material: disabled with reason; never granted silently. Ungated forward route = around the building (keeper or keeper-again variant). The second text variant (already-examined) is authored connective reusing the plate wording."
+   }
+  }
  ]
 }

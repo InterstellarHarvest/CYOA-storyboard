@@ -1,5 +1,6 @@
 #!/usr/bin/env node
-// Chapter 5 unreachable-content removal (docs/155 section 3; Nate's ruling 2026-12-04, game docs/109).
+// Chapter 5 unreachable-content removal and the ch5_rest_lens arrival-flag correction (docs/155 section 3; Nate's
+// rulings 2026-12-04, game docs/109).
 //
 // Six choices and two text runs of story/chapters/chapter-05.draft.json could never be shown by any route. They were
 // removed on the gameplay integration branch. This check is self-contained (it needs no git history):
@@ -30,8 +31,23 @@ const cur = JSON.parse(fs.readFileSync(path.join(ROOT, CH), 'utf8'));
 let fails = 0, oks = 0;
 const ok = (c, m) => { if (c) oks++; else { fails++; console.log('  x ' + m); } };
 
+// 0. Later corrections (the ch5_rest_lens arrival-flag move, also Nate's ruling 2026-12-04), undone first: the chapter
+//    before them is exactly the post-removal chapter (its pinned SHA-256). Each correction is proved below.
+const postRemoval = JSON.parse(JSON.stringify(cur));
+(man.corrections || []).forEach((c) => { postRemoval.nodes[c.node] = c.before; });
+ok(crypto.createHash('sha256').update(JSON.stringify(postRemoval, null, 1) + '\n').digest('hex') === man.postRemoval.sha256, 'undoing the recorded corrections does not rebuild the post-removal chapter');
+for (const c of man.corrections || []) {
+  const now = cur.nodes[c.node], was = c.before, f = c.flag;
+  const strip = (n) => { const x = JSON.parse(JSON.stringify(n)); delete x.effects; x.choices = x.choices.map((ch) => { const y = JSON.parse(JSON.stringify(ch)); const fx = Array.isArray(y.effects) ? y.effects : y.effects ? [y.effects] : [];
+    fx.forEach((e) => { if (e.set) delete e.set[f]; }); y.effects = fx.filter((e) => Object.keys(e).some((k) => k !== 'set' || Object.keys(e.set).length)); if (!y.effects.length) delete y.effects; else if (y.effects.length === 1 && !Array.isArray(ch.effects)) y.effects = y.effects[0]; return y; }); return x; };
+  ok(JSON.stringify(was.effects) === JSON.stringify({ set: { [f]: true } }) && now.effects === undefined, c.node + ': the arrival set only ' + f + ' and now sets nothing');
+  ok(now.choices.length === was.choices.length && now.choices.every((ch) => JSON.stringify(ch.effects || {}).includes('"' + f + '":true')), c.node + ': every outgoing choice now sets ' + f + ' (downstream state unchanged)');
+  ok(JSON.stringify(strip(now)) === JSON.stringify(strip(was)), c.node + ': nothing but the placement of ' + f + ' changed (words, conditions, destinations, other effects)');
+  ok(Object.entries(cur.nodes).every(([id, n]) => id === c.node || JSON.stringify(n) === JSON.stringify(postRemoval.nodes[id])), c.node + ': no other node changed');
+}
+
 // 1. Reconstruction --------------------------------------------------------------------------------------------
-const pre = JSON.parse(JSON.stringify(cur));
+const pre = JSON.parse(JSON.stringify(postRemoval));
 // Re-insert in ascending original index per list so each lands where it was.
 const byList = {};
 man.removed.forEach((r) => { (byList[r.node + '|' + r.list] = byList[r.node + '|' + r.list] || []).push(r); });
@@ -87,7 +103,7 @@ for (const r of man.removed) {
 
 // 3. Nothing else changed --------------------------------------------------------------------------------------
 const strip = (ch) => { const c = JSON.parse(JSON.stringify(ch)); man.removed.forEach((r) => { c.nodes[r.node][r.list] = c.nodes[r.node][r.list].filter((x) => JSON.stringify(x) !== JSON.stringify(r.element)); }); return c; };
-ok(JSON.stringify(strip(pre)) === JSON.stringify(cur), 'the current chapter is not exactly the pre-removal chapter minus the eight elements');
+ok(JSON.stringify(strip(pre)) === JSON.stringify(postRemoval), 'the post-removal chapter is not exactly the pre-removal chapter minus the eight elements');
 ok(Object.keys(cur.nodes).length === 181, '181 nodes');
 const cards = Object.values(cur.nodes).reduce((a, n) => a + (n.choices || []).filter((c) => !c.restart).length, 0);
 ok(cards === man.choicesAfter && man.choicesAfter === 294, 'player choice cards ' + cards + ', expected 294');
