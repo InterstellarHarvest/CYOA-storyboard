@@ -1,0 +1,95 @@
+#!/usr/bin/env node
+// Chapter 5 unreachable-content removal (docs/155 section 3; Nate's ruling 2026-12-04, game docs/109).
+//
+// Six choices and two text runs of story/chapters/chapter-05.draft.json could never be shown by any route. They were
+// removed on the gameplay integration branch. This check is self-contained (it needs no git history):
+//   1. reconstruction  re-inserting the removed elements recorded in docs/chapter-05/integration/
+//                      CH5_UNREACHABLE_REMOVAL_155.json, at their recorded positions, rebuilds the pre-removal chapter
+//                      byte for byte (its pinned SHA-256): the removal took exactly these eight elements, nothing else.
+//   2. proof           on that reconstructed pre-removal chapter, each removed element is structurally unreachable, with
+//                      every condition ignored except its own guard:
+//                      - "entry sets the guard": the card needs notFlag F (or untried C); every edge into its node sets
+//                        F truthy unconditionally (or is the check C itself), and nothing in the chapter ever sets F
+//                        false or unsets it (a check is rolled once);
+//                      - "no way back": the element needs flag F (or flagIs [F, v]); every place that sets F leads only
+//                        to nodes from which its node can never be reached again (graph closure, conditions ignored),
+//                        and its node's own arrival does not set F.
+//   3. unchanged       the current chapter is the reconstructed one minus exactly those elements: every node, every other
+//                      choice and run, every item, check and ending is identical.
+// Exit 1 on any failure.
+import fs from 'node:fs';
+import path from 'node:path';
+import crypto from 'node:crypto';
+import { fileURLToPath } from 'node:url';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
+const CH = 'story/chapters/chapter-05.draft.json';
+const MANIFEST = 'docs/chapter-05/integration/CH5_UNREACHABLE_REMOVAL_155.json';
+const man = JSON.parse(fs.readFileSync(path.join(ROOT, MANIFEST), 'utf8'));
+const cur = JSON.parse(fs.readFileSync(path.join(ROOT, CH), 'utf8'));
+let fails = 0, oks = 0;
+const ok = (c, m) => { if (c) oks++; else { fails++; console.log('  x ' + m); } };
+
+// 1. Reconstruction --------------------------------------------------------------------------------------------
+const pre = JSON.parse(JSON.stringify(cur));
+// Re-insert in ascending original index per list so each lands where it was.
+const byList = {};
+man.removed.forEach((r) => { (byList[r.node + '|' + r.list] = byList[r.node + '|' + r.list] || []).push(r); });
+Object.values(byList).forEach((rs) => rs.sort((a, b) => a.index - b.index).forEach((r) => pre.nodes[r.node][r.list].splice(r.index, 0, r.element)));
+const preText = JSON.stringify(pre, null, 1) + '\n';
+ok(crypto.createHash('sha256').update(preText).digest('hex') === man.preRemoval.sha256, 'reconstruction does not rebuild the pre-removal chapter ' + man.preRemoval.sha256.slice(0, 12));
+ok(man.removed.length === 8 && man.removed.filter((r) => r.list === 'choices').length === 6 && man.removed.filter((r) => r.list === 'text').length === 2, 'exactly six choices and two text runs removed');
+
+// 2. Proof on the pre-removal chapter --------------------------------------------------------------------------
+const N = pre.nodes;
+const fxList = (fx) => (Array.isArray(fx) ? fx : fx ? [fx] : []);
+// Every edge: { from, entry, to, effects (entry + outcome), check }.
+const edges = [];
+for (const [id, n] of Object.entries(N)) {
+  const add = (e, label) => {
+    const outs = e.check ? ['pass', 'fail'].map((k) => e[k]).filter(Boolean) : [e];
+    outs.forEach((o) => { const to = o.to || e.to; if (to) edges.push({ from: id, entry: label, to, effects: fxList(e.effects).concat(o === e ? [] : fxList(o.effects)), check: e.check && e.check.id }); });
+  };
+  (n.choices || []).forEach((c) => add(c, c.id));
+  ['show', 'use'].forEach((v) => Object.entries(n[v] || {}).forEach(([it, e]) => add(e, v + ':' + it)));
+}
+const setsTruthy = (fxs, f) => fxs.some((e) => !e.if && e.set && Object.prototype.hasOwnProperty.call(e.set, f) && !!e.set[f]);
+const setsAnyhow = (fxs, f) => fxs.some((e) => e.set && Object.prototype.hasOwnProperty.call(e.set, f));
+const everSetsFalsy = (f) => Object.values(N).some((n) => JSON.stringify(n).match(new RegExp('"' + f + '":(false|null|0|"")')));
+const closure = (starts) => {
+  const seen = new Set(starts), q = [...starts];
+  while (q.length) { const x = q.pop(); edges.filter((e) => e.from === x).forEach((e) => { if (!seen.has(e.to)) { seen.add(e.to); q.push(e.to); } }); }
+  return seen;
+};
+for (const r of man.removed) {
+  const where = r.node + ' ' + (r.list === 'choices' ? r.element.id : 'run ' + r.index);
+  const g = r.element.if || {};
+  if (r.proof === 'entry-sets-guard') {
+    const into = edges.filter((e) => e.to === r.node);
+    ok(into.length > 0, where + ': has ways in');
+    if (g.notFlag) {
+      ok(into.every((e) => setsTruthy(e.effects, g.notFlag)), where + ': some way in does not set ' + g.notFlag);
+      ok(!everSetsFalsy(g.notFlag) && !setsAnyhow(fxList(N[r.node].effects), g.notFlag), where + ': ' + g.notFlag + ' can be unset');
+    } else if (g.untried) {
+      ok(into.every((e) => e.check === g.untried), where + ': some way in does not roll ' + g.untried);
+    } else ok(false, where + ': no notFlag / untried guard');
+  } else if (r.proof === 'no-way-back') {
+    const f = g.flag || (g.flagIs && g.flagIs[0]);
+    ok(!!f, where + ': no positive flag guard');
+    const setterEdges = edges.filter((e) => setsAnyhow(e.effects, f) && fxList(e.effects).some((x) => x.set && x.set[f]));
+    const setterNodes = Object.entries(N).filter(([, n]) => fxList(n.effects).some((x) => x.set && x.set[f])).map(([id]) => id);
+    ok(setterEdges.length + setterNodes.length > 0, where + ': ' + f + ' is never set');
+    ok(!setterNodes.includes(r.node), where + ': its own arrival sets ' + f);
+    const reach = closure(setterEdges.map((e) => e.to).concat(setterNodes));
+    ok(!reach.has(r.node), where + ': ' + r.node + ' is reachable again after ' + f + ' is set');
+  } else ok(false, where + ': unknown proof ' + r.proof);
+}
+
+// 3. Nothing else changed --------------------------------------------------------------------------------------
+const strip = (ch) => { const c = JSON.parse(JSON.stringify(ch)); man.removed.forEach((r) => { c.nodes[r.node][r.list] = c.nodes[r.node][r.list].filter((x) => JSON.stringify(x) !== JSON.stringify(r.element)); }); return c; };
+ok(JSON.stringify(strip(pre)) === JSON.stringify(cur), 'the current chapter is not exactly the pre-removal chapter minus the eight elements');
+ok(Object.keys(cur.nodes).length === 181, '181 nodes');
+const cards = Object.values(cur.nodes).reduce((a, n) => a + (n.choices || []).filter((c) => !c.restart).length, 0);
+ok(cards === man.choicesAfter && man.choicesAfter === 294, 'player choice cards ' + cards + ', expected 294');
+console.log('Chapter 5 unreachable-content removal: ' + (fails ? 'FAIL' : 'PASS') + ' (' + oks + ' checks, ' + fails + ' failed; 6 choices + 2 runs, each structurally unreachable; nothing else changed)');
+process.exitCode = fails ? 1 : 0;

@@ -132,21 +132,6 @@
      "to": "ch5_open_wire_follow"
     },
     {
-     "id": "inspect_squirrels",
-     "kind": "action",
-     "text": "TAKE A CLOSER LOOK AT THE SQUIRRELS.",
-     "if": {
-      "notFlag": "ch5_squirrels_inspected"
-     },
-     "missingReason": "ALREADY INSPECTED",
-     "effects": {
-      "set": {
-       "ch5_squirrels_inspected": true
-      }
-     },
-     "to": "ch5_open_squirrels"
-    },
-    {
      "id": "urinate_shrub",
      "kind": "action",
      "text": "URINATE ON THE SHRUB.",
@@ -535,17 +520,6 @@
    ],
    "choices": [
     {
-     "id": "fold_hat",
-     "kind": "action",
-     "text": "FOLD A DOCUMENT INTO A PAPER HAT.",
-     "if": {
-      "untried": "ch5_hat_memory"
-     },
-     "missingReason": "ALREADY ATTEMPTED",
-     "to": "ch5_pav_hat_paper",
-     "notes": "Choose the paper first (ch5_pav_hat_paper), then ONE checked commit. Shared attempt across papers (55/56)."
-    },
-    {
      "id": "empty_hand",
      "kind": "action",
      "text": "RAISE YOUR EMPTY HAND AS IF YOU'RE HOLDING A HAT.",
@@ -590,21 +564,6 @@
      "missingReason": "ALREADY ATTEMPTED",
      "to": "ch5_pav_hat_paper",
      "notes": "Choose the paper first (ch5_pav_hat_paper), then ONE checked commit. Shared attempt across papers (55/56)."
-    },
-    {
-     "id": "empty_hand",
-     "kind": "action",
-     "text": "RAISE YOUR EMPTY HAND AS IF YOU'RE HOLDING A HAT.",
-     "if": {
-      "notFlag": "ch5_hat_empty_hand_tested"
-     },
-     "missingReason": "ALREADY ATTEMPTED",
-     "effects": {
-      "set": {
-       "ch5_hat_empty_hand_tested": true
-      }
-     },
-     "to": "ch5_pav_hat_empty_hand"
     },
     {
      "id": "back_away",
@@ -844,22 +803,6 @@
      "kind": "spoken",
      "text": "THEN SHOW ME HOW TO GET THROUGH.",
      "to": "ch5_pav_rep_escort_demo"
-    },
-    {
-     "id": "switch_off",
-     "kind": "spoken",
-     "text": "SWITCH IT OFF UNTIL I'M INSIDE.",
-     "if": {
-      "notFlag": "ch5_rep_shutdown_refused"
-     },
-     "missingReason": "ALREADY ATTEMPTED",
-     "effects": {
-      "set": {
-       "ch5_rep_shutdown_refused": true
-      }
-     },
-     "to": "ch5_pav_rep_refusal",
-     "notes": "Short social refusal only (ruling 04); never a solution or repeatable loop."
     },
     {
      "id": "distract",
@@ -5845,19 +5788,6 @@
       "flag": "ch5_paper_fed_property_claim_ticket"
      },
      "desc": "You remember the ticket from the entrance. The ticket itself went into the security bin."
-    },
-    {
-     "if": {
-      "flag": "ch5_property_claim_resolved",
-      "notFlag": "ch5_parcel_collected"
-     },
-     "desc": "Your parcel is still waiting in the delivery hatch."
-    },
-    {
-     "if": {
-      "flag": "ch5_parcel_collected"
-     },
-     "desc": "The delivery hatch stands empty."
     }
    ],
    "effects": [
@@ -5951,150 +5881,6 @@
       "to": "ch5_station_broken"
      },
      "notes": "Approved 44/45, 52–54. Requires the ACTUAL physical ticket + property_record stored_all/stored_three (helper ch5_property_record_claimable, set on entry) + claim unresolved. Commitment consumes the ticket and resolves the claim BEFORE the single hidden d6 for the whole parcel (raw 3–6 intact, raw 1–2 broken); the result is stored on the branch, before and separately from collection. A fed (bin-destroyed) ticket is gone and can never be redeemed; its screen copy is not a ticket. A folded-hat ticket is unfolded and consumed (hat flags cleared). Risk marker on this card."
-    },
-    {
-     "id": "collect_intact_waiting",
-     "kind": "action",
-     "text": "COLLECT YOUR RETURNED BELONGINGS.",
-     "if": {
-      "flagIs": [
-       "ch5_parcel_result",
-       "intact"
-      ],
-      "notFlag": "ch5_parcel_collected"
-     },
-     "displayGroup": "station_waiting_parcel",
-     "effects": [
-      {
-       "if": {
-        "notFlag": "ch5_parcel_collected"
-       },
-       "set": {
-        "ch5_return_timing_clicker": true,
-        "ch5_return_desk_plant": true,
-        "ch5_return_red_stapler": true,
-        "ch5_return_rubber_band_ball": true
-       }
-      },
-      {
-       "if": {
-        "flagIs": [
-         "retained_item",
-         "timing_clicker"
-        ]
-       },
-       "set": {
-        "ch5_return_timing_clicker": false
-       }
-      },
-      {
-       "if": {
-        "flagIs": [
-         "retained_item",
-         "desk_plant"
-        ]
-       },
-       "set": {
-        "ch5_return_desk_plant": false
-       }
-      },
-      {
-       "if": {
-        "flagIs": [
-         "retained_item",
-         "red_stapler"
-        ]
-       },
-       "set": {
-        "ch5_return_red_stapler": false
-       }
-      },
-      {
-       "if": {
-        "flagIs": [
-         "retained_item",
-         "rubber_band_ball"
-        ]
-       },
-       "set": {
-        "ch5_return_rubber_band_ball": false
-       }
-      },
-      {
-       "if": {
-        "flag": "ch5_return_timing_clicker"
-       },
-       "give": [
-        "timing_clicker"
-       ]
-      },
-      {
-       "if": {
-        "flag": "ch5_return_desk_plant"
-       },
-       "give": [
-        "desk_plant"
-       ]
-      },
-      {
-       "if": {
-        "flag": "ch5_return_red_stapler"
-       },
-       "give": [
-        "red_stapler"
-       ]
-      },
-      {
-       "if": {
-        "flag": "ch5_return_rubber_band_ball"
-       },
-       "give": [
-        "rubber_band_ball"
-       ]
-      },
-      {
-       "set": {
-        "ch5_parcel_collected": true,
-        "ch5_return_timing_clicker": false,
-        "ch5_return_desk_plant": false,
-        "ch5_return_red_stapler": false,
-        "ch5_return_rubber_band_ball": false
-       }
-      }
-     ],
-     "to": "ch5_station_onward",
-     "notes": "Re-entry safety only: a stored intact result not yet collected is collected without replaying the claim or rolling again. Hidden unless that state exists."
-    },
-    {
-     "id": "collect_broken_waiting",
-     "kind": "action",
-     "text": "TAKE THE PILE OF BROKEN BITS.",
-     "if": {
-      "flagIs": [
-       "ch5_parcel_result",
-       "broken"
-      ],
-      "notFlag": "ch5_parcel_collected"
-     },
-     "displayGroup": "station_waiting_parcel",
-     "effects": [
-      {
-       "if": {
-        "notFlag": "ch5_parcel_collected",
-        "lacks": "broken_property_bits"
-       },
-       "give": [
-        "broken_property_bits"
-       ]
-      },
-      {
-       "set": {
-        "ch5_parcel_collected": true
-       }
-      }
-     ],
-     "to": "ch5_station_onward",
-     "notes": "Re-entry safety only (stored broken result, not yet collected). No reroll."
     },
     {
      "id": "walk_past",

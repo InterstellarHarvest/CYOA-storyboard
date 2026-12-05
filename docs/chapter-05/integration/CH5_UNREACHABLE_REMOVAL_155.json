@@ -1,0 +1,279 @@
+{
+ "schema": "cyoa-ch5-unreachable-removal-v1",
+ "ruling": "Nate, 2026-12-04: remove on the storyboard integration branch exactly the six never-available choices and two never-shown text runs of Chapter 5 (game docs/109 section 3; storyboard docs/155 section 3). No other editorial change.",
+ "preRemoval": {
+  "revision": "f1665faabc6dc71ee1d4e3b1a23f13e4a27b8816",
+  "path": "story/chapters/chapter-05.draft.json",
+  "sha256": "512a06f91d566db5a03723fb6f3e7df8c3739e7c83a8af0cbade3f6b2660a783"
+ },
+ "choicesBefore": 300,
+ "choicesAfter": 294,
+ "proofs": {
+  "entry-sets-guard": "Every way into the node sets the card's own notFlag guard (or rolls its untried check), and nothing unsets it: the card can never be offered.",
+  "no-way-back": "The element needs a flag that is only set where its node can never be reached again (graph closure with every condition ignored), and its node does not set it on arrival."
+ },
+ "removed": [
+  {
+   "node": "ch5_open_squirrels",
+   "list": "choices",
+   "index": 1,
+   "proof": "entry-sets-guard",
+   "element": {
+    "id": "inspect_squirrels",
+    "kind": "action",
+    "text": "TAKE A CLOSER LOOK AT THE SQUIRRELS.",
+    "if": {
+     "notFlag": "ch5_squirrels_inspected"
+    },
+    "missingReason": "ALREADY INSPECTED",
+    "effects": {
+     "set": {
+      "ch5_squirrels_inspected": true
+     }
+    },
+    "to": "ch5_open_squirrels"
+   }
+  },
+  {
+   "node": "ch5_pav_hat_fail",
+   "list": "choices",
+   "index": 0,
+   "proof": "entry-sets-guard",
+   "element": {
+    "id": "fold_hat",
+    "kind": "action",
+    "text": "FOLD A DOCUMENT INTO A PAPER HAT.",
+    "if": {
+     "untried": "ch5_hat_memory"
+    },
+    "missingReason": "ALREADY ATTEMPTED",
+    "to": "ch5_pav_hat_paper",
+    "notes": "Choose the paper first (ch5_pav_hat_paper), then ONE checked commit. Shared attempt across papers (55/56)."
+   }
+  },
+  {
+   "node": "ch5_pav_hat_empty_hand",
+   "list": "choices",
+   "index": 1,
+   "proof": "entry-sets-guard",
+   "element": {
+    "id": "empty_hand",
+    "kind": "action",
+    "text": "RAISE YOUR EMPTY HAND AS IF YOU'RE HOLDING A HAT.",
+    "if": {
+     "notFlag": "ch5_hat_empty_hand_tested"
+    },
+    "missingReason": "ALREADY ATTEMPTED",
+    "effects": {
+     "set": {
+      "ch5_hat_empty_hand_tested": true
+     }
+    },
+    "to": "ch5_pav_hat_empty_hand"
+   }
+  },
+  {
+   "node": "ch5_pav_rep_refusal",
+   "list": "choices",
+   "index": 1,
+   "proof": "entry-sets-guard",
+   "element": {
+    "id": "switch_off",
+    "kind": "spoken",
+    "text": "SWITCH IT OFF UNTIL I'M INSIDE.",
+    "if": {
+     "notFlag": "ch5_rep_shutdown_refused"
+    },
+    "missingReason": "ALREADY ATTEMPTED",
+    "effects": {
+     "set": {
+      "ch5_rep_shutdown_refused": true
+     }
+    },
+    "to": "ch5_pav_rep_refusal",
+    "notes": "Short social refusal only (ruling 04); never a solution or repeatable loop."
+   }
+  },
+  {
+   "node": "ch5_property_station",
+   "list": "choices",
+   "index": 1,
+   "proof": "no-way-back",
+   "element": {
+    "id": "collect_intact_waiting",
+    "kind": "action",
+    "text": "COLLECT YOUR RETURNED BELONGINGS.",
+    "if": {
+     "flagIs": [
+      "ch5_parcel_result",
+      "intact"
+     ],
+     "notFlag": "ch5_parcel_collected"
+    },
+    "displayGroup": "station_waiting_parcel",
+    "effects": [
+     {
+      "if": {
+       "notFlag": "ch5_parcel_collected"
+      },
+      "set": {
+       "ch5_return_timing_clicker": true,
+       "ch5_return_desk_plant": true,
+       "ch5_return_red_stapler": true,
+       "ch5_return_rubber_band_ball": true
+      }
+     },
+     {
+      "if": {
+       "flagIs": [
+        "retained_item",
+        "timing_clicker"
+       ]
+      },
+      "set": {
+       "ch5_return_timing_clicker": false
+      }
+     },
+     {
+      "if": {
+       "flagIs": [
+        "retained_item",
+        "desk_plant"
+       ]
+      },
+      "set": {
+       "ch5_return_desk_plant": false
+      }
+     },
+     {
+      "if": {
+       "flagIs": [
+        "retained_item",
+        "red_stapler"
+       ]
+      },
+      "set": {
+       "ch5_return_red_stapler": false
+      }
+     },
+     {
+      "if": {
+       "flagIs": [
+        "retained_item",
+        "rubber_band_ball"
+       ]
+      },
+      "set": {
+       "ch5_return_rubber_band_ball": false
+      }
+     },
+     {
+      "if": {
+       "flag": "ch5_return_timing_clicker"
+      },
+      "give": [
+       "timing_clicker"
+      ]
+     },
+     {
+      "if": {
+       "flag": "ch5_return_desk_plant"
+      },
+      "give": [
+       "desk_plant"
+      ]
+     },
+     {
+      "if": {
+       "flag": "ch5_return_red_stapler"
+      },
+      "give": [
+       "red_stapler"
+      ]
+     },
+     {
+      "if": {
+       "flag": "ch5_return_rubber_band_ball"
+      },
+      "give": [
+       "rubber_band_ball"
+      ]
+     },
+     {
+      "set": {
+       "ch5_parcel_collected": true,
+       "ch5_return_timing_clicker": false,
+       "ch5_return_desk_plant": false,
+       "ch5_return_red_stapler": false,
+       "ch5_return_rubber_band_ball": false
+      }
+     }
+    ],
+    "to": "ch5_station_onward",
+    "notes": "Re-entry safety only: a stored intact result not yet collected is collected without replaying the claim or rolling again. Hidden unless that state exists."
+   }
+  },
+  {
+   "node": "ch5_property_station",
+   "list": "choices",
+   "index": 2,
+   "proof": "no-way-back",
+   "element": {
+    "id": "collect_broken_waiting",
+    "kind": "action",
+    "text": "TAKE THE PILE OF BROKEN BITS.",
+    "if": {
+     "flagIs": [
+      "ch5_parcel_result",
+      "broken"
+     ],
+     "notFlag": "ch5_parcel_collected"
+    },
+    "displayGroup": "station_waiting_parcel",
+    "effects": [
+     {
+      "if": {
+       "notFlag": "ch5_parcel_collected",
+       "lacks": "broken_property_bits"
+      },
+      "give": [
+       "broken_property_bits"
+      ]
+     },
+     {
+      "set": {
+       "ch5_parcel_collected": true
+      }
+     }
+    ],
+    "to": "ch5_station_onward",
+    "notes": "Re-entry safety only (stored broken result, not yet collected). No reroll."
+   }
+  },
+  {
+   "node": "ch5_property_station",
+   "list": "text",
+   "index": 8,
+   "proof": "no-way-back",
+   "element": {
+    "if": {
+     "flag": "ch5_property_claim_resolved",
+     "notFlag": "ch5_parcel_collected"
+    },
+    "desc": "Your parcel is still waiting in the delivery hatch."
+   }
+  },
+  {
+   "node": "ch5_property_station",
+   "list": "text",
+   "index": 9,
+   "proof": "no-way-back",
+   "element": {
+    "if": {
+     "flag": "ch5_parcel_collected"
+    },
+    "desc": "The delivery hatch stands empty."
+   }
+  }
+ ]
+}

@@ -79,7 +79,9 @@ assert.equal(Object.values(N).filter((n) => n.deathPopup).length, 12);
 assert.equal(Object.values(N).filter((n) => n.end && !n.deathPopup).length, 4);
 assert.equal(Object.keys(N).length, 181, 'exactly one extra presentation card');
 const totalChoices = Object.values(N).reduce((sum, n) => sum + (n.choices || []).filter((c) => !c.restart).length, 0);
-assert.equal(totalChoices, 300, 'exactly one extra CONTINUE; no route/check proliferation');
+// 300 after B31 (one extra CONTINUE); 294 since the gameplay integration removed the six never-available cards
+// (Nate's ruling 2026-12-04; docs/155 section 3, tools/storyboard/qa-ch5-unreachable-removal.mjs).
+assert.equal(totalChoices, 294, 'one extra CONTINUE (B31) and six unreachable cards removed (docs/155); no route/check proliferation');
 
 // Final Chapter 5 selection coverage: freeze the exact approved preview package,
 // including assets that are referenced only through portrait/item/fatality layers.
