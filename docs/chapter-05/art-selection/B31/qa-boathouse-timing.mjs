@@ -58,19 +58,40 @@ const originalSha = crypto.createHash('sha256').update(JSON.stringify(originalRu
 assert.equal(originalSha, '22569f5187deef803d47a56721d1f17bb74ed831e9ee8cbe7b885224ef2e033b',
   'approved Review 42/43 narrative text, voice, and order are byte-identical when rejoined');
 
+// Each record is approved with no runtime path before gameplay integration, or integrated at exactly its
+// suggestedFilename with story/game-integration.json listing the key once at that path, with the SHA-256 its
+// approval notes name first (game docs/109 section 10). Anything else (an invented path) fails.
+const integrationFile = path.join(root, 'story/game-integration.json');
+const integration = fs.existsSync(integrationFile) ? load('story/game-integration.json') : null;
+const proven = (key, record) => {
+  assert.equal(record.assetPath, record.suggestedFilename, key + ': integrated at exactly its suggestedFilename');
+  const named = (/SHA-256[^0-9a-f]{0,3}([0-9a-f]{64})/.exec(String(record.notes || '')) || [])[1];
+  const used = (integration?.images || []).filter((i) => i.key === key);
+  assert.ok(integration?.game?.repo === 'InterstellarHarvest/out-of-order' && /^[0-9a-f]{40}$/.test(integration?.game?.commit || '')
+    && used.length === 1 && used[0].path === record.assetPath && used[0].sha256 === named, key + ': the game integration report used exactly its approved bytes at that path');
+};
+const pendingOrIntegrated = (key, record) => {
+  if (record.status === 'approved') { assert.equal(record.assetPath, null, key + ': no invented runtime path'); return; }
+  assert.equal(record.status, 'integrated', key + ': approved, or integrated by a game build');
+  proven(key, record);
+};
 const scene = art.scenes['security_park/boathouse_restroom'];
-assert.ok(scene && scene.assetPath === null && scene.status === 'approved');
+assert.ok(scene);
+pendingOrIntegrated('scenes:security_park/boathouse_restroom', scene);
 const state = scene.states?.find((s) => s.id === 'collapse_aftermath');
-assert.ok(state && state.status === 'approved' && state.layer === 'replace');
+assert.ok(state && state.layer === 'replace');
 assert.deepEqual(state.selection, { at: ['chapter-05:ch5_boathouse_collapse_aftermath'] });
-assert.equal(state.assetPath, null, 'no invented runtime path');
+pendingOrIntegrated('scenes:security_park/boathouse_restroom#states:collapse_aftermath', state);
 const base = previews['scenes:security_park/boathouse_restroom'];
 const replacement = previews['scenes:security_park/boathouse_restroom#states:collapse_aftermath'];
 assert.ok(base && replacement && base.sha256 !== replacement.sha256,
   'intact base and damaged state are separate, selected preview images');
 assert.deepEqual(replacement.size, [314, 206]);
 assert.equal(replacement.alpha, 'opaque');
-assert.match(replacement.source.path, /B07\/boathouse_restroom_aftermath_design_v02_314x206\.png$/);
+// The approved source is the B07 v02 design: the preview cites it until a game build integrates the state; then the
+// preview cites that build (sync.js publish) and the record's notes keep naming the approved B07 source.
+assert.match(state.status === 'integrated' ? state.notes : replacement.source.path, /B07\/boathouse_restroom_aftermath_design_v02_314x206\.png/);
+if (state.status === 'integrated') assert.equal(replacement.source.path, state.assetPath, 'integrated: the preview cites the game file at its path');
 const bytes = fs.readFileSync(path.join(root, replacement.file));
 assert.equal(crypto.createHash('sha256').update(bytes).digest('hex'), replacement.sha256,
   'registered aftermath PNG is byte-exact to approved B07 source hash');
@@ -97,8 +118,10 @@ for (const key of chapterKeys) {
   groupCounts[group]++;
   const record = records.get(key);
   assert.ok(record, `catalog record exists: ${key}`);
-  assert.ok(['approved', 'reused'].includes(record.status), `owner-selected status: ${key}`);
-  assert.equal(record.assetPath, null, `no unverified production path: ${key}`);
+  // Before gameplay integration: approved / reused with no production path. After it (game docs/109 section 10):
+  // integrated, or still reused, at exactly its suggestedFilename with the game integration report's proof.
+  if (record.assetPath === null) assert.ok(['approved', 'reused'].includes(record.status), `owner-selected status: ${key}`);
+  else { assert.ok(['integrated', 'reused'].includes(record.status), `integrated or reused once it has a path: ${key}`); proven(key, record); }
   assert.ok(previews[key].source?.commit && previews[key].source?.path, `source pinned: ${key}`);
   const bytes = fs.readFileSync(path.join(root, previews[key].file));
   assert.equal(crypto.createHash('sha256').update(bytes).digest('hex'), previews[key].sha256,
@@ -116,4 +139,4 @@ for (const node of Object.values(N)) {
   if (node.endingArt) assert.ok(previews['deathScreens:' + node.endingArt], `selected fatality ${node.endingArt}`);
 }
 
-console.log('B31 Chapter 5 finalization QA: PASS — approved prose intact, impact → aftermath correctly timed, 12 deaths/4 exits, 83 exact selected art records (66 distinct PNGs), 56 scene identifiers fully covered, no runtime paths.');
+console.log('B31 Chapter 5 finalization QA: PASS — approved prose intact, impact → aftermath correctly timed, 12 deaths/4 exits, 83 exact selected art records (66 distinct PNGs), 56 scene identifiers fully covered, runtime paths only with game integration proof.');
