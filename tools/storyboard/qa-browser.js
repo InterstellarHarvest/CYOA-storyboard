@@ -70,7 +70,7 @@ async function run(name, base) {
   await page.goto(url);
   await ready(page, 29);
   const options = await page.evaluate(() => Array.from(document.querySelectorAll('#chapterSelect option')).map((o) => [o.value, o.textContent]));
-  check(b, 'header dropdown: all six manifest chapters including Chapter 4 and the Chapter 5 review candidate, in order', JSON.stringify(options) === JSON.stringify([['0', 'Prologue — The Last Good Day'], ['1', 'Chapter 1 — House of Tomorrow'], ['2', 'Chapter 2 — Biology Park'], ['3', "Chapter 3 — The People's Pavilion"], ['4', 'Chapter 4 — Something Old, Something Sold'], ['5', 'Chapter 5 — Park Security (provisional title)']]), options);
+  check(b, 'header dropdown: all six manifest chapters including Chapter 4 and the Chapter 5 review candidate, in order', JSON.stringify(options) === JSON.stringify([['0', 'Prologue — The Last Good Day'], ['1', 'Chapter 1 — House of Tomorrow'], ['2', 'Chapter 2 — Biology Park'], ['3', "Chapter 3 — The People's Pavilion"], ['4', 'Chapter 4 — Something Old, Something Sold'], ['5', 'Chapter 5 — For Your Protection']]), options);
   await choose(page, 4, 120);
   const ch4Heading = await page.textContent('#chapterTitle');
   check(b, 'main chapter dropdown opens all 120 Chapter 4 narrative nodes, as a draft chapter under gameplay integration (game issue #27)', ch4Heading.includes('Chapter 4') && ch4Heading.includes('draft'), ch4Heading);
