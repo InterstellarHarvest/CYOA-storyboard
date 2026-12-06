@@ -3,9 +3,9 @@
   "start": "ch6_arrival",
   "scene": "catering/exterior",
   "development": {
-    "status": "partial-narrative-review-batch-04-mechanics",
+    "status": "partial-narrative-review-batch-05",
     "notForGameplay": true,
-    "reviewCheckpoint": "Batches 01–04 plus mechanics enrichment. Three hidden check families, one draft fatal ending; four work-in-progress boundaries. Public toilets operational; mandatory handwashing closure preserved. No artwork selected. Storyboard-only.",
+    "reviewCheckpoint": "Batches 01–05 and early mechanics authored; four hidden check families, two draft fatal endings; four temporary review boundaries (delivery, dish return, banquet, digestive demonstration). Public toilets remain operational and closed over mandatory handwashing. No artwork selected. Storyboard only.",
     "authority": [
       "docs/chapter-06/NARRATIVE_ARCHITECTURE_V01_20261205.md"
     ],
@@ -2771,16 +2771,78 @@
     "ch6_food_expo_boundary": {
       "mode": "narrative",
       "scene": "catering/food_expo",
-      "text": "[WORK IN PROGRESS — Batch 05 continues the Food of Tomorrow exhibition.]",
-      "choices": [
+      "text": [
         {
-          "id": "review_return",
-          "kind": "action",
-          "text": "RETURN TO THE EARLIER REVIEW SECTION.",
-          "to": "ch6_beverage_sign"
+          "if": {
+            "notFlag": "ch6_food_expo_seen"
+          },
+          "desc": "You pass through the doors.\n\nAn enormous illuminated diagram of the human digestive system occupies the far wall.\n\nSmall colored lights travel down its various passages.\n\nYou watch one of the lights reach the bottom.\n\nAt least somebody's having some luck.\n\nBeneath the diagram are three exhibition areas.\n\nAUTOMATIC FOOD IDENTIFICATION\n\nTHE SIX-SECOND DINNER\n\nTHE COMPLETE DIGESTIVE CYCLE\n\nThe restroom symbol appears beneath the third."
+        },
+        {
+          "if": {
+            "flag": "ch6_food_expo_seen"
+          },
+          "desc": "You are back beneath the illuminated digestive diagram. The little lights are still making excellent progress."
+        },
+        {
+          "if": {
+            "flag": "ch6_beverage_soaked"
+          },
+          "desc": "A little orange liquid collects beneath your sleeve."
+        },
+        {
+          "if": {
+            "flag": "ch6_food_simulant_stained"
+          },
+          "desc": "A piece of synthetic dinner adheres to your jacket."
         }
       ],
-      "notes": "REVIEW BOUNDARY ONLY — next batch unwritten; not an ending. No reward or gameplay handoff."
+      "choices": [
+        {
+          "id": "analyser",
+          "kind": "action",
+          "text": "EXAMINE THE FOOD IDENTIFICATION MACHINE.",
+          "to": "ch6_food_analyser",
+          "effects": {
+            "set": {
+              "ch6_food_expo_seen": true
+            }
+          }
+        },
+        {
+          "id": "dinner",
+          "kind": "action",
+          "text": "INVESTIGATE THE SIX-SECOND DINNER.",
+          "to": "ch6_food_dinner",
+          "effects": {
+            "set": {
+              "ch6_food_expo_seen": true
+            }
+          }
+        },
+        {
+          "id": "restroom",
+          "kind": "action",
+          "text": "FOLLOW THE RESTROOM SYMBOL.",
+          "to": "ch6_food_digestive_display",
+          "effects": {
+            "set": {
+              "ch6_food_expo_seen": true
+            }
+          }
+        },
+        {
+          "id": "back",
+          "kind": "action",
+          "text": "RETURN TO THE BEVERAGE PROMENADE.",
+          "to": "ch6_beverage_sign",
+          "effects": {
+            "set": {
+              "ch6_food_expo_seen": true
+            }
+          }
+        }
+      ]
     },
     "ch6_tray_intercept": {
       "mode": "narrative",
@@ -3481,6 +3543,871 @@
       },
       "endingArt": "catering/bottomless_refills",
       "notes": "Fatal failure of hidden d6 institutional sample check. Art demand only: overflowing orange collection tank, crushed paper cup on wet demonstration platform, warning light; no player face, body or gore. No selected artwork."
+    },
+    "ch6_food_analyser": {
+      "mode": "focus",
+      "scene": "catering/food_expo",
+      "text": "A small glass chamber stands beneath a row of illuminated indicators.\n\nPROTEIN. FAT. CARBOHYDRATE. MINERALS.\n\nA sign invites visitors to submit an article of food for immediate analysis.\n\nBeside the chamber is a little dish containing several imitation meatballs.\n\nYou examine one.\n\nIt doesn't look entirely convincing.",
+      "choices": [
+        {
+          "id": "meatball",
+          "kind": "action",
+          "text": "TEST ONE OF THE DISPLAY MEATBALLS.",
+          "to": "ch6_food_analyser_sample",
+          "if": {
+            "notFlag": "ch6_food_sample_tested"
+          },
+          "missingReason": "ALREADY TESTED"
+        },
+        {
+          "id": "ball",
+          "kind": "action",
+          "text": "SUBMIT YOUR RUBBER-BAND BALL.",
+          "to": "ch6_food_analyser_ball",
+          "if": {
+            "has": "rubber_band_ball",
+            "notFlag": "ch6_food_ball_tested"
+          },
+          "missingReason": "REQUIRES RUBBER-BAND BALL / NOT IN INVENTORY OR ALREADY TESTED"
+        },
+        {
+          "id": "bits",
+          "kind": "action",
+          "text": "SUBMIT YOUR PILE OF BROKEN BITS.",
+          "to": "ch6_food_analyser_bits",
+          "if": {
+            "has": "broken_property_bits",
+            "notFlag": "ch6_food_bits_tested"
+          },
+          "missingReason": "REQUIRES PILE OF BROKEN BITS / NOT IN INVENTORY OR ALREADY TESTED"
+        },
+        {
+          "id": "hall",
+          "kind": "action",
+          "text": "RETURN TO THE EXHIBITION HALL.",
+          "to": "ch6_food_expo_boundary"
+        }
+      ],
+      "focus": "catering/food_expo/nutritional_analyser",
+      "use": {
+        "rubber_band_ball": {
+          "kind": "action",
+          "to": "ch6_food_analyser_ball",
+          "if": {
+            "has": "rubber_band_ball",
+            "notFlag": "ch6_food_ball_tested"
+          }
+        },
+        "broken_property_bits": {
+          "kind": "action",
+          "to": "ch6_food_analyser_bits",
+          "if": {
+            "has": "broken_property_bits",
+            "notFlag": "ch6_food_bits_tested"
+          }
+        }
+      }
+    },
+    "ch6_food_analyser_sample": {
+      "mode": "narrative",
+      "scene": "catering/food_expo",
+      "text": [
+        "You place the imitation meatball in the glass chamber.\n\nA bright light passes over it. The four needles move in different directions. One goes all the way around.",
+        {
+          "say": "ANALYSIS COMPLETE. NUTRITIONAL CONTENT: PENDING.",
+          "who": "ch6_food_analyser_recording"
+        },
+        "A small drawer opens beneath the chamber.\n\nThe meatball comes out with a paper label attached.\n\nFOOD, PROVISIONALLY.\n\nYou leave it in the drawer."
+      ],
+      "choices": [
+        {
+          "id": "analyser",
+          "kind": "action",
+          "text": "EXAMINE THE ANALYSER AGAIN.",
+          "to": "ch6_food_analyser"
+        },
+        {
+          "id": "dinner",
+          "kind": "action",
+          "text": "INVESTIGATE THE SIX-SECOND DINNER.",
+          "to": "ch6_food_dinner"
+        },
+        {
+          "id": "restroom",
+          "kind": "action",
+          "text": "FOLLOW THE RESTROOM SYMBOL.",
+          "to": "ch6_food_digestive_display"
+        },
+        {
+          "id": "hall",
+          "kind": "action",
+          "text": "RETURN TO THE EXHIBITION HALL.",
+          "to": "ch6_food_expo_boundary"
+        }
+      ],
+      "effects": {
+        "set": {
+          "ch6_food_sample_tested": true
+        }
+      }
+    },
+    "ch6_food_analyser_ball": {
+      "mode": "narrative",
+      "scene": "catering/food_expo",
+      "text": [
+        "You place your rubber-band ball in the chamber.\n\nThe analyser rotates it slowly. The needle marked FAT trembles.\n\nThe machine prints a little label.",
+        {
+          "say": "MEATBALL. EXCESSIVELY CHEWY.",
+          "who": "ch6_food_analyser_recording"
+        },
+        "It ejects the ball into the return drawer.\n\nYou retrieve it. It appears none the worse for having been declared lunch."
+      ],
+      "choices": [
+        {
+          "id": "analyser",
+          "kind": "action",
+          "text": "EXAMINE THE ANALYSER AGAIN.",
+          "to": "ch6_food_analyser"
+        },
+        {
+          "id": "dinner",
+          "kind": "action",
+          "text": "INVESTIGATE THE SIX-SECOND DINNER.",
+          "to": "ch6_food_dinner"
+        },
+        {
+          "id": "restroom",
+          "kind": "action",
+          "text": "FOLLOW THE RESTROOM SYMBOL.",
+          "to": "ch6_food_digestive_display"
+        },
+        {
+          "id": "hall",
+          "kind": "action",
+          "text": "RETURN TO THE EXHIBITION HALL.",
+          "to": "ch6_food_expo_boundary"
+        }
+      ],
+      "effects": {
+        "set": {
+          "ch6_food_ball_tested": true
+        }
+      }
+    },
+    "ch6_food_analyser_bits": {
+      "mode": "narrative",
+      "scene": "catering/food_expo",
+      "text": [
+        "You put the broken bits in the chamber.\n\nThe MINERALS needle strikes its end stop. The other three needles give up.",
+        {
+          "say": "IRON-RICH. HIGH IN ROUGHAGE.",
+          "who": "ch6_food_analyser_recording"
+        },
+        "There is a pause.",
+        {
+          "say": "NOT RECOMMENDED FOR CHILDREN UNDER THREE.",
+          "who": "ch6_food_analyser_recording"
+        },
+        "The drawer opens. You gather your broken bits and put them away."
+      ],
+      "choices": [
+        {
+          "id": "analyser",
+          "kind": "action",
+          "text": "EXAMINE THE ANALYSER AGAIN.",
+          "to": "ch6_food_analyser"
+        },
+        {
+          "id": "dinner",
+          "kind": "action",
+          "text": "INVESTIGATE THE SIX-SECOND DINNER.",
+          "to": "ch6_food_dinner"
+        },
+        {
+          "id": "restroom",
+          "kind": "action",
+          "text": "FOLLOW THE RESTROOM SYMBOL.",
+          "to": "ch6_food_digestive_display"
+        },
+        {
+          "id": "hall",
+          "kind": "action",
+          "text": "RETURN TO THE EXHIBITION HALL.",
+          "to": "ch6_food_expo_boundary"
+        }
+      ],
+      "effects": {
+        "set": {
+          "ch6_food_bits_tested": true
+        }
+      }
+    },
+    "ch6_food_dinner": {
+      "mode": "narrative",
+      "scene": "catering/food_expo",
+      "text": [
+        {
+          "if": {
+            "notFlag": "ch6_food_dinner_finished"
+          },
+          "desc": "A man in a cream-colored exhibition coat stands beside an enormous white dinner plate.\n\nIn the middle of the plate sits a cube no bigger than a sugar lump.\n\nBehind him is a transparent demonstration enclosure, with a wide opening at the front and a marked retreat line.\n\nA sign reads: THE SIX-SECOND DINNER — ONE COMPLETE MEAL IN LESS TIME THAN IT TAKES TO SAY GRACE."
+        },
+        {
+          "if": {
+            "flag": "ch6_food_dinner_finished"
+          },
+          "desc": "The display has been switched off. A red lamp above the plate reads DEMONSTRATION SUSPENDED."
+        },
+        {
+          "if": {
+            "flag": "ch6_food_foam_released"
+          },
+          "desc": "A puddle lies across the bottom of the enclosure."
+        }
+      ],
+      "choices": [
+        {
+          "id": "presenter",
+          "kind": "action",
+          "text": "SPEAK TO THE DEMONSTRATOR.",
+          "to": "ch6_food_presenter"
+        },
+        {
+          "id": "inspect",
+          "kind": "action",
+          "text": "EXAMINE THE SIX-SECOND DINNER.",
+          "to": "ch6_food_dinner_focus",
+          "if": {
+            "notFlag": "ch6_food_dinner_finished"
+          },
+          "missingReason": "DEMONSTRATION SUSPENDED"
+        },
+        {
+          "id": "restroom",
+          "kind": "action",
+          "text": "FOLLOW THE RESTROOM SYMBOL.",
+          "to": "ch6_food_digestive_display"
+        },
+        {
+          "id": "hall",
+          "kind": "action",
+          "text": "RETURN TO THE EXHIBITION HALL.",
+          "to": "ch6_food_expo_boundary"
+        }
+      ]
+    },
+    "ch6_food_presenter": {
+      "mode": "dialogue",
+      "scene": "catering/food_expo",
+      "text": [
+        "Everything a person needs for a complete dinner, reduced to a single concentrated cube.",
+        {
+          "desc": "He gestures toward the display."
+        },
+        "Even the vegetables.",
+        {
+          "say": "WHAT ABOUT THE RESTROOM?",
+          "who": "you"
+        },
+        "Oh, that's the next exhibit. Through the doors beneath the diagram.",
+        {
+          "if": {
+            "flag": "ch6_food_director_shown"
+          },
+          "desc": "He takes particular care not to say anything more about the vegetables."
+        }
+      ],
+      "choices": [
+        {
+          "id": "director",
+          "kind": "action",
+          "text": "SHOW YOUR ACTING DIRECTOR OF VEGETATION CREDENTIAL.",
+          "to": "ch6_food_vegetation",
+          "if": {
+            "has": "acting_director_badge",
+            "notFlag": "ch6_food_director_shown"
+          },
+          "missingReason": "REQUIRES ACTING DIRECTOR OF VEGETATION CREDENTIAL / NOT IN INVENTORY OR ALREADY SHOWN"
+        },
+        {
+          "id": "seeds",
+          "kind": "action",
+          "text": "SHOW YOUR SEALED CERTIFIED SEED CANISTER.",
+          "to": "ch6_food_seeds",
+          "if": {
+            "has": "certified_seed_canister",
+            "notFlag": "ch6_food_seeds_shown"
+          },
+          "missingReason": "REQUIRES CERTIFIED BOTANICAL SEED CANISTER / NOT IN INVENTORY OR ALREADY SHOWN"
+        },
+        {
+          "id": "inspect",
+          "kind": "action",
+          "text": "EXAMINE THE SIX-SECOND DINNER.",
+          "to": "ch6_food_dinner_focus",
+          "if": {
+            "notFlag": "ch6_food_dinner_finished"
+          },
+          "missingReason": "DEMONSTRATION SUSPENDED"
+        },
+        {
+          "id": "restroom",
+          "kind": "action",
+          "text": "FOLLOW THE RESTROOM SYMBOL.",
+          "to": "ch6_food_digestive_display"
+        },
+        {
+          "id": "hall",
+          "kind": "action",
+          "text": "RETURN TO THE EXHIBITION HALL.",
+          "to": "ch6_food_expo_boundary"
+        }
+      ],
+      "speaker": "ch6_food_presenter",
+      "pose": "default",
+      "show": {
+        "acting_director_badge": {
+          "kind": "action",
+          "to": "ch6_food_vegetation",
+          "if": {
+            "has": "acting_director_badge",
+            "notFlag": "ch6_food_director_shown"
+          }
+        },
+        "certified_seed_canister": {
+          "kind": "action",
+          "to": "ch6_food_seeds",
+          "if": {
+            "has": "certified_seed_canister",
+            "notFlag": "ch6_food_seeds_shown"
+          }
+        }
+      }
+    },
+    "ch6_food_vegetation": {
+      "mode": "dialogue",
+      "scene": "catering/food_expo",
+      "text": [
+        {
+          "desc": "He examines your credential."
+        },
+        "Acting Director of Vegetation? Oh! Then perhaps you can settle something for us.",
+        {
+          "desc": "He indicates a little green spot in the display cube."
+        },
+        "Would you consider that a vegetable or an administrative representation of a vegetable?",
+        {
+          "say": "WHAT HAPPENED TO THE REST OF IT?",
+          "who": "you"
+        },
+        "It wasn't necessary for the demonstration.",
+        {
+          "desc": "He lowers his voice."
+        },
+        "We use a synthetic expansion medium in the display unit. The proper food version isn't quite ready."
+      ],
+      "choices": [
+        {
+          "id": "inspect",
+          "kind": "action",
+          "text": "EXAMINE THE SIX-SECOND DINNER.",
+          "to": "ch6_food_dinner_focus",
+          "if": {
+            "notFlag": "ch6_food_dinner_finished"
+          },
+          "missingReason": "DEMONSTRATION SUSPENDED"
+        },
+        {
+          "id": "presenter",
+          "kind": "action",
+          "text": "SPEAK TO THE DEMONSTRATOR.",
+          "to": "ch6_food_presenter"
+        },
+        {
+          "id": "restroom",
+          "kind": "action",
+          "text": "FOLLOW THE RESTROOM SYMBOL.",
+          "to": "ch6_food_digestive_display"
+        },
+        {
+          "id": "hall",
+          "kind": "action",
+          "text": "RETURN TO THE EXHIBITION HALL.",
+          "to": "ch6_food_expo_boundary"
+        }
+      ],
+      "speaker": "ch6_food_presenter",
+      "pose": "default",
+      "effects": {
+        "set": {
+          "ch6_food_director_shown": true,
+          "ch6_food_simulant_known": true
+        }
+      }
+    },
+    "ch6_food_seeds": {
+      "mode": "dialogue",
+      "scene": "catering/food_expo",
+      "text": [
+        {
+          "desc": "He reads the canister's label without opening it."
+        },
+        "Certified viable seeds? Good heavens. Actual ingredients.",
+        {
+          "desc": "He looks from the canister to the display."
+        },
+        "We haven't got as far as those yet.",
+        {
+          "desc": "He hands the sealed canister back."
+        },
+        "Best keep that closed."
+      ],
+      "choices": [
+        {
+          "id": "presenter",
+          "kind": "action",
+          "text": "SPEAK TO THE DEMONSTRATOR.",
+          "to": "ch6_food_presenter"
+        },
+        {
+          "id": "restroom",
+          "kind": "action",
+          "text": "FOLLOW THE RESTROOM SYMBOL.",
+          "to": "ch6_food_digestive_display"
+        },
+        {
+          "id": "hall",
+          "kind": "action",
+          "text": "RETURN TO THE EXHIBITION HALL.",
+          "to": "ch6_food_expo_boundary"
+        }
+      ],
+      "speaker": "ch6_food_presenter",
+      "pose": "default",
+      "effects": {
+        "set": {
+          "ch6_food_seeds_shown": true
+        }
+      }
+    },
+    "ch6_food_dinner_focus": {
+      "mode": "focus",
+      "scene": "catering/food_expo",
+      "text": [
+        "The cube rests on an enormous dinner plate. A nozzle above it is labelled EXPANSION MEDIUM.\n\nBeside the plate are a fork, a spoon and a small sample dish containing an ordinary edible tasting wafer.\n\nThe display plate is inside the demonstration enclosure. A printed label on its nozzle reads:\n\nEXPOSITION EXPANSION SYSTEM\nDISPLAY SIMULANT — NOT FOR CONSUMPTION\nCOMPATIBLE WITH STANDARD FOAM-RELEASE CARTRIDGE\n\nA mechanical timer has a six-second dial.",
+        {
+          "say": "The little wafer is the tasting sample. The big plate is the demonstration. Please stand behind the line when the bell rings.",
+          "who": "ch6_food_presenter"
+        },
+        "A little sign above the tasting dish reads: FINISH YOUR DINNER IN SIX SECONDS!\n\nYou wonder whether you could finish the tasting sample before the display dinner has even arrived."
+      ],
+      "choices": [
+        {
+          "id": "watch",
+          "kind": "action",
+          "text": "WATCH THE DEMONSTRATION FROM BEHIND THE LINE.",
+          "to": "ch6_food_dinner_watch"
+        },
+        {
+          "id": "challenge",
+          "kind": "action",
+          "text": "TRY TO FINISH DINNER BEFORE IT'S SERVED.",
+          "to": "ch6_food_dinner_challenge"
+        },
+        {
+          "id": "presenter",
+          "kind": "action",
+          "text": "SPEAK TO THE DEMONSTRATOR.",
+          "to": "ch6_food_presenter"
+        },
+        {
+          "id": "restroom",
+          "kind": "action",
+          "text": "FOLLOW THE RESTROOM SYMBOL.",
+          "to": "ch6_food_digestive_display"
+        },
+        {
+          "id": "hall",
+          "kind": "action",
+          "text": "RETURN TO THE EXHIBITION HALL.",
+          "to": "ch6_food_expo_boundary"
+        }
+      ],
+      "focus": "catering/food_expo/six_second_dinner",
+      "effects": {
+        "set": {
+          "ch6_food_simulant_known": true
+        }
+      }
+    },
+    "ch6_food_dinner_watch": {
+      "mode": "narrative",
+      "scene": "catering/food_expo",
+      "text": [
+        "You stand behind the line.\n\nThe demonstrator starts the timer. The nozzle descends and the little cube swells into an enormous mound of something resembling mashed potatoes.\n\nIt continues swelling until the plate disappears.",
+        {
+          "say": "There we are. A complete meal.",
+          "who": "ch6_food_presenter"
+        },
+        "He presses STOP. The mound slowly slumps back into the enclosure.\n\nHe switches off the display."
+      ],
+      "choices": [
+        {
+          "id": "restroom",
+          "kind": "action",
+          "text": "FOLLOW THE RESTROOM SYMBOL.",
+          "to": "ch6_food_digestive_display"
+        },
+        {
+          "id": "dinner",
+          "kind": "action",
+          "text": "RETURN TO THE DINNER DISPLAY.",
+          "to": "ch6_food_dinner"
+        },
+        {
+          "id": "hall",
+          "kind": "action",
+          "text": "RETURN TO THE EXHIBITION HALL.",
+          "to": "ch6_food_expo_boundary"
+        }
+      ],
+      "effects": {
+        "set": {
+          "ch6_food_dinner_finished": true,
+          "ch6_food_dinner_outcome": "watched"
+        }
+      }
+    },
+    "ch6_food_dinner_challenge": {
+      "mode": "narrative",
+      "scene": "catering/food_expo",
+      "text": [
+        "You take the tasting wafer from its dish and step up to the edge of the enormous dinner plate.",
+        {
+          "say": "I THINK I CAN FINISH BEFORE YOU DO.",
+          "who": "you"
+        },
+        {
+          "say": "Please stay behind the line. The display portion isn't for eating.",
+          "who": "ch6_food_presenter"
+        },
+        "You look down at your wafer. Surely this counts as dinner.\n\nThe timer begins to tick.\n\nThe nozzle swings into position. You have just enough time to step back, or you could try to finish the wafer and get clear before the other dinner arrives."
+      ],
+      "choices": [
+        {
+          "id": "commit",
+          "kind": "action",
+          "text": "FINISH THE WAFER AND GET CLEAR.",
+          "to": "ch6_food_dinner_commit"
+        },
+        {
+          "id": "retreat",
+          "kind": "action",
+          "text": "STEP BACK BEHIND THE LINE.",
+          "to": "ch6_food_dinner_watch"
+        }
+      ]
+    },
+    "ch6_food_dinner_commit": {
+      "mode": "narrative",
+      "scene": "catering/food_expo",
+      "text": [
+        "You put the wafer in your mouth.\n\nIt tastes of absolutely everything, in very small quantities.\n\nThe display nozzle begins to hiss. The cube on the plate swells to the size of a cabbage, then a beach ball.\n\nThe demonstrator gestures frantically toward the retreat line."
+      ],
+      "choices": [
+        {
+          "id": "finish",
+          "kind": "action",
+          "text": "FINISH THE WAFER BEFORE THE BELL.",
+          "if": {
+            "notFlag": "ch6_food_dinner_attempted"
+          },
+          "missingReason": "ALREADY ATTEMPTED",
+          "check": {
+            "id": "ch6_food_dinner_race",
+            "sides": 6,
+            "need": 5
+          },
+          "pass": {
+            "to": "ch6_food_dinner_win"
+          },
+          "fail": {
+            "to": "ch6_food_dinner_fatal"
+          }
+        },
+        {
+          "id": "clicker",
+          "kind": "action",
+          "text": "TIME THE DEMONSTRATION WITH YOUR APPLAUSE TIMING CLICKER.",
+          "if": {
+            "has": "timing_clicker",
+            "notFlag": "ch6_food_dinner_attempted"
+          },
+          "missingReason": "REQUIRES APPLAUSE TIMING CLICKER / NOT IN INVENTORY OR ALREADY ATTEMPTED",
+          "check": {
+            "id": "ch6_food_dinner_clicker",
+            "sides": 6,
+            "need": 5,
+            "mods": [
+              {
+                "add": 1
+              }
+            ]
+          },
+          "pass": {
+            "to": "ch6_food_dinner_win"
+          },
+          "fail": {
+            "to": "ch6_food_dinner_fatal"
+          }
+        },
+        {
+          "id": "foam",
+          "kind": "action",
+          "text": "USE YOUR FOAM-RELEASE CARTRIDGE ON THE EXPANDING DISPLAY.",
+          "to": "ch6_food_dinner_foam",
+          "if": {
+            "has": "ch5_foam_release_cartridge",
+            "notFlag": "ch6_food_dinner_attempted"
+          },
+          "missingReason": "REQUIRES FOAM-RELEASE CARTRIDGE / NOT IN INVENTORY OR ALREADY ATTEMPTED",
+          "effects": {
+            "take": [
+              "ch5_foam_release_cartridge"
+            ],
+            "set": {
+              "ch6_food_dinner_attempted": true,
+              "ch6_food_dinner_finished": true,
+              "ch6_food_foam_released": true,
+              "ch6_food_dinner_outcome": "foam_release"
+            }
+          }
+        },
+        {
+          "id": "retreat",
+          "kind": "action",
+          "text": "FORGET ABOUT WINNING AND STEP BACK.",
+          "to": "ch6_food_dinner_watch"
+        }
+      ],
+      "use": {
+        "timing_clicker": {
+          "kind": "action",
+          "if": {
+            "has": "timing_clicker",
+            "notFlag": "ch6_food_dinner_attempted"
+          },
+          "check": {
+            "id": "ch6_food_dinner_clicker",
+            "sides": 6,
+            "need": 5,
+            "mods": [
+              {
+                "add": 1
+              }
+            ]
+          },
+          "pass": {
+            "to": "ch6_food_dinner_win"
+          },
+          "fail": {
+            "to": "ch6_food_dinner_fatal"
+          }
+        },
+        "ch5_foam_release_cartridge": {
+          "kind": "action",
+          "to": "ch6_food_dinner_foam",
+          "if": {
+            "has": "ch5_foam_release_cartridge",
+            "notFlag": "ch6_food_dinner_attempted"
+          },
+          "effects": {
+            "take": [
+              "ch5_foam_release_cartridge"
+            ],
+            "set": {
+              "ch6_food_dinner_attempted": true,
+              "ch6_food_dinner_finished": true,
+              "ch6_food_foam_released": true,
+              "ch6_food_dinner_outcome": "foam_release"
+            }
+          }
+        }
+      }
+    },
+    "ch6_food_dinner_win": {
+      "mode": "narrative",
+      "scene": "catering/food_expo",
+      "text": [
+        "You finish the little wafer and jump back across the line.\n\nThe display dinner surges over the edge of the plate. A piece attaches itself to your jacket.",
+        {
+          "say": "FINISHED.",
+          "who": "you"
+        },
+        {
+          "say": "Yes. So is the demonstration, I think.",
+          "who": "ch6_food_presenter"
+        },
+        "He switches it off.\n\nYou have eaten a complete dinner in six seconds, provided you are prepared to be quite generous in your definition of dinner."
+      ],
+      "choices": [
+        {
+          "id": "restroom",
+          "kind": "action",
+          "text": "FOLLOW THE RESTROOM SYMBOL.",
+          "to": "ch6_food_digestive_display"
+        },
+        {
+          "id": "dinner",
+          "kind": "action",
+          "text": "RETURN TO THE DINNER DISPLAY.",
+          "to": "ch6_food_dinner"
+        },
+        {
+          "id": "hall",
+          "kind": "action",
+          "text": "RETURN TO THE EXHIBITION HALL.",
+          "to": "ch6_food_expo_boundary"
+        }
+      ],
+      "effects": {
+        "set": {
+          "ch6_food_dinner_attempted": true,
+          "ch6_food_dinner_finished": true,
+          "ch6_food_simulant_stained": true,
+          "ch6_food_dinner_outcome": "won"
+        }
+      }
+    },
+    "ch6_food_dinner_foam": {
+      "mode": "narrative",
+      "scene": "catering/food_expo",
+      "text": [
+        "You recognize the expansion medium from the park.\n\nYou take out the release cartridge and discharge it onto the swelling display mound.\n\nThe mound collapses into a shallow puddle on the enormous plate.",
+        {
+          "say": "Oh! Is that all we needed?",
+          "who": "ch6_food_presenter"
+        },
+        "He studies the puddle.",
+        {
+          "say": "It wasn't meant to become soup.",
+          "who": "ch6_food_presenter"
+        },
+        "He switches off the display.\n\nYou put the empty cartridge aside."
+      ],
+      "choices": [
+        {
+          "id": "restroom",
+          "kind": "action",
+          "text": "FOLLOW THE RESTROOM SYMBOL.",
+          "to": "ch6_food_digestive_display"
+        },
+        {
+          "id": "dinner",
+          "kind": "action",
+          "text": "RETURN TO THE DINNER DISPLAY.",
+          "to": "ch6_food_dinner"
+        },
+        {
+          "id": "hall",
+          "kind": "action",
+          "text": "RETURN TO THE EXHIBITION HALL.",
+          "to": "ch6_food_expo_boundary"
+        }
+      ],
+      "notes": "One charge consumed by card/USE at commitment. Cartridge compatibility explicitly established on display nozzle. Release applied to external display only. No new item."
+    },
+    "ch6_food_dinner_fatal": {
+      "mode": "narrative",
+      "scene": "catering/food_expo",
+      "text": [
+        "The timer reaches zero.\n\nThe display cube expands beyond the rim of the plate. You step backwards, but the swelling mass presses against you and the enclosure's side panel.\n\nThe demonstrator reaches for the stop button.",
+        {
+          "say": "That's considerably more than one portion.",
+          "who": "ch6_food_presenter"
+        },
+        "The mound fills the enclosure.\n\nA bell rings.",
+        {
+          "say": "DINNER IS SERVED.",
+          "who": "ch6_dinner_recording"
+        }
+      ],
+      "choices": [
+        {
+          "id": "restart_serves_one",
+          "kind": "system",
+          "text": "BEGIN AGAIN",
+          "restart": true
+        }
+      ],
+      "end": true,
+      "effects": {
+        "set": {
+          "ch6_food_dinner_attempted": true,
+          "ch6_food_dinner_finished": true,
+          "ch6_food_dinner_outcome": "fatal"
+        }
+      },
+      "deathPopup": {
+        "id": "ch6_serves_one",
+        "title": "SERVES ONE",
+        "description": "One complete dinner. One satisfied serving. No room for seconds.",
+        "button": "BEGIN AGAIN",
+        "status": "draft-review",
+        "artRef": "catering/serves_one"
+      },
+      "endingArt": "catering/serves_one",
+      "notes": "Hidden d6 failure. Aftermath art: huge mound of pale synthetic dinner overflowing the same enormous plate in display enclosure, timer at zero, one abandoned shoe; no face, body, gore or UI. Art demand only."
+    },
+    "ch6_food_digestive_display": {
+      "mode": "narrative",
+      "scene": "catering/food_expo",
+      "text": "You follow the restroom symbol beneath the diagram.\n\nAt the end of the exhibit is a broad doorway marked THE COMPLETE DIGESTIVE CYCLE.\n\nBeside it is a small sign: DEMONSTRATION CONTINUES THROUGH HERE.\n\nThrough the doorway you can see the back of a large white porcelain fixture.\n\nYou move a little faster.",
+      "choices": [
+        {
+          "id": "continue",
+          "kind": "action",
+          "text": "ENTER THE DIGESTIVE CYCLE DEMONSTRATION.",
+          "to": "ch6_demo_boundary"
+        },
+        {
+          "id": "analyser",
+          "kind": "action",
+          "text": "EXAMINE THE FOOD IDENTIFICATION MACHINE.",
+          "to": "ch6_food_analyser"
+        },
+        {
+          "id": "dinner",
+          "kind": "action",
+          "text": "INVESTIGATE THE SIX-SECOND DINNER.",
+          "to": "ch6_food_dinner"
+        },
+        {
+          "id": "hall",
+          "kind": "action",
+          "text": "RETURN TO THE EXHIBITION HALL.",
+          "to": "ch6_food_expo_boundary"
+        }
+      ],
+      "effects": {
+        "set": {
+          "ch6_food_restroom_lead_seen": true
+        }
+      }
+    },
+    "ch6_demo_boundary": {
+      "mode": "narrative",
+      "scene": "catering/digestive_demonstration",
+      "text": "[WORK IN PROGRESS — Batch 06 continues the public digestive-cycle demonstration and backstage route.]",
+      "choices": [
+        {
+          "id": "review_return",
+          "kind": "action",
+          "text": "RETURN TO THE EARLIER REVIEW SECTION.",
+          "to": "ch6_food_digestive_display"
+        }
+      ],
+      "notes": "REVIEW BOUNDARY ONLY — next batch unwritten; not a terminal, no reward or gameplay handoff."
     }
   }
 }
