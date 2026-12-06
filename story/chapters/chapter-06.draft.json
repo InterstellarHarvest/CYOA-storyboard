@@ -3,9 +3,9 @@
   "start": "ch6_arrival",
   "scene": "catering/exterior",
   "development": {
-    "status": "partial-narrative-review-batch-05",
+    "status": "partial-narrative-review-batch-06",
     "notForGameplay": true,
-    "reviewCheckpoint": "Batches 01–05 and early mechanics authored; four hidden check families, two draft fatal endings; four temporary review boundaries (delivery, dish return, banquet, digestive demonstration). Public toilets remain operational and closed over mandatory handwashing. No artwork selected. Storyboard only.",
+    "reviewCheckpoint": "Batches 01–06 and early mechanics authored; five hidden check families, three draft fatal endings; three temporary review boundaries (delivery, dish return, banquet). Independent toilet supply and mandatory handwashing closure preserved. No artwork selected. Storyboard only.",
     "authority": [
       "docs/chapter-06/NARRATIVE_ARCHITECTURE_V01_20261205.md"
     ],
@@ -4398,16 +4398,777 @@
     "ch6_demo_boundary": {
       "mode": "narrative",
       "scene": "catering/digestive_demonstration",
-      "text": "[WORK IN PROGRESS — Batch 06 continues the public digestive-cycle demonstration and backstage route.]",
+      "text": [
+        {
+          "if": {
+            "notFlag": "ch6_digestive_seen"
+          },
+          "desc": "You step through the doorway.\n\nThere it is.\n\nA white porcelain toilet. A cistern. A little chrome handle.\n\nYou approach it from behind.\n\nThen you notice the audience.\n\nThree rows of folding chairs face the toilet. A woman wearing a microphone stands beside it.\n\nShe notices you."
+        },
+        {
+          "if": {
+            "notFlag": "ch6_digestive_seen"
+          },
+          "say": "Oh, excellent! Another member of the public.\n\nPlease take a seat.",
+          "who": "ch6_digestive_demonstrator"
+        },
+        {
+          "if": {
+            "notFlag": "ch6_digestive_seen"
+          },
+          "desc": "You look at the toilet.\n\nShe points at the chairs."
+        },
+        {
+          "if": {
+            "flag": "ch6_digestive_seen"
+          },
+          "desc": "You return to the digestive-cycle demonstration. The toilet is still on the platform. The folding chairs are still facing it."
+        }
+      ],
       "choices": [
         {
-          "id": "review_return",
+          "id": "working",
+          "kind": "spoken",
+          "text": "IS THAT A WORKING TOILET?",
+          "to": "ch6_digestive_presenter",
+          "effects": {
+            "set": {
+              "ch6_digestive_seen": true
+            }
+          }
+        },
+        {
+          "id": "inspect",
           "kind": "action",
-          "text": "RETURN TO THE EARLIER REVIEW SECTION.",
+          "text": "EXAMINE THE TOILET.",
+          "to": "ch6_digestive_toilet",
+          "effects": {
+            "set": {
+              "ch6_digestive_seen": true
+            }
+          }
+        },
+        {
+          "id": "watch",
+          "kind": "action",
+          "text": "SIT THROUGH THE DEMONSTRATION.",
+          "to": "ch6_digestive_watch",
+          "if": {
+            "notFlag": "ch6_digestive_watched"
+          },
+          "missingReason": "DEMONSTRATION ALREADY SEEN",
+          "effects": {
+            "set": {
+              "ch6_digestive_seen": true
+            }
+          }
+        },
+        {
+          "id": "cooking",
+          "kind": "action",
+          "text": "CONTINUE TOWARD THE COOKING EXHIBITION.",
+          "to": "ch6_cooking_demo",
+          "effects": {
+            "set": {
+              "ch6_digestive_seen": true
+            }
+          }
+        },
+        {
+          "id": "food",
+          "kind": "action",
+          "text": "RETURN TO THE FOOD EXHIBITION.",
+          "to": "ch6_food_digestive_display",
+          "effects": {
+            "set": {
+              "ch6_digestive_seen": true
+            }
+          }
+        }
+      ]
+    },
+    "ch6_digestive_presenter": {
+      "mode": "dialogue",
+      "scene": "catering/digestive_demonstration",
+      "text": [
+        "Oh, absolutely not.",
+        "We've removed the plumbing so the audience can see what happens underneath.",
+        {
+          "say": "WHAT DOES HAPPEN UNDERNEATH?",
+          "who": "you"
+        },
+        "Generally, the contents fall into that little bucket.",
+        {
+          "desc": "She points beneath the platform."
+        },
+        "We use colored wooden balls."
+      ],
+      "choices": [
+        {
+          "id": "directions",
+          "kind": "spoken",
+          "text": "WHERE IS THE ACTUAL RESTROOM?",
+          "to": "ch6_digestive_directions"
+        },
+        {
+          "id": "inspect",
+          "kind": "action",
+          "text": "EXAMINE THE TOILET.",
+          "to": "ch6_digestive_toilet"
+        },
+        {
+          "id": "cooking",
+          "kind": "action",
+          "text": "CONTINUE TOWARD THE COOKING EXHIBITION.",
+          "to": "ch6_cooking_demo"
+        },
+        {
+          "id": "food",
+          "kind": "action",
+          "text": "RETURN TO THE FOOD EXHIBITION.",
           "to": "ch6_food_digestive_display"
         }
       ],
-      "notes": "REVIEW BOUNDARY ONLY — next batch unwritten; not a terminal, no reward or gameplay handoff."
+      "speaker": "ch6_digestive_demonstrator",
+      "pose": "default"
+    },
+    "ch6_digestive_toilet": {
+      "mode": "focus",
+      "scene": "catering/digestive_demonstration",
+      "text": "The toilet is mounted on a waist-high demonstration platform.\n\nOne side of its porcelain bowl has been removed.\n\nYou can see precisely where everything would go.\n\nUnfortunately, so can everybody else.\n\nA small card attached to the platform reads:\n\nNOT INTENDED FOR PARTICIPATORY DEMONSTRATION.\n\nYou straighten up.",
+      "choices": [
+        {
+          "id": "directions",
+          "kind": "action",
+          "text": "ASK THE PRESENTER FOR DIRECTIONS.",
+          "to": "ch6_digestive_directions"
+        },
+        {
+          "id": "watch",
+          "kind": "action",
+          "text": "WATCH THE DEMONSTRATION.",
+          "to": "ch6_digestive_watch",
+          "if": {
+            "notFlag": "ch6_digestive_watched"
+          },
+          "missingReason": "DEMONSTRATION ALREADY SEEN"
+        },
+        {
+          "id": "cooking",
+          "kind": "action",
+          "text": "LEAVE THE EXHIBIT.",
+          "to": "ch6_cooking_demo"
+        },
+        {
+          "id": "food",
+          "kind": "action",
+          "text": "RETURN TO THE FOOD EXHIBITION.",
+          "to": "ch6_food_digestive_display"
+        }
+      ],
+      "focus": "catering/digestive_demonstration/cutaway_toilet"
+    },
+    "ch6_digestive_watch": {
+      "mode": "narrative",
+      "scene": "catering/digestive_demonstration",
+      "text": [
+        "You take a seat in the front row.\n\nThe demonstrator holds up a wooden ball.",
+        {
+          "say": "Let's imagine this is the remains of a perfectly satisfactory dinner.",
+          "who": "ch6_digestive_demonstrator"
+        },
+        "She drops the ball into the bowl. It rattles down the cutaway passage and lands in the bucket.\n\nThe audience applauds.\n\nA second ball follows the first.\n\nYou have never before been so jealous of a wooden ball.",
+        {
+          "say": "And that concludes our demonstration of the complete digestive cycle.",
+          "who": "ch6_digestive_demonstrator"
+        },
+        "You get to your feet."
+      ],
+      "choices": [
+        {
+          "id": "directions",
+          "kind": "spoken",
+          "text": "WHERE IS THE ACTUAL RESTROOM?",
+          "to": "ch6_digestive_directions"
+        },
+        {
+          "id": "cooking",
+          "kind": "action",
+          "text": "CONTINUE TOWARD THE COOKING EXHIBITION.",
+          "to": "ch6_cooking_demo"
+        },
+        {
+          "id": "food",
+          "kind": "action",
+          "text": "RETURN TO THE FOOD EXHIBITION.",
+          "to": "ch6_food_digestive_display"
+        }
+      ],
+      "effects": {
+        "set": {
+          "ch6_digestive_watched": true
+        }
+      }
+    },
+    "ch6_digestive_directions": {
+      "mode": "dialogue",
+      "scene": "catering/digestive_demonstration",
+      "text": [
+        "The real public conveniences are back in the cafeteria. Just past the desserts.",
+        {
+          "if": {
+            "flag": "ch6_wc_closed"
+          },
+          "say": "THE HANDWASHER IS BROKEN.",
+          "who": "you"
+        },
+        {
+          "if": {
+            "flag": "ch6_wc_closed"
+          },
+          "say": "Oh, that again. The big dishwasher is a dreadful nuisance.",
+          "who": "ch6_digestive_demonstrator"
+        },
+        {
+          "desc": "She points towards the cooking exhibition."
+        },
+        "You can go around that way. The passage behind the demonstration stage leads toward the dish-return area."
+      ],
+      "choices": [
+        {
+          "id": "cooking",
+          "kind": "action",
+          "text": "CONTINUE TOWARD THE COOKING EXHIBITION.",
+          "to": "ch6_cooking_demo"
+        },
+        {
+          "id": "cafeteria",
+          "kind": "action",
+          "text": "GO BACK TOWARD THE CAFETERIA.",
+          "to": "ch6_beverage_return"
+        },
+        {
+          "id": "food",
+          "kind": "action",
+          "text": "RETURN TO THE FOOD EXHIBITION.",
+          "to": "ch6_food_digestive_display"
+        }
+      ],
+      "speaker": "ch6_digestive_demonstrator",
+      "pose": "default",
+      "effects": {
+        "set": {
+          "ch6_backstage_dish_hint": true
+        }
+      }
+    },
+    "ch6_cooking_demo": {
+      "mode": "narrative",
+      "scene": "catering/public_cooking_exhibition",
+      "text": [
+        {
+          "if": {
+            "notFlag": "ch6_cooking_seen"
+          },
+          "desc": "You enter a small exhibition theatre.\n\nA demonstration counter stands beneath a sign: AUTOMATIC COOKERY FOR THE MODERN HOME.\n\nAn enormous steamed pudding mould hangs upside down above a wheeled serving platter. The machine is demonstrating how to turn out a pudding without lifting a finger.\n\nThe audience is watching the mould with some concern."
+        },
+        {
+          "if": {
+            "flag": "ch6_cooking_seen",
+            "notFlag": "ch6_pudding_finished"
+          },
+          "desc": "You are back at the cooking exhibition. The enormous pudding mould is still suspended over its serving platter."
+        },
+        {
+          "if": {
+            "flag": "ch6_pudding_finished"
+          },
+          "desc": "The cooking demonstration is over. The mould hangs empty above the stage."
+        },
+        {
+          "if": {
+            "flag": "ch6_pudding_saved"
+          },
+          "desc": "The pudding sits on the serving platter, intact."
+        }
+      ],
+      "choices": [
+        {
+          "id": "inspect",
+          "kind": "action",
+          "text": "EXAMINE THE PUDDING DEMONSTRATION.",
+          "to": "ch6_pudding_focus",
+          "if": {
+            "notFlag": "ch6_pudding_finished"
+          },
+          "missingReason": "DEMONSTRATION COMPLETED",
+          "effects": {
+            "set": {
+              "ch6_cooking_seen": true
+            }
+          }
+        },
+        {
+          "id": "watch",
+          "kind": "action",
+          "text": "WATCH FROM THE AUDIENCE.",
+          "to": "ch6_pudding_safe",
+          "if": {
+            "notFlag": "ch6_pudding_finished"
+          },
+          "missingReason": "DEMONSTRATION COMPLETED",
+          "effects": {
+            "set": {
+              "ch6_cooking_seen": true
+            }
+          }
+        },
+        {
+          "id": "stage",
+          "kind": "action",
+          "text": "FOLLOW THE PASSAGE BESIDE THE STAGE.",
+          "to": "ch6_backstage_passage",
+          "effects": {
+            "set": {
+              "ch6_cooking_seen": true
+            }
+          }
+        },
+        {
+          "id": "digestive",
+          "kind": "action",
+          "text": "RETURN TO THE DIGESTIVE-CYCLE EXHIBIT.",
+          "to": "ch6_demo_boundary",
+          "effects": {
+            "set": {
+              "ch6_cooking_seen": true
+            }
+          }
+        }
+      ]
+    },
+    "ch6_pudding_focus": {
+      "mode": "focus",
+      "scene": "catering/public_cooking_exhibition",
+      "text": [
+        "The mould is nearly as wide as the demonstration counter. A little brass plaque reads: CAPACITY — ONE HUNDRED PORTIONS.\n\nA mechanical arm is supposed to position the platter underneath it. The platter's wheels have caught against the edge of a floor mat.\n\nThe arm tries again. The platter barely moves.",
+        {
+          "say": "REMOVAL OF MOULD IN FIVE SECONDS.",
+          "who": "ch6_cooking_recording"
+        },
+        "The audience falls silent.\n\nYou can see exactly what is about to happen.\n\nIt seems an awful waste of pudding."
+      ],
+      "choices": [
+        {
+          "id": "rescue",
+          "kind": "action",
+          "text": "TRY TO SAVE THE PUDDING.",
+          "to": "ch6_pudding_rescue"
+        },
+        {
+          "id": "stand_back",
+          "kind": "action",
+          "text": "LET THE DEMONSTRATION CONTINUE.",
+          "to": "ch6_pudding_safe"
+        },
+        {
+          "id": "stage",
+          "kind": "action",
+          "text": "LEAVE BY THE SIDE PASSAGE.",
+          "to": "ch6_backstage_passage"
+        }
+      ],
+      "focus": "catering/public_cooking_exhibition/pudding_mould"
+    },
+    "ch6_pudding_rescue": {
+      "mode": "narrative",
+      "scene": "catering/public_cooking_exhibition",
+      "text": [
+        "You step up to the edge of the stage.\n\nThe platter is standing just beyond the marked safety line. The mould creaks. A thin line of steam escapes from its rim.",
+        {
+          "say": "PLEASE KEEP CLEAR OF THE DEMONSTRATION AREA.",
+          "who": "ch6_cooking_recording"
+        },
+        "You take hold of the platter's handle.\n\nIf you can get it under the mould in time, you could save an enormous amount of pudding.\n\nYou have absolutely no idea why this seems important."
+      ],
+      "choices": [
+        {
+          "id": "rescue",
+          "kind": "action",
+          "text": "CATCH THE FALLING PUDDING ON THE PLATTER.",
+          "if": {
+            "notFlag": "ch6_pudding_attempted"
+          },
+          "missingReason": "ALREADY ATTEMPTED",
+          "check": {
+            "id": "ch6_pudding_catch",
+            "sides": 6,
+            "need": 5
+          },
+          "pass": {
+            "to": "ch6_pudding_success"
+          },
+          "fail": {
+            "to": "ch6_pudding_fatal"
+          }
+        },
+        {
+          "id": "hook",
+          "kind": "action",
+          "text": "USE YOUR BOATHOOK TO PULL THE PLATTER INTO POSITION.",
+          "to": "ch6_pudding_boathook",
+          "if": {
+            "has": "park_boathook",
+            "notFlag": "ch6_pudding_attempted"
+          },
+          "missingReason": "REQUIRES BOATHOOK / NOT IN INVENTORY OR ALREADY ATTEMPTED"
+        },
+        {
+          "id": "retreat",
+          "kind": "action",
+          "text": "LEAVE THE PUDDING TO ITS FATE.",
+          "to": "ch6_pudding_safe"
+        }
+      ],
+      "use": {
+        "park_boathook": {
+          "kind": "action",
+          "to": "ch6_pudding_boathook",
+          "if": {
+            "has": "park_boathook",
+            "notFlag": "ch6_pudding_attempted"
+          }
+        }
+      }
+    },
+    "ch6_pudding_success": {
+      "mode": "narrative",
+      "scene": "catering/public_cooking_exhibition",
+      "text": [
+        "You wrench the platter free of the mat and roll it beneath the mould.\n\nThe pudding drops.\n\nThe platter's wheels flatten slightly. The pudding wobbles magnificently.\n\nYou leap aside.\n\nThe audience applauds.",
+        {
+          "say": "PERFECT RESULTS EVERY TIME.",
+          "who": "ch6_cooking_recording"
+        },
+        "You take a little bow. You have saved a hundred portions of something you have no intention of eating."
+      ],
+      "choices": [
+        {
+          "id": "stage",
+          "kind": "action",
+          "text": "FOLLOW THE PASSAGE BESIDE THE STAGE.",
+          "to": "ch6_backstage_passage"
+        },
+        {
+          "id": "return",
+          "kind": "action",
+          "text": "RETURN TO THE EXHIBITION.",
+          "to": "ch6_cooking_demo"
+        }
+      ],
+      "effects": {
+        "set": {
+          "ch6_pudding_attempted": true,
+          "ch6_pudding_finished": true,
+          "ch6_pudding_saved": true,
+          "ch6_pudding_outcome": "caught"
+        }
+      }
+    },
+    "ch6_pudding_boathook": {
+      "mode": "narrative",
+      "scene": "catering/public_cooking_exhibition",
+      "text": [
+        "You take out your boathook and catch the platter's handle from behind the safety line.\n\nA tug frees its wheels. You guide the platter beneath the mould and withdraw the hook.\n\nThe pudding lands squarely in the middle.",
+        {
+          "say": "PERFECT RESULTS EVERY TIME.",
+          "who": "ch6_cooking_recording"
+        },
+        "The audience applauds the machine.\n\nYou put your boathook away."
+      ],
+      "choices": [
+        {
+          "id": "stage",
+          "kind": "action",
+          "text": "FOLLOW THE PASSAGE BESIDE THE STAGE.",
+          "to": "ch6_backstage_passage"
+        },
+        {
+          "id": "return",
+          "kind": "action",
+          "text": "RETURN TO THE EXHIBITION.",
+          "to": "ch6_cooking_demo"
+        }
+      ],
+      "effects": {
+        "set": {
+          "ch6_pudding_attempted": true,
+          "ch6_pudding_finished": true,
+          "ch6_pudding_saved": true,
+          "ch6_pudding_outcome": "boathook"
+        }
+      }
+    },
+    "ch6_pudding_safe": {
+      "mode": "narrative",
+      "scene": "catering/public_cooking_exhibition",
+      "text": [
+        "You remain behind the safety line.\n\nThe mould releases.\n\nAn extraordinary quantity of pudding lands on the stage beside the platter.\n\nA little of it reaches the first row.",
+        {
+          "say": "PERFECT RESULTS EVERY TIME.",
+          "who": "ch6_cooking_recording"
+        },
+        "There is a long silence.\n\nSomeone in the audience begins to clap."
+      ],
+      "choices": [
+        {
+          "id": "stage",
+          "kind": "action",
+          "text": "FOLLOW THE PASSAGE BESIDE THE STAGE.",
+          "to": "ch6_backstage_passage"
+        },
+        {
+          "id": "return",
+          "kind": "action",
+          "text": "RETURN TO THE EXHIBITION.",
+          "to": "ch6_cooking_demo"
+        }
+      ],
+      "effects": {
+        "set": {
+          "ch6_pudding_finished": true,
+          "ch6_pudding_outcome": "watched"
+        }
+      }
+    },
+    "ch6_pudding_fatal": {
+      "mode": "narrative",
+      "scene": "catering/public_cooking_exhibition",
+      "text": [
+        "You pull the platter. One wheel catches on the mat.\n\nThe mould releases before you can step away.\n\nThe audience gasps.\n\nFor a moment the pudding retains the exact shape of the mould.\n\nThen it settles.",
+        {
+          "say": "PERFECT RESULTS EVERY TIME.",
+          "who": "ch6_cooking_recording"
+        },
+        "Nobody applauds."
+      ],
+      "choices": [
+        {
+          "id": "restart_just_desserts",
+          "kind": "system",
+          "text": "BEGIN AGAIN",
+          "restart": true
+        }
+      ],
+      "end": true,
+      "effects": {
+        "set": {
+          "ch6_pudding_attempted": true,
+          "ch6_pudding_finished": true,
+          "ch6_pudding_outcome": "fatal"
+        }
+      },
+      "deathPopup": {
+        "id": "ch6_just_desserts",
+        "title": "JUST DESSERTS",
+        "description": "You have successfully prevented a hundred portions of pudding from reaching the floor.",
+        "button": "BEGIN AGAIN",
+        "status": "draft-review",
+        "artRef": "catering/just_desserts"
+      },
+      "endingArt": "catering/just_desserts",
+      "notes": "Fatal failed rescue check. Art demand: enormous intact/slumped pudding on stage beside displaced serving platter; one shoe at edge, audience chairs from rear, no protagonist face/body/gore, no text. No selected artwork."
+    },
+    "ch6_backstage_passage": {
+      "mode": "narrative",
+      "scene": "catering/backstage_passage",
+      "text": [
+        "You follow the passage beside the stage.\n\nBehind the exhibition panels, the painted scenery gives way to bare plaster, stacked crates and a long row of overhead pipes.",
+        {
+          "if": {
+            "flag": "ch6_backstage_dish_hint"
+          },
+          "desc": "This must be the passage the demonstrator mentioned."
+        },
+        {
+          "if": {
+            "flag": "ch6_pudding_saved"
+          },
+          "desc": "A trolley carrying the rescued pudding disappears through a service doorway."
+        },
+        "A sign directs visitors toward the banquet hall. Another arrow, marked DISH RETURN, points around the corner.\n\nA shorter passage leads through a service door marked CATERING PERSONNEL. An attendant is checking passes beside it."
+      ],
+      "choices": [
+        {
+          "id": "dish",
+          "kind": "action",
+          "text": "FOLLOW THE PUBLIC DISH-RETURN SIGNS.",
+          "to": "ch6_dish_return_boundary",
+          "effects": {
+            "set": {
+              "ch6_service_access": "public_return"
+            }
+          }
+        },
+        {
+          "id": "banquet",
+          "kind": "action",
+          "text": "FOLLOW THE SIGN TO THE BANQUET HALL.",
+          "to": "ch6_banquet_boundary"
+        },
+        {
+          "id": "staff_pass",
+          "kind": "action",
+          "text": "SHOW YOUR TEMPORARY STAFF PASS AT THE SERVICE DOOR.",
+          "to": "ch6_backstage_staff_pass",
+          "if": {
+            "has": "pavilion_temporary_staff_pass",
+            "notFlag": "ch6_backstage_staff_shown"
+          },
+          "missingReason": "REQUIRES TEMPORARY STAFF PASS / NOT IN INVENTORY OR ALREADY SHOWN"
+        },
+        {
+          "id": "examiner",
+          "kind": "action",
+          "text": "SHOW YOUR TEMPORARY EXAMINER BADGE AT THE SERVICE DOOR.",
+          "to": "ch6_backstage_examiner",
+          "if": {
+            "has": "expo_examiner_badge",
+            "notFlag": "ch6_backstage_examiner_shown"
+          },
+          "missingReason": "REQUIRES TEMPORARY EXAMINER BADGE / NOT IN INVENTORY OR ALREADY SHOWN"
+        },
+        {
+          "id": "staff_enter",
+          "kind": "action",
+          "text": "GO THROUGH THE SERVICE DOOR.",
+          "to": "ch6_dish_return_boundary",
+          "if": {
+            "flag": "ch6_backstage_staff_shown"
+          },
+          "displayGroup": "staff_service_door",
+          "effects": {
+            "set": {
+              "ch6_service_access": "staff_pass"
+            }
+          }
+        },
+        {
+          "id": "examiner_enter",
+          "kind": "action",
+          "text": "GO THROUGH THE SERVICE DOOR.",
+          "to": "ch6_dish_return_boundary",
+          "if": {
+            "flag": "ch6_backstage_examiner_shown",
+            "notFlag": "ch6_backstage_staff_shown"
+          },
+          "displayGroup": "staff_service_door",
+          "effects": {
+            "set": {
+              "ch6_service_access": "service_entry"
+            }
+          }
+        },
+        {
+          "id": "stage",
+          "kind": "action",
+          "text": "RETURN TO THE COOKING EXHIBITION.",
+          "to": "ch6_cooking_demo"
+        }
+      ],
+      "show": {
+        "pavilion_temporary_staff_pass": {
+          "kind": "action",
+          "to": "ch6_backstage_staff_pass",
+          "if": {
+            "has": "pavilion_temporary_staff_pass",
+            "notFlag": "ch6_backstage_staff_shown"
+          }
+        },
+        "expo_examiner_badge": {
+          "kind": "action",
+          "to": "ch6_backstage_examiner",
+          "if": {
+            "has": "expo_examiner_badge",
+            "notFlag": "ch6_backstage_examiner_shown"
+          }
+        }
+      }
+    },
+    "ch6_backstage_staff_pass": {
+      "mode": "narrative",
+      "scene": "catering/backstage_passage",
+      "text": [
+        "You show the attendant your temporary staff pass.",
+        {
+          "say": "Human Presentation? Yes, we've been expecting somebody.",
+          "who": "ch6_stage_attendant"
+        },
+        "He opens the service door.",
+        {
+          "say": "Mind the dishes.",
+          "who": "ch6_stage_attendant"
+        },
+        "You hear a considerable quantity of crockery moving on the other side."
+      ],
+      "choices": [
+        {
+          "id": "enter",
+          "kind": "action",
+          "text": "ENTER THE SERVICE PASSAGE.",
+          "to": "ch6_dish_return_boundary"
+        },
+        {
+          "id": "return",
+          "kind": "action",
+          "text": "RETURN TO THE PUBLIC PASSAGE.",
+          "to": "ch6_backstage_passage"
+        }
+      ],
+      "effects": {
+        "set": {
+          "ch6_backstage_staff_shown": true,
+          "ch6_service_access": "staff_pass"
+        }
+      }
+    },
+    "ch6_backstage_examiner": {
+      "mode": "narrative",
+      "scene": "catering/backstage_passage",
+      "text": [
+        "You show the attendant your temporary examiner badge.",
+        {
+          "say": "Unverified Conditions? Well, there are plenty of those.",
+          "who": "ch6_stage_attendant"
+        },
+        "He points through the open service door.",
+        {
+          "say": "If you're here about the water pressure, the control cabinet is by the big dishwasher. Good luck getting to it.",
+          "who": "ch6_stage_attendant"
+        },
+        "You thank him."
+      ],
+      "choices": [
+        {
+          "id": "enter",
+          "kind": "action",
+          "text": "ENTER THE SERVICE PASSAGE.",
+          "to": "ch6_dish_return_boundary"
+        },
+        {
+          "id": "return",
+          "kind": "action",
+          "text": "RETURN TO THE PUBLIC PASSAGE.",
+          "to": "ch6_backstage_passage"
+        }
+      ],
+      "effects": {
+        "set": {
+          "ch6_backstage_examiner_shown": true,
+          "ch6_service_access": "service_entry",
+          "ch6_pressure_control_clue": true
+        }
+      }
     }
   }
 }
