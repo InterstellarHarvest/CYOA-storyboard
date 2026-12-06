@@ -3,9 +3,9 @@
   "start": "ch6_arrival",
   "scene": "catering/exterior",
   "development": {
-    "status": "partial-narrative-review-batch-03",
+    "status": "partial-narrative-review-batch-04",
     "notForGameplay": true,
-    "reviewCheckpoint": "Batches 01–03 authored. Mandatory handwasher closure preserved; all-you-can-eat diner can be helped socially, mechanically, or using the optional stapler. Review boundaries are delivery, beverage, dish return and banquet; no actual chapter endings. No artwork selected.",
+    "reviewCheckpoint": "Batches 01–04 authored; beverage encounter is optional, no forced consumption; public handwashing closure and diner continuity preserved. Four review boundaries: delivery, dish return, banquet, food exhibition. No actual chapter endings or artwork selected.",
     "authority": [
       "docs/chapter-06/NARRATIVE_ARCHITECTURE_V01_20261205.md"
     ],
@@ -115,7 +115,22 @@
           "id": "enter",
           "kind": "action",
           "text": "ENTER THE CAFETERIA.",
-          "to": "ch6_tray"
+          "to": "ch6_tray",
+          "if": {
+            "notFlag": "ch6_public_wc_seen"
+          },
+          "missingReason": "CAFETERIA ALREADY VISITED",
+          "displayGroup": "enter_cafeteria"
+        },
+        {
+          "id": "enter_again",
+          "kind": "action",
+          "text": "ENTER THE CAFETERIA.",
+          "to": "ch6_wc_departure",
+          "if": {
+            "flag": "ch6_public_wc_seen"
+          },
+          "displayGroup": "enter_cafeteria"
         },
         {
           "id": "beverages",
@@ -573,16 +588,95 @@
     "ch6_beverage_boundary": {
       "mode": "narrative",
       "scene": "catering/beverage_promenade",
-      "text": "[WORK IN PROGRESS — beverage promenade route to be written.]",
-      "choices": [
+      "text": [
         {
-          "id": "review_return",
-          "kind": "action",
-          "text": "RETURN TO EARLIER REVIEW SECTION.",
-          "to": "ch6_exterior"
+          "if": {
+            "notFlag": "ch6_beverage_seen"
+          },
+          "desc": "You enter a long, brightly lit promenade.\n\nBehind a curved counter, brightly colored liquids circulate through transparent pipes. Little illuminated fountains send perfectly symmetrical jets of water into shallow basins.\n\nYou try not to look at them."
+        },
+        {
+          "if": {
+            "notFlag": "ch6_beverage_seen"
+          },
+          "desc": "A man wearing a turquoise jacket and a bow tie raises a glass in your direction."
+        },
+        {
+          "if": {
+            "notFlag": "ch6_beverage_seen"
+          },
+          "say": "FREE REFRESHMENTS!",
+          "who": "ch6_beverage_representative"
+        },
+        {
+          "if": {
+            "notFlag": "ch6_beverage_seen"
+          },
+          "desc": "You keep walking.\n\nHe steps out from behind the counter."
+        },
+        {
+          "if": {
+            "flag": "ch6_beverage_seen"
+          },
+          "desc": "You are back at the beverage promenade. The little fountains are still running."
+        },
+        {
+          "if": {
+            "flag": "ch6_beverage_redirected"
+          },
+          "desc": "The representative is busy pouring orange drink into a row of glasses."
         }
       ],
-      "notes": "REVIEW BOUNDARY ONLY — next batch unwritten; not an ending. Review-only return card to be replaced. No narrative completion, state reward or gameplay handoff."
+      "choices": [
+        {
+          "id": "talk",
+          "kind": "action",
+          "text": "APPROACH THE REPRESENTATIVE.",
+          "to": "ch6_beverage_rep",
+          "if": {
+            "notFlag": "ch6_beverage_redirected"
+          },
+          "missingReason": "REPRESENTATIVE OCCUPIED",
+          "effects": {
+            "set": {
+              "ch6_beverage_seen": true
+            }
+          }
+        },
+        {
+          "id": "inspect",
+          "kind": "action",
+          "text": "EXAMINE THE BEVERAGE DISPENSER.",
+          "to": "ch6_beverage_machine",
+          "effects": {
+            "set": {
+              "ch6_beverage_seen": true
+            }
+          }
+        },
+        {
+          "id": "sign",
+          "kind": "action",
+          "text": "LOOK FOR THE RESTROOM SIGN.",
+          "to": "ch6_beverage_sign",
+          "effects": {
+            "set": {
+              "ch6_beverage_seen": true
+            }
+          }
+        },
+        {
+          "id": "back",
+          "kind": "action",
+          "text": "GO BACK TOWARD THE CAFETERIA.",
+          "to": "ch6_beverage_return",
+          "effects": {
+            "set": {
+              "ch6_beverage_seen": true
+            }
+          }
+        }
+      ]
     },
     "ch6_wc_explain": {
       "mode": "dialogue",
@@ -1756,6 +1850,633 @@
         }
       ],
       "notes": "REVIEW BOUNDARY ONLY — not a terminal, no narrative reward or gameplay handoff."
+    },
+    "ch6_beverage_rep": {
+      "mode": "dialogue",
+      "scene": "catering/beverage_promenade",
+      "text": [
+        {
+          "if": {
+            "notFlag": "ch6_beverage_met"
+          },
+          "say": "Good afternoon! You look as though you could use a little refreshment.",
+          "who": "ch6_beverage_representative"
+        },
+        {
+          "if": {
+            "notFlag": "ch6_beverage_met"
+          },
+          "say": "QUITE THE OPPOSITE, ACTUALLY.",
+          "who": "you"
+        },
+        {
+          "if": {
+            "notFlag": "ch6_beverage_met"
+          },
+          "say": "Something particularly refreshing, then?",
+          "who": "ch6_beverage_representative"
+        },
+        {
+          "if": {
+            "notFlag": "ch6_beverage_met"
+          },
+          "desc": "He holds up a glass of bright orange liquid."
+        },
+        {
+          "if": {
+            "notFlag": "ch6_beverage_met"
+          },
+          "say": "Our new automatic beverage system calculates precisely how much liquid the human body requires.",
+          "who": "ch6_beverage_representative"
+        },
+        {
+          "if": {
+            "flag": "ch6_beverage_met"
+          },
+          "say": "Something I can get you?",
+          "who": "ch6_beverage_representative"
+        }
+      ],
+      "choices": [
+        {
+          "id": "refuse",
+          "kind": "spoken",
+          "text": "I DON'T REQUIRE ANY LIQUID.",
+          "to": "ch6_beverage_refuse",
+          "if": {
+            "notFlag": "ch6_beverage_refused"
+          },
+          "missingReason": "ALREADY SAID",
+          "effects": {
+            "set": {
+              "ch6_beverage_met": true
+            }
+          }
+        },
+        {
+          "id": "bathroom",
+          "kind": "spoken",
+          "text": "WHERE IS THE NEAREST BATHROOM?",
+          "to": "ch6_beverage_directions",
+          "if": {
+            "notFlag": "ch6_beverage_directions_asked"
+          },
+          "missingReason": "ALREADY ASKED",
+          "effects": {
+            "set": {
+              "ch6_beverage_met": true
+            }
+          }
+        },
+        {
+          "id": "sample",
+          "kind": "action",
+          "text": "ACCEPT A SAMPLE.",
+          "to": "ch6_beverage_sample",
+          "if": {
+            "notFlag": "ch6_beverage_sample_taken"
+          },
+          "missingReason": "SAMPLE ALREADY RECEIVED",
+          "effects": {
+            "set": {
+              "ch6_beverage_met": true
+            }
+          }
+        },
+        {
+          "id": "inspect",
+          "kind": "action",
+          "text": "EXAMINE THE BEVERAGE DISPENSER.",
+          "to": "ch6_beverage_machine",
+          "effects": {
+            "set": {
+              "ch6_beverage_met": true
+            }
+          }
+        },
+        {
+          "id": "sign",
+          "kind": "action",
+          "text": "LOOK FOR THE RESTROOM SIGN.",
+          "to": "ch6_beverage_sign",
+          "effects": {
+            "set": {
+              "ch6_beverage_met": true
+            }
+          }
+        }
+      ],
+      "speaker": "ch6_beverage_representative",
+      "pose": "default"
+    },
+    "ch6_beverage_refuse": {
+      "mode": "dialogue",
+      "scene": "catering/beverage_promenade",
+      "text": [
+        "That's an extremely common misconception.",
+        {
+          "desc": "He points at a little chart beside the dispenser."
+        },
+        "By the time you actually feel thirsty, you've already made a serious error of judgment.",
+        {
+          "say": "I HAVE QUITE ENOUGH LIQUID IN ME AT THE MOMENT.",
+          "who": "you"
+        },
+        "Excellent! Preventative hydration. You're already familiar with the principle."
+      ],
+      "choices": [
+        {
+          "id": "bathroom",
+          "kind": "spoken",
+          "text": "WHERE IS THE NEAREST BATHROOM?",
+          "to": "ch6_beverage_directions",
+          "if": {
+            "notFlag": "ch6_beverage_directions_asked"
+          },
+          "missingReason": "ALREADY ASKED"
+        },
+        {
+          "id": "sample",
+          "kind": "action",
+          "text": "ACCEPT A SAMPLE.",
+          "to": "ch6_beverage_sample",
+          "if": {
+            "notFlag": "ch6_beverage_sample_taken"
+          },
+          "missingReason": "SAMPLE ALREADY RECEIVED"
+        },
+        {
+          "id": "inspect",
+          "kind": "action",
+          "text": "EXAMINE THE BEVERAGE DISPENSER.",
+          "to": "ch6_beverage_machine"
+        },
+        {
+          "id": "sign",
+          "kind": "action",
+          "text": "LOOK FOR THE RESTROOM SIGN.",
+          "to": "ch6_beverage_sign"
+        }
+      ],
+      "speaker": "ch6_beverage_representative",
+      "pose": "default",
+      "effects": {
+        "set": {
+          "ch6_beverage_refused": true,
+          "ch6_sample_status": "refused"
+        }
+      }
+    },
+    "ch6_beverage_directions": {
+      "mode": "dialogue",
+      "scene": "catering/beverage_promenade",
+      "text": [
+        "Oh, yes. Further along the exhibition.",
+        {
+          "desc": "He points down the promenade."
+        },
+        "Of course, the more frequently you visit one, the more important it is to replace lost fluids.",
+        {
+          "say": "I HAVEN'T LOST ANY.",
+          "who": "you"
+        },
+        "Well, there's still time."
+      ],
+      "choices": [
+        {
+          "id": "sign",
+          "kind": "action",
+          "text": "LOOK FOR THE RESTROOM SIGN.",
+          "to": "ch6_beverage_sign"
+        },
+        {
+          "id": "inspect",
+          "kind": "action",
+          "text": "EXAMINE THE BEVERAGE DISPENSER.",
+          "to": "ch6_beverage_machine"
+        },
+        {
+          "id": "sample",
+          "kind": "action",
+          "text": "ACCEPT A SAMPLE.",
+          "to": "ch6_beverage_sample",
+          "if": {
+            "notFlag": "ch6_beverage_sample_taken"
+          },
+          "missingReason": "SAMPLE ALREADY RECEIVED"
+        }
+      ],
+      "speaker": "ch6_beverage_representative",
+      "pose": "default",
+      "effects": {
+        "set": {
+          "ch6_beverage_directions_asked": true
+        }
+      }
+    },
+    "ch6_beverage_sample": {
+      "mode": "narrative",
+      "scene": "catering/beverage_promenade",
+      "text": [
+        "He places a paper cup in your hand.\n\nA nozzle descends. A few drops of orange liquid land in the bottom of the cup.\n\nYou think you might have escaped quite lightly.",
+        {
+          "say": "Please keep the cup in position.",
+          "who": "ch6_beverage_representative"
+        },
+        "The nozzle opens again.\n\nYou hastily move the cup away before it overflows."
+      ],
+      "choices": [
+        {
+          "id": "return",
+          "kind": "action",
+          "text": "GIVE THE CUP BACK.",
+          "to": "ch6_beverage_return_sample"
+        },
+        {
+          "id": "set_down",
+          "kind": "action",
+          "text": "PUT THE CUP ON THE COUNTER.",
+          "to": "ch6_beverage_counter_sample"
+        },
+        {
+          "id": "sip",
+          "kind": "action",
+          "text": "TAKE A SMALL SIP.",
+          "to": "ch6_beverage_sip"
+        }
+      ],
+      "effects": {
+        "set": {
+          "ch6_beverage_sample_taken": true,
+          "ch6_sample_status": "accepted"
+        }
+      }
+    },
+    "ch6_beverage_return_sample": {
+      "mode": "narrative",
+      "scene": "catering/beverage_promenade",
+      "text": [
+        "You hand him the cup.",
+        {
+          "say": "A little too concentrated?",
+          "who": "ch6_beverage_representative"
+        },
+        "He reaches for the water tap.",
+        {
+          "say": "NO, THANK YOU.",
+          "who": "you"
+        },
+        "You step away before he can dilute it."
+      ],
+      "choices": [
+        {
+          "id": "inspect",
+          "kind": "action",
+          "text": "EXAMINE THE BEVERAGE DISPENSER.",
+          "to": "ch6_beverage_machine"
+        },
+        {
+          "id": "sign",
+          "kind": "action",
+          "text": "LOOK FOR THE RESTROOM SIGN.",
+          "to": "ch6_beverage_sign"
+        },
+        {
+          "id": "back",
+          "kind": "action",
+          "text": "GO BACK TOWARD THE CAFETERIA.",
+          "to": "ch6_beverage_return"
+        }
+      ],
+      "effects": {
+        "set": {
+          "ch6_sample_status": "returned"
+        }
+      }
+    },
+    "ch6_beverage_counter_sample": {
+      "mode": "narrative",
+      "scene": "catering/beverage_promenade",
+      "text": "You set the cup on the counter.\n\nA small light beside the nozzle turns green.\n\nSAMPLE DELIVERED.\n\nThe representative smiles at the light. He does not appear particularly interested in the cup.",
+      "choices": [
+        {
+          "id": "inspect",
+          "kind": "action",
+          "text": "EXAMINE THE BEVERAGE DISPENSER.",
+          "to": "ch6_beverage_machine"
+        },
+        {
+          "id": "sign",
+          "kind": "action",
+          "text": "LOOK FOR THE RESTROOM SIGN.",
+          "to": "ch6_beverage_sign"
+        },
+        {
+          "id": "back",
+          "kind": "action",
+          "text": "GO BACK TOWARD THE CAFETERIA.",
+          "to": "ch6_beverage_return"
+        }
+      ],
+      "effects": {
+        "set": {
+          "ch6_sample_status": "set_down"
+        }
+      }
+    },
+    "ch6_beverage_sip": {
+      "mode": "narrative",
+      "scene": "catering/beverage_promenade",
+      "text": [
+        "You take the smallest sip you can manage.\n\nIt tastes vaguely of an orange that has been described to somebody over the telephone.",
+        "You put the cup on the counter.\n\nYour bladder registers its objection."
+      ],
+      "choices": [
+        {
+          "id": "inspect",
+          "kind": "action",
+          "text": "EXAMINE THE BEVERAGE DISPENSER.",
+          "to": "ch6_beverage_machine"
+        },
+        {
+          "id": "sign",
+          "kind": "action",
+          "text": "LOOK FOR THE RESTROOM SIGN.",
+          "to": "ch6_beverage_sign"
+        },
+        {
+          "id": "back",
+          "kind": "action",
+          "text": "GO BACK TOWARD THE CAFETERIA.",
+          "to": "ch6_beverage_return"
+        }
+      ],
+      "effects": {
+        "set": {
+          "ch6_sample_status": "sipped"
+        }
+      }
+    },
+    "ch6_beverage_machine": {
+      "mode": "focus",
+      "scene": "catering/beverage_promenade",
+      "text": [
+        {
+          "if": {
+            "notFlag": "ch6_beverage_redirected"
+          },
+          "desc": "The beverage dispenser resembles an elaborate soda fountain. A dial marked SAMPLE SIZE has three positions: INDIVIDUAL, FAMILY and INSTITUTIONAL.\n\nThe representative has set it to INDIVIDUAL.\n\nBeside it, a counter records the number of samples distributed. A photograph shows a smiling man holding a jug approximately the size of a wastepaper basket.\n\nBeneath the photograph: AN ENTIRE DAY'S REFRESHMENT IN ONE CONVENIENT SERVING."
+        },
+        {
+          "if": {
+            "flag": "ch6_beverage_redirected"
+          },
+          "desc": "The dispenser is set to FAMILY. A large jug sits under the nozzle. The representative is occupied with the drink."
+        }
+      ],
+      "choices": [
+        {
+          "id": "family",
+          "kind": "action",
+          "text": "TURN THE DIAL TO FAMILY.",
+          "to": "ch6_beverage_family",
+          "if": {
+            "notFlag": "ch6_beverage_redirected"
+          },
+          "missingReason": "FAMILY SAMPLE ALREADY DISPENSED"
+        },
+        {
+          "id": "self_demo",
+          "kind": "spoken",
+          "text": "ASK HIM TO DEMONSTRATE AN ENTIRE DAY'S REFRESHMENT.",
+          "to": "ch6_beverage_demo",
+          "if": {
+            "notFlag": "ch6_beverage_redirected"
+          },
+          "missingReason": "REPRESENTATIVE OCCUPIED"
+        },
+        {
+          "id": "talk",
+          "kind": "action",
+          "text": "APPROACH THE REPRESENTATIVE.",
+          "to": "ch6_beverage_rep",
+          "if": {
+            "notFlag": "ch6_beverage_redirected"
+          },
+          "missingReason": "REPRESENTATIVE OCCUPIED"
+        },
+        {
+          "id": "sign",
+          "kind": "action",
+          "text": "LOOK FOR THE RESTROOM SIGN.",
+          "to": "ch6_beverage_sign"
+        },
+        {
+          "id": "back",
+          "kind": "action",
+          "text": "GO BACK TOWARD THE CAFETERIA.",
+          "to": "ch6_beverage_return"
+        }
+      ],
+      "focus": "catering/beverage_promenade/dispenser"
+    },
+    "ch6_beverage_family": {
+      "mode": "narrative",
+      "scene": "catering/beverage_promenade",
+      "text": [
+        "You turn the dial one notch.",
+        {
+          "say": "Ah, a family serving! Certainly.",
+          "who": "ch6_beverage_representative"
+        },
+        "He takes a large glass jug from under the counter and positions it beneath the nozzle.\n\nOrange liquid begins to pour into it."
+      ],
+      "choices": [
+        {
+          "id": "leave",
+          "kind": "action",
+          "text": "LET HIM FINISH THE DEMONSTRATION.",
+          "to": "ch6_beverage_redirect"
+        },
+        {
+          "id": "ask",
+          "kind": "spoken",
+          "text": "IS THAT ALL FOR ONE PERSON?",
+          "to": "ch6_beverage_demo_answer"
+        }
+      ]
+    },
+    "ch6_beverage_demo": {
+      "mode": "dialogue",
+      "scene": "catering/beverage_promenade",
+      "text": [
+        "With pleasure!",
+        {
+          "desc": "He turns the dial to FAMILY and takes a large jug from under the counter."
+        },
+        "I generally recommend spreading this over the day. Unless, of course, you're exceptionally busy."
+      ],
+      "choices": [
+        {
+          "id": "continue",
+          "kind": "continue",
+          "text": "CONTINUE",
+          "to": "ch6_beverage_demo_answer"
+        }
+      ],
+      "speaker": "ch6_beverage_representative",
+      "pose": "default"
+    },
+    "ch6_beverage_demo_answer": {
+      "mode": "dialogue",
+      "scene": "catering/beverage_promenade",
+      "text": [
+        "Oh, the machine doesn't insist that you drink it all at once.",
+        {
+          "desc": "The jug is nearly full."
+        },
+        "That would rather defeat the purpose of the demonstration.",
+        {
+          "desc": "He glances at the liquid rising toward the lip of the jug."
+        },
+        "Excuse me a moment."
+      ],
+      "choices": [
+        {
+          "id": "continue",
+          "kind": "continue",
+          "text": "CONTINUE",
+          "to": "ch6_beverage_redirect"
+        }
+      ],
+      "speaker": "ch6_beverage_representative",
+      "pose": "default"
+    },
+    "ch6_beverage_redirect": {
+      "mode": "narrative",
+      "scene": "catering/beverage_promenade",
+      "text": [
+        "The nozzle finally shuts off.\n\nThe representative lifts the jug with both hands. His smile becomes a little strained.",
+        {
+          "say": "There we are. One convenient serving!",
+          "who": "ch6_beverage_representative"
+        },
+        "He looks around for somewhere to put it.\n\nYou point at the little paper cups stacked behind the counter.",
+        {
+          "say": "OH, PERHAPS EVERYONE ELSE WOULD LIKE A SAMPLE.",
+          "who": "you"
+        },
+        {
+          "say": "What an excellent suggestion!",
+          "who": "ch6_beverage_representative"
+        },
+        "He begins filling cups. A small crowd gathers.\n\nYou slip away."
+      ],
+      "choices": [
+        {
+          "id": "sign",
+          "kind": "action",
+          "text": "LOOK FOR THE RESTROOM SIGN.",
+          "to": "ch6_beverage_sign"
+        },
+        {
+          "id": "back",
+          "kind": "action",
+          "text": "GO BACK TOWARD THE CAFETERIA.",
+          "to": "ch6_beverage_return"
+        }
+      ],
+      "effects": {
+        "set": {
+          "ch6_beverage_redirected": true,
+          "ch6_sample_status": "redirected"
+        }
+      }
+    },
+    "ch6_beverage_sign": {
+      "mode": "narrative",
+      "scene": "catering/beverage_promenade",
+      "text": [
+        "At the end of the counter stands a sign with an unmistakable restroom symbol.\n\nThe arrow points towards a pair of broad doors.\n\nTHE FOOD OF TOMORROW\n\nBeneath the lettering, in rather smaller print:\n\nINCLUDING A COMPLETE DEMONSTRATION OF THE HUMAN DIGESTIVE CYCLE.\n\nYou would settle for a demonstration of the last part."
+      ],
+      "choices": [
+        {
+          "id": "enter",
+          "kind": "action",
+          "text": "ENTER THE FOOD OF TOMORROW EXHIBITION.",
+          "to": "ch6_food_expo_boundary"
+        },
+        {
+          "id": "counter",
+          "kind": "action",
+          "text": "RETURN TO THE BEVERAGE COUNTER.",
+          "to": "ch6_beverage_boundary"
+        },
+        {
+          "id": "back",
+          "kind": "action",
+          "text": "GO BACK TOWARD THE CAFETERIA.",
+          "to": "ch6_beverage_return"
+        }
+      ],
+      "effects": {
+        "set": {
+          "ch6_beverage_wc_sign_seen": true
+        }
+      }
+    },
+    "ch6_beverage_return": {
+      "mode": "narrative",
+      "scene": "catering/beverage_promenade",
+      "text": "You follow the promenade back toward the cafeteria.\n\nThe smell of coffee returns.",
+      "choices": [
+        {
+          "id": "dining",
+          "kind": "action",
+          "text": "RETURN TO THE DINING AREA.",
+          "to": "ch6_wc_departure",
+          "if": {
+            "flag": "ch6_public_wc_seen"
+          },
+          "missingReason": "DINING AREA NOT YET VISITED"
+        },
+        {
+          "id": "cafeteria",
+          "kind": "action",
+          "text": "ENTER THE CAFETERIA.",
+          "to": "ch6_tray",
+          "if": {
+            "notFlag": "ch6_public_wc_seen"
+          },
+          "missingReason": "CAFETERIA ALREADY VISITED"
+        },
+        {
+          "id": "outside",
+          "kind": "action",
+          "text": "GO OUTSIDE.",
+          "to": "ch6_exterior"
+        },
+        {
+          "id": "exhibit",
+          "kind": "action",
+          "text": "RETURN TO THE EXHIBITION.",
+          "to": "ch6_beverage_boundary"
+        }
+      ]
+    },
+    "ch6_food_expo_boundary": {
+      "mode": "narrative",
+      "scene": "catering/food_expo",
+      "text": "[WORK IN PROGRESS — Batch 05 continues the Food of Tomorrow exhibition.]",
+      "choices": [
+        {
+          "id": "review_return",
+          "kind": "action",
+          "text": "RETURN TO THE EARLIER REVIEW SECTION.",
+          "to": "ch6_beverage_sign"
+        }
+      ],
+      "notes": "REVIEW BOUNDARY ONLY — next batch unwritten; not an ending. No reward or gameplay handoff."
     }
   }
 }
