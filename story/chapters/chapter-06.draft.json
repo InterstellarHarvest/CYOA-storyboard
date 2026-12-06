@@ -3,9 +3,9 @@
   "start": "ch6_arrival",
   "scene": "catering/exterior",
   "development": {
-    "status": "partial-narrative-review-batch-02",
+    "status": "partial-narrative-review-batch-03",
     "notForGameplay": true,
-    "reviewCheckpoint": "Batches 01–02 authored; owner correction: toilets remain operational on independent pipes, dishwasher reduces pressure to mandatory automatic handwashing station, hygiene rule closes restroom until resolved. Four labeled review boundaries, no actual endings. No artwork selected.",
+    "reviewCheckpoint": "Batches 01–03 authored. Mandatory handwasher closure preserved; all-you-can-eat diner can be helped socially, mechanically, or using the optional stapler. Review boundaries are delivery, beverage, dish return and banquet; no actual chapter endings. No artwork selected.",
     "authority": [
       "docs/chapter-06/NARRATIVE_ARCHITECTURE_V01_20261205.md"
     ],
@@ -937,7 +937,19 @@
       "mode": "narrative",
       "scene": "catering/cafeteria",
       "text": [
-        "You head toward the dining area.\n\nBeyond the cafeteria tables, a row of chrome railings surrounds a restaurant with its own serving equipment.\n\nA sign over the entrance reads:\n\nALL YOU CAN EAT\n\nNO WAITING\n\nA man inside raises his fork, hesitates, and lowers it again."
+        "You head toward the dining area.\n\nBeyond the cafeteria tables, a row of chrome railings surrounds a restaurant with its own serving equipment.\n\nA sign over the entrance reads:\n\nALL YOU CAN EAT\n\nNO WAITING",
+        {
+          "if": {
+            "notFlag": "ch6_diner_helped"
+          },
+          "desc": "A man inside raises his fork, hesitates, and lowers it again."
+        },
+        {
+          "if": {
+            "flag": "ch6_diner_helped"
+          },
+          "desc": "The nearest table is empty."
+        }
       ],
       "choices": [
         {
@@ -1013,16 +1025,48 @@
     "ch6_refill_boundary": {
       "mode": "narrative",
       "scene": "catering/refill_restaurant",
-      "text": "[WORK IN PROGRESS — Batch 03 continues the replenishing restaurant encounter.]",
-      "choices": [
+      "text": [
         {
-          "id": "review_return",
-          "kind": "action",
-          "text": "RETURN TO THE EARLIER REVIEW SECTION.",
-          "to": "ch6_wc_departure"
+          "if": {
+            "notFlag": "ch6_diner_helped"
+          },
+          "desc": "You approach the restaurant.\n\nThe tables are fitted with small chrome serving arms. Above each table is a little illuminated sign.\n\nCONTINUOUS SERVICE\n\nAt the nearest table, a man eats a roast potato.\n\nAn arm descends and deposits another roast potato on his plate.\n\nHe eats that one.\n\nAnother appears.\n\nHe puts down his fork and rubs his forehead."
+        },
+        {
+          "if": {
+            "flag": "ch6_diner_helped"
+          },
+          "desc": "The man has gone. His chair is empty. Above the table, the CONTINUOUS SERVICE sign is dark.\n\nSeveral nearby diners are still making their way through lunch."
         }
       ],
-      "notes": "REVIEW BOUNDARY ONLY — next batch unwritten; not an ending. Review-only return card to be replaced. No narrative completion, state reward or gameplay handoff."
+      "choices": [
+        {
+          "id": "approach",
+          "kind": "action",
+          "text": "APPROACH THE MAN.",
+          "to": "ch6_refill_diner",
+          "if": {
+            "notFlag": "ch6_diner_helped"
+          },
+          "missingReason": "THE DINER HAS LEFT"
+        },
+        {
+          "id": "inspect",
+          "kind": "action",
+          "text": "EXAMINE THE SERVING MECHANISM.",
+          "to": "ch6_refill_table",
+          "if": {
+            "notFlag": "ch6_diner_helped"
+          },
+          "missingReason": "THE DINER HAS LEFT"
+        },
+        {
+          "id": "leave",
+          "kind": "action",
+          "text": "WALK PAST THE RESTAURANT.",
+          "to": "ch6_refill_passage"
+        }
+      ]
     },
     "ch6_dish_return_boundary": {
       "mode": "narrative",
@@ -1190,6 +1234,528 @@
           "to": "ch6_wc_follow_waiter"
         }
       ]
+    },
+    "ch6_refill_diner": {
+      "mode": "dialogue",
+      "scene": "catering/refill_restaurant",
+      "text": [
+        "Oh, hello.",
+        {
+          "desc": "He moves a potato around his plate."
+        },
+        "Do you happen to know how to turn this thing off?"
+      ],
+      "choices": [
+        {
+          "id": "how_long",
+          "kind": "spoken",
+          "text": "HOW LONG HAVE YOU BEEN HERE?",
+          "to": "ch6_refill_breakfast",
+          "if": {
+            "notFlag": "ch6_diner_breakfast_asked"
+          },
+          "missingReason": "ALREADY ASKED"
+        },
+        {
+          "id": "why_leave",
+          "kind": "spoken",
+          "text": "WHY DON'T YOU JUST LEAVE?",
+          "to": "ch6_refill_mother",
+          "if": {
+            "notFlag": "ch6_diner_mother_asked"
+          },
+          "missingReason": "ALREADY ASKED"
+        },
+        {
+          "id": "bathroom",
+          "kind": "spoken",
+          "text": "DO YOU KNOW WHERE THERE'S A WORKING BATHROOM?",
+          "to": "ch6_refill_bathroom",
+          "if": {
+            "notFlag": "ch6_diner_bathroom_asked"
+          },
+          "missingReason": "ALREADY ASKED"
+        },
+        {
+          "id": "inspect",
+          "kind": "action",
+          "text": "EXAMINE HIS TABLE.",
+          "to": "ch6_refill_table"
+        },
+        {
+          "id": "leave",
+          "kind": "action",
+          "text": "WALK PAST THE RESTAURANT.",
+          "to": "ch6_refill_passage"
+        }
+      ],
+      "speaker": "ch6_diner",
+      "pose": "default"
+    },
+    "ch6_refill_breakfast": {
+      "mode": "dialogue",
+      "scene": "catering/refill_restaurant",
+      "text": [
+        "I came in for breakfast.",
+        {
+          "say": "BUT YOU'RE EATING POTATOES.",
+          "who": "you"
+        },
+        "Oh, yes. They changed the menu at twelve.",
+        {
+          "desc": "He looks at the serving arm."
+        },
+        "I'm rather worried about dinner."
+      ],
+      "choices": [
+        {
+          "id": "why_leave",
+          "kind": "spoken",
+          "text": "WHY DON'T YOU JUST LEAVE?",
+          "to": "ch6_refill_mother",
+          "if": {
+            "notFlag": "ch6_diner_mother_asked"
+          },
+          "missingReason": "ALREADY ASKED"
+        },
+        {
+          "id": "bathroom",
+          "kind": "spoken",
+          "text": "DO YOU KNOW WHERE THERE'S A WORKING BATHROOM?",
+          "to": "ch6_refill_bathroom",
+          "if": {
+            "notFlag": "ch6_diner_bathroom_asked"
+          },
+          "missingReason": "ALREADY ASKED"
+        },
+        {
+          "id": "inspect",
+          "kind": "action",
+          "text": "EXAMINE HIS TABLE.",
+          "to": "ch6_refill_table"
+        },
+        {
+          "id": "leave",
+          "kind": "action",
+          "text": "WALK PAST THE RESTAURANT.",
+          "to": "ch6_refill_passage"
+        }
+      ],
+      "speaker": "ch6_diner",
+      "pose": "default",
+      "effects": {
+        "set": {
+          "ch6_diner_breakfast_asked": true
+        }
+      }
+    },
+    "ch6_refill_mother": {
+      "mode": "dialogue",
+      "scene": "catering/refill_restaurant",
+      "text": [
+        "With food still on my plate?",
+        {
+          "desc": "He looks genuinely appalled."
+        },
+        "My mother would turn in her grave.",
+        {
+          "say": "SHE DOESN'T HAVE TO EAT THE POTATOES.",
+          "who": "you"
+        },
+        "No. I suppose that's true."
+      ],
+      "choices": [
+        {
+          "id": "permission",
+          "kind": "spoken",
+          "text": "CONSIDER YOURSELF EXCUSED FROM THE TABLE.",
+          "to": "ch6_refill_permission"
+        },
+        {
+          "id": "inspect",
+          "kind": "action",
+          "text": "EXAMINE HIS TABLE.",
+          "to": "ch6_refill_table"
+        },
+        {
+          "id": "bathroom",
+          "kind": "spoken",
+          "text": "DO YOU KNOW WHERE THERE'S A WORKING BATHROOM?",
+          "to": "ch6_refill_bathroom",
+          "if": {
+            "notFlag": "ch6_diner_bathroom_asked"
+          },
+          "missingReason": "ALREADY ASKED"
+        },
+        {
+          "id": "leave",
+          "kind": "action",
+          "text": "WALK PAST THE RESTAURANT.",
+          "to": "ch6_refill_passage"
+        }
+      ],
+      "speaker": "ch6_diner",
+      "pose": "default",
+      "effects": {
+        "set": {
+          "ch6_diner_mother_asked": true
+        }
+      }
+    },
+    "ch6_refill_permission": {
+      "mode": "dialogue",
+      "scene": "catering/refill_restaurant",
+      "text": [
+        {
+          "desc": "He looks at his plate. He looks at you."
+        },
+        "You really think it's all right?",
+        {
+          "say": "YES.",
+          "who": "you"
+        },
+        {
+          "desc": "He folds his napkin, puts it beside the plate and stands."
+        },
+        "Well. That's a tremendous weight off my mind."
+      ],
+      "choices": [
+        {
+          "id": "continue",
+          "kind": "continue",
+          "text": "CONTINUE",
+          "to": "ch6_refill_solved"
+        }
+      ],
+      "speaker": "ch6_diner",
+      "pose": "default",
+      "effects": {
+        "set": {
+          "ch6_diner_helped": true,
+          "ch6_diner_solution": "excused"
+        }
+      }
+    },
+    "ch6_refill_bathroom": {
+      "mode": "dialogue",
+      "scene": "catering/refill_restaurant",
+      "text": [
+        "There's one just past the desserts.",
+        {
+          "if": {
+            "flag": "ch6_wc_closed"
+          },
+          "say": "IT'S CLOSED.",
+          "who": "you"
+        },
+        {
+          "if": {
+            "flag": "ch6_wc_closed"
+          },
+          "desc": "He looks disappointed on your behalf."
+        },
+        "There's another sign further along the exhibition promenade. I saw it on the way in. I can't vouch for what they've built behind it, though."
+      ],
+      "choices": [
+        {
+          "id": "exhibition",
+          "kind": "action",
+          "text": "HEAD TOWARD THE EXHIBITION.",
+          "to": "ch6_wc_to_exhibit"
+        },
+        {
+          "id": "inspect",
+          "kind": "action",
+          "text": "EXAMINE HIS TABLE.",
+          "to": "ch6_refill_table"
+        },
+        {
+          "id": "talk",
+          "kind": "action",
+          "text": "CONTINUE TALKING TO THE MAN.",
+          "to": "ch6_refill_diner"
+        },
+        {
+          "id": "leave",
+          "kind": "action",
+          "text": "WALK PAST THE RESTAURANT.",
+          "to": "ch6_refill_passage"
+        }
+      ],
+      "speaker": "ch6_diner",
+      "pose": "default",
+      "effects": {
+        "set": {
+          "ch6_diner_bathroom_asked": true
+        }
+      }
+    },
+    "ch6_refill_table": {
+      "mode": "focus",
+      "scene": "catering/refill_restaurant",
+      "text": "A shallow recess in the tabletop holds the man's plate. A small needle on the side of the table moves as he eats.\n\nAs the needle approaches EMPTY, the serving arm lowers another potato. The needle swings back toward FULL.\n\nBeside the recess is a button labelled CLEAR TABLE. Above the button, in small print: FOR USE AFTER DINING.\n\nThe man looks at the plate. He looks at the button.",
+      "choices": [
+        {
+          "id": "clear",
+          "kind": "action",
+          "text": "PRESS CLEAR TABLE.",
+          "to": "ch6_refill_clear"
+        },
+        {
+          "id": "plate",
+          "kind": "action",
+          "text": "LIFT THE PLATE OUT OF THE RECESS.",
+          "to": "ch6_refill_lift",
+          "if": {
+            "notFlag": "ch6_refill_plate_lifted"
+          },
+          "missingReason": "ALREADY TRIED"
+        },
+        {
+          "id": "weight",
+          "kind": "action",
+          "text": "REST YOUR RED STAPLER ON THE PLATE.",
+          "to": "ch6_refill_stapler",
+          "if": {
+            "has": "red_stapler"
+          },
+          "missingReason": "REQUIRES RED SWANGLINE STAPLER / NOT IN INVENTORY"
+        },
+        {
+          "id": "talk",
+          "kind": "action",
+          "text": "TALK TO THE MAN.",
+          "to": "ch6_refill_diner"
+        },
+        {
+          "id": "leave",
+          "kind": "action",
+          "text": "WALK PAST THE RESTAURANT.",
+          "to": "ch6_refill_passage"
+        }
+      ],
+      "focus": "catering/refill_restaurant/table_mechanism"
+    },
+    "ch6_refill_lift": {
+      "mode": "narrative",
+      "scene": "catering/refill_restaurant",
+      "text": [
+        "You lift the plate.",
+        "The needle drops to EMPTY. The serving arm lowers a potato directly into the vacant recess.\n\nThe man regards the potato.",
+        {
+          "say": "Oh, dear.",
+          "who": "ch6_diner"
+        },
+        "You set the plate back down."
+      ],
+      "choices": [
+        {
+          "id": "clear",
+          "kind": "action",
+          "text": "PRESS CLEAR TABLE.",
+          "to": "ch6_refill_clear"
+        },
+        {
+          "id": "inspect",
+          "kind": "action",
+          "text": "EXAMINE THE MECHANISM AGAIN.",
+          "to": "ch6_refill_table"
+        },
+        {
+          "id": "talk",
+          "kind": "action",
+          "text": "TALK TO THE MAN.",
+          "to": "ch6_refill_diner"
+        },
+        {
+          "id": "leave",
+          "kind": "action",
+          "text": "WALK PAST THE RESTAURANT.",
+          "to": "ch6_refill_passage"
+        }
+      ],
+      "effects": {
+        "set": {
+          "ch6_refill_plate_lifted": true
+        }
+      }
+    },
+    "ch6_refill_clear": {
+      "mode": "narrative",
+      "scene": "catering/refill_restaurant",
+      "text": [
+        "You press CLEAR TABLE.\n\nThe little sign above the table changes to THANK YOU FOR DINING.\n\nThe plate sinks slowly into the tabletop. So do the cutlery, the water glass and the salt and pepper shakers.\n\nThe man hastily retrieves his napkin.",
+        {
+          "say": "My goodness. Even the pepper.",
+          "who": "ch6_diner"
+        },
+        "The serving arm folds away. The man stands."
+      ],
+      "choices": [
+        {
+          "id": "continue",
+          "kind": "continue",
+          "text": "CONTINUE",
+          "to": "ch6_refill_solved"
+        }
+      ],
+      "effects": {
+        "set": {
+          "ch6_diner_helped": true,
+          "ch6_diner_solution": "cleared"
+        }
+      }
+    },
+    "ch6_refill_stapler": {
+      "mode": "narrative",
+      "scene": "catering/refill_restaurant",
+      "text": [
+        "You take out your red stapler and rest it on the edge of the plate.\n\nThe needle swings past FULL. The serving arm stops.",
+        {
+          "say": "Oh!",
+          "who": "ch6_diner"
+        },
+        {
+          "say": "NOW FINISH THE POTATOES.",
+          "who": "you"
+        },
+        "The man eats the last potato. The needle barely moves.\n\nHe puts down his fork.",
+        {
+          "say": "There. Finished.",
+          "who": "ch6_diner"
+        },
+        "He stands, smooths his trousers and moves away from the table. The CONTINUOUS SERVICE sign goes dark.\n\nYou pick up your stapler."
+      ],
+      "choices": [
+        {
+          "id": "continue",
+          "kind": "continue",
+          "text": "CONTINUE",
+          "to": "ch6_refill_solved"
+        }
+      ],
+      "effects": {
+        "set": {
+          "ch6_diner_helped": true,
+          "ch6_diner_solution": "stapler"
+        }
+      },
+      "notes": "Optional existing item; same successful release as other paths, no consumption and no give effect. The sign switches off when the seat is vacated."
+    },
+    "ch6_refill_solved": {
+      "mode": "dialogue",
+      "scene": "catering/refill_restaurant",
+      "text": [
+        {
+          "if": {
+            "flagIs": [
+              "ch6_diner_solution",
+              "excused"
+            ]
+          },
+          "desc": "Behind him, the serving arm retracts. The sign goes dark. The moment he stops sitting at the table, the meal ends."
+        },
+        "Thank you very much.",
+        {
+          "desc": "He straightens his jacket."
+        },
+        "I'm going to go for a little walk. I think I'll give the free samples a miss.",
+        {
+          "if": {
+            "notFlag": "ch6_diner_bathroom_asked"
+          },
+          "say": "If you're looking for the conveniences, there's a sign down the exhibition promenade. Or you could follow the passage behind this restaurant. It goes round to the big banquet hall.",
+          "who": "ch6_diner"
+        },
+        {
+          "if": {
+            "flag": "ch6_diner_bathroom_asked"
+          },
+          "say": "If you don't have any luck with the exhibition, try the passage behind this restaurant. It goes round to the big banquet hall.",
+          "who": "ch6_diner"
+        }
+      ],
+      "choices": [
+        {
+          "id": "exhibition",
+          "kind": "action",
+          "text": "HEAD TOWARD THE EXHIBITION.",
+          "to": "ch6_wc_to_exhibit"
+        },
+        {
+          "id": "passage",
+          "kind": "action",
+          "text": "FOLLOW THE PASSAGE BEHIND THE RESTAURANT.",
+          "to": "ch6_refill_passage"
+        },
+        {
+          "id": "return",
+          "kind": "action",
+          "text": "RETURN TO THE CAFETERIA.",
+          "to": "ch6_wc_departure"
+        }
+      ],
+      "speaker": "ch6_diner",
+      "pose": "default",
+      "effects": {
+        "set": {
+          "ch6_diner_departure_advice": true
+        }
+      }
+    },
+    "ch6_refill_passage": {
+      "mode": "narrative",
+      "scene": "catering/refill_restaurant",
+      "text": [
+        "You walk along the outside of the restaurant.\n\nAt its far end, the railing stops beside a broad passage. Through an open pair of doors, you can see long rows of tables covered in white cloths.",
+        {
+          "if": {
+            "flag": "ch6_diner_departure_advice"
+          },
+          "desc": "This must be the banquet hall the man mentioned."
+        },
+        "A trolley passes through the doors with a stack of plates. Nobody appears to be sitting at the tables."
+      ],
+      "choices": [
+        {
+          "id": "banquet",
+          "kind": "action",
+          "text": "LOOK INSIDE THE BANQUET HALL.",
+          "to": "ch6_banquet_boundary"
+        },
+        {
+          "id": "exhibition",
+          "kind": "action",
+          "text": "FOLLOW THE EXHIBITION SIGNS.",
+          "to": "ch6_wc_to_exhibit"
+        },
+        {
+          "id": "restaurant",
+          "kind": "action",
+          "text": "GO BACK TO THE RESTAURANT.",
+          "to": "ch6_refill_boundary"
+        },
+        {
+          "id": "return",
+          "kind": "action",
+          "text": "RETURN TO THE CAFETERIA.",
+          "to": "ch6_wc_departure"
+        }
+      ]
+    },
+    "ch6_banquet_boundary": {
+      "mode": "narrative",
+      "scene": "catering/banquet_hall",
+      "text": "[WORK IN PROGRESS — banquet hall sequence to be written.]",
+      "choices": [
+        {
+          "id": "review_return",
+          "kind": "action",
+          "text": "RETURN TO THE EARLIER REVIEW SECTION.",
+          "to": "ch6_refill_passage"
+        }
+      ],
+      "notes": "REVIEW BOUNDARY ONLY — not a terminal, no narrative reward or gameplay handoff."
     }
   }
 }
