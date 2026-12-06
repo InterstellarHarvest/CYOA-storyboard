@@ -3,9 +3,9 @@
   "start": "ch6_arrival",
   "scene": "catering/exterior",
   "development": {
-    "status": "partial-narrative-review-batch-04",
+    "status": "partial-narrative-review-batch-04-mechanics",
     "notForGameplay": true,
-    "reviewCheckpoint": "Batches 01–04 authored; beverage encounter is optional, no forced consumption; public handwashing closure and diner continuity preserved. Four review boundaries: delivery, dish return, banquet, food exhibition. No actual chapter endings or artwork selected.",
+    "reviewCheckpoint": "Batches 01–04 plus mechanics enrichment. Three hidden check families, one draft fatal ending; four work-in-progress boundaries. Public toilets operational; mandatory handwashing closure preserved. No artwork selected. Storyboard-only.",
     "authority": [
       "docs/chapter-06/NARRATIVE_ARCHITECTURE_V01_20261205.md"
     ],
@@ -221,13 +221,23 @@
     "ch6_tray_follow": {
       "mode": "narrative",
       "scene": "catering/cafeteria",
-      "text": "You walk past the entrance counter.\n\nBehind you, a small wheeled trolley emerges from beneath the tray dispenser.\n\nIt catches up.\n\nYou walk a little faster.\n\nSo does the trolley.\n\nA mechanical arm places a bread roll on the tray. Another arm adds a pat of butter.\n\nBy the time you reach the middle of the cafeteria, you have acquired a bowl of soup.\n\nA woman in a pale green uniform steps into your path.",
+      "text": "You walk past the entrance counter.\n\nBehind you, a small wheeled trolley emerges from beneath the tray dispenser.\n\nIt catches up.\n\nYou walk a little faster.\n\nSo does the trolley.\n\nA mechanical arm places a bread roll on the tray. Another arm adds a pat of butter.\n\nBy the time you reach the middle of the cafeteria, you have acquired a bowl of soup.",
       "choices": [
+        {
+          "id": "race",
+          "kind": "action",
+          "text": "OUTRUN YOUR LUNCH.",
+          "to": "ch6_tray_race",
+          "if": {
+            "notFlag": "ch6_lunch_race_done"
+          },
+          "missingReason": "ALREADY ATTEMPTED"
+        },
         {
           "id": "continue",
           "kind": "continue",
           "text": "CONTINUE",
-          "to": "ch6_supervisor"
+          "to": "ch6_tray_intercept"
         }
       ]
     },
@@ -491,6 +501,12 @@
         "There it is.\n\nA door. A little brass handle. A perfectly conventional sign.\n\nA man steps out, drying his hands on his trousers.",
         {
           "if": {
+            "flag": "ch6_food_stained"
+          },
+          "desc": "You attempt to brush a piece of bread roll from your shirt."
+        },
+        {
+          "if": {
             "flagIs": [
               "ch6_tray_status",
               "following"
@@ -707,6 +723,17 @@
           "to": "ch6_wc_rule"
         },
         {
+          "id": "badge",
+          "kind": "action",
+          "text": "SHOW YOUR TEMPORARY EXAMINER BADGE.",
+          "to": "ch6_wc_badge",
+          "if": {
+            "has": "expo_examiner_badge",
+            "notFlag": "ch6_wc_badge_shown"
+          },
+          "missingReason": "REQUIRES TEMPORARY EXAMINER BADGE / NOT IN INVENTORY OR ALREADY SHOWN"
+        },
+        {
           "id": "another",
           "kind": "spoken",
           "text": "IS THERE ANOTHER BATHROOM?",
@@ -724,6 +751,16 @@
       "effects": {
         "set": {
           "ch6_water_fault_known": true
+        }
+      },
+      "show": {
+        "expo_examiner_badge": {
+          "kind": "action",
+          "to": "ch6_wc_badge",
+          "if": {
+            "has": "expo_examiner_badge",
+            "notFlag": "ch6_wc_badge_shown"
+          }
         }
       }
     },
@@ -788,6 +825,28 @@
           "to": "ch6_wc_promise"
         },
         {
+          "id": "badge",
+          "kind": "action",
+          "text": "SHOW YOUR TEMPORARY EXAMINER BADGE.",
+          "to": "ch6_wc_badge",
+          "if": {
+            "has": "expo_examiner_badge",
+            "notFlag": "ch6_wc_badge_shown"
+          },
+          "missingReason": "REQUIRES TEMPORARY EXAMINER BADGE / NOT IN INVENTORY OR ALREADY SHOWN"
+        },
+        {
+          "id": "cloth",
+          "kind": "action",
+          "text": "OFFER YOUR YELLOW MAINTENANCE CLOTH.",
+          "to": "ch6_wc_cloth",
+          "if": {
+            "has": "park_maintenance_cloth",
+            "notFlag": "ch6_wc_cloth_shown"
+          },
+          "missingReason": "REQUIRES YELLOW MAINTENANCE CLOTH / NOT IN INVENTORY OR ALREADY SHOWN"
+        },
+        {
           "id": "another",
           "kind": "spoken",
           "text": "IS THERE ANOTHER BATHROOM?",
@@ -805,6 +864,24 @@
       "effects": {
         "set": {
           "ch6_water_fault_known": true
+        }
+      },
+      "show": {
+        "expo_examiner_badge": {
+          "kind": "action",
+          "to": "ch6_wc_badge",
+          "if": {
+            "has": "expo_examiner_badge",
+            "notFlag": "ch6_wc_badge_shown"
+          }
+        },
+        "park_maintenance_cloth": {
+          "kind": "action",
+          "to": "ch6_wc_cloth",
+          "if": {
+            "has": "park_maintenance_cloth",
+            "notFlag": "ch6_wc_cloth_shown"
+          }
         }
       }
     },
@@ -1043,6 +1120,12 @@
             "flag": "ch6_diner_helped"
           },
           "desc": "The nearest table is empty."
+        },
+        {
+          "if": {
+            "flag": "ch6_beverage_soaked"
+          },
+          "desc": "Your shoes make a rather unpleasant noise as you walk."
         }
       ],
       "choices": [
@@ -1092,6 +1175,17 @@
       ],
       "choices": [
         {
+          "id": "key",
+          "kind": "action",
+          "text": "TRY YOUR FACILITIES KEY IN THE LOCK.",
+          "to": "ch6_wc_key",
+          "if": {
+            "has": "wc_key",
+            "notFlag": "ch6_wc_key_tried"
+          },
+          "missingReason": "REQUIRES FACILITIES KEY / NOT IN INVENTORY OR ALREADY TRIED"
+        },
+        {
           "id": "dining",
           "kind": "action",
           "text": "RETURN TO THE DINING AREA.",
@@ -1114,7 +1208,17 @@
           }
         }
       ],
-      "notes": "Revisit does not replay the original queue or reopen the toilet. The two conditional lines depend on the entry state; final lock state set by the route on return, not required for future gates."
+      "notes": "Revisit does not replay the original queue or reopen the toilet. The two conditional lines depend on the entry state; final lock state set by the route on return, not required for future gates.",
+      "use": {
+        "wc_key": {
+          "kind": "action",
+          "to": "ch6_wc_key",
+          "if": {
+            "has": "wc_key",
+            "notFlag": "ch6_wc_key_tried"
+          }
+        }
+      }
     },
     "ch6_refill_boundary": {
       "mode": "narrative",
@@ -1203,6 +1307,17 @@
           "to": "ch6_wc_wash_first"
         },
         {
+          "id": "badge",
+          "kind": "action",
+          "text": "SHOW YOUR TEMPORARY EXAMINER BADGE.",
+          "to": "ch6_wc_badge",
+          "if": {
+            "has": "expo_examiner_badge",
+            "notFlag": "ch6_wc_badge_shown"
+          },
+          "missingReason": "REQUIRES TEMPORARY EXAMINER BADGE / NOT IN INVENTORY OR ALREADY SHOWN"
+        },
+        {
           "id": "another",
           "kind": "spoken",
           "text": "IS THERE ANOTHER BATHROOM?",
@@ -1214,7 +1329,17 @@
           "text": "FOLLOW THE WAITER TOWARD THE DISH RETURN.",
           "to": "ch6_wc_follow_waiter"
         }
-      ]
+      ],
+      "show": {
+        "expo_examiner_badge": {
+          "kind": "action",
+          "to": "ch6_wc_badge",
+          "if": {
+            "has": "expo_examiner_badge",
+            "notFlag": "ch6_wc_badge_shown"
+          }
+        }
+      }
     },
     "ch6_wc_wash_elsewhere": {
       "mode": "dialogue",
@@ -1243,6 +1368,17 @@
           "to": "ch6_wc_promise"
         },
         {
+          "id": "cloth",
+          "kind": "action",
+          "text": "OFFER YOUR YELLOW MAINTENANCE CLOTH.",
+          "to": "ch6_wc_cloth",
+          "if": {
+            "has": "park_maintenance_cloth",
+            "notFlag": "ch6_wc_cloth_shown"
+          },
+          "missingReason": "REQUIRES YELLOW MAINTENANCE CLOTH / NOT IN INVENTORY OR ALREADY SHOWN"
+        },
+        {
           "id": "another",
           "kind": "spoken",
           "text": "IS THERE ANOTHER BATHROOM?",
@@ -1254,7 +1390,17 @@
           "text": "FOLLOW THE WAITER TOWARD THE DISH RETURN.",
           "to": "ch6_wc_follow_waiter"
         }
-      ]
+      ],
+      "show": {
+        "park_maintenance_cloth": {
+          "kind": "action",
+          "to": "ch6_wc_cloth",
+          "if": {
+            "has": "park_maintenance_cloth",
+            "notFlag": "ch6_wc_cloth_shown"
+          }
+        }
+      }
     },
     "ch6_wc_wash_first": {
       "mode": "dialogue",
@@ -1616,6 +1762,52 @@
           "missingReason": "REQUIRES RED SWANGLINE STAPLER / NOT IN INVENTORY"
         },
         {
+          "id": "snatch",
+          "kind": "action",
+          "text": "SNATCH A POTATO BEFORE THE SERVING ARM RETRACTS.",
+          "if": {
+            "notFlag": "ch6_potato_attempted"
+          },
+          "missingReason": "ALREADY ATTEMPTED",
+          "check": {
+            "id": "ch6_potato_snatch",
+            "sides": 6,
+            "need": 4
+          },
+          "pass": {
+            "to": "ch6_potato_win"
+          },
+          "fail": {
+            "to": "ch6_potato_fail"
+          }
+        },
+        {
+          "id": "spoon",
+          "kind": "action",
+          "text": "INTERCEPT A POTATO WITH YOUR TEASPOON.",
+          "if": {
+            "has": "park_teaspoon",
+            "notFlag": "ch6_potato_attempted"
+          },
+          "missingReason": "REQUIRES TEASPOON / NOT IN INVENTORY OR ALREADY ATTEMPTED",
+          "check": {
+            "id": "ch6_potato_spoon",
+            "sides": 6,
+            "need": 4,
+            "mods": [
+              {
+                "add": 1
+              }
+            ]
+          },
+          "pass": {
+            "to": "ch6_potato_spoon_win"
+          },
+          "fail": {
+            "to": "ch6_potato_spoon_fail"
+          }
+        },
+        {
           "id": "talk",
           "kind": "action",
           "text": "TALK TO THE MAN.",
@@ -1628,7 +1820,39 @@
           "to": "ch6_refill_passage"
         }
       ],
-      "focus": "catering/refill_restaurant/table_mechanism"
+      "focus": "catering/refill_restaurant/table_mechanism",
+      "use": {
+        "park_teaspoon": {
+          "kind": "action",
+          "if": {
+            "has": "park_teaspoon",
+            "notFlag": "ch6_potato_attempted"
+          },
+          "check": {
+            "id": "ch6_potato_spoon",
+            "sides": 6,
+            "need": 4,
+            "mods": [
+              {
+                "add": 1
+              }
+            ]
+          },
+          "pass": {
+            "to": "ch6_potato_spoon_win"
+          },
+          "fail": {
+            "to": "ch6_potato_spoon_fail"
+          }
+        },
+        "red_stapler": {
+          "kind": "action",
+          "to": "ch6_refill_stapler",
+          "if": {
+            "has": "red_stapler"
+          }
+        }
+      }
     },
     "ch6_refill_lift": {
       "mode": "narrative",
@@ -1895,6 +2119,12 @@
           },
           "say": "Something I can get you?",
           "who": "ch6_beverage_representative"
+        },
+        {
+          "if": {
+            "flag": "ch6_food_stained"
+          },
+          "desc": "He glances at the front of your shirt."
         }
       ],
       "choices": [
@@ -1944,6 +2174,22 @@
           }
         },
         {
+          "id": "plant",
+          "kind": "action",
+          "text": "OFFER YOUR DESK PLANT A DRINK.",
+          "to": "ch6_beverage_plant",
+          "if": {
+            "has": "desk_plant",
+            "notFlag": "ch6_beverage_plant_watered"
+          },
+          "missingReason": "REQUIRES SMALL DESK PLANT / NOT IN INVENTORY OR ALREADY WATERED",
+          "effects": {
+            "set": {
+              "ch6_beverage_met": true
+            }
+          }
+        },
+        {
           "id": "inspect",
           "kind": "action",
           "text": "EXAMINE THE BEVERAGE DISPENSER.",
@@ -1967,7 +2213,37 @@
         }
       ],
       "speaker": "ch6_beverage_representative",
-      "pose": "default"
+      "pose": "default",
+      "show": {
+        "desk_plant": {
+          "kind": "action",
+          "to": "ch6_beverage_plant",
+          "if": {
+            "has": "desk_plant",
+            "notFlag": "ch6_beverage_plant_watered"
+          },
+          "effects": {
+            "set": {
+              "ch6_beverage_met": true
+            }
+          }
+        }
+      },
+      "use": {
+        "desk_plant": {
+          "kind": "action",
+          "to": "ch6_beverage_plant",
+          "if": {
+            "has": "desk_plant",
+            "notFlag": "ch6_beverage_plant_watered"
+          },
+          "effects": {
+            "set": {
+              "ch6_beverage_met": true
+            }
+          }
+        }
+      }
     },
     "ch6_beverage_refuse": {
       "mode": "dialogue",
@@ -2232,6 +2508,18 @@
             "flag": "ch6_beverage_redirected"
           },
           "desc": "The dispenser is set to FAMILY. A large jug sits under the nozzle. The representative is occupied with the drink."
+        },
+        {
+          "if": {
+            "notFlag": "ch6_institutional_attempted"
+          },
+          "desc": "A thick pipe runs from the INSTITUTIONAL setting to a separate outlet above a large open collection tank. A narrow demonstration platform stands alongside the tank. A notice on the railing reads: KEEP CLEAR OF OUTLET DURING DELIVERY."
+        },
+        {
+          "if": {
+            "flag": "ch6_institutional_attempted"
+          },
+          "desc": "The institutional outlet has been switched off. A great deal of orange liquid remains in the collection tank."
         }
       ],
       "choices": [
@@ -2244,6 +2532,16 @@
             "notFlag": "ch6_beverage_redirected"
           },
           "missingReason": "FAMILY SAMPLE ALREADY DISPENSED"
+        },
+        {
+          "id": "institutional",
+          "kind": "action",
+          "text": "TURN THE DIAL TO INSTITUTIONAL.",
+          "to": "ch6_beverage_institutional",
+          "if": {
+            "notFlag": "ch6_institutional_attempted"
+          },
+          "missingReason": "INSTITUTIONAL DEMONSTRATION SUSPENDED"
         },
         {
           "id": "self_demo",
@@ -2397,7 +2695,13 @@
       "mode": "narrative",
       "scene": "catering/beverage_promenade",
       "text": [
-        "At the end of the counter stands a sign with an unmistakable restroom symbol.\n\nThe arrow points towards a pair of broad doors.\n\nTHE FOOD OF TOMORROW\n\nBeneath the lettering, in rather smaller print:\n\nINCLUDING A COMPLETE DEMONSTRATION OF THE HUMAN DIGESTIVE CYCLE.\n\nYou would settle for a demonstration of the last part."
+        "At the end of the counter stands a sign with an unmistakable restroom symbol.\n\nThe arrow points towards a pair of broad doors.\n\nTHE FOOD OF TOMORROW\n\nBeneath the lettering, in rather smaller print:\n\nINCLUDING A COMPLETE DEMONSTRATION OF THE HUMAN DIGESTIVE CYCLE.\n\nYou would settle for a demonstration of the last part.",
+        {
+          "if": {
+            "flag": "ch6_beverage_soaked"
+          },
+          "desc": "Orange liquid drips from your cuffs."
+        }
       ],
       "choices": [
         {
@@ -2477,6 +2781,706 @@
         }
       ],
       "notes": "REVIEW BOUNDARY ONLY — next batch unwritten; not an ending. No reward or gameplay handoff."
+    },
+    "ch6_tray_intercept": {
+      "mode": "narrative",
+      "scene": "catering/cafeteria",
+      "text": "A woman in a pale green uniform steps into your path.",
+      "choices": [
+        {
+          "id": "continue",
+          "kind": "continue",
+          "text": "CONTINUE",
+          "to": "ch6_supervisor"
+        }
+      ]
+    },
+    "ch6_tray_race": {
+      "mode": "narrative",
+      "scene": "catering/cafeteria",
+      "text": "You look at the trolley.\n\nThe trolley appears to be looking at you.\n\nAhead, the serving line crosses the aisle. A row of arms delivers plates to passing trays. Each arm retracts, pauses, and descends again in a regular rhythm.\n\nYou reckon you can get through the gap before your lunch can.",
+      "choices": [
+        {
+          "id": "race",
+          "kind": "action",
+          "text": "MAKE A DASH FOR THE GAP.",
+          "if": {
+            "notFlag": "ch6_lunch_race_done"
+          },
+          "missingReason": "ALREADY ATTEMPTED",
+          "check": {
+            "id": "ch6_lunch_race",
+            "sides": 6,
+            "need": 4
+          },
+          "pass": {
+            "to": "ch6_tray_race_win"
+          },
+          "fail": {
+            "to": "ch6_tray_race_fail"
+          }
+        },
+        {
+          "id": "race_clicker",
+          "kind": "action",
+          "text": "TIME THE SERVING ARMS WITH YOUR APPLAUSE TIMING CLICKER.",
+          "if": {
+            "has": "timing_clicker",
+            "notFlag": "ch6_lunch_race_done"
+          },
+          "missingReason": "REQUIRES APPLAUSE TIMING CLICKER / NOT IN INVENTORY OR ALREADY ATTEMPTED",
+          "check": {
+            "id": "ch6_lunch_race_clicker",
+            "sides": 6,
+            "need": 4,
+            "mods": [
+              {
+                "add": 1
+              }
+            ]
+          },
+          "pass": {
+            "to": "ch6_tray_race_win"
+          },
+          "fail": {
+            "to": "ch6_tray_race_fail"
+          }
+        },
+        {
+          "id": "back",
+          "kind": "action",
+          "text": "ABANDON THE RACE.",
+          "to": "ch6_tray_intercept"
+        }
+      ],
+      "use": {
+        "timing_clicker": {
+          "kind": "action",
+          "if": {
+            "has": "timing_clicker",
+            "notFlag": "ch6_lunch_race_done"
+          },
+          "check": {
+            "id": "ch6_lunch_race_clicker",
+            "sides": 6,
+            "need": 4,
+            "mods": [
+              {
+                "add": 1
+              }
+            ]
+          },
+          "pass": {
+            "to": "ch6_tray_race_win"
+          },
+          "fail": {
+            "to": "ch6_tray_race_fail"
+          }
+        }
+      }
+    },
+    "ch6_tray_race_win": {
+      "mode": "narrative",
+      "scene": "catering/cafeteria",
+      "text": "You dart through the gap.\n\nThe trolley attempts to follow. A serving arm places an empty plate across its soup bowl. Another puts a second plate on top of the first.\n\nThe trolley stops, apparently awaiting the next course.\n\nYou are halfway to the restroom before it has finished receiving crockery.",
+      "choices": [
+        {
+          "id": "continue",
+          "kind": "continue",
+          "text": "CONTINUE",
+          "to": "ch6_wc_passage"
+        }
+      ],
+      "effects": {
+        "set": {
+          "ch6_lunch_race_done": true,
+          "ch6_tray_status": "diverted"
+        }
+      }
+    },
+    "ch6_tray_race_fail": {
+      "mode": "narrative",
+      "scene": "catering/cafeteria",
+      "text": "You dart through the gap.\n\nThe trolley stops beside you. A serving arm descends and catches its tray at an unfortunate angle.\n\nThe bowl tips.\n\nFor a moment, you are wearing a surprisingly complete lunch.\n\nA woman in a pale green uniform hurries over.",
+      "choices": [
+        {
+          "id": "continue",
+          "kind": "continue",
+          "text": "CONTINUE",
+          "to": "ch6_tray_race_supervisor"
+        }
+      ],
+      "effects": {
+        "set": {
+          "ch6_lunch_race_done": true,
+          "ch6_food_stained": true,
+          "ch6_tray_status": "returned"
+        }
+      }
+    },
+    "ch6_tray_race_supervisor": {
+      "mode": "dialogue",
+      "scene": "catering/cafeteria",
+      "text": [
+        "Oh, dear.",
+        {
+          "desc": "She takes the empty tray from the trolley and waves it away."
+        },
+        "Would you like another helping?"
+      ],
+      "choices": [
+        {
+          "id": "bathroom",
+          "kind": "spoken",
+          "text": "I JUST NEED TO USE THE BATHROOM.",
+          "to": "ch6_supervisor_directions"
+        },
+        {
+          "id": "go",
+          "kind": "action",
+          "text": "HEAD FOR THE RESTROOM.",
+          "to": "ch6_wc_passage"
+        }
+      ],
+      "speaker": "ch6_catering_supervisor",
+      "pose": "default"
+    },
+    "ch6_wc_cloth": {
+      "mode": "dialogue",
+      "scene": "catering/restroom_passage",
+      "text": [
+        {
+          "desc": "He examines your cloth."
+        },
+        "That's a very nice cloth.",
+        "But we aren't experiencing any difficulties with the drying apparatus."
+      ],
+      "choices": [
+        {
+          "id": "another",
+          "kind": "spoken",
+          "text": "IS THERE ANOTHER BATHROOM?",
+          "to": "ch6_wc_other"
+        },
+        {
+          "id": "follow",
+          "kind": "action",
+          "text": "FOLLOW THE WAITER TOWARD THE DISH RETURN.",
+          "to": "ch6_wc_follow_waiter"
+        },
+        {
+          "id": "badge",
+          "kind": "action",
+          "text": "SHOW YOUR TEMPORARY EXAMINER BADGE.",
+          "to": "ch6_wc_badge",
+          "if": {
+            "has": "expo_examiner_badge",
+            "notFlag": "ch6_wc_badge_shown"
+          },
+          "missingReason": "REQUIRES TEMPORARY EXAMINER BADGE / NOT IN INVENTORY OR ALREADY SHOWN"
+        }
+      ],
+      "speaker": "ch6_restroom_attendant",
+      "pose": "default",
+      "effects": {
+        "set": {
+          "ch6_wc_cloth_shown": true
+        }
+      },
+      "show": {
+        "expo_examiner_badge": {
+          "kind": "action",
+          "to": "ch6_wc_badge",
+          "if": {
+            "has": "expo_examiner_badge",
+            "notFlag": "ch6_wc_badge_shown"
+          }
+        }
+      }
+    },
+    "ch6_wc_badge": {
+      "mode": "dialogue",
+      "scene": "catering/restroom_passage",
+      "text": [
+        {
+          "desc": "He reads the badge. His expression brightens."
+        },
+        "Oh! Unverified Conditions. How fortunate.",
+        {
+          "desc": "He points to a small pressure gauge visible through the doorway."
+        },
+        "The toilet supply is entirely separate. It's the handwasher feed. The big dishwasher takes the pressure whenever it starts.",
+        {
+          "say": "CAN IT BE ADJUSTED?",
+          "who": "you"
+        },
+        "There should be a pressure-control cabinet beside the dish return machinery. If you could find someone who knows how to operate it, I'd be very grateful."
+      ],
+      "choices": [
+        {
+          "id": "another",
+          "kind": "spoken",
+          "text": "IS THERE ANOTHER BATHROOM?",
+          "to": "ch6_wc_other"
+        },
+        {
+          "id": "follow",
+          "kind": "action",
+          "text": "FOLLOW THE WAITER TOWARD THE DISH RETURN.",
+          "to": "ch6_wc_follow_waiter"
+        }
+      ],
+      "speaker": "ch6_restroom_attendant",
+      "pose": "default",
+      "effects": {
+        "set": {
+          "ch6_wc_badge_shown": true,
+          "ch6_water_fault_known": true,
+          "ch6_pressure_control_clue": true
+        }
+      }
+    },
+    "ch6_wc_key": {
+      "mode": "narrative",
+      "scene": "catering/restroom_passage",
+      "text": [
+        "You put the facilities key into the lock.\n\nIt turns.\n\nYou open the door an inch.",
+        {
+          "say": "Oh, thank goodness! Facilities!",
+          "who": "ch6_restroom_attendant"
+        },
+        "The attendant appears from the side passage and puts a hand on the door.\n\nHe holds it just far enough open to point out the pressure gauge.",
+        {
+          "say": "There you are. Absolutely nothing. Can you do something about the dishwasher?",
+          "who": "ch6_restroom_attendant"
+        },
+        {
+          "say": "I WAS HOPING TO—",
+          "who": "you"
+        },
+        {
+          "say": "Yes, we all were. The controls are out by the dish return.",
+          "who": "ch6_restroom_attendant"
+        },
+        "He closes the door again."
+      ],
+      "choices": [
+        {
+          "id": "controls",
+          "kind": "action",
+          "text": "GO TOWARD THE DISH RETURN.",
+          "to": "ch6_wc_follow_waiter"
+        },
+        {
+          "id": "dining",
+          "kind": "action",
+          "text": "RETURN TO THE DINING AREA.",
+          "to": "ch6_wc_departure"
+        }
+      ],
+      "effects": {
+        "set": {
+          "ch6_wc_key_tried": true,
+          "ch6_wc_door_locked": true,
+          "ch6_water_fault_known": true,
+          "ch6_pressure_control_clue": true
+        }
+      }
+    },
+    "ch6_potato_win": {
+      "mode": "narrative",
+      "scene": "catering/refill_restaurant",
+      "text": [
+        "You catch the potato in midair.\n\nThe serving arm pauses.\n\nAnother arm descends from the opposite side of the table and deposits a potato on the plate.",
+        {
+          "say": "Oh. There's two of them.",
+          "who": "ch6_diner"
+        },
+        "You put the captured potato beside the first one."
+      ],
+      "choices": [
+        {
+          "id": "clear",
+          "kind": "action",
+          "text": "PRESS CLEAR TABLE.",
+          "to": "ch6_refill_clear"
+        },
+        {
+          "id": "table",
+          "kind": "action",
+          "text": "EXAMINE THE MECHANISM AGAIN.",
+          "to": "ch6_refill_table"
+        },
+        {
+          "id": "talk",
+          "kind": "action",
+          "text": "TALK TO THE MAN.",
+          "to": "ch6_refill_diner"
+        },
+        {
+          "id": "leave",
+          "kind": "action",
+          "text": "WALK PAST THE RESTAURANT.",
+          "to": "ch6_refill_passage"
+        }
+      ],
+      "effects": {
+        "set": {
+          "ch6_potato_attempted": true
+        }
+      }
+    },
+    "ch6_potato_fail": {
+      "mode": "narrative",
+      "scene": "catering/refill_restaurant",
+      "text": [
+        "You reach for the potato.\n\nThe serving arm catches the end of your sleeve and attempts to place it on the plate.",
+        {
+          "say": "Oh, do hold still.",
+          "who": "ch6_diner"
+        },
+        "He puts down his fork and helps you disentangle yourself.\n\nFor the first time since breakfast, he appears to have forgotten about his lunch."
+      ],
+      "choices": [
+        {
+          "id": "clear",
+          "kind": "action",
+          "text": "PRESS CLEAR TABLE.",
+          "to": "ch6_refill_clear"
+        },
+        {
+          "id": "table",
+          "kind": "action",
+          "text": "EXAMINE THE MECHANISM AGAIN.",
+          "to": "ch6_refill_table"
+        },
+        {
+          "id": "talk",
+          "kind": "action",
+          "text": "TALK TO THE MAN.",
+          "to": "ch6_refill_diner"
+        },
+        {
+          "id": "leave",
+          "kind": "action",
+          "text": "WALK PAST THE RESTAURANT.",
+          "to": "ch6_refill_passage"
+        }
+      ],
+      "effects": {
+        "set": {
+          "ch6_potato_attempted": true
+        }
+      }
+    },
+    "ch6_potato_spoon_win": {
+      "mode": "narrative",
+      "scene": "catering/refill_restaurant",
+      "text": [
+        "You intercept the potato with your teaspoon.\n\nIt balances there for one glorious instant.\n\nAnother arm lowers a replacement onto the plate.",
+        {
+          "say": "You've done that before, have you?",
+          "who": "ch6_diner"
+        },
+        "You retrieve your teaspoon."
+      ],
+      "choices": [
+        {
+          "id": "clear",
+          "kind": "action",
+          "text": "PRESS CLEAR TABLE.",
+          "to": "ch6_refill_clear"
+        },
+        {
+          "id": "table",
+          "kind": "action",
+          "text": "EXAMINE THE MECHANISM AGAIN.",
+          "to": "ch6_refill_table"
+        },
+        {
+          "id": "talk",
+          "kind": "action",
+          "text": "TALK TO THE MAN.",
+          "to": "ch6_refill_diner"
+        },
+        {
+          "id": "leave",
+          "kind": "action",
+          "text": "WALK PAST THE RESTAURANT.",
+          "to": "ch6_refill_passage"
+        }
+      ],
+      "effects": {
+        "set": {
+          "ch6_potato_attempted": true
+        }
+      }
+    },
+    "ch6_potato_spoon_fail": {
+      "mode": "narrative",
+      "scene": "catering/refill_restaurant",
+      "text": [
+        "You catch the edge of the potato. It rolls off the teaspoon, across the table and into the man's lap.",
+        {
+          "say": "I think that one counts as finished.",
+          "who": "ch6_diner"
+        },
+        "You retrieve your teaspoon."
+      ],
+      "choices": [
+        {
+          "id": "clear",
+          "kind": "action",
+          "text": "PRESS CLEAR TABLE.",
+          "to": "ch6_refill_clear"
+        },
+        {
+          "id": "table",
+          "kind": "action",
+          "text": "EXAMINE THE MECHANISM AGAIN.",
+          "to": "ch6_refill_table"
+        },
+        {
+          "id": "talk",
+          "kind": "action",
+          "text": "TALK TO THE MAN.",
+          "to": "ch6_refill_diner"
+        },
+        {
+          "id": "leave",
+          "kind": "action",
+          "text": "WALK PAST THE RESTAURANT.",
+          "to": "ch6_refill_passage"
+        }
+      ],
+      "effects": {
+        "set": {
+          "ch6_potato_attempted": true
+        }
+      }
+    },
+    "ch6_beverage_plant": {
+      "mode": "narrative",
+      "scene": "catering/beverage_promenade",
+      "text": [
+        "You produce your desk plant.",
+        {
+          "say": "Oh, you've brought a friend!",
+          "who": "ch6_beverage_representative"
+        },
+        "He fills a small cup with plain water and pours it into the pot.\n\nThe sample counter clicks over by one.",
+        {
+          "say": "There we are. One satisfied customer.",
+          "who": "ch6_beverage_representative"
+        },
+        "You put your plant away."
+      ],
+      "choices": [
+        {
+          "id": "machine",
+          "kind": "action",
+          "text": "EXAMINE THE BEVERAGE DISPENSER.",
+          "to": "ch6_beverage_machine"
+        },
+        {
+          "id": "sign",
+          "kind": "action",
+          "text": "LOOK FOR THE RESTROOM SIGN.",
+          "to": "ch6_beverage_sign"
+        },
+        {
+          "id": "back",
+          "kind": "action",
+          "text": "GO BACK TOWARD THE CAFETERIA.",
+          "to": "ch6_beverage_return"
+        }
+      ],
+      "effects": {
+        "set": {
+          "ch6_beverage_plant_watered": true
+        }
+      }
+    },
+    "ch6_beverage_institutional": {
+      "mode": "narrative",
+      "scene": "catering/beverage_promenade",
+      "text": [
+        "You turn the dial to INSTITUTIONAL.",
+        {
+          "say": "Oh. We generally use that setting for hospitals.",
+          "who": "ch6_beverage_representative"
+        },
+        "He looks up at the much larger outlet over the collection tank.",
+        {
+          "say": "Stand well back. There's rather a lot of pressure behind that one.",
+          "who": "ch6_beverage_representative"
+        },
+        "You notice a stack of paper cups on the demonstration platform.\n\nYou wonder whether you could catch just a little of the institutional sample in one of them."
+      ],
+      "choices": [
+        {
+          "id": "sample",
+          "kind": "action",
+          "text": "TRY TO CATCH AN INSTITUTIONAL SAMPLE IN A PAPER CUP.",
+          "to": "ch6_beverage_institutional_cup"
+        },
+        {
+          "id": "back",
+          "kind": "action",
+          "text": "STAND WELL BACK.",
+          "to": "ch6_beverage_institutional_safe"
+        },
+        {
+          "id": "leave",
+          "kind": "action",
+          "text": "LEAVE THE DEMONSTRATION.",
+          "to": "ch6_beverage_sign",
+          "effects": {
+            "set": {
+              "ch6_institutional_attempted": true
+            }
+          }
+        }
+      ]
+    },
+    "ch6_beverage_institutional_cup": {
+      "mode": "narrative",
+      "scene": "catering/beverage_promenade",
+      "text": [
+        "You pick up a paper cup and step onto the platform.\n\nThe representative waves at you.",
+        {
+          "say": "Not there!",
+          "who": "ch6_beverage_representative"
+        },
+        "The outlet rattles. A warning bell rings.\n\nYou have time to get off the platform. You also have time, you think, to catch one perfectly ordinary cupful."
+      ],
+      "choices": [
+        {
+          "id": "catch",
+          "kind": "action",
+          "text": "CATCH THE SAMPLE AND JUMP BACK.",
+          "if": {
+            "notFlag": "ch6_institutional_attempted"
+          },
+          "missingReason": "ALREADY ATTEMPTED",
+          "check": {
+            "id": "ch6_institutional_cup",
+            "sides": 6,
+            "need": 4
+          },
+          "pass": {
+            "to": "ch6_beverage_institutional_win"
+          },
+          "fail": {
+            "to": "ch6_beverage_institutional_fatal"
+          }
+        },
+        {
+          "id": "retreat",
+          "kind": "action",
+          "text": "GET OFF THE PLATFORM.",
+          "to": "ch6_beverage_institutional_safe"
+        }
+      ]
+    },
+    "ch6_beverage_institutional_safe": {
+      "mode": "narrative",
+      "scene": "catering/beverage_promenade",
+      "text": [
+        "You stand well back.\n\nA vast orange torrent descends into the collection tank. The platform disappears behind a curtain of spray.",
+        {
+          "say": "Now that's what I call refreshment.",
+          "who": "ch6_beverage_representative"
+        },
+        "He returns the dial to its previous setting."
+      ],
+      "choices": [
+        {
+          "id": "sign",
+          "kind": "action",
+          "text": "LOOK FOR THE RESTROOM SIGN.",
+          "to": "ch6_beverage_sign"
+        },
+        {
+          "id": "back",
+          "kind": "action",
+          "text": "GO BACK TOWARD THE CAFETERIA.",
+          "to": "ch6_beverage_return"
+        }
+      ],
+      "effects": {
+        "set": {
+          "ch6_institutional_attempted": true
+        }
+      }
+    },
+    "ch6_beverage_institutional_win": {
+      "mode": "narrative",
+      "scene": "catering/beverage_promenade",
+      "text": [
+        "You hold out the cup.\n\nThe first burst flattens it. You jump backwards just as the orange torrent strikes the platform.\n\nYou land on the promenade, thoroughly refreshed from the outside.",
+        {
+          "say": "Did you get enough?",
+          "who": "ch6_beverage_representative"
+        },
+        "He switches the demonstration off. You decide not to answer."
+      ],
+      "choices": [
+        {
+          "id": "sign",
+          "kind": "action",
+          "text": "LOOK FOR THE RESTROOM SIGN.",
+          "to": "ch6_beverage_sign"
+        },
+        {
+          "id": "back",
+          "kind": "action",
+          "text": "GO BACK TOWARD THE CAFETERIA.",
+          "to": "ch6_beverage_return"
+        }
+      ],
+      "effects": {
+        "set": {
+          "ch6_institutional_attempted": true,
+          "ch6_beverage_soaked": true
+        }
+      }
+    },
+    "ch6_beverage_institutional_fatal": {
+      "mode": "narrative",
+      "scene": "catering/beverage_promenade",
+      "text": [
+        "You hold out the cup.\n\nThe first burst flattens it. The second sweeps you off the platform and into the collection tank.",
+        {
+          "say": "Oh! Stop the—",
+          "who": "ch6_beverage_representative"
+        },
+        "Orange liquid fills the tank faster than he can reach the controls.\n\nThe sample counter clicks over by one."
+      ],
+      "choices": [
+        {
+          "id": "restart_bottomless_refills",
+          "kind": "system",
+          "text": "BEGIN AGAIN",
+          "restart": true
+        }
+      ],
+      "end": true,
+      "effects": {
+        "set": {
+          "ch6_institutional_attempted": true
+        }
+      },
+      "deathPopup": {
+        "id": "ch6_bottomless_refills",
+        "title": "BOTTOMLESS REFILLS",
+        "description": "You have received more than your recommended daily allowance.",
+        "button": "BEGIN AGAIN",
+        "status": "draft-review",
+        "artRef": "catering/bottomless_refills"
+      },
+      "endingArt": "catering/bottomless_refills",
+      "notes": "Fatal failure of hidden d6 institutional sample check. Art demand only: overflowing orange collection tank, crushed paper cup on wet demonstration platform, warning light; no player face, body or gore. No selected artwork."
     }
   }
 }
