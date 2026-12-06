@@ -5,7 +5,7 @@
   "development": {
     "status": "partial-narrative-review-batch-02",
     "notForGameplay": true,
-    "reviewCheckpoint": "Batches 01–02 authored. Public restroom closes after the industrial dishwasher starts; no relief. Four labeled review boundaries, no actual chapter endings. No artwork selected.",
+    "reviewCheckpoint": "Batches 01–02 authored; owner correction: toilets remain operational on independent pipes, dishwasher reduces pressure to mandatory automatic handwashing station, hygiene rule closes restroom until resolved. Four labeled review boundaries, no actual endings. No artwork selected.",
     "authority": [
       "docs/chapter-06/NARRATIVE_ARCHITECTURE_V01_20261205.md"
     ],
@@ -512,12 +512,17 @@
       "mode": "narrative",
       "scene": "catering/restroom_passage",
       "text": [
-        "Somewhere behind the serving counters, a pipe knocks.\n\nThen it knocks again.\n\nA waiter comes through carrying a stack of clean glasses. He puts one under a drinking fountain.\n\nThe fountain makes a noise like a person trying to remember a word.\n\nNothing comes out.\n\nAn attendant emerges from the restroom with a mop. He looks at the fountain.",
+        "Somewhere behind the serving counters, a pipe knocks.\n\nThen it knocks again.\n\nFrom inside the restroom comes a short mechanical whine, followed by a bell.",
+        {
+          "say": "INSUFFICIENT WATER PRESSURE. HANDWASHING SUSPENDED.",
+          "who": "ch6_handwasher"
+        },
+        "An attendant emerges from the restroom. He looks over at the dish-return belt.",
         {
           "say": "Oh, not again.",
           "who": "ch6_restroom_attendant"
         },
-        "He puts the mop across the doorway.\n\nThe two people ahead of you leave.\n\nYou are now first in line."
+        "He puts a folding CLOSED sign across the doorway.\n\nThe two people ahead of you leave.\n\nYou are now first in line."
       ],
       "choices": [
         {
@@ -583,8 +588,16 @@
       "mode": "dialogue",
       "scene": "catering/restroom_passage",
       "text": [
-        "They've started the big dishwasher.",
-        "You'd think with a building this size they'd have put in another water pipe."
+        "They've started the big dishwasher again. Takes all the pressure from the handwashing machine.",
+        {
+          "say": "BUT THE TOILETS STILL WORK?",
+          "who": "you"
+        },
+        "Oh, perfectly. Separate supply.",
+        {
+          "desc": "He looks rather proud of this."
+        },
+        "We thought of that."
       ],
       "choices": [
         {
@@ -592,6 +605,12 @@
           "kind": "spoken",
           "text": "WHEN WILL THEY FINISH WASHING THE DISHES?",
           "to": "ch6_wc_when"
+        },
+        {
+          "id": "why",
+          "kind": "spoken",
+          "text": "THEN WHY CAN'T I USE THE TOILET?",
+          "to": "ch6_wc_rule"
         },
         {
           "id": "another",
@@ -644,19 +663,35 @@
       "mode": "dialogue",
       "scene": "catering/restroom_passage",
       "text": [
-        "Well, I appreciate the offer.",
-        "Unfortunately, the toilets are connected to the same pipe.",
+        "I'm afraid handwashing is compulsory.",
         {
-          "desc": "He looks at you sympathetically."
+          "say": "BUT IS THERE ANYTHING WRONG WITH THE TOILET?",
+          "who": "you"
         },
-        "I wouldn't normally recommend it, but have you tried going somewhere else?"
+        "No. Lovely flush on it.",
+        {
+          "desc": "He looks back at the restroom."
+        },
+        "Unfortunately we can't permit anybody to use it unless they're able to wash their hands afterwards."
       ],
       "choices": [
         {
-          "id": "yes",
+          "id": "elsewhere",
           "kind": "spoken",
-          "text": "YES.",
-          "to": "ch6_wc_yes"
+          "text": "I'LL WASH MY HANDS SOMEWHERE ELSE.",
+          "to": "ch6_wc_wash_elsewhere"
+        },
+        {
+          "id": "before",
+          "kind": "spoken",
+          "text": "WHAT IF I WASH MY HANDS FIRST?",
+          "to": "ch6_wc_wash_first"
+        },
+        {
+          "id": "promise",
+          "kind": "spoken",
+          "text": "I PROMISE I WON'T TOUCH ANYTHING.",
+          "to": "ch6_wc_promise"
         },
         {
           "id": "another",
@@ -672,7 +707,12 @@
         }
       ],
       "speaker": "ch6_restroom_attendant",
-      "pose": "default"
+      "pose": "default",
+      "effects": {
+        "set": {
+          "ch6_water_fault_known": true
+        }
+      }
     },
     "ch6_wc_yes": {
       "mode": "dialogue",
@@ -704,8 +744,13 @@
       "mode": "focus",
       "scene": "catering/restroom_passage",
       "text": [
-        "Beyond the attendant, you can see white tiles, two washbasins and a row of cubicles.\n\nOne of the cubicle doors is open.\n\nYou can see the toilet.\n\nIt is a remarkably attractive toilet.",
-        "The attendant notices where you're looking.\n\nHe steps inside, retrieves a bucket, and closes the door behind him.\n\nA key turns in the lock."
+        "Beyond the attendant, you can see white tiles, an automatic handwashing station and a row of cubicles.\n\nOne of the cubicle doors is open.\n\nYou can see the toilet.\n\nIt is a remarkably attractive toilet.",
+        "The attendant notices where you're looking.\n\nHe steps inside and flushes it. Water rushes cheerfully around the bowl.",
+        {
+          "say": "Nothing wrong with that.",
+          "who": "ch6_restroom_attendant"
+        },
+        "He presses a button on the handwashing station. It emits a dry little hiss.\n\nHe comes back out, closes the door and turns the key."
       ],
       "choices": [
         {
@@ -724,7 +769,8 @@
       "focus": "catering/restroom_passage/doorway",
       "effects": {
         "set": {
-          "ch6_wc_door_locked": true
+          "ch6_wc_door_locked": true,
+          "ch6_water_fault_known": true
         }
       }
     },
@@ -765,7 +811,7 @@
       "mode": "narrative",
       "scene": "catering/restroom_passage",
       "text": [
-        "You catch up with the waiter beside the drinking fountain.",
+        "You catch up with the waiter beside the dish-return belt.",
         {
           "if": {
             "flagIs": [
@@ -934,9 +980,9 @@
           "if": {
             "notFlag": "ch6_wc_door_locked"
           },
-          "desc": "The attendant has gone. A CLOSED sign hangs from the brass handle. You try it. The door is locked."
+          "desc": "The attendant is no longer at the doorway. A CLOSED sign hangs from the brass handle. You try it. The door is locked."
         },
-        "You press the drinking fountain button.\n\nNothing.\n\nYou release it."
+        "A notice has been clipped to the CLOSED sign.\n\nTOILETS: OPERATIONAL\nHANDWASHING: SUSPENDED\nRESTROOM: CLOSED\n\nYou read it twice."
       ],
       "choices": [
         {
@@ -991,6 +1037,159 @@
         }
       ],
       "notes": "REVIEW BOUNDARY ONLY — next batch unwritten; not an ending. Review-only return card to be replaced. No narrative completion, state reward or gameplay handoff."
+    },
+    "ch6_wc_rule": {
+      "mode": "dialogue",
+      "scene": "catering/restroom_passage",
+      "speaker": "ch6_restroom_attendant",
+      "pose": "default",
+      "text": [
+        "Well, we'd be operating an unhygienic restroom.",
+        {
+          "say": "BUT IT WOULD BE A PERFECTLY GOOD TOILET.",
+          "who": "you"
+        },
+        "Exactly. That's what makes this so unfortunate."
+      ],
+      "choices": [
+        {
+          "id": "elsewhere",
+          "kind": "spoken",
+          "text": "I'LL WASH MY HANDS SOMEWHERE ELSE.",
+          "to": "ch6_wc_wash_elsewhere"
+        },
+        {
+          "id": "before",
+          "kind": "spoken",
+          "text": "WHAT IF I WASH MY HANDS FIRST?",
+          "to": "ch6_wc_wash_first"
+        },
+        {
+          "id": "another",
+          "kind": "spoken",
+          "text": "IS THERE ANOTHER BATHROOM?",
+          "to": "ch6_wc_other"
+        },
+        {
+          "id": "follow",
+          "kind": "action",
+          "text": "FOLLOW THE WAITER TOWARD THE DISH RETURN.",
+          "to": "ch6_wc_follow_waiter"
+        }
+      ]
+    },
+    "ch6_wc_wash_elsewhere": {
+      "mode": "dialogue",
+      "scene": "catering/restroom_passage",
+      "speaker": "ch6_restroom_attendant",
+      "pose": "default",
+      "text": [
+        "Then you'd have to leave the restroom with unwashed hands.",
+        {
+          "say": "ONLY UNTIL I WASHED THEM.",
+          "who": "you"
+        },
+        "Yes. That's the part we're not allowed to have."
+      ],
+      "choices": [
+        {
+          "id": "before",
+          "kind": "spoken",
+          "text": "WHAT IF I WASH MY HANDS FIRST?",
+          "to": "ch6_wc_wash_first"
+        },
+        {
+          "id": "promise",
+          "kind": "spoken",
+          "text": "I PROMISE I WON'T TOUCH ANYTHING.",
+          "to": "ch6_wc_promise"
+        },
+        {
+          "id": "another",
+          "kind": "spoken",
+          "text": "IS THERE ANOTHER BATHROOM?",
+          "to": "ch6_wc_other"
+        },
+        {
+          "id": "follow",
+          "kind": "action",
+          "text": "FOLLOW THE WAITER TOWARD THE DISH RETURN.",
+          "to": "ch6_wc_follow_waiter"
+        }
+      ]
+    },
+    "ch6_wc_wash_first": {
+      "mode": "dialogue",
+      "scene": "catering/restroom_passage",
+      "speaker": "ch6_restroom_attendant",
+      "pose": "default",
+      "text": [
+        "That would be excellent.",
+        {
+          "desc": "He considers it."
+        },
+        "You would still have to wash them afterwards, of course."
+      ],
+      "choices": [
+        {
+          "id": "promise",
+          "kind": "spoken",
+          "text": "I PROMISE I WON'T TOUCH ANYTHING.",
+          "to": "ch6_wc_promise"
+        },
+        {
+          "id": "another",
+          "kind": "spoken",
+          "text": "IS THERE ANOTHER BATHROOM?",
+          "to": "ch6_wc_other"
+        },
+        {
+          "id": "follow",
+          "kind": "action",
+          "text": "FOLLOW THE WAITER TOWARD THE DISH RETURN.",
+          "to": "ch6_wc_follow_waiter"
+        }
+      ]
+    },
+    "ch6_wc_promise": {
+      "mode": "dialogue",
+      "scene": "catering/restroom_passage",
+      "speaker": "ch6_restroom_attendant",
+      "pose": "default",
+      "text": [
+        {
+          "desc": "He glances at the door handle."
+        },
+        "How are you planning to get out?",
+        {
+          "desc": "You look at the handle. He looks at your hands."
+        },
+        "Believe me, I'd let you in if I could.",
+        {
+          "desc": "He sighs."
+        },
+        "Have you tried going somewhere else?"
+      ],
+      "choices": [
+        {
+          "id": "yes",
+          "kind": "spoken",
+          "text": "YES.",
+          "to": "ch6_wc_yes"
+        },
+        {
+          "id": "another",
+          "kind": "spoken",
+          "text": "IS THERE ANOTHER BATHROOM?",
+          "to": "ch6_wc_other"
+        },
+        {
+          "id": "follow",
+          "kind": "action",
+          "text": "FOLLOW THE WAITER TOWARD THE DISH RETURN.",
+          "to": "ch6_wc_follow_waiter"
+        }
+      ]
     }
   }
 }

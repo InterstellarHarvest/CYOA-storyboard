@@ -1,5 +1,7 @@
 # Chapter 6 — At Your Service
-## Narrative architecture v02 (2026-12-05)
+## Narrative architecture v03 (2026-12-05)
+
+Owner continuity correction: the public toilets remain usable, with their own independent pipes. The big dishwasher repeatedly draws too much water/pressure for the automatic handwashing station. Mandatory post-use handwashing, not toilet malfunction, closes the bathroom until resolved. No workaround allows successful relief.
 
 Owner scope correction: remove the commercial kitchen, staff restroom, and private dining room, including their dependent story beats, checks, characters and art demands. The public-facing demonstration kitchen remains a distinct exhibition set piece; do not reintroduce the removed spaces under other names.
 
@@ -24,7 +26,7 @@ Exterior plaza joins a public cafeteria, exhibition promenade, and delivery/serv
 |---|---|---|
 | 01 Arrival | See restroom on sign at cafeteria facade | Public, exterior inspection, or delivery entrance |
 | 02 Tray | Tray follows visitor on trolley; supervisor intervenes | Accept tray, refuse, return tray, or ask for directions; distinct tray-service states |
-| 03 Public W.C. | Real restroom, short line visibly progressing | Water failure interrupts access before player reaches fixture; no relief; dish-return and exhibit alternatives |
+| 03 Public W.C. | Real restroom, short line visibly progressing | Mandatory handwasher loses pressure; working toilets closed by hygiene rule; no relief; dish-return and exhibit alternatives |
 | 04 Dining | Replenishing plate and trapped diner | Help by stopping replenishment, distract service, or bypass; diner gives useful directions if helped |
 | 05 Beverage | Free samples; representative genuinely misreads urgency | Decline, accept without drinking, or redirect sample delivery; don't force ingestion |
 | 06 Food expo | Concentrated expandable food and demonstration of nutrition without waste | Look/ask/test; warned expansion risk, alternate backstage route |
@@ -34,7 +36,7 @@ Exterior plaza joins a public cafeteria, exhibition promenade, and delivery/serv
 | 10 Banquet | Huge hall setting a meal for an event with no guests; public and service paths intersect | Resolve serving cycle, divert trays, or take perimeter route |
 | 12 Dispatch | Food parcels and delivery loading yard | Reach alternate public walkway, staff passage, exhibit-side exit, or dispatch road based on actual route |
 
-Public route: 01–02–03–04–10–late exit; can cross to beverage or dish return. Exhibition route: 01–05–06–07–10 or backstage–late exit. Service route: 01–08–09–12, with links through banquet hall. These are architecture families, not canonical node IDs. Public restroom water failure is a single causally established event (provisionally, an automatic scullery water-supply diversion), not repeated timed denials. Player may investigate its cause; no loop can revert it to operational. No narrative implies the character cannot simply abandon any optional meal. A failed restroom opportunity provides a new lead or useful observation rather than another queue. Exact timing and mechanical causality must be authored before integration.
+Public route: 01–02–03–04–10–late exit; can cross to beverage or dish return. Exhibition route: 01–05–06–07–10 or backstage–late exit. Service route: 01–08–09–12, with links through banquet hall. These are architecture families, not canonical node IDs. The big dishwasher draws pressure from the automatic handwasher, not the independently supplied toilets. The hygiene rule closes the restroom until the handwasher works; the player may investigate the cause. Revisits do not replay the queue or imply the toilets are broken. Any later repair requires an authored consequence that preserves the no-relief rule. No narrative implies the character cannot simply abandon any optional meal. A failed restroom opportunity provides a new lead or useful observation rather than another queue. Exact timing and mechanical causality must be authored before integration.
 
 ## Principal NPCs
 - Catering Supervisor: polite, earnest, hates waste, sincerely believes following a visitor with lunch is excellent service. May become ally when asked to stop a specific malfunction.
@@ -47,7 +49,7 @@ Public route: 01–02–03–04–10–late exit; can cross to beverage or dish 
 |---|---|---|
 | ch6_tray_status | absent/default, accepted, following, returned, diverted | supervisor and serving arms; no duplicate tray rewards |
 | ch6_public_wc_seen | true once player sees actual line | contextual directions only |
-| ch6_water_fault_known | true on observation or supervisor/attendant explanation | scullery and return dialogue; not a restore switch |
+| ch6_water_fault_known | true on explanation or working-toilet/failed-handwasher demonstration | scullery and return dialogue; not a restore switch |
 | ch6_diner_helped | true once replenishment stopped | optional directions, one-time payoff |
 | ch6_sample_status | refused, accepted, redirected | beverage callbacks; no forced drinking |
 | ch6_service_access | public_return, staff_pass, service_entry | recognition only, not global permission |
@@ -170,21 +172,23 @@ Somewhere behind the serving counters, a pipe knocks.
 
 Then it knocks again.
 
-A waiter comes through carrying a stack of clean glasses. He puts one under a drinking fountain.
+From inside the restroom comes a short mechanical whine, followed by a bell.
 
-The fountain makes a noise like a person trying to remember a word.
+Recorded announcement: INSUFFICIENT WATER PRESSURE. HANDWASHING SUSPENDED.
 
-Nothing comes out.
-
-An attendant emerges from the restroom with a mop. He looks at the fountain.
+An attendant emerges from the restroom. He looks over at the dish-return belt.
 
 Oh, not again.
 
-He puts the mop across the doorway.
+He puts a folding CLOSED sign across the doorway.
 
-Actions: ASK WHAT HAPPENED. / LOOK AT THE RESTROOM. / FOLLOW THE WAITER TOWARD THE DISH RETURN.
+The two people ahead of you leave.
 
-The actual failure cause, alternate opening routes, and all downstream nodes remain to be authored in full.
+You are now first in line.
+
+Actions: ASK WHAT HAPPENED. / SAY YOU DON'T NEED TO WASH YOUR HANDS. / LOOK INSIDE THE RESTROOM. / FOLLOW THE WAITER TOWARD THE DISH RETURN.
+
+See BATCH_02_PUBLIC_RESTROOM.md and the Chapter 6 story JSON for the full authored branches and owner correction.
 
 ## Art-demand outline (no images generated)
 Reuse scene backgrounds: exterior, public cafeteria, restroom passage, refill restaurant, beverage hall, food demonstration, public demonstration kitchen, backstage passage, dish return, scullery, banquet hall, dispatch yard. Candidate focus: sign, tray slot, replenishment lever, sample warning, dishwasher cycle, delivery label. Three principal portraits; only additional roles where dialogue earns it. State variants only when physical changes matter. Fatal artwork separate, no face shown. Dimensions follow established contract. Final register only after narrative lock.
