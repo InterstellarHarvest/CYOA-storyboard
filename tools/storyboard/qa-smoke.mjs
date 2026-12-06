@@ -179,7 +179,7 @@ assert.equal(layoutSource.schema,'cyoa-storyboard-layout-v1');
 // The header lists exactly the manifest's chapters, in order; every chapter's art resolves through
 // the ONE shared artwork catalog (no per-chapter art catalogs).
 assert.deepEqual(manifest.chapters.map(c=>[c.id,c.title,c.status]),[
-  ['prologue-00','Prologue — The Last Good Day','draft'],['chapter-01','Chapter 1 — House of Tomorrow','draft'],['chapter-02','Chapter 2 — Biology Park','draft'],['chapter-03',"Chapter 3 — The People's Pavilion",'draft'],['chapter-04','Chapter 4 — Something Old, Something Sold','draft'],['chapter-05','Chapter 5 — Park Security (provisional title)','draft']],'manifest chapters and order: Chapter 3 and Chapter 4 activated (gameplay integration, game issue #27); Chapter 5 review candidate appended (PR #48, notForGameplay)');
+  ['prologue-00','Prologue — The Last Good Day','draft'],['chapter-01','Chapter 1 — House of Tomorrow','draft'],['chapter-02','Chapter 2 — Biology Park','draft'],['chapter-03',"Chapter 3 — The People's Pavilion",'draft'],['chapter-04','Chapter 4 — Something Old, Something Sold','draft'],['chapter-05','Chapter 5 — For Your Protection','draft']],'manifest chapters and order: Chapter 3 and Chapter 4 activated (gameplay integration, game issue #27); Chapter 5 review candidate appended (PR #48, notForGameplay)');
 // Chapter 3 gameplay integration: the manifest activates exactly the locked approved reboot. Blob 857ffdf until 2026-11-26;
 // d0591d6 adds only Nate's approved Temporary Staff Pass grant at unauthorized_presenter (docs/153). 36a72dc (game issue #27) replaces
 // only the seven endings' BEGIN AGAIN cards with the CONTINUE hand-off into Chapter 4 that records ch3_exit_route.
@@ -434,7 +434,7 @@ document.getElementById('exportLayout').onclick();
 
 // ---- Chapters: header, independent graphs/inspectors, independent layouts and selections ----------
 const select=document.getElementById('chapterSelect');
-assert.deepEqual(select.children.map(o=>[o.value,o.textContent]),[['0','Prologue — The Last Good Day'],['1','Chapter 1 — House of Tomorrow'],['2','Chapter 2 — Biology Park'],['3',"Chapter 3 — The People's Pavilion"],['4','Chapter 4 — Something Old, Something Sold'],['5','Chapter 5 — Park Security (provisional title)']],'header dropdown lists all six manifest chapters in order (Chapter 5 review candidate appended)');
+assert.deepEqual(select.children.map(o=>[o.value,o.textContent]),[['0','Prologue — The Last Good Day'],['1','Chapter 1 — House of Tomorrow'],['2','Chapter 2 — Biology Park'],['3',"Chapter 3 — The People's Pavilion"],['4','Chapter 4 — Something Old, Something Sold'],['5','Chapter 5 — For Your Protection']],'header dropdown lists all six manifest chapters in order (Chapter 5 review candidate appended)');
 const switchTo=async index=>{select.listeners.change({target:{value:String(index)}});await new Promise(resolve=>setTimeout(resolve,20));};
 const nodeIds=()=>document.getElementById('nodes').children.map(n=>n.children[0]?.textContent);
 const dragNode=(id,dx,dy,pointerId)=>{

@@ -35,6 +35,14 @@ const ok = (c, m) => { if (c) oks++; else { fails++; console.log('  x ' + m); } 
 //    before them is exactly the post-removal chapter (its pinned SHA-256). Each correction is proved below.
 const postRemoval = JSON.parse(JSON.stringify(cur));
 (man.corrections || []).forEach((c) => { postRemoval.nodes[c.node] = c.before; });
+// Chapter-metadata corrections (the final title For Your Protection, Nate 2026-12-05): each recorded field holds exactly
+// its recorded value now, and is set back to its exact earlier value in place (key order kept) before the hashes below.
+for (const c of man.chapterCorrections || []) {
+  const keys = c.field.split('.'), last = keys.pop();
+  const host = (o) => keys.reduce((x, k) => x && x[k], o);
+  ok(host(cur) && host(cur)[last] === c.after, 'chapter ' + c.field + ' is exactly its recorded corrected value');
+  if (host(postRemoval)) host(postRemoval)[last] = c.before;
+}
 ok(crypto.createHash('sha256').update(JSON.stringify(postRemoval, null, 1) + '\n').digest('hex') === man.postRemoval.sha256, 'undoing the recorded corrections does not rebuild the post-removal chapter');
 for (const c of man.corrections || []) {
   const now = cur.nodes[c.node], was = c.before, f = c.flag;
