@@ -1,0 +1,528 @@
+{
+  "title": "At Your Service",
+  "start": "ch6_arrival",
+  "scene": "catering/exterior",
+  "development": {
+    "status": "partial-narrative-review-batch-01",
+    "notForGameplay": true,
+    "reviewCheckpoint": "Opening batch; three explicitly labeled review boundaries, no actual chapter endings. No artwork selected.",
+    "authority": [
+      "docs/chapter-06/NARRATIVE_ARCHITECTURE_V01_20261205.md"
+    ],
+    "chapter5ExitFlagRead": "ch5_exit_route",
+    "chapter5ExitApproachRead": "ch5_exit_approach"
+  },
+  "nodes": {
+    "ch6_arrival": {
+      "mode": "narrative",
+      "scene": "catering/exterior",
+      "text": [
+        {
+          "if": {
+            "flagIs": [
+              "ch5_exit_route",
+              "service_pedestrian_gate"
+            ]
+          },
+          "desc": "You briefly consider going back to congratulate whoever installed that perfectly ordinary gate. You decide against it."
+        },
+        {
+          "if": {
+            "flagIs": [
+              "ch5_exit_route",
+              "dispatch_gate"
+            ]
+          },
+          "desc": "The trolley turns into a delivery yard. You continue along the footway."
+        },
+        {
+          "if": {
+            "flagIs": [
+              "ch5_exit_route",
+              "canal_towpath"
+            ]
+          },
+          "desc": "You follow the towpath until a set of stone steps leads up between two buildings. Somewhere above you, plates are clattering."
+        },
+        {
+          "if": {
+            "all": [
+              {
+                "flagIs": [
+                  "ch5_exit_route",
+                  "service_road"
+                ]
+              },
+              {
+                "flagIs": [
+                  "ch5_exit_approach",
+                  "walked"
+                ]
+              }
+            ]
+          },
+          "desc": "You follow the service road. Walking continues to strike you as a remarkably effective means of transportation."
+        },
+        {
+          "if": {
+            "all": [
+              {
+                "flagIs": [
+                  "ch5_exit_route",
+                  "service_road"
+                ]
+              },
+              {
+                "flagIs": [
+                  "ch5_exit_approach",
+                  "launched"
+                ]
+              }
+            ]
+          },
+          "desc": "You brush yourself off as you walk along the service road. There is a small stone in your shoe. Under the circumstances, you are delighted that it is only in your shoe."
+        },
+        "The smell reaches you before the building does.\n\nRoast chicken. Fresh bread. Coffee.\n\nYou round the corner.\n\nAn enormous cream-colored building stretches across the next courtyard. Above its entrance, several revolving letters announce:\n\nTHE WORLD'S LARGEST CAFETERIA\n\nBeneath them, in considerably smaller lettering:\n\nAN INTERNATIONAL EXHIBITION OF FOOD AND AUTOMATIC CATERING\n\nA freestanding sign lists the available facilities.\n\nBREAKFAST · LUNCHEON · DINNER\nREFRESHMENTS · LIGHT SNACKS\nPUBLIC RESTROOMS\n\nYou stop reading."
+      ],
+      "choices": [
+        {
+          "id": "enter",
+          "kind": "action",
+          "text": "ENTER THE CAFETERIA.",
+          "to": "ch6_tray"
+        },
+        {
+          "id": "outside",
+          "kind": "action",
+          "text": "LOOK FOR AN EXTERIOR RESTROOM ENTRANCE.",
+          "to": "ch6_exterior"
+        },
+        {
+          "id": "delivery",
+          "kind": "action",
+          "text": "EXAMINE THE DELIVERY ENTRANCE.",
+          "to": "ch6_delivery_boundary"
+        }
+      ],
+      "objective": "FIND A WORKING BATHROOM."
+    },
+    "ch6_exterior": {
+      "mode": "narrative",
+      "scene": "catering/exterior",
+      "text": "You follow the wall around the corner.\n\nA great many people are sitting beneath striped umbrellas. A sign directs you to the beverage exhibition.\n\nYou find no restroom door. Through a window you can see the same cafeteria entrance, and beyond it, a little restroom symbol.",
+      "choices": [
+        {
+          "id": "enter",
+          "kind": "action",
+          "text": "ENTER THE CAFETERIA.",
+          "to": "ch6_tray"
+        },
+        {
+          "id": "beverages",
+          "kind": "action",
+          "text": "FOLLOW THE EXHIBITION SIGN.",
+          "to": "ch6_beverage_boundary"
+        },
+        {
+          "id": "delivery",
+          "kind": "action",
+          "text": "WALK AROUND TO THE DELIVERY ENTRANCE.",
+          "to": "ch6_delivery_boundary"
+        }
+      ]
+    },
+    "ch6_tray": {
+      "mode": "narrative",
+      "scene": "catering/entrance",
+      "text": "The doors open.\n\nA stainless-steel tray slides out of a slot beside you.\n\nYou step around it.\n\nA second tray appears.\n\nYou step around that one, too.\n\nA small bell rings.",
+      "choices": [
+        {
+          "id": "continue",
+          "kind": "continue",
+          "text": "CONTINUE",
+          "to": "ch6_tray_choice"
+        }
+      ]
+    },
+    "ch6_tray_choice": {
+      "mode": "narrative",
+      "scene": "catering/entrance",
+      "text": [
+        {
+          "say": "PLEASE TAKE A TRAY.",
+          "who": "ch6_recording"
+        },
+        "You look beyond the serving counters.\n\nAt the far end of the cafeteria, above a short passage, is a familiar little symbol."
+      ],
+      "choices": [
+        {
+          "id": "take",
+          "kind": "action",
+          "text": "TAKE A TRAY.",
+          "to": "ch6_tray_accepted",
+          "effects": {
+            "set": {
+              "ch6_tray_status": "accepted"
+            }
+          }
+        },
+        {
+          "id": "ignore",
+          "kind": "action",
+          "text": "WALK TOWARD THE RESTROOM.",
+          "to": "ch6_tray_follow",
+          "effects": {
+            "set": {
+              "ch6_tray_status": "following"
+            }
+          }
+        },
+        {
+          "id": "return",
+          "kind": "action",
+          "text": "PUSH THE TRAY BACK INTO THE SLOT.",
+          "to": "ch6_tray_returned",
+          "effects": {
+            "set": {
+              "ch6_tray_status": "returned"
+            }
+          }
+        }
+      ]
+    },
+    "ch6_tray_accepted": {
+      "mode": "narrative",
+      "scene": "catering/cafeteria",
+      "text": "You take the tray.\n\nA bread roll drops onto it.\n\nA pat of butter follows.\n\nYou hold the tray sideways. The butter slides against the roll.\n\nA woman in a pale green uniform approaches.",
+      "choices": [
+        {
+          "id": "continue",
+          "kind": "continue",
+          "text": "CONTINUE",
+          "to": "ch6_supervisor_accepted"
+        }
+      ]
+    },
+    "ch6_tray_follow": {
+      "mode": "narrative",
+      "scene": "catering/cafeteria",
+      "text": "You walk past the entrance counter.\n\nBehind you, a small wheeled trolley emerges from beneath the tray dispenser.\n\nIt catches up.\n\nYou walk a little faster.\n\nSo does the trolley.\n\nA mechanical arm places a bread roll on the tray. Another arm adds a pat of butter.\n\nBy the time you reach the middle of the cafeteria, you have acquired a bowl of soup.\n\nA woman in a pale green uniform steps into your path.",
+      "choices": [
+        {
+          "id": "continue",
+          "kind": "continue",
+          "text": "CONTINUE",
+          "to": "ch6_supervisor"
+        }
+      ]
+    },
+    "ch6_tray_returned": {
+      "mode": "narrative",
+      "scene": "catering/entrance",
+      "text": "You push the tray into the slot.\n\nIt disappears. A small light comes on.\n\nTHANK YOU FOR DINING WITH US.\n\nBefore you can leave, another light comes on.\n\nWELCOME BACK.\n\nA fresh tray slides out. You leave it there and walk towards the restroom sign.",
+      "choices": [
+        {
+          "id": "continue",
+          "kind": "continue",
+          "text": "CONTINUE",
+          "to": "ch6_supervisor_returned"
+        }
+      ]
+    },
+    "ch6_supervisor": {
+      "mode": "dialogue",
+      "scene": "catering/cafeteria",
+      "text": [
+        "Excuse me! You appear to have forgotten your lunch."
+      ],
+      "choices": [
+        {
+          "id": "bathroom",
+          "kind": "spoken",
+          "text": "I JUST NEED TO USE THE BATHROOM.",
+          "to": "ch6_supervisor_directions"
+        },
+        {
+          "id": "no_lunch",
+          "kind": "spoken",
+          "text": "I DON'T WANT LUNCH.",
+          "to": "ch6_supervisor_decline"
+        },
+        {
+          "id": "soup",
+          "kind": "spoken",
+          "text": "THAT ISN'T MY SOUP.",
+          "to": "ch6_supervisor_soup"
+        }
+      ],
+      "speaker": "ch6_catering_supervisor",
+      "pose": "default"
+    },
+    "ch6_supervisor_accepted": {
+      "mode": "dialogue",
+      "scene": "catering/cafeteria",
+      "text": [
+        "Oh, lovely. You have a tray. May I suggest the soup?"
+      ],
+      "choices": [
+        {
+          "id": "bathroom",
+          "kind": "spoken",
+          "text": "I JUST NEED TO USE THE BATHROOM.",
+          "to": "ch6_supervisor_directions"
+        },
+        {
+          "id": "no_lunch",
+          "kind": "spoken",
+          "text": "I DON'T WANT LUNCH.",
+          "to": "ch6_supervisor_decline"
+        },
+        {
+          "id": "return",
+          "kind": "action",
+          "text": "HAND HER THE TRAY.",
+          "to": "ch6_supervisor_handback",
+          "effects": {
+            "set": {
+              "ch6_tray_status": "returned"
+            }
+          }
+        }
+      ],
+      "speaker": "ch6_catering_supervisor",
+      "pose": "default"
+    },
+    "ch6_supervisor_returned": {
+      "mode": "dialogue",
+      "scene": "catering/cafeteria",
+      "text": [
+        "Goodness! That was quick. Was everything satisfactory?"
+      ],
+      "choices": [
+        {
+          "id": "bathroom",
+          "kind": "spoken",
+          "text": "I JUST NEED TO USE THE BATHROOM.",
+          "to": "ch6_supervisor_directions"
+        },
+        {
+          "id": "no_lunch",
+          "kind": "spoken",
+          "text": "I DIDN'T EAT ANYTHING.",
+          "to": "ch6_supervisor_decline"
+        }
+      ],
+      "speaker": "ch6_catering_supervisor",
+      "pose": "default"
+    },
+    "ch6_supervisor_decline": {
+      "mode": "dialogue",
+      "scene": "catering/cafeteria",
+      "text": [
+        "Of course. We're also happy to provide a light snack.",
+        {
+          "desc": "She gestures towards a display of sandwiches."
+        }
+      ],
+      "choices": [
+        {
+          "id": "bathroom",
+          "kind": "spoken",
+          "text": "WHERE IS THE BATHROOM?",
+          "to": "ch6_supervisor_directions"
+        },
+        {
+          "id": "walk",
+          "kind": "action",
+          "text": "WALK TOWARD THE RESTROOM SIGN.",
+          "to": "ch6_wc_passage"
+        }
+      ],
+      "speaker": "ch6_catering_supervisor",
+      "pose": "default"
+    },
+    "ch6_supervisor_soup": {
+      "mode": "dialogue",
+      "scene": "catering/cafeteria",
+      "text": [
+        "No? Oh, I'm sorry.",
+        {
+          "desc": "She looks at the trolley."
+        },
+        "Would you prefer something with noodles?"
+      ],
+      "choices": [
+        {
+          "id": "bathroom",
+          "kind": "spoken",
+          "text": "I JUST NEED TO USE THE BATHROOM.",
+          "to": "ch6_supervisor_directions"
+        },
+        {
+          "id": "walk",
+          "kind": "action",
+          "text": "WALK TOWARD THE RESTROOM SIGN.",
+          "to": "ch6_wc_passage"
+        }
+      ],
+      "speaker": "ch6_catering_supervisor",
+      "pose": "default"
+    },
+    "ch6_supervisor_handback": {
+      "mode": "dialogue",
+      "scene": "catering/cafeteria",
+      "text": [
+        "I'll take that for you.",
+        {
+          "desc": "She places the tray in a return slot."
+        },
+        "Is there anything else you require?"
+      ],
+      "choices": [
+        {
+          "id": "bathroom",
+          "kind": "spoken",
+          "text": "WHERE IS THE BATHROOM?",
+          "to": "ch6_supervisor_directions"
+        },
+        {
+          "id": "walk",
+          "kind": "action",
+          "text": "WALK TOWARD THE RESTROOM SIGN.",
+          "to": "ch6_wc_passage"
+        }
+      ],
+      "speaker": "ch6_catering_supervisor",
+      "pose": "default"
+    },
+    "ch6_supervisor_directions": {
+      "mode": "dialogue",
+      "scene": "catering/cafeteria",
+      "text": [
+        "Of course. Straight through, just past the desserts.",
+        {
+          "if": {
+            "flagIs": [
+              "ch6_tray_status",
+              "following"
+            ]
+          },
+          "desc": "She looks at the trolley."
+        },
+        {
+          "if": {
+            "flagIs": [
+              "ch6_tray_status",
+              "following"
+            ]
+          },
+          "say": "Wonderful. I'll have your lunch brought over.",
+          "who": "ch6_catering_supervisor"
+        },
+        {
+          "if": {
+            "flagIs": [
+              "ch6_tray_status",
+              "accepted"
+            ]
+          },
+          "say": "You can leave your tray with me.",
+          "who": "ch6_catering_supervisor"
+        }
+      ],
+      "choices": [
+        {
+          "id": "go",
+          "kind": "action",
+          "text": "HEAD FOR THE RESTROOM.",
+          "to": "ch6_wc_passage"
+        },
+        {
+          "id": "no",
+          "kind": "spoken",
+          "text": "PLEASE DON'T BRING ME ANY FOOD.",
+          "to": "ch6_supervisor_final"
+        }
+      ],
+      "speaker": "ch6_catering_supervisor",
+      "pose": "default"
+    },
+    "ch6_supervisor_final": {
+      "mode": "dialogue",
+      "scene": "catering/cafeteria",
+      "text": [
+        "Certainly. No trouble at all."
+      ],
+      "choices": [
+        {
+          "id": "continue",
+          "kind": "continue",
+          "text": "CONTINUE",
+          "to": "ch6_wc_passage"
+        }
+      ],
+      "speaker": "ch6_catering_supervisor",
+      "pose": "default",
+      "effects": {
+        "set": {
+          "ch6_tray_status": "returned"
+        }
+      }
+    },
+    "ch6_wc_passage": {
+      "mode": "narrative",
+      "scene": "catering/restroom_passage",
+      "text": "There it is.\n\nA door. A little brass handle. A perfectly conventional sign.\n\nA man steps out, drying his hands on his trousers.\n\nYou join the line. There are only two people ahead of you.\n\nFor the first time today, you find yourself approving of a queue.",
+      "choices": [
+        {
+          "id": "continue",
+          "kind": "continue",
+          "text": "CONTINUE",
+          "to": "ch6_wc_boundary"
+        }
+      ]
+    },
+    "ch6_wc_boundary": {
+      "mode": "narrative",
+      "scene": "catering/restroom_passage",
+      "text": "[WORK IN PROGRESS — Batch 02 continues the public restroom encounter.]",
+      "choices": [
+        {
+          "id": "review_return",
+          "kind": "action",
+          "text": "RETURN TO EARLIER REVIEW SECTION.",
+          "to": "ch6_wc_passage"
+        }
+      ],
+      "notes": "REVIEW BOUNDARY ONLY — next batch unwritten; not an ending. Review-only return card to be replaced. No narrative completion, state reward or gameplay handoff."
+    },
+    "ch6_delivery_boundary": {
+      "mode": "narrative",
+      "scene": "catering/delivery_entrance",
+      "text": "[WORK IN PROGRESS — delivery entrance and dish return route to be written.]",
+      "choices": [
+        {
+          "id": "review_return",
+          "kind": "action",
+          "text": "RETURN TO EARLIER REVIEW SECTION.",
+          "to": "ch6_exterior"
+        }
+      ],
+      "notes": "REVIEW BOUNDARY ONLY — next batch unwritten; not an ending. Review-only return card to be replaced. No narrative completion, state reward or gameplay handoff."
+    },
+    "ch6_beverage_boundary": {
+      "mode": "narrative",
+      "scene": "catering/beverage_promenade",
+      "text": "[WORK IN PROGRESS — beverage promenade route to be written.]",
+      "choices": [
+        {
+          "id": "review_return",
+          "kind": "action",
+          "text": "RETURN TO EARLIER REVIEW SECTION.",
+          "to": "ch6_exterior"
+        }
+      ],
+      "notes": "REVIEW BOUNDARY ONLY — next batch unwritten; not an ending. Review-only return card to be replaced. No narrative completion, state reward or gameplay handoff."
+    }
+  }
+}
