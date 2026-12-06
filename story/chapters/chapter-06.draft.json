@@ -3,9 +3,9 @@
   "start": "ch6_arrival",
   "scene": "catering/exterior",
   "development": {
-    "status": "partial-narrative-review-batch-01",
+    "status": "partial-narrative-review-batch-02",
     "notForGameplay": true,
-    "reviewCheckpoint": "Opening batch; three explicitly labeled review boundaries, no actual chapter endings. No artwork selected.",
+    "reviewCheckpoint": "Batches 01–02 authored. Public restroom closes after the industrial dishwasher starts; no relief. Four labeled review boundaries, no actual chapter endings. No artwork selected.",
     "authority": [
       "docs/chapter-06/NARRATIVE_ARCHITECTURE_V01_20261205.md"
     ],
@@ -472,7 +472,28 @@
     "ch6_wc_passage": {
       "mode": "narrative",
       "scene": "catering/restroom_passage",
-      "text": "There it is.\n\nA door. A little brass handle. A perfectly conventional sign.\n\nA man steps out, drying his hands on his trousers.\n\nYou join the line. There are only two people ahead of you.\n\nFor the first time today, you find yourself approving of a queue.",
+      "text": [
+        "There it is.\n\nA door. A little brass handle. A perfectly conventional sign.\n\nA man steps out, drying his hands on his trousers.",
+        {
+          "if": {
+            "flagIs": [
+              "ch6_tray_status",
+              "following"
+            ]
+          },
+          "desc": "The trolley stops behind you."
+        },
+        {
+          "if": {
+            "flagIs": [
+              "ch6_tray_status",
+              "accepted"
+            ]
+          },
+          "desc": "You hold the tray under one arm. The bread roll shifts."
+        },
+        "You join the line. There are only two people ahead of you.\n\nFor the first time today, you find yourself approving of a queue."
+      ],
       "choices": [
         {
           "id": "continue",
@@ -480,21 +501,55 @@
           "text": "CONTINUE",
           "to": "ch6_wc_boundary"
         }
-      ]
+      ],
+      "effects": {
+        "set": {
+          "ch6_public_wc_seen": true
+        }
+      }
     },
     "ch6_wc_boundary": {
       "mode": "narrative",
       "scene": "catering/restroom_passage",
-      "text": "[WORK IN PROGRESS — Batch 02 continues the public restroom encounter.]",
+      "text": [
+        "Somewhere behind the serving counters, a pipe knocks.\n\nThen it knocks again.\n\nA waiter comes through carrying a stack of clean glasses. He puts one under a drinking fountain.\n\nThe fountain makes a noise like a person trying to remember a word.\n\nNothing comes out.\n\nAn attendant emerges from the restroom with a mop. He looks at the fountain.",
+        {
+          "say": "Oh, not again.",
+          "who": "ch6_restroom_attendant"
+        },
+        "He puts the mop across the doorway.\n\nThe two people ahead of you leave.\n\nYou are now first in line."
+      ],
       "choices": [
         {
-          "id": "review_return",
+          "id": "ask",
+          "kind": "spoken",
+          "text": "WHAT HAPPENED?",
+          "to": "ch6_wc_explain"
+        },
+        {
+          "id": "compromise",
+          "kind": "spoken",
+          "text": "I DON'T NEED TO WASH MY HANDS.",
+          "to": "ch6_wc_compromise"
+        },
+        {
+          "id": "look",
           "kind": "action",
-          "text": "RETURN TO EARLIER REVIEW SECTION.",
-          "to": "ch6_wc_passage"
+          "text": "LOOK INSIDE THE RESTROOM.",
+          "to": "ch6_wc_look"
+        },
+        {
+          "id": "follow",
+          "kind": "action",
+          "text": "FOLLOW THE WAITER TOWARD THE DISH RETURN.",
+          "to": "ch6_wc_follow_waiter"
         }
       ],
-      "notes": "REVIEW BOUNDARY ONLY — next batch unwritten; not an ending. Review-only return card to be replaced. No narrative completion, state reward or gameplay handoff."
+      "effects": {
+        "set": {
+          "ch6_wc_closed": true
+        }
+      }
     },
     "ch6_delivery_boundary": {
       "mode": "narrative",
@@ -520,6 +575,419 @@
           "kind": "action",
           "text": "RETURN TO EARLIER REVIEW SECTION.",
           "to": "ch6_exterior"
+        }
+      ],
+      "notes": "REVIEW BOUNDARY ONLY — next batch unwritten; not an ending. Review-only return card to be replaced. No narrative completion, state reward or gameplay handoff."
+    },
+    "ch6_wc_explain": {
+      "mode": "dialogue",
+      "scene": "catering/restroom_passage",
+      "text": [
+        "They've started the big dishwasher.",
+        "You'd think with a building this size they'd have put in another water pipe."
+      ],
+      "choices": [
+        {
+          "id": "when",
+          "kind": "spoken",
+          "text": "WHEN WILL THEY FINISH WASHING THE DISHES?",
+          "to": "ch6_wc_when"
+        },
+        {
+          "id": "another",
+          "kind": "spoken",
+          "text": "IS THERE ANOTHER BATHROOM?",
+          "to": "ch6_wc_other"
+        },
+        {
+          "id": "follow",
+          "kind": "action",
+          "text": "FOLLOW THE WAITER TOWARD THE DISH RETURN.",
+          "to": "ch6_wc_follow_waiter"
+        }
+      ],
+      "speaker": "ch6_restroom_attendant",
+      "pose": "default",
+      "effects": {
+        "set": {
+          "ch6_water_fault_known": true
+        }
+      }
+    },
+    "ch6_wc_when": {
+      "mode": "dialogue",
+      "scene": "catering/restroom_passage",
+      "text": [
+        "It's a cafeteria.",
+        {
+          "desc": "He waits for you to appreciate the significance of this."
+        }
+      ],
+      "choices": [
+        {
+          "id": "another",
+          "kind": "spoken",
+          "text": "IS THERE ANOTHER BATHROOM?",
+          "to": "ch6_wc_other"
+        },
+        {
+          "id": "follow",
+          "kind": "action",
+          "text": "FOLLOW THE WAITER TOWARD THE DISH RETURN.",
+          "to": "ch6_wc_follow_waiter"
+        }
+      ],
+      "speaker": "ch6_restroom_attendant",
+      "pose": "default"
+    },
+    "ch6_wc_compromise": {
+      "mode": "dialogue",
+      "scene": "catering/restroom_passage",
+      "text": [
+        "Well, I appreciate the offer.",
+        "Unfortunately, the toilets are connected to the same pipe.",
+        {
+          "desc": "He looks at you sympathetically."
+        },
+        "I wouldn't normally recommend it, but have you tried going somewhere else?"
+      ],
+      "choices": [
+        {
+          "id": "yes",
+          "kind": "spoken",
+          "text": "YES.",
+          "to": "ch6_wc_yes"
+        },
+        {
+          "id": "another",
+          "kind": "spoken",
+          "text": "IS THERE ANOTHER BATHROOM?",
+          "to": "ch6_wc_other"
+        },
+        {
+          "id": "follow",
+          "kind": "action",
+          "text": "FOLLOW THE WAITER TOWARD THE DISH RETURN.",
+          "to": "ch6_wc_follow_waiter"
+        }
+      ],
+      "speaker": "ch6_restroom_attendant",
+      "pose": "default"
+    },
+    "ch6_wc_yes": {
+      "mode": "dialogue",
+      "scene": "catering/restroom_passage",
+      "text": [
+        {
+          "desc": "He studies your expression for a moment."
+        },
+        "Ah."
+      ],
+      "choices": [
+        {
+          "id": "another",
+          "kind": "spoken",
+          "text": "IS THERE ANOTHER BATHROOM?",
+          "to": "ch6_wc_other"
+        },
+        {
+          "id": "follow",
+          "kind": "action",
+          "text": "FOLLOW THE WAITER TOWARD THE DISH RETURN.",
+          "to": "ch6_wc_follow_waiter"
+        }
+      ],
+      "speaker": "ch6_restroom_attendant",
+      "pose": "default"
+    },
+    "ch6_wc_look": {
+      "mode": "focus",
+      "scene": "catering/restroom_passage",
+      "text": [
+        "Beyond the attendant, you can see white tiles, two washbasins and a row of cubicles.\n\nOne of the cubicle doors is open.\n\nYou can see the toilet.\n\nIt is a remarkably attractive toilet.",
+        "The attendant notices where you're looking.\n\nHe steps inside, retrieves a bucket, and closes the door behind him.\n\nA key turns in the lock."
+      ],
+      "choices": [
+        {
+          "id": "another",
+          "kind": "spoken",
+          "text": "IS THERE ANOTHER BATHROOM?",
+          "to": "ch6_wc_other"
+        },
+        {
+          "id": "follow",
+          "kind": "action",
+          "text": "FOLLOW THE WAITER TOWARD THE DISH RETURN.",
+          "to": "ch6_wc_follow_waiter"
+        }
+      ],
+      "focus": "catering/restroom_passage/doorway",
+      "effects": {
+        "set": {
+          "ch6_wc_door_locked": true
+        }
+      }
+    },
+    "ch6_wc_other": {
+      "mode": "dialogue",
+      "scene": "catering/restroom_passage",
+      "text": [
+        "There's a restroom demonstration in the exhibition. I don't know if it's connected to anything.",
+        {
+          "desc": "He points past a row of tables."
+        },
+        "Try asking somebody over there. They seem to have their own ideas about plumbing."
+      ],
+      "choices": [
+        {
+          "id": "exhibit",
+          "kind": "action",
+          "text": "HEAD TOWARD THE EXHIBITION.",
+          "to": "ch6_wc_to_exhibit"
+        },
+        {
+          "id": "return",
+          "kind": "action",
+          "text": "GO TOWARD THE DISH RETURN.",
+          "to": "ch6_wc_follow_waiter"
+        },
+        {
+          "id": "dining",
+          "kind": "action",
+          "text": "WALK THROUGH THE DINING AREA.",
+          "to": "ch6_wc_departure"
+        }
+      ],
+      "speaker": "ch6_restroom_attendant",
+      "pose": "default"
+    },
+    "ch6_wc_follow_waiter": {
+      "mode": "narrative",
+      "scene": "catering/restroom_passage",
+      "text": [
+        "You catch up with the waiter beside the drinking fountain.",
+        {
+          "if": {
+            "flagIs": [
+              "ch6_tray_status",
+              "following"
+            ]
+          },
+          "desc": "Your trolley rolls up behind you. The waiter looks at the bowl of soup, then at the trolley.\n\nHe seems to be waiting for you to finish."
+        },
+        "The waiter puts the unused glasses on a passing belt. Above it hangs a sign: DISH RETURN."
+      ],
+      "choices": [
+        {
+          "id": "take_route",
+          "kind": "action",
+          "text": "FOLLOW THE DISH-RETURN BELT.",
+          "to": "ch6_dish_return_boundary"
+        },
+        {
+          "id": "divert",
+          "kind": "action",
+          "text": "PUSH YOUR LUNCH TROLLEY TOWARD THE DISH RETURN.",
+          "to": "ch6_wc_divert",
+          "if": {
+            "flagIs": [
+              "ch6_tray_status",
+              "following"
+            ]
+          },
+          "missingReason": "NO LUNCH TROLLEY FOLLOWING YOU",
+          "effects": {
+            "set": {
+              "ch6_tray_status": "diverted"
+            }
+          }
+        },
+        {
+          "id": "return_tray",
+          "kind": "action",
+          "text": "PUT YOUR TRAY ON THE RETURN BELT.",
+          "to": "ch6_wc_return_tray",
+          "if": {
+            "flagIs": [
+              "ch6_tray_status",
+              "accepted"
+            ]
+          },
+          "missingReason": "NO TRAY IN HAND",
+          "effects": {
+            "set": {
+              "ch6_tray_status": "returned"
+            }
+          }
+        },
+        {
+          "id": "dining",
+          "kind": "action",
+          "text": "WALK THROUGH THE DINING AREA.",
+          "to": "ch6_wc_departure"
+        }
+      ]
+    },
+    "ch6_wc_divert": {
+      "mode": "narrative",
+      "scene": "catering/dish_return",
+      "text": "You guide the trolley towards the return belt.\n\nA little arrow lights up on its front. It turns, trundles into an alcove and waits in line behind three other trolleys.\n\nYou watch your lunch depart.\n\nYou feel a little sorry for the soup.",
+      "choices": [
+        {
+          "id": "follow",
+          "kind": "action",
+          "text": "FOLLOW THE DISH-RETURN BELT.",
+          "to": "ch6_dish_return_boundary"
+        },
+        {
+          "id": "dining",
+          "kind": "action",
+          "text": "GO BACK TOWARD THE DINING AREA.",
+          "to": "ch6_wc_departure"
+        }
+      ]
+    },
+    "ch6_wc_return_tray": {
+      "mode": "narrative",
+      "scene": "catering/dish_return",
+      "text": "You set your tray on the belt.\n\nA little mechanical arm lifts the bread roll and butter into a separate compartment.\n\nThe tray disappears through a pair of rubber flaps.\n\nAt least somebody is making progress.",
+      "choices": [
+        {
+          "id": "follow",
+          "kind": "action",
+          "text": "FOLLOW THE DISH-RETURN BELT.",
+          "to": "ch6_dish_return_boundary"
+        },
+        {
+          "id": "dining",
+          "kind": "action",
+          "text": "GO BACK TOWARD THE DINING AREA.",
+          "to": "ch6_wc_departure"
+        }
+      ]
+    },
+    "ch6_wc_to_exhibit": {
+      "mode": "narrative",
+      "scene": "catering/cafeteria",
+      "text": [
+        "You follow the sign marked EXHIBITION.\n\nThe arrow leads past a display of tall glasses filled with brightly colored drinks.\n\nYou can hear someone offering free samples."
+      ],
+      "choices": [
+        {
+          "id": "go",
+          "kind": "action",
+          "text": "CONTINUE TOWARD THE EXHIBITION.",
+          "to": "ch6_beverage_boundary"
+        },
+        {
+          "id": "dining",
+          "kind": "action",
+          "text": "CROSS THE DINING AREA.",
+          "to": "ch6_wc_departure"
+        }
+      ]
+    },
+    "ch6_wc_departure": {
+      "mode": "narrative",
+      "scene": "catering/cafeteria",
+      "text": [
+        "You head toward the dining area.\n\nBeyond the cafeteria tables, a row of chrome railings surrounds a restaurant with its own serving equipment.\n\nA sign over the entrance reads:\n\nALL YOU CAN EAT\n\nNO WAITING\n\nA man inside raises his fork, hesitates, and lowers it again."
+      ],
+      "choices": [
+        {
+          "id": "restaurant",
+          "kind": "action",
+          "text": "TAKE A CLOSER LOOK AT THE RESTAURANT.",
+          "to": "ch6_refill_boundary"
+        },
+        {
+          "id": "exhibition",
+          "kind": "action",
+          "text": "HEAD TOWARD THE EXHIBITION.",
+          "to": "ch6_wc_to_exhibit"
+        },
+        {
+          "id": "follow",
+          "kind": "action",
+          "text": "FOLLOW THE WAITER TOWARD THE DISH RETURN.",
+          "to": "ch6_wc_follow_waiter"
+        },
+        {
+          "id": "revisit",
+          "kind": "action",
+          "text": "RETURN TO THE RESTROOM.",
+          "to": "ch6_wc_revisit"
+        }
+      ]
+    },
+    "ch6_wc_revisit": {
+      "mode": "narrative",
+      "scene": "catering/restroom_passage",
+      "text": [
+        {
+          "if": {
+            "flag": "ch6_wc_door_locked"
+          },
+          "desc": "The restroom door is still locked."
+        },
+        {
+          "if": {
+            "notFlag": "ch6_wc_door_locked"
+          },
+          "desc": "The attendant has gone. A CLOSED sign hangs from the brass handle. You try it. The door is locked."
+        },
+        "You press the drinking fountain button.\n\nNothing.\n\nYou release it."
+      ],
+      "choices": [
+        {
+          "id": "dining",
+          "kind": "action",
+          "text": "RETURN TO THE DINING AREA.",
+          "to": "ch6_wc_departure",
+          "effects": {
+            "set": {
+              "ch6_wc_door_locked": true
+            }
+          }
+        },
+        {
+          "id": "follow",
+          "kind": "action",
+          "text": "FOLLOW THE WAITER TOWARD THE DISH RETURN.",
+          "to": "ch6_wc_follow_waiter",
+          "effects": {
+            "set": {
+              "ch6_wc_door_locked": true
+            }
+          }
+        }
+      ],
+      "notes": "Revisit does not replay the original queue or reopen the toilet. The two conditional lines depend on the entry state; final lock state set by the route on return, not required for future gates."
+    },
+    "ch6_refill_boundary": {
+      "mode": "narrative",
+      "scene": "catering/refill_restaurant",
+      "text": "[WORK IN PROGRESS — Batch 03 continues the replenishing restaurant encounter.]",
+      "choices": [
+        {
+          "id": "review_return",
+          "kind": "action",
+          "text": "RETURN TO THE EARLIER REVIEW SECTION.",
+          "to": "ch6_wc_departure"
+        }
+      ],
+      "notes": "REVIEW BOUNDARY ONLY — next batch unwritten; not an ending. Review-only return card to be replaced. No narrative completion, state reward or gameplay handoff."
+    },
+    "ch6_dish_return_boundary": {
+      "mode": "narrative",
+      "scene": "catering/dish_return",
+      "text": "[WORK IN PROGRESS — dish return and industrial scullery to be written.]",
+      "choices": [
+        {
+          "id": "review_return",
+          "kind": "action",
+          "text": "RETURN TO THE EARLIER REVIEW SECTION.",
+          "to": "ch6_wc_departure"
         }
       ],
       "notes": "REVIEW BOUNDARY ONLY — next batch unwritten; not an ending. Review-only return card to be replaced. No narrative completion, state reward or gameplay handoff."

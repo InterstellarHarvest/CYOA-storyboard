@@ -993,10 +993,36 @@
           },
           {
             "id": "restroom",
-            "title": "Public restroom · next review batch",
+            "title": "Public restroom · water interruption",
             "nodes": [
               "ch6_wc_passage",
-              "ch6_wc_boundary"
+              "ch6_wc_boundary",
+              "ch6_wc_explain",
+              "ch6_wc_when",
+              "ch6_wc_compromise",
+              "ch6_wc_yes",
+              "ch6_wc_look",
+              "ch6_wc_other",
+              "ch6_wc_revisit"
+            ]
+          },
+          {
+            "id": "dish_return_lead",
+            "title": "Dish return · unwanted lunch resolution",
+            "nodes": [
+              "ch6_wc_follow_waiter",
+              "ch6_wc_divert",
+              "ch6_wc_return_tray",
+              "ch6_dish_return_boundary"
+            ]
+          },
+          {
+            "id": "next_routes",
+            "title": "Dining and exhibition leads",
+            "nodes": [
+              "ch6_wc_to_exhibit",
+              "ch6_wc_departure",
+              "ch6_refill_boundary"
             ]
           }
         ]
