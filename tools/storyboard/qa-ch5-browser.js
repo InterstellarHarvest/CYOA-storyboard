@@ -67,7 +67,7 @@ async function run(name, base) {
   await page.goto(base + '/tools/storyboard/index.html');
   await page.waitForFunction(() => document.querySelectorAll('#chapterSelect option').length > 0);
   const options = await page.evaluate(() => Array.from(document.querySelectorAll('#chapterSelect option')).map((o) => [o.value, o.textContent]));
-  check(b, 'dropdown: Chapter 5 appended after Chapters 0-4', options.length === 6 && options[5][0] === String(index) && options[5][1] === manifest.chapters[index].title, options);
+  check(b, 'dropdown: Chapter 5 appended after Chapters 0-4', options.length === manifest.chapters.length && options[5][0] === String(index) && options[5][1] === manifest.chapters[index].title, options);
   await page.selectOption('#chapterSelect', String(index));
   await ready(Object.keys(N).length);
   await page.waitForTimeout(200);

@@ -2104,7 +2104,7 @@
             "notFlag": "ch6_potato_attempted"
           },
           "check": {
-            "id": "ch6_potato_spoon",
+            "id": "ch6_potato_spoon_use",
             "sides": 6,
             "need": 4,
             "mods": [
@@ -3291,7 +3291,7 @@
             "notFlag": "ch6_lunch_race_done"
           },
           "check": {
-            "id": "ch6_lunch_race_clicker",
+            "id": "ch6_lunch_race_clicker_use",
             "sides": 6,
             "need": 4,
             "mods": [
@@ -4172,13 +4172,15 @@
           "if": {
             "flag": "ch6_food_dinner_finished"
           },
-          "desc": "Well, that's the demonstration over for today."
+          "say": "Well, that's the demonstration over for today.",
+          "who": "ch6_food_presenter"
         },
         {
           "if": {
             "notFlag": "ch6_food_dinner_finished"
           },
-          "desc": "Everything a person needs for a complete dinner, reduced to a single concentrated cube."
+          "say": "Everything a person needs for a complete dinner, reduced to a single concentrated cube.",
+          "who": "ch6_food_presenter"
         },
         {
           "desc": "He gestures toward the display.",
@@ -4190,7 +4192,8 @@
           "if": {
             "notFlag": "ch6_food_dinner_finished"
           },
-          "desc": "Even the vegetables."
+          "say": "Even the vegetables.",
+          "who": "ch6_food_presenter"
         },
         {
           "say": "WHAT ABOUT THE RESTROOM?",
@@ -4585,7 +4588,7 @@
             "notFlag": "ch6_food_dinner_attempted"
           },
           "check": {
-            "id": "ch6_food_dinner_clicker",
+            "id": "ch6_food_dinner_clicker_use",
             "sides": 6,
             "need": 5,
             "mods": [
@@ -5866,7 +5869,7 @@
             "notFlag": "ch6_scullery_tray_unavailable"
           },
           "check": {
-            "id": "ch6_scullery_tray_clicker",
+            "id": "ch6_scullery_tray_clicker_use",
             "sides": 6,
             "need": 4,
             "mods": [
