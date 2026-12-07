@@ -252,14 +252,14 @@
         314,
         206
       ],
-      "brief": "Continuous-service tables, nearest seated diner, chrome potato arm; sparse other diners as text requires.",
+      "brief": "Continuous-service tables, nearest seated diner, chrome potato arm; other diners offscreen; only foreground diner visible.",
       "status": "not-started",
       "selected": null,
       "variants": [
         {
           "id": "diner_departed",
           "trigger": "ch6_diner_helped",
-          "brief": "Empty nearest chair, dark service sign; preserve other diners.",
+          "brief": "Empty nearest seat, dark service sign, other diners remain offscreen; preserve all unaffected background pixels.",
           "status": "not-started",
           "selected": null
         },
@@ -3112,5 +3112,6 @@
     "unassignedIncidents": 0
   },
   "palettePolicy": "Owner ruling 2026-12-07: NPC palettes independent of the main environment. Aim for restrained environmental ramps, typically 40–64 colors; NPCs may use their own skin, hair, clothing and accessory ramps. No arbitrary combined-scene palette cap. Keep main NPC silhouettes simple. Use no unnecessary dithering.",
-  "signagePolicy": "Important signs must be readable at actual native 314x206 and exact 4x nearest-neighbor. Refine important lettering directly on native pixel grid without antialiasing; preserve sign perspective and simplify or line-break wording where required; full wording in narrative/Focus. Never trust generated resolution or scale labels."
+  "signagePolicy": "Important signs must be readable at actual native 314x206 and exact 4x nearest-neighbor. Refine important lettering directly on native pixel grid without antialiasing; preserve sign perspective and simplify or line-break wording where required; full wording in narrative/Focus. Never trust generated resolution or scale labels.",
+  "nativeRefinementPolicy": "Owner ruling 2026-12-07: establish the native game-resolution PNG before refinement. Edit native pixels directly for signage, NPC palettes, facial features, stray outlines, and small prop or state changes. For object removal, reconstruct only the affected region using actual source artwork where needed; preserve every pixel outside explicit edit masks. Reserve full regeneration for fundamental composition, perspective, or style failures. Verify native dimensions, changed-pixel mask, unchanged pixels outside the mask, and exact 4x nearest-neighbor preview. Preserve independent NPC ramps and do not impose a combined palette cap. Applies to all subsequent batches; never silently replace approved artwork."
 }
