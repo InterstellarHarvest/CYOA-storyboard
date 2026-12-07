@@ -3,14 +3,30 @@
   "start": "ch6_arrival",
   "scene": "catering/exterior",
   "development": {
-    "status": "partial-narrative-review-batch-09",
+    "status": "complete-narrative-draft-review",
     "notForGameplay": true,
-    "reviewCheckpoint": "Batches 01–09 and early mechanics authored; ten hidden check families, seven draft fatal endings; three temporary departure boundaries (public, dispatch road, service passage). Exhibition-side exit to be added in Batch 10. Handwasher restoration and auxiliary closure preserved. No artwork selected. Storyboard only.",
+    "reviewCheckpoint": "Batches 01–10 assembled; no temporary review boundaries. Four nonfatal departures, seven draft fatalities, ten hidden check families. Narrative draft for review; art and gameplay activation excluded.",
     "authority": [
       "docs/chapter-06/NARRATIVE_ARCHITECTURE_V01_20261205.md"
     ],
     "chapter5ExitFlagRead": "ch5_exit_route",
-    "chapter5ExitApproachRead": "ch5_exit_approach"
+    "chapter5ExitApproachRead": "ch5_exit_approach",
+    "terminalEntries": [
+      "ch6_exit_public_walkway",
+      "ch6_exit_exhibition_side",
+      "ch6_exit_staff_passage",
+      "ch6_exit_dispatch_road"
+    ],
+    "chapter7": {
+      "exitFlag": "ch6_exit_route",
+      "values": [
+        "public_walkway",
+        "exhibition_side",
+        "staff_passage",
+        "dispatch_road"
+      ],
+      "destination": "Unspecified; preserve all prior state."
+    }
   },
   "nodes": {
     "ch6_arrival": {
@@ -46,38 +62,18 @@
         },
         {
           "if": {
-            "all": [
-              {
-                "flagIs": [
-                  "ch5_exit_route",
-                  "service_road"
-                ]
-              },
-              {
-                "flagIs": [
-                  "ch5_exit_approach",
-                  "walked"
-                ]
-              }
+            "flagIs": [
+              "ch5_exit_approach",
+              "walked"
             ]
           },
           "desc": "You follow the service road. Walking continues to strike you as a remarkably effective means of transportation."
         },
         {
           "if": {
-            "all": [
-              {
-                "flagIs": [
-                  "ch5_exit_route",
-                  "service_road"
-                ]
-              },
-              {
-                "flagIs": [
-                  "ch5_exit_approach",
-                  "launched"
-                ]
-              }
+            "flagIs": [
+              "ch5_exit_approach",
+              "launched"
             ]
           },
           "desc": "You brush yourself off as you walk along the service road. There is a small stone in your shoe. Under the circumstances, you are delighted that it is only in your shoe."
@@ -104,7 +100,8 @@
           "to": "ch6_delivery_boundary"
         }
       ],
-      "objective": "FIND A WORKING BATHROOM."
+      "objective": "FIND A WORKING BATHROOM.",
+      "notes": "Five arrival variants. Chapter 5 writes ch5_exit_approach only on successful service-road approaches. Current runtime does not support all."
     },
     "ch6_exterior": {
       "mode": "narrative",
@@ -453,6 +450,15 @@
           },
           "say": "You can leave your tray with me.",
           "who": "ch6_catering_supervisor"
+        },
+        {
+          "if": {
+            "flagIs": [
+              "ch6_tray_status",
+              "accepted"
+            ]
+          },
+          "desc": "She holds out her hands. You give her the tray."
         }
       ],
       "choices": [
@@ -460,13 +466,39 @@
           "id": "go",
           "kind": "action",
           "text": "HEAD FOR THE RESTROOM.",
-          "to": "ch6_wc_passage"
+          "to": "ch6_wc_passage",
+          "effects": [
+            {
+              "if": {
+                "flagIs": [
+                  "ch6_tray_status",
+                  "accepted"
+                ]
+              },
+              "set": {
+                "ch6_tray_status": "returned"
+              }
+            }
+          ]
         },
         {
           "id": "no",
           "kind": "spoken",
           "text": "PLEASE DON'T BRING ME ANY FOOD.",
-          "to": "ch6_supervisor_final"
+          "to": "ch6_supervisor_final",
+          "effects": [
+            {
+              "if": {
+                "flagIs": [
+                  "ch6_tray_status",
+                  "accepted"
+                ]
+              },
+              "set": {
+                "ch6_tray_status": "returned"
+              }
+            }
+          ]
         }
       ],
       "speaker": "ch6_catering_supervisor",
@@ -476,7 +508,8 @@
       "mode": "dialogue",
       "scene": "catering/cafeteria",
       "text": [
-        "Certainly. No trouble at all."
+        "Certainly. No trouble at all.",
+        "She gestures toward the return belt."
       ],
       "choices": [
         {
@@ -1065,6 +1098,16 @@
         },
         {
           "if": {
+            "flag": "ch6_handwasher_restored",
+            "flagIs": [
+              "ch6_tray_status",
+              "following"
+            ]
+          },
+          "desc": "Your lunch trolley stops beside the waiter."
+        },
+        {
+          "if": {
             "notFlag": "ch6_handwasher_restored"
           },
           "desc": "You catch up with the waiter beside the dish-return belt."
@@ -1074,7 +1117,8 @@
             "flagIs": [
               "ch6_tray_status",
               "following"
-            ]
+            ],
+            "notFlag": "ch6_handwasher_restored"
           },
           "desc": "Your trolley rolls up behind you. The waiter looks at the bowl of soup, then at the trolley.\n\nHe seems to be waiting for you to finish."
         },
@@ -1281,10 +1325,9 @@
       "text": [
         {
           "if": {
-            "flag": "ch6_wc_door_locked",
             "notFlag": "ch6_handwasher_restored"
           },
-          "desc": "The restroom door is still locked."
+          "desc": "The restroom door is locked."
         },
         {
           "if": {
@@ -1344,7 +1387,17 @@
             "notFlag": "ch6_wc_key_unavailable"
           }
         }
-      }
+      },
+      "effects": [
+        {
+          "if": {
+            "notFlag": "ch6_handwasher_restored"
+          },
+          "set": {
+            "ch6_wc_door_locked": true
+          }
+        }
+      ]
     },
     "ch6_refill_boundary": {
       "mode": "narrative",
@@ -1890,16 +1943,31 @@
         "There's one just past the desserts.",
         {
           "if": {
-            "flag": "ch6_wc_closed"
+            "flag": "ch6_wc_closed",
+            "notFlag": "ch6_handwasher_restored"
           },
           "say": "IT'S CLOSED.",
           "who": "you"
         },
         {
           "if": {
-            "flag": "ch6_wc_closed"
+            "flag": "ch6_wc_closed",
+            "notFlag": "ch6_handwasher_restored"
           },
           "desc": "He looks disappointed on your behalf."
+        },
+        {
+          "if": {
+            "flag": "ch6_handwasher_restored"
+          },
+          "say": "THEY'RE WASHING DISHES IN IT.",
+          "who": "you"
+        },
+        {
+          "if": {
+            "flag": "ch6_handwasher_restored"
+          },
+          "desc": "He looks at his plate, then at you."
         },
         "There's another sign further along the exhibition promenade. I saw it on the way in. I can't vouch for what they've built behind it, though."
       ],
@@ -2071,7 +2139,7 @@
           "say": "Oh, dear.",
           "who": "ch6_diner"
         },
-        "You set the plate back down."
+        "You move the potato onto the plate and set the plate back down."
       ],
       "choices": [
         {
@@ -2810,7 +2878,7 @@
         },
         {
           "if": {
-            "notFlag": "ch6_institutional_attempted"
+            "notFlag": "ch6_institutional_unavailable"
           },
           "desc": "A thick pipe runs from the INSTITUTIONAL setting to a separate outlet above a large open collection tank. A narrow demonstration platform stands alongside the tank. A notice on the railing reads: KEEP CLEAR OF OUTLET DURING DELIVERY."
         },
@@ -2838,7 +2906,7 @@
           "text": "TURN THE DIAL TO INSTITUTIONAL.",
           "to": "ch6_beverage_institutional",
           "if": {
-            "notFlag": "ch6_institutional_attempted"
+            "notFlag": "ch6_institutional_unavailable"
           },
           "missingReason": "INSTITUTIONAL DEMONSTRATION SUSPENDED"
         },
@@ -2986,7 +3054,8 @@
       "effects": {
         "set": {
           "ch6_beverage_redirected": true,
-          "ch6_sample_status": "redirected"
+          "ch6_sample_status": "redirected",
+          "ch6_institutional_unavailable": true
         }
       }
     },
@@ -3696,12 +3765,7 @@
           "id": "leave",
           "kind": "action",
           "text": "LEAVE THE DEMONSTRATION.",
-          "to": "ch6_beverage_sign",
-          "effects": {
-            "set": {
-              "ch6_institutional_attempted": true
-            }
-          }
+          "to": "ch6_beverage_institutional_safe"
         }
       ]
     },
@@ -3772,7 +3836,8 @@
       ],
       "effects": {
         "set": {
-          "ch6_institutional_attempted": true
+          "ch6_institutional_attempted": true,
+          "ch6_institutional_unavailable": true
         }
       }
     },
@@ -3785,7 +3850,8 @@
           "say": "Did you get enough?",
           "who": "ch6_beverage_representative"
         },
-        "He switches the demonstration off. You decide not to answer."
+        "He switches the demonstration off. You decide not to answer.",
+        "He returns the dial to INDIVIDUAL."
       ],
       "choices": [
         {
@@ -3804,7 +3870,8 @@
       "effects": {
         "set": {
           "ch6_institutional_attempted": true,
-          "ch6_beverage_soaked": true
+          "ch6_beverage_soaked": true,
+          "ch6_institutional_unavailable": true
         }
       }
     },
@@ -3830,7 +3897,8 @@
       "end": true,
       "effects": {
         "set": {
-          "ch6_institutional_attempted": true
+          "ch6_institutional_attempted": true,
+          "ch6_institutional_unavailable": true
         }
       },
       "deathPopup": {
@@ -4100,11 +4168,30 @@
       "mode": "dialogue",
       "scene": "catering/food_expo",
       "text": [
-        "Everything a person needs for a complete dinner, reduced to a single concentrated cube.",
         {
-          "desc": "He gestures toward the display."
+          "if": {
+            "flag": "ch6_food_dinner_finished"
+          },
+          "desc": "Well, that's the demonstration over for today."
         },
-        "Even the vegetables.",
+        {
+          "if": {
+            "notFlag": "ch6_food_dinner_finished"
+          },
+          "desc": "Everything a person needs for a complete dinner, reduced to a single concentrated cube."
+        },
+        {
+          "desc": "He gestures toward the display.",
+          "if": {
+            "notFlag": "ch6_food_dinner_finished"
+          }
+        },
+        {
+          "if": {
+            "notFlag": "ch6_food_dinner_finished"
+          },
+          "desc": "Even the vegetables."
+        },
         {
           "say": "WHAT ABOUT THE RESTROOM?",
           "who": "you"
@@ -5322,9 +5409,10 @@
           "if": {
             "flag": "ch6_pudding_saved"
           },
-          "desc": "A trolley carrying the rescued pudding disappears through a service doorway."
+          "desc": "The service doorway is broad enough for the trolley carrying the rescued pudding."
         },
-        "A sign directs visitors toward the banquet hall. Another arrow, marked DISH RETURN, points around the corner.\n\nA shorter passage leads through a service door marked CATERING PERSONNEL. An attendant is checking passes beside it."
+        "A sign directs visitors toward the banquet hall. Another arrow, marked DISH RETURN, points around the corner.\n\nA shorter passage leads through a service door marked CATERING PERSONNEL. An attendant is checking passes beside it.",
+        "A narrow corridor behind the exhibition panels is marked EXIT TO EXHIBITION GROUNDS."
       ],
       "choices": [
         {
@@ -5402,6 +5490,12 @@
           "kind": "action",
           "text": "RETURN TO THE COOKING EXHIBITION.",
           "to": "ch6_cooking_demo"
+        },
+        {
+          "id": "exhibition_exit",
+          "kind": "action",
+          "text": "FOLLOW THE EXIT TO THE EXHIBITION GROUNDS.",
+          "to": "ch6_exhibition_exit_approach"
         }
       ],
       "show": {
@@ -6149,7 +6243,8 @@
           "ch6_scullery_tray_unavailable": true,
           "ch6_pressure_control_clue": true,
           "ch6_water_fault_known": true,
-          "ch6_wc_key_unavailable": true
+          "ch6_wc_key_unavailable": true,
+          "ch6_wc_door_locked": false
         }
       }
     },
@@ -7074,16 +7169,30 @@
     "ch6_public_exit_boundary": {
       "mode": "narrative",
       "scene": "catering/public_exit",
-      "text": "[WORK IN PROGRESS — final public walkway departure to be authored in Batch 10.]",
+      "text": [
+        "At the far end of the banquet hall stands a pair of glass doors.\n\nBeyond them, you can see people walking between the Exposition buildings.\n\nA little sign reads: THANK YOU FOR DINING WITH US.",
+        {
+          "if": {
+            "flag": "ch6_banquet_registered"
+          },
+          "desc": "The chairs reserved for your party are still standing empty behind you."
+        },
+        "You look down the corridor. There is no restroom sign."
+      ],
       "choices": [
         {
-          "id": "review_return",
+          "id": "leave",
+          "kind": "action",
+          "text": "LEAVE THROUGH THE PUBLIC EXIT.",
+          "to": "ch6_exit_public_walkway"
+        },
+        {
+          "id": "back",
           "kind": "action",
           "text": "RETURN TO THE BANQUET HALL.",
           "to": "ch6_banquet_perimeter"
         }
-      ],
-      "notes": "REVIEW BOUNDARY ONLY — not an ending. Final public walkway route to be completed with the other chapter exits."
+      ]
     },
     "ch6_dispatch_machine": {
       "mode": "focus",
@@ -7237,7 +7346,18 @@
       "scene": "catering/distribution_hall",
       "text": [
         "The label reads:\n\nDESTINATION: NEAREST PUBLIC RESTROOM\nCONTENTS: ONE COMPLETE DINNER\nHANDLE WITH CARE\n\nThe address is not particularly precise, but it is considerably better than most of the directions you've received today.",
-        "Beside the printer is an intake platform, with a sign marked ARTICLES FOR DISPATCH ONLY — NO PERSONNEL.\n\nYou could follow the arrow yourself. Or you could let the machinery take care of the entire journey."
+        {
+          "if": {
+            "notFlag": "ch6_dispatch_self_attempted"
+          },
+          "desc": "Beside the printer is an intake platform, with a sign marked ARTICLES FOR DISPATCH ONLY — NO PERSONNEL.\n\nYou could follow the arrow yourself. Or you could let the machinery take care of the entire journey."
+        },
+        {
+          "if": {
+            "flag": "ch6_dispatch_self_attempted"
+          },
+          "desc": "The map still points toward the loading doors. You have had quite enough of automatic delivery."
+        }
       ],
       "choices": [
         {
@@ -7818,30 +7938,216 @@
     "ch6_dispatch_exit_boundary": {
       "mode": "narrative",
       "scene": "catering/dispatch_yard",
-      "text": "[WORK IN PROGRESS — final dispatch-road departure to be authored in Batch 10.]",
+      "text": [
+        "You approach the pedestrian gate beside the road.\n\nAn electric delivery cart rolls through. Its destination card flaps in the breeze.",
+        {
+          "if": {
+            "flag": "ch6_dispatch_label_printed"
+          },
+          "desc": "The arrow on the delivery map pointed in precisely this direction."
+        },
+        "Beyond the gate, the road continues past a row of exhibition buildings."
+      ],
       "choices": [
         {
-          "id": "review_return",
+          "id": "leave",
+          "kind": "action",
+          "text": "FOLLOW THE SERVICE ROAD.",
+          "to": "ch6_exit_dispatch_road"
+        },
+        {
+          "id": "back",
           "kind": "action",
           "text": "RETURN TO THE LOADING DOORS.",
           "to": "ch6_dispatch_loading"
         }
-      ],
-      "notes": "REVIEW BOUNDARY ONLY — final departure pending."
+      ]
     },
     "ch6_service_exit_boundary": {
       "mode": "narrative",
       "scene": "catering/service_exit",
-      "text": "[WORK IN PROGRESS — final service-passage departure to be authored in Batch 10.]",
+      "text": [
+        "The service passage ends at a plain metal door.\n\nAbove it is a little green sign: PERSONNEL EXIT.\n\nThe door has a push bar. There is no lock on this side.",
+        {
+          "if": {
+            "flag": "ch6_handwasher_restored"
+          },
+          "desc": "Behind you, a trolley loaded with dirty dishes heads in the opposite direction. You are pleased not to be going with it."
+        },
+        {
+          "if": {
+            "notFlag": "ch6_handwasher_restored"
+          },
+          "desc": "Behind you, the enormous dishwasher continues its work."
+        },
+        "A sliver of daylight is visible beneath the door."
+      ],
       "choices": [
         {
-          "id": "review_return",
+          "id": "leave",
           "kind": "action",
-          "text": "RETURN TO THE LOADING DOORS.",
+          "text": "PUSH OPEN THE PERSONNEL EXIT.",
+          "to": "ch6_exit_staff_passage"
+        },
+        {
+          "id": "back",
+          "kind": "action",
+          "text": "RETURN TO THE SERVICE WALKWAY.",
+          "to": "ch6_scullery_walkway"
+        },
+        {
+          "id": "yard",
+          "kind": "action",
+          "text": "RETURN TO THE LOADING YARD.",
           "to": "ch6_dispatch_loading"
         }
+      ]
+    },
+    "ch6_exit_public_walkway": {
+      "mode": "narrative",
+      "scene": "catering/public_exit",
+      "text": [
+        "You push open the glass doors.\n\nA recorded voice wishes you a pleasant afternoon.",
+        {
+          "say": "WE HOPE YOU HAVE BEEN SATISFIED.",
+          "who": "ch6_banquet_recording"
+        },
+        {
+          "say": "NOT EVEN REMOTELY.",
+          "who": "you"
+        },
+        "You step onto the public walkway and look for the next building.",
+        "END CHAPTER 6."
       ],
-      "notes": "REVIEW BOUNDARY ONLY — final departure pending."
+      "choices": [
+        {
+          "id": "restart_after_public_walkway",
+          "kind": "system",
+          "text": "BEGIN AGAIN",
+          "restart": true
+        }
+      ],
+      "end": true,
+      "effects": {
+        "set": {
+          "ch6_exit_route": "public_walkway"
+        }
+      },
+      "notes": "Nonfatal terminal. Preserve inventory and prior flags; no successful relief; no Chapter 7 destination canon."
+    },
+    "ch6_exhibition_exit_approach": {
+      "mode": "narrative",
+      "scene": "catering/backstage_passage",
+      "text": [
+        "A narrow corridor runs behind the exhibition displays. From the other side of the panels comes the sound of applause.\n\nAt the end of the corridor is a glass door marked EXIT TO EXHIBITION GROUNDS.\n\nA small arrow points outwards. It is the least complicated piece of directional information you have seen for some time."
+      ],
+      "choices": [
+        {
+          "id": "leave",
+          "kind": "action",
+          "text": "LEAVE THE EXHIBITION.",
+          "to": "ch6_exit_exhibition_side"
+        },
+        {
+          "id": "back",
+          "kind": "action",
+          "text": "RETURN TO THE BACKSTAGE PASSAGE.",
+          "to": "ch6_backstage_passage"
+        }
+      ]
+    },
+    "ch6_exit_exhibition_side": {
+      "mode": "narrative",
+      "scene": "catering/backstage_passage",
+      "text": [
+        "You open the door.\n\nBehind you, the demonstrator begins explaining the digestive cycle to another audience.\n\nYou have heard quite enough about the subject.\n\nYou walk out into the exhibition grounds, still hoping to find a practical demonstration.",
+        "END CHAPTER 6."
+      ],
+      "choices": [
+        {
+          "id": "restart_after_exhibition_side",
+          "kind": "system",
+          "text": "BEGIN AGAIN",
+          "restart": true
+        }
+      ],
+      "end": true,
+      "effects": {
+        "set": {
+          "ch6_exit_route": "exhibition_side"
+        }
+      },
+      "notes": "Nonfatal terminal. Preserve inventory and prior flags; no successful relief; no Chapter 7 destination canon."
+    },
+    "ch6_exit_staff_passage": {
+      "mode": "narrative",
+      "scene": "catering/service_exit",
+      "text": [
+        "You push the bar.\n\nThe door opens.\n\nA little strip of paper above it reads: PLEASE LEAVE THIS AREA AS YOU WOULD WISH TO FIND IT.",
+        {
+          "if": {
+            "flag": "ch6_handwasher_restored"
+          },
+          "desc": "You consider the restored handwasher and the new auxiliary dishwashing station."
+        },
+        {
+          "say": "I WOULDN'T WISH TO FIND IT.",
+          "who": "you"
+        },
+        "You follow the pavement away from the building.",
+        "END CHAPTER 6."
+      ],
+      "choices": [
+        {
+          "id": "restart_after_staff_passage",
+          "kind": "system",
+          "text": "BEGIN AGAIN",
+          "restart": true
+        }
+      ],
+      "end": true,
+      "effects": {
+        "set": {
+          "ch6_exit_route": "staff_passage"
+        }
+      },
+      "notes": "Nonfatal terminal. Preserve inventory and prior flags; no successful relief; no Chapter 7 destination canon."
+    },
+    "ch6_exit_dispatch_road": {
+      "mode": "narrative",
+      "scene": "catering/dispatch_yard",
+      "text": [
+        "You follow the little cart out through the gate.\n\nIt turns toward a loading bay. You continue on foot.",
+        {
+          "if": {
+            "flag": "ch6_dispatch_label_printed"
+          },
+          "desc": "Apparently the nearest public restroom is somewhere in this direction."
+        },
+        {
+          "if": {
+            "notFlag": "ch6_dispatch_label_printed"
+          },
+          "desc": "You hope the next building has a sign of its own."
+        },
+        "You hear the distant sound of plates clattering.\n\nYou sincerely hope they are not plates being washed in a restroom.",
+        "END CHAPTER 6."
+      ],
+      "choices": [
+        {
+          "id": "restart_after_dispatch_road",
+          "kind": "system",
+          "text": "BEGIN AGAIN",
+          "restart": true
+        }
+      ],
+      "end": true,
+      "effects": {
+        "set": {
+          "ch6_exit_route": "dispatch_road"
+        }
+      },
+      "notes": "Nonfatal terminal. Preserve inventory and prior flags; no successful relief; no Chapter 7 destination canon."
     }
   }
 }

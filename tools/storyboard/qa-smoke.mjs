@@ -245,6 +245,8 @@ for(const ch of chapters){
 }
 assert.deepEqual(Object.keys(layoutSource.chapters),['prologue-00','chapter-01','chapter-02','chapter-03','chapter-04','chapter-05','chapter-06'],'layout includes Chapter 4 and the Chapter 5 review candidate');
 assert.equal(chapters[6].development.notForGameplay,true,'Chapter 6 is storyboard-only');
+assert.deepEqual(Object.entries(chapters[6].nodes).filter(([id,n])=>n.end&&!n.deathPopup).map(([id,n])=>n.effects.set.ch6_exit_route).sort(),['dispatch_road','exhibition_side','public_walkway','staff_passage'],'Chapter 6 four survivor exit routes');
+assert.ok(Object.values(chapters[6].nodes).every(n=>!/WORK IN PROGRESS|REVIEW BOUNDARY ONLY/.test(JSON.stringify(n))),'Chapter 6 complete draft has no review boundaries');
 assert.deepEqual(layoutSource.chapters['chapter-06'].timeline.incidents.flatMap(g=>g.nodes).slice().sort(),Object.keys(chapters[6].nodes).sort(),'Chapter 6 timeline covers every current review node once');
 assert.equal(chapters[5].development.notForGameplay,false,'Chapter 5 is consumed by the gameplay integration (docs/155; Chapter 4 precedent docs/154)');
 assert.deepEqual(layoutSource.chapters['chapter-05'].timeline.incidents.flatMap(g=>g.nodes).slice().sort(),Object.keys(chapters[5].nodes).sort(),'Chapter 5 timeline covers every node once');
