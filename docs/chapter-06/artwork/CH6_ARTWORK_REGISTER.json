@@ -1,0 +1,3051 @@
+{
+  "schema": "ch6-art-demand-register-v1",
+  "narrativeCommit": "df701d28ecaf46b8135b595d0aedbc5731f57d24",
+  "narrativeBlob": "76728a7116b77e1b246dad71e15668abf350259b",
+  "layoutBlob": "c2fba4ebf1f634b762f1eac835023907e05f879b",
+  "notForGameplay": true,
+  "scope": "Proposed artwork demand only; no selected assets, no story or layout modifications.",
+  "contextGate": "Check available context before starting every batch. If no reliable percentage is exposed, say so and use a conservative boundary; persist status and provide a new-chat handoff before exhaustion.",
+  "sources": {
+    "batch01Commit": "b5d52f68dcd1758b11685387f24ce96633ea37b3",
+    "batch02to09": "docs/chapter-06/BATCH_02_PUBLIC_RESTROOM.md through BATCH_09_TAKE_AWAY.md",
+    "batch10Commit": "98252c27d25dd6833407f9d6afd7dadff93748b2",
+    "enrichment": "docs/chapter-06/MECHANICS_ENRICHMENT_IMPLEMENTED_01_04.md",
+    "handoff": "docs/chapter-06/CH6_FULL_NARRATIVE_REVIEW_HANDOFF.md"
+  },
+  "scenes": [
+    {
+      "id": "catering/exterior",
+      "kind": "main",
+      "size": [
+        314,
+        206
+      ],
+      "brief": "Cream exhibition cafeteria courtyard; rotating letters, main entrance, facilities sign. Include striped umbrellas toward side wall if composition allows.",
+      "status": "not-started",
+      "selected": null,
+      "variants": [
+        {
+          "id": "terrace",
+          "trigger": "ch6_exterior",
+          "brief": "Only if side-wall view cannot be read from base; same architecture and entrance/window axis.",
+          "status": "not-started",
+          "selected": null
+        }
+      ]
+    },
+    {
+      "id": "catering/entrance",
+      "kind": "main",
+      "size": [
+        314,
+        206
+      ],
+      "brief": "Stainless tray slot, entrance counter and cafeteria sightline.",
+      "status": "not-started",
+      "selected": null,
+      "variants": [
+        {
+          "id": "tray_extended",
+          "trigger": "ch6_tray; ch6_tray_choice; ch6_tray_returned",
+          "brief": "One tray at slot; reuse through auto-return/reissue.",
+          "status": "not-started",
+          "selected": null
+        }
+      ]
+    },
+    {
+      "id": "catering/cafeteria",
+      "kind": "main",
+      "size": [
+        314,
+        206
+      ],
+      "brief": "Serving lanes, chrome arms, distant WC symbol, pale-green uniform supervisor.",
+      "status": "not-started",
+      "selected": null,
+      "variants": [
+        {
+          "id": "trolley",
+          "trigger": "ch6_tray_follow; ch6_tray_race; ch6_tray_intercept",
+          "brief": "Loaded pursuing trolley; retain fixed serving-lane geometry.",
+          "status": "not-started",
+          "selected": null
+        },
+        {
+          "id": "trolley_blocked",
+          "trigger": "ch6_tray_race_win",
+          "brief": "Stacked plates on soup bowl.",
+          "status": "not-started",
+          "selected": null
+        },
+        {
+          "id": "soup_spill",
+          "trigger": "ch6_tray_race_fail",
+          "brief": "Tipped bowl; optional cropped stained torso in action only; no face.",
+          "status": "not-started",
+          "selected": null
+        }
+      ]
+    },
+    {
+      "id": "catering/restroom_passage",
+      "kind": "main",
+      "size": [
+        314,
+        206
+      ],
+      "brief": "Public restroom off cafeteria, ordinary brass-handled door, restroom symbol, handwasher within, small queue on initial approach.",
+      "status": "not-started",
+      "selected": null,
+      "variants": [
+        {
+          "id": "queue",
+          "trigger": "ch6_wc_passage; before ch6_handwasher_restored",
+          "brief": "Two people ahead, temporary only; man leaving.",
+          "status": "not-started",
+          "selected": null
+        },
+        {
+          "id": "closed",
+          "trigger": "ch6_wc_boundary; ch6_wc_explain; ch6_wc_revisit",
+          "brief": "Folding CLOSED sign, attendant, no queue; door locked when ch6_wc_door_locked.",
+          "status": "not-started",
+          "selected": null
+        },
+        {
+          "id": "auxiliary",
+          "trigger": "ch6_handwasher_restored",
+          "brief": "Same corridor, door open, operational washer, dirty/clean dish trolleys, auxiliary sign; overrides locked/queue; must support repair-first route.",
+          "status": "not-started",
+          "selected": null
+        }
+      ]
+    },
+    {
+      "id": "catering/delivery_entrance",
+      "kind": "main",
+      "size": [
+        314,
+        206
+      ],
+      "brief": "Exterior crockery intake and separate smaller personnel scanner door.",
+      "status": "not-started",
+      "selected": null,
+      "variants": []
+    },
+    {
+      "id": "catering/beverage_promenade",
+      "kind": "main",
+      "size": [
+        314,
+        206
+      ],
+      "brief": "Chrome fountain, glasses, transparent pipes, turquoise-jacket rep; institutional platform and collection tank within coherent area.",
+      "status": "not-started",
+      "selected": null,
+      "variants": [
+        {
+          "id": "family",
+          "trigger": "ch6_beverage_redirected",
+          "brief": "Large jug and busy rep; institutional attempt blocked.",
+          "status": "not-started",
+          "selected": null
+        },
+        {
+          "id": "institutional_torrent",
+          "trigger": "ch6_beverage_institutional_safe; ch6_beverage_institutional_win",
+          "brief": "Active orange outlet and wet platform; outcome timing.",
+          "status": "not-started",
+          "selected": null
+        },
+        {
+          "id": "institutional_off",
+          "trigger": "ch6_institutional_attempted",
+          "brief": "Orange liquid in tank, outlet off; keep dial individual after attempt.",
+          "status": "not-started",
+          "selected": null
+        }
+      ]
+    },
+    {
+      "id": "catering/dish_return",
+      "kind": "main",
+      "size": [
+        314,
+        206
+      ],
+      "brief": "Public belt and diverter leading to scullery; clear link to cafeteria.",
+      "status": "not-started",
+      "selected": null,
+      "variants": [
+        {
+          "id": "diverted",
+          "trigger": "ch6_handwasher_restored",
+          "brief": "Dirty dishes redirected toward restroom; change belt switch/props only.",
+          "status": "not-started",
+          "selected": null
+        }
+      ]
+    },
+    {
+      "id": "catering/refill_restaurant",
+      "kind": "main",
+      "size": [
+        314,
+        206
+      ],
+      "brief": "Continuous-service tables, nearest seated diner, chrome potato arm; sparse other diners as text requires.",
+      "status": "not-started",
+      "selected": null,
+      "variants": [
+        {
+          "id": "diner_departed",
+          "trigger": "ch6_diner_helped",
+          "brief": "Empty nearest chair, dark service sign; preserve other diners.",
+          "status": "not-started",
+          "selected": null
+        },
+        {
+          "id": "potato_recess",
+          "trigger": "ch6_refill_plate_lifted",
+          "brief": "Local table prop only; optional Focus overlay if seen.",
+          "status": "not-started",
+          "selected": null
+        }
+      ]
+    },
+    {
+      "id": "catering/banquet_hall",
+      "kind": "main",
+      "size": [
+        314,
+        206
+      ],
+      "brief": "Long empty tables, reception machine, rail-mounted setting arms and far serving platter; no seated NPCs.",
+      "status": "not-started",
+      "selected": null,
+      "variants": [
+        {
+          "id": "pudding",
+          "trigger": "ch6_pudding_saved",
+          "brief": "Intact giant pudding on far platter; compositable local region.",
+          "status": "not-started",
+          "selected": null
+        },
+        {
+          "id": "registered",
+          "trigger": "ch6_banquet_registered; ch6_banquet_party 1/2/4",
+          "brief": "Local place markers/indicator; chairs remain empty; count via machine Focus or text rather than separate hall frames.",
+          "status": "not-started",
+          "selected": null
+        },
+        {
+          "id": "bare_wood",
+          "trigger": "ch6_banquet_cloth_success",
+          "brief": "Settings on bare polished wood, bundled cloth on chair.",
+          "status": "not-started",
+          "selected": null
+        },
+        {
+          "id": "broken_crockery",
+          "trigger": "ch6_banquet_crockery_broken",
+          "brief": "Broken crockery and sweeping arm; mutually exclusive with bare-wood state.",
+          "status": "not-started",
+          "selected": null
+        }
+      ]
+    },
+    {
+      "id": "catering/food_expo",
+      "kind": "main",
+      "size": [
+        314,
+        206
+      ],
+      "brief": "Food of Tomorrow hall, digestion diagram, analyser and six-second dinner enclosure.",
+      "status": "not-started",
+      "selected": null,
+      "variants": [
+        {
+          "id": "dinner_expanded",
+          "trigger": "ch6_food_dinner_watch; ch6_food_dinner_win",
+          "brief": "Pale display mound on enormous plate, timer and nozzle fixed.",
+          "status": "not-started",
+          "selected": null
+        },
+        {
+          "id": "dinner_slumped",
+          "trigger": "ch6_food_dinner_finished; outcome watched/won",
+          "brief": "Display switched off, mound in enclosure; local state.",
+          "status": "not-started",
+          "selected": null
+        },
+        {
+          "id": "dinner_deflated",
+          "trigger": "ch6_food_foam_released",
+          "brief": "Shallow puddle on plate; no consumed cartridge in later art.",
+          "status": "not-started",
+          "selected": null
+        }
+      ]
+    },
+    {
+      "id": "catering/digestive_demonstration",
+      "kind": "main",
+      "size": [
+        314,
+        206
+      ],
+      "brief": "Unplumbed cutaway porcelain toilet on waist-high platform; woman with microphone; three rows of folding chairs. Rear view initially hides cutaway.",
+      "status": "not-started",
+      "selected": null,
+      "variants": [
+        {
+          "id": "demonstration",
+          "trigger": "ch6_digestive_watch",
+          "brief": "Wooden ball/bucket action, use cutaway focus; no need for persistent changed main scene.",
+          "status": "not-started",
+          "selected": null
+        }
+      ]
+    },
+    {
+      "id": "catering/public_cooking_exhibition",
+      "kind": "main",
+      "size": [
+        314,
+        206
+      ],
+      "brief": "Public demonstration theatre, hanging pudding mould, wheeled platter, mat, spectator safety line; not commercial kitchen.",
+      "status": "not-started",
+      "selected": null,
+      "variants": [
+        {
+          "id": "saved",
+          "trigger": "ch6_pudding_saved",
+          "brief": "Empty raised mould, intact pudding on platter.",
+          "status": "not-started",
+          "selected": null
+        },
+        {
+          "id": "spilled",
+          "trigger": "ch6_pudding_finished and not ch6_pudding_saved (nonfatal)",
+          "brief": "Empty raised mould, pudding beside platter; first row splashed if visible.",
+          "status": "not-started",
+          "selected": null
+        }
+      ]
+    },
+    {
+      "id": "catering/backstage_passage",
+      "kind": "main",
+      "size": [
+        314,
+        206
+      ],
+      "brief": "Passage/service door and side exit to exhibition grounds; maintain stage connection.",
+      "status": "not-started",
+      "selected": null,
+      "variants": [
+        {
+          "id": "side_departure",
+          "trigger": "ch6_exit_exhibition_side",
+          "brief": "Reuse doorway with open exterior light if needed; no Chapter 7 location.",
+          "status": "not-started",
+          "selected": null
+        }
+      ]
+    },
+    {
+      "id": "catering/industrial_scullery",
+      "kind": "main",
+      "size": [
+        314,
+        206
+      ],
+      "brief": "Industrial washer with intake rollers, glass spray tunnel, maintenance landing/rail, walkway, pressure cabinet; independent toilet supply.",
+      "status": "not-started",
+      "selected": null,
+      "variants": [
+        {
+          "id": "standby",
+          "trigger": "ch6_handwasher_restored",
+          "brief": "Stopped rollers, no spray, standby sign; same machinery.",
+          "status": "not-started",
+          "selected": null
+        },
+        {
+          "id": "tray_shortcut",
+          "trigger": "ch6_scullery_tray; ch6_scullery_tray_success",
+          "brief": "Oversized BANQUET SERVICE tray by landing; only local action change.",
+          "status": "not-started",
+          "selected": null
+        },
+        {
+          "id": "maintenance_landing",
+          "trigger": "ch6_scullery_walkway; ch6_pressure_handle_step; ch6_pressure_handle_hook",
+          "brief": "Secondary camera only if cabinet/landing not readable with main and focus.",
+          "status": "not-started",
+          "selected": null
+        }
+      ]
+    },
+    {
+      "id": "catering/distribution_hall",
+      "kind": "main",
+      "size": [
+        314,
+        206
+      ],
+      "brief": "Carton-folding machinery behind glass, labelling kiosk, packing counter and conveyor to loading doors.",
+      "status": "not-started",
+      "selected": null,
+      "variants": [
+        {
+          "id": "label_printed",
+          "trigger": "ch6_dispatch_label_printed",
+          "brief": "Local printer/label prop, not entire hall.",
+          "status": "not-started",
+          "selected": null
+        },
+        {
+          "id": "packing_action",
+          "trigger": "ch6_dispatch_self_commit; ch6_dispatch_unwrapped",
+          "brief": "Moving arms/carton, no face; use local view only if justified.",
+          "status": "not-started",
+          "selected": null
+        }
+      ]
+    },
+    {
+      "id": "catering/public_exit",
+      "kind": "main",
+      "size": [
+        314,
+        206
+      ],
+      "brief": "Glass banquet exit doors looking onto public walkway.",
+      "status": "not-started",
+      "selected": null,
+      "variants": [
+        {
+          "id": "departure",
+          "trigger": "ch6_exit_public_walkway",
+          "brief": "Open door view optional; reuse approach otherwise.",
+          "status": "not-started",
+          "selected": null
+        }
+      ]
+    },
+    {
+      "id": "catering/dispatch_yard",
+      "kind": "main",
+      "size": [
+        314,
+        206
+      ],
+      "brief": "Small electric delivery carts beneath canopy, pedestrian gate and separate personnel gate, road beyond; no truck.",
+      "status": "not-started",
+      "selected": null,
+      "variants": [
+        {
+          "id": "departure",
+          "trigger": "ch6_exit_dispatch_road",
+          "brief": "Reuse yard/gate; no destination beyond grounds.",
+          "status": "not-started",
+          "selected": null
+        }
+      ]
+    },
+    {
+      "id": "catering/service_exit",
+      "kind": "main",
+      "size": [
+        314,
+        206
+      ],
+      "brief": "Plain personnel exit door with push bar, narrow service passage.",
+      "status": "not-started",
+      "selected": null,
+      "variants": [
+        {
+          "id": "departure",
+          "trigger": "ch6_exit_staff_passage",
+          "brief": "Open door daylight; optional local edit.",
+          "status": "not-started",
+          "selected": null
+        }
+      ]
+    }
+  ],
+  "portraits": [
+    {
+      "speaker": "ch6_catering_supervisor",
+      "pose": "default",
+      "foregroundSize": [
+        564,
+        278
+      ],
+      "backgroundSize": [
+        564,
+        278
+      ],
+      "backgroundScene": "catering/cafeteria",
+      "status": "not-started",
+      "selected": null,
+      "alpha": "binary foreground, opaque background; reuse state-sensitive backdrop if needed"
+    },
+    {
+      "speaker": "ch6_restroom_attendant",
+      "pose": "default",
+      "foregroundSize": [
+        564,
+        278
+      ],
+      "backgroundSize": [
+        564,
+        278
+      ],
+      "backgroundScene": "catering/restroom_passage",
+      "status": "not-started",
+      "selected": null,
+      "alpha": "binary foreground, opaque background; reuse state-sensitive backdrop if needed"
+    },
+    {
+      "speaker": "ch6_diner",
+      "pose": "default",
+      "foregroundSize": [
+        564,
+        278
+      ],
+      "backgroundSize": [
+        564,
+        278
+      ],
+      "backgroundScene": "catering/refill_restaurant",
+      "status": "not-started",
+      "selected": null,
+      "alpha": "binary foreground, opaque background; reuse state-sensitive backdrop if needed"
+    },
+    {
+      "speaker": "ch6_beverage_representative",
+      "pose": "default",
+      "foregroundSize": [
+        564,
+        278
+      ],
+      "backgroundSize": [
+        564,
+        278
+      ],
+      "backgroundScene": "catering/beverage_promenade",
+      "status": "not-started",
+      "selected": null,
+      "alpha": "binary foreground, opaque background; reuse state-sensitive backdrop if needed"
+    },
+    {
+      "speaker": "ch6_food_presenter",
+      "pose": "default",
+      "foregroundSize": [
+        564,
+        278
+      ],
+      "backgroundSize": [
+        564,
+        278
+      ],
+      "backgroundScene": "catering/food_expo",
+      "status": "not-started",
+      "selected": null,
+      "alpha": "binary foreground, opaque background; reuse state-sensitive backdrop if needed"
+    },
+    {
+      "speaker": "ch6_digestive_demonstrator",
+      "pose": "default",
+      "foregroundSize": [
+        564,
+        278
+      ],
+      "backgroundSize": [
+        564,
+        278
+      ],
+      "backgroundScene": "catering/digestive_demonstration",
+      "status": "not-started",
+      "selected": null,
+      "alpha": "binary foreground, opaque background; reuse state-sensitive backdrop if needed"
+    }
+  ],
+  "focuses": [
+    {
+      "id": "catering/restroom_passage/doorway",
+      "node": "ch6_wc_look",
+      "status": "not-started",
+      "selected": null,
+      "requestedSize": [
+        565,
+        451
+      ],
+      "existingFocusContract": [
+        564,
+        278
+      ],
+      "brief": [
+        "Beyond the attendant, you can see white tiles, an automatic handwashing station and a row of cubicles.\n\nOne of the cubicle doors is open.\n\nYou can see the toilet.\n\nIt is a remarkably attractive toilet.",
+        "The attendant notices where you're looking.\n\nHe steps inside and flushes it. Water rushes cheerfully around the bowl.",
+        {
+          "say": "Nothing wrong with that.",
+          "who": "ch6_restroom_attendant"
+        },
+        "He presses a button on the handwashing station. It emits a dry little hiss.\n\nHe comes back out, closes the door and turns the key."
+      ],
+      "variants": [
+        "working_toilet_flush_failed_handwasher"
+      ]
+    },
+    {
+      "id": "catering/refill_restaurant/table_mechanism",
+      "node": "ch6_refill_table",
+      "status": "not-started",
+      "selected": null,
+      "requestedSize": [
+        565,
+        451
+      ],
+      "existingFocusContract": [
+        564,
+        278
+      ],
+      "brief": "A shallow recess in the tabletop holds the man's plate. A small needle on the side of the table moves as he eats.\n\nAs the needle approaches EMPTY, the serving arm lowers another potato. The needle swings back toward FULL.\n\nBeside the recess is a button labelled CLEAR TABLE. Above the button, in small print: FOR USE AFTER DINING.\n\nThe man looks at the plate. He looks at the button.",
+      "variants": []
+    },
+    {
+      "id": "catering/beverage_promenade/dispenser",
+      "node": "ch6_beverage_machine",
+      "status": "not-started",
+      "selected": null,
+      "requestedSize": [
+        565,
+        451
+      ],
+      "existingFocusContract": [
+        564,
+        278
+      ],
+      "brief": [
+        {
+          "if": {
+            "notFlag": "ch6_beverage_redirected"
+          },
+          "desc": "The beverage dispenser resembles an elaborate soda fountain. A dial marked SAMPLE SIZE has three positions: INDIVIDUAL, FAMILY and INSTITUTIONAL.\n\nThe representative has set it to INDIVIDUAL.\n\nBeside it, a counter records the number of samples distributed. A photograph shows a smiling man holding a jug approximately the size of a wastepaper basket.\n\nBeneath the photograph: AN ENTIRE DAY'S REFRESHMENT IN ONE CONVENIENT SERVING."
+        },
+        {
+          "if": {
+            "flag": "ch6_beverage_redirected"
+          },
+          "desc": "The dispenser is set to FAMILY. A large jug sits under the nozzle. The representative is occupied with the drink."
+        },
+        {
+          "if": {
+            "notFlag": "ch6_institutional_unavailable"
+          },
+          "desc": "A thick pipe runs from the INSTITUTIONAL setting to a separate outlet above a large open collection tank. A narrow demonstration platform stands alongside the tank. A notice on the railing reads: KEEP CLEAR OF OUTLET DURING DELIVERY."
+        },
+        {
+          "if": {
+            "flag": "ch6_institutional_attempted"
+          },
+          "desc": "The institutional outlet has been switched off. A great deal of orange liquid remains in the collection tank."
+        }
+      ],
+      "variants": [
+        "individual",
+        "family",
+        "institutional_off"
+      ]
+    },
+    {
+      "id": "catering/food_expo/nutritional_analyser",
+      "node": "ch6_food_analyser",
+      "status": "not-started",
+      "selected": null,
+      "requestedSize": [
+        565,
+        451
+      ],
+      "existingFocusContract": [
+        564,
+        278
+      ],
+      "brief": "A small glass chamber stands beneath a row of illuminated indicators.\n\nPROTEIN. FAT. CARBOHYDRATE. MINERALS.\n\nA sign invites visitors to submit an article of food for immediate analysis.\n\nBeside the chamber is a little dish containing several imitation meatballs.\n\nYou examine one.\n\nIt doesn't look entirely convincing.",
+      "variants": []
+    },
+    {
+      "id": "catering/food_expo/six_second_dinner",
+      "node": "ch6_food_dinner_focus",
+      "status": "not-started",
+      "selected": null,
+      "requestedSize": [
+        565,
+        451
+      ],
+      "existingFocusContract": [
+        564,
+        278
+      ],
+      "brief": [
+        "The cube rests on an enormous dinner plate. A nozzle above it is labelled EXPANSION MEDIUM.\n\nBeside the plate are a fork, a spoon and a small sample dish containing an ordinary edible tasting wafer.\n\nThe display plate is inside the demonstration enclosure. A printed label on its nozzle reads:\n\nEXPOSITION EXPANSION SYSTEM\nDISPLAY SIMULANT — NOT FOR CONSUMPTION\nCOMPATIBLE WITH STANDARD FOAM-RELEASE CARTRIDGE\n\nA mechanical timer has a six-second dial.",
+        {
+          "say": "The little wafer is the tasting sample. The big plate is the demonstration. Please stand behind the line when the bell rings.",
+          "who": "ch6_food_presenter"
+        },
+        "A little sign above the tasting dish reads: FINISH YOUR DINNER IN SIX SECONDS!\n\nYou wonder whether you could finish the tasting sample before the display dinner has even arrived."
+      ],
+      "variants": [
+        "cube",
+        "expanded",
+        "slumped",
+        "deflated"
+      ]
+    },
+    {
+      "id": "catering/digestive_demonstration/cutaway_toilet",
+      "node": "ch6_digestive_toilet",
+      "status": "not-started",
+      "selected": null,
+      "requestedSize": [
+        565,
+        451
+      ],
+      "existingFocusContract": [
+        564,
+        278
+      ],
+      "brief": "The toilet is mounted on a waist-high demonstration platform.\n\nOne side of its porcelain bowl has been removed.\n\nYou can see precisely where everything would go.\n\nUnfortunately, so can everybody else.\n\nA small card attached to the platform reads:\n\nNOT INTENDED FOR PARTICIPATORY DEMONSTRATION.\n\nYou straighten up.\n\nThe bowl is held in place by two rather small display brackets.\n\nA second notice reads:\n\nDISPLAY FIXTURE — NOT LOAD BEARING.",
+      "variants": []
+    },
+    {
+      "id": "catering/public_cooking_exhibition/pudding_mould",
+      "node": "ch6_pudding_focus",
+      "status": "not-started",
+      "selected": null,
+      "requestedSize": [
+        565,
+        451
+      ],
+      "existingFocusContract": [
+        564,
+        278
+      ],
+      "brief": [
+        "The mould is nearly as wide as the demonstration counter. A little brass plaque reads: CAPACITY — ONE HUNDRED PORTIONS.\n\nA mechanical arm is supposed to position the platter underneath it. The platter's wheels have caught against the edge of a floor mat.\n\nThe arm tries again. The platter barely moves.",
+        {
+          "say": "REMOVAL OF MOULD IN FIVE SECONDS.",
+          "who": "ch6_cooking_recording"
+        },
+        "The audience falls silent.\n\nYou can see exactly what is about to happen.\n\nIt seems an awful waste of pudding."
+      ],
+      "variants": []
+    },
+    {
+      "id": "catering/delivery_entrance/crockery_intake",
+      "node": "ch6_delivery_intake",
+      "status": "not-started",
+      "selected": null,
+      "requestedSize": [
+        565,
+        451
+      ],
+      "existingFocusContract": [
+        564,
+        278
+      ],
+      "brief": [
+        "The intake is broad enough to accommodate several trolleys at once.\n\nA plate attached to the opening reads:\n\nAUTOMATIC CROCKERY INTAKE\n\nNO PEDESTRIAN ACCESS\n\nThe smaller door is marked SERVICE PERSONNEL. A little scanner sits beside its handle."
+      ],
+      "variants": []
+    },
+    {
+      "id": "catering/industrial_scullery/washer",
+      "node": "ch6_scullery_washer",
+      "status": "not-started",
+      "selected": null,
+      "requestedSize": [
+        565,
+        451
+      ],
+      "existingFocusContract": [
+        564,
+        278
+      ],
+      "brief": [
+        {
+          "if": {
+            "notFlag": "ch6_handwasher_restored"
+          },
+          "desc": "Behind a broad glass inspection window, dirty dishes move through a tunnel of spray. Clean ones emerge at the far end.\n\nAn oversized tray slides onto the intake rollers. A sign on its side reads BANQUET SERVICE.\n\nThe conveyor runs past a small maintenance landing before disappearing into the washing tunnel. You can see the pressure-control cabinet on the landing.\n\nYou could take the stairs and the service walkway. Or you could let the tray carry you most of the way.\n\nA red sign over the tunnel reads: CROCKERY ONLY — NO PERSONNEL."
+        },
+        {
+          "if": {
+            "flag": "ch6_handwasher_restored"
+          },
+          "desc": "The washing tunnel is motionless. The intake rollers have stopped. A sign reads: DISHWASHER STANDBY."
+        }
+      ],
+      "variants": [
+        "active",
+        "standby"
+      ]
+    },
+    {
+      "id": "catering/industrial_scullery/pressure_cabinet",
+      "node": "ch6_pressure_cabinet",
+      "status": "not-started",
+      "selected": null,
+      "requestedSize": [
+        565,
+        451
+      ],
+      "existingFocusContract": [
+        564,
+        278
+      ],
+      "brief": [
+        {
+          "if": {
+            "notFlag": "ch6_handwasher_restored"
+          },
+          "desc": "A grey metal cabinet is labelled SHARED WATER SUPPLY.\n\nTwo little gauges are labelled DISHWASHER and HANDWASHER. The dishwasher needle is almost at the top. The handwasher needle is at the bottom.\n\nA separate pipe marked TOILETS runs straight past the cabinet without connecting to it.\n\nThe selector has two positions: DISHWASHER PRIORITY and HANDWASHER PRIORITY."
+        },
+        {
+          "if": {
+            "notFlag": "ch6_pressure_handle_retrieved"
+          },
+          "desc": "Unfortunately, the detachable selector handle is missing.\n\nYou spot it on a narrow catch shelf below the railing. There is a lower maintenance step around the other side of the cabinet."
+        },
+        {
+          "if": {
+            "flag": "ch6_pressure_handle_retrieved",
+            "notFlag": "ch6_handwasher_restored"
+          },
+          "desc": "The selector handle is back in place."
+        },
+        {
+          "if": {
+            "flag": "ch6_handwasher_restored"
+          },
+          "desc": "The selector is set to HANDWASHER PRIORITY. The handwasher gauge reads NORMAL. The dishwasher gauge reads STANDBY."
+        }
+      ],
+      "variants": [
+        "handle_missing",
+        "handle_installed",
+        "handwasher_priority"
+      ]
+    },
+    {
+      "id": "catering/banquet_hall/reception_machine",
+      "node": "ch6_banquet_reception",
+      "status": "not-started",
+      "selected": null,
+      "requestedSize": [
+        565,
+        451
+      ],
+      "existingFocusContract": [
+        564,
+        278
+      ],
+      "brief": [
+        {
+          "if": {
+            "notFlag": "ch6_banquet_registered"
+          },
+          "desc": "A little screen displays a diagram of the dining hall.\n\nA light flashes above a single empty chair.\n\nNUMBER IN PARTY?\n\nThere are buttons marked ONE, TWO and FOUR.\n\nBeside them is a slot marked GROUP PHOTOGRAPHS AND OFFICIAL IDENTIFICATION. A small glass scanner stands next to it.\n\nYou look for a button marked NONE.\n\nThere isn't one."
+        },
+        {
+          "if": {
+            "flag": "ch6_banquet_registered"
+          },
+          "desc": "The screen displays the places it has allocated. The registration controls are dark. The machine appears quite certain that the party has arrived."
+        }
+      ],
+      "variants": [
+        "unregistered",
+        "registered_1_2_4_local_indicator"
+      ]
+    },
+    {
+      "id": "catering/distribution_hall/delivery_machine",
+      "node": "ch6_dispatch_machine",
+      "status": "not-started",
+      "selected": null,
+      "requestedSize": [
+        565,
+        451
+      ],
+      "existingFocusContract": [
+        564,
+        278
+      ],
+      "brief": [
+        {
+          "if": {
+            "notFlag": "ch6_dispatch_label_printed"
+          },
+          "desc": "A small screen reads ENTER DELIVERY DESTINATION.\n\nBeside it is a keyboard. The label printer has a piece of paper caught in its narrow output slot."
+        },
+        {
+          "if": {
+            "flag": "ch6_dispatch_label_printed"
+          },
+          "desc": "The printer is working. The little screen still displays your requested destination."
+        }
+      ],
+      "variants": [
+        "jammed",
+        "printed"
+      ]
+    },
+    {
+      "id": "catering/distribution_hall/packing_counter",
+      "node": "ch6_dispatch_packaging",
+      "status": "not-started",
+      "selected": null,
+      "requestedSize": [
+        565,
+        451
+      ],
+      "existingFocusContract": [
+        564,
+        278
+      ],
+      "brief": [
+        "A little demonstration counter stands alongside the packing line.\n\nA freshly prepared bread roll travels beneath a pair of paper-folding arms. The arms wrap it in a large sheet of paper, then place it in a small carton.\n\nA notice reads: EVERY MEAL INDIVIDUALLY WRAPPED FOR YOUR CONVENIENCE.\n\nYou watch another roll approach. You wonder if you could retrieve it without acquiring the packaging."
+      ],
+      "variants": []
+    }
+  ],
+  "fatalities": [
+    {
+      "id": "catering/bottomless_refills",
+      "node": "ch6_beverage_institutional_fatal",
+      "scene": "catering/beverage_promenade",
+      "size": [
+        314,
+        206
+      ],
+      "popupTitle": "BOTTOMLESS REFILLS",
+      "brief": "Fatal failure of hidden d6 institutional sample check. Art demand only: overflowing orange collection tank, crushed paper cup on wet demonstration platform, warning light; no player face, body or gore. No selected artwork.",
+      "exactText": [
+        "You hold out the cup.\n\nThe first burst flattens it. The second sweeps you off the platform and into the collection tank.",
+        {
+          "say": "Oh! Stop the—",
+          "who": "ch6_beverage_representative"
+        },
+        "Orange liquid fills the tank faster than he can reach the controls.\n\nThe sample counter clicks over by one."
+      ],
+      "status": "not-started",
+      "selected": null
+    },
+    {
+      "id": "catering/serves_one",
+      "node": "ch6_food_dinner_fatal",
+      "scene": "catering/food_expo",
+      "size": [
+        314,
+        206
+      ],
+      "popupTitle": "SERVES ONE",
+      "brief": "Hidden d6 failure. Aftermath art: huge mound of pale synthetic dinner overflowing the same enormous plate in display enclosure, timer at zero, one abandoned shoe; no face, body, gore or UI. Art demand only.",
+      "exactText": [
+        "The timer reaches zero.\n\nThe display cube expands beyond the rim of the plate. You step backwards, but the swelling mass presses against you and the enclosure's side panel.\n\nThe demonstrator reaches for the stop button.",
+        {
+          "say": "That's considerably more than one portion.",
+          "who": "ch6_food_presenter"
+        },
+        "The mound fills the enclosure.\n\nA bell rings.",
+        {
+          "say": "DINNER IS SERVED.",
+          "who": "ch6_dinner_recording"
+        }
+      ],
+      "status": "not-started",
+      "selected": null
+    },
+    {
+      "id": "catering/just_desserts",
+      "node": "ch6_pudding_fatal",
+      "scene": "catering/public_cooking_exhibition",
+      "size": [
+        314,
+        206
+      ],
+      "popupTitle": "JUST DESSERTS",
+      "brief": "Fatal failed rescue check. Art demand: enormous intact/slumped pudding on stage beside displaced serving platter; one shoe at edge, audience chairs from rear, no protagonist face/body/gore, no text. No selected artwork.",
+      "exactText": [
+        "You pull the platter. One wheel catches on the mat.\n\nThe mould releases before you can step away.\n\nThe audience gasps.\n\nFor a moment the pudding retains the exact shape of the mould.\n\nThen it settles.",
+        {
+          "say": "PERFECT RESULTS EVERY TIME.",
+          "who": "ch6_cooking_recording"
+        },
+        "Nobody applauds."
+      ],
+      "status": "not-started",
+      "selected": null
+    },
+    {
+      "id": "catering/seat_of_learning",
+      "node": "ch6_digestive_toilet_fatal",
+      "scene": "catering/digestive_demonstration",
+      "size": [
+        314,
+        206
+      ],
+      "popupTitle": "SEAT OF LEARNING",
+      "brief": "Certain death on sitting, before any relief. Art demand: collapsed cutaway toilet and cistern at foot of original platform, loose brackets and tipped demonstration bucket with wooden balls, one abandoned shoe, stunned audience seen from behind; no face, body, gore, exposed anatomy, text or UI. No selected artwork.",
+      "exactText": [
+        "You lower yourself onto the seat.\n\nOne of the little brackets gives way.\n\nThe toilet leans forward.\n\nYou grab the cistern.\n\nThe other bracket gives way.\n\nYou fall from the platform.\n\nThe toilet follows you.\n\nA wooden ball rattles into the bucket.\n\nNobody applauds."
+      ],
+      "status": "not-started",
+      "selected": null
+    },
+    {
+      "id": "catering/not_dishwasher_safe",
+      "node": "ch6_scullery_tray_fatal",
+      "scene": "catering/industrial_scullery",
+      "size": [
+        314,
+        206
+      ],
+      "popupTitle": "NOT DISHWASHER SAFE",
+      "brief": "Fatal hidden d6 failure. Aftermath: immaculate oversized tray exiting washer, steam on glass, one sodden shoe on clean-side rollers. No face/body/gore; art demand only.",
+      "exactText": [
+        "You step onto the tray.\n\nIt advances. A small sign above the rollers lights up.",
+        {
+          "say": "OVERSIZE ITEM DETECTED.",
+          "who": "ch6_scullery_recording"
+        },
+        "You reach the maintenance landing just as the rollers accelerate.\n\nThe landing slips past.\n\nYou reach for the railing. The tray carries you through the rubber flaps.",
+        {
+          "say": "HEAVILY SOILED LOAD. INTENSIVE CYCLE SELECTED.",
+          "who": "ch6_scullery_recording"
+        },
+        "The window fills with steam.\n\nAt the other end, an empty tray emerges, gleaming."
+      ],
+      "status": "not-started",
+      "selected": null
+    },
+    {
+      "id": "catering/table_for_one",
+      "node": "ch6_banquet_cross_fatal",
+      "scene": "catering/banquet_hall",
+      "size": [
+        314,
+        206
+      ],
+      "popupTitle": "TABLE FOR ONE",
+      "brief": "Fatal hidden d6 failure; heavy warming hood traps/crushes player before relief. Aftermath: locked oversized silver warming hood on banquet table, displaced plate, one abandoned shoe, surrounding empty seats. No player face/body/gore; art demand only.",
+      "exactText": [
+        "You step onto the table.\n\nA plate slides beneath your shoe. You sit down with considerably more force than you intended.",
+        {
+          "say": "ONE PLACE OCCUPIED.",
+          "who": "ch6_banquet_recording"
+        },
+        "The warming hood descends. You try to scramble out from beneath its rim, but the heavy cover settles onto the table before you can move clear.\n\nThe carriage locks it into position.",
+        {
+          "say": "PLEASE KEEP COVERED UNTIL SERVICE.",
+          "who": "ch6_banquet_recording"
+        },
+        "A little arm adjusts the fork beside the hood by approximately half an inch."
+      ],
+      "status": "not-started",
+      "selected": null
+    },
+    {
+      "id": "catering/may_contain_traces_of_visitor",
+      "node": "ch6_dispatch_self_fatal",
+      "scene": "catering/distribution_hall",
+      "size": [
+        314,
+        206
+      ],
+      "popupTitle": "MAY CONTAIN TRACES OF VISITOR",
+      "brief": "Fatal failure after explicit no-personnel warning, optional retreat. Fictional automatic packing/compaction chamber. Aftermath: sealed carton on conveyor with label, packing arms and empty intake platform; no face/body/gore or UI. Art demand only.",
+      "exactText": [
+        "You tug at the label. It refuses to come away.\n\nThe carton folds up around you. You hear the tape dispenser buzz.",
+        {
+          "say": "ARTICLE SECURED.",
+          "who": "ch6_dispatch_recording"
+        },
+        "The conveyor moves forward into the compaction and sealing chamber.\n\nA moment later, a neatly sealed dinner carton emerges.",
+        {
+          "say": "DELIVERY SUCCESSFUL.",
+          "who": "ch6_dispatch_recording"
+        },
+        "The address label is perfectly straight."
+      ],
+      "status": "not-started",
+      "selected": null
+    }
+  ],
+  "inventory": {
+    "newPermanentItems": 0,
+    "newSlotAssets": 0,
+    "newInspectorAssets": 0,
+    "priorItems": "Reuse canonical held assets; transient sample cup, bread roll, tray, label, handle, sleeve wrapping are local scene/Focus props only. Foam cartridge consumption is narrative-only; do not create new item."
+  },
+  "clothingStates": [
+    {
+      "flag": "ch6_food_stained",
+      "prop": "soup",
+      "policy": "Text for remote callbacks; optional cropped local action/overlay only; no face and no Cartesian background combinations."
+    },
+    {
+      "flag": "ch6_beverage_soaked",
+      "prop": "orange liquid",
+      "policy": "Text for remote callbacks; optional cropped local action/overlay only; no face and no Cartesian background combinations."
+    },
+    {
+      "flag": "ch6_food_simulant_stained",
+      "prop": "synthetic dinner",
+      "policy": "Text for remote callbacks; optional cropped local action/overlay only; no face and no Cartesian background combinations."
+    },
+    {
+      "flag": "ch6_dispatch_sleeve_wrapped",
+      "prop": "packing paper",
+      "policy": "Text for remote callbacks; optional cropped local action/overlay only; no face and no Cartesian background combinations."
+    }
+  ],
+  "pilot": {
+    "id": "P01",
+    "status": "blocked-no-image-generation-tool",
+    "frames": [
+      "P01-A restroom initial queue/open door",
+      "P01-B same camera closed folding sign, attendant, queue gone",
+      "P01-C same camera auxiliary dishwashing, open doorway, dirty/clean trolleys"
+    ],
+    "requirements": "Generate A first, edit same image for B/C; lock structural pixels outside deliberate change masks; compare native 314x206 and nearest-neighbor 1256x824 with actual approved references. No programmatic drawn production art. Candidates remain unselected until owner approval."
+  },
+  "references": [
+    {
+      "key": "scenes:biology_park/conveniences_bureau",
+      "file": "assets/selected/art/scenes/biology_park/conveniences_bureau.png",
+      "sha256": "90e2e936ca828ff429da78d86c5e694b083d7ea5909d56ab26a107ef0a1c9676",
+      "size": [
+        314,
+        206
+      ],
+      "alpha": "opaque",
+      "source": {
+        "repo": "InterstellarHarvest/out-of-order",
+        "ref": "main",
+        "commit": "1e6d5d207ce74c43c2e8e8fb4bf24dd0d12fb78d",
+        "path": "art/scenes/biology_park/conveniences_bureau.png"
+      }
+    },
+    {
+      "key": "scenes:biology_park/control_tower",
+      "file": "assets/selected/art/scenes/biology_park/control_tower.png",
+      "sha256": "fde023d3741641aa0f376ad1ac65508de3aeef84a05a8be0defecb3f4603daca",
+      "size": [
+        314,
+        206
+      ],
+      "alpha": "opaque",
+      "source": {
+        "repo": "InterstellarHarvest/out-of-order",
+        "ref": "main",
+        "commit": "1e6d5d207ce74c43c2e8e8fb4bf24dd0d12fb78d",
+        "path": "art/scenes/biology_park/control_tower.png"
+      }
+    },
+    {
+      "key": "scenes:security_park/boathouse_restroom",
+      "file": "assets/selected/art/scenes/security_park/boathouse_restroom.png",
+      "sha256": "eea023b05a612a5ae6aac468fcc62f255190b70efe4831e1cfa55655d1af4f6e",
+      "size": [
+        314,
+        206
+      ],
+      "alpha": "opaque",
+      "source": {
+        "repo": "InterstellarHarvest/out-of-order",
+        "ref": "main",
+        "commit": "1e6d5d207ce74c43c2e8e8fb4bf24dd0d12fb78d",
+        "path": "art/scenes/security_park/boathouse_restroom.png"
+      }
+    },
+    {
+      "key": "scenes:security_park/service_depot",
+      "file": "assets/selected/art/scenes/security_park/service_depot.png",
+      "sha256": "9f4ea39de2d89fb71463fc8201bea9d0f69f4eb4cf34a7995c60bfdc937e5d37",
+      "size": [
+        314,
+        206
+      ],
+      "alpha": "opaque",
+      "source": {
+        "repo": "InterstellarHarvest/out-of-order",
+        "ref": "main",
+        "commit": "1e6d5d207ce74c43c2e8e8fb4bf24dd0d12fb78d",
+        "path": "art/scenes/security_park/service_depot.png"
+      }
+    },
+    {
+      "key": "scenes:grand_bellevue/public_corridor#states:redesign_20261201_base",
+      "file": "assets/selected/art/scenes/grand_bellevue/states/public_corridor_redesign_20261201_base.png",
+      "sha256": "b1b0d299fb1e82de6ba007e1747e07fac798b3058a665f0836dbcfe3a04a2ca9",
+      "size": [
+        314,
+        206
+      ],
+      "alpha": "opaque",
+      "source": {
+        "repo": "InterstellarHarvest/out-of-order",
+        "ref": "main",
+        "commit": "1e6d5d207ce74c43c2e8e8fb4bf24dd0d12fb78d",
+        "path": "art/scenes/grand_bellevue/states/public_corridor_redesign_20261201_base.png"
+      }
+    },
+    {
+      "key": "deathScreens:security_park/dont_whiz",
+      "file": "assets/selected/art/deaths/dont_whiz.png",
+      "sha256": "524c82ebe97e9400481c1243fd710aa9d2d05242ba14220953d97f15da10f60e",
+      "size": [
+        314,
+        206
+      ],
+      "alpha": "opaque",
+      "source": {
+        "repo": "InterstellarHarvest/out-of-order",
+        "ref": "main",
+        "commit": "1e6d5d207ce74c43c2e8e8fb4bf24dd0d12fb78d",
+        "path": "art/deaths/dont_whiz.png"
+      }
+    }
+  ],
+  "nodes": [
+    {
+      "id": "ch6_arrival",
+      "scene": "catering/exterior",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "arrival"
+    },
+    {
+      "id": "ch6_exterior",
+      "scene": "catering/exterior",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "arrival"
+    },
+    {
+      "id": "ch6_tray",
+      "scene": "catering/entrance",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "tray"
+    },
+    {
+      "id": "ch6_tray_choice",
+      "scene": "catering/entrance",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "tray"
+    },
+    {
+      "id": "ch6_tray_accepted",
+      "scene": "catering/cafeteria",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "tray"
+    },
+    {
+      "id": "ch6_tray_follow",
+      "scene": "catering/cafeteria",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "tray"
+    },
+    {
+      "id": "ch6_tray_returned",
+      "scene": "catering/entrance",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "tray"
+    },
+    {
+      "id": "ch6_supervisor",
+      "scene": "catering/cafeteria",
+      "mode": "dialogue",
+      "portrait": {
+        "speaker": "ch6_catering_supervisor",
+        "pose": "default"
+      },
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "supervisor"
+    },
+    {
+      "id": "ch6_supervisor_accepted",
+      "scene": "catering/cafeteria",
+      "mode": "dialogue",
+      "portrait": {
+        "speaker": "ch6_catering_supervisor",
+        "pose": "default"
+      },
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "supervisor"
+    },
+    {
+      "id": "ch6_supervisor_returned",
+      "scene": "catering/cafeteria",
+      "mode": "dialogue",
+      "portrait": {
+        "speaker": "ch6_catering_supervisor",
+        "pose": "default"
+      },
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "supervisor"
+    },
+    {
+      "id": "ch6_supervisor_decline",
+      "scene": "catering/cafeteria",
+      "mode": "dialogue",
+      "portrait": {
+        "speaker": "ch6_catering_supervisor",
+        "pose": "default"
+      },
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "supervisor"
+    },
+    {
+      "id": "ch6_supervisor_soup",
+      "scene": "catering/cafeteria",
+      "mode": "dialogue",
+      "portrait": {
+        "speaker": "ch6_catering_supervisor",
+        "pose": "default"
+      },
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "supervisor"
+    },
+    {
+      "id": "ch6_supervisor_handback",
+      "scene": "catering/cafeteria",
+      "mode": "dialogue",
+      "portrait": {
+        "speaker": "ch6_catering_supervisor",
+        "pose": "default"
+      },
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "supervisor"
+    },
+    {
+      "id": "ch6_supervisor_directions",
+      "scene": "catering/cafeteria",
+      "mode": "dialogue",
+      "portrait": {
+        "speaker": "ch6_catering_supervisor",
+        "pose": "default"
+      },
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "supervisor"
+    },
+    {
+      "id": "ch6_supervisor_final",
+      "scene": "catering/cafeteria",
+      "mode": "dialogue",
+      "portrait": {
+        "speaker": "ch6_catering_supervisor",
+        "pose": "default"
+      },
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "supervisor"
+    },
+    {
+      "id": "ch6_wc_passage",
+      "scene": "catering/restroom_passage",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "restroom"
+    },
+    {
+      "id": "ch6_wc_boundary",
+      "scene": "catering/restroom_passage",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "restroom"
+    },
+    {
+      "id": "ch6_delivery_boundary",
+      "scene": "catering/delivery_entrance",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "delivery"
+    },
+    {
+      "id": "ch6_beverage_boundary",
+      "scene": "catering/beverage_promenade",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "beverage"
+    },
+    {
+      "id": "ch6_wc_explain",
+      "scene": "catering/restroom_passage",
+      "mode": "dialogue",
+      "portrait": {
+        "speaker": "ch6_restroom_attendant",
+        "pose": "default"
+      },
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "restroom"
+    },
+    {
+      "id": "ch6_wc_when",
+      "scene": "catering/restroom_passage",
+      "mode": "dialogue",
+      "portrait": {
+        "speaker": "ch6_restroom_attendant",
+        "pose": "default"
+      },
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "restroom"
+    },
+    {
+      "id": "ch6_wc_compromise",
+      "scene": "catering/restroom_passage",
+      "mode": "dialogue",
+      "portrait": {
+        "speaker": "ch6_restroom_attendant",
+        "pose": "default"
+      },
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "restroom"
+    },
+    {
+      "id": "ch6_wc_yes",
+      "scene": "catering/restroom_passage",
+      "mode": "dialogue",
+      "portrait": {
+        "speaker": "ch6_restroom_attendant",
+        "pose": "default"
+      },
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "restroom"
+    },
+    {
+      "id": "ch6_wc_look",
+      "scene": "catering/restroom_passage",
+      "mode": "focus",
+      "portrait": null,
+      "focus": "catering/restroom_passage/doorway",
+      "fatal": null,
+      "terminal": false,
+      "incident": "restroom"
+    },
+    {
+      "id": "ch6_wc_other",
+      "scene": "catering/restroom_passage",
+      "mode": "dialogue",
+      "portrait": {
+        "speaker": "ch6_restroom_attendant",
+        "pose": "default"
+      },
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "restroom"
+    },
+    {
+      "id": "ch6_wc_follow_waiter",
+      "scene": "catering/restroom_passage",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "dish_return_lead"
+    },
+    {
+      "id": "ch6_wc_divert",
+      "scene": "catering/dish_return",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "dish_return_lead"
+    },
+    {
+      "id": "ch6_wc_return_tray",
+      "scene": "catering/dish_return",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "dish_return_lead"
+    },
+    {
+      "id": "ch6_wc_to_exhibit",
+      "scene": "catering/cafeteria",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "next_routes"
+    },
+    {
+      "id": "ch6_wc_departure",
+      "scene": "catering/cafeteria",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "next_routes"
+    },
+    {
+      "id": "ch6_wc_revisit",
+      "scene": "catering/restroom_passage",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "restroom"
+    },
+    {
+      "id": "ch6_refill_boundary",
+      "scene": "catering/refill_restaurant",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "refill_restaurant"
+    },
+    {
+      "id": "ch6_dish_return_boundary",
+      "scene": "catering/dish_return",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "scullery"
+    },
+    {
+      "id": "ch6_wc_rule",
+      "scene": "catering/restroom_passage",
+      "mode": "dialogue",
+      "portrait": {
+        "speaker": "ch6_restroom_attendant",
+        "pose": "default"
+      },
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "restroom"
+    },
+    {
+      "id": "ch6_wc_wash_elsewhere",
+      "scene": "catering/restroom_passage",
+      "mode": "dialogue",
+      "portrait": {
+        "speaker": "ch6_restroom_attendant",
+        "pose": "default"
+      },
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "restroom"
+    },
+    {
+      "id": "ch6_wc_wash_first",
+      "scene": "catering/restroom_passage",
+      "mode": "dialogue",
+      "portrait": {
+        "speaker": "ch6_restroom_attendant",
+        "pose": "default"
+      },
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "restroom"
+    },
+    {
+      "id": "ch6_wc_promise",
+      "scene": "catering/restroom_passage",
+      "mode": "dialogue",
+      "portrait": {
+        "speaker": "ch6_restroom_attendant",
+        "pose": "default"
+      },
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "restroom"
+    },
+    {
+      "id": "ch6_refill_diner",
+      "scene": "catering/refill_restaurant",
+      "mode": "dialogue",
+      "portrait": {
+        "speaker": "ch6_diner",
+        "pose": "default"
+      },
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "refill_restaurant"
+    },
+    {
+      "id": "ch6_refill_breakfast",
+      "scene": "catering/refill_restaurant",
+      "mode": "dialogue",
+      "portrait": {
+        "speaker": "ch6_diner",
+        "pose": "default"
+      },
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "refill_restaurant"
+    },
+    {
+      "id": "ch6_refill_mother",
+      "scene": "catering/refill_restaurant",
+      "mode": "dialogue",
+      "portrait": {
+        "speaker": "ch6_diner",
+        "pose": "default"
+      },
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "refill_restaurant"
+    },
+    {
+      "id": "ch6_refill_permission",
+      "scene": "catering/refill_restaurant",
+      "mode": "dialogue",
+      "portrait": {
+        "speaker": "ch6_diner",
+        "pose": "default"
+      },
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "refill_restaurant"
+    },
+    {
+      "id": "ch6_refill_bathroom",
+      "scene": "catering/refill_restaurant",
+      "mode": "dialogue",
+      "portrait": {
+        "speaker": "ch6_diner",
+        "pose": "default"
+      },
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "refill_restaurant"
+    },
+    {
+      "id": "ch6_refill_table",
+      "scene": "catering/refill_restaurant",
+      "mode": "focus",
+      "portrait": null,
+      "focus": "catering/refill_restaurant/table_mechanism",
+      "fatal": null,
+      "terminal": false,
+      "incident": "refill_restaurant"
+    },
+    {
+      "id": "ch6_refill_lift",
+      "scene": "catering/refill_restaurant",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "refill_restaurant"
+    },
+    {
+      "id": "ch6_refill_clear",
+      "scene": "catering/refill_restaurant",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "refill_restaurant"
+    },
+    {
+      "id": "ch6_refill_stapler",
+      "scene": "catering/refill_restaurant",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "refill_restaurant"
+    },
+    {
+      "id": "ch6_refill_solved",
+      "scene": "catering/refill_restaurant",
+      "mode": "dialogue",
+      "portrait": {
+        "speaker": "ch6_diner",
+        "pose": "default"
+      },
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "refill_restaurant"
+    },
+    {
+      "id": "ch6_refill_passage",
+      "scene": "catering/refill_restaurant",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "refill_restaurant"
+    },
+    {
+      "id": "ch6_banquet_boundary",
+      "scene": "catering/banquet_hall",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "banquet"
+    },
+    {
+      "id": "ch6_beverage_rep",
+      "scene": "catering/beverage_promenade",
+      "mode": "dialogue",
+      "portrait": {
+        "speaker": "ch6_beverage_representative",
+        "pose": "default"
+      },
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "beverage"
+    },
+    {
+      "id": "ch6_beverage_refuse",
+      "scene": "catering/beverage_promenade",
+      "mode": "dialogue",
+      "portrait": {
+        "speaker": "ch6_beverage_representative",
+        "pose": "default"
+      },
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "beverage"
+    },
+    {
+      "id": "ch6_beverage_directions",
+      "scene": "catering/beverage_promenade",
+      "mode": "dialogue",
+      "portrait": {
+        "speaker": "ch6_beverage_representative",
+        "pose": "default"
+      },
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "beverage"
+    },
+    {
+      "id": "ch6_beverage_sample",
+      "scene": "catering/beverage_promenade",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "beverage"
+    },
+    {
+      "id": "ch6_beverage_return_sample",
+      "scene": "catering/beverage_promenade",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "beverage"
+    },
+    {
+      "id": "ch6_beverage_counter_sample",
+      "scene": "catering/beverage_promenade",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "beverage"
+    },
+    {
+      "id": "ch6_beverage_sip",
+      "scene": "catering/beverage_promenade",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "beverage"
+    },
+    {
+      "id": "ch6_beverage_machine",
+      "scene": "catering/beverage_promenade",
+      "mode": "focus",
+      "portrait": null,
+      "focus": "catering/beverage_promenade/dispenser",
+      "fatal": null,
+      "terminal": false,
+      "incident": "beverage"
+    },
+    {
+      "id": "ch6_beverage_family",
+      "scene": "catering/beverage_promenade",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "beverage"
+    },
+    {
+      "id": "ch6_beverage_demo",
+      "scene": "catering/beverage_promenade",
+      "mode": "dialogue",
+      "portrait": {
+        "speaker": "ch6_beverage_representative",
+        "pose": "default"
+      },
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "beverage"
+    },
+    {
+      "id": "ch6_beverage_demo_answer",
+      "scene": "catering/beverage_promenade",
+      "mode": "dialogue",
+      "portrait": {
+        "speaker": "ch6_beverage_representative",
+        "pose": "default"
+      },
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "beverage"
+    },
+    {
+      "id": "ch6_beverage_redirect",
+      "scene": "catering/beverage_promenade",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "beverage"
+    },
+    {
+      "id": "ch6_beverage_sign",
+      "scene": "catering/beverage_promenade",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "beverage"
+    },
+    {
+      "id": "ch6_beverage_return",
+      "scene": "catering/beverage_promenade",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "beverage"
+    },
+    {
+      "id": "ch6_food_expo_boundary",
+      "scene": "catering/food_expo",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "food_expo"
+    },
+    {
+      "id": "ch6_tray_intercept",
+      "scene": "catering/cafeteria",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "tray"
+    },
+    {
+      "id": "ch6_tray_race",
+      "scene": "catering/cafeteria",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "tray"
+    },
+    {
+      "id": "ch6_tray_race_win",
+      "scene": "catering/cafeteria",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "tray"
+    },
+    {
+      "id": "ch6_tray_race_fail",
+      "scene": "catering/cafeteria",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "tray"
+    },
+    {
+      "id": "ch6_tray_race_supervisor",
+      "scene": "catering/cafeteria",
+      "mode": "dialogue",
+      "portrait": {
+        "speaker": "ch6_catering_supervisor",
+        "pose": "default"
+      },
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "tray"
+    },
+    {
+      "id": "ch6_wc_cloth",
+      "scene": "catering/restroom_passage",
+      "mode": "dialogue",
+      "portrait": {
+        "speaker": "ch6_restroom_attendant",
+        "pose": "default"
+      },
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "restroom"
+    },
+    {
+      "id": "ch6_wc_badge",
+      "scene": "catering/restroom_passage",
+      "mode": "dialogue",
+      "portrait": {
+        "speaker": "ch6_restroom_attendant",
+        "pose": "default"
+      },
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "restroom"
+    },
+    {
+      "id": "ch6_wc_key",
+      "scene": "catering/restroom_passage",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "restroom"
+    },
+    {
+      "id": "ch6_potato_win",
+      "scene": "catering/refill_restaurant",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "refill_restaurant"
+    },
+    {
+      "id": "ch6_potato_fail",
+      "scene": "catering/refill_restaurant",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "refill_restaurant"
+    },
+    {
+      "id": "ch6_potato_spoon_win",
+      "scene": "catering/refill_restaurant",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "refill_restaurant"
+    },
+    {
+      "id": "ch6_potato_spoon_fail",
+      "scene": "catering/refill_restaurant",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "refill_restaurant"
+    },
+    {
+      "id": "ch6_beverage_plant",
+      "scene": "catering/beverage_promenade",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "beverage"
+    },
+    {
+      "id": "ch6_beverage_institutional",
+      "scene": "catering/beverage_promenade",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "beverage"
+    },
+    {
+      "id": "ch6_beverage_institutional_cup",
+      "scene": "catering/beverage_promenade",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "beverage"
+    },
+    {
+      "id": "ch6_beverage_institutional_safe",
+      "scene": "catering/beverage_promenade",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "beverage"
+    },
+    {
+      "id": "ch6_beverage_institutional_win",
+      "scene": "catering/beverage_promenade",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "beverage"
+    },
+    {
+      "id": "ch6_beverage_institutional_fatal",
+      "scene": "catering/beverage_promenade",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": "catering/bottomless_refills",
+      "terminal": true,
+      "incident": "beverage"
+    },
+    {
+      "id": "ch6_food_analyser",
+      "scene": "catering/food_expo",
+      "mode": "focus",
+      "portrait": null,
+      "focus": "catering/food_expo/nutritional_analyser",
+      "fatal": null,
+      "terminal": false,
+      "incident": "food_expo"
+    },
+    {
+      "id": "ch6_food_analyser_sample",
+      "scene": "catering/food_expo",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "food_expo"
+    },
+    {
+      "id": "ch6_food_analyser_ball",
+      "scene": "catering/food_expo",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "food_expo"
+    },
+    {
+      "id": "ch6_food_analyser_bits",
+      "scene": "catering/food_expo",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "food_expo"
+    },
+    {
+      "id": "ch6_food_dinner",
+      "scene": "catering/food_expo",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "food_expo"
+    },
+    {
+      "id": "ch6_food_presenter",
+      "scene": "catering/food_expo",
+      "mode": "dialogue",
+      "portrait": {
+        "speaker": "ch6_food_presenter",
+        "pose": "default"
+      },
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "food_expo"
+    },
+    {
+      "id": "ch6_food_vegetation",
+      "scene": "catering/food_expo",
+      "mode": "dialogue",
+      "portrait": {
+        "speaker": "ch6_food_presenter",
+        "pose": "default"
+      },
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "food_expo"
+    },
+    {
+      "id": "ch6_food_seeds",
+      "scene": "catering/food_expo",
+      "mode": "dialogue",
+      "portrait": {
+        "speaker": "ch6_food_presenter",
+        "pose": "default"
+      },
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "food_expo"
+    },
+    {
+      "id": "ch6_food_dinner_focus",
+      "scene": "catering/food_expo",
+      "mode": "focus",
+      "portrait": null,
+      "focus": "catering/food_expo/six_second_dinner",
+      "fatal": null,
+      "terminal": false,
+      "incident": "food_expo"
+    },
+    {
+      "id": "ch6_food_dinner_watch",
+      "scene": "catering/food_expo",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "food_expo"
+    },
+    {
+      "id": "ch6_food_dinner_challenge",
+      "scene": "catering/food_expo",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "food_expo"
+    },
+    {
+      "id": "ch6_food_dinner_commit",
+      "scene": "catering/food_expo",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "food_expo"
+    },
+    {
+      "id": "ch6_food_dinner_win",
+      "scene": "catering/food_expo",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "food_expo"
+    },
+    {
+      "id": "ch6_food_dinner_foam",
+      "scene": "catering/food_expo",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "food_expo"
+    },
+    {
+      "id": "ch6_food_dinner_fatal",
+      "scene": "catering/food_expo",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": "catering/serves_one",
+      "terminal": true,
+      "incident": "food_expo"
+    },
+    {
+      "id": "ch6_food_digestive_display",
+      "scene": "catering/food_expo",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "food_expo"
+    },
+    {
+      "id": "ch6_demo_boundary",
+      "scene": "catering/digestive_demonstration",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "digestive_demo"
+    },
+    {
+      "id": "ch6_digestive_presenter",
+      "scene": "catering/digestive_demonstration",
+      "mode": "dialogue",
+      "portrait": {
+        "speaker": "ch6_digestive_demonstrator",
+        "pose": "default"
+      },
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "digestive_demo"
+    },
+    {
+      "id": "ch6_digestive_toilet",
+      "scene": "catering/digestive_demonstration",
+      "mode": "focus",
+      "portrait": null,
+      "focus": "catering/digestive_demonstration/cutaway_toilet",
+      "fatal": null,
+      "terminal": false,
+      "incident": "digestive_demo"
+    },
+    {
+      "id": "ch6_digestive_watch",
+      "scene": "catering/digestive_demonstration",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "digestive_demo"
+    },
+    {
+      "id": "ch6_digestive_directions",
+      "scene": "catering/digestive_demonstration",
+      "mode": "dialogue",
+      "portrait": {
+        "speaker": "ch6_digestive_demonstrator",
+        "pose": "default"
+      },
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "digestive_demo"
+    },
+    {
+      "id": "ch6_cooking_demo",
+      "scene": "catering/public_cooking_exhibition",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "cooking_demo"
+    },
+    {
+      "id": "ch6_pudding_focus",
+      "scene": "catering/public_cooking_exhibition",
+      "mode": "focus",
+      "portrait": null,
+      "focus": "catering/public_cooking_exhibition/pudding_mould",
+      "fatal": null,
+      "terminal": false,
+      "incident": "cooking_demo"
+    },
+    {
+      "id": "ch6_pudding_rescue",
+      "scene": "catering/public_cooking_exhibition",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "cooking_demo"
+    },
+    {
+      "id": "ch6_pudding_success",
+      "scene": "catering/public_cooking_exhibition",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "cooking_demo"
+    },
+    {
+      "id": "ch6_pudding_boathook",
+      "scene": "catering/public_cooking_exhibition",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "cooking_demo"
+    },
+    {
+      "id": "ch6_pudding_safe",
+      "scene": "catering/public_cooking_exhibition",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "cooking_demo"
+    },
+    {
+      "id": "ch6_pudding_fatal",
+      "scene": "catering/public_cooking_exhibition",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": "catering/just_desserts",
+      "terminal": true,
+      "incident": "cooking_demo"
+    },
+    {
+      "id": "ch6_backstage_passage",
+      "scene": "catering/backstage_passage",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "backstage"
+    },
+    {
+      "id": "ch6_backstage_staff_pass",
+      "scene": "catering/backstage_passage",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "backstage"
+    },
+    {
+      "id": "ch6_backstage_examiner",
+      "scene": "catering/backstage_passage",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "backstage"
+    },
+    {
+      "id": "ch6_digestive_toilet_attempt",
+      "scene": "catering/digestive_demonstration",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "digestive_demo"
+    },
+    {
+      "id": "ch6_digestive_toilet_fatal",
+      "scene": "catering/digestive_demonstration",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": "catering/seat_of_learning",
+      "terminal": true,
+      "incident": "digestive_demo"
+    },
+    {
+      "id": "ch6_delivery_intake",
+      "scene": "catering/delivery_entrance",
+      "mode": "focus",
+      "portrait": null,
+      "focus": "catering/delivery_entrance/crockery_intake",
+      "fatal": null,
+      "terminal": false,
+      "incident": "delivery"
+    },
+    {
+      "id": "ch6_delivery_staff",
+      "scene": "catering/delivery_entrance",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "delivery"
+    },
+    {
+      "id": "ch6_scullery_washer",
+      "scene": "catering/industrial_scullery",
+      "mode": "focus",
+      "portrait": null,
+      "focus": "catering/industrial_scullery/washer",
+      "fatal": null,
+      "terminal": false,
+      "incident": "scullery"
+    },
+    {
+      "id": "ch6_scullery_tray",
+      "scene": "catering/industrial_scullery",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "scullery"
+    },
+    {
+      "id": "ch6_scullery_tray_success",
+      "scene": "catering/industrial_scullery",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "scullery"
+    },
+    {
+      "id": "ch6_scullery_tray_fatal",
+      "scene": "catering/industrial_scullery",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": "catering/not_dishwasher_safe",
+      "terminal": true,
+      "incident": "scullery"
+    },
+    {
+      "id": "ch6_scullery_walkway",
+      "scene": "catering/industrial_scullery",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "scullery"
+    },
+    {
+      "id": "ch6_pressure_cabinet",
+      "scene": "catering/industrial_scullery",
+      "mode": "focus",
+      "portrait": null,
+      "focus": "catering/industrial_scullery/pressure_cabinet",
+      "fatal": null,
+      "terminal": false,
+      "incident": "scullery"
+    },
+    {
+      "id": "ch6_pressure_handle_step",
+      "scene": "catering/industrial_scullery",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "scullery"
+    },
+    {
+      "id": "ch6_pressure_handle_hook",
+      "scene": "catering/industrial_scullery",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "scullery"
+    },
+    {
+      "id": "ch6_pressure_leave",
+      "scene": "catering/industrial_scullery",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "scullery"
+    },
+    {
+      "id": "ch6_pressure_restore",
+      "scene": "catering/industrial_scullery",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "scullery"
+    },
+    {
+      "id": "ch6_wc_repaired",
+      "scene": "catering/restroom_passage",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "restroom_restored"
+    },
+    {
+      "id": "ch6_wc_aux_argument",
+      "scene": "catering/restroom_passage",
+      "mode": "dialogue",
+      "portrait": {
+        "speaker": "ch6_restroom_attendant",
+        "pose": "default"
+      },
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "restroom_restored"
+    },
+    {
+      "id": "ch6_dispatch_boundary",
+      "scene": "catering/distribution_hall",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "distribution"
+    },
+    {
+      "id": "ch6_banquet_reception",
+      "scene": "catering/banquet_hall",
+      "mode": "focus",
+      "portrait": null,
+      "focus": "catering/banquet_hall/reception_machine",
+      "fatal": null,
+      "terminal": false,
+      "incident": "banquet"
+    },
+    {
+      "id": "ch6_banquet_one",
+      "scene": "catering/banquet_hall",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "banquet"
+    },
+    {
+      "id": "ch6_banquet_two",
+      "scene": "catering/banquet_hall",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "banquet"
+    },
+    {
+      "id": "ch6_banquet_four",
+      "scene": "catering/banquet_hall",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "banquet"
+    },
+    {
+      "id": "ch6_banquet_photo",
+      "scene": "catering/banquet_hall",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "banquet"
+    },
+    {
+      "id": "ch6_banquet_ring",
+      "scene": "catering/banquet_hall",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "banquet"
+    },
+    {
+      "id": "ch6_banquet_table",
+      "scene": "catering/banquet_hall",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "banquet"
+    },
+    {
+      "id": "ch6_banquet_cloth_setup",
+      "scene": "catering/banquet_hall",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "banquet"
+    },
+    {
+      "id": "ch6_banquet_cloth_success",
+      "scene": "catering/banquet_hall",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "banquet"
+    },
+    {
+      "id": "ch6_banquet_cloth_failure",
+      "scene": "catering/banquet_hall",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "banquet"
+    },
+    {
+      "id": "ch6_banquet_cross_setup",
+      "scene": "catering/banquet_hall",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "banquet"
+    },
+    {
+      "id": "ch6_banquet_cross_success",
+      "scene": "catering/banquet_hall",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "banquet"
+    },
+    {
+      "id": "ch6_banquet_cross_fatal",
+      "scene": "catering/banquet_hall",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": "catering/table_for_one",
+      "terminal": true,
+      "incident": "banquet"
+    },
+    {
+      "id": "ch6_banquet_perimeter",
+      "scene": "catering/banquet_hall",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "banquet"
+    },
+    {
+      "id": "ch6_public_exit_boundary",
+      "scene": "catering/public_exit",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "departures"
+    },
+    {
+      "id": "ch6_dispatch_machine",
+      "scene": "catering/distribution_hall",
+      "mode": "focus",
+      "portrait": null,
+      "focus": "catering/distribution_hall/delivery_machine",
+      "fatal": null,
+      "terminal": false,
+      "incident": "distribution"
+    },
+    {
+      "id": "ch6_dispatch_address",
+      "scene": "catering/distribution_hall",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "distribution"
+    },
+    {
+      "id": "ch6_dispatch_label_release",
+      "scene": "catering/distribution_hall",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "distribution"
+    },
+    {
+      "id": "ch6_dispatch_label_spoon",
+      "scene": "catering/distribution_hall",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "distribution"
+    },
+    {
+      "id": "ch6_dispatch_label",
+      "scene": "catering/distribution_hall",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "distribution"
+    },
+    {
+      "id": "ch6_dispatch_self_label",
+      "scene": "catering/distribution_hall",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "distribution"
+    },
+    {
+      "id": "ch6_dispatch_self_commit",
+      "scene": "catering/distribution_hall",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "distribution"
+    },
+    {
+      "id": "ch6_dispatch_self_retreat",
+      "scene": "catering/distribution_hall",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "distribution"
+    },
+    {
+      "id": "ch6_dispatch_self_success",
+      "scene": "catering/distribution_hall",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "distribution"
+    },
+    {
+      "id": "ch6_dispatch_self_cloth",
+      "scene": "catering/distribution_hall",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "distribution"
+    },
+    {
+      "id": "ch6_dispatch_self_fatal",
+      "scene": "catering/distribution_hall",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": "catering/may_contain_traces_of_visitor",
+      "terminal": true,
+      "incident": "distribution"
+    },
+    {
+      "id": "ch6_dispatch_packaging",
+      "scene": "catering/distribution_hall",
+      "mode": "focus",
+      "portrait": null,
+      "focus": "catering/distribution_hall/packing_counter",
+      "fatal": null,
+      "terminal": false,
+      "incident": "distribution"
+    },
+    {
+      "id": "ch6_dispatch_unwrapped",
+      "scene": "catering/distribution_hall",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "distribution"
+    },
+    {
+      "id": "ch6_dispatch_unwrapped_success",
+      "scene": "catering/distribution_hall",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "distribution"
+    },
+    {
+      "id": "ch6_dispatch_unwrapped_failure",
+      "scene": "catering/distribution_hall",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "distribution"
+    },
+    {
+      "id": "ch6_dispatch_unwrapped_hook",
+      "scene": "catering/distribution_hall",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "distribution"
+    },
+    {
+      "id": "ch6_dispatch_loading",
+      "scene": "catering/dispatch_yard",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "loading_yard"
+    },
+    {
+      "id": "ch6_dispatch_staff",
+      "scene": "catering/dispatch_yard",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "loading_yard"
+    },
+    {
+      "id": "ch6_dispatch_exit_boundary",
+      "scene": "catering/dispatch_yard",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "departures"
+    },
+    {
+      "id": "ch6_service_exit_boundary",
+      "scene": "catering/service_exit",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "departures"
+    },
+    {
+      "id": "ch6_exit_public_walkway",
+      "scene": "catering/public_exit",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": true,
+      "incident": "departures"
+    },
+    {
+      "id": "ch6_exhibition_exit_approach",
+      "scene": "catering/backstage_passage",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "departures"
+    },
+    {
+      "id": "ch6_exit_exhibition_side",
+      "scene": "catering/backstage_passage",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": true,
+      "incident": "departures"
+    },
+    {
+      "id": "ch6_exit_staff_passage",
+      "scene": "catering/service_exit",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": true,
+      "incident": "departures"
+    },
+    {
+      "id": "ch6_exit_dispatch_road",
+      "scene": "catering/dispatch_yard",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": true,
+      "incident": "departures"
+    }
+  ],
+  "counts": {
+    "nodes": 170,
+    "sceneFamilies": 18,
+    "variantDemands": 33,
+    "portraits": 6,
+    "focuses": 13,
+    "fatalities": 7,
+    "unassignedIncidents": 0
+  }
+}
