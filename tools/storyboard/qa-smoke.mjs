@@ -179,7 +179,7 @@ assert.equal(layoutSource.schema,'cyoa-storyboard-layout-v1');
 // The header lists exactly the manifest's chapters, in order; every chapter's art resolves through
 // the ONE shared artwork catalog (no per-chapter art catalogs).
 assert.deepEqual(manifest.chapters.map(c=>[c.id,c.title,c.status]),[
-  ['prologue-00','Prologue — The Last Good Day','draft'],['chapter-01','Chapter 1 — House of Tomorrow','draft'],['chapter-02','Chapter 2 — Biology Park','draft'],['chapter-03',"Chapter 3 — The People's Pavilion",'draft'],['chapter-04','Chapter 4 — Something Old, Something Sold','draft'],['chapter-05','Chapter 5 — For Your Protection','draft']],'manifest chapters and order: Chapter 3 and Chapter 4 activated (gameplay integration, game issue #27); Chapter 5 review candidate appended (PR #48, notForGameplay)');
+  ['prologue-00','Prologue — The Last Good Day','draft'],['chapter-01','Chapter 1 — House of Tomorrow','draft'],['chapter-02','Chapter 2 — Biology Park','draft'],['chapter-03',"Chapter 3 — The People's Pavilion",'draft'],['chapter-04','Chapter 4 — Something Old, Something Sold','draft'],['chapter-05','Chapter 5 — For Your Protection','draft'],['chapter-06','Chapter 6 — At Your Service','draft']],'manifest chapters and order: Chapter 3 and Chapter 4 activated (gameplay integration, game issue #27); Chapter 5 review candidate appended (PR #48, notForGameplay)');
 // Chapter 3 gameplay integration: the manifest activates exactly the locked approved reboot. Blob 857ffdf until 2026-11-26;
 // d0591d6 adds only Nate's approved Temporary Staff Pass grant at unauthorized_presenter (docs/153). 36a72dc (game issue #27) replaces
 // only the seven endings' BEGIN AGAIN cards with the CONTINUE hand-off into Chapter 4 that records ch3_exit_route.
@@ -194,6 +194,7 @@ const legacyCh3Raw=fs.readFileSync(path.join(root,'story/chapters/chapter-03.dra
 assert.ok(legacyCh3Raw.equals(archivedChapter3),'legacy Chapter 3 draft file retained byte-for-byte');
 const legacyCh3=JSON.parse(legacyCh3Raw.toString('utf8'));
 const fatalIds={
+  'chapter-06':["ch6_beverage_institutional_fatal","ch6_food_dinner_fatal","ch6_pudding_fatal","ch6_digestive_toilet_fatal","ch6_scullery_tray_fatal","ch6_banquet_cross_fatal","ch6_dispatch_self_fatal"],
   'chapter-01':['exit_chair_fatal'],
   'chapter-02':['fatal_sorter','fatal_hopper','fatal_transformation','fatal_planting','fatal_roots'],
   'chapter-03':[],
@@ -242,7 +243,11 @@ for(const ch of chapters){
     if(n.deathPopup?.artRef)assert.ok(artwork.deathScreens[n.deathPopup.artRef],'fatal popup art '+n.deathPopup.artRef);
   }
 }
-assert.deepEqual(Object.keys(layoutSource.chapters),['prologue-00','chapter-01','chapter-02','chapter-03','chapter-04','chapter-05'],'layout includes Chapter 4 and the Chapter 5 review candidate');
+assert.deepEqual(Object.keys(layoutSource.chapters),['prologue-00','chapter-01','chapter-02','chapter-03','chapter-04','chapter-05','chapter-06'],'layout includes the Chapter 6 review draft');
+assert.equal(chapters[6].development.notForGameplay,true,'Chapter 6 is storyboard-only');
+assert.deepEqual(layoutSource.chapters['chapter-06'].timeline.incidents.flatMap(g=>g.nodes).slice().sort(),Object.keys(chapters[6].nodes).sort(),'Chapter 6 timeline covers every node once');
+assert.deepEqual(Object.entries(chapters[6].nodes).filter(([id,n])=>n.end&&!n.deathPopup).map(([id,n])=>n.effects.set.ch6_exit_route).sort(),['dispatch_road','exhibition_side','public_walkway','staff_passage'],'Chapter 6 four survivor exit routes');
+assert.ok(Object.values(chapters[6].nodes).every(n=>!/WORK IN PROGRESS|REVIEW BOUNDARY ONLY/.test(JSON.stringify(n))),'Chapter 6 complete draft has no review boundaries');
 assert.equal(chapters[5].development.notForGameplay,false,'Chapter 5 is consumed by the gameplay integration (docs/155; Chapter 4 precedent docs/154)');
 assert.deepEqual(layoutSource.chapters['chapter-05'].timeline.incidents.flatMap(g=>g.nodes).slice().sort(),Object.keys(chapters[5].nodes).sort(),'Chapter 5 timeline covers every node once');
 assert.equal(Object.keys(chapters[4].nodes).length,120,'Chapter 4 owner-approved narrative has 120 nodes');
@@ -434,7 +439,7 @@ document.getElementById('exportLayout').onclick();
 
 // ---- Chapters: header, independent graphs/inspectors, independent layouts and selections ----------
 const select=document.getElementById('chapterSelect');
-assert.deepEqual(select.children.map(o=>[o.value,o.textContent]),[['0','Prologue — The Last Good Day'],['1','Chapter 1 — House of Tomorrow'],['2','Chapter 2 — Biology Park'],['3',"Chapter 3 — The People's Pavilion"],['4','Chapter 4 — Something Old, Something Sold'],['5','Chapter 5 — For Your Protection']],'header dropdown lists all six manifest chapters in order (Chapter 5 review candidate appended)');
+assert.deepEqual(select.children.map(o=>[o.value,o.textContent]),[['0','Prologue — The Last Good Day'],['1','Chapter 1 — House of Tomorrow'],['2','Chapter 2 — Biology Park'],['3',"Chapter 3 — The People's Pavilion"],['4','Chapter 4 — Something Old, Something Sold'],['5','Chapter 5 — For Your Protection'],['6','Chapter 6 — At Your Service']],'header dropdown lists all seven manifest chapters in order');
 const switchTo=async index=>{select.listeners.change({target:{value:String(index)}});await new Promise(resolve=>setTimeout(resolve,20));};
 const nodeIds=()=>document.getElementById('nodes').children.map(n=>n.children[0]?.textContent);
 const dragNode=(id,dx,dy,pointerId)=>{
@@ -533,7 +538,7 @@ document.getElementById('exportLayout').onclick();
 assert.equal(downloads.length,1,'one layout file exported');
 const exported=JSON.parse(await downloads[0].text());
 assert.equal(exported.schema,'cyoa-storyboard-layout-v1','exported schema unchanged');
-assert.deepEqual(Object.keys(exported.chapters).sort(),['chapter-01','chapter-02','chapter-03','chapter-04','chapter-05','prologue-00'],'export holds all six chapters');
+assert.deepEqual(Object.keys(exported.chapters).sort(),['chapter-01','chapter-02','chapter-03','chapter-04','chapter-05','chapter-06','prologue-00'],'export holds all seven chapters');
 assert.deepEqual(exported.chapters['chapter-02'].positions.park_junction,ch2,'export holds Chapter 2');
 assert.deepEqual(exported.chapters['prologue-00'].positions.drone_intercepts,proA,'export holds Prologue A');
 assert.deepEqual(exported.chapters['prologue-00'].positions.reception_hallway,proB,'export holds Prologue B');

@@ -474,7 +474,7 @@ summary.preservedRecords = same + '/' + preserved.files.length;
 // ---------------------------------------------------------------------------------------------
 // 6. Registration
 ok(entry && entry.file === 'chapters/chapter-05.draft.json', 'Chapter 5 is in the manifest (review branch)');
-ok(manifest.chapters.map((c) => c.id).join() === 'prologue-00,chapter-01,chapter-02,chapter-03,chapter-04,chapter-05', 'manifest order keeps Chapters 0-4 and appends Chapter 5');
+ok(manifest.chapters.slice(0, 6).map((c) => c.id).join() === 'prologue-00,chapter-01,chapter-02,chapter-03,chapter-04,chapter-05', 'manifest order preserves Chapters 0-5 before later chapters');
 const layout = J('story/storyboard-layout.json');
 const tl = layout.chapters['chapter-05'] && layout.chapters['chapter-05'].timeline;
 if (ok(tl, 'Chapter 5 timeline layout exists')) {

@@ -1,0 +1,9 @@
+# Chapter 6 — Batch 03: All You Can Eat
+
+The diner is not physically restrained. He is too polite to leave food on his plate. A weight-sensitive serving arm replenishes his meal while he is seated. Once he leaves, service stops. Three optional resolution methods: persuade him that he is excused; press the existing CLEAR TABLE button; temporarily use the held red_stapler as a weight while he finishes. The stapler is recovered, no item effect or reward. Lifting the plate is an optional once-only failed experiment: a potato lands in the recess. No roll or fatality; risk is not forced into this conversational set piece.
+
+New flags: ch6_diner_breakfast_asked, ch6_diner_mother_asked, ch6_diner_bathroom_asked (once-only topics); ch6_refill_plate_lifted (one experiment); ch6_diner_helped and ch6_diner_solution (excused / cleared / stapler); ch6_diner_departure_advice (later recognition). All methods preserve inventory. Revisit recognizes empty chair; never repeats the solved encounter. Unhelped player can bypass directly to the banquet passage or exhibition. No new staff restroom/private dining/commercial kitchen. The existing handwashing fault remains unchanged.
+
+Art demands, not artwork selection: restaurant background with seated diner, one empty-table state after departure, diner dialogue portrait, Focus A table with weight indicator and CLEAR TABLE button, optional serving-arm states if narrative requires. Reuse backgrounds; no additional inventory art.
+
+Validation at authoring: all 49 chapter nodes graph-reachable; unique choice IDs per node; exact timeline partition; 448 reachable batch states explored with and without stapler, all three resolution flags reached; no enabled return to completed encounter in those states. Full schema/browser/gameplay QA not run. Temporary review boundaries remain. Chapter 6 remains notForGameplay.

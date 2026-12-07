@@ -31,6 +31,8 @@ jobs:
         run: node tools/storyboard/qa-ch5-chapter.mjs
       - name: Chapter 5 unreachable-content removal (reconstructs the pre-removal chapter byte for byte; proves each removed card and run unreachable; nothing else changed; docs/155)
         run: node tools/storyboard/qa-ch5-unreachable-removal.mjs
+      - name: Chapter 6 directed narrative witness audit (review-only)
+        run: node tools/storyboard/qa-ch6-narrative.mjs
       - name: Sync tool self-test (register-art refusals, status never lowered, regression detection)
         run: node tools/sync/qa-sync.mjs
       - name: Pages Batch D staging guard (23 approved-source references; only the recorded Paper Emergency v03 -> v04 replacement, with its preserved v03 copy)
