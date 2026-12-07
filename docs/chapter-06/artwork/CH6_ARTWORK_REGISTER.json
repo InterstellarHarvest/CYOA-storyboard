@@ -123,9 +123,8 @@
           "id": "closed",
           "trigger": "ch6_wc_boundary; ch6_wc_explain; ch6_wc_revisit",
           "brief": "Folding CLOSED sign, attendant, no queue; door locked when ch6_wc_door_locked.",
-          "status": "generated",
-          "selected": null,
-          "candidate": {
+          "status": "approved",
+          "selected": {
             "candidate": "P01-B v03",
             "nativeLibraryFileId": "libfile_af35fdc461e081918cdb1fe7549817f0",
             "nativeFilename": "CH6_P01B_v03_314x206.png",
@@ -136,15 +135,29 @@
             "nativeSHA256": "1d1d748bf4c3abac2e866cb7decbcee3e3ba73ed532cef1a6ef08818a48f7f75",
             "colors": 85,
             "repositoryPNG": null,
-            "review": "Unselected; doorframe alignment and fixed background continuity need checking against A."
+            "review": "Unselected; doorframe alignment and fixed background continuity need checking against A.",
+            "approval": "Owner accepted prior A/B review on 2026-12-07 (good so far, contonue)."
           }
         },
         {
           "id": "auxiliary",
           "trigger": "ch6_handwasher_restored",
           "brief": "Same corridor, door open, operational washer, dirty/clean dish trolleys, auxiliary sign; overrides locked/queue; must support repair-first route.",
-          "status": "not-started",
-          "selected": null
+          "status": "generated",
+          "selected": null,
+          "candidate": {
+            "candidate": "P01-C v03",
+            "nativeFilename": "CH6_P01C_v03_314x206.png",
+            "nativeSize": [
+              314,
+              206
+            ],
+            "nativeSHA256": "107bfe034c6d552f828704390e68388239643a1cdbcf255d414805111b8ec719",
+            "colors": 159,
+            "nativeLibraryFileId": "libfile_f51651b201188191aa3eb029d062b9ae",
+            "repositoryPNG": null,
+            "review": "Unselected. Actual generated artwork with selected fixed background regions copied from A; source-derived native processing. Combined palette larger than A/B; sign lettering soft at native size."
+          }
         }
       ]
     },
@@ -1153,7 +1166,7 @@
       "P01-C same camera auxiliary dishwashing, open doorway, dirty/clean trolleys"
     ],
     "requirements": "Generate A first, edit same image for B/C; lock structural pixels outside deliberate change masks; compare native 314x206 and nearest-neighbor 1256x824 with actual approved references. No programmatic drawn production art. Candidates remain unselected until owner approval.",
-    "reviewCheckpoint": "2026-12-07: P01-A composition and NPC color treatment approved; preserve native derivative and original source in Library. P01-B generated, unselected. P01-C requires standalone regeneration; reject generated multi-panel sheets, invented items, wrong queue, incorrect plumbing and fabricated fatalities. Exact PNG upload to GitHub still pending (connector accepts inline binary only, local Git access unavailable). No canonical bindings or narrative changes."
+    "reviewCheckpoint": "P01 A/B approved; C v03 generated and awaiting review. All three native PNGs and exact 4x sheets preserved in Library ZIP libfile_38a435e289908191a3e5846d38ed7ed7. Actual PNG GitHub upload remains pending. Two attempted cafeteria generations returned off-scope sheets and were rejected. Next batch is cafeteria exterior/entrance and tray-service machinery, not invented service rooms. Context exact usage unavailable; no canonical integration or narrative edits."
   },
   "references": [
     {
