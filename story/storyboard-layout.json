@@ -1175,13 +1175,6 @@
             ]
           },
           {
-            "id": "dispatch_lead",
-            "title": "Distribution yard · next review boundary",
-            "nodes": [
-              "ch6_dispatch_boundary"
-            ]
-          },
-          {
             "id": "banquet",
             "title": "Banquet hall · empty places and automatic table service",
             "nodes": [
@@ -1207,6 +1200,39 @@
             "title": "Public exit · final review boundary",
             "nodes": [
               "ch6_public_exit_boundary"
+            ]
+          },
+          {
+            "id": "distribution",
+            "title": "Take away · delivery labelling and packaging",
+            "nodes": [
+              "ch6_dispatch_boundary",
+              "ch6_dispatch_machine",
+              "ch6_dispatch_address",
+              "ch6_dispatch_label_release",
+              "ch6_dispatch_label_spoon",
+              "ch6_dispatch_label",
+              "ch6_dispatch_self_label",
+              "ch6_dispatch_self_commit",
+              "ch6_dispatch_self_retreat",
+              "ch6_dispatch_self_success",
+              "ch6_dispatch_self_cloth",
+              "ch6_dispatch_self_fatal",
+              "ch6_dispatch_packaging",
+              "ch6_dispatch_unwrapped",
+              "ch6_dispatch_unwrapped_success",
+              "ch6_dispatch_unwrapped_failure",
+              "ch6_dispatch_unwrapped_hook"
+            ]
+          },
+          {
+            "id": "loading_yard",
+            "title": "Distribution yard · pedestrian and personnel gates",
+            "nodes": [
+              "ch6_dispatch_loading",
+              "ch6_dispatch_staff",
+              "ch6_dispatch_exit_boundary",
+              "ch6_service_exit_boundary"
             ]
           }
         ]

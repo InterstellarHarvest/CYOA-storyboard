@@ -3,9 +3,9 @@
   "start": "ch6_arrival",
   "scene": "catering/exterior",
   "development": {
-    "status": "partial-narrative-review-batch-08",
+    "status": "partial-narrative-review-batch-09",
     "notForGameplay": true,
-    "reviewCheckpoint": "Batches 01–08 and early mechanics authored; eight hidden check families, six draft fatal endings; two temporary review boundaries (distribution and public exit). Handwasher restoration and auxiliary closure preserved. No artwork selected. Storyboard only.",
+    "reviewCheckpoint": "Batches 01–09 and early mechanics authored; ten hidden check families, seven draft fatal endings; three temporary departure boundaries (public, dispatch road, service passage). Exhibition-side exit to be added in Batch 10. Handwasher restoration and auxiliary closure preserved. No artwork selected. Storyboard only.",
     "authority": [
       "docs/chapter-06/NARRATIVE_ARCHITECTURE_V01_20261205.md"
     ],
@@ -5881,7 +5881,8 @@
             "notFlag": "ch6_handwasher_restored"
           },
           "desc": "The dishwasher rattles beside you. The thinner pipe leads to a grey cabinet on the wall."
-        }
+        },
+        "A narrow passage beyond the landing is marked PERSONNEL EXIT."
       ],
       "choices": [
         {
@@ -5907,6 +5908,12 @@
           "kind": "action",
           "text": "RETURN TO THE DISH RETURN.",
           "to": "ch6_dish_return_boundary"
+        },
+        {
+          "id": "service_exit",
+          "kind": "action",
+          "text": "FOLLOW THE PERSONNEL EXIT PASSAGE.",
+          "to": "ch6_service_exit_boundary"
         }
       ]
     },
@@ -6278,17 +6285,95 @@
     },
     "ch6_dispatch_boundary": {
       "mode": "narrative",
-      "scene": "catering/dispatch_yard",
-      "text": "[WORK IN PROGRESS — Batch 09 continues the packaging and distribution yard.]",
-      "choices": [
+      "scene": "catering/distribution_hall",
+      "text": [
         {
-          "id": "review_return",
-          "kind": "action",
-          "text": "RETURN TO THE SERVICE WALKWAY.",
-          "to": "ch6_scullery_walkway"
+          "if": {
+            "notFlag": "ch6_dispatch_seen"
+          },
+          "desc": "You enter a long hall filled with cardboard cartons.\n\nBehind a glass partition, little mechanical arms fold boxes around complete dinners. Another arm applies a label. A third ties a piece of string around each box.\n\nThe finished parcels travel toward the loading doors.\n\nA sign hangs above the machinery:\n\nCAN'T STAY FOR DINNER? TAKE IT WITH YOU!\n\nBeneath the sign stands a smaller machine with a keyboard and a set of scales.\n\nA notice invites visitors to arrange delivery to any destination within the Exposition.\n\nYou look at the keyboard.\n\nYou wonder if it knows where the nearest bathroom is."
+        },
+        {
+          "if": {
+            "flag": "ch6_dispatch_seen"
+          },
+          "desc": "You return to the distribution hall. Another little dinner emerges from the packing machine."
+        },
+        {
+          "if": {
+            "flag": "ch6_dispatch_sleeve_wrapped"
+          },
+          "desc": "A length of packing paper still clings to your sleeve."
         }
       ],
-      "notes": "REVIEW BOUNDARY ONLY — next batch unwritten; not a terminal, no reward or gameplay handoff."
+      "choices": [
+        {
+          "id": "machine",
+          "kind": "action",
+          "text": "EXAMINE THE DELIVERY MACHINE.",
+          "to": "ch6_dispatch_machine",
+          "effects": {
+            "set": {
+              "ch6_dispatch_seen": true
+            }
+          }
+        },
+        {
+          "id": "packaging",
+          "kind": "action",
+          "text": "EXAMINE THE TAKEAWAY PACKAGING EQUIPMENT.",
+          "to": "ch6_dispatch_packaging",
+          "effects": {
+            "set": {
+              "ch6_dispatch_seen": true
+            }
+          }
+        },
+        {
+          "id": "yard",
+          "kind": "action",
+          "text": "WALK TOWARD THE LOADING DOORS.",
+          "to": "ch6_dispatch_loading",
+          "effects": {
+            "set": {
+              "ch6_dispatch_seen": true
+            }
+          }
+        },
+        {
+          "id": "scullery",
+          "kind": "action",
+          "text": "RETURN TO THE SERVICE WALKWAY.",
+          "to": "ch6_scullery_walkway",
+          "effects": {
+            "set": {
+              "ch6_dispatch_seen": true
+            }
+          }
+        },
+        {
+          "id": "banquet",
+          "kind": "action",
+          "text": "RETURN TO THE BANQUET HALL.",
+          "to": "ch6_banquet_perimeter",
+          "effects": {
+            "set": {
+              "ch6_dispatch_seen": true
+            }
+          }
+        },
+        {
+          "id": "delivery",
+          "kind": "action",
+          "text": "GO TO THE DELIVERY ENTRANCE.",
+          "to": "ch6_delivery_boundary",
+          "effects": {
+            "set": {
+              "ch6_dispatch_seen": true
+            }
+          }
+        }
+      ]
     },
     "ch6_banquet_reception": {
       "mode": "focus",
@@ -6999,6 +7084,764 @@
         }
       ],
       "notes": "REVIEW BOUNDARY ONLY — not an ending. Final public walkway route to be completed with the other chapter exits."
+    },
+    "ch6_dispatch_machine": {
+      "mode": "focus",
+      "scene": "catering/distribution_hall",
+      "text": [
+        {
+          "if": {
+            "notFlag": "ch6_dispatch_label_printed"
+          },
+          "desc": "A small screen reads ENTER DELIVERY DESTINATION.\n\nBeside it is a keyboard. The label printer has a piece of paper caught in its narrow output slot."
+        },
+        {
+          "if": {
+            "flag": "ch6_dispatch_label_printed"
+          },
+          "desc": "The printer is working. The little screen still displays your requested destination."
+        }
+      ],
+      "choices": [
+        {
+          "id": "address",
+          "kind": "action",
+          "text": "ENTER NEAREST PUBLIC RESTROOM.",
+          "to": "ch6_dispatch_address",
+          "if": {
+            "notFlag": "ch6_dispatch_label_printed"
+          },
+          "missingReason": "DESTINATION ALREADY ENTERED"
+        },
+        {
+          "id": "use_label",
+          "kind": "action",
+          "text": "EXAMINE THE PRINTED DELIVERY LABEL.",
+          "to": "ch6_dispatch_label",
+          "if": {
+            "flag": "ch6_dispatch_label_printed"
+          },
+          "missingReason": "NO LABEL PRINTED"
+        },
+        {
+          "id": "packaging",
+          "kind": "action",
+          "text": "EXAMINE THE TAKEAWAY PACKAGING EQUIPMENT.",
+          "to": "ch6_dispatch_packaging"
+        },
+        {
+          "id": "yard",
+          "kind": "action",
+          "text": "WALK TOWARD THE LOADING DOORS.",
+          "to": "ch6_dispatch_loading"
+        },
+        {
+          "id": "hall",
+          "kind": "action",
+          "text": "RETURN TO THE DISTRIBUTION HALL.",
+          "to": "ch6_dispatch_boundary"
+        }
+      ],
+      "focus": "catering/distribution_hall/delivery_machine"
+    },
+    "ch6_dispatch_address": {
+      "mode": "narrative",
+      "scene": "catering/distribution_hall",
+      "text": [
+        "You type NEAREST PUBLIC RESTROOM.",
+        {
+          "say": "DESTINATION ACCEPTED.",
+          "who": "ch6_dispatch_recording"
+        },
+        "A little map lights up. Its arrow points toward the loading doors, then toward a road behind the building.",
+        {
+          "say": "PLEASE ATTACH DELIVERY LABEL TO ARTICLE.",
+          "who": "ch6_dispatch_recording"
+        },
+        "The printer rattles. A corner of paper appears in the slot and stops.\n\nA small hinged cover beside the slot is marked PAPER RELEASE."
+      ],
+      "choices": [
+        {
+          "id": "cover",
+          "kind": "action",
+          "text": "OPEN THE PAPER RELEASE COVER.",
+          "to": "ch6_dispatch_label_release"
+        },
+        {
+          "id": "spoon",
+          "kind": "action",
+          "text": "USE YOUR TEASPOON TO FREE THE JAMMED LABEL.",
+          "to": "ch6_dispatch_label_spoon",
+          "if": {
+            "has": "park_teaspoon",
+            "notFlag": "ch6_dispatch_label_printed"
+          },
+          "missingReason": "REQUIRES TEASPOON / NOT IN INVENTORY OR LABEL RETRIEVED"
+        },
+        {
+          "id": "leave",
+          "kind": "action",
+          "text": "FOLLOW THE ARROW TOWARD THE LOADING DOORS.",
+          "to": "ch6_dispatch_loading"
+        }
+      ],
+      "use": {
+        "park_teaspoon": {
+          "kind": "action",
+          "to": "ch6_dispatch_label_spoon",
+          "if": {
+            "has": "park_teaspoon",
+            "notFlag": "ch6_dispatch_label_printed"
+          }
+        }
+      }
+    },
+    "ch6_dispatch_label_release": {
+      "mode": "narrative",
+      "scene": "catering/distribution_hall",
+      "text": "You open the little cover and free the paper.\n\nThe printer rattles again. A delivery label emerges.",
+      "choices": [
+        {
+          "id": "continue",
+          "kind": "continue",
+          "text": "CONTINUE",
+          "to": "ch6_dispatch_label"
+        }
+      ],
+      "effects": {
+        "set": {
+          "ch6_dispatch_label_printed": true
+        }
+      }
+    },
+    "ch6_dispatch_label_spoon": {
+      "mode": "narrative",
+      "scene": "catering/distribution_hall",
+      "text": "You ease the corner of the paper out of the slot with the bowl of your teaspoon.\n\nThe printer rattles again. A delivery label emerges.\n\nYou put your teaspoon away.",
+      "choices": [
+        {
+          "id": "continue",
+          "kind": "continue",
+          "text": "CONTINUE",
+          "to": "ch6_dispatch_label"
+        }
+      ],
+      "effects": {
+        "set": {
+          "ch6_dispatch_label_printed": true
+        }
+      }
+    },
+    "ch6_dispatch_label": {
+      "mode": "narrative",
+      "scene": "catering/distribution_hall",
+      "text": [
+        "The label reads:\n\nDESTINATION: NEAREST PUBLIC RESTROOM\nCONTENTS: ONE COMPLETE DINNER\nHANDLE WITH CARE\n\nThe address is not particularly precise, but it is considerably better than most of the directions you've received today.",
+        "Beside the printer is an intake platform, with a sign marked ARTICLES FOR DISPATCH ONLY — NO PERSONNEL.\n\nYou could follow the arrow yourself. Or you could let the machinery take care of the entire journey."
+      ],
+      "choices": [
+        {
+          "id": "self",
+          "kind": "action",
+          "text": "ATTACH THE DELIVERY LABEL TO YOURSELF.",
+          "to": "ch6_dispatch_self_label",
+          "if": {
+            "notFlag": "ch6_dispatch_self_attempted"
+          },
+          "missingReason": "SELF-DISPATCH ALREADY ATTEMPTED"
+        },
+        {
+          "id": "road",
+          "kind": "action",
+          "text": "FOLLOW THE ARROW ON FOOT.",
+          "to": "ch6_dispatch_loading"
+        },
+        {
+          "id": "hall",
+          "kind": "action",
+          "text": "RETURN TO THE DISTRIBUTION HALL.",
+          "to": "ch6_dispatch_boundary"
+        }
+      ]
+    },
+    "ch6_dispatch_self_label": {
+      "mode": "narrative",
+      "scene": "catering/distribution_hall",
+      "text": [
+        "You stick the label to your jacket.\n\nThe machine detects it.",
+        {
+          "say": "ONE COMPLETE DINNER. PRIORITY DELIVERY.",
+          "who": "ch6_dispatch_recording"
+        },
+        "A roller door rises beside the intake platform. Beyond it is a large carton waiting beneath the automatic packing arms.\n\nA red light flashes over the doorway: PACKAGING CYCLE ACTIVE.\n\nYou are beginning to suspect that the machine does not distinguish between the article being delivered and the person requesting delivery."
+      ],
+      "choices": [
+        {
+          "id": "board",
+          "kind": "action",
+          "text": "STEP ONTO THE DISPATCH PLATFORM.",
+          "to": "ch6_dispatch_self_commit"
+        },
+        {
+          "id": "remove",
+          "kind": "action",
+          "text": "REMOVE THE LABEL AND FOLLOW THE ARROW ON FOOT.",
+          "to": "ch6_dispatch_loading",
+          "effects": {
+            "set": {
+              "ch6_dispatch_self_attempted": true
+            }
+          }
+        }
+      ]
+    },
+    "ch6_dispatch_self_commit": {
+      "mode": "narrative",
+      "scene": "catering/distribution_hall",
+      "text": [
+        "You step onto the platform.\n\nA scanner examines the label on your jacket. The platform moves forward.",
+        {
+          "say": "PACKAGING ARTICLE FOR TRANSPORT.",
+          "who": "ch6_dispatch_recording"
+        },
+        "A pair of arms raises the sides of the waiting carton. Another arm reaches for a roll of packing tape.\n\nYou reconsider the advantages of walking.\n\nThere is still a moment to step off the platform before the carton closes."
+      ],
+      "choices": [
+        {
+          "id": "escape",
+          "kind": "action",
+          "text": "PULL THE LABEL OFF BEFORE THE BOX CLOSES.",
+          "if": {
+            "notFlag": "ch6_dispatch_self_attempted"
+          },
+          "missingReason": "ALREADY ATTEMPTED",
+          "check": {
+            "id": "ch6_dispatch_self_escape",
+            "sides": 6,
+            "need": 5
+          },
+          "pass": {
+            "to": "ch6_dispatch_self_success"
+          },
+          "fail": {
+            "to": "ch6_dispatch_self_fatal"
+          }
+        },
+        {
+          "id": "cloth",
+          "kind": "action",
+          "text": "COVER THE DELIVERY LABEL WITH YOUR MAINTENANCE CLOTH.",
+          "to": "ch6_dispatch_self_cloth",
+          "if": {
+            "has": "park_maintenance_cloth",
+            "notFlag": "ch6_dispatch_self_attempted"
+          },
+          "missingReason": "REQUIRES YELLOW MAINTENANCE CLOTH / NOT IN INVENTORY OR ALREADY ATTEMPTED"
+        },
+        {
+          "id": "retreat",
+          "kind": "action",
+          "text": "STEP OFF THE PLATFORM IMMEDIATELY.",
+          "to": "ch6_dispatch_self_retreat"
+        }
+      ],
+      "use": {
+        "park_maintenance_cloth": {
+          "kind": "action",
+          "to": "ch6_dispatch_self_cloth",
+          "if": {
+            "has": "park_maintenance_cloth",
+            "notFlag": "ch6_dispatch_self_attempted"
+          }
+        }
+      }
+    },
+    "ch6_dispatch_self_retreat": {
+      "mode": "narrative",
+      "scene": "catering/distribution_hall",
+      "text": [
+        "You step off the platform and peel the label from your jacket.\n\nThe carton closes around absolutely nothing.",
+        {
+          "say": "CONTENTS NOT DETECTED.",
+          "who": "ch6_dispatch_recording"
+        },
+        "The machine sends the empty box back to the beginning."
+      ],
+      "choices": [
+        {
+          "id": "yard",
+          "kind": "action",
+          "text": "WALK TOWARD THE LOADING DOORS.",
+          "to": "ch6_dispatch_loading"
+        },
+        {
+          "id": "hall",
+          "kind": "action",
+          "text": "RETURN TO THE DISTRIBUTION HALL.",
+          "to": "ch6_dispatch_boundary"
+        }
+      ],
+      "effects": {
+        "set": {
+          "ch6_dispatch_self_attempted": true,
+          "ch6_dispatch_self_outcome": "retreated"
+        }
+      }
+    },
+    "ch6_dispatch_self_success": {
+      "mode": "narrative",
+      "scene": "catering/distribution_hall",
+      "text": [
+        "You tear the label from your jacket and hold it away from you.\n\nThe scanner loses its reading. The packing arms stop.",
+        {
+          "say": "DESTINATION UNCONFIRMED.",
+          "who": "ch6_dispatch_recording"
+        },
+        "You step out of the carton and leave the label on the platform.",
+        {
+          "say": "PLEASE RE-PRESENT ARTICLE.",
+          "who": "ch6_dispatch_recording"
+        },
+        "You decline to re-present yourself."
+      ],
+      "choices": [
+        {
+          "id": "yard",
+          "kind": "action",
+          "text": "WALK TOWARD THE LOADING DOORS.",
+          "to": "ch6_dispatch_loading"
+        },
+        {
+          "id": "hall",
+          "kind": "action",
+          "text": "RETURN TO THE DISTRIBUTION HALL.",
+          "to": "ch6_dispatch_boundary"
+        }
+      ],
+      "effects": {
+        "set": {
+          "ch6_dispatch_self_attempted": true,
+          "ch6_dispatch_self_outcome": "escaped"
+        }
+      }
+    },
+    "ch6_dispatch_self_cloth": {
+      "mode": "narrative",
+      "scene": "catering/distribution_hall",
+      "text": [
+        "You hold your yellow maintenance cloth over the label.\n\nThe scanner loses its reading.",
+        {
+          "say": "DESTINATION UNCONFIRMED.",
+          "who": "ch6_dispatch_recording"
+        },
+        "The arms stop. You step off the platform, peel the label from your jacket and put the cloth away."
+      ],
+      "choices": [
+        {
+          "id": "yard",
+          "kind": "action",
+          "text": "WALK TOWARD THE LOADING DOORS.",
+          "to": "ch6_dispatch_loading"
+        },
+        {
+          "id": "hall",
+          "kind": "action",
+          "text": "RETURN TO THE DISTRIBUTION HALL.",
+          "to": "ch6_dispatch_boundary"
+        }
+      ],
+      "effects": {
+        "set": {
+          "ch6_dispatch_self_attempted": true,
+          "ch6_dispatch_self_outcome": "cloth"
+        }
+      }
+    },
+    "ch6_dispatch_self_fatal": {
+      "mode": "narrative",
+      "scene": "catering/distribution_hall",
+      "text": [
+        "You tug at the label. It refuses to come away.\n\nThe carton folds up around you. You hear the tape dispenser buzz.",
+        {
+          "say": "ARTICLE SECURED.",
+          "who": "ch6_dispatch_recording"
+        },
+        "The conveyor moves forward into the compaction and sealing chamber.\n\nA moment later, a neatly sealed dinner carton emerges.",
+        {
+          "say": "DELIVERY SUCCESSFUL.",
+          "who": "ch6_dispatch_recording"
+        },
+        "The address label is perfectly straight."
+      ],
+      "choices": [
+        {
+          "id": "restart_may_contain_traces",
+          "kind": "system",
+          "text": "BEGIN AGAIN",
+          "restart": true
+        }
+      ],
+      "end": true,
+      "effects": {
+        "set": {
+          "ch6_dispatch_self_attempted": true,
+          "ch6_dispatch_self_outcome": "fatal"
+        }
+      },
+      "deathPopup": {
+        "id": "ch6_may_contain_traces_of_visitor",
+        "title": "MAY CONTAIN TRACES OF VISITOR",
+        "description": "One complete dinner has been dispatched to your requested destination. Contents may vary.",
+        "button": "BEGIN AGAIN",
+        "status": "draft-review",
+        "artRef": "catering/may_contain_traces_of_visitor"
+      },
+      "endingArt": "catering/may_contain_traces_of_visitor",
+      "notes": "Fatal failure after explicit no-personnel warning, optional retreat. Fictional automatic packing/compaction chamber. Aftermath: sealed carton on conveyor with label, packing arms and empty intake platform; no face/body/gore or UI. Art demand only."
+    },
+    "ch6_dispatch_packaging": {
+      "mode": "focus",
+      "scene": "catering/distribution_hall",
+      "text": [
+        "A little demonstration counter stands alongside the packing line.\n\nA freshly prepared bread roll travels beneath a pair of paper-folding arms. The arms wrap it in a large sheet of paper, then place it in a small carton.\n\nA notice reads: EVERY MEAL INDIVIDUALLY WRAPPED FOR YOUR CONVENIENCE.\n\nYou watch another roll approach. You wonder if you could retrieve it without acquiring the packaging."
+      ],
+      "choices": [
+        {
+          "id": "trick",
+          "kind": "action",
+          "text": "TRY TO TAKE THE ROLL BEFORE IT IS WRAPPED.",
+          "to": "ch6_dispatch_unwrapped",
+          "if": {
+            "notFlag": "ch6_dispatch_unwrapped_attempted"
+          },
+          "missingReason": "ALREADY ATTEMPTED"
+        },
+        {
+          "id": "machine",
+          "kind": "action",
+          "text": "EXAMINE THE DELIVERY MACHINE.",
+          "to": "ch6_dispatch_machine"
+        },
+        {
+          "id": "yard",
+          "kind": "action",
+          "text": "WALK TOWARD THE LOADING DOORS.",
+          "to": "ch6_dispatch_loading"
+        },
+        {
+          "id": "hall",
+          "kind": "action",
+          "text": "RETURN TO THE DISTRIBUTION HALL.",
+          "to": "ch6_dispatch_boundary"
+        }
+      ],
+      "focus": "catering/distribution_hall/packing_counter"
+    },
+    "ch6_dispatch_unwrapped": {
+      "mode": "narrative",
+      "scene": "catering/distribution_hall",
+      "text": [
+        "You stand beside the demonstration counter.\n\nThe next roll travels toward the paper-folding arms.\n\nYou have spent most of the day refusing bread rolls. It seems odd that this particular one should present such a challenge."
+      ],
+      "choices": [
+        {
+          "id": "snatch",
+          "kind": "action",
+          "text": "SNATCH THE ROLL BETWEEN THE PAPER-FOLDING ARMS.",
+          "if": {
+            "notFlag": "ch6_dispatch_unwrapped_attempted"
+          },
+          "missingReason": "ALREADY ATTEMPTED",
+          "check": {
+            "id": "ch6_dispatch_unwrapped_roll",
+            "sides": 6,
+            "need": 4
+          },
+          "pass": {
+            "to": "ch6_dispatch_unwrapped_success"
+          },
+          "fail": {
+            "to": "ch6_dispatch_unwrapped_failure"
+          }
+        },
+        {
+          "id": "hook",
+          "kind": "action",
+          "text": "USE YOUR BOATHOOK TO DRAW THE ROLL OFF THE BELT.",
+          "to": "ch6_dispatch_unwrapped_hook",
+          "if": {
+            "has": "park_boathook",
+            "notFlag": "ch6_dispatch_unwrapped_attempted"
+          },
+          "missingReason": "REQUIRES BOATHOOK / NOT IN INVENTORY OR ALREADY ATTEMPTED"
+        },
+        {
+          "id": "leave",
+          "kind": "action",
+          "text": "LET IT BE WRAPPED.",
+          "to": "ch6_dispatch_packaging"
+        }
+      ],
+      "use": {
+        "park_boathook": {
+          "kind": "action",
+          "to": "ch6_dispatch_unwrapped_hook",
+          "if": {
+            "has": "park_boathook",
+            "notFlag": "ch6_dispatch_unwrapped_attempted"
+          }
+        }
+      }
+    },
+    "ch6_dispatch_unwrapped_success": {
+      "mode": "narrative",
+      "scene": "catering/distribution_hall",
+      "text": [
+        "You snatch the roll just before the paper folds over it.\n\nThe machine neatly wraps a small quantity of air.",
+        {
+          "say": "LIGHT REFRESHMENT.",
+          "who": "ch6_dispatch_recording"
+        },
+        "You put the roll on the counter. You don't particularly want it."
+      ],
+      "choices": [
+        {
+          "id": "packaging",
+          "kind": "action",
+          "text": "EXAMINE THE TAKEAWAY PACKAGING EQUIPMENT.",
+          "to": "ch6_dispatch_packaging"
+        },
+        {
+          "id": "yard",
+          "kind": "action",
+          "text": "WALK TOWARD THE LOADING DOORS.",
+          "to": "ch6_dispatch_loading"
+        },
+        {
+          "id": "hall",
+          "kind": "action",
+          "text": "RETURN TO THE DISTRIBUTION HALL.",
+          "to": "ch6_dispatch_boundary"
+        }
+      ],
+      "effects": {
+        "set": {
+          "ch6_dispatch_unwrapped_attempted": true,
+          "ch6_dispatch_roll_outcome": "snatched"
+        }
+      }
+    },
+    "ch6_dispatch_unwrapped_failure": {
+      "mode": "narrative",
+      "scene": "catering/distribution_hall",
+      "text": [
+        "You reach for the roll.\n\nThe paper-folding arms wrap your sleeve. A little adhesive label sticks to the paper.",
+        {
+          "say": "PLEASE CONSUME ON DAY OF PURCHASE.",
+          "who": "ch6_dispatch_recording"
+        },
+        "You pull your arm free before it reaches the carton. Most of the paper comes with you.\n\nThe roll continues on its way."
+      ],
+      "choices": [
+        {
+          "id": "packaging",
+          "kind": "action",
+          "text": "EXAMINE THE TAKEAWAY PACKAGING EQUIPMENT.",
+          "to": "ch6_dispatch_packaging"
+        },
+        {
+          "id": "yard",
+          "kind": "action",
+          "text": "WALK TOWARD THE LOADING DOORS.",
+          "to": "ch6_dispatch_loading"
+        },
+        {
+          "id": "hall",
+          "kind": "action",
+          "text": "RETURN TO THE DISTRIBUTION HALL.",
+          "to": "ch6_dispatch_boundary"
+        }
+      ],
+      "effects": {
+        "set": {
+          "ch6_dispatch_unwrapped_attempted": true,
+          "ch6_dispatch_sleeve_wrapped": true,
+          "ch6_dispatch_roll_outcome": "wrapped"
+        }
+      }
+    },
+    "ch6_dispatch_unwrapped_hook": {
+      "mode": "narrative",
+      "scene": "catering/distribution_hall",
+      "text": [
+        "You hook the roll off the belt and onto the counter.\n\nThe paper-folding arms complete their cycle without it.",
+        {
+          "say": "LIGHT REFRESHMENT.",
+          "who": "ch6_dispatch_recording"
+        },
+        "You put the boathook away. You leave the roll where it is."
+      ],
+      "choices": [
+        {
+          "id": "packaging",
+          "kind": "action",
+          "text": "EXAMINE THE TAKEAWAY PACKAGING EQUIPMENT.",
+          "to": "ch6_dispatch_packaging"
+        },
+        {
+          "id": "yard",
+          "kind": "action",
+          "text": "WALK TOWARD THE LOADING DOORS.",
+          "to": "ch6_dispatch_loading"
+        },
+        {
+          "id": "hall",
+          "kind": "action",
+          "text": "RETURN TO THE DISTRIBUTION HALL.",
+          "to": "ch6_dispatch_boundary"
+        }
+      ],
+      "effects": {
+        "set": {
+          "ch6_dispatch_unwrapped_attempted": true,
+          "ch6_dispatch_roll_outcome": "hook"
+        }
+      }
+    },
+    "ch6_dispatch_loading": {
+      "mode": "narrative",
+      "scene": "catering/dispatch_yard",
+      "text": [
+        "You follow the parcels through the loading doors.\n\nOutside, a row of small electric delivery carts waits beneath a canopy. Each cart has a destination card clipped to its front.",
+        {
+          "if": {
+            "flag": "ch6_dispatch_label_printed"
+          },
+          "desc": "The arrow on the delivery map points toward the road beyond the carts."
+        },
+        "A pedestrian gate stands open beside the road. A second gate marked PERSONNEL opens onto a narrow service passage.\n\nA notice reads: ALL OTHER EXHIBITION FACILITIES — FOLLOW THE SERVICE ROAD."
+      ],
+      "choices": [
+        {
+          "id": "road",
+          "kind": "action",
+          "text": "APPROACH THE PEDESTRIAN GATE.",
+          "to": "ch6_dispatch_exit_boundary"
+        },
+        {
+          "id": "staff",
+          "kind": "action",
+          "text": "SHOW YOUR TEMPORARY STAFF PASS AT THE PERSONNEL GATE.",
+          "to": "ch6_dispatch_staff",
+          "if": {
+            "has": "pavilion_temporary_staff_pass",
+            "notFlag": "ch6_dispatch_staff_verified"
+          },
+          "missingReason": "REQUIRES TEMPORARY STAFF PASS / NOT IN INVENTORY OR ALREADY VERIFIED"
+        },
+        {
+          "id": "personnel",
+          "kind": "action",
+          "text": "GO THROUGH THE PERSONNEL GATE.",
+          "to": "ch6_service_exit_boundary",
+          "if": {
+            "flag": "ch6_dispatch_staff_verified"
+          },
+          "missingReason": "STAFF ACCESS NOT VERIFIED"
+        },
+        {
+          "id": "walkway",
+          "kind": "action",
+          "text": "FOLLOW THE SERVICE WALKWAY.",
+          "to": "ch6_scullery_walkway"
+        },
+        {
+          "id": "hall",
+          "kind": "action",
+          "text": "RETURN TO THE DISTRIBUTION HALL.",
+          "to": "ch6_dispatch_boundary"
+        }
+      ],
+      "show": {
+        "pavilion_temporary_staff_pass": {
+          "kind": "action",
+          "to": "ch6_dispatch_staff",
+          "if": {
+            "has": "pavilion_temporary_staff_pass",
+            "notFlag": "ch6_dispatch_staff_verified"
+          }
+        }
+      }
+    },
+    "ch6_dispatch_staff": {
+      "mode": "narrative",
+      "scene": "catering/dispatch_yard",
+      "text": [
+        "You show your temporary staff pass to the little reader.",
+        {
+          "say": "HUMAN PRESENTATION. AUTHORISED PERSONNEL.",
+          "who": "ch6_dispatch_recording"
+        },
+        "The personnel gate clicks open.",
+        {
+          "say": "PLEASE LEAVE BY THE APPROPRIATE EXIT.",
+          "who": "ch6_dispatch_recording"
+        },
+        "For once, this seems like perfectly reasonable advice."
+      ],
+      "choices": [
+        {
+          "id": "personnel",
+          "kind": "action",
+          "text": "APPROACH THE PERSONNEL EXIT.",
+          "to": "ch6_service_exit_boundary"
+        },
+        {
+          "id": "road",
+          "kind": "action",
+          "text": "APPROACH THE PEDESTRIAN GATE.",
+          "to": "ch6_dispatch_exit_boundary"
+        },
+        {
+          "id": "hall",
+          "kind": "action",
+          "text": "RETURN TO THE DISTRIBUTION HALL.",
+          "to": "ch6_dispatch_boundary"
+        }
+      ],
+      "effects": {
+        "set": {
+          "ch6_dispatch_staff_verified": true
+        }
+      }
+    },
+    "ch6_dispatch_exit_boundary": {
+      "mode": "narrative",
+      "scene": "catering/dispatch_yard",
+      "text": "[WORK IN PROGRESS — final dispatch-road departure to be authored in Batch 10.]",
+      "choices": [
+        {
+          "id": "review_return",
+          "kind": "action",
+          "text": "RETURN TO THE LOADING DOORS.",
+          "to": "ch6_dispatch_loading"
+        }
+      ],
+      "notes": "REVIEW BOUNDARY ONLY — final departure pending."
+    },
+    "ch6_service_exit_boundary": {
+      "mode": "narrative",
+      "scene": "catering/service_exit",
+      "text": "[WORK IN PROGRESS — final service-passage departure to be authored in Batch 10.]",
+      "choices": [
+        {
+          "id": "review_return",
+          "kind": "action",
+          "text": "RETURN TO THE LOADING DOORS.",
+          "to": "ch6_dispatch_loading"
+        }
+      ],
+      "notes": "REVIEW BOUNDARY ONLY — final departure pending."
     }
   }
 }
