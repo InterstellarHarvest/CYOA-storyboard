@@ -146,17 +146,19 @@
           "status": "generated",
           "selected": null,
           "candidate": {
-            "candidate": "P01-C v03",
-            "nativeFilename": "CH6_P01C_v03_314x206.png",
+            "candidate": "P01-C v04",
+            "sourceApproval": "Owner approved revised generated source with improved signage on 2026-12-07 (excellent). Native derivative with precise bitmap lettering still requires visual verification.",
+            "sourceLibraryFileId": "libfile_e7579c6781c08191a4535eda1030c31f",
+            "nativeFilename": "CH6_P01C_v04_314x206.png",
             "nativeSize": [
               314,
               206
             ],
-            "nativeSHA256": "107bfe034c6d552f828704390e68388239643a1cdbcf255d414805111b8ec719",
-            "colors": 159,
-            "nativeLibraryFileId": "libfile_f51651b201188191aa3eb029d062b9ae",
+            "nativeSHA256": "eaaccb7ca511fa4af6272853301899b4f6a449f027ba4dc1761536aef163332c",
+            "colors": 132,
+            "nativeLibraryFileId": "libfile_806b9aa7948c8191b27e797bf9e8303f",
             "repositoryPNG": null,
-            "review": "Unselected. Actual generated artwork with selected fixed background regions copied from A; source-derived native processing. Combined palette larger than A/B; sign lettering soft at native size."
+            "review": "Native source-derived image, sign refined using hard-edged bitmap lettering; split DISHWASHING over two lines to fit. Exact 4x preview available; no canonical binding. Source approved, native derivative not explicitly selected yet."
           }
         }
       ]
@@ -1166,7 +1168,7 @@
       "P01-C same camera auxiliary dishwashing, open doorway, dirty/clean trolleys"
     ],
     "requirements": "Generate A first, edit same image for B/C; lock structural pixels outside deliberate change masks; compare native 314x206 and nearest-neighbor 1256x824 with actual approved references. No programmatic drawn production art. Candidates remain unselected until owner approval.",
-    "reviewCheckpoint": "P01 A/B approved; C v03 generated and awaiting review. All three native PNGs and exact 4x sheets preserved in Library ZIP libfile_38a435e289908191a3e5846d38ed7ed7. Actual PNG GitHub upload remains pending. Two attempted cafeteria generations returned off-scope sheets and were rejected. Next batch is cafeteria exterior/entrance and tray-service machinery, not invented service rooms. Context exact usage unavailable; no canonical integration or narrative edits."
+    "reviewCheckpoint": "P01 A/B approved; C v04 generated source approved, native bitmap-sign derivative ready for verification. Final review bundle Library libfile_2d200ff47f548191a1f25a2a4a456ca8. Actual PNG GitHub transfer pending. No canonical bindings. Next batch cafeteria exterior and automatic tray-service environments; reject off-scope images. Exact context percentage unavailable; recommend handoff before starting Batch A."
   },
   "references": [
     {
@@ -3088,5 +3090,6 @@
     "fatalities": 7,
     "unassignedIncidents": 0
   },
-  "palettePolicy": "Owner ruling 2026-12-07: NPC palettes independent of the main environment. Aim for restrained environmental ramps, typically 40–64 colors; NPCs may use their own skin, hair, clothing and accessory ramps. No arbitrary combined-scene palette cap. Keep main NPC silhouettes simple. Use no unnecessary dithering."
+  "palettePolicy": "Owner ruling 2026-12-07: NPC palettes independent of the main environment. Aim for restrained environmental ramps, typically 40–64 colors; NPCs may use their own skin, hair, clothing and accessory ramps. No arbitrary combined-scene palette cap. Keep main NPC silhouettes simple. Use no unnecessary dithering.",
+  "signagePolicy": "Important signs must be readable at actual native 314x206 and exact 4x nearest-neighbor. Refine important lettering directly on native pixel grid without antialiasing; preserve sign perspective and simplify or line-break wording where required; full wording in narrative/Focus. Never trust generated resolution or scale labels."
 }
