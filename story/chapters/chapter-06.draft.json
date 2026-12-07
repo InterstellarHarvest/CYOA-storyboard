@@ -3,9 +3,9 @@
   "start": "ch6_arrival",
   "scene": "catering/exterior",
   "development": {
-    "status": "partial-narrative-review-batch-07",
+    "status": "partial-narrative-review-batch-08",
     "notForGameplay": true,
-    "reviewCheckpoint": "Batches 01–07 and early mechanics authored; six hidden check families, five draft fatal endings; two temporary review boundaries (banquet and distribution). Handwasher can be restored, but auxiliary dishwashing closes restroom; independent toilet supply preserved. No artwork selected. Storyboard only.",
+    "reviewCheckpoint": "Batches 01–08 and early mechanics authored; eight hidden check families, six draft fatal endings; two temporary review boundaries (distribution and public exit). Handwasher restoration and auxiliary closure preserved. No artwork selected. Storyboard only.",
     "authority": [
       "docs/chapter-06/NARRATIVE_ARCHITECTURE_V01_20261205.md"
     ],
@@ -1257,7 +1257,21 @@
           "id": "revisit",
           "kind": "action",
           "text": "RETURN TO THE RESTROOM.",
-          "to": "ch6_wc_revisit"
+          "to": "ch6_wc_revisit",
+          "if": {
+            "flag": "ch6_public_wc_seen"
+          },
+          "displayGroup": "wc_visit"
+        },
+        {
+          "id": "visit",
+          "kind": "action",
+          "text": "GO TO THE RESTROOM.",
+          "to": "ch6_wc_passage",
+          "if": {
+            "notFlag": "ch6_public_wc_seen"
+          },
+          "displayGroup": "wc_visit"
         }
       ]
     },
@@ -2257,16 +2271,108 @@
     "ch6_banquet_boundary": {
       "mode": "narrative",
       "scene": "catering/banquet_hall",
-      "text": "[WORK IN PROGRESS — banquet hall sequence to be written.]",
-      "choices": [
+      "text": [
         {
-          "id": "review_return",
-          "kind": "action",
-          "text": "RETURN TO THE EARLIER REVIEW SECTION.",
-          "to": "ch6_refill_passage"
+          "if": {
+            "notFlag": "ch6_banquet_seen"
+          },
+          "desc": "You enter an enormous hall.\n\nHundreds of places have been laid. The silverware gleams. Little pyramids of folded napkins occupy the plates.\n\nNot a single person is seated.\n\nA mechanical arm adjusts a fork by approximately half an inch.\n\nFurther down the table, another arm makes the same adjustment.\n\nA clock on the wall indicates that dinner is overdue.\n\nA little machine beside the entrance lights up."
+        },
+        {
+          "if": {
+            "notFlag": "ch6_banquet_seen"
+          },
+          "say": "WELCOME, DINERS!",
+          "who": "ch6_banquet_recording"
+        },
+        {
+          "if": {
+            "notFlag": "ch6_banquet_seen"
+          },
+          "desc": "You look behind you."
+        },
+        {
+          "if": {
+            "flag": "ch6_banquet_seen"
+          },
+          "desc": "You return to the banquet hall. The chairs are still unoccupied."
+        },
+        {
+          "if": {
+            "flag": "ch6_pudding_saved"
+          },
+          "desc": "At the far end of the banquet table sits an enormous and rather familiar pudding."
+        },
+        {
+          "if": {
+            "notFlag": "ch6_pudding_saved"
+          },
+          "desc": "A conspicuously large serving platter at the far end of the table is empty."
+        },
+        {
+          "if": {
+            "flag": "ch6_banquet_crockery_broken"
+          },
+          "desc": "A little arm is still sweeping up the broken crockery near the end of the table."
         }
       ],
-      "notes": "REVIEW BOUNDARY ONLY — not a terminal, no narrative reward or gameplay handoff."
+      "choices": [
+        {
+          "id": "reception",
+          "kind": "action",
+          "text": "EXAMINE THE RECEPTION MACHINE.",
+          "to": "ch6_banquet_reception",
+          "effects": {
+            "set": {
+              "ch6_banquet_seen": true
+            }
+          }
+        },
+        {
+          "id": "table",
+          "kind": "action",
+          "text": "APPROACH THE BANQUET TABLE.",
+          "to": "ch6_banquet_table",
+          "effects": {
+            "set": {
+              "ch6_banquet_seen": true
+            }
+          }
+        },
+        {
+          "id": "edge",
+          "kind": "action",
+          "text": "WALK AROUND THE EDGE OF THE HALL.",
+          "to": "ch6_banquet_perimeter",
+          "effects": {
+            "set": {
+              "ch6_banquet_seen": true
+            }
+          }
+        },
+        {
+          "id": "restaurant",
+          "kind": "action",
+          "text": "RETURN TOWARD THE RESTAURANT.",
+          "to": "ch6_refill_passage",
+          "effects": {
+            "set": {
+              "ch6_banquet_seen": true
+            }
+          }
+        },
+        {
+          "id": "backstage",
+          "kind": "action",
+          "text": "RETURN TOWARD THE EXHIBITION.",
+          "to": "ch6_backstage_passage",
+          "effects": {
+            "set": {
+              "ch6_banquet_seen": true
+            }
+          }
+        }
+      ]
     },
     "ch6_beverage_rep": {
       "mode": "dialogue",
@@ -6183,6 +6289,716 @@
         }
       ],
       "notes": "REVIEW BOUNDARY ONLY — next batch unwritten; not a terminal, no reward or gameplay handoff."
+    },
+    "ch6_banquet_reception": {
+      "mode": "focus",
+      "scene": "catering/banquet_hall",
+      "text": [
+        {
+          "if": {
+            "notFlag": "ch6_banquet_registered"
+          },
+          "desc": "A little screen displays a diagram of the dining hall.\n\nA light flashes above a single empty chair.\n\nNUMBER IN PARTY?\n\nThere are buttons marked ONE, TWO and FOUR.\n\nBeside them is a slot marked GROUP PHOTOGRAPHS AND OFFICIAL IDENTIFICATION. A small glass scanner stands next to it.\n\nYou look for a button marked NONE.\n\nThere isn't one."
+        },
+        {
+          "if": {
+            "flag": "ch6_banquet_registered"
+          },
+          "desc": "The screen displays the places it has allocated. The registration controls are dark. The machine appears quite certain that the party has arrived."
+        }
+      ],
+      "choices": [
+        {
+          "id": "one",
+          "kind": "action",
+          "text": "PRESS ONE.",
+          "to": "ch6_banquet_one",
+          "if": {
+            "notFlag": "ch6_banquet_registered"
+          },
+          "missingReason": "PARTY ALREADY REGISTERED"
+        },
+        {
+          "id": "portrait",
+          "kind": "action",
+          "text": "SHOW YOUR COMPLIMENTARY FAMILY PORTRAIT.",
+          "to": "ch6_banquet_photo",
+          "if": {
+            "has": "family_portrait_photo",
+            "notFlag": "ch6_banquet_registered"
+          },
+          "missingReason": "REQUIRES COMPLIMENTARY FAMILY PORTRAIT / NOT IN INVENTORY OR PARTY ALREADY REGISTERED"
+        },
+        {
+          "id": "ring",
+          "kind": "action",
+          "text": "SHOW YOUR WEDDING RING.",
+          "to": "ch6_banquet_ring",
+          "if": {
+            "has": "wedding_ring_lot31",
+            "notFlag": "ch6_banquet_registered"
+          },
+          "missingReason": "REQUIRES WEDDING RING / NOT IN INVENTORY OR PARTY ALREADY REGISTERED"
+        },
+        {
+          "id": "two",
+          "kind": "action",
+          "text": "PRESS TWO.",
+          "to": "ch6_banquet_two",
+          "if": {
+            "notFlag": "ch6_banquet_registered"
+          },
+          "missingReason": "PARTY ALREADY REGISTERED"
+        },
+        {
+          "id": "four",
+          "kind": "action",
+          "text": "PRESS FOUR.",
+          "to": "ch6_banquet_four",
+          "if": {
+            "notFlag": "ch6_banquet_registered"
+          },
+          "missingReason": "PARTY ALREADY REGISTERED"
+        },
+        {
+          "id": "edge",
+          "kind": "action",
+          "text": "IGNORE THE MACHINE.",
+          "to": "ch6_banquet_perimeter"
+        },
+        {
+          "id": "hall",
+          "kind": "action",
+          "text": "RETURN TO THE BANQUET ENTRANCE.",
+          "to": "ch6_banquet_boundary"
+        }
+      ],
+      "focus": "catering/banquet_hall/reception_machine",
+      "show": {
+        "family_portrait_photo": {
+          "kind": "action",
+          "to": "ch6_banquet_photo",
+          "if": {
+            "has": "family_portrait_photo",
+            "notFlag": "ch6_banquet_registered"
+          }
+        },
+        "wedding_ring_lot31": {
+          "kind": "action",
+          "to": "ch6_banquet_ring",
+          "if": {
+            "has": "wedding_ring_lot31",
+            "notFlag": "ch6_banquet_registered"
+          }
+        }
+      }
+    },
+    "ch6_banquet_one": {
+      "mode": "narrative",
+      "scene": "catering/banquet_hall",
+      "text": [
+        "You press ONE.",
+        {
+          "say": "TABLE FOR ONE. HOW NICE.",
+          "who": "ch6_banquet_recording"
+        },
+        "A single chair slides backwards from the table.\n\nYou wonder whether there is any need to sound quite so sympathetic."
+      ],
+      "choices": [
+        {
+          "id": "table",
+          "kind": "action",
+          "text": "APPROACH THE BANQUET TABLE.",
+          "to": "ch6_banquet_table"
+        },
+        {
+          "id": "edge",
+          "kind": "action",
+          "text": "WALK AROUND THE EDGE OF THE HALL.",
+          "to": "ch6_banquet_perimeter"
+        },
+        {
+          "id": "hall",
+          "kind": "action",
+          "text": "RETURN TO THE BANQUET ENTRANCE.",
+          "to": "ch6_banquet_boundary"
+        }
+      ],
+      "effects": {
+        "set": {
+          "ch6_banquet_registered": true,
+          "ch6_banquet_party": 1,
+          "ch6_banquet_registration": "one"
+        }
+      }
+    },
+    "ch6_banquet_two": {
+      "mode": "narrative",
+      "scene": "catering/banquet_hall",
+      "text": [
+        "You press TWO.\n\nTwo chairs slide back.",
+        {
+          "say": "PLEASE WAIT FOR YOUR COMPANION.",
+          "who": "ch6_banquet_recording"
+        },
+        "You look at the second chair.\n\nIt seems likely to be a very long wait."
+      ],
+      "choices": [
+        {
+          "id": "table",
+          "kind": "action",
+          "text": "APPROACH THE BANQUET TABLE.",
+          "to": "ch6_banquet_table"
+        },
+        {
+          "id": "edge",
+          "kind": "action",
+          "text": "WALK AROUND THE EDGE OF THE HALL.",
+          "to": "ch6_banquet_perimeter"
+        },
+        {
+          "id": "hall",
+          "kind": "action",
+          "text": "RETURN TO THE BANQUET ENTRANCE.",
+          "to": "ch6_banquet_boundary"
+        }
+      ],
+      "effects": {
+        "set": {
+          "ch6_banquet_registered": true,
+          "ch6_banquet_party": 2,
+          "ch6_banquet_registration": "two"
+        }
+      }
+    },
+    "ch6_banquet_four": {
+      "mode": "narrative",
+      "scene": "catering/banquet_hall",
+      "text": [
+        "You press FOUR.\n\nFour chairs slide back. The machine plays a little fanfare.",
+        {
+          "say": "A FAMILY OCCASION!",
+          "who": "ch6_banquet_recording"
+        },
+        "You have no idea who the other three people are supposed to be."
+      ],
+      "choices": [
+        {
+          "id": "table",
+          "kind": "action",
+          "text": "APPROACH THE BANQUET TABLE.",
+          "to": "ch6_banquet_table"
+        },
+        {
+          "id": "edge",
+          "kind": "action",
+          "text": "WALK AROUND THE EDGE OF THE HALL.",
+          "to": "ch6_banquet_perimeter"
+        },
+        {
+          "id": "hall",
+          "kind": "action",
+          "text": "RETURN TO THE BANQUET ENTRANCE.",
+          "to": "ch6_banquet_boundary"
+        }
+      ],
+      "effects": {
+        "set": {
+          "ch6_banquet_registered": true,
+          "ch6_banquet_party": 4,
+          "ch6_banquet_registration": "four"
+        }
+      }
+    },
+    "ch6_banquet_photo": {
+      "mode": "narrative",
+      "scene": "catering/banquet_hall",
+      "text": [
+        "You slide your complimentary family portrait into the slot.\n\nThe machine studies the photograph of the three empty chairs and the portion of you caught at the edge.",
+        {
+          "say": "FOUR PLACES. ALL MEMBERS PRESENT.",
+          "who": "ch6_banquet_recording"
+        },
+        "Four chairs slide back from the banquet table.",
+        {
+          "say": "WE HAVE RESERVED YOUR USUAL SEATS.",
+          "who": "ch6_banquet_recording"
+        },
+        "For a moment, you feel an uncomfortable sense of familiarity.\n\nThe photograph emerges from the slot. You put it away."
+      ],
+      "choices": [
+        {
+          "id": "table",
+          "kind": "action",
+          "text": "APPROACH THE BANQUET TABLE.",
+          "to": "ch6_banquet_table"
+        },
+        {
+          "id": "edge",
+          "kind": "action",
+          "text": "WALK AROUND THE EDGE OF THE HALL.",
+          "to": "ch6_banquet_perimeter"
+        },
+        {
+          "id": "hall",
+          "kind": "action",
+          "text": "RETURN TO THE BANQUET ENTRANCE.",
+          "to": "ch6_banquet_boundary"
+        }
+      ],
+      "effects": {
+        "set": {
+          "ch6_banquet_registered": true,
+          "ch6_banquet_party": 4,
+          "ch6_banquet_registration": "photo"
+        }
+      }
+    },
+    "ch6_banquet_ring": {
+      "mode": "narrative",
+      "scene": "catering/banquet_hall",
+      "text": [
+        "You hold the wedding ring over the little glass scanner.\n\nA light travels around the band.",
+        {
+          "say": "MARRIAGE DETECTED. COMPLIMENTARY DINNER FOR TWO.",
+          "who": "ch6_banquet_recording"
+        },
+        "Two chairs slide back. A tiny vase of artificial flowers rises between the plates.\n\nA paper ribbon unfurls across the table.\n\nCONGRATULATIONS TO YOU BOTH.",
+        {
+          "say": "THERE ISN'T A BOTH.",
+          "who": "you"
+        },
+        {
+          "say": "YOUR OTHER HALF MAY JOIN YOU AT ANY TIME.",
+          "who": "ch6_banquet_recording"
+        },
+        "You put the ring away."
+      ],
+      "choices": [
+        {
+          "id": "table",
+          "kind": "action",
+          "text": "APPROACH THE BANQUET TABLE.",
+          "to": "ch6_banquet_table"
+        },
+        {
+          "id": "edge",
+          "kind": "action",
+          "text": "WALK AROUND THE EDGE OF THE HALL.",
+          "to": "ch6_banquet_perimeter"
+        },
+        {
+          "id": "hall",
+          "kind": "action",
+          "text": "RETURN TO THE BANQUET ENTRANCE.",
+          "to": "ch6_banquet_boundary"
+        }
+      ],
+      "effects": {
+        "set": {
+          "ch6_banquet_registered": true,
+          "ch6_banquet_party": 2,
+          "ch6_banquet_registration": "ring"
+        }
+      }
+    },
+    "ch6_banquet_table": {
+      "mode": "narrative",
+      "scene": "catering/banquet_hall",
+      "text": [
+        "The banquet table stretches almost the entire length of the hall.\n\nAn automatic table-setting carriage runs along rails above it. It lowers a complete arrangement of crockery onto each section of the table before moving to the next.",
+        {
+          "if": {
+            "flagIs": [
+              "ch6_banquet_party",
+              1
+            ]
+          },
+          "desc": "One chair stands ready beside a place card bearing the words RESERVED FOR ONE."
+        },
+        {
+          "if": {
+            "flagIs": [
+              "ch6_banquet_party",
+              2
+            ]
+          },
+          "desc": "Two chairs stand ready. One appears to be awaiting your companion."
+        },
+        {
+          "if": {
+            "flagIs": [
+              "ch6_banquet_party",
+              4
+            ]
+          },
+          "desc": "Four chairs stand ready. All four are conspicuously empty."
+        },
+        {
+          "if": {
+            "flagIs": [
+              "ch6_banquet_registration",
+              "photo"
+            ]
+          },
+          "desc": "Three of them look rather familiar."
+        },
+        {
+          "if": {
+            "notFlag": "ch6_banquet_cloth_attempted"
+          },
+          "desc": "Near the end of the table, a little sign reads: AUTOMATIC TABLECLOTH REMOVAL — NO DISTURBANCE TO SERVICE.\n\nThe end of the cloth hangs tantalizingly close to your hand."
+        },
+        {
+          "if": {
+            "flag": "ch6_banquet_cloth_success"
+          },
+          "desc": "The plates at the end of the table stand on bare polished wood. The cloth is still bundled on a nearby chair."
+        },
+        {
+          "if": {
+            "flag": "ch6_banquet_crockery_broken"
+          },
+          "desc": "The little sweeping arm has pushed most of the broken crockery into a dustpan."
+        },
+        "Across the table you can see a passage marked PUBLIC EXIT. You could walk all the way around to it. Alternatively, there is a rather direct route over the table."
+      ],
+      "choices": [
+        {
+          "id": "cloth",
+          "kind": "action",
+          "text": "TRY THE TABLECLOTH TRICK.",
+          "to": "ch6_banquet_cloth_setup",
+          "if": {
+            "notFlag": "ch6_banquet_cloth_attempted"
+          },
+          "missingReason": "ALREADY ATTEMPTED"
+        },
+        {
+          "id": "cross",
+          "kind": "action",
+          "text": "TAKE A SHORTCUT ACROSS THE BANQUET TABLE.",
+          "to": "ch6_banquet_cross_setup",
+          "if": {
+            "notFlag": "ch6_banquet_cross_attempted"
+          },
+          "missingReason": "SHORTCUT ALREADY ATTEMPTED"
+        },
+        {
+          "id": "edge",
+          "kind": "action",
+          "text": "WALK AROUND THE EDGE OF THE HALL.",
+          "to": "ch6_banquet_perimeter"
+        },
+        {
+          "id": "reception",
+          "kind": "action",
+          "text": "EXAMINE THE RECEPTION MACHINE.",
+          "to": "ch6_banquet_reception"
+        },
+        {
+          "id": "hall",
+          "kind": "action",
+          "text": "RETURN TO THE BANQUET ENTRANCE.",
+          "to": "ch6_banquet_boundary"
+        }
+      ]
+    },
+    "ch6_banquet_cloth_setup": {
+      "mode": "narrative",
+      "scene": "catering/banquet_hall",
+      "text": [
+        "You take hold of the corner of the tablecloth.\n\nThe machine appears quite confident that it can remove the cloth without moving a single plate.\n\nYou remember seeing somebody do this once.\n\nIt occurs to you that you have never actually tried it.",
+        {
+          "say": "PLEASE DO NOT DISTURB THE TABLE SETTINGS.",
+          "who": "ch6_banquet_recording"
+        },
+        "You give the cloth an experimental little tug."
+      ],
+      "choices": [
+        {
+          "id": "pull",
+          "kind": "action",
+          "text": "WHIP THE CLOTH OUT FROM UNDER THE CROCKERY.",
+          "if": {
+            "notFlag": "ch6_banquet_cloth_attempted"
+          },
+          "missingReason": "ALREADY ATTEMPTED",
+          "check": {
+            "id": "ch6_banquet_tablecloth",
+            "sides": 6,
+            "need": 5
+          },
+          "pass": {
+            "to": "ch6_banquet_cloth_success"
+          },
+          "fail": {
+            "to": "ch6_banquet_cloth_failure"
+          }
+        },
+        {
+          "id": "retreat",
+          "kind": "action",
+          "text": "LET GO OF THE CLOTH.",
+          "to": "ch6_banquet_table"
+        }
+      ]
+    },
+    "ch6_banquet_cloth_success": {
+      "mode": "narrative",
+      "scene": "catering/banquet_hall",
+      "text": [
+        "You pull the cloth with a single magnificent flourish.\n\nEvery plate remains in place.\n\nA teaspoon spins lazily and comes to rest.\n\nYou look around for someone to have seen it.\n\nThere is nobody.",
+        {
+          "say": "TABLE CLOTH MISSING. SERVICE NOT READY.",
+          "who": "ch6_banquet_recording"
+        },
+        "A little arm attempts to tuck in a corner of cloth that is no longer there.\n\nYou drape the cloth over an empty chair."
+      ],
+      "choices": [
+        {
+          "id": "table",
+          "kind": "action",
+          "text": "APPROACH THE BANQUET TABLE.",
+          "to": "ch6_banquet_table"
+        },
+        {
+          "id": "edge",
+          "kind": "action",
+          "text": "WALK AROUND THE EDGE OF THE HALL.",
+          "to": "ch6_banquet_perimeter"
+        },
+        {
+          "id": "hall",
+          "kind": "action",
+          "text": "RETURN TO THE BANQUET ENTRANCE.",
+          "to": "ch6_banquet_boundary"
+        }
+      ],
+      "effects": {
+        "set": {
+          "ch6_banquet_cloth_attempted": true,
+          "ch6_banquet_cloth_success": true
+        }
+      }
+    },
+    "ch6_banquet_cloth_failure": {
+      "mode": "narrative",
+      "scene": "catering/banquet_hall",
+      "text": [
+        "You pull the cloth with a single magnificent flourish.\n\nFor an instant, the entire arrangement of plates, forks and glasses comes with it.\n\nThen gravity intervenes.\n\nThe hall echoes with the sound of an astonishing amount of crockery breaking.",
+        {
+          "say": "PARTIAL TABLE CLEARANCE RECORDED.",
+          "who": "ch6_banquet_recording"
+        },
+        "A little sweeping arm unfolds beneath the table.\n\nYou decide not to wait for a round of applause."
+      ],
+      "choices": [
+        {
+          "id": "table",
+          "kind": "action",
+          "text": "APPROACH THE BANQUET TABLE.",
+          "to": "ch6_banquet_table"
+        },
+        {
+          "id": "edge",
+          "kind": "action",
+          "text": "WALK AROUND THE EDGE OF THE HALL.",
+          "to": "ch6_banquet_perimeter"
+        },
+        {
+          "id": "hall",
+          "kind": "action",
+          "text": "RETURN TO THE BANQUET ENTRANCE.",
+          "to": "ch6_banquet_boundary"
+        }
+      ],
+      "effects": {
+        "set": {
+          "ch6_banquet_cloth_attempted": true,
+          "ch6_banquet_crockery_broken": true
+        }
+      }
+    },
+    "ch6_banquet_cross_setup": {
+      "mode": "narrative",
+      "scene": "catering/banquet_hall",
+      "text": [
+        "You pull a chair back and put one foot on it.\n\nA little sign on the overhead carriage reads:\n\nAUTOMATIC TABLE COVER\nKEEP CLEAR DURING LOWERING\n\nA heavy silver warming hood hangs beneath the carriage. It is wide enough to cover a whole section of the banquet table.",
+        {
+          "say": "TABLE COVER DESCENDING SHORTLY.",
+          "who": "ch6_banquet_recording"
+        },
+        "The public exit is almost directly opposite you.\n\nYou reckon you could get across before the hood comes down."
+      ],
+      "choices": [
+        {
+          "id": "cross",
+          "kind": "action",
+          "text": "CLAMBER ACROSS THE TABLE BEFORE THE COVER LOWERS.",
+          "if": {
+            "notFlag": "ch6_banquet_cross_attempted"
+          },
+          "missingReason": "ALREADY ATTEMPTED",
+          "check": {
+            "id": "ch6_banquet_cross",
+            "sides": 6,
+            "need": 4
+          },
+          "pass": {
+            "to": "ch6_banquet_cross_success"
+          },
+          "fail": {
+            "to": "ch6_banquet_cross_fatal"
+          }
+        },
+        {
+          "id": "edge",
+          "kind": "action",
+          "text": "WALK AROUND THE EDGE OF THE HALL.",
+          "to": "ch6_banquet_perimeter"
+        },
+        {
+          "id": "down",
+          "kind": "action",
+          "text": "STEP BACK DOWN.",
+          "to": "ch6_banquet_table"
+        }
+      ]
+    },
+    "ch6_banquet_cross_success": {
+      "mode": "narrative",
+      "scene": "catering/banquet_hall",
+      "text": [
+        "You step onto the table.\n\nSeveral place settings rearrange themselves beneath your shoes.\n\nThe carriage begins to lower the great silver cover. You scramble across the last few feet and drop into an empty chair on the other side.",
+        {
+          "say": "ONE PLACE OCCUPIED.",
+          "who": "ch6_banquet_recording"
+        },
+        "You spring to your feet before anything else can happen.\n\nThe public exit is directly ahead."
+      ],
+      "choices": [
+        {
+          "id": "exit",
+          "kind": "action",
+          "text": "APPROACH THE PUBLIC EXIT.",
+          "to": "ch6_public_exit_boundary"
+        },
+        {
+          "id": "edge",
+          "kind": "action",
+          "text": "WALK AROUND THE EDGE OF THE HALL.",
+          "to": "ch6_banquet_perimeter"
+        }
+      ],
+      "effects": {
+        "set": {
+          "ch6_banquet_cross_attempted": true,
+          "ch6_banquet_cross_outcome": "escaped"
+        }
+      }
+    },
+    "ch6_banquet_cross_fatal": {
+      "mode": "narrative",
+      "scene": "catering/banquet_hall",
+      "text": [
+        "You step onto the table.\n\nA plate slides beneath your shoe. You sit down with considerably more force than you intended.",
+        {
+          "say": "ONE PLACE OCCUPIED.",
+          "who": "ch6_banquet_recording"
+        },
+        "The warming hood descends. You try to scramble out from beneath its rim, but the heavy cover settles onto the table before you can move clear.\n\nThe carriage locks it into position.",
+        {
+          "say": "PLEASE KEEP COVERED UNTIL SERVICE.",
+          "who": "ch6_banquet_recording"
+        },
+        "A little arm adjusts the fork beside the hood by approximately half an inch."
+      ],
+      "choices": [
+        {
+          "id": "restart_table_for_one",
+          "kind": "system",
+          "text": "BEGIN AGAIN",
+          "restart": true
+        }
+      ],
+      "end": true,
+      "effects": {
+        "set": {
+          "ch6_banquet_cross_attempted": true,
+          "ch6_banquet_cross_outcome": "fatal"
+        }
+      },
+      "deathPopup": {
+        "id": "ch6_table_for_one",
+        "title": "TABLE FOR ONE",
+        "description": "Your place has been set. You will be kept warm until the remaining guests arrive.",
+        "button": "BEGIN AGAIN",
+        "status": "draft-review",
+        "artRef": "catering/table_for_one"
+      },
+      "endingArt": "catering/table_for_one",
+      "notes": "Fatal hidden d6 failure; heavy warming hood traps/crushes player before relief. Aftermath: locked oversized silver warming hood on banquet table, displaced plate, one abandoned shoe, surrounding empty seats. No player face/body/gore; art demand only."
+    },
+    "ch6_banquet_perimeter": {
+      "mode": "narrative",
+      "scene": "catering/banquet_hall",
+      "text": [
+        "You follow the wall around the banquet hall.\n\nA small serving trolley trundles past with a plate for each empty chair.",
+        {
+          "if": {
+            "flag": "ch6_handwasher_restored"
+          },
+          "desc": "A returning trolley is marked AUXILIARY WASHING. It turns towards the cafeteria."
+        },
+        "At the far end of the hall, three signs point in different directions.\n\nPUBLIC EXIT\nEXHIBITION PASSAGE\nSERVICE AND DISTRIBUTION"
+      ],
+      "choices": [
+        {
+          "id": "exit",
+          "kind": "action",
+          "text": "FOLLOW THE PUBLIC EXIT SIGN.",
+          "to": "ch6_public_exit_boundary"
+        },
+        {
+          "id": "dispatch",
+          "kind": "action",
+          "text": "FOLLOW THE SERVICE AND DISTRIBUTION SIGN.",
+          "to": "ch6_dispatch_boundary"
+        },
+        {
+          "id": "scullery",
+          "kind": "action",
+          "text": "FOLLOW THE SERVICE PASSAGE TO THE DISHWASHER.",
+          "to": "ch6_scullery_walkway"
+        },
+        {
+          "id": "backstage",
+          "kind": "action",
+          "text": "FOLLOW THE EXHIBITION PASSAGE.",
+          "to": "ch6_backstage_passage"
+        },
+        {
+          "id": "hall",
+          "kind": "action",
+          "text": "RETURN TO THE BANQUET ENTRANCE.",
+          "to": "ch6_banquet_boundary"
+        }
+      ]
+    },
+    "ch6_public_exit_boundary": {
+      "mode": "narrative",
+      "scene": "catering/public_exit",
+      "text": "[WORK IN PROGRESS — final public walkway departure to be authored in Batch 10.]",
+      "choices": [
+        {
+          "id": "review_return",
+          "kind": "action",
+          "text": "RETURN TO THE BANQUET HALL.",
+          "to": "ch6_banquet_perimeter"
+        }
+      ],
+      "notes": "REVIEW BOUNDARY ONLY — not an ending. Final public walkway route to be completed with the other chapter exits."
     }
   }
 }

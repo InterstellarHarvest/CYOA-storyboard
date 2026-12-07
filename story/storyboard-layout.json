@@ -1049,7 +1049,6 @@
               "ch6_refill_stapler",
               "ch6_refill_solved",
               "ch6_refill_passage",
-              "ch6_banquet_boundary",
               "ch6_potato_win",
               "ch6_potato_fail",
               "ch6_potato_spoon_win",
@@ -1180,6 +1179,34 @@
             "title": "Distribution yard · next review boundary",
             "nodes": [
               "ch6_dispatch_boundary"
+            ]
+          },
+          {
+            "id": "banquet",
+            "title": "Banquet hall · empty places and automatic table service",
+            "nodes": [
+              "ch6_banquet_boundary",
+              "ch6_banquet_reception",
+              "ch6_banquet_one",
+              "ch6_banquet_two",
+              "ch6_banquet_four",
+              "ch6_banquet_photo",
+              "ch6_banquet_ring",
+              "ch6_banquet_table",
+              "ch6_banquet_cloth_setup",
+              "ch6_banquet_cloth_success",
+              "ch6_banquet_cloth_failure",
+              "ch6_banquet_cross_setup",
+              "ch6_banquet_cross_success",
+              "ch6_banquet_cross_fatal",
+              "ch6_banquet_perimeter"
+            ]
+          },
+          {
+            "id": "public_exit_lead",
+            "title": "Public exit · final review boundary",
+            "nodes": [
+              "ch6_public_exit_boundary"
             ]
           }
         ]
