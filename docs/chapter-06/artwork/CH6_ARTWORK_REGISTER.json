@@ -96,7 +96,7 @@
         206
       ],
       "brief": "Public restroom off cafeteria, ordinary brass-handled door, restroom symbol, handwasher within, small queue on initial approach.",
-      "status": "generated",
+      "status": "approved",
       "selected": null,
       "variants": [
         {
@@ -135,7 +135,7 @@
             "nativeSHA256": "1d1d748bf4c3abac2e866cb7decbcee3e3ba73ed532cef1a6ef08818a48f7f75",
             "colors": 85,
             "repositoryPNG": null,
-            "review": "Unselected; doorframe alignment and fixed background continuity need checking against A.",
+            "review": "Owner accepted prior review; native dimensions, checksum and exact 4x verified. Canonical bindings pending.",
             "approval": "Owner accepted prior A/B review on 2026-12-07 (good so far, contonue)."
           }
         },
@@ -143,23 +143,39 @@
           "id": "auxiliary",
           "trigger": "ch6_handwasher_restored",
           "brief": "Same corridor, door open, operational washer, dirty/clean dish trolleys, auxiliary sign; overrides locked/queue; must support repair-first route.",
-          "status": "generated",
-          "selected": null,
-          "candidate": {
-            "candidate": "P01-C v04",
-            "sourceApproval": "Owner approved revised generated source with improved signage on 2026-12-07 (excellent). Native derivative with precise bitmap lettering still requires visual verification.",
-            "sourceLibraryFileId": "libfile_e7579c6781c08191a4535eda1030c31f",
-            "nativeFilename": "CH6_P01C_v04_314x206.png",
+          "status": "approved",
+          "selected": {
+            "candidate": "P01-C v06",
+            "approval": "Owner approved exact native/4x review on 2026-12-07 ('excedllent').",
+            "nativeFilename": "CH6_P01C_v06_crisp_314x206.png",
             "nativeSize": [
               314,
               206
             ],
-            "nativeSHA256": "eaaccb7ca511fa4af6272853301899b4f6a449f027ba4dc1761536aef163332c",
-            "colors": 132,
-            "nativeLibraryFileId": "libfile_806b9aa7948c8191b27e797bf9e8303f",
+            "nativeSHA256": "31e7704a9a64fd33b7b6f580f7ecfc8d7296fc025c72031753afa3ff80ae24e4",
+            "colors": 117,
+            "nativeLibraryFileId": "libfile_a2a6ad4f83b48191a9db51376222dcf8",
+            "previewLibraryFileId": "libfile_0128ef74684c8191a7fe2c3b9ab50d7a",
             "repositoryPNG": null,
-            "review": "Native source-derived image, sign refined using hard-edged bitmap lettering; split DISHWASHING over two lines to fit. Exact 4x preview available; no canonical binding. Source approved, native derivative not explicitly selected yet."
-          }
+            "review": "Hard-edged native sampling, no dithering, separate color ramps, original composition and bitmap sign retained; exact 4x verified pixel-for-pixel."
+          },
+          "superseded": [
+            {
+              "candidate": "P01-C v04",
+              "sourceApproval": "Owner approved revised generated source with improved signage on 2026-12-07 (excellent). Native derivative with precise bitmap lettering still requires visual verification.",
+              "sourceLibraryFileId": "libfile_e7579c6781c08191a4535eda1030c31f",
+              "nativeFilename": "CH6_P01C_v04_314x206.png",
+              "nativeSize": [
+                314,
+                206
+              ],
+              "nativeSHA256": "eaaccb7ca511fa4af6272853301899b4f6a449f027ba4dc1761536aef163332c",
+              "colors": 132,
+              "nativeLibraryFileId": "libfile_806b9aa7948c8191b27e797bf9e8303f",
+              "repositoryPNG": null,
+              "review": "Native source-derived image, sign refined using hard-edged bitmap lettering; split DISHWASHING over two lines to fit. Exact 4x preview available; no canonical binding. Source approved, native derivative not explicitly selected yet."
+            }
+          ]
         }
       ]
     },
@@ -1161,14 +1177,19 @@
   ],
   "pilot": {
     "id": "P01",
-    "status": "partially-approved",
+    "status": "approved-pending-binary-transfer",
     "frames": [
       "P01-A restroom initial queue/open door",
       "P01-B same camera closed folding sign, attendant, queue gone",
       "P01-C same camera auxiliary dishwashing, open doorway, dirty/clean trolleys"
     ],
     "requirements": "Generate A first, edit same image for B/C; lock structural pixels outside deliberate change masks; compare native 314x206 and nearest-neighbor 1256x824 with actual approved references. No programmatic drawn production art. Candidates remain unselected until owner approval.",
-    "reviewCheckpoint": "P01 A/B approved; C v04 generated source approved, native bitmap-sign derivative ready for verification. Final review bundle Library libfile_2d200ff47f548191a1f25a2a4a456ca8. Actual PNG GitHub transfer pending. No canonical bindings. Next batch cafeteria exterior and automatic tray-service environments; reject off-scope images. Exact context percentage unavailable; recommend handoff before starting Batch A."
+    "reviewCheckpoint": "All P01 states selected: A v03, B v03, C v06. Native 314x206, exact 1256x824 verified pixel-for-pixel for all three; colors 84/85/117 combined. All approved bytes preserved in Library bundle. Actual PNG GitHub transfer outstanding: container git cannot resolve github.com; connector cannot directly ingest local binary files. No canonical bindings or narrative changes. Next batch A: cafeteria exterior, entrance, automatic tray service and pursuing lunch trolley. Use fresh chat due to accumulated image generations; exact context percentage unavailable. Prioritize Chapter 5 detail density, independent NPC ramps, crisp native bitmap signage, reusable scene backgrounds, and genuine 1x/4x checks. Do not repeat the pilot.",
+    "approvedBundle": {
+      "filename": "CH6_P01_approved.zip",
+      "libraryFileId": "libfile_e0fb6120957c81919baa20c5433b9331",
+      "contents": "Three approved native PNGs, exact 4x previews and SHA-256 receipt."
+    }
   },
   "references": [
     {
