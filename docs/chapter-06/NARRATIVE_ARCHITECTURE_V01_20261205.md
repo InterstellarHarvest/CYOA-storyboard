@@ -195,3 +195,7 @@ Reuse scene backgrounds: exterior, public cafeteria, restroom passage, refill re
 
 ## QA and integration gates
 Full authoring before manifest registration. Use chapter-06.draft.json, stable IDs, development.notForGameplay true; check exact schema and sync filtering before any integration. Keep draft isolated from game. Audit all five arrivals and direct review fallback, all paths with/without optional items, all checks, no repeat rewards, no unintended terminal or unreachable node, no successful relief, no forced earlier state loss. Review actual tool suites and run them before reporting results. Draft PR only once complete chapter ready; no merge/deployment without owner approval.
+
+
+## Batch 07 authored pressure-fault consequence
+Handwasher priority genuinely restores normal pressure and pauses the big dishwasher. The automatic auxiliary service redirects dirty crockery to the restored handwashing station; the public restroom becomes a temporary auxiliary dishwashing area closed to the public. Toilets remain independently supplied. No repeat fault or successful relief. See BATCH_07_NOT_DISHWASHER_SAFE.md for implementation and state rules.

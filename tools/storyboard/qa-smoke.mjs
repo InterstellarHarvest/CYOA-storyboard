@@ -194,7 +194,7 @@ const legacyCh3Raw=fs.readFileSync(path.join(root,'story/chapters/chapter-03.dra
 assert.ok(legacyCh3Raw.equals(archivedChapter3),'legacy Chapter 3 draft file retained byte-for-byte');
 const legacyCh3=JSON.parse(legacyCh3Raw.toString('utf8'));
 const fatalIds={
-  'chapter-06':['ch6_beverage_institutional_fatal','ch6_food_dinner_fatal','ch6_pudding_fatal','ch6_digestive_toilet_fatal'],
+  'chapter-06':['ch6_beverage_institutional_fatal','ch6_food_dinner_fatal','ch6_pudding_fatal','ch6_digestive_toilet_fatal','ch6_scullery_tray_fatal'],
   'chapter-01':['exit_chair_fatal'],
   'chapter-02':['fatal_sorter','fatal_hopper','fatal_transformation','fatal_planting','fatal_roots'],
   'chapter-03':[],

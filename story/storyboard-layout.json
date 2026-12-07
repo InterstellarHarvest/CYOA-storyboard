@@ -961,8 +961,7 @@
             "title": "Arrival and exterior",
             "nodes": [
               "ch6_arrival",
-              "ch6_exterior",
-              "ch6_delivery_boundary"
+              "ch6_exterior"
             ]
           },
           {
@@ -1023,8 +1022,7 @@
             "nodes": [
               "ch6_wc_follow_waiter",
               "ch6_wc_divert",
-              "ch6_wc_return_tray",
-              "ch6_dish_return_boundary"
+              "ch6_wc_return_tray"
             ]
           },
           {
@@ -1141,6 +1139,47 @@
               "ch6_backstage_passage",
               "ch6_backstage_staff_pass",
               "ch6_backstage_examiner"
+            ]
+          },
+          {
+            "id": "delivery",
+            "title": "Delivery entrance · crockery intake",
+            "nodes": [
+              "ch6_delivery_boundary",
+              "ch6_delivery_intake",
+              "ch6_delivery_staff"
+            ]
+          },
+          {
+            "id": "scullery",
+            "title": "Industrial scullery · tray shortcut and water pressure",
+            "nodes": [
+              "ch6_dish_return_boundary",
+              "ch6_scullery_washer",
+              "ch6_scullery_tray",
+              "ch6_scullery_tray_success",
+              "ch6_scullery_tray_fatal",
+              "ch6_scullery_walkway",
+              "ch6_pressure_cabinet",
+              "ch6_pressure_handle_step",
+              "ch6_pressure_handle_hook",
+              "ch6_pressure_leave",
+              "ch6_pressure_restore"
+            ]
+          },
+          {
+            "id": "restroom_restored",
+            "title": "Handwasher restored · auxiliary dishwashing",
+            "nodes": [
+              "ch6_wc_repaired",
+              "ch6_wc_aux_argument"
+            ]
+          },
+          {
+            "id": "dispatch_lead",
+            "title": "Distribution yard · next review boundary",
+            "nodes": [
+              "ch6_dispatch_boundary"
             ]
           }
         ]

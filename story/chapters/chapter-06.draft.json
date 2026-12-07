@@ -3,9 +3,9 @@
   "start": "ch6_arrival",
   "scene": "catering/exterior",
   "development": {
-    "status": "partial-narrative-review-batch-06",
+    "status": "partial-narrative-review-batch-07",
     "notForGameplay": true,
-    "reviewCheckpoint": "Batches 01–06 and early mechanics authored; owner approved Batch 06 except requested additional cutaway-toilet fatality, now implemented as draft. Five hidden check families, four draft fatal endings; three temporary review boundaries (delivery, dish return, banquet). Independent toilet supply and mandatory handwashing closure preserved. No artwork selected. Storyboard only.",
+    "reviewCheckpoint": "Batches 01–07 and early mechanics authored; six hidden check families, five draft fatal endings; two temporary review boundaries (banquet and distribution). Handwasher can be restored, but auxiliary dishwashing closes restroom; independent toilet supply preserved. No artwork selected. Storyboard only.",
     "authority": [
       "docs/chapter-06/NARRATIVE_ARCHITECTURE_V01_20261205.md"
     ],
@@ -498,10 +498,22 @@
       "mode": "narrative",
       "scene": "catering/restroom_passage",
       "text": [
-        "There it is.\n\nA door. A little brass handle. A perfectly conventional sign.\n\nA man steps out, drying his hands on his trousers.",
         {
           "if": {
-            "flag": "ch6_food_stained"
+            "flag": "ch6_handwasher_restored"
+          },
+          "desc": "You hear running water beyond the restroom door. The handwashing station is working again."
+        },
+        {
+          "if": {
+            "notFlag": "ch6_handwasher_restored"
+          },
+          "desc": "There it is.\n\nA door. A little brass handle. A perfectly conventional sign.\n\nA man steps out, drying his hands on his trousers."
+        },
+        {
+          "if": {
+            "flag": "ch6_food_stained",
+            "notFlag": "ch6_handwasher_restored"
           },
           "desc": "You attempt to brush a piece of bread roll from your shirt."
         },
@@ -510,7 +522,8 @@
             "flagIs": [
               "ch6_tray_status",
               "following"
-            ]
+            ],
+            "notFlag": "ch6_handwasher_restored"
           },
           "desc": "The trolley stops behind you."
         },
@@ -519,18 +532,38 @@
             "flagIs": [
               "ch6_tray_status",
               "accepted"
-            ]
+            ],
+            "notFlag": "ch6_handwasher_restored"
           },
           "desc": "You hold the tray under one arm. The bread roll shifts."
         },
-        "You join the line. There are only two people ahead of you.\n\nFor the first time today, you find yourself approving of a queue."
+        {
+          "if": {
+            "notFlag": "ch6_handwasher_restored"
+          },
+          "desc": "You join the line. There are only two people ahead of you.\n\nFor the first time today, you find yourself approving of a queue."
+        }
       ],
       "choices": [
         {
           "id": "continue",
           "kind": "continue",
           "text": "CONTINUE",
-          "to": "ch6_wc_boundary"
+          "to": "ch6_wc_boundary",
+          "if": {
+            "notFlag": "ch6_handwasher_restored"
+          },
+          "displayGroup": "wc_continue"
+        },
+        {
+          "id": "continue_repaired",
+          "kind": "continue",
+          "text": "CONTINUE",
+          "to": "ch6_wc_repaired",
+          "if": {
+            "flag": "ch6_handwasher_restored"
+          },
+          "displayGroup": "wc_continue"
         }
       ],
       "effects": {
@@ -590,16 +623,58 @@
     "ch6_delivery_boundary": {
       "mode": "narrative",
       "scene": "catering/delivery_entrance",
-      "text": "[WORK IN PROGRESS — delivery entrance and dish return route to be written.]",
-      "choices": [
+      "text": [
         {
-          "id": "review_return",
-          "kind": "action",
-          "text": "RETURN TO EARLIER REVIEW SECTION.",
-          "to": "ch6_exterior"
+          "if": {
+            "notFlag": "ch6_handwasher_restored"
+          },
+          "desc": "You round the building.\n\nA succession of little electric trolleys emerge from an opening in the wall. Each carries a neatly stacked load of dirty dishes.\n\nThey disappear through a pair of rubber flaps beneath a sign:\n\nCROCKERY INTAKE"
+        },
+        {
+          "if": {
+            "flag": "ch6_handwasher_restored"
+          },
+          "desc": "A line of loaded trolleys waits outside the crockery intake. Its rubber flaps hang motionless."
+        },
+        "Beside the opening is a considerably smaller door.\n\nA notice directs visitors to the public dish-return area.",
+        {
+          "if": {
+            "notFlag": "ch6_handwasher_restored"
+          },
+          "desc": "You listen to the machinery inside.\n\nIt sounds as though somebody is washing an entire village."
         }
       ],
-      "notes": "REVIEW BOUNDARY ONLY — next batch unwritten; not an ending. Review-only return card to be replaced. No narrative completion, state reward or gameplay handoff."
+      "choices": [
+        {
+          "id": "dish",
+          "kind": "action",
+          "text": "FOLLOW THE DISH-RETURN SIGNS.",
+          "to": "ch6_dish_return_boundary",
+          "effects": {
+            "set": {
+              "ch6_service_access": "public_return"
+            }
+          }
+        },
+        {
+          "id": "intake",
+          "kind": "action",
+          "text": "EXAMINE THE CROCKERY INTAKE.",
+          "to": "ch6_delivery_intake"
+        },
+        {
+          "id": "around",
+          "kind": "action",
+          "text": "CONTINUE AROUND THE BUILDING.",
+          "to": "ch6_dispatch_boundary"
+        },
+        {
+          "id": "exterior",
+          "kind": "action",
+          "text": "RETURN TO THE CAFETERIA ENTRANCE.",
+          "to": "ch6_exterior"
+        }
+      ]
     },
     "ch6_beverage_boundary": {
       "mode": "narrative",
@@ -982,7 +1057,18 @@
       "mode": "narrative",
       "scene": "catering/restroom_passage",
       "text": [
-        "You catch up with the waiter beside the dish-return belt.",
+        {
+          "if": {
+            "flag": "ch6_handwasher_restored"
+          },
+          "desc": "You find the waiter beside the diverted dish-return belt. He is loading dirty plates onto a trolley bound for the restroom."
+        },
+        {
+          "if": {
+            "notFlag": "ch6_handwasher_restored"
+          },
+          "desc": "You catch up with the waiter beside the dish-return belt."
+        },
         {
           "if": {
             "flagIs": [
@@ -992,14 +1078,24 @@
           },
           "desc": "Your trolley rolls up behind you. The waiter looks at the bowl of soup, then at the trolley.\n\nHe seems to be waiting for you to finish."
         },
-        "The waiter puts the unused glasses on a passing belt. Above it hangs a sign: DISH RETURN."
+        {
+          "if": {
+            "notFlag": "ch6_handwasher_restored"
+          },
+          "desc": "The waiter puts the unused glasses on a passing belt. Above it hangs a sign: DISH RETURN."
+        }
       ],
       "choices": [
         {
           "id": "take_route",
           "kind": "action",
           "text": "FOLLOW THE DISH-RETURN BELT.",
-          "to": "ch6_dish_return_boundary"
+          "to": "ch6_dish_return_boundary",
+          "effects": {
+            "set": {
+              "ch6_service_access": "public_return"
+            }
+          }
         },
         {
           "id": "divert",
@@ -1054,7 +1150,12 @@
           "id": "follow",
           "kind": "action",
           "text": "FOLLOW THE DISH-RETURN BELT.",
-          "to": "ch6_dish_return_boundary"
+          "to": "ch6_dish_return_boundary",
+          "effects": {
+            "set": {
+              "ch6_service_access": "public_return"
+            }
+          }
         },
         {
           "id": "dining",
@@ -1073,7 +1174,12 @@
           "id": "follow",
           "kind": "action",
           "text": "FOLLOW THE DISH-RETURN BELT.",
-          "to": "ch6_dish_return_boundary"
+          "to": "ch6_dish_return_boundary",
+          "effects": {
+            "set": {
+              "ch6_service_access": "public_return"
+            }
+          }
         },
         {
           "id": "dining",
@@ -1161,19 +1267,35 @@
       "text": [
         {
           "if": {
-            "flag": "ch6_wc_door_locked"
+            "flag": "ch6_wc_door_locked",
+            "notFlag": "ch6_handwasher_restored"
           },
           "desc": "The restroom door is still locked."
         },
         {
           "if": {
-            "notFlag": "ch6_wc_door_locked"
+            "notFlag": "ch6_handwasher_restored"
           },
-          "desc": "The attendant is no longer at the doorway. A CLOSED sign hangs from the brass handle. You try it. The door is locked."
+          "desc": "A notice has been clipped to the CLOSED sign.\n\nTOILETS: OPERATIONAL\nHANDWASHING: SUSPENDED\nRESTROOM: CLOSED\n\nYou read it twice."
         },
-        "A notice has been clipped to the CLOSED sign.\n\nTOILETS: OPERATIONAL\nHANDWASHING: SUSPENDED\nRESTROOM: CLOSED\n\nYou read it twice."
+        {
+          "if": {
+            "flag": "ch6_handwasher_restored"
+          },
+          "desc": "The handwashing station is running. A line of dirty dishes is passing through the open restroom doorway."
+        }
       ],
       "choices": [
+        {
+          "id": "inspect_restored",
+          "kind": "action",
+          "text": "ASK THE ATTENDANT ABOUT THE RESTROOM.",
+          "to": "ch6_wc_repaired",
+          "if": {
+            "flag": "ch6_handwasher_restored"
+          },
+          "missingReason": "HANDWASHER NOT RESTORED"
+        },
         {
           "id": "key",
           "kind": "action",
@@ -1181,7 +1303,7 @@
           "to": "ch6_wc_key",
           "if": {
             "has": "wc_key",
-            "notFlag": "ch6_wc_key_tried"
+            "notFlag": "ch6_wc_key_unavailable"
           },
           "missingReason": "REQUIRES FACILITIES KEY / NOT IN INVENTORY OR ALREADY TRIED"
         },
@@ -1189,33 +1311,23 @@
           "id": "dining",
           "kind": "action",
           "text": "RETURN TO THE DINING AREA.",
-          "to": "ch6_wc_departure",
-          "effects": {
-            "set": {
-              "ch6_wc_door_locked": true
-            }
-          }
+          "to": "ch6_wc_departure"
         },
         {
           "id": "follow",
           "kind": "action",
           "text": "FOLLOW THE WAITER TOWARD THE DISH RETURN.",
-          "to": "ch6_wc_follow_waiter",
-          "effects": {
-            "set": {
-              "ch6_wc_door_locked": true
-            }
-          }
+          "to": "ch6_wc_follow_waiter"
         }
       ],
-      "notes": "Revisit does not replay the original queue or reopen the toilet. The two conditional lines depend on the entry state; final lock state set by the route on return, not required for future gates.",
+      "notes": "Conditional revisit recognizes restored handwasher and dishwashing diversion. Original queue never replays; key blocked after prior use or restoration.",
       "use": {
         "wc_key": {
           "kind": "action",
           "to": "ch6_wc_key",
           "if": {
             "has": "wc_key",
-            "notFlag": "ch6_wc_key_tried"
+            "notFlag": "ch6_wc_key_unavailable"
           }
         }
       }
@@ -1269,16 +1381,97 @@
     "ch6_dish_return_boundary": {
       "mode": "narrative",
       "scene": "catering/dish_return",
-      "text": "[WORK IN PROGRESS — dish return and industrial scullery to be written.]",
-      "choices": [
+      "text": [
         {
-          "id": "review_return",
-          "kind": "action",
-          "text": "RETURN TO THE EARLIER REVIEW SECTION.",
-          "to": "ch6_wc_departure"
+          "if": {
+            "flagIs": [
+              "ch6_service_access",
+              "staff_pass"
+            ]
+          },
+          "desc": "You emerge beside the dish-return machinery through the personnel entrance."
+        },
+        {
+          "if": {
+            "flagIs": [
+              "ch6_service_access",
+              "service_entry"
+            ]
+          },
+          "desc": "You emerge beside the dish-return machinery through the service passage."
+        },
+        {
+          "if": {
+            "notFlag": "ch6_handwasher_restored"
+          },
+          "desc": "The dish-return belt carries an unbroken succession of plates, glasses and little bowls.\n\nAn automatic arm removes a fork from a plate.\n\nAnother removes a piece of lettuce.\n\nA third removes something you would rather not identify.\n\nBeyond them stands the largest dishwasher you have ever seen.\n\nA thick water pipe disappears into its side.\n\nA considerably thinner pipe branches off toward the cafeteria.\n\nA little pressure gauge on the thinner pipe registers almost nothing."
+        },
+        {
+          "if": {
+            "notFlag": "ch6_handwasher_restored",
+            "flag": "ch6_pressure_control_clue"
+          },
+          "desc": "That must be the handwasher feed the attendant mentioned."
+        },
+        {
+          "if": {
+            "flag": "ch6_handwasher_restored"
+          },
+          "desc": "The enormous dishwasher is silent. The gauge on the thinner pipe now reads NORMAL.\n\nThe dish-return belt is still running, but a mechanical diverter directs the dirty trays down a different passage."
         }
       ],
-      "notes": "REVIEW BOUNDARY ONLY — next batch unwritten; not an ending. Review-only return card to be replaced. No narrative completion, state reward or gameplay handoff."
+      "choices": [
+        {
+          "id": "controls",
+          "kind": "action",
+          "text": "FOLLOW THE WATER PIPES TO THE CONTROLS.",
+          "to": "ch6_scullery_walkway"
+        },
+        {
+          "id": "washer",
+          "kind": "action",
+          "text": "EXAMINE THE DISHWASHER.",
+          "to": "ch6_scullery_washer"
+        },
+        {
+          "id": "walkway",
+          "kind": "action",
+          "text": "FOLLOW THE SERVICE WALKWAY.",
+          "to": "ch6_scullery_walkway"
+        },
+        {
+          "id": "wc",
+          "kind": "action",
+          "text": "GO TO THE PUBLIC RESTROOM.",
+          "to": "ch6_wc_passage",
+          "if": {
+            "notFlag": "ch6_public_wc_seen"
+          },
+          "displayGroup": "go_wc"
+        },
+        {
+          "id": "wc_again",
+          "kind": "action",
+          "text": "RETURN TO THE PUBLIC RESTROOM.",
+          "to": "ch6_wc_revisit",
+          "if": {
+            "flag": "ch6_public_wc_seen"
+          },
+          "displayGroup": "go_wc"
+        },
+        {
+          "id": "backstage",
+          "kind": "action",
+          "text": "FOLLOW THE EXHIBITION SERVICE PASSAGE.",
+          "to": "ch6_backstage_passage"
+        },
+        {
+          "id": "delivery",
+          "kind": "action",
+          "text": "GO TO THE DELIVERY ENTRANCE.",
+          "to": "ch6_delivery_boundary"
+        }
+      ]
     },
     "ch6_wc_rule": {
       "mode": "dialogue",
@@ -3145,7 +3338,8 @@
           "ch6_wc_key_tried": true,
           "ch6_wc_door_locked": true,
           "ch6_water_fault_known": true,
-          "ch6_pressure_control_clue": true
+          "ch6_pressure_control_clue": true,
+          "ch6_wc_key_unavailable": true
         }
       }
     },
@@ -4629,16 +4823,32 @@
         "The real public conveniences are back in the cafeteria. Just past the desserts.",
         {
           "if": {
-            "flag": "ch6_wc_closed"
+            "flag": "ch6_wc_closed",
+            "notFlag": "ch6_handwasher_restored"
           },
           "say": "THE HANDWASHER IS BROKEN.",
           "who": "you"
         },
         {
           "if": {
-            "flag": "ch6_wc_closed"
+            "flag": "ch6_wc_closed",
+            "notFlag": "ch6_handwasher_restored"
           },
           "say": "Oh, that again. The big dishwasher is a dreadful nuisance.",
+          "who": "ch6_digestive_demonstrator"
+        },
+        {
+          "if": {
+            "flag": "ch6_handwasher_restored"
+          },
+          "say": "THEY'RE WASHING DISHES IN IT.",
+          "who": "you"
+        },
+        {
+          "if": {
+            "flag": "ch6_handwasher_restored"
+          },
+          "say": "Oh. That explains the trolleys.",
           "who": "ch6_digestive_demonstrator"
         },
         {
@@ -5234,6 +5444,745 @@
       },
       "endingArt": "catering/seat_of_learning",
       "notes": "Certain death on sitting, before any relief. Art demand: collapsed cutaway toilet and cistern at foot of original platform, loose brackets and tipped demonstration bucket with wooden balls, one abandoned shoe, stunned audience seen from behind; no face, body, gore, exposed anatomy, text or UI. No selected artwork."
+    },
+    "ch6_delivery_intake": {
+      "mode": "focus",
+      "scene": "catering/delivery_entrance",
+      "text": [
+        "The intake is broad enough to accommodate several trolleys at once.\n\nA plate attached to the opening reads:\n\nAUTOMATIC CROCKERY INTAKE\n\nNO PEDESTRIAN ACCESS\n\nThe smaller door is marked SERVICE PERSONNEL. A little scanner sits beside its handle."
+      ],
+      "choices": [
+        {
+          "id": "dish",
+          "kind": "action",
+          "text": "FOLLOW THE DISH-RETURN SIGNS.",
+          "to": "ch6_dish_return_boundary",
+          "effects": {
+            "set": {
+              "ch6_service_access": "public_return"
+            }
+          }
+        },
+        {
+          "id": "staff",
+          "kind": "action",
+          "text": "SHOW YOUR TEMPORARY STAFF PASS.",
+          "to": "ch6_delivery_staff",
+          "if": {
+            "has": "pavilion_temporary_staff_pass",
+            "notFlag": "ch6_delivery_staff_shown"
+          },
+          "missingReason": "REQUIRES TEMPORARY STAFF PASS / NOT IN INVENTORY OR ALREADY SHOWN"
+        },
+        {
+          "id": "staff_enter",
+          "kind": "action",
+          "text": "GO THROUGH THE SERVICE DOOR.",
+          "to": "ch6_dish_return_boundary",
+          "if": {
+            "flag": "ch6_delivery_staff_shown"
+          },
+          "missingReason": "STAFF ACCESS NOT VERIFIED",
+          "effects": {
+            "set": {
+              "ch6_service_access": "staff_pass"
+            }
+          }
+        },
+        {
+          "id": "back",
+          "kind": "action",
+          "text": "STEP BACK FROM THE INTAKE.",
+          "to": "ch6_delivery_boundary"
+        }
+      ],
+      "focus": "catering/delivery_entrance/crockery_intake",
+      "show": {
+        "pavilion_temporary_staff_pass": {
+          "kind": "action",
+          "to": "ch6_delivery_staff",
+          "if": {
+            "has": "pavilion_temporary_staff_pass",
+            "notFlag": "ch6_delivery_staff_shown"
+          }
+        }
+      }
+    },
+    "ch6_delivery_staff": {
+      "mode": "narrative",
+      "scene": "catering/delivery_entrance",
+      "text": [
+        "You hold your pass beneath the scanner.",
+        {
+          "say": "DEPARTMENT: HUMAN PRESENTATION.",
+          "who": "ch6_scullery_recording"
+        },
+        "A green light comes on.",
+        {
+          "say": "PLEASE PRESENT YOURSELF.",
+          "who": "ch6_scullery_recording"
+        },
+        "The smaller door clicks open."
+      ],
+      "choices": [
+        {
+          "id": "enter",
+          "kind": "action",
+          "text": "ENTER THE SERVICE DOOR.",
+          "to": "ch6_dish_return_boundary",
+          "effects": {
+            "set": {
+              "ch6_service_access": "staff_pass"
+            }
+          }
+        },
+        {
+          "id": "back",
+          "kind": "action",
+          "text": "RETURN TO THE DELIVERY ENTRANCE.",
+          "to": "ch6_delivery_boundary"
+        }
+      ],
+      "effects": {
+        "set": {
+          "ch6_delivery_staff_shown": true
+        }
+      }
+    },
+    "ch6_scullery_washer": {
+      "mode": "focus",
+      "scene": "catering/industrial_scullery",
+      "text": [
+        {
+          "if": {
+            "notFlag": "ch6_handwasher_restored"
+          },
+          "desc": "Behind a broad glass inspection window, dirty dishes move through a tunnel of spray. Clean ones emerge at the far end.\n\nAn oversized tray slides onto the intake rollers. A sign on its side reads BANQUET SERVICE.\n\nThe conveyor runs past a small maintenance landing before disappearing into the washing tunnel. You can see the pressure-control cabinet on the landing.\n\nYou could take the stairs and the service walkway. Or you could let the tray carry you most of the way.\n\nA red sign over the tunnel reads: CROCKERY ONLY — NO PERSONNEL."
+        },
+        {
+          "if": {
+            "flag": "ch6_handwasher_restored"
+          },
+          "desc": "The washing tunnel is motionless. The intake rollers have stopped. A sign reads: DISHWASHER STANDBY."
+        }
+      ],
+      "choices": [
+        {
+          "id": "tray",
+          "kind": "action",
+          "text": "RIDE THE BANQUET TRAY TO THE MAINTENANCE LANDING.",
+          "to": "ch6_scullery_tray",
+          "if": {
+            "notFlag": "ch6_scullery_tray_unavailable"
+          },
+          "missingReason": "DISHWASHER STOPPED OR SHORTCUT ALREADY ATTEMPTED",
+          "notes": "After a successful ride the commitment offers only safe retreat; shared attempt flag prevents either roll variant repeating."
+        },
+        {
+          "id": "walkway",
+          "kind": "action",
+          "text": "FOLLOW THE SERVICE WALKWAY.",
+          "to": "ch6_scullery_walkway"
+        },
+        {
+          "id": "return",
+          "kind": "action",
+          "text": "RETURN TO THE DISH RETURN.",
+          "to": "ch6_dish_return_boundary"
+        }
+      ],
+      "focus": "catering/industrial_scullery/washer"
+    },
+    "ch6_scullery_tray": {
+      "mode": "narrative",
+      "scene": "catering/industrial_scullery",
+      "text": [
+        "You look at the enormous tray.\n\nIt looks remarkably like a flat little boat.",
+        {
+          "say": "IT'S ONLY GOING AS FAR AS THE LANDING.",
+          "who": "you"
+        },
+        "The tray advances in short bursts. At the landing, the rollers pause for just a moment. Beyond it, the tunnel is full of steam.\n\nYou could still take the stairs."
+      ],
+      "choices": [
+        {
+          "id": "ride",
+          "kind": "action",
+          "text": "BOARD THE TRAY AND STEP OFF AT THE LANDING.",
+          "if": {
+            "notFlag": "ch6_scullery_tray_unavailable"
+          },
+          "missingReason": "SHORTCUT UNAVAILABLE",
+          "check": {
+            "id": "ch6_scullery_tray_ride",
+            "sides": 6,
+            "need": 4
+          },
+          "pass": {
+            "to": "ch6_scullery_tray_success"
+          },
+          "fail": {
+            "to": "ch6_scullery_tray_fatal"
+          }
+        },
+        {
+          "id": "clicker",
+          "kind": "action",
+          "text": "TIME THE TRAY'S JOURNEY WITH YOUR APPLAUSE TIMING CLICKER.",
+          "if": {
+            "has": "timing_clicker",
+            "notFlag": "ch6_scullery_tray_unavailable"
+          },
+          "missingReason": "REQUIRES APPLAUSE TIMING CLICKER / NOT IN INVENTORY OR SHORTCUT UNAVAILABLE",
+          "check": {
+            "id": "ch6_scullery_tray_clicker",
+            "sides": 6,
+            "need": 4,
+            "mods": [
+              {
+                "add": 1
+              }
+            ]
+          },
+          "pass": {
+            "to": "ch6_scullery_tray_success"
+          },
+          "fail": {
+            "to": "ch6_scullery_tray_fatal"
+          }
+        },
+        {
+          "id": "walkway",
+          "kind": "action",
+          "text": "FOLLOW THE SERVICE WALKWAY.",
+          "to": "ch6_scullery_walkway"
+        }
+      ],
+      "use": {
+        "timing_clicker": {
+          "kind": "action",
+          "if": {
+            "has": "timing_clicker",
+            "notFlag": "ch6_scullery_tray_unavailable"
+          },
+          "check": {
+            "id": "ch6_scullery_tray_clicker",
+            "sides": 6,
+            "need": 4,
+            "mods": [
+              {
+                "add": 1
+              }
+            ]
+          },
+          "pass": {
+            "to": "ch6_scullery_tray_success"
+          },
+          "fail": {
+            "to": "ch6_scullery_tray_fatal"
+          }
+        }
+      }
+    },
+    "ch6_scullery_tray_success": {
+      "mode": "narrative",
+      "scene": "catering/industrial_scullery",
+      "text": [
+        "You step onto the tray.\n\nIt advances. A small sign above the rollers lights up.",
+        {
+          "say": "OVERSIZE ITEM DETECTED.",
+          "who": "ch6_scullery_recording"
+        },
+        "At the maintenance landing the rollers pause. You step off.\n\nBehind you, the empty tray disappears into a cloud of steam.",
+        {
+          "say": "PLEASE REMOVE PERSONAL ITEMS BEFORE WASHING.",
+          "who": "ch6_scullery_recording"
+        },
+        "A little late, but you appreciate the sentiment."
+      ],
+      "choices": [
+        {
+          "id": "continue",
+          "kind": "continue",
+          "text": "CONTINUE",
+          "to": "ch6_pressure_cabinet"
+        }
+      ],
+      "effects": {
+        "set": {
+          "ch6_scullery_tray_attempted": true,
+          "ch6_scullery_tray_unavailable": true,
+          "ch6_scullery_tray_outcome": "escaped"
+        }
+      }
+    },
+    "ch6_scullery_tray_fatal": {
+      "mode": "narrative",
+      "scene": "catering/industrial_scullery",
+      "text": [
+        "You step onto the tray.\n\nIt advances. A small sign above the rollers lights up.",
+        {
+          "say": "OVERSIZE ITEM DETECTED.",
+          "who": "ch6_scullery_recording"
+        },
+        "You reach the maintenance landing just as the rollers accelerate.\n\nThe landing slips past.\n\nYou reach for the railing. The tray carries you through the rubber flaps.",
+        {
+          "say": "HEAVILY SOILED LOAD. INTENSIVE CYCLE SELECTED.",
+          "who": "ch6_scullery_recording"
+        },
+        "The window fills with steam.\n\nAt the other end, an empty tray emerges, gleaming."
+      ],
+      "choices": [
+        {
+          "id": "restart_not_dishwasher_safe",
+          "kind": "system",
+          "text": "BEGIN AGAIN",
+          "restart": true
+        }
+      ],
+      "end": true,
+      "effects": {
+        "set": {
+          "ch6_scullery_tray_attempted": true,
+          "ch6_scullery_tray_unavailable": true,
+          "ch6_scullery_tray_outcome": "fatal"
+        }
+      },
+      "deathPopup": {
+        "id": "ch6_not_dishwasher_safe",
+        "title": "NOT DISHWASHER SAFE",
+        "description": "Your tray is spotless. Unfortunately, the load was not suitable for machine washing.",
+        "button": "BEGIN AGAIN",
+        "status": "draft-review",
+        "artRef": "catering/not_dishwasher_safe"
+      },
+      "endingArt": "catering/not_dishwasher_safe",
+      "notes": "Fatal hidden d6 failure. Aftermath: immaculate oversized tray exiting washer, steam on glass, one sodden shoe on clean-side rollers. No face/body/gore; art demand only."
+    },
+    "ch6_scullery_walkway": {
+      "mode": "narrative",
+      "scene": "catering/industrial_scullery",
+      "text": [
+        "You follow the service walkway around the machine.\n\nIt goes up a flight of stairs, around a bank of pipes and down another flight of stairs.\n\nAfter a surprisingly long walk, you reach the maintenance landing.",
+        {
+          "if": {
+            "flag": "ch6_handwasher_restored"
+          },
+          "desc": "The dishwasher is quiet enough that you can hear the ticking of the wall clock."
+        },
+        {
+          "if": {
+            "notFlag": "ch6_handwasher_restored"
+          },
+          "desc": "The dishwasher rattles beside you. The thinner pipe leads to a grey cabinet on the wall."
+        }
+      ],
+      "choices": [
+        {
+          "id": "controls",
+          "kind": "action",
+          "text": "EXAMINE THE PRESSURE-CONTROL CABINET.",
+          "to": "ch6_pressure_cabinet"
+        },
+        {
+          "id": "banquet",
+          "kind": "action",
+          "text": "FOLLOW THE PASSAGE TO THE BANQUET HALL.",
+          "to": "ch6_banquet_boundary"
+        },
+        {
+          "id": "dispatch",
+          "kind": "action",
+          "text": "FOLLOW THE DISTRIBUTION SIGNS.",
+          "to": "ch6_dispatch_boundary"
+        },
+        {
+          "id": "back",
+          "kind": "action",
+          "text": "RETURN TO THE DISH RETURN.",
+          "to": "ch6_dish_return_boundary"
+        }
+      ]
+    },
+    "ch6_pressure_cabinet": {
+      "mode": "focus",
+      "scene": "catering/industrial_scullery",
+      "text": [
+        {
+          "if": {
+            "notFlag": "ch6_handwasher_restored"
+          },
+          "desc": "A grey metal cabinet is labelled SHARED WATER SUPPLY.\n\nTwo little gauges are labelled DISHWASHER and HANDWASHER. The dishwasher needle is almost at the top. The handwasher needle is at the bottom.\n\nA separate pipe marked TOILETS runs straight past the cabinet without connecting to it.\n\nThe selector has two positions: DISHWASHER PRIORITY and HANDWASHER PRIORITY."
+        },
+        {
+          "if": {
+            "notFlag": "ch6_pressure_handle_retrieved"
+          },
+          "desc": "Unfortunately, the detachable selector handle is missing.\n\nYou spot it on a narrow catch shelf below the railing. There is a lower maintenance step around the other side of the cabinet."
+        },
+        {
+          "if": {
+            "flag": "ch6_pressure_handle_retrieved",
+            "notFlag": "ch6_handwasher_restored"
+          },
+          "desc": "The selector handle is back in place."
+        },
+        {
+          "if": {
+            "flag": "ch6_handwasher_restored"
+          },
+          "desc": "The selector is set to HANDWASHER PRIORITY. The handwasher gauge reads NORMAL. The dishwasher gauge reads STANDBY."
+        }
+      ],
+      "choices": [
+        {
+          "id": "retrieve",
+          "kind": "action",
+          "text": "WALK AROUND AND RETRIEVE THE SELECTOR HANDLE.",
+          "to": "ch6_pressure_handle_step",
+          "if": {
+            "notFlag": "ch6_pressure_handle_retrieved"
+          },
+          "missingReason": "HANDLE ALREADY RETRIEVED"
+        },
+        {
+          "id": "hook",
+          "kind": "action",
+          "text": "RETRIEVE THE SELECTOR HANDLE WITH YOUR BOATHOOK.",
+          "to": "ch6_pressure_handle_hook",
+          "if": {
+            "has": "park_boathook",
+            "notFlag": "ch6_pressure_handle_retrieved"
+          },
+          "missingReason": "REQUIRES BOATHOOK / NOT IN INVENTORY OR HANDLE ALREADY RETRIEVED"
+        },
+        {
+          "id": "handwasher",
+          "kind": "action",
+          "text": "SET THE SELECTOR TO HANDWASHER PRIORITY.",
+          "to": "ch6_pressure_restore",
+          "if": {
+            "flag": "ch6_pressure_handle_retrieved",
+            "notFlag": "ch6_handwasher_restored"
+          },
+          "missingReason": "REQUIRES SELECTOR HANDLE / ALREADY RESTORED"
+        },
+        {
+          "id": "dishwasher",
+          "kind": "action",
+          "text": "LEAVE THE DISHWASHER ON PRIORITY.",
+          "to": "ch6_pressure_leave",
+          "if": {
+            "notFlag": "ch6_handwasher_restored"
+          },
+          "missingReason": "HANDWASHER PRIORITY ACTIVE"
+        },
+        {
+          "id": "wc",
+          "kind": "action",
+          "text": "GO TO THE PUBLIC RESTROOM.",
+          "to": "ch6_wc_passage",
+          "if": {
+            "notFlag": "ch6_public_wc_seen"
+          },
+          "displayGroup": "go_wc"
+        },
+        {
+          "id": "wc_again",
+          "kind": "action",
+          "text": "RETURN TO THE PUBLIC RESTROOM.",
+          "to": "ch6_wc_revisit",
+          "if": {
+            "flag": "ch6_public_wc_seen"
+          },
+          "displayGroup": "go_wc"
+        },
+        {
+          "id": "walkway",
+          "kind": "action",
+          "text": "RETURN TO THE SERVICE WALKWAY.",
+          "to": "ch6_scullery_walkway"
+        }
+      ],
+      "focus": "catering/industrial_scullery/pressure_cabinet",
+      "use": {
+        "park_boathook": {
+          "kind": "action",
+          "to": "ch6_pressure_handle_hook",
+          "if": {
+            "has": "park_boathook",
+            "notFlag": "ch6_pressure_handle_retrieved"
+          }
+        }
+      }
+    },
+    "ch6_pressure_handle_step": {
+      "mode": "narrative",
+      "scene": "catering/industrial_scullery",
+      "text": "You walk around the cabinet, descend the little maintenance step and retrieve the handle from the catch shelf.\n\nYou return to the cabinet and push it into its socket.\n\nIt fits perfectly.",
+      "choices": [
+        {
+          "id": "continue",
+          "kind": "continue",
+          "text": "CONTINUE",
+          "to": "ch6_pressure_cabinet"
+        }
+      ],
+      "effects": {
+        "set": {
+          "ch6_pressure_handle_retrieved": true
+        }
+      }
+    },
+    "ch6_pressure_handle_hook": {
+      "mode": "narrative",
+      "scene": "catering/industrial_scullery",
+      "text": "You extend the boathook through the railing and catch the handle by its loop.\n\nYou lift it onto the landing and fit it into its socket.\n\nYou put your boathook away.",
+      "choices": [
+        {
+          "id": "continue",
+          "kind": "continue",
+          "text": "CONTINUE",
+          "to": "ch6_pressure_cabinet"
+        }
+      ],
+      "effects": {
+        "set": {
+          "ch6_pressure_handle_retrieved": true
+        }
+      }
+    },
+    "ch6_pressure_leave": {
+      "mode": "narrative",
+      "scene": "catering/industrial_scullery",
+      "text": [
+        "You look at the two gauges.\n\nThe dishwasher is doing extremely well for itself.\n\nYou decide to leave it alone."
+      ],
+      "choices": [
+        {
+          "id": "walkway",
+          "kind": "action",
+          "text": "FOLLOW THE SERVICE WALKWAY.",
+          "to": "ch6_scullery_walkway"
+        },
+        {
+          "id": "wc",
+          "kind": "action",
+          "text": "GO TO THE PUBLIC RESTROOM.",
+          "to": "ch6_wc_passage",
+          "if": {
+            "notFlag": "ch6_public_wc_seen"
+          },
+          "displayGroup": "go_wc"
+        },
+        {
+          "id": "wc_again",
+          "kind": "action",
+          "text": "RETURN TO THE PUBLIC RESTROOM.",
+          "to": "ch6_wc_revisit",
+          "if": {
+            "flag": "ch6_public_wc_seen"
+          },
+          "displayGroup": "go_wc"
+        },
+        {
+          "id": "cabinet",
+          "kind": "action",
+          "text": "RECONSIDER THE PRESSURE CONTROLS.",
+          "to": "ch6_pressure_cabinet"
+        }
+      ]
+    },
+    "ch6_pressure_restore": {
+      "mode": "narrative",
+      "scene": "catering/industrial_scullery",
+      "text": [
+        "You turn the selector to HANDWASHER PRIORITY.\n\nThe dishwasher makes a long descending noise.\n\nIts rollers stop.\n\nThe needle on the handwasher gauge rises steadily until it reaches NORMAL.",
+        {
+          "say": "HANDWASHING SUPPLY RESTORED.",
+          "who": "ch6_scullery_recording"
+        },
+        "You have done it.\n\nFor a few seconds, you hear nothing but the gentle hum of the dish-return belt.\n\nThen a second recording speaks.",
+        {
+          "say": "DISHWASHER UNAVAILABLE. INITIATING AUXILIARY WASHING SERVICE.",
+          "who": "ch6_scullery_recording"
+        },
+        "A mechanical diverter swings across the belt. The dirty dishes begin to travel down the passage leading back toward the cafeteria.\n\nYou decide to go and see your handiwork."
+      ],
+      "choices": [
+        {
+          "id": "wc",
+          "kind": "action",
+          "text": "GO TO THE PUBLIC RESTROOM.",
+          "to": "ch6_wc_repaired"
+        },
+        {
+          "id": "walkway",
+          "kind": "action",
+          "text": "FOLLOW THE SERVICE WALKWAY.",
+          "to": "ch6_scullery_walkway"
+        },
+        {
+          "id": "banquet",
+          "kind": "action",
+          "text": "FOLLOW THE PASSAGE TO THE BANQUET HALL.",
+          "to": "ch6_banquet_boundary"
+        }
+      ],
+      "effects": {
+        "set": {
+          "ch6_handwasher_restored": true,
+          "ch6_wc_closed": true,
+          "ch6_scullery_tray_unavailable": true,
+          "ch6_pressure_control_clue": true,
+          "ch6_water_fault_known": true,
+          "ch6_wc_key_unavailable": true
+        }
+      }
+    },
+    "ch6_wc_repaired": {
+      "mode": "narrative",
+      "scene": "catering/restroom_passage",
+      "text": [
+        {
+          "if": {
+            "notFlag": "ch6_wc_aux_seen"
+          },
+          "desc": "You reach the restroom.\n\nThe door is wide open. From inside comes the unmistakable sound of running water.\n\nA little light on the automatic handwashing station reads OPERATIONAL.\n\nYou take a step forward.\n\nA trolley carrying a stack of dirty plates rolls past you and through the doorway. A second trolley follows.\n\nThe attendant comes out carrying a clean soup bowl."
+        },
+        {
+          "if": {
+            "flag": "ch6_wc_aux_seen"
+          },
+          "desc": "Dirty plates are still being delivered to the handwashing station. Clean ones emerge on the returning trolleys.\n\nThe attendant looks up from a soup bowl."
+        },
+        {
+          "say": "Oh, excellent. It's working beautifully now.",
+          "who": "ch6_restroom_attendant"
+        },
+        {
+          "say": "SO I CAN USE THE TOILET?",
+          "who": "you"
+        },
+        {
+          "say": "Well, no. We're washing the dishes in here now.",
+          "who": "ch6_restroom_attendant"
+        },
+        {
+          "say": "BUT THE TOILET STILL WORKS.",
+          "who": "you"
+        },
+        {
+          "say": "Of course. But we can't very well have people using a toilet in a dishwashing area.",
+          "who": "ch6_restroom_attendant"
+        },
+        "He turns the sign around.\n\nAUXILIARY DISHWASHING STATION\n\nNO PUBLIC ACCESS."
+      ],
+      "choices": [
+        {
+          "id": "argue",
+          "kind": "action",
+          "text": "POINT OUT THAT IT WAS A RESTROOM FIRST.",
+          "to": "ch6_wc_aux_argument",
+          "effects": {
+            "set": {
+              "ch6_wc_aux_seen": true
+            }
+          }
+        },
+        {
+          "id": "dining",
+          "kind": "action",
+          "text": "RETURN TO THE DINING AREA.",
+          "to": "ch6_wc_departure",
+          "effects": {
+            "set": {
+              "ch6_wc_aux_seen": true
+            }
+          }
+        },
+        {
+          "id": "controls",
+          "kind": "action",
+          "text": "RETURN TO THE DISH RETURN.",
+          "to": "ch6_dish_return_boundary",
+          "effects": {
+            "set": {
+              "ch6_wc_aux_seen": true
+            }
+          }
+        }
+      ],
+      "effects": {
+        "set": {
+          "ch6_public_wc_seen": true,
+          "ch6_wc_closed": true
+        }
+      }
+    },
+    "ch6_wc_aux_argument": {
+      "mode": "dialogue",
+      "scene": "catering/restroom_passage",
+      "text": [
+        {
+          "desc": "He looks at the sign."
+        },
+        "Oh, it was.",
+        {
+          "say": "THEN PUT THE SIGN BACK.",
+          "who": "you"
+        },
+        "But then where would we wash the dishes?",
+        {
+          "say": "IN THE DISHWASHER.",
+          "who": "you"
+        },
+        "Well, we'd have to turn that back on.",
+        {
+          "desc": "He considers the implications."
+        },
+        "And then I'd have to close the restroom.",
+        {
+          "desc": "He gives you an apologetic smile."
+        },
+        "At least the dishes are getting washed."
+      ],
+      "choices": [
+        {
+          "id": "dining",
+          "kind": "action",
+          "text": "RETURN TO THE DINING AREA.",
+          "to": "ch6_wc_departure"
+        },
+        {
+          "id": "controls",
+          "kind": "action",
+          "text": "RETURN TO THE DISH RETURN.",
+          "to": "ch6_dish_return_boundary"
+        },
+        {
+          "id": "exhibition",
+          "kind": "action",
+          "text": "HEAD TOWARD THE EXHIBITION.",
+          "to": "ch6_wc_to_exhibit"
+        }
+      ],
+      "speaker": "ch6_restroom_attendant",
+      "pose": "default"
+    },
+    "ch6_dispatch_boundary": {
+      "mode": "narrative",
+      "scene": "catering/dispatch_yard",
+      "text": "[WORK IN PROGRESS — Batch 09 continues the packaging and distribution yard.]",
+      "choices": [
+        {
+          "id": "review_return",
+          "kind": "action",
+          "text": "RETURN TO THE SERVICE WALKWAY.",
+          "to": "ch6_scullery_walkway"
+        }
+      ],
+      "notes": "REVIEW BOUNDARY ONLY — next batch unwritten; not a terminal, no reward or gameplay handoff."
     }
   }
 }
