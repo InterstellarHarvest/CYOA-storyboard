@@ -1120,13 +1120,14 @@
   ],
   "pilot": {
     "id": "P01",
-    "status": "blocked-no-image-generation-tool",
+    "status": "generation-attempted-rejected",
     "frames": [
       "P01-A restroom initial queue/open door",
       "P01-B same camera closed folding sign, attendant, queue gone",
       "P01-C same camera auxiliary dishwashing, open doorway, dirty/clean trolleys"
     ],
-    "requirements": "Generate A first, edit same image for B/C; lock structural pixels outside deliberate change masks; compare native 314x206 and nearest-neighbor 1256x824 with actual approved references. No programmatic drawn production art. Candidates remain unselected until owner approval."
+    "requirements": "Generate A first, edit same image for B/C; lock structural pixels outside deliberate change masks; compare native 314x206 and nearest-neighbor 1256x824 with actual approved references. No programmatic drawn production art. Candidates remain unselected until owner approval.",
+    "reviewCheckpoint": "2026-12-07: four generated concept attempts; none selection-ready. First standalone frame put automatic handwasher outside restroom. Three subsequent attempts returned fabricated review sheets instead of standalone frames; inconsistent interior fixtures, queue/attendant and state continuity. No native masters, exact 4x sheets or selected assets. Retry single full-bleed A with one handwasher inside access-controlled restroom; only after passing A derive B/C by image edit. No images registered or integrated."
   },
   "references": [
     {
