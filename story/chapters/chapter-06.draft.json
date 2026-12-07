@@ -5,7 +5,7 @@
   "development": {
     "status": "partial-narrative-review-batch-06",
     "notForGameplay": true,
-    "reviewCheckpoint": "Batches 01–06 and early mechanics authored; five hidden check families, three draft fatal endings; three temporary review boundaries (delivery, dish return, banquet). Independent toilet supply and mandatory handwashing closure preserved. No artwork selected. Storyboard only.",
+    "reviewCheckpoint": "Batches 01–06 and early mechanics authored; owner approved Batch 06 except requested additional cutaway-toilet fatality, now implemented as draft. Five hidden check families, four draft fatal endings; three temporary review boundaries (delivery, dish return, banquet). Independent toilet supply and mandatory handwashing closure preserved. No artwork selected. Storyboard only.",
     "authority": [
       "docs/chapter-06/NARRATIVE_ARCHITECTURE_V01_20261205.md"
     ],
@@ -4535,8 +4535,14 @@
     "ch6_digestive_toilet": {
       "mode": "focus",
       "scene": "catering/digestive_demonstration",
-      "text": "The toilet is mounted on a waist-high demonstration platform.\n\nOne side of its porcelain bowl has been removed.\n\nYou can see precisely where everything would go.\n\nUnfortunately, so can everybody else.\n\nA small card attached to the platform reads:\n\nNOT INTENDED FOR PARTICIPATORY DEMONSTRATION.\n\nYou straighten up.",
+      "text": "The toilet is mounted on a waist-high demonstration platform.\n\nOne side of its porcelain bowl has been removed.\n\nYou can see precisely where everything would go.\n\nUnfortunately, so can everybody else.\n\nA small card attached to the platform reads:\n\nNOT INTENDED FOR PARTICIPATORY DEMONSTRATION.\n\nYou straighten up.\n\nThe bowl is held in place by two rather small display brackets.\n\nA second notice reads:\n\nDISPLAY FIXTURE — NOT LOAD BEARING.",
       "choices": [
+        {
+          "id": "try_toilet",
+          "kind": "action",
+          "text": "TRY TO USE THE TOILET ANYWAY.",
+          "to": "ch6_digestive_toilet_attempt"
+        },
         {
           "id": "directions",
           "kind": "action",
@@ -4585,6 +4591,12 @@
         "You get to your feet."
       ],
       "choices": [
+        {
+          "id": "try_toilet",
+          "kind": "action",
+          "text": "TRY TO USE THE TOILET ANYWAY.",
+          "to": "ch6_digestive_toilet_attempt"
+        },
         {
           "id": "directions",
           "kind": "spoken",
@@ -5169,6 +5181,59 @@
           "ch6_pressure_control_clue": true
         }
       }
+    },
+    "ch6_digestive_toilet_attempt": {
+      "mode": "narrative",
+      "scene": "catering/digestive_demonstration",
+      "text": [
+        "You look at the toilet.\n\nYou look at the bucket underneath it.\n\nTechnically, you have everything you need.\n\nYou step onto the platform.\n\nThe demonstrator lowers her microphone.",
+        {
+          "say": "Oh, no. That's just a model.",
+          "who": "ch6_digestive_demonstrator"
+        },
+        "You look at the audience.\n\nAt this point, you are prepared to make certain concessions regarding privacy.\n\nThe little brackets creak beneath the toilet. You notice the warning: DISPLAY FIXTURE — NOT LOAD BEARING."
+      ],
+      "choices": [
+        {
+          "id": "sit",
+          "kind": "action",
+          "text": "SIT ON THE TOILET.",
+          "to": "ch6_digestive_toilet_fatal"
+        },
+        {
+          "id": "reconsider",
+          "kind": "action",
+          "text": "THINK BETTER OF IT.",
+          "to": "ch6_digestive_directions"
+        }
+      ],
+      "notes": "Optional deterministic fatal commitment. No check, no relief; explicit warning and retreat. Available from inspection or after watching the demonstration."
+    },
+    "ch6_digestive_toilet_fatal": {
+      "mode": "narrative",
+      "scene": "catering/digestive_demonstration",
+      "text": [
+        "You lower yourself onto the seat.\n\nOne of the little brackets gives way.\n\nThe toilet leans forward.\n\nYou grab the cistern.\n\nThe other bracket gives way.\n\nYou fall from the platform.\n\nThe toilet follows you.\n\nA wooden ball rattles into the bucket.\n\nNobody applauds."
+      ],
+      "end": true,
+      "choices": [
+        {
+          "id": "restart_seat_of_learning",
+          "kind": "system",
+          "text": "BEGIN AGAIN",
+          "restart": true
+        }
+      ],
+      "deathPopup": {
+        "id": "ch6_seat_of_learning",
+        "title": "SEAT OF LEARNING",
+        "description": "The audience receives an unexpected practical demonstration of gravity. The digestive cycle remains incomplete.",
+        "button": "BEGIN AGAIN",
+        "status": "draft-review",
+        "artRef": "catering/seat_of_learning"
+      },
+      "endingArt": "catering/seat_of_learning",
+      "notes": "Certain death on sitting, before any relief. Art demand: collapsed cutaway toilet and cistern at foot of original platform, loose brackets and tipped demonstration bucket with wooden balls, one abandoned shoe, stunned audience seen from behind; no face, body, gore, exposed anatomy, text or UI. No selected artwork."
     }
   }
 }
