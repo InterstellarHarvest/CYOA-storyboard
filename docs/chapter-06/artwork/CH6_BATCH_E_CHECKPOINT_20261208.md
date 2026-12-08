@@ -8,3 +8,6 @@ E02 next: close-up plate AUTOMATIC CROCKERY INTAKE / NO PEDESTRIAN ACCESS, small
 
 ## E01 v02 — native signage refinement
 Owner requested clearer text at 4x and identified generated source previews as incorrect final dimensions. Relettered CROCKERY INTAKE, PUBLIC DISH RETURN and SERVICE PERSONNEL directly on original v01 native PNG with crisp bitmap glyphs. 4244 native pixels changed, confined to signage interiors; rest of scene unchanged. Both final PNGs are exact 314x206 and 1256x824 nearest-neighbor. Verified local Git blob hashes 38a60e9605b3707ded9281f65e9476635b32aa54 and eb52b4c5bca9377439117582497e99bd07fe7dc7. Library archive libfile_54b8a47328a88191a8cd23fc2592dc44. v01 retained; v02 unselected pending approval. No other artwork, narrative, bindings or gameplay changes.
+
+## E01 v02 approval
+Owner approved E01 v02 ('good. cont'); selection recorded in register. E01 v01 preserved. Proceed with standalone E02 Focus at native 564x278, matching selected E01. Exact remaining context capacity unavailable; use conservative single-asset boundary.
