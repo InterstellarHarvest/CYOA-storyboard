@@ -11,3 +11,6 @@ Owner requested clearer text at 4x and identified generated source previews as i
 
 ## E01 v02 approval
 Owner approved E01 v02 ('good. cont'); selection recorded in register. E01 v01 preserved. Proceed with standalone E02 Focus at native 564x278, matching selected E01. Exact remaining context capacity unavailable; use conservative single-asset boundary.
+
+## E02 v01 — crockery intake Focus
+Standalone source authored to match E01: riveted teal surround, dark rubber flaps, cream/rust trolleys, personnel door with mesh window and scanner. Exact narrative plate AUTOMATIC CROCKERY INTAKE / NO PEDESTRIAN ACCESS and SERVICE PERSONNEL visually checked at native resolution. Native 564x278 RGB 1x, nearest-neighbor reduction and 160 colors without dithering. Native SHA256 7423ca971d9519b671f92d1e96331dbe5cb4d3bb551c2c8ba4ba8381a4dbcd91; source SHA256 b0c20f3c2de9ed74beaff4e2d9011dbfc74907246e1daaff4e83f7dbc8826ebd; local/remote Git blob 00eaf1c1fb829bfaf8e3ef51c7ad299a1cd7a10c. Library archive libfile_42ea8ef6d3808191b5997cfefb55e10d. Unselected pending owner review; E01 v02 approved unchanged. Next E03 active/standby washer scenes. Exact context capacity unavailable. No gameplay, narrative, binding, merge or publication changes.
