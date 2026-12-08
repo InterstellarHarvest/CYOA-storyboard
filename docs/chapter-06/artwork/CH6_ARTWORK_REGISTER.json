@@ -450,8 +450,20 @@
         206
       ],
       "brief": "Passage/service door and side exit to exhibition grounds; maintain stage connection.",
-      "status": "not-started",
-      "selected": null,
+      "status": "approved",
+      "selected": {
+        "revision": "D05 v02",
+        "status": "approved",
+        "libraryFileId": "libfile_787769d0cc388191bd20dd564c9b425b",
+        "nativeSize": [
+          314,
+          206
+        ],
+        "displayScale": 4,
+        "repositoryPNG": "docs/chapter-06/artwork/review/D05_backstage_closed_v02_314x206.png",
+        "preview": "docs/chapter-06/artwork/review/D05_backstage_closed_v02_1256x824.png",
+        "approval": "Owner approved D05 v02 on 2026-12-08 ('good.')."
+      },
       "variants": [
         {
           "id": "side_departure",
@@ -459,6 +471,25 @@
           "brief": "Reuse doorway with open exterior light if needed; no Chapter 7 location.",
           "status": "not-started",
           "selected": null
+        },
+        {
+          "id": "authorized_access",
+          "trigger": "ch6_backstage_staff_shown or ch6_backstage_examiner_shown",
+          "brief": "Open service doors after authorized access; same corridor, NPC and signs.",
+          "status": "approved",
+          "selected": {
+            "revision": "D05 v02",
+            "status": "approved",
+            "libraryFileId": "libfile_787769d0cc388191bd20dd564c9b425b",
+            "nativeSize": [
+              314,
+              206
+            ],
+            "displayScale": 4,
+            "repositoryPNG": "docs/chapter-06/artwork/review/D05_backstage_open_v02_314x206.png",
+            "preview": "docs/chapter-06/artwork/review/D05_backstage_open_v02_1256x824.png",
+            "approval": "Owner approved D05 v02 on 2026-12-08 ('good.')."
+          }
         }
       ]
     },
