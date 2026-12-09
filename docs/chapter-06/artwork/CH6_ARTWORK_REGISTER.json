@@ -1108,7 +1108,22 @@
       "backgroundScene": "catering/restroom_passage",
       "status": "not-started",
       "selected": null,
-      "alpha": "binary foreground, opaque background; reuse state-sensitive backdrop if needed"
+      "alpha": "binary foreground, opaque background; reuse state-sensitive backdrop if needed",
+      "reviewCandidates": {
+        "revision": "A08 v01",
+        "status": "awaiting-owner-approval",
+        "nativeSize": [
+          564,
+          278
+        ],
+        "displayScale": 1,
+        "detailReviewScale": 2,
+        "foreground": "docs/chapter-06/artwork/review/A08_restroom_attendant_v01_foreground.png",
+        "background": "docs/chapter-06/artwork/review/A08_restroom_attendant_v01_background.png",
+        "composite": "docs/chapter-06/artwork/review/A08_restroom_attendant_v01_composite.png",
+        "preview": "docs/chapter-06/artwork/review/A08_restroom_attendant_v01_composite_1128x556.png",
+        "note": "New generated male foreground, outline-free material shading, independent palette, binary alpha with zero RGB under transparent pixels; premultiplied native reduction. Two unsuccessful background generations rejected; closed-door backplate reconstructed from separately authored A07 high-density source materials and native fixtures, not enlarged main-scene art. Exact 2x preview and all four Git blob hashes verified. Owner approval pending."
+      }
     },
     {
       "speaker": "ch6_diner",
