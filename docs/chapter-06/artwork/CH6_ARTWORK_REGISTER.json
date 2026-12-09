@@ -4362,8 +4362,42 @@
     "approvedSelectedReviewPNGPaths": 127,
     "missingExplicitPaths": 0,
     "unreconciledEarlySceneNodes": 25,
-    "scope": "A06 approval inferred from owner continuation; P01 exact 4× review derivatives complete; four optional reuses verified against actual narrative. Batch A originals still inaccessible. Path and structural audit only; full native and canonical binding audit remains pending.",
+    "scope": "All selected PNG headers checked directly from GitHub. Six portraits decoded and alpha/composites verified pixel by pixel. P01 new exact nearest-neighbor previews independently verified. Other preview pixel equality and full runtime state binding not revalidated in this audit. Batch A original recovery remains blocked; no gameplay or canonical binding changes.",
     "variantReuseResolved": 4,
-    "variantUnresolved": 6
+    "variantUnresolved": 6,
+    "reviewedHead": "e741ecf6502c48f7c266cd07abd3297f3c3f03f6",
+    "pngHeaderChecks": {
+      "mainAndPreviews": {
+        "passed": 66,
+        "total": 66
+      },
+      "portraitLayers": {
+        "passed": 18,
+        "total": 18
+      },
+      "focusAndDetailPreviews": {
+        "passed": 29,
+        "total": 29
+      },
+      "fatalAndPreviews": {
+        "passed": 14,
+        "total": 14
+      },
+      "totalPassed": 127,
+      "total": 127
+    },
+    "portraitPixelChecks": {
+      "passed": 6,
+      "total": 6,
+      "nonBinaryAlphaPixels": 0,
+      "nonzeroHiddenRGBPixels": 0,
+      "compositeMismatchPixels": 0
+    },
+    "nodeSceneAndModeMismatches": 0,
+    "sceneFamilyCoverageNodes": 145,
+    "sceneFamilyPendingNodes": 25,
+    "portraitDemandUnresolved": 0,
+    "focusDemandUnresolved": 0,
+    "fatalDemandUnresolved": 0
   }
 }
