@@ -2209,7 +2209,7 @@
   ],
   "pilot": {
     "id": "P01",
-    "status": "approved-pending-binary-transfer",
+    "status": "approved-native-originals-recovered",
     "frames": [
       "P01-A restroom initial queue/open door",
       "P01-B same camera closed folding sign, attendant, queue gone",
@@ -2221,7 +2221,8 @@
       "filename": "CH6_P01_approved.zip",
       "libraryFileId": "libfile_e0fb6120957c81919baa20c5433b9331",
       "contents": "Three approved native PNGs, exact 4x previews and SHA-256 receipt."
-    }
+    },
+    "recoveryCheckpoint": "2026-12-09: all three approved original 314×206 PNGs recovered, local SHA-256 matched register and remote Git blobs matched originals. Committed 5d52fca8b9ecf452e820806581ab98cabd697d3f. Historical 4× approvals preserved; preview files not yet transferred. No canonical bindings."
   },
   "references": [
     {
@@ -4137,7 +4138,7 @@
   "counts": {
     "nodes": 170,
     "sceneFamilies": 18,
-    "variantDemands": 33,
+    "variantDemands": 34,
     "portraits": 6,
     "focuses": 13,
     "fatalities": 7,
@@ -4197,7 +4198,7 @@
   "portraitStylePolicy": {
     "reference": "Approved B09 v02, B10 v02, C09 v02 and C10 v01 native portrait composites; compare earlier game dialogue artwork as needed.",
     "rule": "Independently authored higher-density portrait art at 564x278 native 1x. Avoid continuous dark decorative contours on faces, hair, clothing and silhouettes. Use adjacent color clusters, directional shading, material-specific edge contrast and selective physical occlusion shadows. Avoid cartoon-like simplification; preserve consistent facial proportions and detail density, independent NPC palettes, opaque background and binary-alpha foreground. Inspect native composite and isolated foreground before owner review. Do not replace already approved portraits without owner direction.",
-    "a08": "Incorrect female sources rejected. A08 v02 native close-up candidate pending approval.",
+    "a08": "A08 v02 approved; preserve existing layers. A06 v02 layered review candidate pending owner approval.",
     "framing": "Use dedicated close-up framing consistent with B09/C09: prioritize readable facial expression and detailed hair, fabric and accessories at native 1x. Avoid distant waist-up figures that reduce facial pixel density. Normalize directly from original source; never upscale an existing native sprite to simulate detail.",
     "review": "Present portrait composites at 564x278 native 1x only unless owner specifically requests magnified inspection. The retired 282x139 at 2x target is not valid."
   },
@@ -4221,5 +4222,43 @@
         "reason": "ch6_dispatch_self_commit and ch6_dispatch_unwrapped describe temporary actions; use G01 and G03 where appropriate, no extra full scene or player depiction."
       }
     ]
+  },
+  "batchARecovery": {
+    "status": "approved-history-preserved-raw-archive-blocked",
+    "archives": [
+      {
+        "name": "CH6_Batch_A_review_v03.zip",
+        "libraryFileId": "libfile_fbca401fada88191ba70545c6bf68843"
+      },
+      {
+        "name": "CH6_A_review_v02.zip",
+        "libraryFileId": "libfile_5332ee39fc808191af809f909417b8db"
+      },
+      {
+        "name": "CH6_Batch_A_partial_review.zip",
+        "libraryFileId": "libfile_3a1045d4b0b4819186219755bfc0611c"
+      }
+    ],
+    "evidence": "Historical checkpoint states five main frames explicitly accepted and four additional main frames preserved; owner continued after presentation. Inspected native CH6_A_review_v02_1x.png review sheet: A01_exterior_v02, A02_entrance_tray_extended_v02, A03_cafeteria_v02, A04_trolley_loaded_v01, A05_dish_return_v02. Do not use review-sheet crops as exact original file bytes or seek repeat approval. Materialization of all three source archives denied. Four unreconciled main scene families remain; recover actual archive before selecting exact files and deciding residual variants."
+  },
+  "latestArtworkAudit": {
+    "date": "2026-12-09",
+    "narrativeBlobVerified": "76728a7116b77e1b246dad71e15668abf350259b",
+    "nodeCount": 170,
+    "registerNodeCount": 170,
+    "sceneFamiliesApproved": 14,
+    "sceneFamiliesTotal": 18,
+    "variantSelectionsApproved": 24,
+    "variantDemands": 34,
+    "focusGroupsApproved": 13,
+    "focusGroupsTotal": 13,
+    "portraitsApproved": 5,
+    "portraitsTotal": 6,
+    "fatalitiesApproved": 7,
+    "fatalitiesTotal": 7,
+    "approvedSelectedReviewPNGPaths": 121,
+    "missingExplicitPaths": 0,
+    "unreconciledEarlySceneNodes": 25,
+    "scope": "Path coverage only, not full binding/native audit; 4 proposed optional variant reuses remain pending integration audit; inventory demand zero new assets. A06 v02 pending review, actual Batch A archives inaccessible. No narrative/gameplay/canonical integration."
   }
 }
