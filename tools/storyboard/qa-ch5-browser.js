@@ -66,6 +66,9 @@ async function run(name, base) {
 
   await page.goto(base + '/tools/storyboard/index.html');
   await page.waitForFunction(() => document.querySelectorAll('#chapterSelect option').length > 0);
+  // Let the first chapter finish loading: Firefox drops a selection made while it is still loading, which was the
+  // intermittent 60 s ready-wait timeout here (diagnosed in docs/chapter-06/artwork/CH6_STORYBOARD_INTEGRATION_20261209.md O-6).
+  await page.waitForFunction(() => /^Loaded \d+ nodes/.test(document.getElementById('status').textContent), null, { timeout: 60000 });
   const options = await page.evaluate(() => Array.from(document.querySelectorAll('#chapterSelect option')).map((o) => [o.value, o.textContent]));
   check(b, 'dropdown: Chapter 5 appended after Chapters 0-4', options.length === manifest.chapters.length && options[5][0] === String(index) && options[5][1] === manifest.chapters[index].title, options);
   await page.selectOption('#chapterSelect', String(index));

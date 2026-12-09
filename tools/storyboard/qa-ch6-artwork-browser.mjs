@@ -12,7 +12,8 @@
 // 4. Crisp pixels: the zoom dialog at the display scale (scene 4x, portrait 1x composite, Focus 1x, fatality 2x)
 //    is screenshotted and compared with an exact nearest-neighbour enlargement of the native PNG(s): every screen
 //    pixel must equal its source pixel (no smoothing, no stretching, no resampling).
-// 5. No console or page errors. Screenshots (inspectors and zoom crops) go to --out.
+// 5. No console or page errors. Screenshots (inspectors and zoom crops) go to --out; CH6_ALL_ZOOMS=1 keeps the
+//    Chromium zoom crop of every Chapter 6 record (review captures).
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -178,7 +179,7 @@ async function run(name, base) {
       if (r.ok) break;
     }
     if (c.ok) crispOk++; else crispBad.push({ key, s, ...c });
-    if (shots.has(key)) fs.writeFileSync(path.join(OUT, name + '_zoom_' + s + 'x_' + key.replace(/[^a-z0-9]+/gi, '_') + '.png'), buf);
+    if (shots.has(key) || (process.env.CH6_ALL_ZOOMS && name === 'chromium')) fs.writeFileSync(path.join(OUT, name + '_zoom_' + s + 'x_' + key.replace(/[^a-z0-9]+/gi, '_') + '.png'), buf);
     await page.keyboard.press('Escape');
     await page.evaluate(() => { const d = document.getElementById('artZoom'); if (d.open) (d.close ? d.close() : d.removeAttribute('open')); });
   }
