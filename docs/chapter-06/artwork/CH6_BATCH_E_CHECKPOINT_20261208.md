@@ -26,3 +26,6 @@ E05 standalone landing composition with tray shortcut, separate toilet pipe, cab
 
 ## E05 v02 — owner feedback
 Owner selected the toilet pictogram (not male/female symbols). Both landing states updated with selected pictogram silhouette, EXIT-only sign, tray lettering removed, and catch shelf simplified to one detachable loop handle in active state and empty shelf after installation in standby. Native local edits only: 970 active and 969 standby pixels changed. Exact 4x nearest-neighbor; four Git blob hashes verified. Library archive libfile_490148407fb4819187670c7dd45ad032. E05 v01 preserved; v02 pending approval. E06 unchanged. No narrative, gameplay, canonical binding, merge or publication changes.
+
+## E05 v02 selection; Batch F begins
+Owner directed continuation after E05 v02 review; selected both landing states and tray-shortcut reuse. E06 v01 remains provisional/unselected because it was not part of the latest revision review and has known style concerns. Preserve it. Batch F: recover previously authored banquet hall assets before creating replacements; reception machine, table-setting states and public exit per production brief. Exact context capacity unavailable.
