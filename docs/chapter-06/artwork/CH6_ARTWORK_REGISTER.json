@@ -678,8 +678,20 @@
           "id": "label_printed",
           "trigger": "ch6_dispatch_label_printed",
           "brief": "Local printer/label prop, not entire hall.",
-          "status": "not-started",
-          "selected": null
+          "status": "approved",
+          "selected": {
+            "revision": "G01 printed v01",
+            "status": "approved",
+            "libraryFileId": "libfile_f421c763938c8191a9d418bd29ceb03d",
+            "nativeSize": [
+              314,
+              206
+            ],
+            "displayScale": 4,
+            "repositoryPNG": "docs/chapter-06/artwork/review/G01_distribution_hall_printed_v01_314x206.png",
+            "preview": "docs/chapter-06/artwork/review/G01_distribution_hall_printed_v01_1256x824.png",
+            "approval": "Owner directed continuation after grouped review ('cont')."
+          }
         },
         {
           "id": "packing_action",
@@ -1393,8 +1405,18 @@
     {
       "id": "catering/distribution_hall/packing_counter",
       "node": "ch6_dispatch_packaging",
-      "status": "not-started",
-      "selected": null,
+      "status": "approved",
+      "selected": {
+        "revision": "G03 v01",
+        "status": "approved",
+        "libraryFileId": "libfile_f421c763938c8191a9d418bd29ceb03d",
+        "nativeSize": [
+          564,
+          278
+        ],
+        "repositoryPNG": "docs/chapter-06/artwork/review/G03_packing_counter_v01_564x278.png",
+        "approval": "Owner directed continuation after grouped review ('cont')."
+      },
       "requestedSize": [
         564,
         278

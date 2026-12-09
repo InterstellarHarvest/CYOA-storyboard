@@ -10,3 +10,6 @@ Owner accepted revised Focus ('ok'); selected G02 v02 and unchanged G01 v01. Nex
 
 ## G03 and G01 printed-state review candidates
 G03 independently generated standalone packing-counter Focus, 564x278 native, 192-color nondithered reduction. Two folding arms, bread rolls, paper, carton and exact convenience notice. G01 printed-label variant is a 21-pixel local edit of the exact approved G01 v01 main frame; 314x206 native and exact 4x preview. Label writing is represented by line marks at main-scene scale. Three PNG Git hashes matched local originals. Library archive libfile_f421c763938c8191a9d418bd29ceb03d. G04 dispatch yard generation twice incorrectly returned the delivery terminal; both rejected. G04/G05 remain outstanding. No previous approval changes, narrative, gameplay, canonical bindings, merge or publication. Exact context capacity unavailable.
+
+## G03 and printed-label approval
+Owner directed continuation ('cont'); selected both G03 v01 and G01 printed v01. G04 yard and G05 service exit next. Exact context capacity unavailable.
