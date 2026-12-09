@@ -1110,19 +1110,17 @@
       "selected": null,
       "alpha": "binary foreground, opaque background; reuse state-sensitive backdrop if needed",
       "reviewCandidates": {
-        "revision": "A08 v01",
+        "revision": "A08 v02",
         "status": "awaiting-owner-approval",
         "nativeSize": [
           564,
           278
         ],
         "displayScale": 1,
-        "detailReviewScale": 2,
-        "foreground": "docs/chapter-06/artwork/review/A08_restroom_attendant_v01_foreground.png",
-        "background": "docs/chapter-06/artwork/review/A08_restroom_attendant_v01_background.png",
-        "composite": "docs/chapter-06/artwork/review/A08_restroom_attendant_v01_composite.png",
-        "preview": "docs/chapter-06/artwork/review/A08_restroom_attendant_v01_composite_1128x556.png",
-        "note": "New generated male foreground, outline-free material shading, independent palette, binary alpha with zero RGB under transparent pixels; premultiplied native reduction. Two unsuccessful background generations rejected; closed-door backplate reconstructed from separately authored A07 high-density source materials and native fixtures, not enlarged main-scene art. Exact 2x preview and all four Git blob hashes verified. Owner approval pending."
+        "foreground": "docs/chapter-06/artwork/review/A08_restroom_attendant_v02_foreground.png",
+        "background": "docs/chapter-06/artwork/review/A08_restroom_attendant_v02_background.png",
+        "composite": "docs/chapter-06/artwork/review/A08_restroom_attendant_v02_composite.png",
+        "note": "Dedicated closer torso-up framing from original high-resolution male source (600 source pixels in height instead of 881), not enlargement of v01. Binary alpha 0/255 and zero hidden RGB verified. Background identical to v01; no decorative outlines. Native 1x review only."
       }
     },
     {
@@ -4156,11 +4154,14 @@
       206
     ],
     "fatalityDisplayScale": 2,
-    "enlargement": "Exact nearest-neighbor at applicable display scale; optional 2x detail for native-only artwork if useful; never call an inspection scale the runtime scale."
+    "enlargement": "Exact nearest-neighbor at applicable display scale; optional 2x detail for native-only artwork if useful; never call an inspection scale the runtime scale.",
+    "portraitReviewScale": 1
   },
   "portraitStylePolicy": {
     "reference": "Approved B09 v02, B10 v02, C09 v02 and C10 v01 native portrait composites; compare earlier game dialogue artwork as needed.",
     "rule": "Independently authored higher-density portrait art at 564x278 native 1x. Avoid continuous dark decorative contours on faces, hair, clothing and silhouettes. Use adjacent color clusters, directional shading, material-specific edge contrast and selective physical occlusion shadows. Avoid cartoon-like simplification; preserve consistent facial proportions and detail density, independent NPC palettes, opaque background and binary-alpha foreground. Inspect native composite and isolated foreground before owner review. Do not replace already approved portraits without owner direction.",
-    "a08": "Three incorrect female restroom attendant outputs rejected. Established male attendant from P01: white service cap, cream short-sleeved shirt, dark tie. No selection yet."
+    "a08": "Incorrect female sources rejected. A08 v02 native close-up candidate pending approval.",
+    "framing": "Use dedicated close-up framing consistent with B09/C09: prioritize readable facial expression and detailed hair, fabric and accessories at native 1x. Avoid distant waist-up figures that reduce facial pixel density. Normalize directly from original source; never upscale an existing native sprite to simulate detail.",
+    "review": "Present portrait composites at 564x278 native 1x only unless owner specifically requests magnified inspection. The retired 282x139 at 2x target is not valid."
   }
 }
