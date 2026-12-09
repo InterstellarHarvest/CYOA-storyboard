@@ -118,7 +118,10 @@
             "colors": 84,
             "repositoryPNG": "docs/chapter-06/artwork/review/CH6_P01A_v03_314x206.png",
             "repositoryGitBlob": "b2e5726db89fc2dabcfad2e3fb107f54221aac82",
-            "recoveryNote": "Exact original recovered from Library on 2026-12-09; local SHA256 matches historical record; uploaded Git blob matches original bytes. Existing approval retained; no new review or redraw."
+            "recoveryNote": "Exact original recovered from Library on 2026-12-09; local SHA256 matches historical record; uploaded Git blob matches original bytes. Existing approval retained; no new review or redraw.",
+            "preview": "docs/chapter-06/artwork/review/CH6_P01A_v03_1256x824.png",
+            "previewGitBlob": "3f9e3d7eade41e734197cd9cbd1da3915410b191",
+            "previewNote": "New review derivative generated from exact approved native PNG using nearest-neighbor at 4×; pixel-for-pixel equality verified. Not claimed as byte-identical to original historical preview."
           }
         },
         {
@@ -140,7 +143,10 @@
             "review": "Owner accepted prior review; native dimensions, checksum and exact 4x verified. Canonical bindings pending.",
             "approval": "Owner accepted prior A/B review on 2026-12-07 (good so far, contonue).",
             "repositoryGitBlob": "10a704f686ea6cc9de5ef35d42ab02ae304e57a9",
-            "recoveryNote": "Exact original recovered from Library on 2026-12-09; local SHA256 matches historical record; uploaded Git blob matches original bytes. Existing approval retained; no new review or redraw."
+            "recoveryNote": "Exact original recovered from Library on 2026-12-09; local SHA256 matches historical record; uploaded Git blob matches original bytes. Existing approval retained; no new review or redraw.",
+            "preview": "docs/chapter-06/artwork/review/CH6_P01B_v03_1256x824.png",
+            "previewGitBlob": "b9a1858a4cf9f9cf4049aebc375165dc5e7d0006",
+            "previewNote": "New review derivative generated from exact approved native PNG using nearest-neighbor at 4×; pixel-for-pixel equality verified. Not claimed as byte-identical to original historical preview."
           }
         },
         {
@@ -163,7 +169,10 @@
             "repositoryPNG": "docs/chapter-06/artwork/review/CH6_P01C_v06_crisp_314x206.png",
             "review": "Hard-edged native sampling, no dithering, separate color ramps, original composition and bitmap sign retained; exact 4x verified pixel-for-pixel.",
             "repositoryGitBlob": "89916eb3960830a7292b5ac56004bb012e40c38f",
-            "recoveryNote": "Exact original recovered from Library on 2026-12-09; local SHA256 matches historical record; uploaded Git blob matches original bytes. Existing approval retained; no new review or redraw."
+            "recoveryNote": "Exact original recovered from Library on 2026-12-09; local SHA256 matches historical record; uploaded Git blob matches original bytes. Existing approval retained; no new review or redraw.",
+            "preview": "docs/chapter-06/artwork/review/CH6_P01C_v06_crisp_1256x824.png",
+            "previewGitBlob": "10bc6dc42d987ceeb5702d9d092a9cadffe3516e",
+            "previewNote": "New review derivative generated from exact approved native PNG using nearest-neighbor at 4×; pixel-for-pixel equality verified. Not claimed as byte-identical to original historical preview."
           },
           "superseded": [
             {
@@ -412,8 +421,19 @@
           "id": "potato_recess",
           "trigger": "ch6_refill_plate_lifted",
           "brief": "Local table prop only; optional Focus overlay if seen.",
-          "status": "not-started",
-          "selected": null
+          "status": "resolved-reuse",
+          "selected": null,
+          "reuse": {
+            "assets": [
+              "B01 v07",
+              "B03 v01"
+            ],
+            "nodes": [
+              "ch6_refill_lift"
+            ],
+            "reason": "The plate returns to its normal position before the node ends. Base restaurant scene with optional existing table Focus; no persistent new visual state.",
+            "scope": "Artwork planning only; no canonical state binding or new owner approval claimed."
+          }
         }
       ],
       "reviewCandidates": {
@@ -678,8 +698,19 @@
           "id": "demonstration",
           "trigger": "ch6_digestive_watch",
           "brief": "Wooden ball/bucket action, use cutaway focus; no need for persistent changed main scene.",
-          "status": "not-started",
-          "selected": null
+          "status": "resolved-reuse",
+          "selected": null,
+          "reuse": {
+            "assets": [
+              "C07 v01",
+              "C08 v02"
+            ],
+            "nodes": [
+              "ch6_digestive_watch"
+            ],
+            "reason": "The wooden balls drop into the bucket and the demonstration concludes within the same node; existing demonstration main and cutaway Focus suffice.",
+            "scope": "Artwork planning only; no canonical state binding or new owner approval claimed."
+          }
         }
       ]
     },
@@ -773,8 +804,18 @@
           "id": "side_departure",
           "trigger": "ch6_exit_exhibition_side",
           "brief": "Reuse doorway with open exterior light if needed; no Chapter 7 location.",
-          "status": "not-started",
-          "selected": null
+          "status": "resolved-reuse",
+          "selected": null,
+          "reuse": {
+            "assets": [
+              "D05 v02 open passage"
+            ],
+            "nodes": [
+              "ch6_exit_exhibition_side"
+            ],
+            "reason": "Terminal departure; existing open passage is a proposed reuse, not a new destination or gameplay change.",
+            "scope": "Artwork planning only; no canonical state binding or new owner approval claimed."
+          }
         },
         {
           "id": "authorized_access",
@@ -929,8 +970,20 @@
           "id": "packing_action",
           "trigger": "ch6_dispatch_self_commit; ch6_dispatch_unwrapped",
           "brief": "Moving arms/carton, no face; use local view only if justified.",
-          "status": "not-started",
-          "selected": null
+          "status": "resolved-reuse",
+          "selected": null,
+          "reuse": {
+            "assets": [
+              "G01 v01 (base/printed as applicable)",
+              "G03 v01"
+            ],
+            "nodes": [
+              "ch6_dispatch_self_commit",
+              "ch6_dispatch_unwrapped"
+            ],
+            "reason": "Momentary carton and bread-roll actions. Existing hall and packing Focus depict machinery; no separate persistent scene or player depiction.",
+            "scope": "Artwork planning only; no canonical state binding or new owner approval claimed."
+          }
         }
       ]
     },
@@ -1096,12 +1149,30 @@
         278
       ],
       "backgroundScene": "catering/cafeteria",
-      "status": "not-started",
-      "selected": null,
+      "status": "approved",
+      "selected": {
+        "revision": "A06 v02",
+        "status": "approved",
+        "nativeSize": [
+          564,
+          278
+        ],
+        "displayScale": 1,
+        "foreground": "docs/chapter-06/artwork/review/A06_catering_supervisor_v02_foreground.png",
+        "foregroundGitBlob": "d4d276cfc07ef7124da03175a0cdb19173dd5179",
+        "sourceLibraryFileId": "libfile_d24c7200db488191bfd63a52b98cf3c1",
+        "sourceSHA256": "1171df77a5aea684e37c99eabb9dd8a00dca585bb93671ab075d2fb412be60ca",
+        "note": "Original committed A06 v02 standalone supervisor foreground unchanged. Independently authored native 564×278 cafeteria counter background, no people; cream/teal curved serving counter, chrome equipment, red seating, ceiling lights. Native 1× composite copies every opaque foreground RGB pixel unchanged; foreground alpha verified 0/255, background and composite RGB opaque. Compared with approved B09, B10, C09, C10, A08 v02 portrait references. Background authored procedurally at native resolution; three rejected attendant outputs not used. Original earlier A06 source remains inaccessible for raw-byte audit. Owner continuation accepted; no canonical binding.",
+        "background": "docs/chapter-06/artwork/review/A06_catering_supervisor_v02_background.png",
+        "composite": "docs/chapter-06/artwork/review/A06_catering_supervisor_v02_composite.png",
+        "backgroundGitBlob": "f93a578ecc0e2f8c6d9537af35771737dc7111f5",
+        "compositeGitBlob": "3ab1bc05fd30ff4043238add7869664d50880c71",
+        "approval": "Owner directed continuation ('cont') on 2026-12-09 after A06 v02 was presented as the sole outstanding approval. Treated as approval to proceed."
+      },
       "alpha": "binary foreground, opaque background; reuse state-sensitive backdrop if needed",
       "reviewCandidates": {
         "revision": "A06 v02",
-        "status": "awaiting-owner-approval",
+        "status": "approved",
         "nativeSize": [
           564,
           278
@@ -2209,7 +2280,7 @@
   ],
   "pilot": {
     "id": "P01",
-    "status": "approved-native-originals-recovered",
+    "status": "approved-native-and-4x-review-complete",
     "frames": [
       "P01-A restroom initial queue/open door",
       "P01-B same camera closed folding sign, attendant, queue gone",
@@ -2222,7 +2293,7 @@
       "libraryFileId": "libfile_e0fb6120957c81919baa20c5433b9331",
       "contents": "Three approved native PNGs, exact 4x previews and SHA-256 receipt."
     },
-    "recoveryCheckpoint": "2026-12-09: all three approved original 314×206 PNGs recovered, local SHA-256 matched register and remote Git blobs matched originals. Committed 5d52fca8b9ecf452e820806581ab98cabd697d3f. Historical 4× approvals preserved; preview files not yet transferred. No canonical bindings."
+    "recoveryCheckpoint": "All three exact native originals recovered at 5d52fca8b9ecf452e820806581ab98cabd697d3f. New 1256×824 previews derived pixel-exactly from originals; original historical preview bytes not required for runtime. No canonical bindings."
   },
   "references": [
     {
@@ -4198,28 +4269,60 @@
   "portraitStylePolicy": {
     "reference": "Approved B09 v02, B10 v02, C09 v02 and C10 v01 native portrait composites; compare earlier game dialogue artwork as needed.",
     "rule": "Independently authored higher-density portrait art at 564x278 native 1x. Avoid continuous dark decorative contours on faces, hair, clothing and silhouettes. Use adjacent color clusters, directional shading, material-specific edge contrast and selective physical occlusion shadows. Avoid cartoon-like simplification; preserve consistent facial proportions and detail density, independent NPC palettes, opaque background and binary-alpha foreground. Inspect native composite and isolated foreground before owner review. Do not replace already approved portraits without owner direction.",
-    "a08": "A08 v02 approved; preserve existing layers. A06 v02 layered review candidate pending owner approval.",
+    "a08": "A08 v02 approved; preserve existing layers. A06 v02 approved by owner continuation.",
     "framing": "Use dedicated close-up framing consistent with B09/C09: prioritize readable facial expression and detailed hair, fabric and accessories at native 1x. Avoid distant waist-up figures that reduce facial pixel density. Normalize directly from original source; never upscale an existing native sprite to simulate detail.",
     "review": "Present portrait composites at 564x278 native 1x only unless owner specifically requests magnified inspection. The retired 282x139 at 2x target is not valid."
   },
   "optionalArtworkDecisions": {
-    "status": "proposed-reuse-for-integration-audit",
+    "status": "resolved-reuse-for-integration-preparation",
     "decisions": [
       {
         "id": "catering/refill_restaurant/potato_recess",
-        "reason": "ch6_refill_lift returns plate to normal before node ends; retain B01 and B03, no persistent new main state."
+        "reason": "The plate returns to its normal position before the node ends. Base restaurant scene with optional existing table Focus; no persistent new visual state.",
+        "status": "resolved-reuse",
+        "assets": [
+          "B01 v07",
+          "B03 v01"
+        ],
+        "nodes": [
+          "ch6_refill_lift"
+        ]
       },
       {
         "id": "catering/digestive_demonstration/demonstration",
-        "reason": "ch6_digestive_watch describes temporary wooden-ball movement; retain C07 and C08. No persistent new main frame."
+        "reason": "The wooden balls drop into the bucket and the demonstration concludes within the same node; existing demonstration main and cutaway Focus suffice.",
+        "status": "resolved-reuse",
+        "assets": [
+          "C07 v01",
+          "C08 v02"
+        ],
+        "nodes": [
+          "ch6_digestive_watch"
+        ]
       },
       {
         "id": "catering/backstage_passage/side_departure",
-        "reason": "ch6_exit_exhibition_side is terminal; reuse D05 open passage where appropriate, no new exterior or Chapter 7 destination."
+        "reason": "Terminal departure; existing open passage is a proposed reuse, not a new destination or gameplay change.",
+        "status": "resolved-reuse",
+        "assets": [
+          "D05 v02 open passage"
+        ],
+        "nodes": [
+          "ch6_exit_exhibition_side"
+        ]
       },
       {
         "id": "catering/distribution_hall/packing_action",
-        "reason": "ch6_dispatch_self_commit and ch6_dispatch_unwrapped describe temporary actions; use G01 and G03 where appropriate, no extra full scene or player depiction."
+        "reason": "Momentary carton and bread-roll actions. Existing hall and packing Focus depict machinery; no separate persistent scene or player depiction.",
+        "status": "resolved-reuse",
+        "assets": [
+          "G01 v01 (base/printed as applicable)",
+          "G03 v01"
+        ],
+        "nodes": [
+          "ch6_dispatch_self_commit",
+          "ch6_dispatch_unwrapped"
+        ]
       }
     ]
   },
@@ -4252,13 +4355,15 @@
     "variantDemands": 34,
     "focusGroupsApproved": 13,
     "focusGroupsTotal": 13,
-    "portraitsApproved": 5,
+    "portraitsApproved": 6,
     "portraitsTotal": 6,
     "fatalitiesApproved": 7,
     "fatalitiesTotal": 7,
-    "approvedSelectedReviewPNGPaths": 121,
+    "approvedSelectedReviewPNGPaths": 127,
     "missingExplicitPaths": 0,
     "unreconciledEarlySceneNodes": 25,
-    "scope": "Path coverage only, not full binding/native audit; 4 proposed optional variant reuses remain pending integration audit; inventory demand zero new assets. A06 v02 pending review, actual Batch A archives inaccessible. No narrative/gameplay/canonical integration."
+    "scope": "A06 approval inferred from owner continuation; P01 exact 4× review derivatives complete; four optional reuses verified against actual narrative. Batch A originals still inaccessible. Path and structural audit only; full native and canonical binding audit remains pending.",
+    "variantReuseResolved": 4,
+    "variantUnresolved": 6
   }
 }
