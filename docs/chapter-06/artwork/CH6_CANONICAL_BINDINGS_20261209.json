@@ -1,0 +1,207 @@
+{
+  "schema": "ch6-canonical-art-bindings-v1",
+  "about": "Storyboard-only. The Chapter 6 canonical artwork binding plan: which owner-selected review PNG becomes which storyboard artwork record, and when each conditional image shows. tools/sync/ch6-art-integration.mjs installs exactly this (records in story/artwork.draft.json, byte-exact previews under assets/selected/, conditional Focus references under tools/prologue-art-lab/assets/approved/conditional-production-references/chapter-06/); tools/storyboard/qa-ch6-artwork.mjs proves it against the narrative. Authority for WHICH image is selected: docs/chapter-06/artwork/CH6_ARTWORK_REGISTER.json. Authority for WHEN it shows: this file, documented in CH6_STORYBOARD_INTEGRATION_20261209.md.",
+  "register": "docs/chapter-06/artwork/CH6_ARTWORK_REGISTER.json",
+  "narrativeBlob": "76728a7116b77e1b246dad71e15668abf350259b",
+  "reviewDir": "docs/chapter-06/artwork/review/",
+  "sourceRepo": "InterstellarHarvest/CYOA-storyboard",
+  "sourceRef": "art/ch06-at-your-service-review-20261206",
+  "conditionalReferenceDir": "tools/prologue-art-lab/assets/approved/conditional-production-references/chapter-06/",
+  "scenes": [
+    { "id": "catering/exterior", "title": "WORLD'S LARGEST CAFETERIA — EXTERIOR", "register": "A01 exterior v02", "file": "A01_exterior_v02.png",
+      "reuse": [{ "registerVariant": "terrace", "nodes": ["ch6_exterior"], "binding": "base A01 (owner-resolved reuse)" }] },
+    { "id": "catering/entrance", "title": "CAFETERIA ENTRANCE — TRAY DISPENSER", "register": "A02 entrance retracted v02", "file": "A02_entrance_retracted_v02.png",
+      "states": [
+        { "id": "tray_extended", "registerVariant": "tray_extended", "title": "TRAY EXTENDED AT THE SLOT", "register": "A02 entrance tray extended v02", "file": "A02_entrance_tray_extended_v02.png",
+          "at": ["ch6_tray", "ch6_tray_choice", "ch6_tray_returned"],
+          "decision": "Register demand nodes. Every entrance node ends with a tray presented at the slot (first tray, reissued tray, fresh tray after the return), so the retracted base is the scene default and is not on screen at any current node." }
+      ] },
+    { "id": "catering/cafeteria", "title": "CAFETERIA SERVING HALL", "register": "A03 cafeteria v02", "file": "A03_cafeteria_v02.png",
+      "portraitBackground": { "title": "CATERING SUPERVISOR — CONVERSATION BACKGROUND", "register": "A06 v02", "file": "A06_catering_supervisor_v02_background.png" },
+      "states": [
+        { "id": "trolley", "registerVariant": "trolley", "title": "LOADED LUNCH TROLLEY IN PURSUIT", "register": "A04 trolley loaded v01", "file": "A04_trolley_loaded_v01.png",
+          "at": ["ch6_tray_follow", "ch6_tray_race", "ch6_tray_intercept", "ch6_supervisor", "ch6_supervisor_decline", "ch6_supervisor_soup", "ch6_supervisor_directions"],
+          "if": { "flagIs": ["ch6_tray_status", "following"] },
+          "decision": "Register demand nodes ch6_tray_follow / ch6_tray_race / ch6_tray_intercept, extended to the supervisor conversation nodes the intercept leads to while the trolley is still following (ch6_tray_status = following; she 'looks at the trolley'). ch6_supervisor_final sets the status to returned on entry, so the trolley is gone there." },
+        { "id": "trolley_blocked", "registerVariant": "trolley_blocked", "title": "TROLLEY STOPPED UNDER STACKED PLATES", "register": "A04 trolley blocked v01", "file": "A04_trolley_blocked_v01.png",
+          "at": ["ch6_tray_race_win"], "decision": "Register demand node (race won)." },
+        { "id": "soup_spill", "registerVariant": "soup_spill", "title": "TIPPED SOUP BOWL", "register": "A04 soup spill v01", "file": "A04_soup_spill_v01.png",
+          "at": ["ch6_tray_race_fail", "ch6_tray_race_supervisor"],
+          "decision": "Register demand node ch6_tray_race_fail, extended to the supervisor reply that follows it directly (only entry: race failed; she takes the empty tray from the trolley)." }
+      ] },
+    { "id": "catering/restroom_passage", "title": "PUBLIC RESTROOM PASSAGE", "register": "P01-B v03 (closed)", "registerVariant": "closed", "file": "CH6_P01B_v03_314x206.png",
+      "baseDecision": "The register has no separate family base: its three P01 frames are variants. The CLOSED frame is installed as the scene default because it is the steady state for every restroom node from ch6_wc_boundary until the handwasher is restored.",
+      "portraitBackground": { "title": "RESTROOM ATTENDANT — CONVERSATION BACKGROUND", "register": "A08 v02", "file": "A08_restroom_attendant_v02_background.png" },
+      "states": [
+        { "id": "queue", "registerVariant": "queue", "title": "SHORT QUEUE, DOOR OPEN (FIRST ARRIVAL)", "register": "P01-A v03", "file": "CH6_P01A_v03_314x206.png",
+          "at": ["ch6_wc_passage"], "if": { "notFlag": "ch6_handwasher_restored" },
+          "decision": "Register: ch6_wc_passage before the handwasher is restored. Every later restroom node shows the closed default." },
+        { "id": "auxiliary", "registerVariant": "auxiliary", "title": "AUXILIARY DISHWASHING STATION", "register": "P01-C v06", "file": "CH6_P01C_v06_crisp_314x206.png",
+          "at": ["ch6_wc_passage", "ch6_wc_follow_waiter", "ch6_wc_revisit", "ch6_wc_repaired", "ch6_wc_aux_argument"], "if": { "flag": "ch6_handwasher_restored" },
+          "decision": "Restored-system state: overrides both the queue and the closed default at every restroom node reachable after ch6_pressure_restore." }
+      ] },
+    { "id": "catering/delivery_entrance", "title": "CROCKERY INTAKE — DELIVERY ENTRANCE", "register": "E01 v02", "file": "E01_delivery_entrance_v02_314x206.png",
+      "textCarried": ["ch6_handwasher_restored: stationary trolleys and motionless flaps are narrated; no approved restored frame exists."] },
+    { "id": "catering/beverage_promenade", "title": "BEVERAGE PROMENADE", "register": "B04 v02", "file": "B04_beverage_promenade_v02.png",
+      "portraitBackground": { "title": "BEVERAGE REPRESENTATIVE — CONVERSATION BACKGROUND", "register": "B10 v02", "file": "B10_beverage_representative_v02_background.png" },
+      "states": [
+        { "id": "institutional_torrent", "registerVariant": "institutional_torrent", "title": "INSTITUTIONAL OUTLET DELIVERING", "register": "B06 v02", "file": "B06_institutional_torrent_v02.png",
+          "at": ["ch6_beverage_institutional_safe", "ch6_beverage_institutional_win", "ch6_beverage_institutional_fatal"],
+          "decision": "Register demand nodes, extended to the fatal outcome node whose text is the same torrent (its aftermath picture stays the death screen)." },
+        { "id": "family", "registerVariant": "family", "title": "FAMILY JUG, REPRESENTATIVE BUSY", "register": "B05 v02", "file": "B05_family_serving_v02.png",
+          "at": ["ch6_beverage_redirect", "ch6_beverage_boundary", "ch6_beverage_machine", "ch6_beverage_sign", "ch6_beverage_return"], "if": { "flag": "ch6_beverage_redirected" },
+          "decision": "Register trigger ch6_beverage_redirected. Takes precedence over institutional_off when both hold (institutional first, then the family redirect): the redirect is the later event and the boundary text describes it." },
+        { "id": "institutional_off", "registerVariant": "institutional_off", "title": "INSTITUTIONAL OUTLET OFF, TANK FULL", "register": "B07 v02", "file": "B07_institutional_off_v02.png",
+          "at": ["ch6_beverage_boundary", "ch6_beverage_rep", "ch6_beverage_refuse", "ch6_beverage_directions", "ch6_beverage_sample", "ch6_beverage_return_sample", "ch6_beverage_counter_sample", "ch6_beverage_sip", "ch6_beverage_machine", "ch6_beverage_family", "ch6_beverage_demo", "ch6_beverage_demo_answer", "ch6_beverage_sign", "ch6_beverage_return", "ch6_beverage_plant"],
+          "if": { "flag": "ch6_institutional_attempted", "notFlag": "ch6_beverage_redirected" },
+          "decision": "Register trigger ch6_institutional_attempted (persistent), at every promenade node except the three torrent nodes; yields to family." }
+      ] },
+    { "id": "catering/dish_return", "title": "DISH RETURN", "register": "A05 dish return v02", "file": "A05_dish_return_v02.png",
+      "states": [
+        { "id": "diverted", "registerVariant": "diverted", "title": "BELT DIVERTED TO AUXILIARY WASHING", "register": "A05 dish return diverted v02", "file": "A05_dish_return_diverted_v02.png",
+          "at": ["ch6_dish_return_boundary", "ch6_wc_divert", "ch6_wc_return_tray"], "if": { "flag": "ch6_handwasher_restored" },
+          "decision": "Restored-system state at every dish-return node." }
+      ] },
+    { "id": "catering/refill_restaurant", "title": "ALL YOU CAN EAT — REFILL RESTAURANT", "register": "B01 v07", "file": "B01_refill_restaurant_v07.png",
+      "portraitBackground": { "title": "DINER — CONVERSATION BACKGROUND", "register": "B09 v02", "file": "B09_diner_v02_background.png" },
+      "states": [
+        { "id": "diner_departed", "registerVariant": "diner_departed", "title": "NEAREST SEAT EMPTY, SERVICE SIGN DARK", "register": "B02 v01", "file": "B02_refill_restaurant_departed_v01.png",
+          "at": ["ch6_refill_solved", "ch6_refill_passage", "ch6_refill_boundary"], "if": { "flag": "ch6_diner_helped" },
+          "decision": "Register trigger ch6_diner_helped. The flag is set on entry to ch6_refill_permission / ch6_refill_clear / ch6_refill_stapler, whose text still shows the man at the table, so (Chapter 4 docs/152 rule: a node-entry flag alone must not reveal a later state) those three nodes keep the seated base; the empty seat appears from ch6_refill_solved on." }
+      ],
+      "reuse": [{ "registerVariant": "potato_recess", "nodes": ["ch6_refill_lift"], "binding": "base B01 (owner-resolved reuse); B03 table Focus is available from ch6_refill_table" }] },
+    { "id": "catering/banquet_hall", "title": "BANQUET HALL", "register": "F01 v03", "file": "F01_banquet_hall_v03_314x206.png",
+      "states": [
+        { "id": "broken_crockery", "registerVariant": "broken_crockery", "title": "BROKEN CROCKERY, SWEEPING ARM", "register": "F06 v01", "file": "F06_banquet_broken_crockery_v01_314x206.png",
+          "at": ["ch6_banquet_boundary", "ch6_banquet_reception", "ch6_banquet_one", "ch6_banquet_two", "ch6_banquet_four", "ch6_banquet_photo", "ch6_banquet_ring", "ch6_banquet_table", "ch6_banquet_cloth_failure", "ch6_banquet_cross_setup", "ch6_banquet_cross_success", "ch6_banquet_cross_fatal", "ch6_banquet_perimeter"],
+          "if": { "flag": "ch6_banquet_crockery_broken" }, "decision": "Priority 1 (tablecloth outcome; mutually exclusive with bare_wood: one roll)." },
+        { "id": "bare_wood", "registerVariant": "bare_wood", "title": "SETTINGS ON BARE WOOD, CLOTH ON CHAIR", "register": "F05 v01", "file": "F05_banquet_bare_wood_v01_314x206.png",
+          "at": ["ch6_banquet_boundary", "ch6_banquet_reception", "ch6_banquet_one", "ch6_banquet_two", "ch6_banquet_four", "ch6_banquet_photo", "ch6_banquet_ring", "ch6_banquet_table", "ch6_banquet_cloth_success", "ch6_banquet_cross_setup", "ch6_banquet_cross_success", "ch6_banquet_cross_fatal", "ch6_banquet_perimeter"],
+          "if": { "flag": "ch6_banquet_cloth_success" }, "decision": "Priority 1 (tablecloth outcome)." },
+        { "id": "pudding", "registerVariant": "pudding", "title": "RESCUED PUDDING ON THE FAR PLATTER", "register": "F02 v03", "file": "F02_banquet_pudding_v03_314x206.png",
+          "at": ["ch6_banquet_boundary", "ch6_banquet_reception", "ch6_banquet_one", "ch6_banquet_two", "ch6_banquet_four", "ch6_banquet_photo", "ch6_banquet_ring", "ch6_banquet_table", "ch6_banquet_cloth_setup", "ch6_banquet_cross_setup", "ch6_banquet_cross_success", "ch6_banquet_cross_fatal", "ch6_banquet_perimeter"],
+          "if": { "flag": "ch6_pudding_saved", "notFlag": "ch6_banquet_cloth_attempted" }, "decision": "Priority 2: shown while no tablecloth outcome has happened." },
+        { "id": "registered", "registerVariant": "registered", "title": "PLACE RESERVED (REGISTRATION MARKER)", "register": "F04 v01", "file": "F04_banquet_registered_v01_314x206.png",
+          "at": ["ch6_banquet_boundary", "ch6_banquet_reception", "ch6_banquet_one", "ch6_banquet_two", "ch6_banquet_four", "ch6_banquet_photo", "ch6_banquet_ring", "ch6_banquet_table", "ch6_banquet_cloth_setup", "ch6_banquet_cross_setup", "ch6_banquet_cross_success", "ch6_banquet_cross_fatal", "ch6_banquet_perimeter"],
+          "if": { "flag": "ch6_banquet_registered", "notFlag": "ch6_pudding_saved", "untried": "ch6_banquet_tablecloth" }, "decision": "Priority 3: the smallest local change (a 16x6 place marker); party size 1/2/4 stays with the reception Focus and the text." }
+      ] },
+    { "id": "catering/food_expo", "title": "THE FOOD OF TOMORROW", "register": "C01 v02", "file": "C01_food_expo_v02.png",
+      "portraitBackground": { "title": "FOOD PRESENTER — CONVERSATION BACKGROUND", "register": "C09 v02", "file": "C09_food_presenter_v02_background.png" },
+      "states": [
+        { "id": "dinner_expanded", "registerVariant": "dinner_expanded", "title": "DISPLAY DINNER EXPANDED", "register": "C02 v02", "file": "C02_dinner_expanded_v02.png",
+          "at": ["ch6_food_dinner_watch", "ch6_food_dinner_commit", "ch6_food_dinner_win", "ch6_food_dinner_fatal"],
+          "decision": "Register demand nodes ch6_food_dinner_watch / ch6_food_dinner_win (the expansion moment), extended to ch6_food_dinner_commit (the cube swells to a beach ball) and the fatal node (the mound fills the enclosure). Overrides the finished-state images set on entry to watch / win / fatal." },
+        { "id": "dinner_slumped", "registerVariant": "dinner_slumped", "title": "DISPLAY SWITCHED OFF, MOUND SLUMPED", "register": "C03 v02", "file": "C03_dinner_slumped_v02.png",
+          "at": ["ch6_food_expo_boundary", "ch6_food_analyser", "ch6_food_analyser_sample", "ch6_food_analyser_ball", "ch6_food_analyser_bits", "ch6_food_dinner", "ch6_food_presenter", "ch6_food_vegetation", "ch6_food_seeds", "ch6_food_digestive_display"],
+          "if": { "flag": "ch6_food_dinner_finished", "notFlag": "ch6_food_foam_released" }, "decision": "Register: finished, outcome watched / won; persistent on every later food-expo visit." },
+        { "id": "dinner_deflated", "registerVariant": "dinner_deflated", "title": "DISPLAY DINNER DEFLATED TO A PUDDLE", "register": "C04 v02", "file": "C04_dinner_deflated_v02.png",
+          "at": ["ch6_food_dinner_foam", "ch6_food_expo_boundary", "ch6_food_analyser", "ch6_food_analyser_sample", "ch6_food_analyser_ball", "ch6_food_analyser_bits", "ch6_food_dinner", "ch6_food_presenter", "ch6_food_vegetation", "ch6_food_seeds", "ch6_food_digestive_display"],
+          "if": { "flag": "ch6_food_foam_released" }, "decision": "Register trigger ch6_food_foam_released (set by the choice, so it shows from the foam node on)." }
+      ] },
+    { "id": "catering/digestive_demonstration", "title": "THE COMPLETE DIGESTIVE CYCLE", "register": "C07 v01", "file": "C07_digestive_demonstration_v01_314x206.png",
+      "portraitBackground": { "title": "DIGESTIVE DEMONSTRATOR — CONVERSATION BACKGROUND", "register": "C10 v01", "file": "C10_digestive_demonstrator_v01_background.png" },
+      "reuse": [{ "registerVariant": "demonstration", "nodes": ["ch6_digestive_watch"], "binding": "base C07 (owner-resolved reuse); C08 cutaway Focus is available from ch6_digestive_toilet" }] },
+    { "id": "catering/public_cooking_exhibition", "title": "AUTOMATIC COOKERY THEATRE", "register": "D01 v02", "file": "D01_cookery_theatre_v02_314x206.png",
+      "states": [
+        { "id": "saved", "registerVariant": "saved", "title": "PUDDING SAVED ON THE PLATTER", "register": "D02 v01", "file": "D02_pudding_saved_v01_314x206.png",
+          "at": ["ch6_pudding_success", "ch6_pudding_boathook", "ch6_cooking_demo"], "if": { "flag": "ch6_pudding_saved" }, "decision": "Register trigger ch6_pudding_saved." },
+        { "id": "spilled", "registerVariant": "spilled", "title": "PUDDING SPILLED BESIDE THE PLATTER", "register": "D03 v01", "file": "D03_pudding_spilled_v01_314x206.png",
+          "at": ["ch6_pudding_safe", "ch6_cooking_demo"], "if": { "flag": "ch6_pudding_finished", "notFlag": "ch6_pudding_saved" },
+          "decision": "Register: finished and not saved, NONFATAL only; ch6_pudding_fatal keeps the base scene behind its death screen." }
+      ] },
+    { "id": "catering/backstage_passage", "title": "BACKSTAGE SERVICE PASSAGE", "register": "D05 v02 (closed)", "file": "D05_backstage_closed_v02_314x206.png",
+      "states": [
+        { "id": "authorized_access", "registerVariant": "authorized_access", "title": "SERVICE DOOR OPEN", "register": "D05 v02 (open)", "file": "D05_backstage_open_v02_314x206.png",
+          "at": ["ch6_backstage_staff_pass", "ch6_backstage_examiner", "ch6_exit_exhibition_side"],
+          "decision": "Register trigger 'staff shown OR examiner shown' cannot be one condition (no OR in the rules); the door is opened in the two showing nodes, which are bound by node. The revisit text of ch6_backstage_passage describes the attendant checking passes, so the closed default stays there. Also the owner-resolved reuse for the exhibition-side departure (D05 open passage)." }
+      ],
+      "reuse": [{ "registerVariant": "side_departure", "nodes": ["ch6_exit_exhibition_side"], "binding": "state authorized_access (D05 v02 open passage, owner-resolved reuse)" }] },
+    { "id": "catering/industrial_scullery", "title": "INDUSTRIAL SCULLERY", "register": "E03 v01 (active)", "file": "E03_scullery_active_v01_314x206.png",
+      "states": [
+        { "id": "standby", "registerVariant": "standby", "title": "DISHWASHER STANDBY", "register": "E03 v01 (standby)", "file": "E03_scullery_standby_v01_314x206.png",
+          "at": ["ch6_scullery_washer", "ch6_pressure_cabinet", "ch6_pressure_restore"], "if": { "flag": "ch6_handwasher_restored" },
+          "decision": "Restored-system state on the scullery camera." },
+        { "id": "maintenance_landing", "registerVariant": "maintenance_landing + tray_shortcut", "title": "MAINTENANCE LANDING (DISHWASHER RUNNING)", "register": "E05 v02 (active)", "file": "E05_maintenance_landing_active_v02_314x206.png",
+          "at": ["ch6_scullery_walkway", "ch6_pressure_handle_step", "ch6_pressure_handle_hook", "ch6_scullery_tray", "ch6_scullery_tray_success"], "if": { "notFlag": "ch6_handwasher_restored" },
+          "decision": "One state serves both register variants maintenance_landing and tray_shortcut, which select the identical E05 v02 active PNG (installed once)." },
+        { "id": "maintenance_landing_standby", "registerVariant": "maintenance_landing (standby)", "title": "MAINTENANCE LANDING (DISHWASHER STANDBY)", "register": "E05 v02 (standby)", "file": "E05_maintenance_landing_standby_v02_314x206.png",
+          "at": ["ch6_scullery_walkway"], "if": { "flag": "ch6_handwasher_restored" },
+          "decision": "The restored landing view recorded in the selected E05 v02 entry (standby field); restored-system precedence." }
+      ] },
+    { "id": "catering/distribution_hall", "title": "DISTRIBUTION HALL", "register": "G01 v01", "file": "G01_distribution_hall_v01_314x206.png",
+      "states": [
+        { "id": "label_printed", "registerVariant": "label_printed", "title": "DELIVERY LABEL PRINTED", "register": "G01 printed v01", "file": "G01_distribution_hall_printed_v01_314x206.png",
+          "at": ["ch6_dispatch_label_release", "ch6_dispatch_label_spoon", "ch6_dispatch_label", "ch6_dispatch_self_label", "ch6_dispatch_self_commit", "ch6_dispatch_self_retreat", "ch6_dispatch_self_success", "ch6_dispatch_self_cloth", "ch6_dispatch_self_fatal", "ch6_dispatch_boundary", "ch6_dispatch_machine", "ch6_dispatch_packaging", "ch6_dispatch_unwrapped", "ch6_dispatch_unwrapped_success", "ch6_dispatch_unwrapped_failure", "ch6_dispatch_unwrapped_hook"],
+          "if": { "flag": "ch6_dispatch_label_printed" }, "decision": "Register trigger, persistent." }
+      ],
+      "reuse": [{ "registerVariant": "packing_action", "nodes": ["ch6_dispatch_self_commit", "ch6_dispatch_unwrapped"], "binding": "base G01 or label_printed as the flag decides (owner-resolved reuse); G03 packing Focus available from ch6_dispatch_packaging" }] },
+    { "id": "catering/public_exit", "title": "BANQUET HALL PUBLIC EXIT", "register": "F07 v01", "file": "F07_public_exit_v01_314x206.png",
+      "baseCovers": [{ "registerVariant": "departure", "nodes": ["ch6_exit_public_walkway"], "binding": "base: the register selects the identical F07 v01 PNG" }] },
+    { "id": "catering/dispatch_yard", "title": "DISPATCH YARD", "register": "G04 v01", "file": "G04_dispatch_yard_v01_314x206.png",
+      "baseCovers": [{ "registerVariant": "departure", "nodes": ["ch6_exit_dispatch_road"], "binding": "base: the register selects the identical G04 v01 PNG" }] },
+    { "id": "catering/service_exit", "title": "PERSONNEL EXIT", "register": "G05 v02 (closed)", "file": "G05_service_exit_closed_v02_314x206.png",
+      "states": [
+        { "id": "departure", "registerVariant": "departure", "title": "PERSONNEL EXIT OPEN TO DAYLIGHT", "register": "G05 v02 (open)", "file": "G05_service_exit_open_v02_314x206.png",
+          "at": ["ch6_exit_staff_passage"], "decision": "Register demand node (the door is pushed open)." }
+      ] }
+  ],
+  "portraits": [
+    { "key": "ch6_catering_supervisor:default", "title": "CATERING SUPERVISOR", "register": "A06 v02", "file": "A06_catering_supervisor_v02_foreground.png", "backgroundScene": "catering/cafeteria" },
+    { "key": "ch6_restroom_attendant:default", "title": "RESTROOM ATTENDANT", "register": "A08 v02", "file": "A08_restroom_attendant_v02_foreground.png", "backgroundScene": "catering/restroom_passage" },
+    { "key": "ch6_diner:default", "title": "DINER", "register": "B09 v02", "file": "B09_diner_v02_foreground.png", "backgroundScene": "catering/refill_restaurant" },
+    { "key": "ch6_beverage_representative:default", "title": "BEVERAGE REPRESENTATIVE", "register": "B10 v02", "file": "B10_beverage_representative_v02_foreground.png", "backgroundScene": "catering/beverage_promenade" },
+    { "key": "ch6_food_presenter:default", "title": "FOOD PRESENTER", "register": "C09 v02", "file": "C09_food_presenter_v02_foreground.png", "backgroundScene": "catering/food_expo" },
+    { "key": "ch6_digestive_demonstrator:default", "title": "DIGESTIVE DEMONSTRATOR", "register": "C10 v01", "file": "C10_digestive_demonstrator_v01_foreground.png", "backgroundScene": "catering/digestive_demonstration" }
+  ],
+  "focus": [
+    { "id": "catering/restroom_passage/doorway", "title": "RESTROOM DOORWAY — WORKING TOILET, DRY HANDWASHER", "register": "A07 v01", "file": "A07_restroom_doorway_v01_564x278.png" },
+    { "id": "catering/refill_restaurant/table_mechanism", "title": "CONTINUOUS-SERVICE TABLE MECHANISM", "register": "B03 v01", "file": "B03_table_mechanism_v01_runtime_candidate_564x278.png" },
+    { "id": "catering/beverage_promenade/dispenser", "title": "BEVERAGE DISPENSER — SAMPLE SIZE DIAL", "register": "B08 v05", "file": "B08_dispenser_focus_v05_runtime_candidate_564x278.png",
+      "textCarried": ["Dial INDIVIDUAL / FAMILY and the switched-off institutional outlet are narrated; the register selects one image for all three focus variants."] },
+    { "id": "catering/food_expo/nutritional_analyser", "title": "AUTOMATIC FOOD IDENTIFICATION", "register": "C05 v01", "file": "C05_nutritional_analyser_v01_runtime_candidate_564x278.png" },
+    { "id": "catering/food_expo/six_second_dinner", "title": "THE SIX-SECOND DINNER — CUBE", "register": "C06a v02 (cube)", "file": "C06a_dinner_cube_v02_564x278.png",
+      "references": [
+        { "id": "six_second_dinner_expanded", "register": "C06b v02", "file": "C06b_dinner_expanded_v02_564x278.png", "unbound": "ch6_food_dinner_focus is reachable only while ch6_food_dinner_finished is false (every route into it is gated notFlag ch6_food_dinner_finished), so the Focus only ever shows the cube; the expansion happens in narrative nodes, shown by scene state dinner_expanded." },
+        { "id": "six_second_dinner_slumped", "register": "C06c v02", "file": "C06c_dinner_slumped_v02_564x278.png", "unbound": "As above: no Focus presentation after the demonstration ends." },
+        { "id": "six_second_dinner_deflated", "register": "C06d v02", "file": "C06d_dinner_deflated_v02_564x278.png", "unbound": "As above: no Focus presentation after the foam release." }
+      ] },
+    { "id": "catering/digestive_demonstration/cutaway_toilet", "title": "CUTAWAY DEMONSTRATION TOILET", "register": "C08 v02", "file": "C08_cutaway_toilet_v02_564x278.png" },
+    { "id": "catering/public_cooking_exhibition/pudding_mould", "title": "ONE-HUNDRED-PORTION PUDDING MOULD", "register": "D04 v01", "file": "D04_pudding_apparatus_v01_564x278.png" },
+    { "id": "catering/delivery_entrance/crockery_intake", "title": "AUTOMATIC CROCKERY INTAKE", "register": "E02 v01", "file": "E02_crockery_intake_v01_564x278.png" },
+    { "id": "catering/industrial_scullery/washer", "title": "WASHING TUNNEL — RUNNING", "register": "E04 v01 (active)", "file": "E04_washer_tunnel_active_v01_564x278.png",
+      "references": [
+        { "id": "washer_standby", "register": "E04 v01 (standby)", "file": "E04_washer_tunnel_standby_v01_564x278.png", "at": ["ch6_scullery_washer"], "if": { "flag": "ch6_handwasher_restored" } }
+      ] },
+    { "id": "catering/industrial_scullery/pressure_cabinet", "title": "SHARED WATER SUPPLY — HANDLE MISSING", "register": "E06 v02 (handle missing)", "file": "E06_pressure_cabinet_handle_missing_v02_564x278.png",
+      "references": [
+        { "id": "pressure_cabinet_handle_installed", "register": "E06 v02 (handle installed)", "file": "E06_pressure_cabinet_handle_installed_v02_564x278.png", "at": ["ch6_pressure_cabinet"], "if": { "flag": "ch6_pressure_handle_retrieved", "notFlag": "ch6_handwasher_restored" } },
+        { "id": "pressure_cabinet_handwasher_priority", "register": "E06 v02 (handwasher priority)", "file": "E06_pressure_cabinet_handwasher_priority_v02_564x278.png", "at": ["ch6_pressure_cabinet"], "if": { "flag": "ch6_handwasher_restored" } }
+      ] },
+    { "id": "catering/banquet_hall/reception_machine", "title": "BANQUET RECEPTION MACHINE — NUMBER IN PARTY?", "register": "F03 v01 (unregistered)", "file": "F03_reception_unregistered_v01_564x278.png",
+      "references": [
+        { "id": "reception_registered_1", "register": "F03 v01 (registered 1)", "file": "F03_reception_registered_1_v01_564x278.png", "at": ["ch6_banquet_reception"], "if": { "flagIs": ["ch6_banquet_party", 1] } },
+        { "id": "reception_registered_2", "register": "F03 v01 (registered 2)", "file": "F03_reception_registered_2_v01_564x278.png", "at": ["ch6_banquet_reception"], "if": { "flagIs": ["ch6_banquet_party", 2] } },
+        { "id": "reception_registered_4", "register": "F03 v01 (registered 4)", "file": "F03_reception_registered_4_v01_564x278.png", "at": ["ch6_banquet_reception"], "if": { "flagIs": ["ch6_banquet_party", 4] } }
+      ] },
+    { "id": "catering/distribution_hall/delivery_machine", "title": "DELIVERY TERMINAL — LABEL JAMMED", "register": "G02 v02 (jammed)", "file": "G02_delivery_terminal_jammed_v02_564x278.png",
+      "references": [
+        { "id": "delivery_terminal_printed", "register": "G02 v02 (printed)", "file": "G02_delivery_terminal_printed_v02_564x278.png", "at": ["ch6_dispatch_machine"], "if": { "flag": "ch6_dispatch_label_printed" } }
+      ] },
+    { "id": "catering/distribution_hall/packing_counter", "title": "INDIVIDUAL WRAPPING COUNTER", "register": "G03 v01", "file": "G03_packing_counter_v01_564x278.png" }
+  ],
+  "deathScreens": [
+    { "id": "catering/bottomless_refills", "title": "BOTTOMLESS REFILLS", "register": "H01 v02", "file": "H01_bottomless_refills_v02_314x206.png", "node": "ch6_beverage_institutional_fatal" },
+    { "id": "catering/serves_one", "title": "SERVES ONE", "register": "H02 v03", "file": "H02_serves_one_v03_314x206.png", "node": "ch6_food_dinner_fatal" },
+    { "id": "catering/just_desserts", "title": "JUST DESSERTS", "register": "H03 v03", "file": "H03_just_desserts_v03_314x206.png", "node": "ch6_pudding_fatal" },
+    { "id": "catering/seat_of_learning", "title": "SEAT OF LEARNING", "register": "H04 v05", "file": "H04_seat_of_learning_v05_314x206.png", "node": "ch6_digestive_toilet_fatal" },
+    { "id": "catering/not_dishwasher_safe", "title": "NOT DISHWASHER SAFE", "register": "H05 v02", "file": "H05_not_dishwasher_safe_v02_314x206.png", "node": "ch6_scullery_tray_fatal" },
+    { "id": "catering/table_for_one", "title": "TABLE FOR ONE", "register": "H06 v02", "file": "H06_table_for_one_v02_314x206.png", "node": "ch6_banquet_cross_fatal" },
+    { "id": "catering/may_contain_traces_of_visitor", "title": "MAY CONTAIN TRACES OF VISITOR", "register": "H07 v02", "file": "H07_may_contain_traces_of_visitor_v02_314x206.png", "node": "ch6_dispatch_self_fatal" }
+  ],
+  "departures": [
+    { "node": "ch6_exit_public_walkway", "route": "public_walkway", "scene": "catering/public_exit", "image": "base F07 v01" },
+    { "node": "ch6_exit_exhibition_side", "route": "exhibition_side", "scene": "catering/backstage_passage", "image": "state authorized_access (D05 v02 open)" },
+    { "node": "ch6_exit_staff_passage", "route": "staff_passage", "scene": "catering/service_exit", "image": "state departure (G05 v02 open)" },
+    { "node": "ch6_exit_dispatch_road", "route": "dispatch_road", "scene": "catering/dispatch_yard", "image": "base G04 v01" }
+  ]
+}
