@@ -16,3 +16,6 @@ Owner explicitly approved H03 v02 and identified pixel/color errors in H04 v02. 
 
 ## H04 v04 — shoe correction
 Owner noted the abandoned shoe was not recognizable. Restored the local floor from the v03 source and reused the approved H03 v02 dress-shoe silhouette, adapting the brown palette and contact shadow and refining lace highlights. Removed stray orange dessert pixels. Exactly 396 native pixels changed, all confined to the shoe region. Exact 314x206 and 1256x824 nearest-neighbor verification; both remote Git blobs match local originals. Library archive libfile_f6722493c94c8191a5c0d5526d4fbcf5. H04 v04 pending approval, earlier revisions retained. No other artwork, narrative or gameplay changes.
+
+## H04 v04 selection
+Owner directed continuation ('cont'); selected H04 v04. H05–H07 remaining; preserve previous approvals. Exact context capacity unavailable; conservative end-of-batch checkpoint.
