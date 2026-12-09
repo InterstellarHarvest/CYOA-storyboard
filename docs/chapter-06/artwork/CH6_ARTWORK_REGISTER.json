@@ -22,15 +22,42 @@
         206
       ],
       "brief": "Cream exhibition cafeteria courtyard; rotating letters, main entrance, facilities sign. Include striped umbrellas toward side wall if composition allows.",
-      "status": "not-started",
-      "selected": null,
+      "status": "approved",
+      "selected": {
+        "revision": "A01 exterior v02",
+        "status": "approved",
+        "nativeSize": [
+          314,
+          206
+        ],
+        "displayScale": 4,
+        "repositoryPNG": "docs/chapter-06/artwork/review/A01_exterior_v02.png",
+        "preview": "docs/chapter-06/artwork/review/A01_exterior_v02_4x.png",
+        "repositoryGitBlob": "6df5155cd46233eceb9d585434a846ea2a7e5e1e",
+        "previewGitBlob": "c7fde5e52213d9965d93f4abeaccbd3490e96073",
+        "nativeSHA256": "464113cdb17b9330debf86eee5dbdb2fc3019ff650985bd328cf0548cb4f526f",
+        "sourceArchive": "CH6_Batch_A_review_v03.zip",
+        "archiveReceiptStatus": "accepted unchanged",
+        "approval": "Historical receipt records accepted unchanged; exact native and preview recovered.",
+        "recoveryNote": "Original native and original preview bytes match archive and Git blob hashes. Native SHA256 matches receipt; preview is exact 4× nearest-neighbor."
+      },
       "variants": [
         {
           "id": "terrace",
           "trigger": "ch6_exterior",
           "brief": "Only if side-wall view cannot be read from base; same architecture and entrance/window axis.",
-          "status": "not-started",
-          "selected": null
+          "status": "resolved-reuse",
+          "selected": null,
+          "reuse": {
+            "assets": [
+              "A01_exterior_v02"
+            ],
+            "nodes": [
+              "ch6_exterior"
+            ],
+            "reason": "Original exterior includes striped umbrellas and cafeteria entrance; side-wall search and directional sign remain narrative. Optional alternate view is not required for a distinct persistent state.",
+            "scope": "Artwork planning only; no canonical state binding or new owner approval claimed."
+          }
         }
       ]
     },
@@ -42,15 +69,49 @@
         206
       ],
       "brief": "Stainless tray slot, entrance counter and cafeteria sightline.",
-      "status": "not-started",
-      "selected": null,
+      "status": "approved",
+      "selected": {
+        "revision": "A02 entrance retracted v02",
+        "status": "approved",
+        "nativeSize": [
+          314,
+          206
+        ],
+        "displayScale": 4,
+        "repositoryPNG": "docs/chapter-06/artwork/review/A02_entrance_retracted_v02.png",
+        "preview": "docs/chapter-06/artwork/review/A02_entrance_retracted_v02_4x.png",
+        "repositoryGitBlob": "0d2e636359b5ff1ccc0a7a0d4a7ad76c294c8684",
+        "previewGitBlob": "9cbb04e46b67e98a33b659f7bf4b13932f8bd8a8",
+        "nativeSHA256": "820fc28355db4a079fb734eb652ca396218cb4200f62e3690eb7d4bafaebe51e",
+        "sourceArchive": "CH6_Batch_A_review_v03.zip",
+        "archiveReceiptStatus": "candidate",
+        "approval": "Historical checkpoint records owner continuation after presentation of four additional variants, interpreted as acceptance to proceed, not explicit individual approval. Exact original recovered and audited; no new approval claimed.",
+        "recoveryNote": "Original native and original preview bytes match archive and Git blob hashes. Native SHA256 matches receipt; preview is exact 4× nearest-neighbor."
+      },
       "variants": [
         {
           "id": "tray_extended",
           "trigger": "ch6_tray; ch6_tray_choice; ch6_tray_returned",
           "brief": "One tray at slot; reuse through auto-return/reissue.",
-          "status": "not-started",
-          "selected": null
+          "status": "approved",
+          "selected": {
+            "revision": "A02 entrance tray extended v02",
+            "status": "approved",
+            "nativeSize": [
+              314,
+              206
+            ],
+            "displayScale": 4,
+            "repositoryPNG": "docs/chapter-06/artwork/review/A02_entrance_tray_extended_v02.png",
+            "preview": "docs/chapter-06/artwork/review/A02_entrance_tray_extended_v02_4x.png",
+            "repositoryGitBlob": "6a2cbd74864e2750371a9af72473341a7352c396",
+            "previewGitBlob": "1fdff5ee10e1dbd961d832fd7ad44ef0baab3915",
+            "nativeSHA256": "6d9e21cddf97b85120e4e6391265dff7038c49be5af6c5953eb941ace6da319c",
+            "sourceArchive": "CH6_Batch_A_review_v03.zip",
+            "archiveReceiptStatus": "accepted unchanged",
+            "approval": "Historical receipt records accepted unchanged; exact native and preview recovered.",
+            "recoveryNote": "Original native and original preview bytes match archive and Git blob hashes. Native SHA256 matches receipt; preview is exact 4× nearest-neighbor."
+          }
         }
       ]
     },
@@ -62,29 +123,97 @@
         206
       ],
       "brief": "Serving lanes, chrome arms, distant WC symbol, pale-green uniform supervisor.",
-      "status": "not-started",
-      "selected": null,
+      "status": "approved",
+      "selected": {
+        "revision": "A03 cafeteria v02",
+        "status": "approved",
+        "nativeSize": [
+          314,
+          206
+        ],
+        "displayScale": 4,
+        "repositoryPNG": "docs/chapter-06/artwork/review/A03_cafeteria_v02.png",
+        "preview": "docs/chapter-06/artwork/review/A03_cafeteria_v02_4x.png",
+        "repositoryGitBlob": "da9972047da4a508ffe506db5d42de0a665b2afe",
+        "previewGitBlob": "c1a45f41c1ed9fe705794494f8ec8767d520e29c",
+        "nativeSHA256": "385eb789b4923611a6c0b7d48f685d6e9b8f3c0cde1e8d07121b5a51bef44815",
+        "sourceArchive": "CH6_Batch_A_review_v03.zip",
+        "archiveReceiptStatus": "accepted unchanged",
+        "approval": "Historical receipt records accepted unchanged; exact native and preview recovered.",
+        "recoveryNote": "Original native and original preview bytes match archive and Git blob hashes. Native SHA256 matches receipt; preview is exact 4× nearest-neighbor."
+      },
       "variants": [
         {
           "id": "trolley",
           "trigger": "ch6_tray_follow; ch6_tray_race; ch6_tray_intercept",
           "brief": "Loaded pursuing trolley; retain fixed serving-lane geometry.",
-          "status": "not-started",
-          "selected": null
+          "status": "approved",
+          "selected": {
+            "revision": "A04 trolley loaded v01",
+            "status": "approved",
+            "nativeSize": [
+              314,
+              206
+            ],
+            "displayScale": 4,
+            "repositoryPNG": "docs/chapter-06/artwork/review/A04_trolley_loaded_v01.png",
+            "preview": "docs/chapter-06/artwork/review/A04_trolley_loaded_v01_4x.png",
+            "repositoryGitBlob": "3723961a5caaf809c1a4d6e29fe56d2bcca23df9",
+            "previewGitBlob": "b9c0fb5fd7d74ea2249426b5e7849fb1ef7b0695",
+            "nativeSHA256": "18385041c8c77e0ea0a70ccf54831dabc6e2469b4fc7827e232ee05a3d170607",
+            "sourceArchive": "CH6_Batch_A_review_v03.zip",
+            "archiveReceiptStatus": "accepted unchanged",
+            "approval": "Historical receipt records accepted unchanged; exact native and preview recovered.",
+            "recoveryNote": "Original native and original preview bytes match archive and Git blob hashes. Native SHA256 matches receipt; preview is exact 4× nearest-neighbor."
+          }
         },
         {
           "id": "trolley_blocked",
           "trigger": "ch6_tray_race_win",
           "brief": "Stacked plates on soup bowl.",
-          "status": "not-started",
-          "selected": null
+          "status": "approved",
+          "selected": {
+            "revision": "A04 trolley blocked v01",
+            "status": "approved",
+            "nativeSize": [
+              314,
+              206
+            ],
+            "displayScale": 4,
+            "repositoryPNG": "docs/chapter-06/artwork/review/A04_trolley_blocked_v01.png",
+            "preview": "docs/chapter-06/artwork/review/A04_trolley_blocked_v01_4x.png",
+            "repositoryGitBlob": "e1df6471481084f0fb90e6f677689d3aa91b5e9a",
+            "previewGitBlob": "20c4b47635eb3d6762f37ac71ae2ff9422e1d6f5",
+            "nativeSHA256": "53f6989ec839ff26956c7ab9a2894097d546e7307981500f8b276a265529e6df",
+            "sourceArchive": "CH6_Batch_A_review_v03.zip",
+            "archiveReceiptStatus": "candidate",
+            "approval": "Historical checkpoint records owner continuation after presentation of four additional variants, interpreted as acceptance to proceed, not explicit individual approval. Exact original recovered and audited; no new approval claimed.",
+            "recoveryNote": "Original native and original preview bytes match archive and Git blob hashes. Native SHA256 matches receipt; preview is exact 4× nearest-neighbor."
+          }
         },
         {
           "id": "soup_spill",
           "trigger": "ch6_tray_race_fail",
           "brief": "Tipped bowl; optional cropped stained torso in action only; no face.",
-          "status": "not-started",
-          "selected": null
+          "status": "approved",
+          "selected": {
+            "revision": "A04 soup spill v01",
+            "status": "approved",
+            "nativeSize": [
+              314,
+              206
+            ],
+            "displayScale": 4,
+            "repositoryPNG": "docs/chapter-06/artwork/review/A04_soup_spill_v01.png",
+            "preview": "docs/chapter-06/artwork/review/A04_soup_spill_v01_4x.png",
+            "repositoryGitBlob": "0cffd03b4bc2f546476b9cdc4d8d417f14903ed3",
+            "previewGitBlob": "4247912297b831669fd236c6d7e6db0fef710f0c",
+            "nativeSHA256": "96dca73854d1864d717e2a1f12c4b8a5e3cefc73ed96b76b2bbbd408dfe6a261",
+            "sourceArchive": "CH6_Batch_A_review_v03.zip",
+            "archiveReceiptStatus": "candidate",
+            "approval": "Historical checkpoint records owner continuation after presentation of four additional variants, interpreted as acceptance to proceed, not explicit individual approval. Exact original recovered and audited; no new approval claimed.",
+            "recoveryNote": "Original native and original preview bytes match archive and Git blob hashes. Native SHA256 matches receipt; preview is exact 4× nearest-neighbor."
+          }
         }
       ]
     },
@@ -352,15 +481,49 @@
         206
       ],
       "brief": "Public belt and diverter leading to scullery; clear link to cafeteria.",
-      "status": "not-started",
-      "selected": null,
+      "status": "approved",
+      "selected": {
+        "revision": "A05 dish return v02",
+        "status": "approved",
+        "nativeSize": [
+          314,
+          206
+        ],
+        "displayScale": 4,
+        "repositoryPNG": "docs/chapter-06/artwork/review/A05_dish_return_v02.png",
+        "preview": "docs/chapter-06/artwork/review/A05_dish_return_v02_4x.png",
+        "repositoryGitBlob": "c8fe222a3246240f0c899310b1a5832c1eed3bb0",
+        "previewGitBlob": "a4889efff38293ceb7fa119a59d09110aa015d04",
+        "nativeSHA256": "8b02e137b2187cc210443d7ad0cd59cd2b9de81566cf56cf4138e2cc3a319834",
+        "sourceArchive": "CH6_Batch_A_review_v03.zip",
+        "archiveReceiptStatus": "accepted unchanged",
+        "approval": "Historical receipt records accepted unchanged; exact native and preview recovered.",
+        "recoveryNote": "Original native and original preview bytes match archive and Git blob hashes. Native SHA256 matches receipt; preview is exact 4× nearest-neighbor."
+      },
       "variants": [
         {
           "id": "diverted",
           "trigger": "ch6_handwasher_restored",
           "brief": "Dirty dishes redirected toward restroom; change belt switch/props only.",
-          "status": "not-started",
-          "selected": null
+          "status": "approved",
+          "selected": {
+            "revision": "A05 dish return diverted v02",
+            "status": "approved",
+            "nativeSize": [
+              314,
+              206
+            ],
+            "displayScale": 4,
+            "repositoryPNG": "docs/chapter-06/artwork/review/A05_dish_return_diverted_v02.png",
+            "preview": "docs/chapter-06/artwork/review/A05_dish_return_diverted_v02_4x.png",
+            "repositoryGitBlob": "4d5ccc425574c4bee2e09786ab0f0ebaf7e3dba2",
+            "previewGitBlob": "fd95058689ca22bf3968e75cfad7e39295542d2d",
+            "nativeSHA256": "9c88956397119f6210f0564847a2801bf3174f007b95a9aae04aaf03a7317daf",
+            "sourceArchive": "CH6_Batch_A_review_v03.zip",
+            "archiveReceiptStatus": "candidate",
+            "approval": "Historical checkpoint records owner continuation after presentation of four additional variants, interpreted as acceptance to proceed, not explicit individual approval. Exact original recovered and audited; no new approval claimed.",
+            "recoveryNote": "Original native and original preview bytes match archive and Git blob hashes. Native SHA256 matches receipt; preview is exact 4× nearest-neighbor."
+          }
         }
       ]
     },
@@ -4323,11 +4486,22 @@
           "ch6_dispatch_self_commit",
           "ch6_dispatch_unwrapped"
         ]
+      },
+      {
+        "id": "catering/exterior/terrace",
+        "status": "resolved-reuse",
+        "assets": [
+          "A01_exterior_v02"
+        ],
+        "nodes": [
+          "ch6_exterior"
+        ],
+        "reason": "Original exterior includes striped umbrellas and cafeteria entrance; side-wall search and directional sign remain narrative. Optional alternate view is not required for a distinct persistent state."
       }
     ]
   },
   "batchARecovery": {
-    "status": "approved-history-preserved-raw-archive-blocked",
+    "status": "complete-exact-originals-recovered",
     "archives": [
       {
         "name": "CH6_Batch_A_review_v03.zip",
@@ -4342,16 +4516,29 @@
         "libraryFileId": "libfile_3a1045d4b0b4819186219755bfc0611c"
       }
     ],
-    "evidence": "Historical checkpoint states five main frames explicitly accepted and four additional main frames preserved; owner continued after presentation. Inspected native CH6_A_review_v02_1x.png review sheet: A01_exterior_v02, A02_entrance_tray_extended_v02, A03_cafeteria_v02, A04_trolley_loaded_v01, A05_dish_return_v02. Do not use review-sheet crops as exact original file bytes or seek repeat approval. Materialization of all three source archives denied. Four unreconciled main scene families remain; recover actual archive before selecting exact files and deciding residual variants."
+    "evidence": "Historical checkpoint states five main frames explicitly accepted and four additional main frames preserved; owner continued after presentation. Inspected native CH6_A_review_v02_1x.png review sheet: A01_exterior_v02, A02_entrance_tray_extended_v02, A03_cafeteria_v02, A04_trolley_loaded_v01, A05_dish_return_v02. Do not use review-sheet crops as exact original file bytes or seek repeat approval. Materialization of all three source archives denied. Four unreconciled main scene families remain; recover actual archive before selecting exact files and deciding residual variants.",
+    "uploadedArchive": "CH6_Batch_A_review_v03(2).zip",
+    "archiveSHA256": "16d1745219bea4b4596d3f78377f75684ea3d83bb767898c3452af44740e2b48",
+    "nativeFrames": 9,
+    "originalPreviews": 9,
+    "receiptHashMatches": 9,
+    "exact4xMatches": 9,
+    "gitBlobMatches": 18,
+    "approvalEvidence": {
+      "acceptedUnchanged": 5,
+      "continuationBased": 4
+    },
+    "priorA06": "Three old v01 native portrait layers verified against archive receipt, but superseded by approved A06 v02; no selection change.",
+    "remaining": "None for Batch A source recovery. Terrace resolved by reuse; base retracted entrance preserved, extended tray variant applies to all three current entrance nodes. Canonical integration not performed."
   },
   "latestArtworkAudit": {
     "date": "2026-12-09",
     "narrativeBlobVerified": "76728a7116b77e1b246dad71e15668abf350259b",
     "nodeCount": 170,
     "registerNodeCount": 170,
-    "sceneFamiliesApproved": 14,
+    "sceneFamiliesApproved": 18,
     "sceneFamiliesTotal": 18,
-    "variantSelectionsApproved": 24,
+    "variantSelectionsApproved": 29,
     "variantDemands": 34,
     "focusGroupsApproved": 13,
     "focusGroupsTotal": 13,
@@ -4359,17 +4546,17 @@
     "portraitsTotal": 6,
     "fatalitiesApproved": 7,
     "fatalitiesTotal": 7,
-    "approvedSelectedReviewPNGPaths": 127,
+    "approvedSelectedReviewPNGPaths": 145,
     "missingExplicitPaths": 0,
-    "unreconciledEarlySceneNodes": 25,
-    "scope": "All selected PNG headers checked directly from GitHub. Six portraits decoded and alpha/composites verified pixel by pixel. P01 new exact nearest-neighbor previews independently verified. Other preview pixel equality and full runtime state binding not revalidated in this audit. Batch A original recovery remains blocked; no gameplay or canonical binding changes.",
-    "variantReuseResolved": 4,
-    "variantUnresolved": 6,
-    "reviewedHead": "e741ecf6502c48f7c266cd07abd3297f3c3f03f6",
+    "unreconciledEarlySceneNodes": 0,
+    "scope": "Prior 127 PNG header checks plus 18 exact archive PNGs fully decoded and checked; nine native SHA256 and nine 4× pixel equality checks passed; all 18 Git blob hashes match. Four historic Batch A continuation-based selections documented separately from five accepted unchanged. All scene families and artwork demand groups now resolved at source level; canonical bindings, runtime state priority and QA remain pending.",
+    "variantReuseResolved": 5,
+    "variantUnresolved": 0,
+    "reviewedHead": "4806a369b1db47f14c377364ea755c28a2d6ef38",
     "pngHeaderChecks": {
       "mainAndPreviews": {
-        "passed": 66,
-        "total": 66
+        "passed": 84,
+        "total": 84
       },
       "portraitLayers": {
         "passed": 18,
@@ -4383,8 +4570,8 @@
         "passed": 14,
         "total": 14
       },
-      "totalPassed": 127,
-      "total": 127
+      "totalPassed": 145,
+      "total": 145
     },
     "portraitPixelChecks": {
       "passed": 6,
@@ -4394,8 +4581,8 @@
       "compositeMismatchPixels": 0
     },
     "nodeSceneAndModeMismatches": 0,
-    "sceneFamilyCoverageNodes": 145,
-    "sceneFamilyPendingNodes": 25,
+    "sceneFamilyCoverageNodes": 170,
+    "sceneFamilyPendingNodes": 0,
     "portraitDemandUnresolved": 0,
     "focusDemandUnresolved": 0,
     "fatalDemandUnresolved": 0
