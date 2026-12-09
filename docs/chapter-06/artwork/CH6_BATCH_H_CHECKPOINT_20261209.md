@@ -10,3 +10,6 @@ H03 Just Desserts: standalone generated close view using D01–D03 theatre refer
 
 ## H03/H04 v02 — native pixel-edge refinement
 Owner noted softness at 4x. Verified v01 previews were already exact nearest-neighbor replications. Refined intermediate edge colors in the native images, snapping blended pixels to neighboring material colors, then consolidated palettes to 64 colors (H03) and 80 (H04) without dithering or adding contours. Compositions preserved. Both native 314x206 and exact 1256x824 previews verified; four Git blob hashes match local originals. Archive libfile_1a987a51336c819192ed72764d0d6ead includes refinement script and receipt. H04 retains earlier floor/presenter reconstruction quality concern. v01 preserved, v02 pending review. No narrative/gameplay changes.
+
+## H03 approved; H04 v03 replacement
+Owner explicitly approved H03 v02 and identified pixel/color errors in H04 v02. New standalone generated H04 source replaces prior manual reconstruction; nearest-neighbor sampled to 314x206, nondithered 96-color base, native abandoned-shoe addition and restrained corner vignette. Exact 1256x824 nearest-neighbor preview verified; both remote blob hashes match local originals. Library archive libfile_4643aea88b208191bc162fdcdf62918b. H04 v03 remains unselected pending review; earlier versions retained. H05-H07 next. No gameplay or narrative changes.
