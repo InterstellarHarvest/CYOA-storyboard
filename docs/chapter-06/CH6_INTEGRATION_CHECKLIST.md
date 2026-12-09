@@ -57,7 +57,7 @@ Tick an item only with evidence.
 - [x] `qa-ch6-artwork.mjs` (static; mutation-tested).
 - [x] `qa-ch6-artwork-browser.mjs` (170 inspectors, 76 records, pixel-exact zoom; Chromium + Firefox).
 - [x] Full PR workflow locally (see the QA report).
-- [x] CI run on the final head (see the QA report).
+- [x] CI green on code-final head `6f10635` (run 48420428557); workflow_dispatch on the final docs head.
 - [x] Review captures pushed to an orphan screenshot branch and linked from PR #91.
 
 ## 6. Not done, by brief
