@@ -60,10 +60,18 @@ export function loadPlan() {
   return { B, reg, chapter, narrativeBlob, selected };
 }
 
+// The provenance commit is the last commit that touched the review file. --apply asks git; --check and the dry run
+// reuse the committed provenance (CI checkouts are shallow), and the bytes are verified either way.
+let COMMITTED = null;
+function commitOf(rel) {
+  if (MODE === 'apply') return git('log', '-1', '--format=%H', '--', rel);
+  COMMITTED = COMMITTED || new Map([...readJson(R(MANIFEST)).records, ...readJson(R(MANIFEST)).conditionalReferences].map((r) => [r.source, r.sourceCommit]));
+  return COMMITTED.get(rel) || git('log', '-1', '--format=%H', '--', rel);
+}
 function source(B, file) {
   const rel = B.reviewDir + file;
   const buf = fs.readFileSync(R(rel));
-  return { rel, buf, sha256: sha256(buf), blob: gitBlob(buf), commit: git('log', '-1', '--format=%H', '--', rel), png: decodePng(buf) };
+  return { rel, buf, sha256: sha256(buf), blob: gitBlob(buf), commit: commitOf(rel), png: decodePng(buf) };
 }
 
 const nodesOf = (chapter, pred) => Object.entries(chapter.nodes).filter(([, n]) => pred(n)).map(([id]) => id);
@@ -240,5 +248,6 @@ function run(mode) {
   return 0;
 }
 
+const MODE = process.argv.includes('--apply') ? 'apply' : process.argv.includes('--check') ? 'check' : 'dry';
 if (process.argv[1] && fs.realpathSync(path.resolve(process.argv[1])) === fs.realpathSync(fileURLToPath(import.meta.url)))
-  process.exitCode = run(process.argv.includes('--apply') ? 'apply' : process.argv.includes('--check') ? 'check' : 'dry');
+  process.exitCode = run(MODE);
