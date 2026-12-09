@@ -1092,7 +1092,21 @@
       "backgroundScene": "catering/cafeteria",
       "status": "not-started",
       "selected": null,
-      "alpha": "binary foreground, opaque background; reuse state-sensitive backdrop if needed"
+      "alpha": "binary foreground, opaque background; reuse state-sensitive backdrop if needed",
+      "reviewCandidates": {
+        "revision": "A06 v02",
+        "status": "incomplete-background-pending",
+        "nativeSize": [
+          564,
+          278
+        ],
+        "displayScale": 1,
+        "foreground": "docs/chapter-06/artwork/review/A06_catering_supervisor_v02_foreground.png",
+        "foregroundGitBlob": "d4d276cfc07ef7124da03175a0cdb19173dd5179",
+        "sourceLibraryFileId": "libfile_d24c7200db488191bfd63a52b98cf3c1",
+        "sourceSHA256": "1171df77a5aea684e37c99eabb9dd8a00dca585bb93671ab075d2fb412be60ca",
+        "note": "Provisional earlier A06 source remains inaccessible for raw-byte audit; owner requested continuing artwork. New standalone female supervisor foreground preserves pale-green uniform, cream cap and collar, independently authored close-up, binary alpha and zero hidden RGB. Three background attempts incorrectly returned previous male attendant; all rejected. Still requires a separate native higher-density cafeteria serving-counter background with no people. Not ready for owner approval."
+      }
     },
     {
       "speaker": "ch6_restroom_attendant",
@@ -4176,5 +4190,26 @@
     "a08": "Incorrect female sources rejected. A08 v02 native close-up candidate pending approval.",
     "framing": "Use dedicated close-up framing consistent with B09/C09: prioritize readable facial expression and detailed hair, fabric and accessories at native 1x. Avoid distant waist-up figures that reduce facial pixel density. Normalize directly from original source; never upscale an existing native sprite to simulate detail.",
     "review": "Present portrait composites at 564x278 native 1x only unless owner specifically requests magnified inspection. The retired 282x139 at 2x target is not valid."
+  },
+  "optionalArtworkDecisions": {
+    "status": "proposed-reuse-for-integration-audit",
+    "decisions": [
+      {
+        "id": "catering/refill_restaurant/potato_recess",
+        "reason": "ch6_refill_lift returns plate to normal before node ends; retain B01 and B03, no persistent new main state."
+      },
+      {
+        "id": "catering/digestive_demonstration/demonstration",
+        "reason": "ch6_digestive_watch describes temporary wooden-ball movement; retain C07 and C08. No persistent new main frame."
+      },
+      {
+        "id": "catering/backstage_passage/side_departure",
+        "reason": "ch6_exit_exhibition_side is terminal; reuse D05 open passage where appropriate, no new exterior or Chapter 7 destination."
+      },
+      {
+        "id": "catering/distribution_hall/packing_action",
+        "reason": "ch6_dispatch_self_commit and ch6_dispatch_unwrapped describe temporary actions; use G01 and G03 where appropriate, no extra full scene or player depiction."
+      }
+    ]
   }
 }
