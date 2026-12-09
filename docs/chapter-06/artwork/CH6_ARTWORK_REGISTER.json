@@ -1456,8 +1456,27 @@
     {
       "id": "catering/industrial_scullery/pressure_cabinet",
       "node": "ch6_pressure_cabinet",
-      "status": "not-started",
-      "selected": null,
+      "status": "approved",
+      "selected": {
+        "revision": "E06 v02",
+        "status": "approved",
+        "nativeSize": [
+          564,
+          278
+        ],
+        "displayScale": 1,
+        "detailReviewScale": 2,
+        "handle_missing": "docs/chapter-06/artwork/review/E06_pressure_cabinet_handle_missing_v02_564x278.png",
+        "handle_installed": "docs/chapter-06/artwork/review/E06_pressure_cabinet_handle_installed_v02_564x278.png",
+        "handwasher_priority": "docs/chapter-06/artwork/review/E06_pressure_cabinet_handwasher_priority_v02_564x278.png",
+        "detailPreviews": [
+          "docs/chapter-06/artwork/review/E06_pressure_cabinet_handle_missing_v02_1128x556.png",
+          "docs/chapter-06/artwork/review/E06_pressure_cabinet_handle_installed_v02_1128x556.png",
+          "docs/chapter-06/artwork/review/E06_pressure_cabinet_handwasher_priority_v02_1128x556.png"
+        ],
+        "note": "Generated source corrected at native size to narrative two-position selector, DISHWASHER/HANDWASHER gauges, HIGH/LOW and STANDBY/NORMAL states; one shared palette and geometry. Exact nearest-neighbor 2x inspection. No approval inferred.",
+        "approval": "Owner directed continuation after final native E06 v02 review ('cont')."
+      },
       "requestedSize": [
         564,
         278
