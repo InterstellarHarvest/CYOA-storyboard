@@ -32,3 +32,6 @@ Owner requested refinement of all seven fatalities and individual review at corr
 
 ## H02 v03 — plaque lettering correction
 Owner found Serves One text illegible. Relettered only the lower apparatus plaque at native resolution with controlled 4–5-pixel-wide glyphs, dark existing ink and five lines of the original wording (line break replaces the separating dash). 3,918 native pixels changed, confined to the plaque; upper label, dial, composition and all other assets unchanged. Exact 314x206 and 628x412 nearest-neighbor candidates committed in f1307c2; both remote blob IDs verified. H02 v03 pending explicit review; v01/v02 and other fatality candidates retained. No selection, merge, publication or gameplay changes. Exact remaining context capacity unavailable.
+
+## H02 v03 approval
+Owner explicitly approved H02 v03. Selected in artwork register (8ff6098), previous versions retained. Next individual fatality re-review: H03 Just Desserts v03. Exact remaining context capacity unavailable.
