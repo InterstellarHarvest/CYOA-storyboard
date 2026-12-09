@@ -159,7 +159,8 @@ async function run(name, base) {
   // 3. Main scene at native 1x (314 fits the pane).
   await openArt('HOUSE OF TOMORROW — ARRIVAL');
   let f = await figures();
-  check(b, 'scene shown at native 314x206, 1 image', f.length === 1 && f[0].w === 314 && f[0].h === 206 && f[0].imgs[0].nw === 314, f);
+  // The pixels themselves are drawn at exactly native size (the 1px frame sits outside them; docs/chapter-06/artwork/CH6_STORYBOARD_INTEGRATION_20261209.md section 7).
+  check(b, 'scene shown at native 314x206, 1 image', f.length === 1 && f[0].imgs[0].w === 314 && f[0].imgs[0].h === 206 && f[0].imgs[0].nw === 314, f);
   // The integrated scene cites the game build that uses it (repository renamed 2026-11-19 from InterstellarHarvest/CYOA
   // to InterstellarHarvest/out-of-order); the viewer shows exactly the registered source, commit included.
   const arrivalSrc = PREVIEW.images['scenes:house_of_tomorrow/arrival'].source;
@@ -226,7 +227,7 @@ async function run(name, base) {
   await page.click('#showItems');
   await page.locator('#details button.item-button', { hasText: 'COMPLIMENTARY FAMILY PORTRAIT' }).click();
   await page.waitForFunction(() => Array.from(document.querySelectorAll('#details .item-art img')).every((i) => i.complete));
-  const item = await page.$$eval('#details .item-art .px-stack', (xs) => xs.map((x) => ({ checker: x.classList.contains('checker'), w: Math.round(x.getBoundingClientRect().width), nw: x.querySelector('img').naturalWidth, nh: x.querySelector('img').naturalHeight })));
+  const item = await page.$$eval('#details .item-art .px-stack', (xs) => xs.map((x) => ({ checker: x.classList.contains('checker'), w: Math.round(x.querySelector('img').getBoundingClientRect().width), nw: x.querySelector('img').naturalWidth, nh: x.querySelector('img').naturalHeight })));
   check(b, 'item: 96x96 slot at 2x on a checkerboard beside the 565x451 inspect view', item.length === 2 && item[0].checker && item[0].w === 192 && item[0].nw === 96 && item[1].nw === 565 && item[1].nh === 451, item);
   await page.screenshot({ path: path.join(OUT, b + '_4_item.png') });
 
@@ -249,9 +250,9 @@ async function run(name, base) {
   await openArt('HOUSE OF TOMORROW — ARRIVAL');
   await page.click('#details .px-stack');
   await page.click('#artZoom [data-scale="2"]');
-  const z2 = await page.$eval('#zoomBody .px-stack', (x) => [Math.round(x.getBoundingClientRect().width), Math.round(x.getBoundingClientRect().height)]);
+  const z2 = await page.$eval('#zoomBody .px-stack img', (x) => [Math.round(x.getBoundingClientRect().width), Math.round(x.getBoundingClientRect().height)]);
   await page.click('#artZoom [data-scale="4"]');
-  const z4 = await page.$eval('#zoomBody .px-stack', (x) => Math.round(x.getBoundingClientRect().width));
+  const z4 = await page.$eval('#zoomBody .px-stack img', (x) => Math.round(x.getBoundingClientRect().width));
   check(b, 'zoom draws 2x = 628x412 and 4x = 1256', z2[0] === 628 && z2[1] === 412 && z4 === 1256, { z2, z4 });
   await page.screenshot({ path: path.join(OUT, b + '_5_zoom.png') });
   await page.click('#zoomClose');
