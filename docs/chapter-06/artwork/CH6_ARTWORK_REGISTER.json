@@ -1488,11 +1488,13 @@
           314,
           206
         ],
-        "displayScale": 4,
+        "displayScale": 2,
         "repositoryPNG": "docs/chapter-06/artwork/review/H01_bottomless_refills_v01_314x206.png",
-        "preview": "docs/chapter-06/artwork/review/H01_bottomless_refills_v01_1256x824.png",
-        "approval": "Owner directed continuation at grouped review ('cont'); treated as approval."
-      }
+        "preview": "docs/chapter-06/artwork/review/H01_bottomless_refills_v01_628x412.png",
+        "approval": "Owner directed continuation at grouped review ('cont'); treated as approval.",
+        "detailPreview": "docs/chapter-06/artwork/review/H01_bottomless_refills_v01_1256x824.png"
+      },
+      "displayScale": 2
     },
     {
       "id": "catering/serves_one",
@@ -1525,11 +1527,13 @@
           314,
           206
         ],
-        "displayScale": 4,
+        "displayScale": 2,
         "repositoryPNG": "docs/chapter-06/artwork/review/H02_serves_one_v01_314x206.png",
-        "preview": "docs/chapter-06/artwork/review/H02_serves_one_v01_1256x824.png",
-        "approval": "Owner directed continuation at grouped review ('cont'); treated as approval."
-      }
+        "preview": "docs/chapter-06/artwork/review/H02_serves_one_v01_628x412.png",
+        "approval": "Owner directed continuation at grouped review ('cont'); treated as approval.",
+        "detailPreview": "docs/chapter-06/artwork/review/H02_serves_one_v01_1256x824.png"
+      },
+      "displayScale": 2
     },
     {
       "id": "catering/just_desserts",
@@ -1558,11 +1562,13 @@
           314,
           206
         ],
-        "displayScale": 4,
+        "displayScale": 2,
         "repositoryPNG": "docs/chapter-06/artwork/review/H03_just_desserts_v02_314x206.png",
-        "preview": "docs/chapter-06/artwork/review/H03_just_desserts_v02_1256x824.png",
-        "approval": "Explicit owner approval: just desserts approved."
-      }
+        "preview": "docs/chapter-06/artwork/review/H03_just_desserts_v02_628x412.png",
+        "approval": "Explicit owner approval: just desserts approved.",
+        "detailPreview": "docs/chapter-06/artwork/review/H03_just_desserts_v02_1256x824.png"
+      },
+      "displayScale": 2
     },
     {
       "id": "catering/seat_of_learning",
@@ -1586,11 +1592,13 @@
           314,
           206
         ],
-        "displayScale": 4,
+        "displayScale": 2,
         "repositoryPNG": "docs/chapter-06/artwork/review/H04_seat_of_learning_v04_314x206.png",
-        "preview": "docs/chapter-06/artwork/review/H04_seat_of_learning_v04_1256x824.png",
-        "approval": "Owner directed continuation after v04 review ('cont')."
-      }
+        "preview": "docs/chapter-06/artwork/review/H04_seat_of_learning_v04_628x412.png",
+        "approval": "Owner directed continuation after v04 review ('cont').",
+        "detailPreview": "docs/chapter-06/artwork/review/H04_seat_of_learning_v04_1256x824.png"
+      },
+      "displayScale": 2
     },
     {
       "id": "catering/not_dishwasher_safe",
@@ -1616,7 +1624,8 @@
         "The window fills with steam.\n\nAt the other end, an empty tray emerges, gleaming."
       ],
       "status": "not-started",
-      "selected": null
+      "selected": null,
+      "displayScale": 2
     },
     {
       "id": "catering/table_for_one",
@@ -1642,7 +1651,8 @@
         "A little arm adjusts the fork beside the hood by approximately half an inch."
       ],
       "status": "not-started",
-      "selected": null
+      "selected": null,
+      "displayScale": 2
     },
     {
       "id": "catering/may_contain_traces_of_visitor",
@@ -1668,7 +1678,8 @@
         "The address label is perfectly straight."
       ],
       "status": "not-started",
-      "selected": null
+      "selected": null,
+      "displayScale": 2
     }
   ],
   "inventory": {
@@ -3646,5 +3657,19 @@
     "displayScale": 1,
     "verifiedAgainst": "out-of-order main game/js/stage.js ART_SPEC focus and storyboard docs/108_CHAPTER_02_ARTWORK_COMPLETION_AND_GAMEPLAY_HANDOFF_20261117.md",
     "note": "565x451 belongs to inventory inspect / Scene Pickup window, not Focus A. Preserve existing larger design masters as review source only. All future Focus A candidates authored in wide native format; no 4x runtime or review requirement. Previously prepared 564x278 crops remain unselected and require visual verification."
+  },
+  "fatalityReviewPolicy": {
+    "nativeSize": [
+      314,
+      206
+    ],
+    "displayScale": 2,
+    "displaySize": [
+      628,
+      412
+    ],
+    "detailReviewScale": 4,
+    "reference": "InterstellarHarvest/out-of-order story/death-presentations.export.json; all 22 integrated entries specify 314x206 and scale 2",
+    "note": "Review at actual 2x popup artwork scale first; 4x is optional pixel inspection, not in-game size. Preserve approved native artwork. Compare focal-object detail and composition with earlier approved fatalities."
   }
 }
