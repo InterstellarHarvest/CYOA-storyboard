@@ -13,3 +13,6 @@ Owner explicitly approved both v03 frames. Register selected; all earlier revisi
 
 ## F03–F06 v01 — grouped reception and table-state review
 F03 standalone generated kiosk focus at native 564x278, with local registered screen and dimmed-button states for one, two and four allocated places. F04 local reservation marker; F05 bare polished wood and draped cloth on chair; F06 broken crockery and sweeping arm with dustpan. Main variants use approved F01 v03, native 314x206 and verified exact 1256x824 previews. F04–F06 numbering distinguishes the registration state; public exit is F07. Table outcome regions are separate from the approved pudding patch and intended for later compositing where applicable; no runtime integration yet. F05/F06 reconstructed foreground areas may benefit from review. Ten PNG blobs verified against local Git hashes. Library archive libfile_ce096558895c8191aea3bbd82e74b0a5. F03–F06 pending review; F07 public exit outstanding. No narrative/gameplay changes or merge. Exact remaining context capacity unavailable; use conservative batch boundaries.
+
+## F03–F06 v01 approval
+Owner approved grouped review ('good'). All seven native frames selected in register, including all four F03 Focus states. F07 public exit next. Exact remaining context capacity unavailable.

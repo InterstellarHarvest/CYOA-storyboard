@@ -330,22 +330,58 @@
           "id": "registered",
           "trigger": "ch6_banquet_registered; ch6_banquet_party 1/2/4",
           "brief": "Local place markers/indicator; chairs remain empty; count via machine Focus or text rather than separate hall frames.",
-          "status": "not-started",
-          "selected": null
+          "status": "approved",
+          "selected": {
+            "revision": "F04 v01",
+            "status": "approved",
+            "libraryFileId": "libfile_ce096558895c8191aea3bbd82e74b0a5",
+            "nativeSize": [
+              314,
+              206
+            ],
+            "displayScale": 4,
+            "repositoryPNG": "docs/chapter-06/artwork/review/F04_banquet_registered_v01_314x206.png",
+            "preview": "docs/chapter-06/artwork/review/F04_banquet_registered_v01_1256x824.png",
+            "approval": "Owner approved grouped F03–F06 v01 review ('good')."
+          }
         },
         {
           "id": "bare_wood",
           "trigger": "ch6_banquet_cloth_success",
           "brief": "Settings on bare polished wood, bundled cloth on chair.",
-          "status": "not-started",
-          "selected": null
+          "status": "approved",
+          "selected": {
+            "revision": "F05 v01",
+            "status": "approved",
+            "libraryFileId": "libfile_ce096558895c8191aea3bbd82e74b0a5",
+            "nativeSize": [
+              314,
+              206
+            ],
+            "displayScale": 4,
+            "repositoryPNG": "docs/chapter-06/artwork/review/F05_banquet_bare_wood_v01_314x206.png",
+            "preview": "docs/chapter-06/artwork/review/F05_banquet_bare_wood_v01_1256x824.png",
+            "approval": "Owner approved grouped F03–F06 v01 review ('good')."
+          }
         },
         {
           "id": "broken_crockery",
           "trigger": "ch6_banquet_crockery_broken",
           "brief": "Broken crockery and sweeping arm; mutually exclusive with bare-wood state.",
-          "status": "not-started",
-          "selected": null
+          "status": "approved",
+          "selected": {
+            "revision": "F06 v01",
+            "status": "approved",
+            "libraryFileId": "libfile_ce096558895c8191aea3bbd82e74b0a5",
+            "nativeSize": [
+              314,
+              206
+            ],
+            "displayScale": 4,
+            "repositoryPNG": "docs/chapter-06/artwork/review/F06_banquet_broken_crockery_v01_314x206.png",
+            "preview": "docs/chapter-06/artwork/review/F06_banquet_broken_crockery_v01_1256x824.png",
+            "approval": "Owner approved grouped F03–F06 v01 review ('good')."
+          }
         }
       ]
     },
@@ -1224,8 +1260,21 @@
     {
       "id": "catering/banquet_hall/reception_machine",
       "node": "ch6_banquet_reception",
-      "status": "not-started",
-      "selected": null,
+      "status": "approved",
+      "selected": {
+        "revision": "F03 v01",
+        "status": "approved",
+        "libraryFileId": "libfile_ce096558895c8191aea3bbd82e74b0a5",
+        "nativeSize": [
+          564,
+          278
+        ],
+        "unregistered": "docs/chapter-06/artwork/review/F03_reception_unregistered_v01_564x278.png",
+        "registered_1": "docs/chapter-06/artwork/review/F03_reception_registered_1_v01_564x278.png",
+        "registered_2": "docs/chapter-06/artwork/review/F03_reception_registered_2_v01_564x278.png",
+        "registered_4": "docs/chapter-06/artwork/review/F03_reception_registered_4_v01_564x278.png",
+        "approval": "Owner approved grouped F03–F06 v01 review ('good')."
+      },
       "requestedSize": [
         564,
         278
