@@ -7,3 +7,6 @@ Owner reported excessive detail at 4x. Simplified source composition with broade
 
 ## F01/F02 v03 — contour correction
 Compared actual approved E01 v02 and E03 v01 4x images with F01 v02. Replace dark decorative contours with material-specific shadow colors; retain genuine contact/occlusion shadows, clock markings, readable shapes, and v02 geometry. Native targeted edits changed 3877 pixels identically in both states. Existing D02-derived pudding patch unchanged, 669-pixel state delta preserved. Exact 4x verified. All four Git blobs verified against local originals. Archive libfile_21c7634c67f8819190786022dbb88910. v01/v02 retained. v03 pending approval. Rule: define edges by adjacent color planes and directional shading; no decorative heavy outlines. No narrative or gameplay changes.
+
+## F01/F02 v03 approval
+Owner explicitly approved both v03 frames. Register selected; all earlier revisions preserved. Continue F reception machine, local table-setting outcomes and public exit. Match approved native density and material-color edges, no decorative outlines. Exact context capacity unavailable.
