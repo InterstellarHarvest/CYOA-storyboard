@@ -1106,8 +1106,21 @@
         278
       ],
       "backgroundScene": "catering/restroom_passage",
-      "status": "not-started",
-      "selected": null,
+      "status": "approved",
+      "selected": {
+        "revision": "A08 v02",
+        "status": "approved",
+        "nativeSize": [
+          564,
+          278
+        ],
+        "displayScale": 1,
+        "foreground": "docs/chapter-06/artwork/review/A08_restroom_attendant_v02_foreground.png",
+        "background": "docs/chapter-06/artwork/review/A08_restroom_attendant_v02_background.png",
+        "composite": "docs/chapter-06/artwork/review/A08_restroom_attendant_v02_composite.png",
+        "note": "Dedicated closer torso-up framing from original high-resolution male source (600 source pixels in height instead of 881), not enlargement of v01. Binary alpha 0/255 and zero hidden RGB verified. Background identical to v01; no decorative outlines. Native 1x review only.",
+        "approval": "Owner explicitly accepted A08 v02 native 1x portrait ('good, cont')."
+      },
       "alpha": "binary foreground, opaque background; reuse state-sensitive backdrop if needed",
       "reviewCandidates": {
         "revision": "A08 v02",
