@@ -19,3 +19,6 @@ Owner approved grouped review ('good'). All seven native frames selected in regi
 
 ## F07 v01 — public exit
 Standalone public exit scene with approved hall palette and simple shading, glazed double doors, distant exhibition walkers, cropped table/chairs and exact THANK YOU FOR DINING WITH US sign relettered at native scale. 314x206 native, nearest sampling, 64-color nondithered base with independent six-color foliage. Exact 1256x824 preview verified; both Git blob hashes match local originals. Library archive libfile_14237074e5288191a970713dede76241. Reuse approach for departure per register rather than invent a redundant open-door frame. F07 pending owner review. F03–F06 approved, F01/F02 v03 approved. Batch G next; E06 provisional and A06/earlier binary transfers outstanding. No narrative/gameplay/bindings/merge/publication changes. Exact context capacity unavailable, conservative boundary at end of Batch F.
+
+## F07 selection
+Owner directed continuation ('cont'); selected F07 v01 and reuse for departure. Batch F complete. Proceed to Batch G. E06 remains provisional; A06 audit and earlier archive transfers outstanding.
