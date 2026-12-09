@@ -4,3 +4,6 @@ F07 v01 approved on continuation; Batch F complete, at a4539ae. Read register an
 
 ## G02 v02 — Focus density correction
 Owner noted close-up density was too similar to main scenes. Directly inspected approved Chapter 1 foyer and portrait-gallery dialogue art, album Focus and foyer main art from game repo, and G01/G02 v01. Chapter 1 close-ups retain detailed grille, bevel, fastener and control elements. G02 is Focus A, not NPC portrait; same native 564x278 contract. New independently generated standalone close-up matches terminal/scale/printer/counter arrangement with more detailed housing, fasteners, vents, keys and paper. 192-color nondithered native reduction; local printed state edits. Both remote Git blobs match local originals. Archive libfile_aed03e1d32408191911102463f0897d4. v01 retained, v02 unselected; G01 unchanged. Future Focus/portrait assets require native-detail comparison against approved close-up references, not main-scene crops. No narrative/gameplay/binding changes.
+
+## G01/G02 approval
+Owner accepted revised Focus ('ok'); selected G02 v02 and unchanged G01 v01. Next G03 packing-counter Focus and G04 dispatch yard; main label/packing variants still subject to review. Exact remaining context percentage unavailable; conservative batch size.
