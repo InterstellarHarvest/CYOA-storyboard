@@ -513,15 +513,39 @@
         206
       ],
       "brief": "Industrial washer with intake rollers, glass spray tunnel, maintenance landing/rail, walkway, pressure cabinet; independent toilet supply.",
-      "status": "not-started",
-      "selected": null,
+      "status": "approved",
+      "selected": {
+        "revision": "E03 v01",
+        "status": "approved",
+        "libraryFileId": "libfile_eaebdb7014588191a6e2eb70d1f09430",
+        "nativeSize": [
+          314,
+          206
+        ],
+        "displayScale": 4,
+        "repositoryPNG": "docs/chapter-06/artwork/review/E03_scullery_active_v01_314x206.png",
+        "preview": "docs/chapter-06/artwork/review/E03_scullery_active_v01_1256x824.png",
+        "approval": "Owner directed continuation at grouped review checkpoint on 2026-12-08 ('cont'); treated as approval to proceed."
+      },
       "variants": [
         {
           "id": "standby",
           "trigger": "ch6_handwasher_restored",
           "brief": "Stopped rollers, no spray, standby sign; same machinery.",
-          "status": "not-started",
-          "selected": null
+          "status": "approved",
+          "selected": {
+            "revision": "E03 v01",
+            "status": "approved",
+            "libraryFileId": "libfile_eaebdb7014588191a6e2eb70d1f09430",
+            "nativeSize": [
+              314,
+              206
+            ],
+            "displayScale": 4,
+            "repositoryPNG": "docs/chapter-06/artwork/review/E03_scullery_standby_v01_314x206.png",
+            "preview": "docs/chapter-06/artwork/review/E03_scullery_standby_v01_1256x824.png",
+            "approval": "Owner directed continuation at grouped review checkpoint on 2026-12-08 ('cont'); treated as approval to proceed."
+          }
         },
         {
           "id": "tray_shortcut",
@@ -1019,8 +1043,18 @@
     {
       "id": "catering/delivery_entrance/crockery_intake",
       "node": "ch6_delivery_intake",
-      "status": "not-started",
-      "selected": null,
+      "status": "approved",
+      "selected": {
+        "revision": "E02 v01",
+        "status": "approved",
+        "libraryFileId": "libfile_42ea8ef6d3808191b5997cfefb55e10d",
+        "nativeSize": [
+          564,
+          278
+        ],
+        "repositoryPNG": "docs/chapter-06/artwork/review/E02_crockery_intake_v01_564x278.png",
+        "approval": "Owner directed continuation at grouped review checkpoint on 2026-12-08 ('cont'); treated as approval to proceed."
+      },
       "requestedSize": [
         564,
         278
@@ -1041,8 +1075,19 @@
     {
       "id": "catering/industrial_scullery/washer",
       "node": "ch6_scullery_washer",
-      "status": "not-started",
-      "selected": null,
+      "status": "approved",
+      "selected": {
+        "revision": "E04 v01",
+        "status": "approved",
+        "libraryFileId": "libfile_eaebdb7014588191a6e2eb70d1f09430",
+        "nativeSize": [
+          564,
+          278
+        ],
+        "active": "docs/chapter-06/artwork/review/E04_washer_tunnel_active_v01_564x278.png",
+        "standby": "docs/chapter-06/artwork/review/E04_washer_tunnel_standby_v01_564x278.png",
+        "approval": "Owner directed continuation at grouped review checkpoint on 2026-12-08 ('cont'); treated as approval to proceed."
+      },
       "requestedSize": [
         564,
         278
