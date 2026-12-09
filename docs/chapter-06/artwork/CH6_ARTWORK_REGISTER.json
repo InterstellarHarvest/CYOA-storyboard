@@ -1095,7 +1095,7 @@
       "alpha": "binary foreground, opaque background; reuse state-sensitive backdrop if needed",
       "reviewCandidates": {
         "revision": "A06 v02",
-        "status": "incomplete-background-pending",
+        "status": "awaiting-owner-approval",
         "nativeSize": [
           564,
           278
@@ -1105,7 +1105,11 @@
         "foregroundGitBlob": "d4d276cfc07ef7124da03175a0cdb19173dd5179",
         "sourceLibraryFileId": "libfile_d24c7200db488191bfd63a52b98cf3c1",
         "sourceSHA256": "1171df77a5aea684e37c99eabb9dd8a00dca585bb93671ab075d2fb412be60ca",
-        "note": "Provisional earlier A06 source remains inaccessible for raw-byte audit; owner requested continuing artwork. New standalone female supervisor foreground preserves pale-green uniform, cream cap and collar, independently authored close-up, binary alpha and zero hidden RGB. Three background attempts incorrectly returned previous male attendant; all rejected. Still requires a separate native higher-density cafeteria serving-counter background with no people. Not ready for owner approval."
+        "note": "Original committed A06 v02 standalone supervisor foreground unchanged. Independently authored native 564×278 cafeteria counter background, no people; cream/teal curved serving counter, chrome equipment, red seating, ceiling lights. Native 1× composite copies every opaque foreground RGB pixel unchanged; foreground alpha verified 0/255, background and composite RGB opaque. Compared with approved B09, B10, C09, C10, A08 v02 portrait references. Background authored procedurally at native resolution; three rejected attendant outputs not used. Original earlier A06 source remains inaccessible for raw-byte audit. Pending owner approval; no canonical binding.",
+        "background": "docs/chapter-06/artwork/review/A06_catering_supervisor_v02_background.png",
+        "composite": "docs/chapter-06/artwork/review/A06_catering_supervisor_v02_composite.png",
+        "backgroundGitBlob": "f93a578ecc0e2f8c6d9537af35771737dc7111f5",
+        "compositeGitBlob": "3ab1bc05fd30ff4043238add7869664d50880c71"
       }
     },
     {
