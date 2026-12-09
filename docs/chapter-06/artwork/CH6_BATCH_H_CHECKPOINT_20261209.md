@@ -35,3 +35,6 @@ Owner found Serves One text illegible. Relettered only the lower apparatus plaqu
 
 ## H02 v03 approval
 Owner explicitly approved H02 v03. Selected in artwork register (8ff6098), previous versions retained. Next individual fatality re-review: H03 Just Desserts v03. Exact remaining context capacity unavailable.
+
+## Final Batch H approval — 2026-12-09
+Owner explicitly approved all fatal artwork shown in the latest batch. Interpreted against the documented seven-image re-review set, retaining the later individually approved H02 v03. Selected H01 v02, H02 v03, H03 v03, H04 v05, H05 v02, H06 v02, H07 v02 in register commit efe42dd. All 14 selected native and 2x review PNGs fetched from branch and their PNG dimensions verified (314x206 and 628x412). All seven fatalities approved; earlier versions preserved. No merge, publication, or gameplay changes. Remaining nonfatal artwork audit and archive transfers are separate from this approval. Exact remaining context capacity unavailable.
