@@ -1503,17 +1503,23 @@
         451
       ],
       "reviewCandidates": {
-        "revision": "E06 v01",
-        "status": "provisional",
+        "revision": "E06 v02",
+        "status": "awaiting-owner-approval",
         "nativeSize": [
           564,
           278
         ],
         "displayScale": 1,
-        "handle_missing": "docs/chapter-06/artwork/review/E06_pressure_cabinet_handle_missing_v01_564x278.png",
-        "handle_installed": "docs/chapter-06/artwork/review/E06_pressure_cabinet_handle_installed_v01_564x278.png",
-        "handwasher_priority": "docs/chapter-06/artwork/review/E06_pressure_cabinet_handwasher_priority_v01_564x278.png",
-        "note": "Mechanical styling noted as flatter than approved Focus art; no approval inferred."
+        "detailReviewScale": 2,
+        "handle_missing": "docs/chapter-06/artwork/review/E06_pressure_cabinet_handle_missing_v02_564x278.png",
+        "handle_installed": "docs/chapter-06/artwork/review/E06_pressure_cabinet_handle_installed_v02_564x278.png",
+        "handwasher_priority": "docs/chapter-06/artwork/review/E06_pressure_cabinet_handwasher_priority_v02_564x278.png",
+        "detailPreviews": [
+          "docs/chapter-06/artwork/review/E06_pressure_cabinet_handle_missing_v02_1128x556.png",
+          "docs/chapter-06/artwork/review/E06_pressure_cabinet_handle_installed_v02_1128x556.png",
+          "docs/chapter-06/artwork/review/E06_pressure_cabinet_handwasher_priority_v02_1128x556.png"
+        ],
+        "note": "Generated source corrected at native size to narrative two-position selector, DISHWASHER/HANDWASHER gauges, HIGH/LOW and STANDBY/NORMAL states; one shared palette and geometry. Exact nearest-neighbor 2x inspection. No approval inferred."
       }
     },
     {
@@ -3881,5 +3887,29 @@
     "detailReviewScale": 4,
     "reference": "InterstellarHarvest/out-of-order story/death-presentations.export.json; all 22 integrated entries specify 314x206 and scale 2",
     "note": "Review at actual 2x popup artwork scale first; 4x is optional pixel inspection, not in-game size. Preserve approved native artwork. Compare focal-object detail and composition with earlier approved fatalities."
+  },
+  "finalReviewDeliveryPolicy": {
+    "rule": "Present only production-ready native assets for owner approval; raw generation sources, rejected iterations and oversized design masters are not approval deliverables.",
+    "main": [
+      314,
+      206
+    ],
+    "mainDisplayScale": 4,
+    "focus": [
+      564,
+      278
+    ],
+    "focusDisplayScale": 1,
+    "portrait": [
+      564,
+      278
+    ],
+    "portraitDisplayScale": 1,
+    "fatality": [
+      314,
+      206
+    ],
+    "fatalityDisplayScale": 2,
+    "enlargement": "Exact nearest-neighbor at applicable display scale; optional 2x detail for native-only artwork if useful; never call an inspection scale the runtime scale."
   }
 }
