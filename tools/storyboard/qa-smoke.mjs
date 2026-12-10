@@ -269,7 +269,9 @@ assert.equal(chapters[6].development.notForGameplay,false,'Chapter 6 is consumed
  for(const r of Object.values(exits5).filter(r=>r!=='service_road'))assert.ok(arrivalReads.includes('["ch5_exit_route","'+r+'"]'),'ch6_arrival has an opening variant for '+r);
  for(const a of ['launched','walked'])assert.ok(arrivalReads.includes('["ch5_exit_approach","'+a+'"]'),'ch6_arrival has the service-road '+a+' opening variant');
  assert.ok(Object.values(chapters[6].nodes).every(n=>!(n.choices||[]).some(c=>c.chapter)),'no Chapter 6 card leaves the chapter (no Chapter 7)');
- assert.ok(Object.values(chapters[6].nodes).filter(n=>n.end).every(n=>n.choices.length===1&&n.choices[0].restart===true),'every Chapter 6 ending offers BEGIN AGAIN');}
+ assert.ok(Object.values(chapters[6].nodes).filter(n=>n.end).every(n=>n.choices.length===1&&n.choices[0].restart===true),'every Chapter 6 ending offers BEGIN AGAIN');
+ // Owner ruling 2026-12-09 (docs/156): the seven Chapter 6 fatal popups are owner-approved as authored.
+ assert.deepEqual(Object.values(chapters[6].nodes).filter(n=>n.deathPopup).map(n=>n.deathPopup.status),Array(7).fill('owner-approved'),'the seven Chapter 6 popups are owner-approved');}
 assert.deepEqual(layoutSource.chapters['chapter-06'].timeline.incidents.flatMap(g=>g.nodes).slice().sort(),Object.keys(chapters[6].nodes).sort(),'Chapter 6 timeline covers every node once');
 assert.deepEqual(Object.entries(chapters[6].nodes).filter(([id,n])=>n.end&&!n.deathPopup).map(([id,n])=>n.effects.set.ch6_exit_route).sort(),['dispatch_road','exhibition_side','public_walkway','staff_passage'],'Chapter 6 four survivor exit routes');
 assert.ok(Object.values(chapters[6].nodes).every(n=>!/WORK IN PROGRESS|REVIEW BOUNDARY ONLY/.test(JSON.stringify(n))),'Chapter 6 complete draft has no review boundaries');

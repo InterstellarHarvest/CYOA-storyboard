@@ -52,7 +52,7 @@ const N = ch.nodes, nodeIds = Object.keys(N);
 // rebuilds the bound narrative byte for byte; the activated file is the one the record names.
 { const b = ch6NarrativeAsBound(ROOT);
   ok(!b.problems.length, 'Chapter 6 activation record: ' + b.problems.join('; '));
-  ok(b.corrections === 2 && b.blob === NARRATIVE_BLOB, 'Chapter 6 narrative blob changed: ' + b.blob + ' with the activation undone (expected ' + NARRATIVE_BLOB + ')'); }
+  ok(b.corrections === 2 && b.popupCorrections === 7 && b.blob === NARRATIVE_BLOB, 'Chapter 6 narrative blob changed: ' + b.blob + ' with the activation undone (expected ' + NARRATIVE_BLOB + ')'); }
 ok(ch.development?.notForGameplay === false, 'Chapter 6 is consumed by the gameplay integration (notForGameplay stated false, docs/156)');
 ok(nodeIds.length === 170 && reg.nodes.length === 170, '170 narrative nodes and 170 register nodes');
 for (const rn of reg.nodes) ok(N[rn.id] && N[rn.id].scene === rn.scene && N[rn.id].mode === rn.mode, 'register node ' + rn.id + ' matches the narrative scene and mode');

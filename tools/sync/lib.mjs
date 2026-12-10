@@ -144,7 +144,13 @@ export function ch6NarrativeAsBound(root) {
     if (!host || JSON.stringify(host[last]) !== JSON.stringify(c.after)) problems.push('chapter-06 ' + c.field + ' is not its recorded activated value');
     if (host) host[last] = c.before;
   }
+  // Popup-status corrections (owner ruling 2026-12-09): only deathPopup.status of the recorded fatal nodes.
+  for (const c of (rec.popupCorrections && rec.popupCorrections.nodes) || []) {
+    const p = ch.nodes?.[c.node]?.deathPopup;
+    if (c.field !== 'deathPopup.status' || !p || p.status !== c.after) problems.push('chapter-06 ' + c.node + ' deathPopup.status is not its recorded value');
+    if (p) p.status = c.before;
+  }
   const blob = gitBlobOf(Buffer.from(JSON.stringify(ch, null, 2) + '\n'));
   if (blob !== rec.narrativeBefore?.gitBlob) problems.push('undoing the activation gives ' + blob + ', not the recorded narrative ' + rec.narrativeBefore?.gitBlob);
-  return { blob, currentBlob: gitBlobOf(raw), problems, corrections: (rec.chapterCorrections || []).length };
+  return { blob, currentBlob: gitBlobOf(raw), problems, corrections: (rec.chapterCorrections || []).length, popupCorrections: ((rec.popupCorrections && rec.popupCorrections.nodes) || []).length };
 }
