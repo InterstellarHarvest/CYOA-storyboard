@@ -120,7 +120,13 @@ assert.ok(artwork.deathScreens['pavilion/a_model_citizen']?.prompt,'death screen
 // Chapter 4 adds exactly the four owner-approved B2-16 fatal aftermaths (docs/148); the nine earlier
 // death-art records stay exactly nine, and no other Chapter 4 death record may appear.
 const ch4DeathScreens=['final_occupancy','pressed_and_steamed','folded_for_convenience','made_to_measure'].map(x=>'grand_bellevue/'+x);
-assert.equal(Object.keys(artwork.deathScreens).filter(k=>!k.startsWith('grand_bellevue/')&&!k.startsWith('security_park/')).length,9,'nine pre-Chapter 4 fatal terminals and nine death-art source records');
+assert.equal(Object.keys(artwork.deathScreens).filter(k=>!k.startsWith('grand_bellevue/')&&!k.startsWith('security_park/')&&!k.startsWith('catering/')).length,9,'nine pre-Chapter 4 fatal terminals and nine death-art source records');
+// Chapter 6 registers exactly the seven owner-approved fatality aftermaths (docs/chapter-06/artwork/
+// CH6_STORYBOARD_INTEGRATION_20261209.md), one per fatal node, each the node's endingArt and popup artRef; approved
+// with no game path while the chapter stays notForGameplay. Any later Chapter 6 death art must update this list.
+{const ch6Deaths=['bottomless_refills','serves_one','just_desserts','seat_of_learning','not_dishwasher_safe','table_for_one','may_contain_traces_of_visitor'].map(x=>'catering/'+x);
+ assert.deepEqual(Object.keys(artwork.deathScreens).filter(k=>k.startsWith('catering/')).sort(),[...ch6Deaths].sort(),'Chapter 6 death art is exactly the seven owner-approved fatality aftermaths');
+ for(const k of ch6Deaths)assert.ok(artwork.deathScreens[k].status==='approved'&&artwork.deathScreens[k].assetPath===null,k+' approved, no game path before gameplay integration');}
 // Chapter 5 B27 selected the twelve fatality vignettes; the final B32 audit retains their exact approved native
 // PNGs. Each is in exactly one of two states (game docs/109 section 10; same rule as the B2-17 views above):
 // approved with no game path, or integrated at exactly its suggestedFilename with story/game-integration.json

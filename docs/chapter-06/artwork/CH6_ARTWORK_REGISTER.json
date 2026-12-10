@@ -1,0 +1,4614 @@
+{
+  "schema": "ch6-art-demand-register-v1",
+  "narrativeCommit": "df701d28ecaf46b8135b595d0aedbc5731f57d24",
+  "narrativeBlob": "76728a7116b77e1b246dad71e15668abf350259b",
+  "layoutBlob": "c2fba4ebf1f634b762f1eac835023907e05f879b",
+  "notForGameplay": true,
+  "scope": "Proposed artwork demand only; no selected assets, no story or layout modifications.",
+  "contextGate": "Check available context before starting every batch. If no reliable percentage is exposed, say so and use a conservative boundary; persist status and provide a new-chat handoff before exhaustion.",
+  "sources": {
+    "batch01Commit": "b5d52f68dcd1758b11685387f24ce96633ea37b3",
+    "batch02to09": "docs/chapter-06/BATCH_02_PUBLIC_RESTROOM.md through BATCH_09_TAKE_AWAY.md",
+    "batch10Commit": "98252c27d25dd6833407f9d6afd7dadff93748b2",
+    "enrichment": "docs/chapter-06/MECHANICS_ENRICHMENT_IMPLEMENTED_01_04.md",
+    "handoff": "docs/chapter-06/CH6_FULL_NARRATIVE_REVIEW_HANDOFF.md"
+  },
+  "scenes": [
+    {
+      "id": "catering/exterior",
+      "kind": "main",
+      "size": [
+        314,
+        206
+      ],
+      "brief": "Cream exhibition cafeteria courtyard; rotating letters, main entrance, facilities sign. Include striped umbrellas toward side wall if composition allows.",
+      "status": "approved",
+      "selected": {
+        "revision": "A01 exterior v02",
+        "status": "approved",
+        "nativeSize": [
+          314,
+          206
+        ],
+        "displayScale": 4,
+        "repositoryPNG": "docs/chapter-06/artwork/review/A01_exterior_v02.png",
+        "preview": "docs/chapter-06/artwork/review/A01_exterior_v02_4x.png",
+        "repositoryGitBlob": "6df5155cd46233eceb9d585434a846ea2a7e5e1e",
+        "previewGitBlob": "c7fde5e52213d9965d93f4abeaccbd3490e96073",
+        "nativeSHA256": "464113cdb17b9330debf86eee5dbdb2fc3019ff650985bd328cf0548cb4f526f",
+        "sourceArchive": "CH6_Batch_A_review_v03.zip",
+        "archiveReceiptStatus": "accepted unchanged",
+        "approval": "Historical receipt records accepted unchanged; exact native and preview recovered.",
+        "recoveryNote": "Original native and original preview bytes match archive and Git blob hashes. Native SHA256 matches receipt; preview is exact 4× nearest-neighbor."
+      },
+      "variants": [
+        {
+          "id": "terrace",
+          "trigger": "ch6_exterior",
+          "brief": "Only if side-wall view cannot be read from base; same architecture and entrance/window axis.",
+          "status": "resolved-reuse",
+          "selected": null,
+          "reuse": {
+            "assets": [
+              "A01_exterior_v02"
+            ],
+            "nodes": [
+              "ch6_exterior"
+            ],
+            "reason": "Original exterior includes striped umbrellas and cafeteria entrance; side-wall search and directional sign remain narrative. Optional alternate view is not required for a distinct persistent state.",
+            "scope": "Artwork planning only; no canonical state binding or new owner approval claimed."
+          }
+        }
+      ]
+    },
+    {
+      "id": "catering/entrance",
+      "kind": "main",
+      "size": [
+        314,
+        206
+      ],
+      "brief": "Stainless tray slot, entrance counter and cafeteria sightline.",
+      "status": "approved",
+      "selected": {
+        "revision": "A02 entrance retracted v02",
+        "status": "approved",
+        "nativeSize": [
+          314,
+          206
+        ],
+        "displayScale": 4,
+        "repositoryPNG": "docs/chapter-06/artwork/review/A02_entrance_retracted_v02.png",
+        "preview": "docs/chapter-06/artwork/review/A02_entrance_retracted_v02_4x.png",
+        "repositoryGitBlob": "0d2e636359b5ff1ccc0a7a0d4a7ad76c294c8684",
+        "previewGitBlob": "9cbb04e46b67e98a33b659f7bf4b13932f8bd8a8",
+        "nativeSHA256": "820fc28355db4a079fb734eb652ca396218cb4200f62e3690eb7d4bafaebe51e",
+        "sourceArchive": "CH6_Batch_A_review_v03.zip",
+        "archiveReceiptStatus": "candidate",
+        "approval": "Historical checkpoint records owner continuation after presentation of four additional variants, interpreted as acceptance to proceed, not explicit individual approval. Exact original recovered and audited; no new approval claimed.",
+        "recoveryNote": "Original native and original preview bytes match archive and Git blob hashes. Native SHA256 matches receipt; preview is exact 4× nearest-neighbor."
+      },
+      "variants": [
+        {
+          "id": "tray_extended",
+          "trigger": "ch6_tray; ch6_tray_choice; ch6_tray_returned",
+          "brief": "One tray at slot; reuse through auto-return/reissue.",
+          "status": "approved",
+          "selected": {
+            "revision": "A02 entrance tray extended v02",
+            "status": "approved",
+            "nativeSize": [
+              314,
+              206
+            ],
+            "displayScale": 4,
+            "repositoryPNG": "docs/chapter-06/artwork/review/A02_entrance_tray_extended_v02.png",
+            "preview": "docs/chapter-06/artwork/review/A02_entrance_tray_extended_v02_4x.png",
+            "repositoryGitBlob": "6a2cbd74864e2750371a9af72473341a7352c396",
+            "previewGitBlob": "1fdff5ee10e1dbd961d832fd7ad44ef0baab3915",
+            "nativeSHA256": "6d9e21cddf97b85120e4e6391265dff7038c49be5af6c5953eb941ace6da319c",
+            "sourceArchive": "CH6_Batch_A_review_v03.zip",
+            "archiveReceiptStatus": "accepted unchanged",
+            "approval": "Historical receipt records accepted unchanged; exact native and preview recovered.",
+            "recoveryNote": "Original native and original preview bytes match archive and Git blob hashes. Native SHA256 matches receipt; preview is exact 4× nearest-neighbor."
+          }
+        }
+      ]
+    },
+    {
+      "id": "catering/cafeteria",
+      "kind": "main",
+      "size": [
+        314,
+        206
+      ],
+      "brief": "Serving lanes, chrome arms, distant WC symbol, pale-green uniform supervisor.",
+      "status": "approved",
+      "selected": {
+        "revision": "A03 cafeteria v02",
+        "status": "approved",
+        "nativeSize": [
+          314,
+          206
+        ],
+        "displayScale": 4,
+        "repositoryPNG": "docs/chapter-06/artwork/review/A03_cafeteria_v02.png",
+        "preview": "docs/chapter-06/artwork/review/A03_cafeteria_v02_4x.png",
+        "repositoryGitBlob": "da9972047da4a508ffe506db5d42de0a665b2afe",
+        "previewGitBlob": "c1a45f41c1ed9fe705794494f8ec8767d520e29c",
+        "nativeSHA256": "385eb789b4923611a6c0b7d48f685d6e9b8f3c0cde1e8d07121b5a51bef44815",
+        "sourceArchive": "CH6_Batch_A_review_v03.zip",
+        "archiveReceiptStatus": "accepted unchanged",
+        "approval": "Historical receipt records accepted unchanged; exact native and preview recovered.",
+        "recoveryNote": "Original native and original preview bytes match archive and Git blob hashes. Native SHA256 matches receipt; preview is exact 4× nearest-neighbor."
+      },
+      "variants": [
+        {
+          "id": "trolley",
+          "trigger": "ch6_tray_follow; ch6_tray_race; ch6_tray_intercept",
+          "brief": "Loaded pursuing trolley; retain fixed serving-lane geometry.",
+          "status": "approved",
+          "selected": {
+            "revision": "A04 trolley loaded v01",
+            "status": "approved",
+            "nativeSize": [
+              314,
+              206
+            ],
+            "displayScale": 4,
+            "repositoryPNG": "docs/chapter-06/artwork/review/A04_trolley_loaded_v01.png",
+            "preview": "docs/chapter-06/artwork/review/A04_trolley_loaded_v01_4x.png",
+            "repositoryGitBlob": "3723961a5caaf809c1a4d6e29fe56d2bcca23df9",
+            "previewGitBlob": "b9c0fb5fd7d74ea2249426b5e7849fb1ef7b0695",
+            "nativeSHA256": "18385041c8c77e0ea0a70ccf54831dabc6e2469b4fc7827e232ee05a3d170607",
+            "sourceArchive": "CH6_Batch_A_review_v03.zip",
+            "archiveReceiptStatus": "accepted unchanged",
+            "approval": "Historical receipt records accepted unchanged; exact native and preview recovered.",
+            "recoveryNote": "Original native and original preview bytes match archive and Git blob hashes. Native SHA256 matches receipt; preview is exact 4× nearest-neighbor."
+          }
+        },
+        {
+          "id": "trolley_blocked",
+          "trigger": "ch6_tray_race_win",
+          "brief": "Stacked plates on soup bowl.",
+          "status": "approved",
+          "selected": {
+            "revision": "A04 trolley blocked v01",
+            "status": "approved",
+            "nativeSize": [
+              314,
+              206
+            ],
+            "displayScale": 4,
+            "repositoryPNG": "docs/chapter-06/artwork/review/A04_trolley_blocked_v01.png",
+            "preview": "docs/chapter-06/artwork/review/A04_trolley_blocked_v01_4x.png",
+            "repositoryGitBlob": "e1df6471481084f0fb90e6f677689d3aa91b5e9a",
+            "previewGitBlob": "20c4b47635eb3d6762f37ac71ae2ff9422e1d6f5",
+            "nativeSHA256": "53f6989ec839ff26956c7ab9a2894097d546e7307981500f8b276a265529e6df",
+            "sourceArchive": "CH6_Batch_A_review_v03.zip",
+            "archiveReceiptStatus": "candidate",
+            "approval": "Historical checkpoint records owner continuation after presentation of four additional variants, interpreted as acceptance to proceed, not explicit individual approval. Exact original recovered and audited; no new approval claimed.",
+            "recoveryNote": "Original native and original preview bytes match archive and Git blob hashes. Native SHA256 matches receipt; preview is exact 4× nearest-neighbor."
+          }
+        },
+        {
+          "id": "soup_spill",
+          "trigger": "ch6_tray_race_fail",
+          "brief": "Tipped bowl; optional cropped stained torso in action only; no face.",
+          "status": "approved",
+          "selected": {
+            "revision": "A04 soup spill v01",
+            "status": "approved",
+            "nativeSize": [
+              314,
+              206
+            ],
+            "displayScale": 4,
+            "repositoryPNG": "docs/chapter-06/artwork/review/A04_soup_spill_v01.png",
+            "preview": "docs/chapter-06/artwork/review/A04_soup_spill_v01_4x.png",
+            "repositoryGitBlob": "0cffd03b4bc2f546476b9cdc4d8d417f14903ed3",
+            "previewGitBlob": "4247912297b831669fd236c6d7e6db0fef710f0c",
+            "nativeSHA256": "96dca73854d1864d717e2a1f12c4b8a5e3cefc73ed96b76b2bbbd408dfe6a261",
+            "sourceArchive": "CH6_Batch_A_review_v03.zip",
+            "archiveReceiptStatus": "candidate",
+            "approval": "Historical checkpoint records owner continuation after presentation of four additional variants, interpreted as acceptance to proceed, not explicit individual approval. Exact original recovered and audited; no new approval claimed.",
+            "recoveryNote": "Original native and original preview bytes match archive and Git blob hashes. Native SHA256 matches receipt; preview is exact 4× nearest-neighbor."
+          }
+        }
+      ]
+    },
+    {
+      "id": "catering/restroom_passage",
+      "kind": "main",
+      "size": [
+        314,
+        206
+      ],
+      "brief": "Public restroom off cafeteria, ordinary brass-handled door, restroom symbol, handwasher within, small queue on initial approach.",
+      "status": "approved",
+      "selected": null,
+      "variants": [
+        {
+          "id": "queue",
+          "trigger": "ch6_wc_passage; before ch6_handwasher_restored",
+          "brief": "Two people ahead, temporary only; man leaving.",
+          "status": "approved",
+          "selected": {
+            "candidate": "P01-A v03",
+            "approval": "Owner approved the generated composition and independent NPC palette in chat on 2026-12-07. Native derivative prepared after approval; verify exact derivative before canonical integration.",
+            "sourceLibraryFileId": "libfile_f12272991f888191b4aae80b6bab246d",
+            "nativeLibraryFileId": "libfile_0944af810ff88191a51c50fba69d8573",
+            "nativeFilename": "CH6_P01A_v03_314x206.png",
+            "nativeSize": [
+              314,
+              206
+            ],
+            "nativeSHA256": "f859c60d202bb4f47eb369d89e2898b31b7722f1ef36210aea6fe74d2454edb6",
+            "colors": 84,
+            "repositoryPNG": "docs/chapter-06/artwork/review/CH6_P01A_v03_314x206.png",
+            "repositoryGitBlob": "b2e5726db89fc2dabcfad2e3fb107f54221aac82",
+            "recoveryNote": "Exact original recovered from Library on 2026-12-09; local SHA256 matches historical record; uploaded Git blob matches original bytes. Existing approval retained; no new review or redraw.",
+            "preview": "docs/chapter-06/artwork/review/CH6_P01A_v03_1256x824.png",
+            "previewGitBlob": "3f9e3d7eade41e734197cd9cbd1da3915410b191",
+            "previewNote": "New review derivative generated from exact approved native PNG using nearest-neighbor at 4×; pixel-for-pixel equality verified. Not claimed as byte-identical to original historical preview."
+          }
+        },
+        {
+          "id": "closed",
+          "trigger": "ch6_wc_boundary; ch6_wc_explain; ch6_wc_revisit",
+          "brief": "Folding CLOSED sign, attendant, no queue; door locked when ch6_wc_door_locked.",
+          "status": "approved",
+          "selected": {
+            "candidate": "P01-B v03",
+            "nativeLibraryFileId": "libfile_af35fdc461e081918cdb1fe7549817f0",
+            "nativeFilename": "CH6_P01B_v03_314x206.png",
+            "nativeSize": [
+              314,
+              206
+            ],
+            "nativeSHA256": "1d1d748bf4c3abac2e866cb7decbcee3e3ba73ed532cef1a6ef08818a48f7f75",
+            "colors": 85,
+            "repositoryPNG": "docs/chapter-06/artwork/review/CH6_P01B_v03_314x206.png",
+            "review": "Owner accepted prior review; native dimensions, checksum and exact 4x verified. Canonical bindings pending.",
+            "approval": "Owner accepted prior A/B review on 2026-12-07 (good so far, contonue).",
+            "repositoryGitBlob": "10a704f686ea6cc9de5ef35d42ab02ae304e57a9",
+            "recoveryNote": "Exact original recovered from Library on 2026-12-09; local SHA256 matches historical record; uploaded Git blob matches original bytes. Existing approval retained; no new review or redraw.",
+            "preview": "docs/chapter-06/artwork/review/CH6_P01B_v03_1256x824.png",
+            "previewGitBlob": "b9a1858a4cf9f9cf4049aebc375165dc5e7d0006",
+            "previewNote": "New review derivative generated from exact approved native PNG using nearest-neighbor at 4×; pixel-for-pixel equality verified. Not claimed as byte-identical to original historical preview."
+          }
+        },
+        {
+          "id": "auxiliary",
+          "trigger": "ch6_handwasher_restored",
+          "brief": "Same corridor, door open, operational washer, dirty/clean dish trolleys, auxiliary sign; overrides locked/queue; must support repair-first route.",
+          "status": "approved",
+          "selected": {
+            "candidate": "P01-C v06",
+            "approval": "Owner approved exact native/4x review on 2026-12-07 ('excedllent').",
+            "nativeFilename": "CH6_P01C_v06_crisp_314x206.png",
+            "nativeSize": [
+              314,
+              206
+            ],
+            "nativeSHA256": "31e7704a9a64fd33b7b6f580f7ecfc8d7296fc025c72031753afa3ff80ae24e4",
+            "colors": 117,
+            "nativeLibraryFileId": "libfile_a2a6ad4f83b48191a9db51376222dcf8",
+            "previewLibraryFileId": "libfile_0128ef74684c8191a7fe2c3b9ab50d7a",
+            "repositoryPNG": "docs/chapter-06/artwork/review/CH6_P01C_v06_crisp_314x206.png",
+            "review": "Hard-edged native sampling, no dithering, separate color ramps, original composition and bitmap sign retained; exact 4x verified pixel-for-pixel.",
+            "repositoryGitBlob": "89916eb3960830a7292b5ac56004bb012e40c38f",
+            "recoveryNote": "Exact original recovered from Library on 2026-12-09; local SHA256 matches historical record; uploaded Git blob matches original bytes. Existing approval retained; no new review or redraw.",
+            "preview": "docs/chapter-06/artwork/review/CH6_P01C_v06_crisp_1256x824.png",
+            "previewGitBlob": "10bc6dc42d987ceeb5702d9d092a9cadffe3516e",
+            "previewNote": "New review derivative generated from exact approved native PNG using nearest-neighbor at 4×; pixel-for-pixel equality verified. Not claimed as byte-identical to original historical preview."
+          },
+          "superseded": [
+            {
+              "candidate": "P01-C v04",
+              "sourceApproval": "Owner approved revised generated source with improved signage on 2026-12-07 (excellent). Native derivative with precise bitmap lettering still requires visual verification.",
+              "sourceLibraryFileId": "libfile_e7579c6781c08191a4535eda1030c31f",
+              "nativeFilename": "CH6_P01C_v04_314x206.png",
+              "nativeSize": [
+                314,
+                206
+              ],
+              "nativeSHA256": "eaaccb7ca511fa4af6272853301899b4f6a449f027ba4dc1761536aef163332c",
+              "colors": 132,
+              "nativeLibraryFileId": "libfile_806b9aa7948c8191b27e797bf9e8303f",
+              "repositoryPNG": null,
+              "review": "Native source-derived image, sign refined using hard-edged bitmap lettering; split DISHWASHING over two lines to fit. Exact 4x preview available; no canonical binding. Source approved, native derivative not explicitly selected yet."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "catering/delivery_entrance",
+      "kind": "main",
+      "size": [
+        314,
+        206
+      ],
+      "brief": "Exterior crockery intake and separate smaller personnel scanner door.",
+      "status": "approved",
+      "selected": {
+        "revision": "E01 v02",
+        "status": "approved",
+        "libraryFileId": "libfile_54b8a47328a88191a8cd23fc2592dc44",
+        "nativeSize": [
+          314,
+          206
+        ],
+        "displayScale": 4,
+        "repositoryPNG": "docs/chapter-06/artwork/review/E01_delivery_entrance_v02_314x206.png",
+        "preview": "docs/chapter-06/artwork/review/E01_delivery_entrance_v02_1256x824.png",
+        "approval": "Owner approved E01 v02 on 2026-12-08 ('good. cont')."
+      },
+      "variants": []
+    },
+    {
+      "id": "catering/beverage_promenade",
+      "kind": "main",
+      "size": [
+        314,
+        206
+      ],
+      "brief": "Chrome fountain, glasses, transparent pipes, turquoise-jacket rep; institutional platform and collection tank within coherent area.",
+      "status": "approved",
+      "selected": {
+        "revision": "B04 v02",
+        "status": "approved",
+        "repositoryPNG": "docs/chapter-06/artwork/review/B04_beverage_promenade_v02.png",
+        "nativeSize": [
+          314,
+          206
+        ],
+        "displayScale": 4,
+        "sourceCommit": "fa4a1971eca38891e7a656432aa522c84149ffdb",
+        "approval": "Owner confirmed these artwork groups were already approved and directed continuation on 2026-12-09. Reconciled existing selection; native PNG unchanged.",
+        "preview": "docs/chapter-06/artwork/review/B04_beverage_promenade_v02_1256x824.png"
+      },
+      "variants": [
+        {
+          "id": "family",
+          "trigger": "ch6_beverage_redirected",
+          "brief": "Large jug and busy rep; institutional attempt blocked.",
+          "status": "approved",
+          "selected": {
+            "revision": "B05 v02",
+            "status": "approved",
+            "repositoryPNG": "docs/chapter-06/artwork/review/B05_family_serving_v02.png",
+            "nativeSize": [
+              314,
+              206
+            ],
+            "displayScale": 4,
+            "sourceCommit": "fa4a1971eca38891e7a656432aa522c84149ffdb",
+            "approval": "Owner confirmed these artwork groups were already approved and directed continuation on 2026-12-09. Reconciled existing selection; native PNG unchanged.",
+            "preview": "docs/chapter-06/artwork/review/B05_family_serving_v02_1256x824.png"
+          },
+          "reviewCandidates": {
+            "revision": "B05 v02",
+            "status": "recovered-review-candidate",
+            "repositoryPNG": "docs/chapter-06/artwork/review/B05_family_serving_v02.png",
+            "nativeSize": [
+              314,
+              206
+            ],
+            "displayScale": 4,
+            "sourceCommit": "fa4a1971eca38891e7a656432aa522c84149ffdb"
+          }
+        },
+        {
+          "id": "institutional_torrent",
+          "trigger": "ch6_beverage_institutional_safe; ch6_beverage_institutional_win",
+          "brief": "Active orange outlet and wet platform; outcome timing.",
+          "status": "approved",
+          "selected": {
+            "revision": "B06 v02",
+            "status": "approved",
+            "repositoryPNG": "docs/chapter-06/artwork/review/B06_institutional_torrent_v02.png",
+            "nativeSize": [
+              314,
+              206
+            ],
+            "displayScale": 4,
+            "sourceCommit": "fa4a1971eca38891e7a656432aa522c84149ffdb",
+            "approval": "Owner confirmed these artwork groups were already approved and directed continuation on 2026-12-09. Reconciled existing selection; native PNG unchanged.",
+            "preview": "docs/chapter-06/artwork/review/B06_institutional_torrent_v02_1256x824.png"
+          },
+          "reviewCandidates": {
+            "revision": "B06 v02",
+            "status": "recovered-review-candidate",
+            "repositoryPNG": "docs/chapter-06/artwork/review/B06_institutional_torrent_v02.png",
+            "nativeSize": [
+              314,
+              206
+            ],
+            "displayScale": 4,
+            "sourceCommit": "fa4a1971eca38891e7a656432aa522c84149ffdb"
+          }
+        },
+        {
+          "id": "institutional_off",
+          "trigger": "ch6_institutional_attempted",
+          "brief": "Orange liquid in tank, outlet off; keep dial individual after attempt.",
+          "status": "approved",
+          "selected": {
+            "revision": "B07 v02",
+            "status": "approved",
+            "repositoryPNG": "docs/chapter-06/artwork/review/B07_institutional_off_v02.png",
+            "nativeSize": [
+              314,
+              206
+            ],
+            "displayScale": 4,
+            "sourceCommit": "fa4a1971eca38891e7a656432aa522c84149ffdb",
+            "approval": "Owner confirmed these artwork groups were already approved and directed continuation on 2026-12-09. Reconciled existing selection; native PNG unchanged.",
+            "preview": "docs/chapter-06/artwork/review/B07_institutional_off_v02_1256x824.png"
+          },
+          "reviewCandidates": {
+            "revision": "B07 v02",
+            "status": "recovered-review-candidate",
+            "repositoryPNG": "docs/chapter-06/artwork/review/B07_institutional_off_v02.png",
+            "nativeSize": [
+              314,
+              206
+            ],
+            "displayScale": 4,
+            "sourceCommit": "fa4a1971eca38891e7a656432aa522c84149ffdb"
+          }
+        }
+      ],
+      "reviewCandidates": {
+        "revision": "B04 v02",
+        "status": "recovered-review-candidate",
+        "repositoryPNG": "docs/chapter-06/artwork/review/B04_beverage_promenade_v02.png",
+        "nativeSize": [
+          314,
+          206
+        ],
+        "displayScale": 4,
+        "sourceCommit": "fa4a1971eca38891e7a656432aa522c84149ffdb"
+      }
+    },
+    {
+      "id": "catering/dish_return",
+      "kind": "main",
+      "size": [
+        314,
+        206
+      ],
+      "brief": "Public belt and diverter leading to scullery; clear link to cafeteria.",
+      "status": "approved",
+      "selected": {
+        "revision": "A05 dish return v02",
+        "status": "approved",
+        "nativeSize": [
+          314,
+          206
+        ],
+        "displayScale": 4,
+        "repositoryPNG": "docs/chapter-06/artwork/review/A05_dish_return_v02.png",
+        "preview": "docs/chapter-06/artwork/review/A05_dish_return_v02_4x.png",
+        "repositoryGitBlob": "c8fe222a3246240f0c899310b1a5832c1eed3bb0",
+        "previewGitBlob": "a4889efff38293ceb7fa119a59d09110aa015d04",
+        "nativeSHA256": "8b02e137b2187cc210443d7ad0cd59cd2b9de81566cf56cf4138e2cc3a319834",
+        "sourceArchive": "CH6_Batch_A_review_v03.zip",
+        "archiveReceiptStatus": "accepted unchanged",
+        "approval": "Historical receipt records accepted unchanged; exact native and preview recovered.",
+        "recoveryNote": "Original native and original preview bytes match archive and Git blob hashes. Native SHA256 matches receipt; preview is exact 4× nearest-neighbor."
+      },
+      "variants": [
+        {
+          "id": "diverted",
+          "trigger": "ch6_handwasher_restored",
+          "brief": "Dirty dishes redirected toward restroom; change belt switch/props only.",
+          "status": "approved",
+          "selected": {
+            "revision": "A05 dish return diverted v02",
+            "status": "approved",
+            "nativeSize": [
+              314,
+              206
+            ],
+            "displayScale": 4,
+            "repositoryPNG": "docs/chapter-06/artwork/review/A05_dish_return_diverted_v02.png",
+            "preview": "docs/chapter-06/artwork/review/A05_dish_return_diverted_v02_4x.png",
+            "repositoryGitBlob": "4d5ccc425574c4bee2e09786ab0f0ebaf7e3dba2",
+            "previewGitBlob": "fd95058689ca22bf3968e75cfad7e39295542d2d",
+            "nativeSHA256": "9c88956397119f6210f0564847a2801bf3174f007b95a9aae04aaf03a7317daf",
+            "sourceArchive": "CH6_Batch_A_review_v03.zip",
+            "archiveReceiptStatus": "candidate",
+            "approval": "Historical checkpoint records owner continuation after presentation of four additional variants, interpreted as acceptance to proceed, not explicit individual approval. Exact original recovered and audited; no new approval claimed.",
+            "recoveryNote": "Original native and original preview bytes match archive and Git blob hashes. Native SHA256 matches receipt; preview is exact 4× nearest-neighbor."
+          }
+        }
+      ]
+    },
+    {
+      "id": "catering/refill_restaurant",
+      "kind": "main",
+      "size": [
+        314,
+        206
+      ],
+      "brief": "Continuous-service tables, nearest seated diner, chrome potato arm; other diners offscreen; only foreground diner visible.",
+      "status": "approved",
+      "selected": {
+        "revision": "B01 v07",
+        "status": "approved",
+        "repositoryPNG": "docs/chapter-06/artwork/review/B01_refill_restaurant_v07.png",
+        "nativeSize": [
+          314,
+          206
+        ],
+        "displayScale": 4,
+        "sourceCommit": "fa4a1971eca38891e7a656432aa522c84149ffdb",
+        "approval": "Owner confirmed these artwork groups were already approved and directed continuation on 2026-12-09. Reconciled existing selection; native PNG unchanged.",
+        "preview": "docs/chapter-06/artwork/review/B01_refill_restaurant_v07_1256x824.png"
+      },
+      "variants": [
+        {
+          "id": "diner_departed",
+          "trigger": "ch6_diner_helped",
+          "brief": "Empty nearest seat, dark service sign, other diners remain offscreen; preserve all unaffected background pixels.",
+          "status": "approved",
+          "selected": {
+            "revision": "B02 v01",
+            "status": "approved",
+            "repositoryPNG": "docs/chapter-06/artwork/review/B02_refill_restaurant_departed_v01.png",
+            "nativeSize": [
+              314,
+              206
+            ],
+            "displayScale": 4,
+            "sourceCommit": "fa4a1971eca38891e7a656432aa522c84149ffdb",
+            "approval": "Owner confirmed these artwork groups were already approved and directed continuation on 2026-12-09. Reconciled existing selection; native PNG unchanged.",
+            "preview": "docs/chapter-06/artwork/review/B02_refill_restaurant_departed_v01_1256x824.png"
+          },
+          "reviewCandidates": {
+            "revision": "B02 v01",
+            "status": "recovered-review-candidate",
+            "repositoryPNG": "docs/chapter-06/artwork/review/B02_refill_restaurant_departed_v01.png",
+            "nativeSize": [
+              314,
+              206
+            ],
+            "displayScale": 4,
+            "sourceCommit": "fa4a1971eca38891e7a656432aa522c84149ffdb"
+          }
+        },
+        {
+          "id": "potato_recess",
+          "trigger": "ch6_refill_plate_lifted",
+          "brief": "Local table prop only; optional Focus overlay if seen.",
+          "status": "resolved-reuse",
+          "selected": null,
+          "reuse": {
+            "assets": [
+              "B01 v07",
+              "B03 v01"
+            ],
+            "nodes": [
+              "ch6_refill_lift"
+            ],
+            "reason": "The plate returns to its normal position before the node ends. Base restaurant scene with optional existing table Focus; no persistent new visual state.",
+            "scope": "Artwork planning only; no canonical state binding or new owner approval claimed."
+          }
+        }
+      ],
+      "reviewCandidates": {
+        "revision": "B01 v07",
+        "status": "recovered-review-candidate",
+        "repositoryPNG": "docs/chapter-06/artwork/review/B01_refill_restaurant_v07.png",
+        "nativeSize": [
+          314,
+          206
+        ],
+        "displayScale": 4,
+        "sourceCommit": "fa4a1971eca38891e7a656432aa522c84149ffdb"
+      }
+    },
+    {
+      "id": "catering/banquet_hall",
+      "kind": "main",
+      "size": [
+        314,
+        206
+      ],
+      "brief": "Long empty tables, reception machine, rail-mounted setting arms and far serving platter; no seated NPCs.",
+      "status": "approved",
+      "selected": {
+        "revision": "F01 v03",
+        "status": "approved",
+        "libraryFileId": "libfile_21c7634c67f8819190786022dbb88910",
+        "nativeSize": [
+          314,
+          206
+        ],
+        "displayScale": 4,
+        "repositoryPNG": "docs/chapter-06/artwork/review/F01_banquet_hall_v03_314x206.png",
+        "preview": "docs/chapter-06/artwork/review/F01_banquet_hall_v03_1256x824.png",
+        "approval": "Owner explicitly approved F01/F02 v03 ('approved')."
+      },
+      "variants": [
+        {
+          "id": "pudding",
+          "trigger": "ch6_pudding_saved",
+          "brief": "Intact giant pudding on far platter; compositable local region.",
+          "status": "approved",
+          "selected": {
+            "revision": "F02 v03",
+            "status": "approved",
+            "libraryFileId": "libfile_21c7634c67f8819190786022dbb88910",
+            "nativeSize": [
+              314,
+              206
+            ],
+            "displayScale": 4,
+            "repositoryPNG": "docs/chapter-06/artwork/review/F02_banquet_pudding_v03_314x206.png",
+            "preview": "docs/chapter-06/artwork/review/F02_banquet_pudding_v03_1256x824.png",
+            "approval": "Owner explicitly approved F01/F02 v03 ('approved')."
+          }
+        },
+        {
+          "id": "registered",
+          "trigger": "ch6_banquet_registered; ch6_banquet_party 1/2/4",
+          "brief": "Local place markers/indicator; chairs remain empty; count via machine Focus or text rather than separate hall frames.",
+          "status": "approved",
+          "selected": {
+            "revision": "F04 v01",
+            "status": "approved",
+            "libraryFileId": "libfile_ce096558895c8191aea3bbd82e74b0a5",
+            "nativeSize": [
+              314,
+              206
+            ],
+            "displayScale": 4,
+            "repositoryPNG": "docs/chapter-06/artwork/review/F04_banquet_registered_v01_314x206.png",
+            "preview": "docs/chapter-06/artwork/review/F04_banquet_registered_v01_1256x824.png",
+            "approval": "Owner approved grouped F03–F06 v01 review ('good')."
+          }
+        },
+        {
+          "id": "bare_wood",
+          "trigger": "ch6_banquet_cloth_success",
+          "brief": "Settings on bare polished wood, bundled cloth on chair.",
+          "status": "approved",
+          "selected": {
+            "revision": "F05 v01",
+            "status": "approved",
+            "libraryFileId": "libfile_ce096558895c8191aea3bbd82e74b0a5",
+            "nativeSize": [
+              314,
+              206
+            ],
+            "displayScale": 4,
+            "repositoryPNG": "docs/chapter-06/artwork/review/F05_banquet_bare_wood_v01_314x206.png",
+            "preview": "docs/chapter-06/artwork/review/F05_banquet_bare_wood_v01_1256x824.png",
+            "approval": "Owner approved grouped F03–F06 v01 review ('good')."
+          }
+        },
+        {
+          "id": "broken_crockery",
+          "trigger": "ch6_banquet_crockery_broken",
+          "brief": "Broken crockery and sweeping arm; mutually exclusive with bare-wood state.",
+          "status": "approved",
+          "selected": {
+            "revision": "F06 v01",
+            "status": "approved",
+            "libraryFileId": "libfile_ce096558895c8191aea3bbd82e74b0a5",
+            "nativeSize": [
+              314,
+              206
+            ],
+            "displayScale": 4,
+            "repositoryPNG": "docs/chapter-06/artwork/review/F06_banquet_broken_crockery_v01_314x206.png",
+            "preview": "docs/chapter-06/artwork/review/F06_banquet_broken_crockery_v01_1256x824.png",
+            "approval": "Owner approved grouped F03–F06 v01 review ('good')."
+          }
+        }
+      ]
+    },
+    {
+      "id": "catering/food_expo",
+      "kind": "main",
+      "size": [
+        314,
+        206
+      ],
+      "brief": "Food of Tomorrow hall, digestion diagram, analyser and six-second dinner enclosure.",
+      "status": "approved",
+      "selected": {
+        "revision": "C01 v02",
+        "status": "approved",
+        "repositoryPNG": "docs/chapter-06/artwork/review/C01_food_expo_v02.png",
+        "nativeSize": [
+          314,
+          206
+        ],
+        "displayScale": 4,
+        "sourceCommit": "fa4a1971eca38891e7a656432aa522c84149ffdb",
+        "approval": "Owner confirmed these artwork groups were already approved and directed continuation on 2026-12-09. Reconciled existing selection; native PNG unchanged."
+      },
+      "variants": [
+        {
+          "id": "dinner_expanded",
+          "trigger": "ch6_food_dinner_watch; ch6_food_dinner_win",
+          "brief": "Pale display mound on enormous plate, timer and nozzle fixed.",
+          "status": "approved",
+          "selected": {
+            "revision": "C02 v02",
+            "status": "approved",
+            "repositoryPNG": "docs/chapter-06/artwork/review/C02_dinner_expanded_v02.png",
+            "nativeSize": [
+              314,
+              206
+            ],
+            "displayScale": 4,
+            "sourceCommit": "fa4a1971eca38891e7a656432aa522c84149ffdb",
+            "approval": "Owner confirmed these artwork groups were already approved and directed continuation on 2026-12-09. Reconciled existing selection; native PNG unchanged."
+          },
+          "reviewCandidates": {
+            "revision": "C02 v02",
+            "status": "recovered-review-candidate",
+            "repositoryPNG": "docs/chapter-06/artwork/review/C02_dinner_expanded_v02.png",
+            "nativeSize": [
+              314,
+              206
+            ],
+            "displayScale": 4,
+            "sourceCommit": "fa4a1971eca38891e7a656432aa522c84149ffdb"
+          }
+        },
+        {
+          "id": "dinner_slumped",
+          "trigger": "ch6_food_dinner_finished; outcome watched/won",
+          "brief": "Display switched off, mound in enclosure; local state.",
+          "status": "approved",
+          "selected": {
+            "revision": "C03 v02",
+            "status": "approved",
+            "repositoryPNG": "docs/chapter-06/artwork/review/C03_dinner_slumped_v02.png",
+            "nativeSize": [
+              314,
+              206
+            ],
+            "displayScale": 4,
+            "sourceCommit": "fa4a1971eca38891e7a656432aa522c84149ffdb",
+            "approval": "Owner confirmed these artwork groups were already approved and directed continuation on 2026-12-09. Reconciled existing selection; native PNG unchanged."
+          },
+          "reviewCandidates": {
+            "revision": "C03 v02",
+            "status": "recovered-review-candidate",
+            "repositoryPNG": "docs/chapter-06/artwork/review/C03_dinner_slumped_v02.png",
+            "nativeSize": [
+              314,
+              206
+            ],
+            "displayScale": 4,
+            "sourceCommit": "fa4a1971eca38891e7a656432aa522c84149ffdb"
+          }
+        },
+        {
+          "id": "dinner_deflated",
+          "trigger": "ch6_food_foam_released",
+          "brief": "Shallow puddle on plate; no consumed cartridge in later art.",
+          "status": "approved",
+          "selected": {
+            "revision": "C04 v02",
+            "status": "approved",
+            "repositoryPNG": "docs/chapter-06/artwork/review/C04_dinner_deflated_v02.png",
+            "nativeSize": [
+              314,
+              206
+            ],
+            "displayScale": 4,
+            "sourceCommit": "fa4a1971eca38891e7a656432aa522c84149ffdb",
+            "approval": "Owner confirmed these artwork groups were already approved and directed continuation on 2026-12-09. Reconciled existing selection; native PNG unchanged."
+          },
+          "reviewCandidates": {
+            "revision": "C04 v02",
+            "status": "recovered-review-candidate",
+            "repositoryPNG": "docs/chapter-06/artwork/review/C04_dinner_deflated_v02.png",
+            "nativeSize": [
+              314,
+              206
+            ],
+            "displayScale": 4,
+            "sourceCommit": "fa4a1971eca38891e7a656432aa522c84149ffdb"
+          }
+        }
+      ],
+      "reviewCandidates": {
+        "revision": "C01 v02",
+        "status": "recovered-review-candidate",
+        "repositoryPNG": "docs/chapter-06/artwork/review/C01_food_expo_v02.png",
+        "nativeSize": [
+          314,
+          206
+        ],
+        "displayScale": 4,
+        "sourceCommit": "fa4a1971eca38891e7a656432aa522c84149ffdb"
+      }
+    },
+    {
+      "id": "catering/digestive_demonstration",
+      "kind": "main",
+      "size": [
+        314,
+        206
+      ],
+      "brief": "Unplumbed cutaway porcelain toilet on waist-high platform; woman with microphone; three rows of folding chairs. Rear view initially hides cutaway.",
+      "status": "approved",
+      "selected": {
+        "revision": "C07 v01",
+        "status": "approved",
+        "libraryFileId": "libfile_05fee024eae4819193bc0f1ee06b1f53",
+        "nativeSize": [
+          314,
+          206
+        ],
+        "displayScale": 4,
+        "repositoryPNG": "docs/chapter-06/artwork/review/C07_digestive_demonstration_v01_314x206.png",
+        "preview": "docs/chapter-06/artwork/review/C07_digestive_demonstration_v01_1256x824.png",
+        "approval": "Owner approved C07–C09 review links collectively on 2026-12-08 ('looks ok, cont')."
+      },
+      "variants": [
+        {
+          "id": "demonstration",
+          "trigger": "ch6_digestive_watch",
+          "brief": "Wooden ball/bucket action, use cutaway focus; no need for persistent changed main scene.",
+          "status": "resolved-reuse",
+          "selected": null,
+          "reuse": {
+            "assets": [
+              "C07 v01",
+              "C08 v02"
+            ],
+            "nodes": [
+              "ch6_digestive_watch"
+            ],
+            "reason": "The wooden balls drop into the bucket and the demonstration concludes within the same node; existing demonstration main and cutaway Focus suffice.",
+            "scope": "Artwork planning only; no canonical state binding or new owner approval claimed."
+          }
+        }
+      ]
+    },
+    {
+      "id": "catering/public_cooking_exhibition",
+      "kind": "main",
+      "size": [
+        314,
+        206
+      ],
+      "brief": "Public demonstration theatre, hanging pudding mould, wheeled platter, mat, spectator safety line; not commercial kitchen.",
+      "status": "approved",
+      "selected": {
+        "revision": "D01 v02",
+        "status": "approved",
+        "libraryFileId": "libfile_f527d1fd87d88191bb5c0358fb91b9be",
+        "nativeSize": [
+          314,
+          206
+        ],
+        "displayScale": 4,
+        "repositoryPNG": "docs/chapter-06/artwork/review/D01_cookery_theatre_v02_314x206.png",
+        "preview": "docs/chapter-06/artwork/review/D01_cookery_theatre_v02_1256x824.png",
+        "approval": "Owner approved Batch D review candidates D01–D04 on 2026-12-08 ('good. cont')."
+      },
+      "variants": [
+        {
+          "id": "saved",
+          "trigger": "ch6_pudding_saved",
+          "brief": "Empty raised mould, intact pudding on platter.",
+          "status": "approved",
+          "selected": {
+            "revision": "D02 v01",
+            "status": "approved",
+            "libraryFileId": "libfile_48b8d2808c54819190956d42ec259226",
+            "nativeSize": [
+              314,
+              206
+            ],
+            "displayScale": 4,
+            "repositoryPNG": "docs/chapter-06/artwork/review/D02_pudding_saved_v01_314x206.png",
+            "preview": "docs/chapter-06/artwork/review/D02_pudding_saved_v01_1256x824.png",
+            "approval": "Owner approved Batch D review candidates D01–D04 on 2026-12-08 ('good. cont')."
+          }
+        },
+        {
+          "id": "spilled",
+          "trigger": "ch6_pudding_finished and not ch6_pudding_saved (nonfatal)",
+          "brief": "Empty raised mould, pudding beside platter; first row splashed if visible.",
+          "status": "approved",
+          "selected": {
+            "revision": "D03 v01",
+            "status": "approved",
+            "libraryFileId": "libfile_48b8d2808c54819190956d42ec259226",
+            "nativeSize": [
+              314,
+              206
+            ],
+            "displayScale": 4,
+            "repositoryPNG": "docs/chapter-06/artwork/review/D03_pudding_spilled_v01_314x206.png",
+            "preview": "docs/chapter-06/artwork/review/D03_pudding_spilled_v01_1256x824.png",
+            "approval": "Owner approved Batch D review candidates D01–D04 on 2026-12-08 ('good. cont')."
+          }
+        }
+      ]
+    },
+    {
+      "id": "catering/backstage_passage",
+      "kind": "main",
+      "size": [
+        314,
+        206
+      ],
+      "brief": "Passage/service door and side exit to exhibition grounds; maintain stage connection.",
+      "status": "approved",
+      "selected": {
+        "revision": "D05 v02",
+        "status": "approved",
+        "libraryFileId": "libfile_787769d0cc388191bd20dd564c9b425b",
+        "nativeSize": [
+          314,
+          206
+        ],
+        "displayScale": 4,
+        "repositoryPNG": "docs/chapter-06/artwork/review/D05_backstage_closed_v02_314x206.png",
+        "preview": "docs/chapter-06/artwork/review/D05_backstage_closed_v02_1256x824.png",
+        "approval": "Owner approved D05 v02 on 2026-12-08 ('good.')."
+      },
+      "variants": [
+        {
+          "id": "side_departure",
+          "trigger": "ch6_exit_exhibition_side",
+          "brief": "Reuse doorway with open exterior light if needed; no Chapter 7 location.",
+          "status": "resolved-reuse",
+          "selected": null,
+          "reuse": {
+            "assets": [
+              "D05 v02 open passage"
+            ],
+            "nodes": [
+              "ch6_exit_exhibition_side"
+            ],
+            "reason": "Terminal departure; existing open passage is a proposed reuse, not a new destination or gameplay change.",
+            "scope": "Artwork planning only; no canonical state binding or new owner approval claimed."
+          }
+        },
+        {
+          "id": "authorized_access",
+          "trigger": "ch6_backstage_staff_shown or ch6_backstage_examiner_shown",
+          "brief": "Open service doors after authorized access; same corridor, NPC and signs.",
+          "status": "approved",
+          "selected": {
+            "revision": "D05 v02",
+            "status": "approved",
+            "libraryFileId": "libfile_787769d0cc388191bd20dd564c9b425b",
+            "nativeSize": [
+              314,
+              206
+            ],
+            "displayScale": 4,
+            "repositoryPNG": "docs/chapter-06/artwork/review/D05_backstage_open_v02_314x206.png",
+            "preview": "docs/chapter-06/artwork/review/D05_backstage_open_v02_1256x824.png",
+            "approval": "Owner approved D05 v02 on 2026-12-08 ('good.')."
+          }
+        }
+      ]
+    },
+    {
+      "id": "catering/industrial_scullery",
+      "kind": "main",
+      "size": [
+        314,
+        206
+      ],
+      "brief": "Industrial washer with intake rollers, glass spray tunnel, maintenance landing/rail, walkway, pressure cabinet; independent toilet supply.",
+      "status": "approved",
+      "selected": {
+        "revision": "E03 v01",
+        "status": "approved",
+        "libraryFileId": "libfile_eaebdb7014588191a6e2eb70d1f09430",
+        "nativeSize": [
+          314,
+          206
+        ],
+        "displayScale": 4,
+        "repositoryPNG": "docs/chapter-06/artwork/review/E03_scullery_active_v01_314x206.png",
+        "preview": "docs/chapter-06/artwork/review/E03_scullery_active_v01_1256x824.png",
+        "approval": "Owner directed continuation at grouped review checkpoint on 2026-12-08 ('cont'); treated as approval to proceed."
+      },
+      "variants": [
+        {
+          "id": "standby",
+          "trigger": "ch6_handwasher_restored",
+          "brief": "Stopped rollers, no spray, standby sign; same machinery.",
+          "status": "approved",
+          "selected": {
+            "revision": "E03 v01",
+            "status": "approved",
+            "libraryFileId": "libfile_eaebdb7014588191a6e2eb70d1f09430",
+            "nativeSize": [
+              314,
+              206
+            ],
+            "displayScale": 4,
+            "repositoryPNG": "docs/chapter-06/artwork/review/E03_scullery_standby_v01_314x206.png",
+            "preview": "docs/chapter-06/artwork/review/E03_scullery_standby_v01_1256x824.png",
+            "approval": "Owner directed continuation at grouped review checkpoint on 2026-12-08 ('cont'); treated as approval to proceed."
+          }
+        },
+        {
+          "id": "tray_shortcut",
+          "trigger": "ch6_scullery_tray; ch6_scullery_tray_success",
+          "brief": "Oversized BANQUET SERVICE tray by landing; only local action change.",
+          "status": "approved",
+          "selected": {
+            "revision": "E05 v02",
+            "status": "approved",
+            "libraryFileId": "libfile_490148407fb4819187670c7dd45ad032",
+            "nativeSize": [
+              314,
+              206
+            ],
+            "displayScale": 4,
+            "repositoryPNG": "docs/chapter-06/artwork/review/E05_maintenance_landing_active_v02_314x206.png",
+            "preview": "docs/chapter-06/artwork/review/E05_maintenance_landing_active_v02_1256x824.png",
+            "standby": "docs/chapter-06/artwork/review/E05_maintenance_landing_standby_v02_314x206.png",
+            "standbyPreview": "docs/chapter-06/artwork/review/E05_maintenance_landing_standby_v02_1256x824.png",
+            "approval": "Owner directed continuation after E05 v02 review; treated as approval to proceed."
+          }
+        },
+        {
+          "id": "maintenance_landing",
+          "trigger": "ch6_scullery_walkway; ch6_pressure_handle_step; ch6_pressure_handle_hook",
+          "brief": "Secondary camera only if cabinet/landing not readable with main and focus.",
+          "status": "approved",
+          "selected": {
+            "revision": "E05 v02",
+            "status": "approved",
+            "libraryFileId": "libfile_490148407fb4819187670c7dd45ad032",
+            "nativeSize": [
+              314,
+              206
+            ],
+            "displayScale": 4,
+            "repositoryPNG": "docs/chapter-06/artwork/review/E05_maintenance_landing_active_v02_314x206.png",
+            "preview": "docs/chapter-06/artwork/review/E05_maintenance_landing_active_v02_1256x824.png",
+            "standby": "docs/chapter-06/artwork/review/E05_maintenance_landing_standby_v02_314x206.png",
+            "standbyPreview": "docs/chapter-06/artwork/review/E05_maintenance_landing_standby_v02_1256x824.png",
+            "approval": "Owner directed continuation after E05 v02 review; treated as approval to proceed."
+          }
+        }
+      ]
+    },
+    {
+      "id": "catering/distribution_hall",
+      "kind": "main",
+      "size": [
+        314,
+        206
+      ],
+      "brief": "Carton-folding machinery behind glass, labelling kiosk, packing counter and conveyor to loading doors.",
+      "status": "approved",
+      "selected": {
+        "revision": "G01 v01",
+        "status": "approved",
+        "libraryFileId": "libfile_dfbb963f4524819198c8a15f8bf5e621",
+        "nativeSize": [
+          314,
+          206
+        ],
+        "displayScale": 4,
+        "repositoryPNG": "docs/chapter-06/artwork/review/G01_distribution_hall_v01_314x206.png",
+        "preview": "docs/chapter-06/artwork/review/G01_distribution_hall_v01_1256x824.png",
+        "approval": "Owner accepted grouped G01/G02 review after G02 revision ('ok'); G01 unchanged."
+      },
+      "variants": [
+        {
+          "id": "label_printed",
+          "trigger": "ch6_dispatch_label_printed",
+          "brief": "Local printer/label prop, not entire hall.",
+          "status": "approved",
+          "selected": {
+            "revision": "G01 printed v01",
+            "status": "approved",
+            "libraryFileId": "libfile_f421c763938c8191a9d418bd29ceb03d",
+            "nativeSize": [
+              314,
+              206
+            ],
+            "displayScale": 4,
+            "repositoryPNG": "docs/chapter-06/artwork/review/G01_distribution_hall_printed_v01_314x206.png",
+            "preview": "docs/chapter-06/artwork/review/G01_distribution_hall_printed_v01_1256x824.png",
+            "approval": "Owner directed continuation after grouped review ('cont')."
+          }
+        },
+        {
+          "id": "packing_action",
+          "trigger": "ch6_dispatch_self_commit; ch6_dispatch_unwrapped",
+          "brief": "Moving arms/carton, no face; use local view only if justified.",
+          "status": "resolved-reuse",
+          "selected": null,
+          "reuse": {
+            "assets": [
+              "G01 v01 (base/printed as applicable)",
+              "G03 v01"
+            ],
+            "nodes": [
+              "ch6_dispatch_self_commit",
+              "ch6_dispatch_unwrapped"
+            ],
+            "reason": "Momentary carton and bread-roll actions. Existing hall and packing Focus depict machinery; no separate persistent scene or player depiction.",
+            "scope": "Artwork planning only; no canonical state binding or new owner approval claimed."
+          }
+        }
+      ]
+    },
+    {
+      "id": "catering/public_exit",
+      "kind": "main",
+      "size": [
+        314,
+        206
+      ],
+      "brief": "Glass banquet exit doors looking onto public walkway.",
+      "status": "approved",
+      "selected": {
+        "revision": "F07 v01",
+        "status": "approved",
+        "libraryFileId": "libfile_14237074e5288191a970713dede76241",
+        "nativeSize": [
+          314,
+          206
+        ],
+        "displayScale": 4,
+        "repositoryPNG": "docs/chapter-06/artwork/review/F07_public_exit_v01_314x206.png",
+        "preview": "docs/chapter-06/artwork/review/F07_public_exit_v01_1256x824.png",
+        "approval": "Owner directed continuation after F07 review ('cont'); treated as approval to proceed."
+      },
+      "variants": [
+        {
+          "id": "departure",
+          "trigger": "ch6_exit_public_walkway",
+          "brief": "Open door view optional; reuse approach otherwise.",
+          "status": "approved",
+          "selected": {
+            "revision": "F07 v01",
+            "status": "approved",
+            "libraryFileId": "libfile_14237074e5288191a970713dede76241",
+            "nativeSize": [
+              314,
+              206
+            ],
+            "displayScale": 4,
+            "repositoryPNG": "docs/chapter-06/artwork/review/F07_public_exit_v01_314x206.png",
+            "preview": "docs/chapter-06/artwork/review/F07_public_exit_v01_1256x824.png",
+            "approval": "Owner directed continuation after F07 review ('cont'); treated as approval to proceed.",
+            "reuse": "Reuse approach frame for departure, per optional variant brief."
+          }
+        }
+      ]
+    },
+    {
+      "id": "catering/dispatch_yard",
+      "kind": "main",
+      "size": [
+        314,
+        206
+      ],
+      "brief": "Small electric delivery carts beneath canopy, pedestrian gate and separate personnel gate, road beyond; no truck.",
+      "status": "approved",
+      "selected": {
+        "revision": "G04 v01",
+        "status": "approved",
+        "libraryFileId": "libfile_0e27bd1e079c8191834338279011a1d6",
+        "nativeSize": [
+          314,
+          206
+        ],
+        "displayScale": 4,
+        "repositoryPNG": "docs/chapter-06/artwork/review/G04_dispatch_yard_v01_314x206.png",
+        "preview": "docs/chapter-06/artwork/review/G04_dispatch_yard_v01_1256x824.png",
+        "approval": "Owner directed continuation ('cont') after grouped review; G05 explicitly provisional."
+      },
+      "variants": [
+        {
+          "id": "departure",
+          "trigger": "ch6_exit_dispatch_road",
+          "brief": "Reuse yard/gate; no destination beyond grounds.",
+          "status": "approved",
+          "selected": {
+            "revision": "G04 v01",
+            "status": "approved",
+            "libraryFileId": "libfile_0e27bd1e079c8191834338279011a1d6",
+            "nativeSize": [
+              314,
+              206
+            ],
+            "displayScale": 4,
+            "repositoryPNG": "docs/chapter-06/artwork/review/G04_dispatch_yard_v01_314x206.png",
+            "preview": "docs/chapter-06/artwork/review/G04_dispatch_yard_v01_1256x824.png",
+            "approval": "Owner directed continuation ('cont') after grouped review; G05 explicitly provisional.",
+            "reuse": "Reuse yard for departure."
+          }
+        }
+      ]
+    },
+    {
+      "id": "catering/service_exit",
+      "kind": "main",
+      "size": [
+        314,
+        206
+      ],
+      "brief": "Plain personnel exit door with push bar, narrow service passage.",
+      "status": "approved",
+      "selected": {
+        "revision": "G05 v02",
+        "status": "approved",
+        "nativeSize": [
+          314,
+          206
+        ],
+        "displayScale": 4,
+        "repositoryPNG": "docs/chapter-06/artwork/review/G05_service_exit_closed_v02_314x206.png",
+        "preview": "docs/chapter-06/artwork/review/G05_service_exit_closed_v02_1256x824.png",
+        "approval": "Explicit owner approval ('good') after final native and 4x review."
+      },
+      "variants": [
+        {
+          "id": "departure",
+          "trigger": "ch6_exit_staff_passage",
+          "brief": "Open door daylight; optional local edit.",
+          "status": "approved",
+          "selected": {
+            "revision": "G05 v02",
+            "status": "approved",
+            "nativeSize": [
+              314,
+              206
+            ],
+            "displayScale": 4,
+            "repositoryPNG": "docs/chapter-06/artwork/review/G05_service_exit_open_v02_314x206.png",
+            "preview": "docs/chapter-06/artwork/review/G05_service_exit_open_v02_1256x824.png",
+            "approval": "Explicit owner approval of both G05 v02 states."
+          }
+        }
+      ],
+      "reviewCandidates": {
+        "revision": "G05 v02",
+        "status": "awaiting-owner-approval",
+        "nativeSize": [
+          314,
+          206
+        ],
+        "displayScale": 4,
+        "closed": "docs/chapter-06/artwork/review/G05_service_exit_closed_v02_314x206.png",
+        "open": "docs/chapter-06/artwork/review/G05_service_exit_open_v02_314x206.png",
+        "detailPreviews": [
+          "docs/chapter-06/artwork/review/G05_service_exit_closed_v02_1256x824.png",
+          "docs/chapter-06/artwork/review/G05_service_exit_open_v02_1256x824.png"
+        ],
+        "note": "Native-first refinement of provisional G05 v01 corridor: brushed-metal planes, frame, push bar, kick plate, wall/conduit hardware, threshold and floor details. Open variant uses an actual approved G04 outdoor crop rather than inventing a new destination. States differ in 8,890 native pixels within x119–198,y50–164; exact 4x nearest-neighbor previews. Narrative's long paper-strip wording stays in text; artwork represents strip at main-scene scale. No approval inferred."
+      }
+    }
+  ],
+  "portraits": [
+    {
+      "speaker": "ch6_catering_supervisor",
+      "pose": "default",
+      "foregroundSize": [
+        564,
+        278
+      ],
+      "backgroundSize": [
+        564,
+        278
+      ],
+      "backgroundScene": "catering/cafeteria",
+      "status": "approved",
+      "selected": {
+        "revision": "A06 v02",
+        "status": "approved",
+        "nativeSize": [
+          564,
+          278
+        ],
+        "displayScale": 1,
+        "foreground": "docs/chapter-06/artwork/review/A06_catering_supervisor_v02_foreground.png",
+        "foregroundGitBlob": "d4d276cfc07ef7124da03175a0cdb19173dd5179",
+        "sourceLibraryFileId": "libfile_d24c7200db488191bfd63a52b98cf3c1",
+        "sourceSHA256": "1171df77a5aea684e37c99eabb9dd8a00dca585bb93671ab075d2fb412be60ca",
+        "note": "Original committed A06 v02 standalone supervisor foreground unchanged. Independently authored native 564×278 cafeteria counter background, no people; cream/teal curved serving counter, chrome equipment, red seating, ceiling lights. Native 1× composite copies every opaque foreground RGB pixel unchanged; foreground alpha verified 0/255, background and composite RGB opaque. Compared with approved B09, B10, C09, C10, A08 v02 portrait references. Background authored procedurally at native resolution; three rejected attendant outputs not used. Original earlier A06 source remains inaccessible for raw-byte audit. Owner continuation accepted; no canonical binding.",
+        "background": "docs/chapter-06/artwork/review/A06_catering_supervisor_v02_background.png",
+        "composite": "docs/chapter-06/artwork/review/A06_catering_supervisor_v02_composite.png",
+        "backgroundGitBlob": "f93a578ecc0e2f8c6d9537af35771737dc7111f5",
+        "compositeGitBlob": "3ab1bc05fd30ff4043238add7869664d50880c71",
+        "approval": "Owner directed continuation ('cont') on 2026-12-09 after A06 v02 was presented as the sole outstanding approval. Treated as approval to proceed."
+      },
+      "alpha": "binary foreground, opaque background; reuse state-sensitive backdrop if needed",
+      "reviewCandidates": {
+        "revision": "A06 v02",
+        "status": "approved",
+        "nativeSize": [
+          564,
+          278
+        ],
+        "displayScale": 1,
+        "foreground": "docs/chapter-06/artwork/review/A06_catering_supervisor_v02_foreground.png",
+        "foregroundGitBlob": "d4d276cfc07ef7124da03175a0cdb19173dd5179",
+        "sourceLibraryFileId": "libfile_d24c7200db488191bfd63a52b98cf3c1",
+        "sourceSHA256": "1171df77a5aea684e37c99eabb9dd8a00dca585bb93671ab075d2fb412be60ca",
+        "note": "Original committed A06 v02 standalone supervisor foreground unchanged. Independently authored native 564×278 cafeteria counter background, no people; cream/teal curved serving counter, chrome equipment, red seating, ceiling lights. Native 1× composite copies every opaque foreground RGB pixel unchanged; foreground alpha verified 0/255, background and composite RGB opaque. Compared with approved B09, B10, C09, C10, A08 v02 portrait references. Background authored procedurally at native resolution; three rejected attendant outputs not used. Original earlier A06 source remains inaccessible for raw-byte audit. Pending owner approval; no canonical binding.",
+        "background": "docs/chapter-06/artwork/review/A06_catering_supervisor_v02_background.png",
+        "composite": "docs/chapter-06/artwork/review/A06_catering_supervisor_v02_composite.png",
+        "backgroundGitBlob": "f93a578ecc0e2f8c6d9537af35771737dc7111f5",
+        "compositeGitBlob": "3ab1bc05fd30ff4043238add7869664d50880c71"
+      }
+    },
+    {
+      "speaker": "ch6_restroom_attendant",
+      "pose": "default",
+      "foregroundSize": [
+        564,
+        278
+      ],
+      "backgroundSize": [
+        564,
+        278
+      ],
+      "backgroundScene": "catering/restroom_passage",
+      "status": "approved",
+      "selected": {
+        "revision": "A08 v02",
+        "status": "approved",
+        "nativeSize": [
+          564,
+          278
+        ],
+        "displayScale": 1,
+        "foreground": "docs/chapter-06/artwork/review/A08_restroom_attendant_v02_foreground.png",
+        "background": "docs/chapter-06/artwork/review/A08_restroom_attendant_v02_background.png",
+        "composite": "docs/chapter-06/artwork/review/A08_restroom_attendant_v02_composite.png",
+        "note": "Dedicated closer torso-up framing from original high-resolution male source (600 source pixels in height instead of 881), not enlargement of v01. Binary alpha 0/255 and zero hidden RGB verified. Background identical to v01; no decorative outlines. Native 1x review only.",
+        "approval": "Owner explicitly accepted A08 v02 native 1x portrait ('good, cont')."
+      },
+      "alpha": "binary foreground, opaque background; reuse state-sensitive backdrop if needed",
+      "reviewCandidates": {
+        "revision": "A08 v02",
+        "status": "awaiting-owner-approval",
+        "nativeSize": [
+          564,
+          278
+        ],
+        "displayScale": 1,
+        "foreground": "docs/chapter-06/artwork/review/A08_restroom_attendant_v02_foreground.png",
+        "background": "docs/chapter-06/artwork/review/A08_restroom_attendant_v02_background.png",
+        "composite": "docs/chapter-06/artwork/review/A08_restroom_attendant_v02_composite.png",
+        "note": "Dedicated closer torso-up framing from original high-resolution male source (600 source pixels in height instead of 881), not enlargement of v01. Binary alpha 0/255 and zero hidden RGB verified. Background identical to v01; no decorative outlines. Native 1x review only."
+      }
+    },
+    {
+      "speaker": "ch6_diner",
+      "pose": "default",
+      "foregroundSize": [
+        564,
+        278
+      ],
+      "backgroundSize": [
+        564,
+        278
+      ],
+      "backgroundScene": "catering/refill_restaurant",
+      "status": "approved",
+      "selected": {
+        "revision": "B09 v02",
+        "status": "approved",
+        "libraryFileId": "libfile_514d02a3c2488191b0a16986d977b9c6",
+        "nativeSize": [
+          564,
+          278
+        ],
+        "displayScale": 1,
+        "foreground": "docs/chapter-06/artwork/review/B09_diner_v02_foreground.png",
+        "background": "docs/chapter-06/artwork/review/B09_diner_v02_background.png",
+        "composite": "docs/chapter-06/artwork/review/B09_diner_v02_composite.png",
+        "approval": "Explicit owner approval recorded in CH6_BATCH_A_B_CHECKPOINT_20261207.md; original PNGs recovered without alteration."
+      },
+      "alpha": "binary foreground, opaque background; reuse state-sensitive backdrop if needed"
+    },
+    {
+      "speaker": "ch6_beverage_representative",
+      "pose": "default",
+      "foregroundSize": [
+        564,
+        278
+      ],
+      "backgroundSize": [
+        564,
+        278
+      ],
+      "backgroundScene": "catering/beverage_promenade",
+      "status": "approved",
+      "selected": {
+        "revision": "B10 v02",
+        "status": "approved",
+        "libraryFileId": "libfile_14c42a663a708191b503138633c7fe49",
+        "nativeSize": [
+          564,
+          278
+        ],
+        "displayScale": 1,
+        "foreground": "docs/chapter-06/artwork/review/B10_beverage_representative_v02_foreground.png",
+        "background": "docs/chapter-06/artwork/review/B10_beverage_representative_v02_background.png",
+        "composite": "docs/chapter-06/artwork/review/B10_beverage_representative_v02_composite.png",
+        "approval": "Owner approved direct GitHub portrait review on 2026-12-08 ('good')."
+      },
+      "alpha": "binary foreground, opaque background; reuse state-sensitive backdrop if needed"
+    },
+    {
+      "speaker": "ch6_food_presenter",
+      "pose": "default",
+      "foregroundSize": [
+        564,
+        278
+      ],
+      "backgroundSize": [
+        564,
+        278
+      ],
+      "backgroundScene": "catering/food_expo",
+      "status": "approved",
+      "selected": {
+        "revision": "C09 v02",
+        "status": "approved",
+        "libraryFileId": "libfile_eb33c3c9e54c8191931f7960db484d0f",
+        "nativeSize": [
+          564,
+          278
+        ],
+        "displayScale": 1,
+        "foreground": "docs/chapter-06/artwork/review/C09_food_presenter_v02_foreground.png",
+        "background": "docs/chapter-06/artwork/review/C09_food_presenter_v02_background.png",
+        "composite": "docs/chapter-06/artwork/review/C09_food_presenter_v02_composite.png",
+        "approval": "Owner approved C07–C09 review links collectively on 2026-12-08 ('looks ok, cont')."
+      },
+      "alpha": "binary foreground, opaque background; reuse state-sensitive backdrop if needed"
+    },
+    {
+      "speaker": "ch6_digestive_demonstrator",
+      "pose": "default",
+      "foregroundSize": [
+        564,
+        278
+      ],
+      "backgroundSize": [
+        564,
+        278
+      ],
+      "backgroundScene": "catering/digestive_demonstration",
+      "status": "approved",
+      "selected": {
+        "revision": "C10 v01",
+        "status": "approved",
+        "libraryFileId": "libfile_d530d8a0dee4819180d3c16b9a1aed1d",
+        "nativeSize": [
+          564,
+          278
+        ],
+        "displayScale": 1,
+        "foreground": "docs/chapter-06/artwork/review/C10_digestive_demonstrator_v01_foreground.png",
+        "background": "docs/chapter-06/artwork/review/C10_digestive_demonstrator_v01_background.png",
+        "composite": "docs/chapter-06/artwork/review/C10_digestive_demonstrator_v01_composite.png",
+        "approval": "Owner approved direct GitHub portrait review on 2026-12-08 ('ok cont')."
+      },
+      "alpha": "binary foreground, opaque background; reuse state-sensitive backdrop if needed"
+    }
+  ],
+  "focuses": [
+    {
+      "id": "catering/restroom_passage/doorway",
+      "node": "ch6_wc_look",
+      "status": "approved",
+      "selected": {
+        "revision": "A07 v01",
+        "status": "approved",
+        "nativeSize": [
+          564,
+          278
+        ],
+        "displayScale": 1,
+        "detailReviewScale": 2,
+        "repositoryPNG": "docs/chapter-06/artwork/review/A07_restroom_doorway_v01_564x278.png",
+        "preview": "docs/chapter-06/artwork/review/A07_restroom_doorway_v01_1128x556.png",
+        "gitBlobs": [
+          "077d0763cd638203d8c19a769fc1a5e40fefea5b",
+          "63df465222947da3b30c7e88315be6410f92c898"
+        ],
+        "note": "New independent Focus A matching the approved P01 palette, dark teal door, cream tiles, brass hardware and restroom fixtures. Native refinement opens the toilet bowl while preserving dry handwasher and low pressure gauge; single still covers the narrated inspection and flush. Exact 2x nearest-neighbor preview verified. No pilot artwork changes or approval inferred.",
+        "approval": "Owner directed continuation after final native A07 review ('cont')."
+      },
+      "requestedSize": [
+        564,
+        278
+      ],
+      "existingFocusContract": [
+        564,
+        278
+      ],
+      "brief": [
+        "Beyond the attendant, you can see white tiles, an automatic handwashing station and a row of cubicles.\n\nOne of the cubicle doors is open.\n\nYou can see the toilet.\n\nIt is a remarkably attractive toilet.",
+        "The attendant notices where you're looking.\n\nHe steps inside and flushes it. Water rushes cheerfully around the bowl.",
+        {
+          "say": "Nothing wrong with that.",
+          "who": "ch6_restroom_attendant"
+        },
+        "He presses a button on the handwashing station. It emits a dry little hiss.\n\nHe comes back out, closes the door and turns the key."
+      ],
+      "variants": [
+        "working_toilet_flush_failed_handwasher"
+      ],
+      "previousDesignMasterSize": [
+        565,
+        451
+      ],
+      "reviewCandidates": {
+        "revision": "A07 v01",
+        "status": "awaiting-owner-approval",
+        "nativeSize": [
+          564,
+          278
+        ],
+        "displayScale": 1,
+        "detailReviewScale": 2,
+        "repositoryPNG": "docs/chapter-06/artwork/review/A07_restroom_doorway_v01_564x278.png",
+        "preview": "docs/chapter-06/artwork/review/A07_restroom_doorway_v01_1128x556.png",
+        "gitBlobs": [
+          "077d0763cd638203d8c19a769fc1a5e40fefea5b",
+          "63df465222947da3b30c7e88315be6410f92c898"
+        ],
+        "note": "New independent Focus A matching the approved P01 palette, dark teal door, cream tiles, brass hardware and restroom fixtures. Native refinement opens the toilet bowl while preserving dry handwasher and low pressure gauge; single still covers the narrated inspection and flush. Exact 2x nearest-neighbor preview verified. No pilot artwork changes or approval inferred."
+      }
+    },
+    {
+      "id": "catering/refill_restaurant/table_mechanism",
+      "node": "ch6_refill_table",
+      "status": "approved",
+      "selected": {
+        "revision": "B03 v01",
+        "status": "approved",
+        "repositoryPNG": "docs/chapter-06/artwork/review/B03_table_mechanism_v01_runtime_candidate_564x278.png",
+        "nativeSize": [
+          564,
+          278
+        ],
+        "displayScale": 1,
+        "sourceCommit": "fa4a1971eca38891e7a656432aa522c84149ffdb",
+        "approval": "Owner confirmed these artwork groups were already approved and directed continuation on 2026-12-09. Reconciled existing selection; native PNG unchanged.",
+        "preview": "docs/chapter-06/artwork/review/B03_table_mechanism_v01_runtime_candidate_564x278_1128x556.png"
+      },
+      "requestedSize": [
+        564,
+        278
+      ],
+      "existingFocusContract": [
+        564,
+        278
+      ],
+      "brief": "A shallow recess in the tabletop holds the man's plate. A small needle on the side of the table moves as he eats.\n\nAs the needle approaches EMPTY, the serving arm lowers another potato. The needle swings back toward FULL.\n\nBeside the recess is a button labelled CLEAR TABLE. Above the button, in small print: FOR USE AFTER DINING.\n\nThe man looks at the plate. He looks at the button.",
+      "variants": [],
+      "previousDesignMasterSize": [
+        565,
+        451
+      ],
+      "reviewCandidates": {
+        "revision": "B03 v01",
+        "status": "recovered-review-candidate",
+        "repositoryPNG": "docs/chapter-06/artwork/review/B03_table_mechanism_v01_runtime_candidate_564x278.png",
+        "nativeSize": [
+          564,
+          278
+        ],
+        "displayScale": 1,
+        "sourceCommit": "fa4a1971eca38891e7a656432aa522c84149ffdb"
+      }
+    },
+    {
+      "id": "catering/beverage_promenade/dispenser",
+      "node": "ch6_beverage_machine",
+      "status": "approved",
+      "selected": {
+        "revision": "B08 v05",
+        "status": "approved",
+        "repositoryPNG": "docs/chapter-06/artwork/review/B08_dispenser_focus_v05_runtime_candidate_564x278.png",
+        "nativeSize": [
+          564,
+          278
+        ],
+        "displayScale": 1,
+        "sourceCommit": "fa4a1971eca38891e7a656432aa522c84149ffdb",
+        "approvalScope": "Owner approved corrected source; native runtime derivative not separately selected.",
+        "approval": "Owner confirmed these artwork groups were already approved and directed continuation on 2026-12-09. Reconciled existing selection; native PNG unchanged.",
+        "preview": "docs/chapter-06/artwork/review/B08_dispenser_focus_v05_runtime_candidate_564x278_1128x556.png"
+      },
+      "requestedSize": [
+        564,
+        278
+      ],
+      "existingFocusContract": [
+        564,
+        278
+      ],
+      "brief": [
+        {
+          "if": {
+            "notFlag": "ch6_beverage_redirected"
+          },
+          "desc": "The beverage dispenser resembles an elaborate soda fountain. A dial marked SAMPLE SIZE has three positions: INDIVIDUAL, FAMILY and INSTITUTIONAL.\n\nThe representative has set it to INDIVIDUAL.\n\nBeside it, a counter records the number of samples distributed. A photograph shows a smiling man holding a jug approximately the size of a wastepaper basket.\n\nBeneath the photograph: AN ENTIRE DAY'S REFRESHMENT IN ONE CONVENIENT SERVING."
+        },
+        {
+          "if": {
+            "flag": "ch6_beverage_redirected"
+          },
+          "desc": "The dispenser is set to FAMILY. A large jug sits under the nozzle. The representative is occupied with the drink."
+        },
+        {
+          "if": {
+            "notFlag": "ch6_institutional_unavailable"
+          },
+          "desc": "A thick pipe runs from the INSTITUTIONAL setting to a separate outlet above a large open collection tank. A narrow demonstration platform stands alongside the tank. A notice on the railing reads: KEEP CLEAR OF OUTLET DURING DELIVERY."
+        },
+        {
+          "if": {
+            "flag": "ch6_institutional_attempted"
+          },
+          "desc": "The institutional outlet has been switched off. A great deal of orange liquid remains in the collection tank."
+        }
+      ],
+      "variants": [
+        "individual",
+        "family",
+        "institutional_off"
+      ],
+      "previousDesignMasterSize": [
+        565,
+        451
+      ],
+      "reviewCandidates": {
+        "revision": "B08 v05",
+        "status": "recovered-review-candidate",
+        "repositoryPNG": "docs/chapter-06/artwork/review/B08_dispenser_focus_v05_runtime_candidate_564x278.png",
+        "nativeSize": [
+          564,
+          278
+        ],
+        "displayScale": 1,
+        "sourceCommit": "fa4a1971eca38891e7a656432aa522c84149ffdb",
+        "approvalScope": "Owner approved corrected source; native runtime derivative not separately selected."
+      }
+    },
+    {
+      "id": "catering/food_expo/nutritional_analyser",
+      "node": "ch6_food_analyser",
+      "status": "approved",
+      "selected": {
+        "revision": "C05 v01",
+        "status": "approved",
+        "repositoryPNG": "docs/chapter-06/artwork/review/C05_nutritional_analyser_v01_runtime_candidate_564x278.png",
+        "nativeSize": [
+          564,
+          278
+        ],
+        "displayScale": 1,
+        "sourceCommit": "fa4a1971eca38891e7a656432aa522c84149ffdb",
+        "approval": "Owner confirmed these artwork groups were already approved and directed continuation on 2026-12-09. Reconciled existing selection; native PNG unchanged."
+      },
+      "requestedSize": [
+        564,
+        278
+      ],
+      "existingFocusContract": [
+        564,
+        278
+      ],
+      "brief": "A small glass chamber stands beneath a row of illuminated indicators.\n\nPROTEIN. FAT. CARBOHYDRATE. MINERALS.\n\nA sign invites visitors to submit an article of food for immediate analysis.\n\nBeside the chamber is a little dish containing several imitation meatballs.\n\nYou examine one.\n\nIt doesn't look entirely convincing.",
+      "variants": [],
+      "previousDesignMasterSize": [
+        565,
+        451
+      ],
+      "reviewCandidates": {
+        "revision": "C05 v01",
+        "status": "recovered-review-candidate",
+        "repositoryPNG": "docs/chapter-06/artwork/review/C05_nutritional_analyser_v01_runtime_candidate_564x278.png",
+        "nativeSize": [
+          564,
+          278
+        ],
+        "displayScale": 1,
+        "sourceCommit": "fa4a1971eca38891e7a656432aa522c84149ffdb"
+      }
+    },
+    {
+      "id": "catering/food_expo/six_second_dinner",
+      "node": "ch6_food_dinner_focus",
+      "status": "approved",
+      "selected": {
+        "revision": "C06a–d v02",
+        "status": "approved",
+        "libraryFileId": "libfile_b46a920d7f5c8191aec8dfd7a1a7edf0",
+        "archive": "CH6_C06_focus_564x278_v02_review.zip",
+        "nativeSize": [
+          564,
+          278
+        ],
+        "displayScale": 1,
+        "previousMastersPreserved": true,
+        "approval": "Owner approved all four corrected native Focus A states in chat on 2026-12-08 ('looks good').",
+        "states": [
+          "cube",
+          "expanded",
+          "slumped",
+          "deflated"
+        ],
+        "cube": "docs/chapter-06/artwork/review/C06a_dinner_cube_v02_564x278.png",
+        "expanded": "docs/chapter-06/artwork/review/C06b_dinner_expanded_v02_564x278.png",
+        "slumped": "docs/chapter-06/artwork/review/C06c_dinner_slumped_v02_564x278.png",
+        "deflated": "docs/chapter-06/artwork/review/C06d_dinner_deflated_v02_564x278.png"
+      },
+      "requestedSize": [
+        564,
+        278
+      ],
+      "existingFocusContract": [
+        564,
+        278
+      ],
+      "brief": [
+        "The cube rests on an enormous dinner plate. A nozzle above it is labelled EXPANSION MEDIUM.\n\nBeside the plate are a fork, a spoon and a small sample dish containing an ordinary edible tasting wafer.\n\nThe display plate is inside the demonstration enclosure. A printed label on its nozzle reads:\n\nEXPOSITION EXPANSION SYSTEM\nDISPLAY SIMULANT — NOT FOR CONSUMPTION\nCOMPATIBLE WITH STANDARD FOAM-RELEASE CARTRIDGE\n\nA mechanical timer has a six-second dial.",
+        {
+          "say": "The little wafer is the tasting sample. The big plate is the demonstration. Please stand behind the line when the bell rings.",
+          "who": "ch6_food_presenter"
+        },
+        "A little sign above the tasting dish reads: FINISH YOUR DINNER IN SIX SECONDS!\n\nYou wonder whether you could finish the tasting sample before the display dinner has even arrived."
+      ],
+      "variants": [
+        "cube",
+        "expanded",
+        "slumped",
+        "deflated"
+      ],
+      "previousDesignMasterSize": [
+        565,
+        451
+      ],
+      "reviewCandidates": {
+        "revision": "C06a–d v02",
+        "status": "approved",
+        "libraryFileId": "libfile_b46a920d7f5c8191aec8dfd7a1a7edf0",
+        "archive": "CH6_C06_focus_564x278_v02_review.zip",
+        "nativeSize": [
+          564,
+          278
+        ],
+        "displayScale": 1,
+        "previousMastersPreserved": true
+      }
+    },
+    {
+      "id": "catering/digestive_demonstration/cutaway_toilet",
+      "node": "ch6_digestive_toilet",
+      "status": "approved",
+      "selected": {
+        "revision": "C08 v02",
+        "status": "approved",
+        "libraryFileId": "libfile_0e1c75d16570819195b233870b22349b",
+        "nativeSize": [
+          564,
+          278
+        ],
+        "displayScale": 1,
+        "repositoryPNG": "docs/chapter-06/artwork/review/C08_cutaway_toilet_v02_564x278.png",
+        "approval": "Owner approved C07–C09 review links collectively on 2026-12-08 ('looks ok, cont')."
+      },
+      "requestedSize": [
+        564,
+        278
+      ],
+      "existingFocusContract": [
+        564,
+        278
+      ],
+      "brief": "The toilet is mounted on a waist-high demonstration platform.\n\nOne side of its porcelain bowl has been removed.\n\nYou can see precisely where everything would go.\n\nUnfortunately, so can everybody else.\n\nA small card attached to the platform reads:\n\nNOT INTENDED FOR PARTICIPATORY DEMONSTRATION.\n\nYou straighten up.\n\nThe bowl is held in place by two rather small display brackets.\n\nA second notice reads:\n\nDISPLAY FIXTURE — NOT LOAD BEARING.",
+      "variants": [],
+      "previousDesignMasterSize": [
+        565,
+        451
+      ]
+    },
+    {
+      "id": "catering/public_cooking_exhibition/pudding_mould",
+      "node": "ch6_pudding_focus",
+      "status": "approved",
+      "selected": {
+        "revision": "D04 v01",
+        "status": "approved",
+        "libraryFileId": "libfile_1ac2249813d08191b48c6da4fbe597a7",
+        "nativeSize": [
+          564,
+          278
+        ],
+        "displayScale": 1,
+        "repositoryPNG": "docs/chapter-06/artwork/review/D04_pudding_apparatus_v01_564x278.png",
+        "approval": "Owner approved Batch D review candidates D01–D04 on 2026-12-08 ('good. cont')."
+      },
+      "requestedSize": [
+        564,
+        278
+      ],
+      "existingFocusContract": [
+        564,
+        278
+      ],
+      "brief": [
+        "The mould is nearly as wide as the demonstration counter. A little brass plaque reads: CAPACITY — ONE HUNDRED PORTIONS.\n\nA mechanical arm is supposed to position the platter underneath it. The platter's wheels have caught against the edge of a floor mat.\n\nThe arm tries again. The platter barely moves.",
+        {
+          "say": "REMOVAL OF MOULD IN FIVE SECONDS.",
+          "who": "ch6_cooking_recording"
+        },
+        "The audience falls silent.\n\nYou can see exactly what is about to happen.\n\nIt seems an awful waste of pudding."
+      ],
+      "variants": [],
+      "previousDesignMasterSize": [
+        565,
+        451
+      ]
+    },
+    {
+      "id": "catering/delivery_entrance/crockery_intake",
+      "node": "ch6_delivery_intake",
+      "status": "approved",
+      "selected": {
+        "revision": "E02 v01",
+        "status": "approved",
+        "libraryFileId": "libfile_42ea8ef6d3808191b5997cfefb55e10d",
+        "nativeSize": [
+          564,
+          278
+        ],
+        "repositoryPNG": "docs/chapter-06/artwork/review/E02_crockery_intake_v01_564x278.png",
+        "approval": "Owner directed continuation at grouped review checkpoint on 2026-12-08 ('cont'); treated as approval to proceed."
+      },
+      "requestedSize": [
+        564,
+        278
+      ],
+      "existingFocusContract": [
+        564,
+        278
+      ],
+      "brief": [
+        "The intake is broad enough to accommodate several trolleys at once.\n\nA plate attached to the opening reads:\n\nAUTOMATIC CROCKERY INTAKE\n\nNO PEDESTRIAN ACCESS\n\nThe smaller door is marked SERVICE PERSONNEL. A little scanner sits beside its handle."
+      ],
+      "variants": [],
+      "previousDesignMasterSize": [
+        565,
+        451
+      ]
+    },
+    {
+      "id": "catering/industrial_scullery/washer",
+      "node": "ch6_scullery_washer",
+      "status": "approved",
+      "selected": {
+        "revision": "E04 v01",
+        "status": "approved",
+        "libraryFileId": "libfile_eaebdb7014588191a6e2eb70d1f09430",
+        "nativeSize": [
+          564,
+          278
+        ],
+        "active": "docs/chapter-06/artwork/review/E04_washer_tunnel_active_v01_564x278.png",
+        "standby": "docs/chapter-06/artwork/review/E04_washer_tunnel_standby_v01_564x278.png",
+        "approval": "Owner directed continuation at grouped review checkpoint on 2026-12-08 ('cont'); treated as approval to proceed."
+      },
+      "requestedSize": [
+        564,
+        278
+      ],
+      "existingFocusContract": [
+        564,
+        278
+      ],
+      "brief": [
+        {
+          "if": {
+            "notFlag": "ch6_handwasher_restored"
+          },
+          "desc": "Behind a broad glass inspection window, dirty dishes move through a tunnel of spray. Clean ones emerge at the far end.\n\nAn oversized tray slides onto the intake rollers. A sign on its side reads BANQUET SERVICE.\n\nThe conveyor runs past a small maintenance landing before disappearing into the washing tunnel. You can see the pressure-control cabinet on the landing.\n\nYou could take the stairs and the service walkway. Or you could let the tray carry you most of the way.\n\nA red sign over the tunnel reads: CROCKERY ONLY — NO PERSONNEL."
+        },
+        {
+          "if": {
+            "flag": "ch6_handwasher_restored"
+          },
+          "desc": "The washing tunnel is motionless. The intake rollers have stopped. A sign reads: DISHWASHER STANDBY."
+        }
+      ],
+      "variants": [
+        "active",
+        "standby"
+      ],
+      "previousDesignMasterSize": [
+        565,
+        451
+      ]
+    },
+    {
+      "id": "catering/industrial_scullery/pressure_cabinet",
+      "node": "ch6_pressure_cabinet",
+      "status": "approved",
+      "selected": {
+        "revision": "E06 v02",
+        "status": "approved",
+        "nativeSize": [
+          564,
+          278
+        ],
+        "displayScale": 1,
+        "detailReviewScale": 2,
+        "handle_missing": "docs/chapter-06/artwork/review/E06_pressure_cabinet_handle_missing_v02_564x278.png",
+        "handle_installed": "docs/chapter-06/artwork/review/E06_pressure_cabinet_handle_installed_v02_564x278.png",
+        "handwasher_priority": "docs/chapter-06/artwork/review/E06_pressure_cabinet_handwasher_priority_v02_564x278.png",
+        "detailPreviews": [
+          "docs/chapter-06/artwork/review/E06_pressure_cabinet_handle_missing_v02_1128x556.png",
+          "docs/chapter-06/artwork/review/E06_pressure_cabinet_handle_installed_v02_1128x556.png",
+          "docs/chapter-06/artwork/review/E06_pressure_cabinet_handwasher_priority_v02_1128x556.png"
+        ],
+        "note": "Generated source corrected at native size to narrative two-position selector, DISHWASHER/HANDWASHER gauges, HIGH/LOW and STANDBY/NORMAL states; one shared palette and geometry. Exact nearest-neighbor 2x inspection. No approval inferred.",
+        "approval": "Owner directed continuation after final native E06 v02 review ('cont')."
+      },
+      "requestedSize": [
+        564,
+        278
+      ],
+      "existingFocusContract": [
+        564,
+        278
+      ],
+      "brief": [
+        {
+          "if": {
+            "notFlag": "ch6_handwasher_restored"
+          },
+          "desc": "A grey metal cabinet is labelled SHARED WATER SUPPLY.\n\nTwo little gauges are labelled DISHWASHER and HANDWASHER. The dishwasher needle is almost at the top. The handwasher needle is at the bottom.\n\nA separate pipe marked TOILETS runs straight past the cabinet without connecting to it.\n\nThe selector has two positions: DISHWASHER PRIORITY and HANDWASHER PRIORITY."
+        },
+        {
+          "if": {
+            "notFlag": "ch6_pressure_handle_retrieved"
+          },
+          "desc": "Unfortunately, the detachable selector handle is missing.\n\nYou spot it on a narrow catch shelf below the railing. There is a lower maintenance step around the other side of the cabinet."
+        },
+        {
+          "if": {
+            "flag": "ch6_pressure_handle_retrieved",
+            "notFlag": "ch6_handwasher_restored"
+          },
+          "desc": "The selector handle is back in place."
+        },
+        {
+          "if": {
+            "flag": "ch6_handwasher_restored"
+          },
+          "desc": "The selector is set to HANDWASHER PRIORITY. The handwasher gauge reads NORMAL. The dishwasher gauge reads STANDBY."
+        }
+      ],
+      "variants": [
+        "handle_missing",
+        "handle_installed",
+        "handwasher_priority"
+      ],
+      "previousDesignMasterSize": [
+        565,
+        451
+      ],
+      "reviewCandidates": {
+        "revision": "E06 v02",
+        "status": "awaiting-owner-approval",
+        "nativeSize": [
+          564,
+          278
+        ],
+        "displayScale": 1,
+        "detailReviewScale": 2,
+        "handle_missing": "docs/chapter-06/artwork/review/E06_pressure_cabinet_handle_missing_v02_564x278.png",
+        "handle_installed": "docs/chapter-06/artwork/review/E06_pressure_cabinet_handle_installed_v02_564x278.png",
+        "handwasher_priority": "docs/chapter-06/artwork/review/E06_pressure_cabinet_handwasher_priority_v02_564x278.png",
+        "detailPreviews": [
+          "docs/chapter-06/artwork/review/E06_pressure_cabinet_handle_missing_v02_1128x556.png",
+          "docs/chapter-06/artwork/review/E06_pressure_cabinet_handle_installed_v02_1128x556.png",
+          "docs/chapter-06/artwork/review/E06_pressure_cabinet_handwasher_priority_v02_1128x556.png"
+        ],
+        "note": "Generated source corrected at native size to narrative two-position selector, DISHWASHER/HANDWASHER gauges, HIGH/LOW and STANDBY/NORMAL states; one shared palette and geometry. Exact nearest-neighbor 2x inspection. No approval inferred."
+      }
+    },
+    {
+      "id": "catering/banquet_hall/reception_machine",
+      "node": "ch6_banquet_reception",
+      "status": "approved",
+      "selected": {
+        "revision": "F03 v01",
+        "status": "approved",
+        "libraryFileId": "libfile_ce096558895c8191aea3bbd82e74b0a5",
+        "nativeSize": [
+          564,
+          278
+        ],
+        "unregistered": "docs/chapter-06/artwork/review/F03_reception_unregistered_v01_564x278.png",
+        "registered_1": "docs/chapter-06/artwork/review/F03_reception_registered_1_v01_564x278.png",
+        "registered_2": "docs/chapter-06/artwork/review/F03_reception_registered_2_v01_564x278.png",
+        "registered_4": "docs/chapter-06/artwork/review/F03_reception_registered_4_v01_564x278.png",
+        "approval": "Owner approved grouped F03–F06 v01 review ('good')."
+      },
+      "requestedSize": [
+        564,
+        278
+      ],
+      "existingFocusContract": [
+        564,
+        278
+      ],
+      "brief": [
+        {
+          "if": {
+            "notFlag": "ch6_banquet_registered"
+          },
+          "desc": "A little screen displays a diagram of the dining hall.\n\nA light flashes above a single empty chair.\n\nNUMBER IN PARTY?\n\nThere are buttons marked ONE, TWO and FOUR.\n\nBeside them is a slot marked GROUP PHOTOGRAPHS AND OFFICIAL IDENTIFICATION. A small glass scanner stands next to it.\n\nYou look for a button marked NONE.\n\nThere isn't one."
+        },
+        {
+          "if": {
+            "flag": "ch6_banquet_registered"
+          },
+          "desc": "The screen displays the places it has allocated. The registration controls are dark. The machine appears quite certain that the party has arrived."
+        }
+      ],
+      "variants": [
+        "unregistered",
+        "registered_1_2_4_local_indicator"
+      ],
+      "previousDesignMasterSize": [
+        565,
+        451
+      ]
+    },
+    {
+      "id": "catering/distribution_hall/delivery_machine",
+      "node": "ch6_dispatch_machine",
+      "status": "approved",
+      "selected": {
+        "revision": "G02 v02",
+        "status": "approved",
+        "libraryFileId": "libfile_aed03e1d32408191911102463f0897d4",
+        "nativeSize": [
+          564,
+          278
+        ],
+        "jammed": "docs/chapter-06/artwork/review/G02_delivery_terminal_jammed_v02_564x278.png",
+        "printed": "docs/chapter-06/artwork/review/G02_delivery_terminal_printed_v02_564x278.png",
+        "approval": "Owner accepted G02 v02 ('ok')."
+      },
+      "requestedSize": [
+        564,
+        278
+      ],
+      "existingFocusContract": [
+        564,
+        278
+      ],
+      "brief": [
+        {
+          "if": {
+            "notFlag": "ch6_dispatch_label_printed"
+          },
+          "desc": "A small screen reads ENTER DELIVERY DESTINATION.\n\nBeside it is a keyboard. The label printer has a piece of paper caught in its narrow output slot."
+        },
+        {
+          "if": {
+            "flag": "ch6_dispatch_label_printed"
+          },
+          "desc": "The printer is working. The little screen still displays your requested destination."
+        }
+      ],
+      "variants": [
+        "jammed",
+        "printed"
+      ],
+      "previousDesignMasterSize": [
+        565,
+        451
+      ]
+    },
+    {
+      "id": "catering/distribution_hall/packing_counter",
+      "node": "ch6_dispatch_packaging",
+      "status": "approved",
+      "selected": {
+        "revision": "G03 v01",
+        "status": "approved",
+        "libraryFileId": "libfile_f421c763938c8191a9d418bd29ceb03d",
+        "nativeSize": [
+          564,
+          278
+        ],
+        "repositoryPNG": "docs/chapter-06/artwork/review/G03_packing_counter_v01_564x278.png",
+        "approval": "Owner directed continuation after grouped review ('cont')."
+      },
+      "requestedSize": [
+        564,
+        278
+      ],
+      "existingFocusContract": [
+        564,
+        278
+      ],
+      "brief": [
+        "A little demonstration counter stands alongside the packing line.\n\nA freshly prepared bread roll travels beneath a pair of paper-folding arms. The arms wrap it in a large sheet of paper, then place it in a small carton.\n\nA notice reads: EVERY MEAL INDIVIDUALLY WRAPPED FOR YOUR CONVENIENCE.\n\nYou watch another roll approach. You wonder if you could retrieve it without acquiring the packaging."
+      ],
+      "variants": [],
+      "previousDesignMasterSize": [
+        565,
+        451
+      ]
+    }
+  ],
+  "fatalities": [
+    {
+      "id": "catering/bottomless_refills",
+      "node": "ch6_beverage_institutional_fatal",
+      "scene": "catering/beverage_promenade",
+      "size": [
+        314,
+        206
+      ],
+      "popupTitle": "BOTTOMLESS REFILLS",
+      "brief": "Fatal failure of hidden d6 institutional sample check. Art demand only: overflowing orange collection tank, crushed paper cup on wet demonstration platform, warning light; no player face, body or gore. No selected artwork.",
+      "exactText": [
+        "You hold out the cup.\n\nThe first burst flattens it. The second sweeps you off the platform and into the collection tank.",
+        {
+          "say": "Oh! Stop the—",
+          "who": "ch6_beverage_representative"
+        },
+        "Orange liquid fills the tank faster than he can reach the controls.\n\nThe sample counter clicks over by one."
+      ],
+      "status": "approved",
+      "selected": {
+        "revision": "H01 v02",
+        "status": "approved",
+        "nativeSize": [
+          314,
+          206
+        ],
+        "displayScale": 2,
+        "repositoryPNG": "docs/chapter-06/artwork/review/H01_bottomless_refills_v02_314x206.png",
+        "preview": "docs/chapter-06/artwork/review/H01_bottomless_refills_v02_628x412.png",
+        "approval": "Explicit owner approval of full latest fatality re-review batch (2026-12-09)."
+      },
+      "displayScale": 2
+    },
+    {
+      "id": "catering/serves_one",
+      "node": "ch6_food_dinner_fatal",
+      "scene": "catering/food_expo",
+      "size": [
+        314,
+        206
+      ],
+      "popupTitle": "SERVES ONE",
+      "brief": "Hidden d6 failure. Aftermath art: huge mound of pale synthetic dinner overflowing the same enormous plate in display enclosure, timer at zero, one abandoned shoe; no face, body, gore or UI. Art demand only.",
+      "exactText": [
+        "The timer reaches zero.\n\nThe display cube expands beyond the rim of the plate. You step backwards, but the swelling mass presses against you and the enclosure's side panel.\n\nThe demonstrator reaches for the stop button.",
+        {
+          "say": "That's considerably more than one portion.",
+          "who": "ch6_food_presenter"
+        },
+        "The mound fills the enclosure.\n\nA bell rings.",
+        {
+          "say": "DINNER IS SERVED.",
+          "who": "ch6_dinner_recording"
+        }
+      ],
+      "status": "approved",
+      "selected": {
+        "revision": "H02 v03",
+        "status": "approved",
+        "nativeSize": [
+          314,
+          206
+        ],
+        "displayScale": 2,
+        "repositoryPNG": "docs/chapter-06/artwork/review/H02_serves_one_v03_314x206.png",
+        "preview": "docs/chapter-06/artwork/review/H02_serves_one_v03_628x412.png",
+        "approval": "Explicit owner approval following native plaque lettering correction."
+      },
+      "displayScale": 2
+    },
+    {
+      "id": "catering/just_desserts",
+      "node": "ch6_pudding_fatal",
+      "scene": "catering/public_cooking_exhibition",
+      "size": [
+        314,
+        206
+      ],
+      "popupTitle": "JUST DESSERTS",
+      "brief": "Fatal failed rescue check. Art demand: enormous intact/slumped pudding on stage beside displaced serving platter; one shoe at edge, audience chairs from rear, no protagonist face/body/gore, no text. No selected artwork.",
+      "exactText": [
+        "You pull the platter. One wheel catches on the mat.\n\nThe mould releases before you can step away.\n\nThe audience gasps.\n\nFor a moment the pudding retains the exact shape of the mould.\n\nThen it settles.",
+        {
+          "say": "PERFECT RESULTS EVERY TIME.",
+          "who": "ch6_cooking_recording"
+        },
+        "Nobody applauds."
+      ],
+      "status": "approved",
+      "selected": {
+        "revision": "H03 v03",
+        "status": "approved",
+        "nativeSize": [
+          314,
+          206
+        ],
+        "displayScale": 2,
+        "repositoryPNG": "docs/chapter-06/artwork/review/H03_just_desserts_v03_314x206.png",
+        "preview": "docs/chapter-06/artwork/review/H03_just_desserts_v03_628x412.png",
+        "approval": "Explicit owner approval of full latest fatality re-review batch (2026-12-09)."
+      },
+      "displayScale": 2
+    },
+    {
+      "id": "catering/seat_of_learning",
+      "node": "ch6_digestive_toilet_fatal",
+      "scene": "catering/digestive_demonstration",
+      "size": [
+        314,
+        206
+      ],
+      "popupTitle": "SEAT OF LEARNING",
+      "brief": "Certain death on sitting, before any relief. Art demand: collapsed cutaway toilet and cistern at foot of original platform, loose brackets and tipped demonstration bucket with wooden balls, one abandoned shoe, stunned audience seen from behind; no face, body, gore, exposed anatomy, text or UI. No selected artwork.",
+      "exactText": [
+        "You lower yourself onto the seat.\n\nOne of the little brackets gives way.\n\nThe toilet leans forward.\n\nYou grab the cistern.\n\nThe other bracket gives way.\n\nYou fall from the platform.\n\nThe toilet follows you.\n\nA wooden ball rattles into the bucket.\n\nNobody applauds."
+      ],
+      "status": "approved",
+      "selected": {
+        "revision": "H04 v05",
+        "status": "approved",
+        "nativeSize": [
+          314,
+          206
+        ],
+        "displayScale": 2,
+        "repositoryPNG": "docs/chapter-06/artwork/review/H04_seat_of_learning_v05_314x206.png",
+        "preview": "docs/chapter-06/artwork/review/H04_seat_of_learning_v05_628x412.png",
+        "approval": "Explicit owner approval of full latest fatality re-review batch (2026-12-09)."
+      },
+      "displayScale": 2
+    },
+    {
+      "id": "catering/not_dishwasher_safe",
+      "node": "ch6_scullery_tray_fatal",
+      "scene": "catering/industrial_scullery",
+      "size": [
+        314,
+        206
+      ],
+      "popupTitle": "NOT DISHWASHER SAFE",
+      "brief": "Fatal hidden d6 failure. Aftermath: immaculate oversized tray exiting washer, steam on glass, one sodden shoe on clean-side rollers. No face/body/gore; art demand only.",
+      "exactText": [
+        "You step onto the tray.\n\nIt advances. A small sign above the rollers lights up.",
+        {
+          "say": "OVERSIZE ITEM DETECTED.",
+          "who": "ch6_scullery_recording"
+        },
+        "You reach the maintenance landing just as the rollers accelerate.\n\nThe landing slips past.\n\nYou reach for the railing. The tray carries you through the rubber flaps.",
+        {
+          "say": "HEAVILY SOILED LOAD. INTENSIVE CYCLE SELECTED.",
+          "who": "ch6_scullery_recording"
+        },
+        "The window fills with steam.\n\nAt the other end, an empty tray emerges, gleaming."
+      ],
+      "status": "approved",
+      "selected": {
+        "revision": "H05 v02",
+        "status": "approved",
+        "nativeSize": [
+          314,
+          206
+        ],
+        "displayScale": 2,
+        "repositoryPNG": "docs/chapter-06/artwork/review/H05_not_dishwasher_safe_v02_314x206.png",
+        "preview": "docs/chapter-06/artwork/review/H05_not_dishwasher_safe_v02_628x412.png",
+        "approval": "Explicit owner approval of full latest fatality re-review batch (2026-12-09)."
+      },
+      "displayScale": 2
+    },
+    {
+      "id": "catering/table_for_one",
+      "node": "ch6_banquet_cross_fatal",
+      "scene": "catering/banquet_hall",
+      "size": [
+        314,
+        206
+      ],
+      "popupTitle": "TABLE FOR ONE",
+      "brief": "Fatal hidden d6 failure; heavy warming hood traps/crushes player before relief. Aftermath: locked oversized silver warming hood on banquet table, displaced plate, one abandoned shoe, surrounding empty seats. No player face/body/gore; art demand only.",
+      "exactText": [
+        "You step onto the table.\n\nA plate slides beneath your shoe. You sit down with considerably more force than you intended.",
+        {
+          "say": "ONE PLACE OCCUPIED.",
+          "who": "ch6_banquet_recording"
+        },
+        "The warming hood descends. You try to scramble out from beneath its rim, but the heavy cover settles onto the table before you can move clear.\n\nThe carriage locks it into position.",
+        {
+          "say": "PLEASE KEEP COVERED UNTIL SERVICE.",
+          "who": "ch6_banquet_recording"
+        },
+        "A little arm adjusts the fork beside the hood by approximately half an inch."
+      ],
+      "status": "approved",
+      "selected": {
+        "revision": "H06 v02",
+        "status": "approved",
+        "nativeSize": [
+          314,
+          206
+        ],
+        "displayScale": 2,
+        "repositoryPNG": "docs/chapter-06/artwork/review/H06_table_for_one_v02_314x206.png",
+        "preview": "docs/chapter-06/artwork/review/H06_table_for_one_v02_628x412.png",
+        "approval": "Explicit owner approval of full latest fatality re-review batch (2026-12-09)."
+      },
+      "displayScale": 2
+    },
+    {
+      "id": "catering/may_contain_traces_of_visitor",
+      "node": "ch6_dispatch_self_fatal",
+      "scene": "catering/distribution_hall",
+      "size": [
+        314,
+        206
+      ],
+      "popupTitle": "MAY CONTAIN TRACES OF VISITOR",
+      "brief": "Fatal failure after explicit no-personnel warning, optional retreat. Fictional automatic packing/compaction chamber. Aftermath: sealed carton on conveyor with label, packing arms and empty intake platform; no face/body/gore or UI. Art demand only.",
+      "exactText": [
+        "You tug at the label. It refuses to come away.\n\nThe carton folds up around you. You hear the tape dispenser buzz.",
+        {
+          "say": "ARTICLE SECURED.",
+          "who": "ch6_dispatch_recording"
+        },
+        "The conveyor moves forward into the compaction and sealing chamber.\n\nA moment later, a neatly sealed dinner carton emerges.",
+        {
+          "say": "DELIVERY SUCCESSFUL.",
+          "who": "ch6_dispatch_recording"
+        },
+        "The address label is perfectly straight."
+      ],
+      "status": "approved",
+      "selected": {
+        "revision": "H07 v02",
+        "status": "approved",
+        "nativeSize": [
+          314,
+          206
+        ],
+        "displayScale": 2,
+        "repositoryPNG": "docs/chapter-06/artwork/review/H07_may_contain_traces_of_visitor_v02_314x206.png",
+        "preview": "docs/chapter-06/artwork/review/H07_may_contain_traces_of_visitor_v02_628x412.png",
+        "approval": "Explicit owner approval of full latest fatality re-review batch (2026-12-09)."
+      },
+      "displayScale": 2
+    }
+  ],
+  "inventory": {
+    "newPermanentItems": 0,
+    "newSlotAssets": 0,
+    "newInspectorAssets": 0,
+    "priorItems": "Reuse canonical held assets; transient sample cup, bread roll, tray, label, handle, sleeve wrapping are local scene/Focus props only. Foam cartridge consumption is narrative-only; do not create new item."
+  },
+  "clothingStates": [
+    {
+      "flag": "ch6_food_stained",
+      "prop": "soup",
+      "policy": "Text for remote callbacks; optional cropped local action/overlay only; no face and no Cartesian background combinations."
+    },
+    {
+      "flag": "ch6_beverage_soaked",
+      "prop": "orange liquid",
+      "policy": "Text for remote callbacks; optional cropped local action/overlay only; no face and no Cartesian background combinations."
+    },
+    {
+      "flag": "ch6_food_simulant_stained",
+      "prop": "synthetic dinner",
+      "policy": "Text for remote callbacks; optional cropped local action/overlay only; no face and no Cartesian background combinations."
+    },
+    {
+      "flag": "ch6_dispatch_sleeve_wrapped",
+      "prop": "packing paper",
+      "policy": "Text for remote callbacks; optional cropped local action/overlay only; no face and no Cartesian background combinations."
+    }
+  ],
+  "pilot": {
+    "id": "P01",
+    "status": "approved-native-and-4x-review-complete",
+    "frames": [
+      "P01-A restroom initial queue/open door",
+      "P01-B same camera closed folding sign, attendant, queue gone",
+      "P01-C same camera auxiliary dishwashing, open doorway, dirty/clean trolleys"
+    ],
+    "requirements": "Generate A first, edit same image for B/C; lock structural pixels outside deliberate change masks; compare native 314x206 and nearest-neighbor 1256x824 with actual approved references. No programmatic drawn production art. Candidates remain unselected until owner approval.",
+    "reviewCheckpoint": "All P01 states selected: A v03, B v03, C v06. Native 314x206, exact 1256x824 verified pixel-for-pixel for all three; colors 84/85/117 combined. All approved bytes preserved in Library bundle. Actual PNG GitHub transfer outstanding: container git cannot resolve github.com; connector cannot directly ingest local binary files. No canonical bindings or narrative changes. Next batch A: cafeteria exterior, entrance, automatic tray service and pursuing lunch trolley. Use fresh chat due to accumulated image generations; exact context percentage unavailable. Prioritize Chapter 5 detail density, independent NPC ramps, crisp native bitmap signage, reusable scene backgrounds, and genuine 1x/4x checks. Do not repeat the pilot.",
+    "approvedBundle": {
+      "filename": "CH6_P01_approved.zip",
+      "libraryFileId": "libfile_e0fb6120957c81919baa20c5433b9331",
+      "contents": "Three approved native PNGs, exact 4x previews and SHA-256 receipt."
+    },
+    "recoveryCheckpoint": "All three exact native originals recovered at 5d52fca8b9ecf452e820806581ab98cabd697d3f. New 1256×824 previews derived pixel-exactly from originals; original historical preview bytes not required for runtime. No canonical bindings."
+  },
+  "references": [
+    {
+      "key": "scenes:biology_park/conveniences_bureau",
+      "file": "assets/selected/art/scenes/biology_park/conveniences_bureau.png",
+      "sha256": "90e2e936ca828ff429da78d86c5e694b083d7ea5909d56ab26a107ef0a1c9676",
+      "size": [
+        314,
+        206
+      ],
+      "alpha": "opaque",
+      "source": {
+        "repo": "InterstellarHarvest/out-of-order",
+        "ref": "main",
+        "commit": "1e6d5d207ce74c43c2e8e8fb4bf24dd0d12fb78d",
+        "path": "art/scenes/biology_park/conveniences_bureau.png"
+      }
+    },
+    {
+      "key": "scenes:biology_park/control_tower",
+      "file": "assets/selected/art/scenes/biology_park/control_tower.png",
+      "sha256": "fde023d3741641aa0f376ad1ac65508de3aeef84a05a8be0defecb3f4603daca",
+      "size": [
+        314,
+        206
+      ],
+      "alpha": "opaque",
+      "source": {
+        "repo": "InterstellarHarvest/out-of-order",
+        "ref": "main",
+        "commit": "1e6d5d207ce74c43c2e8e8fb4bf24dd0d12fb78d",
+        "path": "art/scenes/biology_park/control_tower.png"
+      }
+    },
+    {
+      "key": "scenes:security_park/boathouse_restroom",
+      "file": "assets/selected/art/scenes/security_park/boathouse_restroom.png",
+      "sha256": "eea023b05a612a5ae6aac468fcc62f255190b70efe4831e1cfa55655d1af4f6e",
+      "size": [
+        314,
+        206
+      ],
+      "alpha": "opaque",
+      "source": {
+        "repo": "InterstellarHarvest/out-of-order",
+        "ref": "main",
+        "commit": "1e6d5d207ce74c43c2e8e8fb4bf24dd0d12fb78d",
+        "path": "art/scenes/security_park/boathouse_restroom.png"
+      }
+    },
+    {
+      "key": "scenes:security_park/service_depot",
+      "file": "assets/selected/art/scenes/security_park/service_depot.png",
+      "sha256": "9f4ea39de2d89fb71463fc8201bea9d0f69f4eb4cf34a7995c60bfdc937e5d37",
+      "size": [
+        314,
+        206
+      ],
+      "alpha": "opaque",
+      "source": {
+        "repo": "InterstellarHarvest/out-of-order",
+        "ref": "main",
+        "commit": "1e6d5d207ce74c43c2e8e8fb4bf24dd0d12fb78d",
+        "path": "art/scenes/security_park/service_depot.png"
+      }
+    },
+    {
+      "key": "scenes:grand_bellevue/public_corridor#states:redesign_20261201_base",
+      "file": "assets/selected/art/scenes/grand_bellevue/states/public_corridor_redesign_20261201_base.png",
+      "sha256": "b1b0d299fb1e82de6ba007e1747e07fac798b3058a665f0836dbcfe3a04a2ca9",
+      "size": [
+        314,
+        206
+      ],
+      "alpha": "opaque",
+      "source": {
+        "repo": "InterstellarHarvest/out-of-order",
+        "ref": "main",
+        "commit": "1e6d5d207ce74c43c2e8e8fb4bf24dd0d12fb78d",
+        "path": "art/scenes/grand_bellevue/states/public_corridor_redesign_20261201_base.png"
+      }
+    },
+    {
+      "key": "deathScreens:security_park/dont_whiz",
+      "file": "assets/selected/art/deaths/dont_whiz.png",
+      "sha256": "524c82ebe97e9400481c1243fd710aa9d2d05242ba14220953d97f15da10f60e",
+      "size": [
+        314,
+        206
+      ],
+      "alpha": "opaque",
+      "source": {
+        "repo": "InterstellarHarvest/out-of-order",
+        "ref": "main",
+        "commit": "1e6d5d207ce74c43c2e8e8fb4bf24dd0d12fb78d",
+        "path": "art/deaths/dont_whiz.png"
+      }
+    }
+  ],
+  "nodes": [
+    {
+      "id": "ch6_arrival",
+      "scene": "catering/exterior",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "arrival"
+    },
+    {
+      "id": "ch6_exterior",
+      "scene": "catering/exterior",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "arrival"
+    },
+    {
+      "id": "ch6_tray",
+      "scene": "catering/entrance",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "tray"
+    },
+    {
+      "id": "ch6_tray_choice",
+      "scene": "catering/entrance",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "tray"
+    },
+    {
+      "id": "ch6_tray_accepted",
+      "scene": "catering/cafeteria",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "tray"
+    },
+    {
+      "id": "ch6_tray_follow",
+      "scene": "catering/cafeteria",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "tray"
+    },
+    {
+      "id": "ch6_tray_returned",
+      "scene": "catering/entrance",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "tray"
+    },
+    {
+      "id": "ch6_supervisor",
+      "scene": "catering/cafeteria",
+      "mode": "dialogue",
+      "portrait": {
+        "speaker": "ch6_catering_supervisor",
+        "pose": "default"
+      },
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "supervisor"
+    },
+    {
+      "id": "ch6_supervisor_accepted",
+      "scene": "catering/cafeteria",
+      "mode": "dialogue",
+      "portrait": {
+        "speaker": "ch6_catering_supervisor",
+        "pose": "default"
+      },
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "supervisor"
+    },
+    {
+      "id": "ch6_supervisor_returned",
+      "scene": "catering/cafeteria",
+      "mode": "dialogue",
+      "portrait": {
+        "speaker": "ch6_catering_supervisor",
+        "pose": "default"
+      },
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "supervisor"
+    },
+    {
+      "id": "ch6_supervisor_decline",
+      "scene": "catering/cafeteria",
+      "mode": "dialogue",
+      "portrait": {
+        "speaker": "ch6_catering_supervisor",
+        "pose": "default"
+      },
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "supervisor"
+    },
+    {
+      "id": "ch6_supervisor_soup",
+      "scene": "catering/cafeteria",
+      "mode": "dialogue",
+      "portrait": {
+        "speaker": "ch6_catering_supervisor",
+        "pose": "default"
+      },
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "supervisor"
+    },
+    {
+      "id": "ch6_supervisor_handback",
+      "scene": "catering/cafeteria",
+      "mode": "dialogue",
+      "portrait": {
+        "speaker": "ch6_catering_supervisor",
+        "pose": "default"
+      },
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "supervisor"
+    },
+    {
+      "id": "ch6_supervisor_directions",
+      "scene": "catering/cafeteria",
+      "mode": "dialogue",
+      "portrait": {
+        "speaker": "ch6_catering_supervisor",
+        "pose": "default"
+      },
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "supervisor"
+    },
+    {
+      "id": "ch6_supervisor_final",
+      "scene": "catering/cafeteria",
+      "mode": "dialogue",
+      "portrait": {
+        "speaker": "ch6_catering_supervisor",
+        "pose": "default"
+      },
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "supervisor"
+    },
+    {
+      "id": "ch6_wc_passage",
+      "scene": "catering/restroom_passage",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "restroom"
+    },
+    {
+      "id": "ch6_wc_boundary",
+      "scene": "catering/restroom_passage",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "restroom"
+    },
+    {
+      "id": "ch6_delivery_boundary",
+      "scene": "catering/delivery_entrance",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "delivery"
+    },
+    {
+      "id": "ch6_beverage_boundary",
+      "scene": "catering/beverage_promenade",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "beverage"
+    },
+    {
+      "id": "ch6_wc_explain",
+      "scene": "catering/restroom_passage",
+      "mode": "dialogue",
+      "portrait": {
+        "speaker": "ch6_restroom_attendant",
+        "pose": "default"
+      },
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "restroom"
+    },
+    {
+      "id": "ch6_wc_when",
+      "scene": "catering/restroom_passage",
+      "mode": "dialogue",
+      "portrait": {
+        "speaker": "ch6_restroom_attendant",
+        "pose": "default"
+      },
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "restroom"
+    },
+    {
+      "id": "ch6_wc_compromise",
+      "scene": "catering/restroom_passage",
+      "mode": "dialogue",
+      "portrait": {
+        "speaker": "ch6_restroom_attendant",
+        "pose": "default"
+      },
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "restroom"
+    },
+    {
+      "id": "ch6_wc_yes",
+      "scene": "catering/restroom_passage",
+      "mode": "dialogue",
+      "portrait": {
+        "speaker": "ch6_restroom_attendant",
+        "pose": "default"
+      },
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "restroom"
+    },
+    {
+      "id": "ch6_wc_look",
+      "scene": "catering/restroom_passage",
+      "mode": "focus",
+      "portrait": null,
+      "focus": "catering/restroom_passage/doorway",
+      "fatal": null,
+      "terminal": false,
+      "incident": "restroom"
+    },
+    {
+      "id": "ch6_wc_other",
+      "scene": "catering/restroom_passage",
+      "mode": "dialogue",
+      "portrait": {
+        "speaker": "ch6_restroom_attendant",
+        "pose": "default"
+      },
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "restroom"
+    },
+    {
+      "id": "ch6_wc_follow_waiter",
+      "scene": "catering/restroom_passage",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "dish_return_lead"
+    },
+    {
+      "id": "ch6_wc_divert",
+      "scene": "catering/dish_return",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "dish_return_lead"
+    },
+    {
+      "id": "ch6_wc_return_tray",
+      "scene": "catering/dish_return",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "dish_return_lead"
+    },
+    {
+      "id": "ch6_wc_to_exhibit",
+      "scene": "catering/cafeteria",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "next_routes"
+    },
+    {
+      "id": "ch6_wc_departure",
+      "scene": "catering/cafeteria",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "next_routes"
+    },
+    {
+      "id": "ch6_wc_revisit",
+      "scene": "catering/restroom_passage",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "restroom"
+    },
+    {
+      "id": "ch6_refill_boundary",
+      "scene": "catering/refill_restaurant",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "refill_restaurant"
+    },
+    {
+      "id": "ch6_dish_return_boundary",
+      "scene": "catering/dish_return",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "scullery"
+    },
+    {
+      "id": "ch6_wc_rule",
+      "scene": "catering/restroom_passage",
+      "mode": "dialogue",
+      "portrait": {
+        "speaker": "ch6_restroom_attendant",
+        "pose": "default"
+      },
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "restroom"
+    },
+    {
+      "id": "ch6_wc_wash_elsewhere",
+      "scene": "catering/restroom_passage",
+      "mode": "dialogue",
+      "portrait": {
+        "speaker": "ch6_restroom_attendant",
+        "pose": "default"
+      },
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "restroom"
+    },
+    {
+      "id": "ch6_wc_wash_first",
+      "scene": "catering/restroom_passage",
+      "mode": "dialogue",
+      "portrait": {
+        "speaker": "ch6_restroom_attendant",
+        "pose": "default"
+      },
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "restroom"
+    },
+    {
+      "id": "ch6_wc_promise",
+      "scene": "catering/restroom_passage",
+      "mode": "dialogue",
+      "portrait": {
+        "speaker": "ch6_restroom_attendant",
+        "pose": "default"
+      },
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "restroom"
+    },
+    {
+      "id": "ch6_refill_diner",
+      "scene": "catering/refill_restaurant",
+      "mode": "dialogue",
+      "portrait": {
+        "speaker": "ch6_diner",
+        "pose": "default"
+      },
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "refill_restaurant"
+    },
+    {
+      "id": "ch6_refill_breakfast",
+      "scene": "catering/refill_restaurant",
+      "mode": "dialogue",
+      "portrait": {
+        "speaker": "ch6_diner",
+        "pose": "default"
+      },
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "refill_restaurant"
+    },
+    {
+      "id": "ch6_refill_mother",
+      "scene": "catering/refill_restaurant",
+      "mode": "dialogue",
+      "portrait": {
+        "speaker": "ch6_diner",
+        "pose": "default"
+      },
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "refill_restaurant"
+    },
+    {
+      "id": "ch6_refill_permission",
+      "scene": "catering/refill_restaurant",
+      "mode": "dialogue",
+      "portrait": {
+        "speaker": "ch6_diner",
+        "pose": "default"
+      },
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "refill_restaurant"
+    },
+    {
+      "id": "ch6_refill_bathroom",
+      "scene": "catering/refill_restaurant",
+      "mode": "dialogue",
+      "portrait": {
+        "speaker": "ch6_diner",
+        "pose": "default"
+      },
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "refill_restaurant"
+    },
+    {
+      "id": "ch6_refill_table",
+      "scene": "catering/refill_restaurant",
+      "mode": "focus",
+      "portrait": null,
+      "focus": "catering/refill_restaurant/table_mechanism",
+      "fatal": null,
+      "terminal": false,
+      "incident": "refill_restaurant"
+    },
+    {
+      "id": "ch6_refill_lift",
+      "scene": "catering/refill_restaurant",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "refill_restaurant"
+    },
+    {
+      "id": "ch6_refill_clear",
+      "scene": "catering/refill_restaurant",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "refill_restaurant"
+    },
+    {
+      "id": "ch6_refill_stapler",
+      "scene": "catering/refill_restaurant",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "refill_restaurant"
+    },
+    {
+      "id": "ch6_refill_solved",
+      "scene": "catering/refill_restaurant",
+      "mode": "dialogue",
+      "portrait": {
+        "speaker": "ch6_diner",
+        "pose": "default"
+      },
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "refill_restaurant"
+    },
+    {
+      "id": "ch6_refill_passage",
+      "scene": "catering/refill_restaurant",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "refill_restaurant"
+    },
+    {
+      "id": "ch6_banquet_boundary",
+      "scene": "catering/banquet_hall",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "banquet"
+    },
+    {
+      "id": "ch6_beverage_rep",
+      "scene": "catering/beverage_promenade",
+      "mode": "dialogue",
+      "portrait": {
+        "speaker": "ch6_beverage_representative",
+        "pose": "default"
+      },
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "beverage"
+    },
+    {
+      "id": "ch6_beverage_refuse",
+      "scene": "catering/beverage_promenade",
+      "mode": "dialogue",
+      "portrait": {
+        "speaker": "ch6_beverage_representative",
+        "pose": "default"
+      },
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "beverage"
+    },
+    {
+      "id": "ch6_beverage_directions",
+      "scene": "catering/beverage_promenade",
+      "mode": "dialogue",
+      "portrait": {
+        "speaker": "ch6_beverage_representative",
+        "pose": "default"
+      },
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "beverage"
+    },
+    {
+      "id": "ch6_beverage_sample",
+      "scene": "catering/beverage_promenade",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "beverage"
+    },
+    {
+      "id": "ch6_beverage_return_sample",
+      "scene": "catering/beverage_promenade",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "beverage"
+    },
+    {
+      "id": "ch6_beverage_counter_sample",
+      "scene": "catering/beverage_promenade",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "beverage"
+    },
+    {
+      "id": "ch6_beverage_sip",
+      "scene": "catering/beverage_promenade",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "beverage"
+    },
+    {
+      "id": "ch6_beverage_machine",
+      "scene": "catering/beverage_promenade",
+      "mode": "focus",
+      "portrait": null,
+      "focus": "catering/beverage_promenade/dispenser",
+      "fatal": null,
+      "terminal": false,
+      "incident": "beverage"
+    },
+    {
+      "id": "ch6_beverage_family",
+      "scene": "catering/beverage_promenade",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "beverage"
+    },
+    {
+      "id": "ch6_beverage_demo",
+      "scene": "catering/beverage_promenade",
+      "mode": "dialogue",
+      "portrait": {
+        "speaker": "ch6_beverage_representative",
+        "pose": "default"
+      },
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "beverage"
+    },
+    {
+      "id": "ch6_beverage_demo_answer",
+      "scene": "catering/beverage_promenade",
+      "mode": "dialogue",
+      "portrait": {
+        "speaker": "ch6_beverage_representative",
+        "pose": "default"
+      },
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "beverage"
+    },
+    {
+      "id": "ch6_beverage_redirect",
+      "scene": "catering/beverage_promenade",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "beverage"
+    },
+    {
+      "id": "ch6_beverage_sign",
+      "scene": "catering/beverage_promenade",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "beverage"
+    },
+    {
+      "id": "ch6_beverage_return",
+      "scene": "catering/beverage_promenade",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "beverage"
+    },
+    {
+      "id": "ch6_food_expo_boundary",
+      "scene": "catering/food_expo",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "food_expo"
+    },
+    {
+      "id": "ch6_tray_intercept",
+      "scene": "catering/cafeteria",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "tray"
+    },
+    {
+      "id": "ch6_tray_race",
+      "scene": "catering/cafeteria",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "tray"
+    },
+    {
+      "id": "ch6_tray_race_win",
+      "scene": "catering/cafeteria",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "tray"
+    },
+    {
+      "id": "ch6_tray_race_fail",
+      "scene": "catering/cafeteria",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "tray"
+    },
+    {
+      "id": "ch6_tray_race_supervisor",
+      "scene": "catering/cafeteria",
+      "mode": "dialogue",
+      "portrait": {
+        "speaker": "ch6_catering_supervisor",
+        "pose": "default"
+      },
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "tray"
+    },
+    {
+      "id": "ch6_wc_cloth",
+      "scene": "catering/restroom_passage",
+      "mode": "dialogue",
+      "portrait": {
+        "speaker": "ch6_restroom_attendant",
+        "pose": "default"
+      },
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "restroom"
+    },
+    {
+      "id": "ch6_wc_badge",
+      "scene": "catering/restroom_passage",
+      "mode": "dialogue",
+      "portrait": {
+        "speaker": "ch6_restroom_attendant",
+        "pose": "default"
+      },
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "restroom"
+    },
+    {
+      "id": "ch6_wc_key",
+      "scene": "catering/restroom_passage",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "restroom"
+    },
+    {
+      "id": "ch6_potato_win",
+      "scene": "catering/refill_restaurant",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "refill_restaurant"
+    },
+    {
+      "id": "ch6_potato_fail",
+      "scene": "catering/refill_restaurant",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "refill_restaurant"
+    },
+    {
+      "id": "ch6_potato_spoon_win",
+      "scene": "catering/refill_restaurant",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "refill_restaurant"
+    },
+    {
+      "id": "ch6_potato_spoon_fail",
+      "scene": "catering/refill_restaurant",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "refill_restaurant"
+    },
+    {
+      "id": "ch6_beverage_plant",
+      "scene": "catering/beverage_promenade",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "beverage"
+    },
+    {
+      "id": "ch6_beverage_institutional",
+      "scene": "catering/beverage_promenade",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "beverage"
+    },
+    {
+      "id": "ch6_beverage_institutional_cup",
+      "scene": "catering/beverage_promenade",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "beverage"
+    },
+    {
+      "id": "ch6_beverage_institutional_safe",
+      "scene": "catering/beverage_promenade",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "beverage"
+    },
+    {
+      "id": "ch6_beverage_institutional_win",
+      "scene": "catering/beverage_promenade",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "beverage"
+    },
+    {
+      "id": "ch6_beverage_institutional_fatal",
+      "scene": "catering/beverage_promenade",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": "catering/bottomless_refills",
+      "terminal": true,
+      "incident": "beverage"
+    },
+    {
+      "id": "ch6_food_analyser",
+      "scene": "catering/food_expo",
+      "mode": "focus",
+      "portrait": null,
+      "focus": "catering/food_expo/nutritional_analyser",
+      "fatal": null,
+      "terminal": false,
+      "incident": "food_expo"
+    },
+    {
+      "id": "ch6_food_analyser_sample",
+      "scene": "catering/food_expo",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "food_expo"
+    },
+    {
+      "id": "ch6_food_analyser_ball",
+      "scene": "catering/food_expo",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "food_expo"
+    },
+    {
+      "id": "ch6_food_analyser_bits",
+      "scene": "catering/food_expo",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "food_expo"
+    },
+    {
+      "id": "ch6_food_dinner",
+      "scene": "catering/food_expo",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "food_expo"
+    },
+    {
+      "id": "ch6_food_presenter",
+      "scene": "catering/food_expo",
+      "mode": "dialogue",
+      "portrait": {
+        "speaker": "ch6_food_presenter",
+        "pose": "default"
+      },
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "food_expo"
+    },
+    {
+      "id": "ch6_food_vegetation",
+      "scene": "catering/food_expo",
+      "mode": "dialogue",
+      "portrait": {
+        "speaker": "ch6_food_presenter",
+        "pose": "default"
+      },
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "food_expo"
+    },
+    {
+      "id": "ch6_food_seeds",
+      "scene": "catering/food_expo",
+      "mode": "dialogue",
+      "portrait": {
+        "speaker": "ch6_food_presenter",
+        "pose": "default"
+      },
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "food_expo"
+    },
+    {
+      "id": "ch6_food_dinner_focus",
+      "scene": "catering/food_expo",
+      "mode": "focus",
+      "portrait": null,
+      "focus": "catering/food_expo/six_second_dinner",
+      "fatal": null,
+      "terminal": false,
+      "incident": "food_expo"
+    },
+    {
+      "id": "ch6_food_dinner_watch",
+      "scene": "catering/food_expo",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "food_expo"
+    },
+    {
+      "id": "ch6_food_dinner_challenge",
+      "scene": "catering/food_expo",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "food_expo"
+    },
+    {
+      "id": "ch6_food_dinner_commit",
+      "scene": "catering/food_expo",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "food_expo"
+    },
+    {
+      "id": "ch6_food_dinner_win",
+      "scene": "catering/food_expo",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "food_expo"
+    },
+    {
+      "id": "ch6_food_dinner_foam",
+      "scene": "catering/food_expo",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "food_expo"
+    },
+    {
+      "id": "ch6_food_dinner_fatal",
+      "scene": "catering/food_expo",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": "catering/serves_one",
+      "terminal": true,
+      "incident": "food_expo"
+    },
+    {
+      "id": "ch6_food_digestive_display",
+      "scene": "catering/food_expo",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "food_expo"
+    },
+    {
+      "id": "ch6_demo_boundary",
+      "scene": "catering/digestive_demonstration",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "digestive_demo"
+    },
+    {
+      "id": "ch6_digestive_presenter",
+      "scene": "catering/digestive_demonstration",
+      "mode": "dialogue",
+      "portrait": {
+        "speaker": "ch6_digestive_demonstrator",
+        "pose": "default"
+      },
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "digestive_demo"
+    },
+    {
+      "id": "ch6_digestive_toilet",
+      "scene": "catering/digestive_demonstration",
+      "mode": "focus",
+      "portrait": null,
+      "focus": "catering/digestive_demonstration/cutaway_toilet",
+      "fatal": null,
+      "terminal": false,
+      "incident": "digestive_demo"
+    },
+    {
+      "id": "ch6_digestive_watch",
+      "scene": "catering/digestive_demonstration",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "digestive_demo"
+    },
+    {
+      "id": "ch6_digestive_directions",
+      "scene": "catering/digestive_demonstration",
+      "mode": "dialogue",
+      "portrait": {
+        "speaker": "ch6_digestive_demonstrator",
+        "pose": "default"
+      },
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "digestive_demo"
+    },
+    {
+      "id": "ch6_cooking_demo",
+      "scene": "catering/public_cooking_exhibition",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "cooking_demo"
+    },
+    {
+      "id": "ch6_pudding_focus",
+      "scene": "catering/public_cooking_exhibition",
+      "mode": "focus",
+      "portrait": null,
+      "focus": "catering/public_cooking_exhibition/pudding_mould",
+      "fatal": null,
+      "terminal": false,
+      "incident": "cooking_demo"
+    },
+    {
+      "id": "ch6_pudding_rescue",
+      "scene": "catering/public_cooking_exhibition",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "cooking_demo"
+    },
+    {
+      "id": "ch6_pudding_success",
+      "scene": "catering/public_cooking_exhibition",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "cooking_demo"
+    },
+    {
+      "id": "ch6_pudding_boathook",
+      "scene": "catering/public_cooking_exhibition",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "cooking_demo"
+    },
+    {
+      "id": "ch6_pudding_safe",
+      "scene": "catering/public_cooking_exhibition",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "cooking_demo"
+    },
+    {
+      "id": "ch6_pudding_fatal",
+      "scene": "catering/public_cooking_exhibition",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": "catering/just_desserts",
+      "terminal": true,
+      "incident": "cooking_demo"
+    },
+    {
+      "id": "ch6_backstage_passage",
+      "scene": "catering/backstage_passage",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "backstage"
+    },
+    {
+      "id": "ch6_backstage_staff_pass",
+      "scene": "catering/backstage_passage",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "backstage"
+    },
+    {
+      "id": "ch6_backstage_examiner",
+      "scene": "catering/backstage_passage",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "backstage"
+    },
+    {
+      "id": "ch6_digestive_toilet_attempt",
+      "scene": "catering/digestive_demonstration",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "digestive_demo"
+    },
+    {
+      "id": "ch6_digestive_toilet_fatal",
+      "scene": "catering/digestive_demonstration",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": "catering/seat_of_learning",
+      "terminal": true,
+      "incident": "digestive_demo"
+    },
+    {
+      "id": "ch6_delivery_intake",
+      "scene": "catering/delivery_entrance",
+      "mode": "focus",
+      "portrait": null,
+      "focus": "catering/delivery_entrance/crockery_intake",
+      "fatal": null,
+      "terminal": false,
+      "incident": "delivery"
+    },
+    {
+      "id": "ch6_delivery_staff",
+      "scene": "catering/delivery_entrance",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "delivery"
+    },
+    {
+      "id": "ch6_scullery_washer",
+      "scene": "catering/industrial_scullery",
+      "mode": "focus",
+      "portrait": null,
+      "focus": "catering/industrial_scullery/washer",
+      "fatal": null,
+      "terminal": false,
+      "incident": "scullery"
+    },
+    {
+      "id": "ch6_scullery_tray",
+      "scene": "catering/industrial_scullery",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "scullery"
+    },
+    {
+      "id": "ch6_scullery_tray_success",
+      "scene": "catering/industrial_scullery",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "scullery"
+    },
+    {
+      "id": "ch6_scullery_tray_fatal",
+      "scene": "catering/industrial_scullery",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": "catering/not_dishwasher_safe",
+      "terminal": true,
+      "incident": "scullery"
+    },
+    {
+      "id": "ch6_scullery_walkway",
+      "scene": "catering/industrial_scullery",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "scullery"
+    },
+    {
+      "id": "ch6_pressure_cabinet",
+      "scene": "catering/industrial_scullery",
+      "mode": "focus",
+      "portrait": null,
+      "focus": "catering/industrial_scullery/pressure_cabinet",
+      "fatal": null,
+      "terminal": false,
+      "incident": "scullery"
+    },
+    {
+      "id": "ch6_pressure_handle_step",
+      "scene": "catering/industrial_scullery",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "scullery"
+    },
+    {
+      "id": "ch6_pressure_handle_hook",
+      "scene": "catering/industrial_scullery",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "scullery"
+    },
+    {
+      "id": "ch6_pressure_leave",
+      "scene": "catering/industrial_scullery",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "scullery"
+    },
+    {
+      "id": "ch6_pressure_restore",
+      "scene": "catering/industrial_scullery",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "scullery"
+    },
+    {
+      "id": "ch6_wc_repaired",
+      "scene": "catering/restroom_passage",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "restroom_restored"
+    },
+    {
+      "id": "ch6_wc_aux_argument",
+      "scene": "catering/restroom_passage",
+      "mode": "dialogue",
+      "portrait": {
+        "speaker": "ch6_restroom_attendant",
+        "pose": "default"
+      },
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "restroom_restored"
+    },
+    {
+      "id": "ch6_dispatch_boundary",
+      "scene": "catering/distribution_hall",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "distribution"
+    },
+    {
+      "id": "ch6_banquet_reception",
+      "scene": "catering/banquet_hall",
+      "mode": "focus",
+      "portrait": null,
+      "focus": "catering/banquet_hall/reception_machine",
+      "fatal": null,
+      "terminal": false,
+      "incident": "banquet"
+    },
+    {
+      "id": "ch6_banquet_one",
+      "scene": "catering/banquet_hall",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "banquet"
+    },
+    {
+      "id": "ch6_banquet_two",
+      "scene": "catering/banquet_hall",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "banquet"
+    },
+    {
+      "id": "ch6_banquet_four",
+      "scene": "catering/banquet_hall",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "banquet"
+    },
+    {
+      "id": "ch6_banquet_photo",
+      "scene": "catering/banquet_hall",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "banquet"
+    },
+    {
+      "id": "ch6_banquet_ring",
+      "scene": "catering/banquet_hall",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "banquet"
+    },
+    {
+      "id": "ch6_banquet_table",
+      "scene": "catering/banquet_hall",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "banquet"
+    },
+    {
+      "id": "ch6_banquet_cloth_setup",
+      "scene": "catering/banquet_hall",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "banquet"
+    },
+    {
+      "id": "ch6_banquet_cloth_success",
+      "scene": "catering/banquet_hall",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "banquet"
+    },
+    {
+      "id": "ch6_banquet_cloth_failure",
+      "scene": "catering/banquet_hall",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "banquet"
+    },
+    {
+      "id": "ch6_banquet_cross_setup",
+      "scene": "catering/banquet_hall",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "banquet"
+    },
+    {
+      "id": "ch6_banquet_cross_success",
+      "scene": "catering/banquet_hall",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "banquet"
+    },
+    {
+      "id": "ch6_banquet_cross_fatal",
+      "scene": "catering/banquet_hall",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": "catering/table_for_one",
+      "terminal": true,
+      "incident": "banquet"
+    },
+    {
+      "id": "ch6_banquet_perimeter",
+      "scene": "catering/banquet_hall",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "banquet"
+    },
+    {
+      "id": "ch6_public_exit_boundary",
+      "scene": "catering/public_exit",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "departures"
+    },
+    {
+      "id": "ch6_dispatch_machine",
+      "scene": "catering/distribution_hall",
+      "mode": "focus",
+      "portrait": null,
+      "focus": "catering/distribution_hall/delivery_machine",
+      "fatal": null,
+      "terminal": false,
+      "incident": "distribution"
+    },
+    {
+      "id": "ch6_dispatch_address",
+      "scene": "catering/distribution_hall",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "distribution"
+    },
+    {
+      "id": "ch6_dispatch_label_release",
+      "scene": "catering/distribution_hall",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "distribution"
+    },
+    {
+      "id": "ch6_dispatch_label_spoon",
+      "scene": "catering/distribution_hall",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "distribution"
+    },
+    {
+      "id": "ch6_dispatch_label",
+      "scene": "catering/distribution_hall",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "distribution"
+    },
+    {
+      "id": "ch6_dispatch_self_label",
+      "scene": "catering/distribution_hall",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "distribution"
+    },
+    {
+      "id": "ch6_dispatch_self_commit",
+      "scene": "catering/distribution_hall",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "distribution"
+    },
+    {
+      "id": "ch6_dispatch_self_retreat",
+      "scene": "catering/distribution_hall",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "distribution"
+    },
+    {
+      "id": "ch6_dispatch_self_success",
+      "scene": "catering/distribution_hall",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "distribution"
+    },
+    {
+      "id": "ch6_dispatch_self_cloth",
+      "scene": "catering/distribution_hall",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "distribution"
+    },
+    {
+      "id": "ch6_dispatch_self_fatal",
+      "scene": "catering/distribution_hall",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": "catering/may_contain_traces_of_visitor",
+      "terminal": true,
+      "incident": "distribution"
+    },
+    {
+      "id": "ch6_dispatch_packaging",
+      "scene": "catering/distribution_hall",
+      "mode": "focus",
+      "portrait": null,
+      "focus": "catering/distribution_hall/packing_counter",
+      "fatal": null,
+      "terminal": false,
+      "incident": "distribution"
+    },
+    {
+      "id": "ch6_dispatch_unwrapped",
+      "scene": "catering/distribution_hall",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "distribution"
+    },
+    {
+      "id": "ch6_dispatch_unwrapped_success",
+      "scene": "catering/distribution_hall",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "distribution"
+    },
+    {
+      "id": "ch6_dispatch_unwrapped_failure",
+      "scene": "catering/distribution_hall",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "distribution"
+    },
+    {
+      "id": "ch6_dispatch_unwrapped_hook",
+      "scene": "catering/distribution_hall",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "distribution"
+    },
+    {
+      "id": "ch6_dispatch_loading",
+      "scene": "catering/dispatch_yard",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "loading_yard"
+    },
+    {
+      "id": "ch6_dispatch_staff",
+      "scene": "catering/dispatch_yard",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "loading_yard"
+    },
+    {
+      "id": "ch6_dispatch_exit_boundary",
+      "scene": "catering/dispatch_yard",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "departures"
+    },
+    {
+      "id": "ch6_service_exit_boundary",
+      "scene": "catering/service_exit",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "departures"
+    },
+    {
+      "id": "ch6_exit_public_walkway",
+      "scene": "catering/public_exit",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": true,
+      "incident": "departures"
+    },
+    {
+      "id": "ch6_exhibition_exit_approach",
+      "scene": "catering/backstage_passage",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": false,
+      "incident": "departures"
+    },
+    {
+      "id": "ch6_exit_exhibition_side",
+      "scene": "catering/backstage_passage",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": true,
+      "incident": "departures"
+    },
+    {
+      "id": "ch6_exit_staff_passage",
+      "scene": "catering/service_exit",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": true,
+      "incident": "departures"
+    },
+    {
+      "id": "ch6_exit_dispatch_road",
+      "scene": "catering/dispatch_yard",
+      "mode": "narrative",
+      "portrait": null,
+      "focus": null,
+      "fatal": null,
+      "terminal": true,
+      "incident": "departures"
+    }
+  ],
+  "counts": {
+    "nodes": 170,
+    "sceneFamilies": 18,
+    "variantDemands": 34,
+    "portraits": 6,
+    "focuses": 13,
+    "fatalities": 7,
+    "unassignedIncidents": 0
+  },
+  "palettePolicy": "Owner ruling 2026-12-07: NPC palettes independent of the main environment. Aim for restrained environmental ramps, typically 40–64 colors; NPCs may use their own skin, hair, clothing and accessory ramps. No arbitrary combined-scene palette cap. Keep main NPC silhouettes simple. Use no unnecessary dithering.",
+  "signagePolicy": "Important signs must be readable at actual native 314x206 and exact 4x nearest-neighbor. Refine important lettering directly on native pixel grid without antialiasing; preserve sign perspective and simplify or line-break wording where required; full wording in narrative/Focus. Never trust generated resolution or scale labels.",
+  "nativeRefinementPolicy": "Owner ruling 2026-12-07: establish the native game-resolution PNG before refinement. Edit native pixels directly for signage, NPC palettes, facial features, stray outlines, and small prop or state changes. For object removal, reconstruct only the affected region using actual source artwork where needed; preserve every pixel outside explicit edit masks. Reserve full regeneration for fundamental composition, perspective, or style failures. Verify native dimensions, changed-pixel mask, unchanged pixels outside the mask, and exact 4x nearest-neighbor preview. Preserve independent NPC ramps and do not impose a combined palette cap. Applies to all subsequent batches; never silently replace approved artwork.",
+  "focusProductionPolicy": {
+    "nativeSize": [
+      564,
+      278
+    ],
+    "displayScale": 1,
+    "verifiedAgainst": "out-of-order main game/js/stage.js ART_SPEC focus and storyboard docs/108_CHAPTER_02_ARTWORK_COMPLETION_AND_GAMEPLAY_HANDOFF_20261117.md",
+    "note": "565x451 belongs to inventory inspect / Scene Pickup window, not Focus A. Preserve existing larger design masters as review source only. All future Focus A candidates authored in wide native format; no 4x runtime or review requirement. Previously prepared 564x278 crops remain unselected and require visual verification."
+  },
+  "fatalityReviewPolicy": {
+    "nativeSize": [
+      314,
+      206
+    ],
+    "displayScale": 2,
+    "displaySize": [
+      628,
+      412
+    ],
+    "detailReviewScale": 4,
+    "reference": "InterstellarHarvest/out-of-order story/death-presentations.export.json; all 22 integrated entries specify 314x206 and scale 2",
+    "note": "Review at actual 2x popup artwork scale first; 4x is optional pixel inspection, not in-game size. Preserve approved native artwork. Compare focal-object detail and composition with earlier approved fatalities."
+  },
+  "finalReviewDeliveryPolicy": {
+    "rule": "Present only production-ready native assets for owner approval; raw generation sources, rejected iterations and oversized design masters are not approval deliverables.",
+    "main": [
+      314,
+      206
+    ],
+    "mainDisplayScale": 4,
+    "focus": [
+      564,
+      278
+    ],
+    "focusDisplayScale": 1,
+    "portrait": [
+      564,
+      278
+    ],
+    "portraitDisplayScale": 1,
+    "fatality": [
+      314,
+      206
+    ],
+    "fatalityDisplayScale": 2,
+    "enlargement": "Exact nearest-neighbor at applicable display scale; optional 2x detail for native-only artwork if useful; never call an inspection scale the runtime scale.",
+    "portraitReviewScale": 1
+  },
+  "portraitStylePolicy": {
+    "reference": "Approved B09 v02, B10 v02, C09 v02 and C10 v01 native portrait composites; compare earlier game dialogue artwork as needed.",
+    "rule": "Independently authored higher-density portrait art at 564x278 native 1x. Avoid continuous dark decorative contours on faces, hair, clothing and silhouettes. Use adjacent color clusters, directional shading, material-specific edge contrast and selective physical occlusion shadows. Avoid cartoon-like simplification; preserve consistent facial proportions and detail density, independent NPC palettes, opaque background and binary-alpha foreground. Inspect native composite and isolated foreground before owner review. Do not replace already approved portraits without owner direction.",
+    "a08": "A08 v02 approved; preserve existing layers. A06 v02 approved by owner continuation.",
+    "framing": "Use dedicated close-up framing consistent with B09/C09: prioritize readable facial expression and detailed hair, fabric and accessories at native 1x. Avoid distant waist-up figures that reduce facial pixel density. Normalize directly from original source; never upscale an existing native sprite to simulate detail.",
+    "review": "Present portrait composites at 564x278 native 1x only unless owner specifically requests magnified inspection. The retired 282x139 at 2x target is not valid."
+  },
+  "optionalArtworkDecisions": {
+    "status": "resolved-reuse-for-integration-preparation",
+    "decisions": [
+      {
+        "id": "catering/refill_restaurant/potato_recess",
+        "reason": "The plate returns to its normal position before the node ends. Base restaurant scene with optional existing table Focus; no persistent new visual state.",
+        "status": "resolved-reuse",
+        "assets": [
+          "B01 v07",
+          "B03 v01"
+        ],
+        "nodes": [
+          "ch6_refill_lift"
+        ]
+      },
+      {
+        "id": "catering/digestive_demonstration/demonstration",
+        "reason": "The wooden balls drop into the bucket and the demonstration concludes within the same node; existing demonstration main and cutaway Focus suffice.",
+        "status": "resolved-reuse",
+        "assets": [
+          "C07 v01",
+          "C08 v02"
+        ],
+        "nodes": [
+          "ch6_digestive_watch"
+        ]
+      },
+      {
+        "id": "catering/backstage_passage/side_departure",
+        "reason": "Terminal departure; existing open passage is a proposed reuse, not a new destination or gameplay change.",
+        "status": "resolved-reuse",
+        "assets": [
+          "D05 v02 open passage"
+        ],
+        "nodes": [
+          "ch6_exit_exhibition_side"
+        ]
+      },
+      {
+        "id": "catering/distribution_hall/packing_action",
+        "reason": "Momentary carton and bread-roll actions. Existing hall and packing Focus depict machinery; no separate persistent scene or player depiction.",
+        "status": "resolved-reuse",
+        "assets": [
+          "G01 v01 (base/printed as applicable)",
+          "G03 v01"
+        ],
+        "nodes": [
+          "ch6_dispatch_self_commit",
+          "ch6_dispatch_unwrapped"
+        ]
+      },
+      {
+        "id": "catering/exterior/terrace",
+        "status": "resolved-reuse",
+        "assets": [
+          "A01_exterior_v02"
+        ],
+        "nodes": [
+          "ch6_exterior"
+        ],
+        "reason": "Original exterior includes striped umbrellas and cafeteria entrance; side-wall search and directional sign remain narrative. Optional alternate view is not required for a distinct persistent state."
+      }
+    ]
+  },
+  "batchARecovery": {
+    "status": "complete-exact-originals-recovered",
+    "archives": [
+      {
+        "name": "CH6_Batch_A_review_v03.zip",
+        "libraryFileId": "libfile_fbca401fada88191ba70545c6bf68843"
+      },
+      {
+        "name": "CH6_A_review_v02.zip",
+        "libraryFileId": "libfile_5332ee39fc808191af809f909417b8db"
+      },
+      {
+        "name": "CH6_Batch_A_partial_review.zip",
+        "libraryFileId": "libfile_3a1045d4b0b4819186219755bfc0611c"
+      }
+    ],
+    "evidence": "Historical checkpoint states five main frames explicitly accepted and four additional main frames preserved; owner continued after presentation. Inspected native CH6_A_review_v02_1x.png review sheet: A01_exterior_v02, A02_entrance_tray_extended_v02, A03_cafeteria_v02, A04_trolley_loaded_v01, A05_dish_return_v02. Do not use review-sheet crops as exact original file bytes or seek repeat approval. Materialization of all three source archives denied. Four unreconciled main scene families remain; recover actual archive before selecting exact files and deciding residual variants.",
+    "uploadedArchive": "CH6_Batch_A_review_v03(2).zip",
+    "archiveSHA256": "16d1745219bea4b4596d3f78377f75684ea3d83bb767898c3452af44740e2b48",
+    "nativeFrames": 9,
+    "originalPreviews": 9,
+    "receiptHashMatches": 9,
+    "exact4xMatches": 9,
+    "gitBlobMatches": 18,
+    "approvalEvidence": {
+      "acceptedUnchanged": 5,
+      "continuationBased": 4
+    },
+    "priorA06": "Three old v01 native portrait layers verified against archive receipt, but superseded by approved A06 v02; no selection change.",
+    "remaining": "None for Batch A source recovery. Terrace resolved by reuse; base retracted entrance preserved, extended tray variant applies to all three current entrance nodes. Canonical integration not performed."
+  },
+  "latestArtworkAudit": {
+    "date": "2026-12-09",
+    "narrativeBlobVerified": "76728a7116b77e1b246dad71e15668abf350259b",
+    "nodeCount": 170,
+    "registerNodeCount": 170,
+    "sceneFamiliesApproved": 18,
+    "sceneFamiliesTotal": 18,
+    "variantSelectionsApproved": 29,
+    "variantDemands": 34,
+    "focusGroupsApproved": 13,
+    "focusGroupsTotal": 13,
+    "portraitsApproved": 6,
+    "portraitsTotal": 6,
+    "fatalitiesApproved": 7,
+    "fatalitiesTotal": 7,
+    "approvedSelectedReviewPNGPaths": 145,
+    "missingExplicitPaths": 0,
+    "unreconciledEarlySceneNodes": 0,
+    "scope": "Prior 127 PNG header checks plus 18 exact archive PNGs fully decoded and checked; nine native SHA256 and nine 4× pixel equality checks passed; all 18 Git blob hashes match. Four historic Batch A continuation-based selections documented separately from five accepted unchanged. All scene families and artwork demand groups now resolved at source level; canonical bindings, runtime state priority and QA remain pending.",
+    "variantReuseResolved": 5,
+    "variantUnresolved": 0,
+    "reviewedHead": "4806a369b1db47f14c377364ea755c28a2d6ef38",
+    "pngHeaderChecks": {
+      "mainAndPreviews": {
+        "passed": 84,
+        "total": 84
+      },
+      "portraitLayers": {
+        "passed": 18,
+        "total": 18
+      },
+      "focusAndDetailPreviews": {
+        "passed": 29,
+        "total": 29
+      },
+      "fatalAndPreviews": {
+        "passed": 14,
+        "total": 14
+      },
+      "totalPassed": 145,
+      "total": 145
+    },
+    "portraitPixelChecks": {
+      "passed": 6,
+      "total": 6,
+      "nonBinaryAlphaPixels": 0,
+      "nonzeroHiddenRGBPixels": 0,
+      "compositeMismatchPixels": 0
+    },
+    "nodeSceneAndModeMismatches": 0,
+    "sceneFamilyCoverageNodes": 170,
+    "sceneFamilyPendingNodes": 0,
+    "portraitDemandUnresolved": 0,
+    "focusDemandUnresolved": 0,
+    "fatalDemandUnresolved": 0
+  },
+  "storyboardIntegration": {
+    "date": "2026-12-09",
+    "status": "installed-in-storyboard-qa-complete-awaiting-owner-review",
+    "scope": "Storyboard canonical records only (docs/105): approved, assetPath null; Chapter 6 stays notForGameplay; game repository untouched; no merge or publication.",
+    "record": "docs/chapter-06/artwork/CH6_STORYBOARD_INTEGRATION_20261209.md",
+    "bindings": "docs/chapter-06/artwork/CH6_CANONICAL_BINDINGS_20261209.json",
+    "manifest": "docs/chapter-06/artwork/CH6_INSTALLATION_MANIFEST_20261209.json",
+    "nodeMap": "docs/chapter-06/artwork/CH6_NODE_ART_MAP_20261209.tsv",
+    "qaReport": "docs/chapter-06/CH6_STORYBOARD_INTEGRATION_QA_20261209.md",
+    "checklist": "docs/chapter-06/CH6_INTEGRATION_CHECKLIST.md",
+    "installed": {
+      "records": 76,
+      "scenes": 18,
+      "sceneStates": 26,
+      "portraitBackgrounds": 6,
+      "portraitForegrounds": 6,
+      "focus": 13,
+      "deathScreens": 7,
+      "conditionalFocusReferences": 10,
+      "boundReferences": 7,
+      "unboundReferences": 3
+    },
+    "note": "Selections above are unchanged; this block only records where and how they were installed. The register remains the authority for which image is selected."
+  }
+}
