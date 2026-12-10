@@ -14,6 +14,7 @@
 import fs from 'node:fs';
 import zlib from 'node:zlib';
 import crypto from 'node:crypto';
+import path from 'node:path';
 
 export const SELECTED = ['approved', 'integrated', 'reused'];
 export const STATUS_VALUES = ['not-started', 'prompted', 'generated', 'approved', 'integrated', 'reused'];
@@ -124,4 +125,26 @@ export function checkContract(entry, buf) {
   if (png.decoded && c.alpha === 'opaque' && (png.transparent || png.partial)) problems.push('must be opaque but has ' + (png.transparent + png.partial) + ' non-opaque pixels');
   if (png.decoded && c.alpha === 'transparent' && !png.transparent) problems.push('must be a transparent RGBA foreground/overlay but has no transparent pixels');
   return { problems, png, contract: c };
+}
+
+// Chapter 6 gameplay activation (docs/156): the chapter file with the recorded activation corrections undone, in place
+// (docs/chapter-06/integration/CH6_ACTIVATION_156.json). The artwork was produced and bound for that narrative, so the
+// Chapter 6 art tools pin its git blob. Every recorded field must hold exactly its recorded value now, and the record's
+// own after-blob must be the current file's: a later narrative edit cannot hide behind the activation.
+export function ch6NarrativeAsBound(root) {
+  const gitBlobOf = (b) => crypto.createHash('sha1').update('blob ' + b.length + '\0').update(b).digest('hex');
+  const raw = fs.readFileSync(path.join(root, 'story/chapters/chapter-06.draft.json'));
+  const act = path.join(root, 'docs/chapter-06/integration/CH6_ACTIVATION_156.json');
+  const problems = [];
+  if (!fs.existsSync(act)) return { blob: gitBlobOf(raw), currentBlob: gitBlobOf(raw), problems, corrections: 0 };
+  const rec = readJson(act), ch = JSON.parse(raw.toString('utf8'));
+  if (rec.narrativeAfter?.gitBlob !== gitBlobOf(raw)) problems.push('chapter-06 is ' + gitBlobOf(raw) + ', not the activated narrative ' + rec.narrativeAfter?.gitBlob + ' the activation record names');
+  for (const c of rec.chapterCorrections || []) {
+    const keys = c.field.split('.'), last = keys.pop(), host = keys.reduce((x, k) => x && x[k], ch);
+    if (!host || JSON.stringify(host[last]) !== JSON.stringify(c.after)) problems.push('chapter-06 ' + c.field + ' is not its recorded activated value');
+    if (host) host[last] = c.before;
+  }
+  const blob = gitBlobOf(Buffer.from(JSON.stringify(ch, null, 2) + '\n'));
+  if (blob !== rec.narrativeBefore?.gitBlob) problems.push('undoing the activation gives ' + blob + ', not the recorded narrative ' + rec.narrativeBefore?.gitBlob);
+  return { blob, currentBlob: gitBlobOf(raw), problems, corrections: (rec.chapterCorrections || []).length };
 }

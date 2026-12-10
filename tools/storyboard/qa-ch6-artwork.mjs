@@ -25,6 +25,7 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { abstractStates, holds, randomPlays, decodeRGBA as rgba } from './ch6-art-model.mjs';
+import { ch6NarrativeAsBound } from '../sync/lib.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const R = (p) => path.join(ROOT, p);
@@ -47,8 +48,12 @@ const ch = JSON.parse(chRaw.toString('utf8'));
 const N = ch.nodes, nodeIds = Object.keys(N);
 
 // H (first): the narrative is the one the art was produced and bound for.
-ok(gitBlob(chRaw) === NARRATIVE_BLOB, 'Chapter 6 narrative blob changed: ' + gitBlob(chRaw) + ' (expected ' + NARRATIVE_BLOB + ')');
-ok(ch.development?.notForGameplay === true, 'Chapter 6 must stay notForGameplay=true (storyboard integration only)');
+// docs/156: the gameplay activation changed chapter metadata only. Undoing exactly the recorded activation corrections
+// rebuilds the bound narrative byte for byte; the activated file is the one the record names.
+{ const b = ch6NarrativeAsBound(ROOT);
+  ok(!b.problems.length, 'Chapter 6 activation record: ' + b.problems.join('; '));
+  ok(b.corrections === 2 && b.blob === NARRATIVE_BLOB, 'Chapter 6 narrative blob changed: ' + b.blob + ' with the activation undone (expected ' + NARRATIVE_BLOB + ')'); }
+ok(ch.development?.notForGameplay === false, 'Chapter 6 is consumed by the gameplay integration (notForGameplay stated false, docs/156)');
 ok(nodeIds.length === 170 && reg.nodes.length === 170, '170 narrative nodes and 170 register nodes');
 for (const rn of reg.nodes) ok(N[rn.id] && N[rn.id].scene === rn.scene && N[rn.id].mode === rn.mode, 'register node ' + rn.id + ' matches the narrative scene and mode');
 

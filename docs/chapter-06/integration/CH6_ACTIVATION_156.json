@@ -1,0 +1,27 @@
+{
+ "schema": "ch6-activation-corrections-v1",
+ "about": "Chapter 6 gameplay activation (docs/156). The narrative, choices, checks and art bindings are unchanged: undoing exactly these chapter-metadata corrections, in place, rebuilds the narrative file the artwork was produced and bound for (CH6_CANONICAL_BINDINGS_20261209.json narrativeBlob) byte for byte. tools/sync/ch6-art-integration.mjs and tools/storyboard/qa-ch6-artwork.mjs prove it.",
+ "chapter": "story/chapters/chapter-06.draft.json",
+ "narrativeBefore": {
+  "gitBlob": "76728a7116b77e1b246dad71e15668abf350259b",
+  "sha256": "48156e314137346a419d28b062503eeed201393ed7e590453da840e6f981d822"
+ },
+ "narrativeAfter": {
+  "gitBlob": "7b38696096c0399b2d1bf9678cb2d7e3cff5f362",
+  "sha256": "19be6cc1a9da6324df83200948b5e9e353e8a76181311c081965f03769b90743"
+ },
+ "chapterCorrections": [
+  {
+   "ruling": "Owner authorization 2026-12-09 (docs/156; game docs/114): the gameplay integration consumes Chapter 6, as Chapters 4 and 5 (docs/154, docs/155).",
+   "field": "development.notForGameplay",
+   "before": true,
+   "after": false
+  },
+  {
+   "ruling": "The review checkpoint records the activation. Chapter metadata only.",
+   "field": "development.reviewCheckpoint",
+   "before": "Batches 01–10 assembled; no temporary review boundaries. Four nonfatal departures, seven draft fatalities, ten hidden check families. Narrative draft for review; art and gameplay activation excluded.",
+   "after": "Batches 01–10 assembled; no temporary review boundaries. Four nonfatal departures, seven draft fatalities, ten hidden check families. Narrative draft for review; art and gameplay activation excluded. 2026-12-09: notForGameplay lifted on the gameplay integration branch integration/ch06-gameplay-20261209 (docs/156; game docs/114), as for Chapters 4 and 5 (docs/154, docs/155). No narrative, choice, check or image change."
+  }
+ ]
+}

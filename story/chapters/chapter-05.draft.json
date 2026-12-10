@@ -25,7 +25,7 @@
    "canal_towpath": "ch5_grounds_towpath_exit",
    "service_road": "ch5_grounds_service_road (launched or walked, ch5_exit_approach)"
   },
-  "chapter6": "No Chapter 6 node, hand-off or setting. Endings record ch5_exit_route (and ch5_exit_approach for the service road) for a later chapter to read.",
+  "chapter6": "The four surviving endings hand off with one CONTINUE card into chapter-06 (docs/156; Chapter 4 -> 5 precedent, docs/155). Each keeps its approved narration and records ch5_exit_route (and ch5_exit_approach for the service road); ch6_arrival recognises both in its opening variants.",
   "presentation": "Second person present; long scenes split with CONTINUE; voice-only speakers in narration via say/who; only the representative and keeper have dialogue nodes (portrait demands). Hidden d6 with risk markers on checked cards only; base +1 commitment variants are separate mutually exclusive cards of one check family. Six visible inventory slots scroll; no capacity cap.",
   "engineRequirementCarried": "Item-gated and exhausted actions carry missingReason (REQUIRES ... / NOT IN INVENTORY, ALREADY ATTEMPTED). Showing them disabled rather than hidden is the outstanding engine presentation requirement (game issue #29); this annotation does not implement it.",
   "preservedSection": "story/review/chapter-05-later-park/ stays byte-identical as the approved 36-node subsection record; its nodes appear here with fence-side/foam toilet ids renamed and three schema fixes (see handoff 71).",
@@ -7333,10 +7333,10 @@
    ],
    "choices": [
     {
-     "id": "restart_after_service_pedestrian_gate",
-     "kind": "system",
-     "text": "BEGIN AGAIN",
-     "restart": true
+     "id": "continue_to_chapter_06_service_gate_exit",
+     "kind": "continue",
+     "text": "CONTINUE",
+     "chapter": "chapter-06"
     }
    ],
    "end": true,
@@ -7421,10 +7421,10 @@
    "text": "The loading gate rolls open. Beyond it is the public footway outside the park.\n\nYou follow the trolley through.\n\nBehind you, someone calls for another replacement shrub.\n\nEND CHAPTER 5.",
    "choices": [
     {
-     "id": "restart_after_dispatch_gate",
-     "kind": "system",
-     "text": "BEGIN AGAIN",
-     "restart": true
+     "id": "continue_to_chapter_06_dispatch_gate_exit",
+     "kind": "continue",
+     "text": "CONTINUE",
+     "chapter": "chapter-06"
     }
    ],
    "end": true,
@@ -8360,10 +8360,10 @@
    ],
    "choices": [
     {
-     "id": "restart_after_canal_towpath",
-     "kind": "system",
-     "text": "BEGIN AGAIN",
-     "restart": true
+     "id": "continue_to_chapter_06_ch5_grounds_towpath_exit",
+     "kind": "continue",
+     "text": "CONTINUE",
+     "chapter": "chapter-06"
     }
    ],
    "end": true,
@@ -8695,10 +8695,10 @@
    ],
    "choices": [
     {
-     "id": "restart_after_service_road",
-     "kind": "system",
-     "text": "BEGIN AGAIN",
-     "restart": true
+     "id": "continue_to_chapter_06_ch5_grounds_service_road",
+     "kind": "continue",
+     "text": "CONTINUE",
+     "chapter": "chapter-06"
     }
    ],
    "end": true,
