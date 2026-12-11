@@ -24,7 +24,7 @@ import crypto from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { register, previewPath } from './register-art.mjs';
-import { artRecords, decodePng, readJson, writeJson } from './lib.mjs';
+import { artRecords, decodePng, readJson, writeJson, ch6NarrativeAsBound } from './lib.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const R = (p) => path.join(ROOT, p);
@@ -39,7 +39,9 @@ const git = (...a) => execFileSync('git', a, { cwd: ROOT, encoding: 'utf8' }).tr
 export function loadPlan() {
   const B = readJson(R(BINDINGS)), reg = readJson(R(B.register));
   const chapter = readJson(R('story/chapters/chapter-06.draft.json'));
-  const narrativeBlob = gitBlob(fs.readFileSync(R('story/chapters/chapter-06.draft.json')));
+  // The narrative the art was bound for: the current file with the recorded gameplay activation undone (docs/156).
+  const bound = ch6NarrativeAsBound(ROOT), narrativeBlob = bound.blob;
+  if (bound.problems.length) throw Error('Chapter 6 activation record: ' + bound.problems.join('; '));
   // Every selected review PNG the register names, with any blob / SHA-256 it records for that path.
   const selected = new Map();
   const note = (p, blob, sha) => { const e = selected.get(p) || {}; if (blob) e.blob = blob; if (sha) e.sha = sha; selected.set(p, e); };

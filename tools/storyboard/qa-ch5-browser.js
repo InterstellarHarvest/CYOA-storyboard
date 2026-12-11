@@ -3,9 +3,9 @@
 //   NODE_PATH="$(npm root -g)" node tools/storyboard/qa-ch5-browser.js [--out <dir>]
 // Checks, from the rendered DOM: Chapter 5 in the header dropdown after Chapters 0-4; every node rendered once as
 // a timeline card with no card overlap; every incident title drawn; the twelve fatal cards styled fatal with their
-// popup title, beat and art key, the four nonfatal terminal cards styled as surviving endings; the inspector shows
-// item-gated REQUIRES / NOT IN INVENTORY reasons, hidden-check PASS/FAIL outcomes and the BEGIN AGAIN terminal
-// note; switching back to Chapter 4 still renders its 120 nodes; no console or page errors.
+// popup title, beat and art key, the four nonfatal terminal cards styled as chapter exits into Chapter 6 (docs/156);
+// the inspector shows item-gated REQUIRES / NOT IN INVENTORY reasons, hidden-check PASS/FAIL outcomes and the
+// CONTINUE hand-off to Chapter 6; switching back to Chapter 4 still renders its 120 nodes; no console or page errors.
 // Screenshots (start, middle, end, fatal and terminal inspectors, overview) go to --out or the OS temp folder.
 'use strict';
 
@@ -89,7 +89,8 @@ async function run(name, base) {
   const fatalCls = fatalIds.map((id) => [id, (cards.find((c) => c.id === id) || {}).cls || '']);
   check(b, 'twelve fatal cards styled fatal', fatalIds.length === 12 && fatalCls.every(([, c]) => /\bfatal\b/.test(c) && /death-node/.test(c)), fatalCls.filter(([, c]) => !/\bfatal\b/.test(c)));
   const termCls = terminalIds.map((id) => [id, (cards.find((c) => c.id === id) || {}).cls || '']);
-  check(b, 'four nonfatal terminal cards styled as surviving endings, never fatal', terminalIds.length === 4 && termCls.every(([, c]) => /\bsurvivor\b/.test(c) && !/\bfatal\b/.test(c)), termCls);
+  // docs/156: each surviving ending now hands off into Chapter 6, so the viewer draws it as a CHAPTER EXIT (as Chapter 4's park exits).
+  check(b, 'four nonfatal terminal cards styled as chapter exits into Chapter 6, never fatal', terminalIds.length === 4 && termCls.every(([, c]) => /\bexit\b/.test(c) && !/\bsurvivor\b/.test(c) && !/\bfatal\b/.test(c)), termCls);
   const fc = await card(fatalIds[0]);
   check(b, 'fatal card shows popup beat and art key', fc && fc.text.includes(N[fatalIds[0]].deathPopup.description.slice(0, 30)) && fc.text.includes(N[fatalIds[0]].deathPopup.artRef));
   await shot('1_start');
@@ -99,7 +100,7 @@ async function run(name, base) {
   check(b, 'fatal inspector: popup title, beat and artwork identifier', fatalText.includes(N[fatalIds[0]].deathPopup.title) && fatalText.includes(N[fatalIds[0]].deathPopup.artRef) && /fatal terminal/i.test(fatalText), fatalText.slice(0, 400));
   await shot('2_fatal_inspector');
   const termText = await clickCard(terminalIds[0]);
-  check(b, 'nonfatal terminal inspector shows END CHAPTER 5 and only BEGIN AGAIN', termText.includes('END CHAPTER 5.') && termText.includes('BEGIN AGAIN'), termText.slice(-400));
+  check(b, 'nonfatal terminal inspector shows END CHAPTER 5 and only the CONTINUE into Chapter 6', termText.includes('END CHAPTER 5.') && termText.includes('CONTINUE') && termText.includes('Chapter 6 — At Your Service (chapter-06)') && !termText.includes('BEGIN AGAIN'), termText.slice(-400));
   await shot('3_terminal_inspector');
   if (gated) {
     const t = await clickCard(gated[0]);

@@ -43,6 +43,19 @@ for (const c of man.chapterCorrections || []) {
   ok(host(cur) && host(cur)[last] === c.after, 'chapter ' + c.field + ' is exactly its recorded corrected value');
   if (host(postRemoval)) host(postRemoval)[last] = c.before;
 }
+// Chapter 5 -> 6 hand-offs (owner authorization 2026-12-09, docs/156): each surviving ending's one BEGIN AGAIN card became
+// one CONTINUE into chapter-06 (the Chapter 4 -> 5 precedent, docs/155). Each holds exactly its recorded cards now and is
+// set back to its exact earlier cards before the hashes below; nothing else in the node may differ (the hash proves it).
+const handoffs = man.handoffCorrections || [];
+for (const c of handoffs) {
+  const n = cur.nodes[c.node];
+  ok(n && JSON.stringify(n.choices) === JSON.stringify(c.after), c.node + ': the hand-off cards are exactly the recorded ones');
+  ok(c.before.length === 1 && c.before[0].restart === true && c.before[0].kind === 'system' && c.before[0].text === 'BEGIN AGAIN', c.node + ': the replaced card was its one BEGIN AGAIN');
+  ok(c.after.length === 1 && JSON.stringify(c.after[0]) === JSON.stringify({ id: 'continue_to_chapter_06_' + c.node, kind: 'continue', text: 'CONTINUE', chapter: 'chapter-06' }), c.node + ': the new card is one CONTINUE into chapter-06');
+  ok(n && n.end === true && !n.deathPopup && n.effects && n.effects.set && n.effects.set.ch5_exit_route === c.route, c.node + ': a surviving ending that records ch5_exit_route=' + c.route);
+  if (n) postRemoval.nodes[c.node].choices = c.before;
+}
+ok(handoffs.length === 0 || JSON.stringify(handoffs.map((c) => c.route).sort()) === JSON.stringify(['canal_towpath', 'dispatch_gate', 'service_pedestrian_gate', 'service_road']), 'the hand-offs are exactly the four surviving endings');
 ok(crypto.createHash('sha256').update(JSON.stringify(postRemoval, null, 1) + '\n').digest('hex') === man.postRemoval.sha256, 'undoing the recorded corrections does not rebuild the post-removal chapter');
 for (const c of man.corrections || []) {
   const now = cur.nodes[c.node], was = c.before, f = c.flag;
@@ -51,7 +64,8 @@ for (const c of man.corrections || []) {
   ok(JSON.stringify(was.effects) === JSON.stringify({ set: { [f]: true } }) && now.effects === undefined, c.node + ': the arrival set only ' + f + ' and now sets nothing');
   ok(now.choices.length === was.choices.length && now.choices.every((ch) => JSON.stringify(ch.effects || {}).includes('"' + f + '":true')), c.node + ': every outgoing choice now sets ' + f + ' (downstream state unchanged)');
   ok(JSON.stringify(strip(now)) === JSON.stringify(strip(was)), c.node + ': nothing but the placement of ' + f + ' changed (words, conditions, destinations, other effects)');
-  ok(Object.entries(cur.nodes).every(([id, n]) => id === c.node || JSON.stringify(n) === JSON.stringify(postRemoval.nodes[id])), c.node + ': no other node changed');
+  // The hand-off nodes are proved separately above (exactly their recorded cards changed).
+  ok(Object.entries(cur.nodes).every(([id, n]) => id === c.node || handoffs.some((h) => h.node === id) || JSON.stringify(n) === JSON.stringify(postRemoval.nodes[id])), c.node + ': no other node changed');
 }
 
 // 1. Reconstruction --------------------------------------------------------------------------------------------
@@ -113,7 +127,8 @@ for (const r of man.removed) {
 const strip = (ch) => { const c = JSON.parse(JSON.stringify(ch)); man.removed.forEach((r) => { c.nodes[r.node][r.list] = c.nodes[r.node][r.list].filter((x) => JSON.stringify(x) !== JSON.stringify(r.element)); }); return c; };
 ok(JSON.stringify(strip(pre)) === JSON.stringify(postRemoval), 'the post-removal chapter is not exactly the pre-removal chapter minus the eight elements');
 ok(Object.keys(cur.nodes).length === 181, '181 nodes');
-const cards = Object.values(cur.nodes).reduce((a, n) => a + (n.choices || []).filter((c) => !c.restart).length, 0);
+// Player choice cards: not BEGIN AGAIN (restart) and not the Chapter 5 -> 6 hand-off CONTINUE that replaced four of them (docs/156).
+const cards = Object.values(cur.nodes).reduce((a, n) => a + (n.choices || []).filter((c) => !c.restart && !c.chapter).length, 0);
 ok(cards === man.choicesAfter && man.choicesAfter === 294, 'player choice cards ' + cards + ', expected 294');
 console.log('Chapter 5 unreachable-content removal: ' + (fails ? 'FAIL' : 'PASS') + ' (' + oks + ' checks, ' + fails + ' failed; 6 choices + 2 runs, each structurally unreachable; nothing else changed)');
 process.exitCode = fails ? 1 : 0;

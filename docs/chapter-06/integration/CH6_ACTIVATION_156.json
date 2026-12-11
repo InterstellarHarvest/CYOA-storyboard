@@ -1,0 +1,74 @@
+{
+ "schema": "ch6-activation-corrections-v1",
+ "about": "Chapter 6 gameplay activation (docs/156). The narrative, choices, checks and art bindings are unchanged: undoing exactly these chapter-metadata and popup-status corrections, in place, rebuilds the narrative file the artwork was produced and bound for (CH6_CANONICAL_BINDINGS_20261209.json narrativeBlob) byte for byte. tools/sync/ch6-art-integration.mjs and tools/storyboard/qa-ch6-artwork.mjs prove it.",
+ "chapter": "story/chapters/chapter-06.draft.json",
+ "narrativeBefore": {
+  "gitBlob": "76728a7116b77e1b246dad71e15668abf350259b",
+  "sha256": "48156e314137346a419d28b062503eeed201393ed7e590453da840e6f981d822"
+ },
+ "narrativeAfter": {
+  "gitBlob": "1c6cfe95d3c1bc32bb1c70af73632212c4548b34",
+  "sha256": "e2cce1f156986d33ffbb3222c9027e49c18143a240dd5faa14fbb9dc709feb9d"
+ },
+ "chapterCorrections": [
+  {
+   "ruling": "Owner authorization 2026-12-09 (docs/156; game docs/114): the gameplay integration consumes Chapter 6, as Chapters 4 and 5 (docs/154, docs/155).",
+   "field": "development.notForGameplay",
+   "before": true,
+   "after": false
+  },
+  {
+   "ruling": "The review checkpoint records the activation. Chapter metadata only.",
+   "field": "development.reviewCheckpoint",
+   "before": "Batches 01–10 assembled; no temporary review boundaries. Four nonfatal departures, seven draft fatalities, ten hidden check families. Narrative draft for review; art and gameplay activation excluded.",
+   "after": "Batches 01–10 assembled; no temporary review boundaries. Four nonfatal departures, seven draft fatalities, ten hidden check families. Narrative draft for review; art and gameplay activation excluded. 2026-12-09: notForGameplay lifted on the gameplay integration branch integration/ch06-gameplay-20261209 (docs/156; game docs/114), as for Chapters 4 and 5 (docs/154, docs/155). No narrative, choice, check or image change."
+  }
+ ],
+ "popupCorrections": {
+  "ruling": "Owner ruling 2026-12-09 (Chapter 6 gameplay integration, docs/156; game docs/114): the seven Chapter 6 fatal popups are owner-approved as authored. Only each deathPopup.status changes (draft-review -> owner-approved); title, description, artRef and every other field are unchanged.",
+  "nodes": [
+   {
+    "node": "ch6_beverage_institutional_fatal",
+    "field": "deathPopup.status",
+    "before": "draft-review",
+    "after": "owner-approved"
+   },
+   {
+    "node": "ch6_food_dinner_fatal",
+    "field": "deathPopup.status",
+    "before": "draft-review",
+    "after": "owner-approved"
+   },
+   {
+    "node": "ch6_pudding_fatal",
+    "field": "deathPopup.status",
+    "before": "draft-review",
+    "after": "owner-approved"
+   },
+   {
+    "node": "ch6_digestive_toilet_fatal",
+    "field": "deathPopup.status",
+    "before": "draft-review",
+    "after": "owner-approved"
+   },
+   {
+    "node": "ch6_scullery_tray_fatal",
+    "field": "deathPopup.status",
+    "before": "draft-review",
+    "after": "owner-approved"
+   },
+   {
+    "node": "ch6_banquet_cross_fatal",
+    "field": "deathPopup.status",
+    "before": "draft-review",
+    "after": "owner-approved"
+   },
+   {
+    "node": "ch6_dispatch_self_fatal",
+    "field": "deathPopup.status",
+    "before": "draft-review",
+    "after": "owner-approved"
+   }
+  ]
+ }
+}

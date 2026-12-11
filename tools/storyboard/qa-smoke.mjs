@@ -250,7 +250,28 @@ for(const ch of chapters){
   }
 }
 assert.deepEqual(Object.keys(layoutSource.chapters),['prologue-00','chapter-01','chapter-02','chapter-03','chapter-04','chapter-05','chapter-06'],'layout includes the Chapter 6 review draft');
-assert.equal(chapters[6].development.notForGameplay,true,'Chapter 6 is storyboard-only');
+assert.equal(chapters[6].development.notForGameplay,false,'Chapter 6 is consumed by the gameplay integration (docs/156; Chapter 4 and 5 precedents docs/154, docs/155)');
+// Chapter 5 -> 6 hand-off (docs/156, game docs/114; the Chapter 4 -> 5 precedent above): each of the four surviving endings
+// offers exactly one CONTINUE into chapter-06 and keeps its own approved ch5_exit_route effect; no fatal Chapter 5 ending
+// leaves the chapter. Chapter 6 starts at ch6_arrival, whose opening variants read ch5_exit_route / ch5_exit_approach, and its
+// own four surviving departures stay terminal (BEGIN AGAIN: no Chapter 7 destination exists).
+{const exits5={service_gate_exit:'service_pedestrian_gate',dispatch_gate_exit:'dispatch_gate',ch5_grounds_towpath_exit:'canal_towpath',ch5_grounds_service_road:'service_road'};
+ for(const [id,route] of Object.entries(exits5)){
+  const n=chapters[5].nodes[id];
+  assert.ok(n?.end===true&&!n.deathPopup,'Chapter 5 surviving ending: '+id);
+  assert.equal(n.effects?.set?.ch5_exit_route,route,id+' records ch5_exit_route='+route);
+  assert.deepEqual(n.choices,[{id:'continue_to_chapter_06_'+id,kind:'continue',text:'CONTINUE',chapter:'chapter-06'}],id+' hands off to Chapter 6 with one CONTINUE');
+ }
+ const leaving=Object.entries(chapters[5].nodes).filter(([,n])=>(n.choices||[]).some(c=>c.chapter)).map(([id])=>id).sort();
+ assert.deepEqual(leaving,Object.keys(exits5).sort(),'only the four surviving endings leave Chapter 5');
+ assert.equal(chapters[6].start,'ch6_arrival','Chapter 6 starts at ch6_arrival');
+ const arrivalReads=JSON.stringify(chapters[6].nodes.ch6_arrival.text);
+ for(const r of Object.values(exits5).filter(r=>r!=='service_road'))assert.ok(arrivalReads.includes('["ch5_exit_route","'+r+'"]'),'ch6_arrival has an opening variant for '+r);
+ for(const a of ['launched','walked'])assert.ok(arrivalReads.includes('["ch5_exit_approach","'+a+'"]'),'ch6_arrival has the service-road '+a+' opening variant');
+ assert.ok(Object.values(chapters[6].nodes).every(n=>!(n.choices||[]).some(c=>c.chapter)),'no Chapter 6 card leaves the chapter (no Chapter 7)');
+ assert.ok(Object.values(chapters[6].nodes).filter(n=>n.end).every(n=>n.choices.length===1&&n.choices[0].restart===true),'every Chapter 6 ending offers BEGIN AGAIN');
+ // Owner ruling 2026-12-09 (docs/156): the seven Chapter 6 fatal popups are owner-approved as authored.
+ assert.deepEqual(Object.values(chapters[6].nodes).filter(n=>n.deathPopup).map(n=>n.deathPopup.status),Array(7).fill('owner-approved'),'the seven Chapter 6 popups are owner-approved');}
 assert.deepEqual(layoutSource.chapters['chapter-06'].timeline.incidents.flatMap(g=>g.nodes).slice().sort(),Object.keys(chapters[6].nodes).sort(),'Chapter 6 timeline covers every node once');
 assert.deepEqual(Object.entries(chapters[6].nodes).filter(([id,n])=>n.end&&!n.deathPopup).map(([id,n])=>n.effects.set.ch6_exit_route).sort(),['dispatch_road','exhibition_side','public_walkway','staff_passage'],'Chapter 6 four survivor exit routes');
 assert.ok(Object.values(chapters[6].nodes).every(n=>!/WORK IN PROGRESS|REVIEW BOUNDARY ONLY/.test(JSON.stringify(n))),'Chapter 6 complete draft has no review boundaries');

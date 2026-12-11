@@ -164,7 +164,7 @@ function step(s0, c) {
       applyFx(o.effects, s, log);
       dest = o.to;
     }
-    if (c.restart) return null;
+    if (c.restart || c.chapter) return null; // BEGIN AGAIN, or the hand-off into Chapter 6 (docs/156): leaves this chapter
     for (const [id] of log.takes) if (!s.gone.includes(id)) s.gone.push(id);
     s.node = dest;
     const n = N[dest];
@@ -250,7 +250,7 @@ for (const [id, n] of Object.entries(N)) {
       checkIds.set(c.check.id, w);
       for (const side of ['pass', 'fail']) { checkFx(w + ' ' + side, c[side] && c[side].effects); if (c[side]) out.push(c[side].to); }
     } else if (c.to) out.push(c.to);
-    else ok(c.restart, w + ': a choice without a check needs to or restart');
+    else ok(c.restart || (c.chapter === 'chapter-06' && c.kind === 'continue'), w + ': a choice without a check needs to, restart or the Chapter 6 hand-off');
     if (c.if && (c.if.has || c.if.item)) ok(c.missingReason || c.displayGroup, w + ': item-gated action needs missingReason (REQUIRES / NOT IN INVENTORY)');
   });
   for (const verb of ['use', 'show']) for (const [it, e] of Object.entries(n[verb] || {})) {
@@ -264,7 +264,8 @@ for (const [id, n] of Object.entries(N)) {
   }
   for (const t of out) ok(t && N[t], id + ': destination ' + t + ' exists');
   edges.set(id, out.filter((t) => N[t]));
-  if (n.end) ok(!out.length && (n.choices || []).every((c) => c.restart), id + ': an ending offers only BEGIN AGAIN');
+  // docs/156: a fatal ending offers only BEGIN AGAIN; a surviving ending offers only the CONTINUE into Chapter 6 (checked below).
+  if (n.end) ok(!out.length && (n.choices || []).every((c) => (n.deathPopup ? c.restart : c.chapter === 'chapter-06')), id + ': a fatal ending offers only BEGIN AGAIN, a surviving one only the Chapter 6 hand-off');
   else ok(out.length > 0, id + ': nonterminal node has a destination');
 }
 const seen = new Set([chapter.start]);
@@ -280,7 +281,7 @@ for (const [id, n] of Object.entries(N)) ok(!/TO BE CONTINUED|DRAFT REVIEW STOP|
 const deaths = Object.entries(N).filter(([, n]) => n.deathPopup);
 const exits = Object.entries(N).filter(([, n]) => n.end && !n.deathPopup);
 summary.nodes = Object.keys(N).length;
-summary.choices = Object.values(N).reduce((a, n) => a + (n.choices || []).filter((c) => !c.restart).length, 0);
+summary.choices = Object.values(N).reduce((a, n) => a + (n.choices || []).filter((c) => !c.restart && !c.chapter).length, 0);
 summary.useShowEntries = Object.values(N).reduce((a, n) => a + Object.keys(n.use || {}).length + Object.keys(n.show || {}).length, 0);
 summary.fatalNodes = deaths.length;
 summary.nonfatalTerminalNodes = exits.length;
@@ -313,7 +314,8 @@ for (const [id, n] of exits) {
   const r = fx.map((e) => e.set && e.set.ch5_exit_route).find(Boolean);
   ok(r, id + ': nonfatal ending records ch5_exit_route');
   ok(/END CHAPTER 5\./.test(text(n)), id + ': nonfatal ending says END CHAPTER 5.');
-  ok(!(n.choices || []).some((c) => c.chapter), id + ': no hand-off into an unregistered Chapter 6');
+  // docs/156 (owner authorization 2026-12-09; the Chapter 4 -> 5 precedent, docs/155): exactly one CONTINUE into chapter-06.
+  ok(JSON.stringify(n.choices) === JSON.stringify([{ id: 'continue_to_chapter_06_' + id, kind: 'continue', text: 'CONTINUE', chapter: 'chapter-06' }]), id + ': hands off to Chapter 6 with exactly one CONTINUE');
   exitRoutes.set(r, [...(exitRoutes.get(r) || []), id]);
 }
 ok(JSON.stringify([...exitRoutes.keys()].sort()) === JSON.stringify([...accept.exits].sort()), 'four nonfatal terminal entries: ' + [...exitRoutes.keys()].sort().join(', '));
