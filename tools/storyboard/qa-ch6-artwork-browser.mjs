@@ -122,10 +122,10 @@ async function run(name, base) {
     await clickCard(id);
     const got = await inspectorRefs(), want = expectedRefs(id, N[id]);
     if (got.map((r) => r.key).sort().join() !== [...want].sort().join()) refMismatch.push({ id, got: got.map((r) => r.key), want });
-    for (const r of got) { if (r.status !== 'approved') notApproved.push(id + ' ' + r.key + ' ' + r.status); if (!r.thumb) noThumb.push(id + ' ' + r.key); if (!firstNodeOf.has(r.key)) firstNodeOf.set(r.key, id); }
+    for (const r of got) { if (!['approved', 'integrated'].includes(r.status)) notApproved.push(id + ' ' + r.key + ' ' + r.status); if (!r.thumb) noThumb.push(id + ' ' + r.key); if (!firstNodeOf.has(r.key)) firstNodeOf.set(r.key, id); }
   }
   check(b, 'all 170 inspectors list exactly the artwork the catalogue binds at that node', !refMismatch.length, refMismatch.slice(0, 3));
-  check(b, 'every Chapter 6 artwork reference is approved', !notApproved.length, notApproved.slice(0, 5));
+  check(b, 'every Chapter 6 artwork reference is selected art (approved, or integrated since docs/156)', !notApproved.length, notApproved.slice(0, 5));
   check(b, 'every Chapter 6 artwork reference shows its loaded selected thumbnail', !noThumb.length, noThumb.slice(0, 5));
 
   // 3 + 4. Open every Chapter 6 image record from a card; zoom-compare at the display scale.
