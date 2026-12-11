@@ -154,3 +154,14 @@ export function ch6NarrativeAsBound(root) {
   if (blob !== rec.narrativeBefore?.gitBlob) problems.push('undoing the activation gives ' + blob + ', not the recorded narrative ' + rec.narrativeBefore?.gitBlob);
   return { blob, currentBlob: gitBlobOf(raw), problems, corrections: (rec.chapterCorrections || []).length, popupCorrections: ((rec.popupCorrections && rec.popupCorrections.nodes) || []).length };
 }
+
+// The game build integration report (story/game-integration.json, written by the game's sync.js publish): key -> { path,
+// sha256 } of every image that build uses, plus its game provenance. An `integrated` record is proved by appearing here once,
+// at its assetPath, with the SHA-256 its approval notes name first (docs/105 step 4; Chapter 6 reconciliation, docs/156).
+export function gameIntegration(root) {
+  const f = path.join(root, 'story/game-integration.json');
+  if (!fs.existsSync(f)) return { game: null, byKey: new Map() };
+  const rep = readJson(f), byKey = new Map();
+  for (const i of rep.images || []) byKey.set(i.key, byKey.has(i.key) ? null : { path: i.path, sha256: i.sha256 });
+  return { game: rep.game || null, byKey };
+}

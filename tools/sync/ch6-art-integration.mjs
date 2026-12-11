@@ -24,7 +24,7 @@ import crypto from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { register, previewPath } from './register-art.mjs';
-import { artRecords, decodePng, readJson, writeJson, ch6NarrativeAsBound } from './lib.mjs';
+import { artRecords, decodePng, readJson, writeJson, ch6NarrativeAsBound, gameIntegration } from './lib.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const R = (p) => path.join(ROOT, p);
@@ -95,7 +95,7 @@ export function buildInstall() {
     return s;
   };
   const provenance = (s, reg) => 'SHA-256 ' + s.sha256 + '. Owner-selected ' + reg + ' (docs/chapter-06/artwork/CH6_ARTWORK_REGISTER.json); exact bytes from '
-    + B.sourceRepo + '@' + s.commit + ':' + s.rel + ' (git blob ' + s.blob + '). Approved, not integrated: assetPath stays null until Gameplay PMO integration (docs/105).';
+    + B.sourceRepo + '@' + s.commit + ':' + s.rel + ' (git blob ' + s.blob + '). Its production path and integration status follow the canonical pipeline (docs/105; game docs/114, storyboard docs/156).';
   const prompt = (reg, native, scale) => 'Exact owner-selected Chapter 6 ' + reg + '; do not regenerate, redraw, resample or re-encode. Native ' + native + ', displayed at exactly ' + scale + ' nearest-neighbour. Binding: docs/chapter-06/artwork/CH6_CANONICAL_BINDINGS_20261209.json.';
   const records = { scenes: {}, portraits: {}, focus: {}, deathScreens: {} };
 
@@ -167,11 +167,25 @@ export function buildInstall() {
     if (!n || n.endingArt !== d.id || n.deathPopup?.artRef !== d.id) problems.push(d.id + ': node ' + d.node + ' does not name this ending art');
     records.deathScreens[d.id] = { title: d.title, kind: 'death-screen', status: 'not-started', dimensions: '314x206', assetPath: null,
       suggestedFilename: 'art/deaths/' + leaf(d.id) + '.png', prompt: prompt(d.register, '314x206 opaque', '2x (the approved death-popup illustration scale)'),
-      notes: 'OWNER-APPROVED CHAPTER 6 SELECTION — ' + provenance(s, d.register) + ' Fatal node ' + d.node + ' (deathPopup "' + (n?.deathPopup?.title || '') + '"). Chapter 6 stays notForGameplay, so the death-popup export does not list it yet.',
+      notes: 'OWNER-APPROVED CHAPTER 6 SELECTION — ' + provenance(s, d.register) + ' Fatal node ' + d.node + ' (deathPopup "' + (n?.deathPopup?.title || '') + '"). Chapter 6 is consumed by the gameplay integration (docs/156); its owner-approved popup is in the death-popup export.',
       selectedSource: { repository: B.sourceRepo, branch: B.sourceRef, path: s.rel, gitBlob: s.blob, sha256: s.sha256, dimensions: '314x206' } };
     entries.push({ key: 'deathScreens:' + d.id, s, what: 'death-screen' });
   }
-  return { B, reg, chapter, problems, records, entries, refs };
+  // Reconciliation (docs/156 section 7; docs/105 step 4): a record the game build integration report proves (listed once, at
+  // its suggestedFilename, with its approved SHA-256) is built at that production path; a death screen's selectedSource is then
+  // the game's file (Chapters 2, 4 and 5 precedent). Every other record stays approved with no path.
+  const integ = gameIntegration(ROOT), reconciled = new Set();
+  const recAt = (key) => { const [g, rest] = [key.slice(0, key.indexOf(':')), key.slice(key.indexOf(':') + 1)], [id, v] = rest.split('#'), r = records[g]?.[id];
+    if (!v) return r; if (v === 'portraitBackground') return r?.portraitBackground; return (r?.states || []).find((x) => 'states:' + x.id === v); };
+  for (const e of entries) {
+    const r = recAt(e.key), u = integ.byKey.get(e.key);
+    if (!r || !u || u.path !== r.suggestedFilename || u.sha256 !== e.s.sha256) continue;
+    r.assetPath = r.suggestedFilename;
+    if (r.kind === 'death-screen') r.selectedSource = { repository: integ.game.repo, branch: integ.game.branch, path: r.assetPath, gitBlob: e.s.blob, sha256: e.s.sha256, dimensions: '314x206' };
+    reconciled.add(e.key);
+  }
+  const previewOf = (key) => { const r = recAt(key); return previewPath({ key, path: reconciled.has(key) ? r.assetPath : null }); };
+  return { B, reg, chapter, problems, records, entries, refs, reconciled, previewOf };
 }
 
 function mergeRecords(art, records) {
@@ -189,16 +203,17 @@ function mergeRecords(art, records) {
 function run(mode) {
   const plan = buildInstall();
   if (plan.problems.length) { plan.problems.forEach((p) => console.log('  x ' + p)); console.log('RESULT: REFUSED - ' + plan.problems.length + ' problem(s); nothing written.'); return 1; }
-  const { B, records, entries, refs } = plan;
+  const { B, records, entries, refs, reconciled, previewOf } = plan;
   const art = readJson(R('story/artwork.draft.json'));
   mergeRecords(art, records);
-  const batch = entries.map((e) => ({ key: e.key, file: R(e.s.rel), status: 'approved', source: { repo: B.sourceRepo, ref: B.sourceRef, commit: e.s.commit, path: e.s.rel } }));
+  // A reconciled record's preview was registered by the game's publish (it cites that build): never re-register it.
+  const batch = entries.filter((e) => !reconciled.has(e.key)).map((e) => ({ key: e.key, file: R(e.s.rel), status: 'approved', source: { repo: B.sourceRepo, ref: B.sourceRef, commit: e.s.commit, path: e.s.rel } }));
   const manifest = {
     schema: 'ch6-installation-manifest-v1',
     about: 'Storyboard-only proof that every installed Chapter 6 image is the exact owner-selected review PNG. Written by tools/sync/ch6-art-integration.mjs; re-checked by tools/storyboard/qa-ch6-artwork.mjs.',
     bindings: BINDINGS,
     records: entries.map((e) => ({ key: e.key, kind: e.what, source: e.s.rel, sourceCommit: e.s.commit, sourceGitBlob: e.s.blob, sha256: e.s.sha256,
-      size: [e.s.png.width, e.s.png.height], destination: previewPath({ key: e.key, path: null }) })),
+      size: [e.s.png.width, e.s.png.height], destination: previewOf(e.key) })),
     conditionalReferences: refs.map((r) => ({ id: r.id, focus: r.focus, source: r.s.rel, sourceCommit: r.s.commit, sourceGitBlob: r.s.blob, sha256: r.s.sha256,
       size: [r.s.png.width, r.s.png.height], destination: r.dest, ...(r.unbound ? { unbound: true } : {}) }))
   };
@@ -230,7 +245,7 @@ function run(mode) {
       if (!have) errs.push(g + ':' + id + ' missing'); else if (norm(want) !== norm(have)) errs.push(g + ':' + id + ' differs from a fresh build');
     }
     const prev = readJson(R('story/artwork-preview.json')).images;
-    for (const e of entries) { const p = prev[e.key]; if (!p || p.sha256 !== e.s.sha256 || p.file !== previewPath({ key: e.key, path: null })) errs.push(e.key + ' preview missing or different'); }
+    for (const e of entries) { const p = prev[e.key]; if (!p || p.sha256 !== e.s.sha256 || p.file !== previewOf(e.key)) errs.push(e.key + ' preview missing or different'); }
     for (const r of refs) { if (!fs.existsSync(R(r.dest)) || sha256(fs.readFileSync(R(r.dest))) !== r.s.sha256) errs.push('reference ' + r.dest + ' missing or different'); }
     if (JSON.stringify(readJson(R(MANIFEST))) !== JSON.stringify(manifest)) errs.push(MANIFEST + ' differs from a fresh build');
     if (JSON.stringify(readJson(R(PROPOSAL))) !== JSON.stringify(proposal)) errs.push(PROPOSAL + ' differs from a fresh build');
@@ -246,7 +261,7 @@ function run(mode) {
   for (const ref of refs) { fs.mkdirSync(path.dirname(R(ref.dest)), { recursive: true }); fs.writeFileSync(R(ref.dest), ref.s.buf); }
   writeJson(R(MANIFEST), manifest);
   writeJson(R(PROPOSAL), proposal);
-  console.log('RESULT: installed ' + entries.length + ' records and ' + refs.length + ' conditional references. Next: node tools/sync/check-canon.mjs && node tools/storyboard/qa-ch6-artwork.mjs');
+  console.log('RESULT: installed ' + entries.length + ' records (' + reconciled.size + ' integrated by the game) and ' + refs.length + ' conditional references. Next: node tools/sync/check-canon.mjs && node tools/storyboard/qa-ch6-artwork.mjs');
   return 0;
 }
 

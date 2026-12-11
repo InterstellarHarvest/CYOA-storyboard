@@ -12,7 +12,7 @@
 // C  pixel contracts: native sizes; scenes, states, backgrounds, Focus and death art fully opaque; NPC foregrounds
 //    binary alpha (0/255 only), no hidden RGB under alpha 0, independent of the background (review composite =
 //    background + foreground, every pixel)
-// D  records: approved, assetPath null, notes name the approved SHA-256 first (the game's approvedSha rule), scene
+// D  records: approved with no path, or integrated (docs/156) at exactly suggestedFilename as the game report proves; notes name the approved SHA-256 first (the game's approvedSha rule), scene
 //    states use only importer keys, selections only at/if over known Chapter 6 flags/checks and nodes of that scene
 // E  all 170 nodes resolve: scene, portrait + its background, Focus, fatality art; four departures
 // F  exclusivity: for every reachable state (sound over-approximation, tools/storyboard/ch6-art-model.mjs) at most one
@@ -25,7 +25,7 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { abstractStates, holds, randomPlays, decodeRGBA as rgba } from './ch6-art-model.mjs';
-import { ch6NarrativeAsBound } from '../sync/lib.mjs';
+import { ch6NarrativeAsBound, gameIntegration } from '../sync/lib.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const R = (p) => path.join(ROOT, p);
@@ -46,6 +46,8 @@ const preview = J('story/artwork-preview.json').images;
 const chRaw = fs.readFileSync(R('story/chapters/chapter-06.draft.json'));
 const ch = JSON.parse(chRaw.toString('utf8'));
 const N = ch.nodes, nodeIds = Object.keys(N);
+const INTEG = gameIntegration(ROOT);
+const SELECTED = (r) => r && ['approved', 'integrated'].includes(r.status);
 
 // H (first): the narrative is the one the art was produced and bound for.
 // docs/156: the gameplay activation changed chapter metadata only. Undoing exactly the recorded activation corrections
@@ -115,7 +117,10 @@ for (const r of installed) {
   ok(dst && sha256(dst) === r.sha256 && Buffer.compare(src, dst) === 0, r.destination + ': destination is byte-identical to its source');
   if (!r.ref) {
     const p = preview[r.key];
-    ok(p && p.file === r.destination && p.sha256 === r.sha256 && p.source.path === r.source && p.source.commit === r.sourceCommit && p.source.repo === B.sourceRepo, r.key + ': artwork-preview provenance');
+    // Approved: the preview cites its review source. Integrated (docs/156): it cites the game build that uses it, at the production path.
+    const cites = p && ((p.source.path === r.source && p.source.commit === r.sourceCommit && p.source.repo === B.sourceRepo)
+      || (INTEG.game && p.source.repo === INTEG.game.repo && p.source.commit === INTEG.game.commit && 'assets/selected/' + p.source.path === r.destination));
+    ok(p && p.file === r.destination && p.sha256 === r.sha256 && cites, r.key + ': artwork-preview provenance');
   }
 }
 for (const [k, p] of Object.entries(preview)) if (/(catering\/|ch6_)/.test(k)) ok(installed.some((r) => r.key === k), 'every Chapter 6 preview is in the installation manifest: ' + k);
@@ -165,8 +170,13 @@ for (const n of Object.values(N)) {
 }
 const condOk = (c) => Object.entries(c || {}).every(([k, v]) => (k === 'flag' || k === 'notFlag') ? flagsKnown.has(v) : k === 'flagIs' ? flagsKnown.has(v[0]) : ['passed', 'failed', 'untried'].includes(k) ? checksKnown.has(v) : ['has', 'lacks'].includes(k));
 const firstSha = (r) => (/SHA-256[^0-9a-f]{0,3}([0-9a-f]{64})/.exec(String(r.notes || '')) || [])[1];
+// Exactly one of two states (docs/156 section 7; the Chapter 5 rule, game docs/109 section 10): approved with no game path, or
+// integrated at exactly its suggestedFilename with story/game-integration.json listing the key once, at that path, with the
+// SHA-256 its notes name first.
+const stateOk = (key, r) => (r.status === 'approved' && r.assetPath === null)
+  || (r.status === 'integrated' && r.assetPath === r.suggestedFilename && INTEG.byKey.get(key)?.path === r.assetPath && INTEG.byKey.get(key)?.sha256 === firstSha(r));
 const checkRecord = (key, r, kind, dims) => {
-  ok(r && r.kind === kind && r.dimensions === dims && r.status === 'approved' && r.assetPath === null && /^art\/[a-z0-9_./-]+\.png$/.test(r.suggestedFilename || ''), key + ': ' + kind + ' ' + dims + ', approved, assetPath null, production-style suggestedFilename');
+  ok(r && r.kind === kind && r.dimensions === dims && stateOk(key, r) && /^art\/[a-z0-9_./-]+\.png$/.test(r.suggestedFilename || ''), key + ': ' + kind + ' ' + dims + ', approved with no path or integrated at its suggestedFilename (game report), production-style suggestedFilename');
   ok(r && firstSha(r) === preview[key]?.sha256, key + ': notes name the approved SHA-256 first (game approvedSha rule)');
 };
 for (const sc of B.scenes) {
@@ -189,14 +199,14 @@ for (const d of B.deathScreens) { const r = art.deathScreens[d.id]; checkRecord(
 // ---- E: every node resolves ----------------------------------------------------------------------------------
 let resolvedNodes = 0;
 for (const [id, n] of Object.entries(N)) {
-  let good = ok(art.scenes[n.scene]?.status === 'approved' && preview['scenes:' + n.scene], id + ': scene ' + n.scene + ' has approved art');
+  let good = ok(SELECTED(art.scenes[n.scene]) && preview['scenes:' + n.scene], id + ': scene ' + n.scene + ' has approved art');
   if (n.speaker) {
     const pk = n.speaker + ':' + (n.pose || 'default');
-    good = ok(art.portraits[pk]?.status === 'approved' && preview['portraits:' + pk], id + ': portrait ' + pk) && good;
+    good = ok(SELECTED(art.portraits[pk]) && preview['portraits:' + pk], id + ': portrait ' + pk) && good;
     good = ok(art.portraits[pk]?.portraitBackgroundScene === n.scene && preview['scenes:' + n.scene + '#portraitBackground'], id + ': portrait background for ' + n.scene) && good;
   }
-  if (n.mode === 'focus') good = ok(art.focus[n.focus]?.status === 'approved' && preview['focus:' + n.focus], id + ': Focus ' + n.focus) && good;
-  if (n.endingArt || n.deathPopup) good = ok(n.endingArt === n.deathPopup?.artRef && art.deathScreens[n.endingArt]?.status === 'approved' && preview['deathScreens:' + n.endingArt], id + ': fatality art ' + n.endingArt) && good;
+  if (n.mode === 'focus') good = ok(SELECTED(art.focus[n.focus]) && preview['focus:' + n.focus], id + ': Focus ' + n.focus) && good;
+  if (n.endingArt || n.deathPopup) good = ok(n.endingArt === n.deathPopup?.artRef && SELECTED(art.deathScreens[n.endingArt]) && preview['deathScreens:' + n.endingArt], id + ': fatality art ' + n.endingArt) && good;
   if (good) resolvedNodes++;
 }
 ok(resolvedNodes === 170, 'all 170 nodes resolve their artwork (' + resolvedNodes + ')');
