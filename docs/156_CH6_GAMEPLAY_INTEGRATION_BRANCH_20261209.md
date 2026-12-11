@@ -69,3 +69,25 @@ No storyboard CI was triggered (no pull request event before the draft PR); the 
 2. Re-pin the game to the merge commit (`sync.js pull --rev <merge>`; content hash unchanged), run the content QA.
 3. Merge the game PR (normal merge).
 4. Reconciliation, as for Chapters 4 and 5: step A (`assetPath` = `suggestedFilename` for the 76 records; previews out of `pending-integration/`), the death export, then `sync.js publish` from the merged game commit; re-pin the game and drop its pending binding.
+
+## 7. Merge and integration-status reconciliation (2026-12-10)
+
+**Authorization:** Gameplay PMO acceptance on game PR #44 (2026-12-10): merge #92, re-pin the game to its merge, merge #44 normally, then the mechanical artwork reconciliation in separate tracked PRs. No public game deployment.
+
+- **This branch** was merged as PR #92: storyboard `main` `af6aeb92120f272a6984c52e69a2c964ff589cc1` (parents `5e99640` + `f9fb214`; same tree as `f9fb214`).
+- **Game #44** was re-pinned to `af6aeb9` (`cc66934`: revision stamps only; content `f5fc47bc813f` unchanged; content job 23/23, Chapter 6 browser 340/340) and merged as game `main` **`679f889f26466ed5719f3f570d9c985e7550af66`** (normal merge, same tree as `6ab10bd`). Main push QA run 48696612256: content success; browsers skipped on a push by design.
+
+Reconciliation branch `integration/ch06-art-reconciliation-20261210` (from `af6aeb9`; Chapter 5 precedent section 6):
+
+| Commit | What |
+|---|---|
+| `0a3da14` | Step A: `assetPath` = `suggestedFilename` for exactly the 76 Chapter 6 records, each verified byte for byte against the merged game's installed file; previews move out of `pending-integration/` through `register-art` (76 R100 renames, same approved source and bytes). |
+| `97fca06` | The seven fatal popups' `selectedSource` is the merged game file (`main`, git blob, SHA-256 = the first one their notes name); death export regenerated (only those seven entries change). |
+| `63c5ca4` | Written by the game's `sync.js publish` **from merged game `main` `679f889`**: the 76 records `integrated`, no other status changes; `story/game-integration.json` names that commit (400 images + 30 conditional references, 7 of them Chapter 6's bound Focus alternates). |
+| `ea93bc2` | Death export: the seven statuses `integrated`. |
+| `4738cdc` | `ch6-art-integration.mjs` reproduces the reconciled records when the game report proves them (`--check` passes; `--apply` is idempotent and never re-registers a reconciled preview). The stale notes the PMO deferred (76 × "Approved, not integrated: assetPath stays null…", 7 × "Chapter 6 stays notForGameplay…") are replaced by wording true in both states; each note still names its approved SHA-256 first. The installation manifest's destinations follow the moved previews. |
+| `2db39c8` | QA: `qa-ch6-artwork`, `qa-smoke` and `qa-ch6-artwork-browser` accept exactly two states: approved with no path, or integrated at exactly `suggestedFilename` with `game-integration.json` listing the key once at that path with the SHA-256 its notes name first (an integrated preview cites that build). Negative controls (a path without integration; a wrong SHA-256 in the report) fail `qa-ch6-artwork`, `qa-smoke` and check-canon. |
+
+Verification (local, every `storyboard-review.yml` step, Chromium + Firefox): all pass. check-canon OK; `ch6-art-integration --check` OK; `qa-ch6-artwork` 0 failed; death export 29; qa-browser 28/28, qa-timeline 136/136, qa-ch5-browser 28/28, qa-ch6-artwork-browser 22/22, qa-artwork-preview 64/64, art-lab 70 / 106.
+
+After this PR merges, the game re-pins to its merge commit and drops `art/catering.provenance.json` from `pendingArtBindings` (game docs/114 section 14).
