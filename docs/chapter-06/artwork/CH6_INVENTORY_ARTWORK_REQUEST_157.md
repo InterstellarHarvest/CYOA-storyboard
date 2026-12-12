@@ -1,7 +1,7 @@
 # Chapter 6 inventory enhancement: artwork request (docs/157)
 
 **To:** Artwork PMO. **From:** the Chapter 6 inventory continuity enhancement (storyboard docs/157, game docs/115).
-**Date:** 2026-12-11. **Status:** requested; nothing generated. Integration register: [`CH6_INVENTORY_ARTWORK_REGISTER_157.json`](CH6_INVENTORY_ARTWORK_REGISTER_157.json).
+**Date:** 2026-12-11. **Status:** complete. All nine owner-approved 2026-12-12 (v02 voucher slot, v01 otherwise), registered at `0d98b91` and installed by the game (docs/157 section 4). Integration register: [`CH6_INVENTORY_ARTWORK_REGISTER_157.json`](CH6_INVENTORY_ARTWORK_REGISTER_157.json).
 
 The owner approved four new Chapter 6 collectibles. Each needs an inventory slot image and an inspection image (8 images). One scene-state change is genuinely needed: the restored pressure cabinet without its handle (1 image). Nothing else changes, and **no approved artwork may be regenerated, redrawn or re-encoded**.
 

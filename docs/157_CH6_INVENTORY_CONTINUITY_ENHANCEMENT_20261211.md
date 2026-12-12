@@ -66,33 +66,46 @@ The other new text is the suggested narrative as given.
 
 ## 4. Artwork
 
-- **Item demands:** 8 records `not-started` in `story/artwork.draft.json`, at `art/items/catering/<id>_{slot,inspect}.png` (96×96 hard-alpha slot, 565×451 opaque inspect). No placeholder file is produced. The game draws its labelled runtime DEV PLACEHOLDER until selections are registered.
-- **One scene-state change.** The approved restored-cabinet Focus (E06 v02, handwasher priority) shows the handle in its socket, so a targeted variant with the handle removed is requested (an edit of that frame, not a regeneration). Until it is approved, the kept-handle state shows the existing frame. This is a known, documented contradiction that blocks merge.
+**All nine images are owner-approved (2026-12-12) and registered.** The v02 voucher slot was selected; v01 for every other image. Commits on this branch: `cc02a53` (cabinet), `0bf3a41` (voucher slot), `ce0d2dd` (the other seven). Registration: `0d98b91`.
+
+| Image | Selection | SHA-256 | Registered as |
+|---|---|---|---|
+| Wooden ball slot / inspect | v01 / v01 | `fa9eb6a2e0d4…` / `028b2bd40ec1…` | `items:ch6_educational_wooden_ball#slot` / `#inspect` |
+| Emergency dinner slot / inspect | v01 / v01 | `ed1bc651284b…` / `4da0ad839859…` | `items:ch6_concentrated_emergency_dinner#…` |
+| Selector handle slot / inspect | v01 / v01 | `4181fac11bcf…` / `c91591a8b149…` | `items:ch6_detachable_selector_handle#…` |
+| Dinner voucher slot / inspect | **v02** / v01 | `7ccd9fb864b8…` / `b945c29050eb…` | `items:ch6_complimentary_dinner_voucher#…` |
+| Cabinet, handle removed | E06 v01 | `efd0b9272820…` | conditional reference `pressure_cabinet_handle_removed` |
+
+- **Items:** `tools/sync/register-art.mjs` registered the eight images `approved` from their review commits, byte-for-byte into `assets/selected/pending-integration/items/<id>/{slot,inspect}.png`. Each record's notes name its approved SHA-256 first. `assetPath` stays null until the post-merge reconciliation (docs/105); the game binds them pending integration (game docs/115).
+- **Cabinet:** E06 v01 (handle removed) is an edit of the approved handwasher-priority frame. 533 pixels changed, all inside x303–338, y141–178 (the requested box was x285–375, y115–195): only the handle is gone, everything else is the approved frame. It went into the Ch6 register and binding plan and was installed by `ch6-art-integration.mjs --apply` as the eleventh conditional reference. Binding:
+  - `pressure_cabinet_handle_removed` at `ch6_pressure_cabinet` if `flag ch6_selector_handle_taken`;
+  - `pressure_cabinet_handwasher_priority` narrowed to `flag ch6_handwasher_restored` + `notFlag ch6_selector_handle_taken`.
+
+  The four reachable cabinet states now show: nothing done → handle missing; handle back in place → installed; restored → handwasher priority; handle kept → handle removed. The earlier contradiction (the kept handle drawn in its socket) is resolved.
+- **Nothing else changed:** no other record, reference, hash or status. The regenerator rewrote only the cabinet record's notes (its alternates list), the proposal and the manifest. The node map changed in that one row.
 - **Request and register:**
-  - [`docs/chapter-06/artwork/CH6_INVENTORY_ARTWORK_REQUEST_157.md`](chapter-06/artwork/CH6_INVENTORY_ARTWORK_REQUEST_157.md): specifications, reference crops, and the places checked and not needed;
-  - [`CH6_INVENTORY_ARTWORK_REGISTER_157.json`](chapter-06/artwork/CH6_INVENTORY_ARTWORK_REGISTER_157.json): the nine demands, from request to installation;
-  - [`review/inventory-157/`](chapter-06/artwork/review/inventory-157/): exact-pixel crops of approved E06 v02 and C08 v02 frames.
-- **Binding plan.** Each new node joins the scene-state `at` lists of its sibling nodes:
+  - [`docs/chapter-06/artwork/CH6_INVENTORY_ARTWORK_REQUEST_157.md`](chapter-06/artwork/CH6_INVENTORY_ARTWORK_REQUEST_157.md): specifications, reference crops;
+  - [`CH6_INVENTORY_ARTWORK_REGISTER_157.json`](chapter-06/artwork/CH6_INVENTORY_ARTWORK_REGISTER_157.json): the nine demands, each with selection, SHA-256, registration and game installation commits.
+- **Binding plan (from the enhancement):** each new node joins the scene-state `at` lists of its sibling nodes:
   - the voucher node joins the four banquet states;
   - the emergency-dinner conversation joins `dinner_slumped` / `dinner_deflated`, as the presenter does;
   - the handle node joins `standby`, as `ch6_pressure_restore` does.
 
-  `ch6-art-integration --apply` regenerated the selections. Only those node names (and the node lists in the record notes) changed; no image, hash or status changed. Approved art: untouched.
-
 ## 5. QA (local)
 
-Every storyboard-review step was run locally on this branch: 13 static gates, the 7 browser suites (Chromium + Firefox) and the new inventory suite.
+Every storyboard-review step was run locally on this branch at `0d98b91` (after the art registration): 13 static gates, the 7 browser suites (Chromium + Firefox) and the new inventory suite.
 
 | Suite | Result |
 |---|---|
 | check-canon, Chapter 5 (3 suites), Chapter 6 art installation `--check`, qa-sync, Chapter 3 (2), smoke, death export, Prologue lab static | pass |
 | `qa-ch6-narrative` (independent authored-graph audit) | pass: 174 nodes, 538 cards (+26), 7 fatal, 4 survivors, 18 check ids / 10 families, 0 unwitnessed |
-| `qa-ch6-artwork` | **1642/1642**: 174 nodes resolve their art, exclusivity over 1,741,409 abstract states, 6,000 seeded playthroughs reach all 174 nodes |
-| **`qa-ch6-inventory` (new)** | **144/144** (A–I below) |
+| `qa-ch6-artwork` | **1658/1658**: 174 nodes resolve their art, 87 installed images (76 + 11 references), exclusivity over 1,741,409 abstract states, 6,000 seeded playthroughs reach all 174 nodes and show every bound alternate, including the handle-removed cabinet |
+| **`qa-ch6-inventory` (new)** | **186/186** (A–I below) |
 | Browser: navigation 28/28, timeline 136/136, Chapter 5 28/28, Chapter 6 artwork 22/22 (174 cards), previews 64/64, Prologue lab site 70/70, lab 106/106 | pass |
 
 **`qa-ch6-inventory`** (exact rules, independent of the game):
-- A: the record and schema.
+- A: the record and schema; the eight item images approved, each equal byte-for-byte to its register selection, its record's approved SHA-256 and its registered preview.
+- A2: the handle-removed cabinet installed byte-for-byte; the four reachable cabinet states pick the right frame and never overlap; the pixels differ from handwasher priority only inside the requested box.
 - B: once-only, proved statically over every card.
 - C: each item acquired with no carried inventory from each of the five arrivals (20).
 - D: one playthrough per arrival and departure collects all four and leaves holding them (20).
@@ -104,21 +117,20 @@ Every storyboard-review step was run locally on this branch: 13 static gates, th
 
 **QA changes (each restates its old meaning; none is loosened):**
 - `ch6-art-model` and `qa-ch6-narrative` start the full kit with the *earlier* items Chapter 6 reads. Chapter 6's own items start absent and are tracked exactly. `lacks` on any other item is refused, because the superset argument behind the exclusivity proof needs it.
-- `qa-ch6-artwork` and the two browser suites expect 170 bound nodes plus the recorded enhancement nodes.
+- `qa-ch6-artwork` and the two browser suites expect 170 bound nodes plus the recorded enhancement nodes. `qa-ch6-artwork` also counts the enhancement's one conditional reference (from the inventory register), and accepts item previews registered from the inventory register.
 - The node map gains 4 rows.
 
 ## 6. Open items for the owner
 
 1. The three text additions in section 2.
-2. Artwork: nine images (section 4). Merge waits for their approval, registration and installation.
-3. When the cabinet variant is approved, its binding is applied: the variant `if flag ch6_selector_handle_taken`; handwasher priority narrowed with `notFlag ch6_selector_handle_taken`.
-4. **Possession gates vs CI time** (game docs/115 section 6). The eleven `lacks` gates keep the four items in the game's Chapter 6 witness-walk key, which doubles each Chapter 6 import (~73 s → ~151 s); the game's content QA job goes from ~36 to ~71 min. Section B above proves that the flags alone already make each pickup once-only.
+2. **Possession gates vs CI time** (game docs/115 section 6). The eleven `lacks` gates keep the four items in the game's Chapter 6 witness-walk key, which doubles each Chapter 6 import (~73 s → ~151 s); the game's content QA job goes from ~36 to ~71 min. Section B above proves that the flags alone already make each pickup once-only.
    - Kept as the brief asks, with the game's CI limit raised.
    - Dropping the gates is a mechanical change to this record and the eleven cards, if preferred.
+3. The owner's review of both PRs, including the art as it appears in the game (game docs/115 section 7). The artwork is approved, registered and installed.
 
-## 7. Merge order (after the owner's approval, including the artwork)
+## 7. Merge order (after the owner's approval)
 
-1. Register the approved selections here (`register-art.mjs`) and install the cabinet variant reference with its binding.
-2. The game installs the files, pins this branch's new head, and leaves the fixture profile; QA reruns.
-3. Merge this PR normally, then re-pin the game to the merge commit (mechanical), then merge the game PR normally.
-4. Reconciliation as for Chapters 4–6: production paths, `sync.js publish`, `integrated`.
+1. ~~Register the approved selections and install the cabinet reference with its binding.~~ Done (`0d98b91`).
+2. ~~The game installs the files, pins this branch's head and leaves the fixture profile; QA reruns.~~ Done (game docs/115).
+3. Merge this PR normally. Then re-pin the game to the merge commit (mechanical) and merge the game PR normally.
+4. Reconciliation as for Chapters 4–6: production paths for the eight item records, `sync.js publish`, `integrated`; the game drops its pending binding.
