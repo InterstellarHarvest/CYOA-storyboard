@@ -1,0 +1,178 @@
+{
+  "schema": "ch6-inventory-artwork-register-v1",
+  "about": "Chapter 6 inventory continuity enhancement (storyboard docs/157, game docs/115): every artwork demand, and its state from request to installation. Request: docs/chapter-06/artwork/CH6_INVENTORY_ARTWORK_REQUEST_157.md. Update each entry when the owner selects (selection, sha256), when tools/sync/register-art.mjs registers it (registered: storyboard commit), and when the game installs it byte for byte (installedByGame: game commit). Merge is blocked until all nine are installed.",
+  "requested": "2026-12-11",
+  "notNeeded": [
+    "catering/industrial_scullery scene states (cabinet closed)",
+    "catering/digestive_demonstration + C08 Focus (one of many balls)",
+    "catering/food_expo + C06a Focus + C09 conversation (package handed over in conversation)",
+    "catering/banquet_hall + F03 Focus and registered states (ticket narrated)"
+  ],
+  "demands": [
+    {
+      "key": "items:ch6_educational_wooden_ball#slot",
+      "kind": "item-slot",
+      "item": "ch6_educational_wooden_ball",
+      "name": "EDUCATIONAL WOODEN BALL",
+      "dimensions": "96x96",
+      "pixels": "transparent RGBA, hard 0/255 alpha",
+      "gamePath": "art/items/catering/ch6_educational_wooden_ball_slot.png",
+      "givenAt": "chapter-06:ch6_digestive_ball",
+      "status": "not-started",
+      "selection": null,
+      "sha256": null,
+      "registered": null,
+      "installedByGame": null
+    },
+    {
+      "key": "items:ch6_educational_wooden_ball#inspect",
+      "kind": "item-inspect",
+      "item": "ch6_educational_wooden_ball",
+      "name": "EDUCATIONAL WOODEN BALL",
+      "dimensions": "565x451",
+      "pixels": "opaque RGB",
+      "gamePath": "art/items/catering/ch6_educational_wooden_ball_inspect.png",
+      "givenAt": "chapter-06:ch6_digestive_ball",
+      "status": "not-started",
+      "selection": null,
+      "sha256": null,
+      "registered": null,
+      "installedByGame": null
+    },
+    {
+      "key": "items:ch6_concentrated_emergency_dinner#slot",
+      "kind": "item-slot",
+      "item": "ch6_concentrated_emergency_dinner",
+      "name": "CONCENTRATED EMERGENCY DINNER",
+      "dimensions": "96x96",
+      "pixels": "transparent RGBA, hard 0/255 alpha",
+      "gamePath": "art/items/catering/ch6_concentrated_emergency_dinner_slot.png",
+      "givenAt": "chapter-06:ch6_food_emergency_dinner",
+      "status": "not-started",
+      "selection": null,
+      "sha256": null,
+      "registered": null,
+      "installedByGame": null
+    },
+    {
+      "key": "items:ch6_concentrated_emergency_dinner#inspect",
+      "kind": "item-inspect",
+      "item": "ch6_concentrated_emergency_dinner",
+      "name": "CONCENTRATED EMERGENCY DINNER",
+      "dimensions": "565x451",
+      "pixels": "opaque RGB",
+      "gamePath": "art/items/catering/ch6_concentrated_emergency_dinner_inspect.png",
+      "givenAt": "chapter-06:ch6_food_emergency_dinner",
+      "status": "not-started",
+      "selection": null,
+      "sha256": null,
+      "registered": null,
+      "installedByGame": null
+    },
+    {
+      "key": "items:ch6_detachable_selector_handle#slot",
+      "kind": "item-slot",
+      "item": "ch6_detachable_selector_handle",
+      "name": "DETACHABLE SELECTOR HANDLE",
+      "dimensions": "96x96",
+      "pixels": "transparent RGBA, hard 0/255 alpha",
+      "gamePath": "art/items/catering/ch6_detachable_selector_handle_slot.png",
+      "givenAt": "chapter-06:ch6_pressure_handle_keep",
+      "status": "not-started",
+      "selection": null,
+      "sha256": null,
+      "registered": null,
+      "installedByGame": null
+    },
+    {
+      "key": "items:ch6_detachable_selector_handle#inspect",
+      "kind": "item-inspect",
+      "item": "ch6_detachable_selector_handle",
+      "name": "DETACHABLE SELECTOR HANDLE",
+      "dimensions": "565x451",
+      "pixels": "opaque RGB",
+      "gamePath": "art/items/catering/ch6_detachable_selector_handle_inspect.png",
+      "givenAt": "chapter-06:ch6_pressure_handle_keep",
+      "status": "not-started",
+      "selection": null,
+      "sha256": null,
+      "registered": null,
+      "installedByGame": null
+    },
+    {
+      "key": "items:ch6_complimentary_dinner_voucher#slot",
+      "kind": "item-slot",
+      "item": "ch6_complimentary_dinner_voucher",
+      "name": "COMPLIMENTARY DINNER VOUCHER",
+      "dimensions": "96x96",
+      "pixels": "transparent RGBA, hard 0/255 alpha",
+      "gamePath": "art/items/catering/ch6_complimentary_dinner_voucher_slot.png",
+      "givenAt": "chapter-06:ch6_banquet_voucher",
+      "status": "not-started",
+      "selection": null,
+      "sha256": null,
+      "registered": null,
+      "installedByGame": null
+    },
+    {
+      "key": "items:ch6_complimentary_dinner_voucher#inspect",
+      "kind": "item-inspect",
+      "item": "ch6_complimentary_dinner_voucher",
+      "name": "COMPLIMENTARY DINNER VOUCHER",
+      "dimensions": "565x451",
+      "pixels": "opaque RGB",
+      "gamePath": "art/items/catering/ch6_complimentary_dinner_voucher_inspect.png",
+      "givenAt": "chapter-06:ch6_banquet_voucher",
+      "status": "not-started",
+      "selection": null,
+      "sha256": null,
+      "registered": null,
+      "installedByGame": null
+    },
+    {
+      "key": "conditional-focus:catering/industrial_scullery/pressure_cabinet#pressure_cabinet_handle_removed",
+      "kind": "focus-state",
+      "id": "pressure_cabinet_handle_removed",
+      "register": "E06 v02 (handle removed)",
+      "dimensions": "564x278",
+      "pixels": "opaque RGB",
+      "editOf": {
+        "path": "tools/prologue-art-lab/assets/approved/conditional-production-references/chapter-06/industrial_scullery/pressure_cabinet_handwasher_priority.png",
+        "sha256": "e91bb23397996fcc8d7df2632306b3f50147c06f59481d6f8d99557b94374d0d"
+      },
+      "unchangedOutside": {
+        "x": [
+          285,
+          375
+        ],
+        "y": [
+          115,
+          195
+        ]
+      },
+      "reviewFile": "docs/chapter-06/artwork/review/E06_pressure_cabinet_handle_removed_v01_564x278.png",
+      "referenceDestination": "tools/prologue-art-lab/assets/approved/conditional-production-references/chapter-06/industrial_scullery/pressure_cabinet_handle_removed.png",
+      "gamePath": "art/focus/catering/industrial_scullery/pressure_cabinet/states/pressure_cabinet_handle_removed.png",
+      "binding": {
+        "at": [
+          "chapter-06:ch6_pressure_cabinet"
+        ],
+        "if": {
+          "flag": "ch6_selector_handle_taken"
+        },
+        "narrows": {
+          "pressure_cabinet_handwasher_priority": {
+            "flag": "ch6_handwasher_restored",
+            "notFlag": "ch6_selector_handle_taken"
+          }
+        }
+      },
+      "until": "the restored cabinet shows pressure_cabinet_handwasher_priority (handle drawn in its socket) after the handle is kept: a known, documented contradiction that blocks merge",
+      "status": "not-started",
+      "selection": null,
+      "sha256": null,
+      "registered": null,
+      "installedByGame": null
+    }
+  ]
+}

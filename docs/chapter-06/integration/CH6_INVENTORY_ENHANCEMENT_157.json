@@ -1,0 +1,444 @@
+{
+  "schema": "cyoa-ch6-inventory-enhancement-v1",
+  "about": "Chapter 6 inventory continuity enhancement (storyboard docs/157; owner-approved four carry-forward collectibles, 2026-12-11). The exact, undoable narrative delta on top of the activated Chapter 6 (docs/chapter-06/integration/CH6_ACTIVATION_156.json): undoing it in reverse order rebuilds narrativeBefore byte for byte, so the Chapter 6 art pin (the narrative the art was bound for) stays exact. tools/sync/lib.mjs ch6NarrativeAsBound undoes it before the activation corrections.",
+  "narrativeBefore": {
+    "gitBlob": "1c6cfe95d3c1bc32bb1c70af73632212c4548b34",
+    "note": "the activated narrative at storyboard main a89eb9b"
+  },
+  "narrativeAfter": {
+    "gitBlob": "03773924348338934b42381432a5a8621da7c35d"
+  },
+  "items": [
+    "ch6_educational_wooden_ball",
+    "ch6_concentrated_emergency_dinner",
+    "ch6_detachable_selector_handle",
+    "ch6_complimentary_dinner_voucher"
+  ],
+  "flags": [
+    "ch6_wooden_ball_taken",
+    "ch6_emergency_dinner_taken",
+    "ch6_selector_handle_taken",
+    "ch6_dinner_voucher_taken"
+  ],
+  "addedNodes": [
+    {
+      "id": "ch6_digestive_ball",
+      "after": "ch6_digestive_watch",
+      "node": {
+        "mode": "narrative",
+        "scene": "catering/digestive_demonstration",
+        "text": "You retrieve one of the colored wooden balls from the demonstration bucket.\n\nAt least something has managed to complete the digestive cycle today.\n\nYou put it in your pocket.",
+        "choices": [
+          {
+            "id": "inspect",
+            "kind": "action",
+            "text": "EXAMINE THE TOILET.",
+            "to": "ch6_digestive_toilet"
+          },
+          {
+            "id": "directions",
+            "kind": "spoken",
+            "text": "WHERE IS THE ACTUAL RESTROOM?",
+            "to": "ch6_digestive_directions"
+          },
+          {
+            "id": "cooking",
+            "kind": "action",
+            "text": "CONTINUE TOWARD THE COOKING EXHIBITION.",
+            "to": "ch6_cooking_demo"
+          },
+          {
+            "id": "food",
+            "kind": "action",
+            "text": "RETURN TO THE FOOD EXHIBITION.",
+            "to": "ch6_food_digestive_display"
+          }
+        ],
+        "effects": {
+          "give": [
+            "ch6_educational_wooden_ball"
+          ],
+          "set": {
+            "ch6_wooden_ball_taken": true
+          }
+        },
+        "notes": "Inventory continuity enhancement (docs/157): optional, once-only pickup from the demonstration bucket beside the cutaway toilet. Reached from the toilet Focus or after watching the demonstration; never requires sitting on the display fixture (the SEAT OF LEARNING fatality is unchanged). No Chapter 6 use."
+      }
+    },
+    {
+      "id": "ch6_food_emergency_dinner",
+      "after": "ch6_food_seeds",
+      "node": {
+        "mode": "dialogue",
+        "scene": "catering/food_expo",
+        "text": [
+          "For emergencies. You never know when you might find yourself somewhere without adequate catering facilities.",
+          {
+            "desc": "He hands you a remarkably small sealed package.\n\nYou can think of several emergencies. None of them involves a shortage of food.\n\nYou put it in your pocket."
+          }
+        ],
+        "choices": [
+          {
+            "id": "inspect",
+            "kind": "action",
+            "text": "EXAMINE THE SIX-SECOND DINNER.",
+            "to": "ch6_food_dinner_focus",
+            "if": {
+              "notFlag": "ch6_food_dinner_finished"
+            },
+            "missingReason": "DEMONSTRATION SUSPENDED"
+          },
+          {
+            "id": "presenter",
+            "kind": "action",
+            "text": "SPEAK TO THE DEMONSTRATOR.",
+            "to": "ch6_food_presenter"
+          },
+          {
+            "id": "restroom",
+            "kind": "action",
+            "text": "FOLLOW THE RESTROOM SYMBOL.",
+            "to": "ch6_food_digestive_display"
+          },
+          {
+            "id": "hall",
+            "kind": "action",
+            "text": "RETURN TO THE EXHIBITION HALL.",
+            "to": "ch6_food_expo_boundary"
+          }
+        ],
+        "speaker": "ch6_food_presenter",
+        "pose": "default",
+        "effects": {
+          "give": [
+            "ch6_concentrated_emergency_dinner"
+          ],
+          "set": {
+            "ch6_emergency_dinner_taken": true
+          }
+        },
+        "notes": "Inventory continuity enhancement (docs/157): the complimentary sealed sample of the edible product, offered by the presenter before or after the demonstration (watched, won or foam-released); never requires the dinner challenge. Distinct from the expanding display simulant. Not consumed in Chapter 6."
+      }
+    },
+    {
+      "id": "ch6_pressure_handle_keep",
+      "after": "ch6_pressure_restore",
+      "node": {
+        "mode": "narrative",
+        "scene": "catering/industrial_scullery",
+        "text": "You pull the handle from its socket. The selector stays at HANDWASHER PRIORITY.\n\nAt least nobody can put the dishwasher back on without finding another one.\n\nYou put the handle away.",
+        "choices": [
+          {
+            "id": "wc",
+            "kind": "action",
+            "text": "GO TO THE PUBLIC RESTROOM.",
+            "to": "ch6_wc_repaired",
+            "if": {
+              "notFlag": "ch6_public_wc_seen"
+            },
+            "displayGroup": "go_wc"
+          },
+          {
+            "id": "wc_again",
+            "kind": "action",
+            "text": "RETURN TO THE PUBLIC RESTROOM.",
+            "to": "ch6_wc_repaired",
+            "if": {
+              "flag": "ch6_public_wc_seen"
+            },
+            "displayGroup": "go_wc"
+          },
+          {
+            "id": "walkway",
+            "kind": "action",
+            "text": "FOLLOW THE SERVICE WALKWAY.",
+            "to": "ch6_scullery_walkway"
+          },
+          {
+            "id": "banquet",
+            "kind": "action",
+            "text": "FOLLOW THE PASSAGE TO THE BANQUET HALL.",
+            "to": "ch6_banquet_boundary"
+          }
+        ],
+        "effects": {
+          "give": [
+            "ch6_detachable_selector_handle"
+          ],
+          "set": {
+            "ch6_selector_handle_taken": true
+          }
+        },
+        "notes": "Inventory continuity enhancement (docs/157): only after the handwasher pressure is restored (either retrieval method). The selector stays at HANDWASHER PRIORITY; the auxiliary dishwashing consequence and the independently supplied toilet are unchanged. Exits match ch6_pressure_restore (the restroom is the repaired one in every restored state)."
+      }
+    },
+    {
+      "id": "ch6_banquet_voucher",
+      "after": "ch6_banquet_ring",
+      "node": {
+        "mode": "narrative",
+        "scene": "catering/banquet_hall",
+        "text": "A little ticket emerges from the reception machine.\n\nCOMPLIMENTARY DINNER.\n\nYou have spent a considerable portion of the afternoon attempting to avoid dinner.\n\nYou put the ticket in your pocket.",
+        "choices": [
+          {
+            "id": "table",
+            "kind": "action",
+            "text": "APPROACH THE BANQUET TABLE.",
+            "to": "ch6_banquet_table"
+          },
+          {
+            "id": "edge",
+            "kind": "action",
+            "text": "WALK AROUND THE EDGE OF THE HALL.",
+            "to": "ch6_banquet_perimeter"
+          },
+          {
+            "id": "hall",
+            "kind": "action",
+            "text": "RETURN TO THE BANQUET ENTRANCE.",
+            "to": "ch6_banquet_boundary"
+          }
+        ],
+        "effects": {
+          "give": [
+            "ch6_complimentary_dinner_voucher"
+          ],
+          "set": {
+            "ch6_dinner_voucher_taken": true
+          }
+        },
+        "notes": "Inventory continuity enhancement (docs/157): offered by all five registrations (ONE, TWO, FOUR, the family portrait, the wedding ring) and on every later visit to the registered reception machine, including saves made before the enhancement. No Chapter 6 use."
+      }
+    }
+  ],
+  "insertedChoices": [
+    {
+      "node": "ch6_digestive_toilet",
+      "index": 3,
+      "choice": {
+        "id": "wooden_ball",
+        "kind": "action",
+        "text": "TAKE ONE OF THE WOODEN BALLS.",
+        "to": "ch6_digestive_ball",
+        "if": {
+          "notFlag": "ch6_wooden_ball_taken",
+          "lacks": "ch6_educational_wooden_ball"
+        },
+        "missingReason": "WOODEN BALL ALREADY TAKEN"
+      }
+    },
+    {
+      "node": "ch6_digestive_watch",
+      "index": 2,
+      "choice": {
+        "id": "wooden_ball",
+        "kind": "action",
+        "text": "TAKE ONE OF THE WOODEN BALLS.",
+        "to": "ch6_digestive_ball",
+        "if": {
+          "notFlag": "ch6_wooden_ball_taken",
+          "lacks": "ch6_educational_wooden_ball"
+        },
+        "missingReason": "WOODEN BALL ALREADY TAKEN"
+      }
+    },
+    {
+      "node": "ch6_food_presenter",
+      "index": 2,
+      "choice": {
+        "id": "emergency_dinner",
+        "kind": "action",
+        "text": "ACCEPT A COMPLIMENTARY EMERGENCY DINNER.",
+        "to": "ch6_food_emergency_dinner",
+        "if": {
+          "notFlag": "ch6_emergency_dinner_taken",
+          "lacks": "ch6_concentrated_emergency_dinner"
+        },
+        "missingReason": "EMERGENCY DINNER ALREADY ACCEPTED"
+      }
+    },
+    {
+      "node": "ch6_pressure_restore",
+      "index": 0,
+      "choice": {
+        "id": "keep_handle",
+        "kind": "action",
+        "text": "REMOVE AND KEEP THE SELECTOR HANDLE.",
+        "to": "ch6_pressure_handle_keep",
+        "if": {
+          "flag": "ch6_handwasher_restored",
+          "notFlag": "ch6_selector_handle_taken",
+          "lacks": "ch6_detachable_selector_handle"
+        },
+        "missingReason": "REQUIRES RESTORED HANDWASHER PRESSURE / HANDLE ALREADY KEPT"
+      }
+    },
+    {
+      "node": "ch6_pressure_cabinet",
+      "index": 4,
+      "choice": {
+        "id": "keep_handle",
+        "kind": "action",
+        "text": "REMOVE AND KEEP THE SELECTOR HANDLE.",
+        "to": "ch6_pressure_handle_keep",
+        "if": {
+          "flag": "ch6_handwasher_restored",
+          "notFlag": "ch6_selector_handle_taken",
+          "lacks": "ch6_detachable_selector_handle"
+        },
+        "missingReason": "REQUIRES RESTORED HANDWASHER PRESSURE / HANDLE ALREADY KEPT"
+      }
+    },
+    {
+      "node": "ch6_banquet_one",
+      "index": 0,
+      "choice": {
+        "id": "voucher",
+        "kind": "action",
+        "text": "TAKE THE COMPLIMENTARY DINNER VOUCHER.",
+        "to": "ch6_banquet_voucher",
+        "if": {
+          "notFlag": "ch6_dinner_voucher_taken",
+          "lacks": "ch6_complimentary_dinner_voucher"
+        },
+        "missingReason": "VOUCHER ALREADY TAKEN"
+      }
+    },
+    {
+      "node": "ch6_banquet_two",
+      "index": 0,
+      "choice": {
+        "id": "voucher",
+        "kind": "action",
+        "text": "TAKE THE COMPLIMENTARY DINNER VOUCHER.",
+        "to": "ch6_banquet_voucher",
+        "if": {
+          "notFlag": "ch6_dinner_voucher_taken",
+          "lacks": "ch6_complimentary_dinner_voucher"
+        },
+        "missingReason": "VOUCHER ALREADY TAKEN"
+      }
+    },
+    {
+      "node": "ch6_banquet_four",
+      "index": 0,
+      "choice": {
+        "id": "voucher",
+        "kind": "action",
+        "text": "TAKE THE COMPLIMENTARY DINNER VOUCHER.",
+        "to": "ch6_banquet_voucher",
+        "if": {
+          "notFlag": "ch6_dinner_voucher_taken",
+          "lacks": "ch6_complimentary_dinner_voucher"
+        },
+        "missingReason": "VOUCHER ALREADY TAKEN"
+      }
+    },
+    {
+      "node": "ch6_banquet_photo",
+      "index": 0,
+      "choice": {
+        "id": "voucher",
+        "kind": "action",
+        "text": "TAKE THE COMPLIMENTARY DINNER VOUCHER.",
+        "to": "ch6_banquet_voucher",
+        "if": {
+          "notFlag": "ch6_dinner_voucher_taken",
+          "lacks": "ch6_complimentary_dinner_voucher"
+        },
+        "missingReason": "VOUCHER ALREADY TAKEN"
+      }
+    },
+    {
+      "node": "ch6_banquet_ring",
+      "index": 0,
+      "choice": {
+        "id": "voucher",
+        "kind": "action",
+        "text": "TAKE THE COMPLIMENTARY DINNER VOUCHER.",
+        "to": "ch6_banquet_voucher",
+        "if": {
+          "notFlag": "ch6_dinner_voucher_taken",
+          "lacks": "ch6_complimentary_dinner_voucher"
+        },
+        "missingReason": "VOUCHER ALREADY TAKEN"
+      }
+    },
+    {
+      "node": "ch6_banquet_reception",
+      "index": 5,
+      "choice": {
+        "id": "voucher",
+        "kind": "action",
+        "text": "TAKE THE COMPLIMENTARY DINNER VOUCHER.",
+        "to": "ch6_banquet_voucher",
+        "if": {
+          "flag": "ch6_banquet_registered",
+          "notFlag": "ch6_dinner_voucher_taken",
+          "lacks": "ch6_complimentary_dinner_voucher"
+        },
+        "missingReason": "REQUIRES A REGISTERED PARTY / VOUCHER ALREADY TAKEN"
+      }
+    }
+  ],
+  "replacedTextRuns": [
+    {
+      "node": "ch6_pressure_cabinet",
+      "index": 3,
+      "before": {
+        "if": {
+          "flag": "ch6_handwasher_restored"
+        },
+        "desc": "The selector is set to HANDWASHER PRIORITY. The handwasher gauge reads NORMAL. The dishwasher gauge reads STANDBY."
+      },
+      "after": {
+        "if": {
+          "flag": "ch6_handwasher_restored",
+          "notFlag": "ch6_selector_handle_taken"
+        },
+        "desc": "The selector is set to HANDWASHER PRIORITY. The handwasher gauge reads NORMAL. The dishwasher gauge reads STANDBY."
+      }
+    }
+  ],
+  "insertedTextRuns": [
+    {
+      "node": "ch6_food_presenter",
+      "index": 7,
+      "run": {
+        "if": {
+          "notFlag": "ch6_emergency_dinner_taken"
+        },
+        "say": "Before you go: would you care for a complimentary emergency dinner? Not the display, of course. The edible kind. It doesn't expand.",
+        "who": "ch6_food_presenter"
+      }
+    },
+    {
+      "node": "ch6_pressure_cabinet",
+      "index": 4,
+      "run": {
+        "if": {
+          "flag": "ch6_selector_handle_taken"
+        },
+        "desc": "The selector is set to HANDWASHER PRIORITY, but its socket is empty: the handle is in your pocket. The handwasher gauge reads NORMAL. The dishwasher gauge reads STANDBY."
+      }
+    }
+  ],
+  "timeline": [
+    {
+      "node": "ch6_digestive_ball",
+      "after": "ch6_digestive_watch"
+    },
+    {
+      "node": "ch6_food_emergency_dinner",
+      "after": "ch6_food_seeds"
+    },
+    {
+      "node": "ch6_pressure_handle_keep",
+      "after": "ch6_pressure_restore"
+    },
+    {
+      "node": "ch6_banquet_voucher",
+      "after": "ch6_banquet_ring"
+    }
+  ]
+}

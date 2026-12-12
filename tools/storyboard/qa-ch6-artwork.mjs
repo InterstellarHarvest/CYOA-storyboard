@@ -14,7 +14,8 @@
 //    background + foreground, every pixel)
 // D  records: approved with no path, or integrated (docs/156) at exactly suggestedFilename as the game report proves; notes name the approved SHA-256 first (the game's approvedSha rule), scene
 //    states use only importer keys, selections only at/if over known Chapter 6 flags/checks and nodes of that scene
-// E  all 170 nodes resolve: scene, portrait + its background, Focus, fatality art; four departures
+// E  all nodes resolve (the 170 the art was bound for + the recorded inventory-enhancement nodes, docs/157): scene,
+//    portrait + its background, Focus, fatality art; four departures
 // F  exclusivity: for every reachable state (sound over-approximation, tools/storyboard/ch6-art-model.mjs) at most one
 //    scene state and at most one Focus alternate holds; restored-system states take precedence where they exist
 // G  witnesses: seeded exact playthroughs show every scene state and every bound Focus alternate at least once;
@@ -52,11 +53,15 @@ const SELECTED = (r) => r && ['approved', 'integrated'].includes(r.status);
 // H (first): the narrative is the one the art was produced and bound for.
 // docs/156: the gameplay activation changed chapter metadata only. Undoing exactly the recorded activation corrections
 // rebuilds the bound narrative byte for byte; the activated file is the one the record names.
-{ const b = ch6NarrativeAsBound(ROOT);
+const BOUND = ch6NarrativeAsBound(ROOT);
+// Inventory continuity enhancement (docs/157): nodes recorded on top of the bound narrative, each after its anchor node.
+const ENH = BOUND.enhancement ? J('docs/chapter-06/integration/CH6_INVENTORY_ENHANCEMENT_157.json').addedNodes.map((a) => ({ id: a.id, after: a.after })) : [];
+{ const b = BOUND;
   ok(!b.problems.length, 'Chapter 6 activation record: ' + b.problems.join('; '));
   ok(b.corrections === 2 && b.popupCorrections === 7 && b.blob === NARRATIVE_BLOB, 'Chapter 6 narrative blob changed: ' + b.blob + ' with the activation undone (expected ' + NARRATIVE_BLOB + ')'); }
 ok(ch.development?.notForGameplay === false, 'Chapter 6 is consumed by the gameplay integration (notForGameplay stated false, docs/156)');
-ok(nodeIds.length === 170 && reg.nodes.length === 170, '170 narrative nodes and 170 register nodes');
+ok(reg.nodes.length === 170 && nodeIds.length === 170 + ENH.length && nodeIds.every((id) => reg.nodes.some((r) => r.id === id) || ENH.some((e) => e.id === id)),
+  '170 register nodes; the narrative is exactly those plus the ' + ENH.length + ' recorded enhancement nodes (' + nodeIds.length + ')');
 for (const rn of reg.nodes) ok(N[rn.id] && N[rn.id].scene === rn.scene && N[rn.id].mode === rn.mode, 'register node ' + rn.id + ' matches the narrative scene and mode');
 
 // ---- A: register coverage -----------------------------------------------------------------------------------
@@ -209,7 +214,7 @@ for (const [id, n] of Object.entries(N)) {
   if (n.endingArt || n.deathPopup) good = ok(n.endingArt === n.deathPopup?.artRef && SELECTED(art.deathScreens[n.endingArt]) && preview['deathScreens:' + n.endingArt], id + ': fatality art ' + n.endingArt) && good;
   if (good) resolvedNodes++;
 }
-ok(resolvedNodes === 170, 'all 170 nodes resolve their artwork (' + resolvedNodes + ')');
+ok(resolvedNodes === nodeIds.length, 'all ' + nodeIds.length + ' nodes resolve their artwork (' + resolvedNodes + ')');
 const departures = Object.entries(N).filter(([, n]) => n.end && !n.deathPopup).map(([id]) => id).sort();
 ok(JSON.stringify(departures) === JSON.stringify(B.departures.map((d) => d.node).sort()), 'four nonfatal departures bound: ' + departures.join(', '));
 ok(Object.values(N).filter((n) => n.deathPopup).length === 7, 'seven fatal nodes');
@@ -257,7 +262,7 @@ randomPlays(ch, RUNS, SEED, (s) => {
   if (n.mode === 'focus') { const f = B.focus.find((x) => x.id === n.focus); for (const r of shownRef(f, s)) seenRef.set(r.id, (seenRef.get(r.id) || 0) + 1); }
   if (s.node === 'ch6_food_dinner_focus' && s.flags.ch6_food_dinner_finished) dinnerFocusAfter++;
 });
-ok(visits.size === 170, 'seeded exact playthroughs reach all 170 nodes (' + visits.size + ')');
+ok(visits.size === nodeIds.length, 'seeded exact playthroughs reach all ' + nodeIds.length + ' nodes (' + visits.size + ')');
 for (const sc of B.scenes) for (const st of sc.states || []) ok(seenState.get(sc.id + '#' + st.id) > 0, 'scene state ' + sc.id + '#' + st.id + ' is shown in a real playthrough');
 for (const f of B.focus) for (const r of f.references || []) if (!r.unbound) ok(seenRef.get(r.id) > 0, 'Focus alternate ' + r.id + ' is shown in a real playthrough');
 {
@@ -268,7 +273,9 @@ for (const f of B.focus) for (const r of f.references || []) if (!r.unbound) ok(
 // ---- H: node map ---------------------------------------------------------------------------------------------
 const regLabel = (sc, st) => (st ? st.register : sc.register);
 const rows = [['node', 'mode', 'incident', 'scene', 'sceneDefault', 'conditionalSceneStates', 'witnessedScene', 'speaker', 'portrait', 'portraitBackground', 'focus', 'focusAlternates', 'endingArt', 'deathPopup', 'terminal'].join('\t')];
-for (const rn of reg.nodes) {
+// Register nodes in order, each enhancement node right after its anchor (in the anchor's incident).
+const mapNodes = reg.nodes.flatMap((rn) => [rn, ...ENH.filter((e) => e.after === rn.id).map((e) => ({ id: e.id, incident: rn.incident }))]);
+for (const rn of mapNodes) {
   const id = rn.id, n = N[id], sc = sceneB.get(n.scene);
   const conds = (sc.states || []).filter((st) => st.at.includes(id)).map((st) => st.id + '=' + st.register + (st.if ? ' if ' + JSON.stringify(st.if) : ''));
   const wit = [...(witnessed.get(id) || [])].sort().map((x) => (x === '(default)' ? 'default:' + sc.register : x + ':' + sc.states.find((s) => s.id === x).register));

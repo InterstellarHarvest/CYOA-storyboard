@@ -4,7 +4,7 @@
 //
 // 1. Entry: the dropdown lists Chapter 6 after Chapter 5; Chapter 5 (181) then Chapter 6 (170) render; start card,
 //    seven fatal and four surviving terminal cards are styled; switching back leaves Chapters 5 and 4 unchanged.
-// 2. Every one of the 170 cards: the inspector's "Artwork references" are exactly the records the viewer's
+// 2. Every one of the cards (170 + the four inventory-enhancement nodes, docs/157): the inspector's "Artwork references" are exactly the records the viewer's
 //    resolution rule (artRefsForNode) derives from the committed catalogue — scene, the conditional states bound
 //    at that node, portrait + its background, Focus, fatality art — each `approved`, each with a loaded thumbnail.
 // 3. Every Chapter 6 image record opened from a card: the preview figure stacks the right native PNG(s)
@@ -109,7 +109,7 @@ async function run(name, base) {
   await page.selectOption('#chapterSelect', String(IDX));
   await ready(Object.keys(N).length);
   const cards = await page.evaluate(() => Array.from(document.querySelectorAll('#nodes .node')).map((c) => ({ id: c.firstChild.textContent, cls: c.className })));
-  check(b, 'Chapter 5 -> Chapter 6: all 170 Chapter 6 cards render once', cards.length === 170 && new Set(cards.map((c) => c.id)).size === 170);
+  check(b, 'Chapter 5 -> Chapter 6: all ' + Object.keys(N).length + ' Chapter 6 cards render once', cards.length === Object.keys(N).length && new Set(cards.map((c) => c.id)).size === cards.length);
   const cls = (id) => (cards.find((c) => c.id === id) || {}).cls || '';
   check(b, 'start card ' + ch6.start + ' marked', /\bstart\b/.test(cls(ch6.start)));
   const fatal = Object.keys(N).filter((k) => N[k].deathPopup), surv = Object.keys(N).filter((k) => N[k].end && !N[k].deathPopup);
@@ -124,7 +124,7 @@ async function run(name, base) {
     if (got.map((r) => r.key).sort().join() !== [...want].sort().join()) refMismatch.push({ id, got: got.map((r) => r.key), want });
     for (const r of got) { if (!['approved', 'integrated'].includes(r.status)) notApproved.push(id + ' ' + r.key + ' ' + r.status); if (!r.thumb) noThumb.push(id + ' ' + r.key); if (!firstNodeOf.has(r.key)) firstNodeOf.set(r.key, id); }
   }
-  check(b, 'all 170 inspectors list exactly the artwork the catalogue binds at that node', !refMismatch.length, refMismatch.slice(0, 3));
+  check(b, 'all ' + Object.keys(N).length + ' inspectors list exactly the artwork the catalogue binds at that node', !refMismatch.length, refMismatch.slice(0, 3));
   check(b, 'every Chapter 6 artwork reference is selected art (approved, or integrated since docs/156)', !notApproved.length, notApproved.slice(0, 5));
   check(b, 'every Chapter 6 artwork reference shows its loaded selected thumbnail', !noThumb.length, noThumb.slice(0, 5));
 
