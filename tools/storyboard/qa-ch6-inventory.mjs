@@ -7,8 +7,12 @@
 // of the browser and the game. A goal-directed search finds REAL playthroughs; static proofs cover every state.
 //
 // A  record: the narrative is exactly the bound narrative + the recorded delta (tools/sync/lib.mjs); the delta adds no
-//    check, ending, fatality, take, restart or popup; four items with their schema; artwork demands not-started at
-//    art/items/catering/<id>_{slot,inspect}.png, 96x96 and 565x451, no assetPath
+//    check, ending, fatality, take, restart or popup; four items with their schema; the eight item images approved at
+//    art/items/catering/<id>_{slot,inspect}.png (96x96, 565x451; assetPath null until the game reconciliation), each equal
+//    byte-for-byte to its register selection, the record's approved SHA-256 and its registered preview
+// A2 handle-removed cabinet: the approved PNG installed as a conditional reference; the four reachable cabinet states
+//    select default / installed / handwasher priority / handle removed, mutually exclusive; pixels differ from the
+//    handwasher-priority frame only inside the requested box
 // B  once only (static, every state): each item is given only by its pickup node, which sets its flag on entry; every
 //    card into a pickup node is gated notFlag <flag> + lacks <item>; nothing clears a pickup flag or takes the item
 // C  acquisition without carried inventory: from each of the five arrivals with NO item, a playthrough reaches each
@@ -26,6 +30,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import zlib from 'node:zlib';
+import crypto from 'node:crypto';
 import { ch6NarrativeAsBound, CH6_ENHANCEMENT_RECORD } from '../sync/lib.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
@@ -36,6 +42,23 @@ const ok = (c, m) => { if (c) passed++; else failures.push(m); return !!c; };
 const ch = J('story/chapters/chapter-06.draft.json'), N = ch.nodes, ids = Object.keys(N);
 const items = J('story/items.draft.json'), art = J('story/artwork.draft.json');
 const rec = J(CH6_ENHANCEMENT_RECORD);
+const REG = J('docs/chapter-06/artwork/CH6_INVENTORY_ARTWORK_REGISTER_157.json'), preview = J('story/artwork-preview.json');
+const sha = (b) => crypto.createHash('sha256').update(b).digest('hex');
+const approvedSha = (r) => (/SHA-256[^0-9a-f]{0,3}([0-9a-f]{64})/.exec(String(r?.notes || '')) || [])[1] || null;
+// 8-bit RGB / RGBA non-interlaced PNG -> RGB bytes (enough for the approved Focus frames).
+function decodeRgb(buf) {
+  let off = 8, w = 0, h = 0, ct = 0; const idat = [];
+  while (off < buf.length) { const len = buf.readUInt32BE(off), t = buf.toString('ascii', off + 4, off + 8), d = buf.subarray(off + 8, off + 8 + len);
+    if (t === 'IHDR') { w = d.readUInt32BE(0); h = d.readUInt32BE(4); ct = d[9]; if (d[8] !== 8 || d[12] || (ct !== 2 && ct !== 6)) throw Error('unsupported PNG'); }
+    else if (t === 'IDAT') idat.push(d); off += 12 + len; }
+  const ch = ct === 6 ? 4 : 3, stride = w * ch, raw = zlib.inflateSync(Buffer.concat(idat)), px = Buffer.alloc(stride * h); let prev = Buffer.alloc(stride);
+  for (let y = 0; y < h; y++) { const f = raw[y * (stride + 1)], line = raw.subarray(y * (stride + 1) + 1, (y + 1) * (stride + 1)), cur = px.subarray(y * stride, (y + 1) * stride);
+    for (let x = 0; x < stride; x++) { const a = x >= ch ? cur[x - ch] : 0, b = prev[x], c = x >= ch ? prev[x - ch] : 0; let v = line[x];
+      if (f === 1) v += a; else if (f === 2) v += b; else if (f === 3) v += (a + b) >> 1; else if (f === 4) { const p = a + b - c, pa = Math.abs(p - a), pb = Math.abs(p - b), pc = Math.abs(p - c); v += pa <= pb && pa <= pc ? a : pb <= pc ? b : c; }
+      cur[x] = v & 255; } prev = cur; }
+  const out = Buffer.alloc(w * h * 3); for (let i = 0; i < w * h; i++) { out[i * 3] = px[i * ch]; out[i * 3 + 1] = px[i * ch + 1]; out[i * 3 + 2] = px[i * ch + 2]; }
+  return out;
+}
 const PICK = {
   ch6_educational_wooden_ball: { node: 'ch6_digestive_ball', flag: 'ch6_wooden_ball_taken', name: 'EDUCATIONAL WOODEN BALL' },
   ch6_concentrated_emergency_dinner: { node: 'ch6_food_emergency_dinner', flag: 'ch6_emergency_dinner_taken', name: 'CONCENTRATED EMERGENCY DINNER' },
@@ -117,11 +140,48 @@ const cardInto = (node, target) => N[node].choices.filter((c) => [c.to, c.pass?.
     const it = items[id], a = art.items[id];
     ok(it && it.name === PICK[id].name && typeof it.description === 'string' && it.slotArt === null && it.inspectArt === null, id + ': item record (name, description, art from the registry)');
     for (const [side, dim] of [['slot', '96x96'], ['inspect', '565x451']]) {
-      const r = a?.[side];
-      ok(r && r.status === 'not-started' && r.assetPath === null && r.dimensions === dim && r.kind === 'item-' + side
-        && r.suggestedFilename === 'art/items/catering/' + id + '_' + side + '.png', id + ' ' + side + ': not-started demand at its catering path, ' + dim);
+      const r = a?.[side], k = 'items:' + id + '#' + side, d = REG.demands.find((x) => x.key === k), p = preview.images[k];
+      ok(r && r.status === 'approved' && r.assetPath === null && r.dimensions === dim && r.kind === 'item-' + side
+        && r.suggestedFilename === 'art/items/catering/' + id + '_' + side + '.png', id + ' ' + side + ': approved selection at its catering path, ' + dim + ', assetPath null until reconciliation');
+      if (!ok(d && d.status === 'approved' && /^[0-9a-f]{64}$/.test(d.sha256 || '') && d.selection?.file, k + ': register demand approved with its selection')) continue;
+      const review = fs.readFileSync(path.join(ROOT, d.selection.file));
+      ok(sha(review) === d.sha256 && approvedSha(r) === d.sha256, k + ': the selected review PNG, the register and the first SHA-256 of the record notes agree');
+      ok(p && p.sha256 === d.sha256 && p.file === 'assets/selected/pending-integration/items/' + id + '/' + side + '.png' && sha(fs.readFileSync(path.join(ROOT, p.file))) === d.sha256
+        && p.source.path === d.selection.file && p.source.commit === d.selection.commit, k + ': registered byte-for-byte (register-art.mjs), provenance = the review commit');
+      ok(d.gamePath === r.suggestedFilename, k + ': register gamePath = suggestedFilename');
     }
   }
+  ok(REG.demands.length === 9 && REG.demands.every((d) => d.status === 'approved'), 'all nine register demands approved');
+}
+
+// ---- A2: the handle-removed cabinet alternate ----------------------------------------------------------------------
+{
+  const d = REG.demands.find((x) => x.id === 'pressure_cabinet_handle_removed');
+  const P = J('docs/chapter-06/artwork/CH6_CONDITIONAL_ART_PROPOSAL_20261209.json');
+  const ref = P.references.find((r) => r.id === 'pressure_cabinet_handle_removed'), hp = P.references.find((r) => r.id === 'pressure_cabinet_handwasher_priority');
+  const bytes = (f) => fs.readFileSync(path.join(ROOT, f));
+  ok(ref && ref.sha256 === d.sha256 && sha(bytes(ref.source)) === d.sha256 && sha(bytes(d.selection.file)) === d.sha256 && ref.source === d.referenceDestination,
+    'handle-removed: approved review PNG installed byte-for-byte as a conditional reference');
+  ok(hp && hp.sha256 === 'e91bb23397996fcc8d7df2632306b3f50147c06f59481d6f8d99557b94374d0d' && sha(bytes(hp.source)) === hp.sha256, 'handwasher-priority alternate bytes unchanged');
+  const list = P.states['focus:catering/industrial_scullery/pressure_cabinet'];
+  const pick = (flags) => (list.find((st) => holds(st.if, { flags, inv: [], checks: {} })) || { id: 'default' }).id;
+  // Reachable combinations: retrieved <- restored <- kept (the keep card needs the restored pressure; F proves it).
+  const combos = [[{}, 'default'], [{ ch6_pressure_handle_retrieved: true }, 'pressure_cabinet_handle_installed'],
+    [{ ch6_pressure_handle_retrieved: true, ch6_handwasher_restored: true }, 'pressure_cabinet_handwasher_priority'],
+    [{ ch6_pressure_handle_retrieved: true, ch6_handwasher_restored: true, ch6_selector_handle_taken: true }, 'pressure_cabinet_handle_removed']];
+  for (const [f, want] of combos) ok(pick(f) === want, 'cabinet Focus with ' + (Object.keys(f).join('+') || 'nothing') + ': ' + want + ' (got ' + pick(f) + ')');
+  ok(list.every((st) => st.at.length === 1 && st.at[0] === 'chapter-06:ch6_pressure_cabinet'), 'cabinet alternates bound only at ch6_pressure_cabinet');
+  ok(list.filter((st) => list.some((o) => o !== st && combos.some(([f]) => holds(st.if, { flags: f, inv: [], checks: {} }) && holds(o.if, { flags: f, inv: [], checks: {} })))).length === 0,
+    'cabinet alternates are mutually exclusive in every reachable combination');
+  // The pixels: an edit of the handwasher-priority frame inside the requested box only (decoded with the storyboard PNG decoder).
+  const A = decodeRgb(bytes(hp.source)), B = decodeRgb(bytes(ref.source)), box = d.unchangedOutside;
+  let outside = 0, inside = 0;
+  for (let y = 0; y < 278; y++) for (let x = 0; x < 564; x++) {
+    const i = (y * 564 + x) * 3, diff = A[i] !== B[i] || A[i + 1] !== B[i + 1] || A[i + 2] !== B[i + 2];
+    if (!diff) continue;
+    if (x >= box.x[0] && x <= box.x[1] && y >= box.y[0] && y <= box.y[1]) inside++; else outside++;
+  }
+  ok(outside === 0 && inside > 0, 'handle-removed differs from handwasher-priority only inside x' + box.x.join('-') + ', y' + box.y.join('-') + ' (' + inside + ' px inside, ' + outside + ' outside)');
 }
 
 // ---- B: once only (static) ---------------------------------------------------------------------------------------

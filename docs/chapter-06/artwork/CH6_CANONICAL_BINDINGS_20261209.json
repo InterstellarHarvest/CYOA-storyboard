@@ -175,7 +175,8 @@
     { "id": "catering/industrial_scullery/pressure_cabinet", "title": "SHARED WATER SUPPLY — HANDLE MISSING", "register": "E06 v02 (handle missing)", "file": "E06_pressure_cabinet_handle_missing_v02_564x278.png",
       "references": [
         { "id": "pressure_cabinet_handle_installed", "register": "E06 v02 (handle installed)", "file": "E06_pressure_cabinet_handle_installed_v02_564x278.png", "at": ["ch6_pressure_cabinet"], "if": { "flag": "ch6_pressure_handle_retrieved", "notFlag": "ch6_handwasher_restored" } },
-        { "id": "pressure_cabinet_handwasher_priority", "register": "E06 v02 (handwasher priority)", "file": "E06_pressure_cabinet_handwasher_priority_v02_564x278.png", "at": ["ch6_pressure_cabinet"], "if": { "flag": "ch6_handwasher_restored" } }
+        { "id": "pressure_cabinet_handwasher_priority", "register": "E06 v02 (handwasher priority)", "file": "E06_pressure_cabinet_handwasher_priority_v02_564x278.png", "at": ["ch6_pressure_cabinet"], "if": { "flag": "ch6_handwasher_restored", "notFlag": "ch6_selector_handle_taken" } },
+        { "id": "pressure_cabinet_handle_removed", "register": "E06 v01 (handle removed)", "file": "E06_pressure_cabinet_handle_removed_v01_564x278.png", "at": ["ch6_pressure_cabinet"], "if": { "flag": "ch6_selector_handle_taken" } }
       ] },
     { "id": "catering/banquet_hall/reception_machine", "title": "BANQUET RECEPTION MACHINE — NUMBER IN PARTY?", "register": "F03 v01 (unregistered)", "file": "F03_reception_unregistered_v01_564x278.png",
       "references": [

@@ -55,6 +55,14 @@
       "source": "tools/prologue-art-lab/assets/approved/conditional-production-references/chapter-06/industrial_scullery/pressure_cabinet_handwasher_priority.png"
     },
     {
+      "id": "pressure_cabinet_handle_removed",
+      "surface": "focus",
+      "base": "catering/industrial_scullery/pressure_cabinet",
+      "path": "art/focus/catering/pressure_cabinet_handle_removed.png",
+      "sha256": "efd0b92728208771d65762262c47f6a181784adc1079138ec8ea439e4c3a915e",
+      "source": "tools/prologue-art-lab/assets/approved/conditional-production-references/chapter-06/industrial_scullery/pressure_cabinet_handle_removed.png"
+    },
+    {
       "id": "reception_registered_1",
       "surface": "focus",
       "base": "catering/banquet_hall/reception_machine",
@@ -119,7 +127,18 @@
           "chapter-06:ch6_pressure_cabinet"
         ],
         "if": {
-          "flag": "ch6_handwasher_restored"
+          "flag": "ch6_handwasher_restored",
+          "notFlag": "ch6_selector_handle_taken"
+        }
+      },
+      {
+        "id": "pressure_cabinet_handle_removed",
+        "ref": "pressure_cabinet_handle_removed",
+        "at": [
+          "chapter-06:ch6_pressure_cabinet"
+        ],
+        "if": {
+          "flag": "ch6_selector_handle_taken"
         }
       }
     ],

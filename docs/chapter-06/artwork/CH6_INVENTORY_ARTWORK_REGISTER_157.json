@@ -1,6 +1,6 @@
 {
   "schema": "ch6-inventory-artwork-register-v1",
-  "about": "Chapter 6 inventory continuity enhancement (storyboard docs/157, game docs/115): every artwork demand, and its state from request to installation. Request: docs/chapter-06/artwork/CH6_INVENTORY_ARTWORK_REQUEST_157.md. Update each entry when the owner selects (selection, sha256), when tools/sync/register-art.mjs registers it (registered: storyboard commit), and when the game installs it byte for byte (installedByGame: game commit). Merge is blocked until all nine are installed.",
+  "about": "Chapter 6 inventory continuity enhancement (storyboard docs/157, game docs/115): every artwork demand, and its state from request to installation. Request: docs/chapter-06/artwork/CH6_INVENTORY_ARTWORK_REQUEST_157.md. Update each entry when the owner selects (selection, sha256), when tools/sync/register-art.mjs registers it (registered: storyboard commit), and when the game installs it byte for byte (installedByGame: game commit). All nine owner-approved 2026-12-12 (v02 voucher slot, v01 otherwise); the eight item images registered by register-art.mjs, the handle-removed cabinet by tools/sync/ch6-art-integration.mjs as a conditional reference. Merge needs the owner review of both PRs.",
   "requested": "2026-12-11",
   "notNeeded": [
     "catering/industrial_scullery scene states (cabinet closed)",
@@ -18,9 +18,15 @@
       "pixels": "transparent RGBA, hard 0/255 alpha",
       "gamePath": "art/items/catering/ch6_educational_wooden_ball_slot.png",
       "givenAt": "chapter-06:ch6_digestive_ball",
-      "status": "not-started",
-      "selection": null,
-      "sha256": null,
+      "status": "approved",
+      "selection": {
+        "file": "docs/chapter-06/artwork/review/inventory-157/ch6_educational_wooden_ball_slot_v01_96x96.png",
+        "version": "v01",
+        "commit": "ce0d2dde59783ce5d2f75ceeddc760d1ed98b266",
+        "gitBlob": "de7c7f117dcbac869a14cc3bc5c7ec228350566b",
+        "approval": "Owner-approved 2026-12-12 (all nine; v02 for the voucher slot, v01 for every other image)."
+      },
+      "sha256": "fa9eb6a2e0d42a5f6640c1ae0597d933640516fe9378d9f88d5d757ca51ec3e1",
       "registered": null,
       "installedByGame": null
     },
@@ -33,9 +39,15 @@
       "pixels": "opaque RGB",
       "gamePath": "art/items/catering/ch6_educational_wooden_ball_inspect.png",
       "givenAt": "chapter-06:ch6_digestive_ball",
-      "status": "not-started",
-      "selection": null,
-      "sha256": null,
+      "status": "approved",
+      "selection": {
+        "file": "docs/chapter-06/artwork/review/inventory-157/ch6_educational_wooden_ball_inspect_v01_565x451.png",
+        "version": "v01",
+        "commit": "ce0d2dde59783ce5d2f75ceeddc760d1ed98b266",
+        "gitBlob": "d27a6b262454495910d1552a663f5461e4e988e0",
+        "approval": "Owner-approved 2026-12-12 (all nine; v02 for the voucher slot, v01 for every other image)."
+      },
+      "sha256": "028b2bd40ec1b50f7d406d8edbfd4997fe29b7e86d681ed03369716b926c8e2c",
       "registered": null,
       "installedByGame": null
     },
@@ -48,9 +60,15 @@
       "pixels": "transparent RGBA, hard 0/255 alpha",
       "gamePath": "art/items/catering/ch6_concentrated_emergency_dinner_slot.png",
       "givenAt": "chapter-06:ch6_food_emergency_dinner",
-      "status": "not-started",
-      "selection": null,
-      "sha256": null,
+      "status": "approved",
+      "selection": {
+        "file": "docs/chapter-06/artwork/review/inventory-157/ch6_concentrated_emergency_dinner_slot_v01_96x96.png",
+        "version": "v01",
+        "commit": "ce0d2dde59783ce5d2f75ceeddc760d1ed98b266",
+        "gitBlob": "134acc3df04a8779693f6dcf38fac7db1febefe7",
+        "approval": "Owner-approved 2026-12-12 (all nine; v02 for the voucher slot, v01 for every other image)."
+      },
+      "sha256": "ed1bc651284b3a0cfb6a5e28decb7f6e2d24c9344a810896476b8124a81aa699",
       "registered": null,
       "installedByGame": null
     },
@@ -63,9 +81,15 @@
       "pixels": "opaque RGB",
       "gamePath": "art/items/catering/ch6_concentrated_emergency_dinner_inspect.png",
       "givenAt": "chapter-06:ch6_food_emergency_dinner",
-      "status": "not-started",
-      "selection": null,
-      "sha256": null,
+      "status": "approved",
+      "selection": {
+        "file": "docs/chapter-06/artwork/review/inventory-157/ch6_concentrated_emergency_dinner_inspect_v01_565x451.png",
+        "version": "v01",
+        "commit": "ce0d2dde59783ce5d2f75ceeddc760d1ed98b266",
+        "gitBlob": "452385f4e9dd146f7acc52ba42701ead16df21ec",
+        "approval": "Owner-approved 2026-12-12 (all nine; v02 for the voucher slot, v01 for every other image)."
+      },
+      "sha256": "4da0ad8398596f5063e2d59c9a2f56b6137c08b0651772d24664457597a5bc43",
       "registered": null,
       "installedByGame": null
     },
@@ -78,9 +102,15 @@
       "pixels": "transparent RGBA, hard 0/255 alpha",
       "gamePath": "art/items/catering/ch6_detachable_selector_handle_slot.png",
       "givenAt": "chapter-06:ch6_pressure_handle_keep",
-      "status": "not-started",
-      "selection": null,
-      "sha256": null,
+      "status": "approved",
+      "selection": {
+        "file": "docs/chapter-06/artwork/review/inventory-157/ch6_detachable_selector_handle_slot_v01_96x96.png",
+        "version": "v01",
+        "commit": "ce0d2dde59783ce5d2f75ceeddc760d1ed98b266",
+        "gitBlob": "714266f49ca5279a149bfe9db60cbf084137c745",
+        "approval": "Owner-approved 2026-12-12 (all nine; v02 for the voucher slot, v01 for every other image)."
+      },
+      "sha256": "4181fac11bcfc417bc5a231d0e4df8cdc0fb1c1647fb90d4432e375e8f2cc837",
       "registered": null,
       "installedByGame": null
     },
@@ -93,9 +123,15 @@
       "pixels": "opaque RGB",
       "gamePath": "art/items/catering/ch6_detachable_selector_handle_inspect.png",
       "givenAt": "chapter-06:ch6_pressure_handle_keep",
-      "status": "not-started",
-      "selection": null,
-      "sha256": null,
+      "status": "approved",
+      "selection": {
+        "file": "docs/chapter-06/artwork/review/inventory-157/ch6_detachable_selector_handle_inspect_v01_565x451.png",
+        "version": "v01",
+        "commit": "ce0d2dde59783ce5d2f75ceeddc760d1ed98b266",
+        "gitBlob": "705e676ce94c28707269c00fa968943e39a7b2b8",
+        "approval": "Owner-approved 2026-12-12 (all nine; v02 for the voucher slot, v01 for every other image)."
+      },
+      "sha256": "c91591a8b1497be2e5212d400b50f5e24222059f523387831c15589ae9d9625a",
       "registered": null,
       "installedByGame": null
     },
@@ -108,9 +144,15 @@
       "pixels": "transparent RGBA, hard 0/255 alpha",
       "gamePath": "art/items/catering/ch6_complimentary_dinner_voucher_slot.png",
       "givenAt": "chapter-06:ch6_banquet_voucher",
-      "status": "not-started",
-      "selection": null,
-      "sha256": null,
+      "status": "approved",
+      "selection": {
+        "file": "docs/chapter-06/artwork/review/inventory-157/ch6_complimentary_dinner_voucher_slot_v02_96x96.png",
+        "version": "v02",
+        "commit": "0bf3a418537fee4eb4345983bb9a686ebbd01af3",
+        "gitBlob": "2e962e69b111753d81f8475574903c9c59cbc57c",
+        "approval": "Owner-approved 2026-12-12 (all nine; v02 for the voucher slot, v01 for every other image)."
+      },
+      "sha256": "7ccd9fb864b843ba8282b3938f39733ec851859656303fbcbcc591459fe85a5b",
       "registered": null,
       "installedByGame": null
     },
@@ -123,9 +165,15 @@
       "pixels": "opaque RGB",
       "gamePath": "art/items/catering/ch6_complimentary_dinner_voucher_inspect.png",
       "givenAt": "chapter-06:ch6_banquet_voucher",
-      "status": "not-started",
-      "selection": null,
-      "sha256": null,
+      "status": "approved",
+      "selection": {
+        "file": "docs/chapter-06/artwork/review/inventory-157/ch6_complimentary_dinner_voucher_inspect_v01_565x451.png",
+        "version": "v01",
+        "commit": "ce0d2dde59783ce5d2f75ceeddc760d1ed98b266",
+        "gitBlob": "2b4f251b053764341a3413ffc45ee021ca01c41a",
+        "approval": "Owner-approved 2026-12-12 (all nine; v02 for the voucher slot, v01 for every other image)."
+      },
+      "sha256": "b945c29050eb7ddccc339d71eaf344ae2d40ac35630e7b5383b10a0f687f071b",
       "registered": null,
       "installedByGame": null
     },
@@ -133,7 +181,7 @@
       "key": "conditional-focus:catering/industrial_scullery/pressure_cabinet#pressure_cabinet_handle_removed",
       "kind": "focus-state",
       "id": "pressure_cabinet_handle_removed",
-      "register": "E06 v02 (handle removed)",
+      "register": "E06 v01 (handle removed)",
       "dimensions": "564x278",
       "pixels": "opaque RGB",
       "editOf": {
@@ -167,10 +215,15 @@
           }
         }
       },
-      "until": "the restored cabinet shows pressure_cabinet_handwasher_priority (handle drawn in its socket) after the handle is kept: a known, documented contradiction that blocks merge",
-      "status": "not-started",
-      "selection": null,
-      "sha256": null,
+      "status": "approved",
+      "selection": {
+        "file": "docs/chapter-06/artwork/review/E06_pressure_cabinet_handle_removed_v01_564x278.png",
+        "version": "v01",
+        "commit": "cc02a53deceb33cbb7ef8111dce2eb2c5ca25148",
+        "gitBlob": "042fc8cb38515f83741bb2c1f6a917b61042f4fd",
+        "approval": "Owner-approved 2026-12-12 (all nine; v02 for the voucher slot, v01 for every other image)."
+      },
+      "sha256": "efd0b92728208771d65762262c47f6a181784adc1079138ec8ea439e4c3a915e",
       "registered": null,
       "installedByGame": null
     }
