@@ -112,6 +112,9 @@ Every storyboard-review step was run locally on this branch: 13 static gates, th
 1. The three text additions in section 2.
 2. Artwork: nine images (section 4). Merge waits for their approval, registration and installation.
 3. When the cabinet variant is approved, its binding is applied: the variant `if flag ch6_selector_handle_taken`; handwasher priority narrowed with `notFlag ch6_selector_handle_taken`.
+4. **Possession gates vs CI time** (game docs/115 section 6). The eleven `lacks` gates keep the four items in the game's Chapter 6 witness-walk key, which doubles each Chapter 6 import (~73 s → ~151 s); the game's content QA job goes from ~36 to ~71 min. Section B above proves that the flags alone already make each pickup once-only.
+   - Kept as the brief asks, with the game's CI limit raised.
+   - Dropping the gates is a mechanical change to this record and the eleven cards, if preferred.
 
 ## 7. Merge order (after the owner's approval, including the artwork)
 
