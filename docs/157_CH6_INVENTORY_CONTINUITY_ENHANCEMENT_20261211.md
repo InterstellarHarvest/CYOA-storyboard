@@ -131,6 +131,6 @@ Every storyboard-review step was run locally on this branch at `0d98b91` (after 
 ## 7. Merge order (after the owner's approval)
 
 1. ~~Register the approved selections and install the cabinet reference with its binding.~~ Done (`0d98b91`).
-2. ~~The game installs the files, pins this branch's head and leaves the fixture profile; QA reruns.~~ Done (game docs/115).
+2. ~~The game installs the files, pins `0d98b91` and leaves the fixture profile; QA reruns.~~ Done (game `4cf374e`, docs/115).
 3. Merge this PR normally. Then re-pin the game to the merge commit (mechanical) and merge the game PR normally.
 4. Reconciliation as for Chapters 4–6: production paths for the eight item records, `sync.js publish`, `integrated`; the game drops its pending binding.
