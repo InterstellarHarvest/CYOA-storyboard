@@ -132,5 +132,23 @@ Every storyboard-review step was run locally on this branch at `0d98b91` (after 
 
 1. ~~Register the approved selections and install the cabinet reference with its binding.~~ Done (`0d98b91`).
 2. ~~The game installs the files, pins `0d98b91` and leaves the fixture profile; QA reruns.~~ Done (game `4cf374e`, docs/115).
-3. Merge this PR normally. Then re-pin the game to the merge commit (mechanical) and merge the game PR normally.
-4. Reconciliation as for Chapters 4–6: production paths for the eight item records, `sync.js publish`, `integrated`; the game drops its pending binding.
+3. ~~Merge this PR normally. Then re-pin the game to the merge commit (mechanical) and merge the game PR normally.~~ Done, see below.
+4. Reconciliation as for Chapters 4–6: production paths for the eight item records, `sync.js publish`, `integrated`; the game drops its pending binding. In progress, see below.
+
+### Merge and integration-status reconciliation (2026-12-13)
+
+**Authorization:** owner acceptance (section 6): merge this PR, re-pin and merge the game PR, the post-merge artwork reconciliation and the final re-pin. No public game deployment; no Chapter 7 work.
+
+- **This branch** was merged as PR #94: storyboard `main` **`8c1546b3d155afd7ec0f228bc0d9950ea815db58`** (parents `a89eb9b` + `8f46803`; same tree as `8f46803`). Pages publish succeeded.
+- **Game #47** was re-pinned to `8c1546b` (`664449f`: lock revision and revision stamps only; content `9dfa3ff17ede` unchanged; local content job 24/24 in 37 min) and merged as game `main` **`df7a73485606a4fe248f75853e7904575ac0256b`** (normal merge, same tree as `664449f`).
+
+Reconciliation branch `integration/ch06-inventory-reconciliation-20261213` (from `8c1546b`; Chapter 6 precedent, docs/156 section 7):
+
+| Commit | What |
+|---|---|
+| `8d51c4c` | Step A: `assetPath` = `suggestedFilename` for exactly the eight `items:ch6_*` records, each verified byte for byte against merged game `main` `df7a734` (its SHA-256 = the record notes' first, the register's and the preview's). Previews move out of `pending-integration/items/` through `register-art` (8 R100 renames, same approved source and bytes). |
+| `a1c9d90` | The eight notes: "Approved, not integrated: assetPath stays null…" replaced by wording true in both states; each still names its approved SHA-256 first. |
+| `6ed5f42` | Written by the game's `sync.js publish` **from merged game `main` `df7a734`**: the eight records `integrated`, no other status changes; `story/game-integration.json` names that commit (408 images + 31 conditional references, among them the handle-removed cabinet). Every preview re-cites that build; no PNG byte changes. check-canon OK. |
+| this commit | The inventory register stamps `integratedByGame` `df7a734` on all nine demands (each found in the game report at its SHA-256). `qa-ch6-inventory` A accepts exactly two states: approved with no path and its pending-integration preview cited to the review commit, or integrated at exactly `suggestedFilename` with the game report listing the key once at that path and SHA-256, the preview at the production path cited to that build, no pending copy left, and the register stamp = the report's build (194/194). Negative controls (a wrong SHA-256 in the report; a pending copy left; a path without integration) each fail. |
+
+After this PR merges, the game re-pins to its merge commit and drops `art/catering.inventory.provenance.json` from `pendingArtBindings` (game docs/115).
