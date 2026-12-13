@@ -4,15 +4,15 @@
   "game": {
     "repo": "InterstellarHarvest/out-of-order",
     "branch": "main",
-    "commit": "679f889f26466ed5719f3f570d9c985e7550af66"
+    "commit": "df7a73485606a4fe248f75853e7904575ac0256b"
   },
   "storyboard": {
     "repo": "InterstellarHarvest/CYOA-storyboard",
-    "revision": "af6aeb92120f272a6984c52e69a2c964ff589cc1"
+    "revision": "8c1546b3d155afd7ec0f228bc0d9950ea815db58"
   },
   "build": {
     "channel": "preview",
-    "contentHash": "f5fc47bc813fccf105db71b3dc78543095b892a38e804621d239c3802b0436e1",
+    "contentHash": "9dfa3ff17ede0bd5c2867c849706995f52b811a45897dc77c68f85c445c9d854",
     "chapters": [
       "prologue-00",
       "chapter-01",
@@ -442,6 +442,54 @@
       "key": "items:ch5_foam_release_cartridge#slot",
       "path": "art/items/security_park/ch5_foam_release_cartridge_slot.png",
       "sha256": "94ad796e4f2a758cc4fddce8c170368726f4a6cd809aad6e0667b2310886975b",
+      "kind": "item-slot"
+    },
+    {
+      "key": "items:ch6_complimentary_dinner_voucher#inspect",
+      "path": "art/items/catering/ch6_complimentary_dinner_voucher_inspect.png",
+      "sha256": "b945c29050eb7ddccc339d71eaf344ae2d40ac35630e7b5383b10a0f687f071b",
+      "kind": "item-inspect"
+    },
+    {
+      "key": "items:ch6_complimentary_dinner_voucher#slot",
+      "path": "art/items/catering/ch6_complimentary_dinner_voucher_slot.png",
+      "sha256": "7ccd9fb864b843ba8282b3938f39733ec851859656303fbcbcc591459fe85a5b",
+      "kind": "item-slot"
+    },
+    {
+      "key": "items:ch6_concentrated_emergency_dinner#inspect",
+      "path": "art/items/catering/ch6_concentrated_emergency_dinner_inspect.png",
+      "sha256": "4da0ad8398596f5063e2d59c9a2f56b6137c08b0651772d24664457597a5bc43",
+      "kind": "item-inspect"
+    },
+    {
+      "key": "items:ch6_concentrated_emergency_dinner#slot",
+      "path": "art/items/catering/ch6_concentrated_emergency_dinner_slot.png",
+      "sha256": "ed1bc651284b3a0cfb6a5e28decb7f6e2d24c9344a810896476b8124a81aa699",
+      "kind": "item-slot"
+    },
+    {
+      "key": "items:ch6_detachable_selector_handle#inspect",
+      "path": "art/items/catering/ch6_detachable_selector_handle_inspect.png",
+      "sha256": "c91591a8b1497be2e5212d400b50f5e24222059f523387831c15589ae9d9625a",
+      "kind": "item-inspect"
+    },
+    {
+      "key": "items:ch6_detachable_selector_handle#slot",
+      "path": "art/items/catering/ch6_detachable_selector_handle_slot.png",
+      "sha256": "4181fac11bcfc417bc5a231d0e4df8cdc0fb1c1647fb90d4432e375e8f2cc837",
+      "kind": "item-slot"
+    },
+    {
+      "key": "items:ch6_educational_wooden_ball#inspect",
+      "path": "art/items/catering/ch6_educational_wooden_ball_inspect.png",
+      "sha256": "028b2bd40ec1b50f7d406d8edbfd4997fe29b7e86d681ed03369716b926c8e2c",
+      "kind": "item-inspect"
+    },
+    {
+      "key": "items:ch6_educational_wooden_ball#slot",
+      "path": "art/items/catering/ch6_educational_wooden_ball_slot.png",
+      "sha256": "fa9eb6a2e0d42a5f6640c1ae0597d933640516fe9378d9f88d5d757ca51ec3e1",
       "kind": "item-slot"
     },
     {
@@ -2453,6 +2501,12 @@
     {
       "path": "art/focus/catering/industrial_scullery/pressure_cabinet/states/pressure_cabinet_handle_installed.png",
       "sha256": "56ff93f208ed47bfd7029b6d1cde81fd0579d7394035381711e979927876f722",
+      "kind": "focus-reference",
+      "dispatch": "art/catering.conditional-art.json"
+    },
+    {
+      "path": "art/focus/catering/industrial_scullery/pressure_cabinet/states/pressure_cabinet_handle_removed.png",
+      "sha256": "efd0b92728208771d65762262c47f6a181784adc1079138ec8ea439e4c3a915e",
       "kind": "focus-reference",
       "dispatch": "art/catering.conditional-art.json"
     },
