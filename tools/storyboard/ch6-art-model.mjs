@@ -15,8 +15,10 @@
 //  randomPlays(chapter, n, seed)   EXACT playthroughs (all flags, all choices uniformly at random) used as
 //    witnesses that each binding is really shown in some reachable state.
 //
-// Every item any Chapter 6 condition names is held from the start. Chapter 6 never gives an item and never tests
-// `lacks`, so every path open to a smaller inventory is open here too.
+// Every EARLIER item any Chapter 6 condition names is held from the start. The items Chapter 6 itself gives (the
+// inventory enhancement, docs/157) start absent and are tracked exactly through give / take. `lacks` is tested only on
+// items Chapter 6 gives (chapterItems throws otherwise), so no condition is closed by holding more earlier items: every
+// path open to a smaller arrival inventory is open here too.
 import zlib from 'node:zlib';
 
 // Full PNG decode to RGBA (8-bit gray / RGB / palette / gray-alpha / RGBA, non-interlaced).
@@ -84,10 +86,19 @@ function apply(fx, s, track) {
 }
 
 export function chapterItems(chapter) {
-  const items = new Set();
-  const cond = (c) => { for (const [k, v] of Object.entries(c || {})) if (k === 'has' || k === 'lacks') items.add(v); };
-  for (const n of Object.values(chapter.nodes)) for (const c of [...(n.choices || []), ...['show', 'use'].flatMap((v) => Object.values(n[v] || {}))]) { cond(c.if); for (const m of c.check?.mods || []) cond(m.if); }
-  return [...items].sort();
+  const items = new Set(), lacked = new Set(), given = new Set();
+  const cond = (c) => { for (const [k, v] of Object.entries(c || {})) { if (k === 'has' || k === 'lacks') items.add(v); if (k === 'lacks') lacked.add(v); } };
+  const gives = (fx) => { for (const e of Array.isArray(fx) ? fx : fx ? [fx] : []) { cond(e.if); for (const id of e.give || []) given.add(id); } };
+  for (const n of Object.values(chapter.nodes)) {
+    gives(n.effects);
+    for (const t of Array.isArray(n.text) ? n.text : []) cond(t?.if);
+    for (const c of [...(n.choices || []), ...['show', 'use'].flatMap((v) => Object.values(n[v] || {}))]) {
+      cond(c.if); gives(c.effects); gives(c.pass?.effects); gives(c.fail?.effects); for (const m of c.check?.mods || []) cond(m.if);
+    }
+  }
+  const unsound = [...lacked].filter((id) => !given.has(id));
+  if (unsound.length) throw new Error('lacks on an item Chapter 6 does not give (the full-kit start would be unsound): ' + unsound.join(', '));
+  return [...items].filter((id) => !given.has(id)).sort();
 }
 
 const actionsOf = (n) => [...(n.choices || []), ...['show', 'use'].flatMap((v) => Object.values(n[v] || {}))];

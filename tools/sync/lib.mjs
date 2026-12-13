@@ -133,10 +133,14 @@ export function checkContract(entry, buf) {
 // own after-blob must be the current file's: a later narrative edit cannot hide behind the activation.
 export function ch6NarrativeAsBound(root) {
   const gitBlobOf = (b) => crypto.createHash('sha1').update('blob ' + b.length + '\0').update(b).digest('hex');
-  const raw = fs.readFileSync(path.join(root, 'story/chapters/chapter-06.draft.json'));
+  const current = fs.readFileSync(path.join(root, 'story/chapters/chapter-06.draft.json'));
   const act = path.join(root, 'docs/chapter-06/integration/CH6_ACTIVATION_156.json');
   const problems = [];
-  if (!fs.existsSync(act)) return { blob: gitBlobOf(raw), currentBlob: gitBlobOf(raw), problems, corrections: 0 };
+  // The inventory enhancement (docs/157) sits on top of the activation: undo it first, exactly.
+  const enh = ch6UndoInventoryEnhancement(root, current);
+  problems.push(...enh.problems);
+  const raw = enh.raw;
+  if (!fs.existsSync(act)) return { blob: gitBlobOf(raw), currentBlob: gitBlobOf(current), problems, corrections: 0, enhancement: enh.summary };
   const rec = readJson(act), ch = JSON.parse(raw.toString('utf8'));
   if (rec.narrativeAfter?.gitBlob !== gitBlobOf(raw)) problems.push('chapter-06 is ' + gitBlobOf(raw) + ', not the activated narrative ' + rec.narrativeAfter?.gitBlob + ' the activation record names');
   for (const c of rec.chapterCorrections || []) {
@@ -152,7 +156,43 @@ export function ch6NarrativeAsBound(root) {
   }
   const blob = gitBlobOf(Buffer.from(JSON.stringify(ch, null, 2) + '\n'));
   if (blob !== rec.narrativeBefore?.gitBlob) problems.push('undoing the activation gives ' + blob + ', not the recorded narrative ' + rec.narrativeBefore?.gitBlob);
-  return { blob, currentBlob: gitBlobOf(raw), problems, corrections: (rec.chapterCorrections || []).length, popupCorrections: ((rec.popupCorrections && rec.popupCorrections.nodes) || []).length };
+  return { blob, currentBlob: gitBlobOf(current), problems, corrections: (rec.chapterCorrections || []).length, popupCorrections: ((rec.popupCorrections && rec.popupCorrections.nodes) || []).length, enhancement: enh.summary };
+}
+
+// Chapter 6 inventory continuity enhancement (storyboard docs/157): the recorded delta
+// (docs/chapter-06/integration/CH6_INVENTORY_ENHANCEMENT_157.json) undone in reverse order. The current file must be the
+// record's narrativeAfter and the undone file its narrativeBefore (the activated narrative), byte for byte; every
+// recorded node, card and text run must still hold exactly its recorded value. Without the record: the file unchanged.
+export const CH6_ENHANCEMENT_RECORD = 'docs/chapter-06/integration/CH6_INVENTORY_ENHANCEMENT_157.json';
+export function ch6UndoInventoryEnhancement(root, raw) {
+  const gitBlobOf = (b) => crypto.createHash('sha1').update('blob ' + b.length + '\0').update(b).digest('hex');
+  const file = path.join(root, CH6_ENHANCEMENT_RECORD);
+  if (!fs.existsSync(file)) return { raw, problems: [], summary: null };
+  const rec = readJson(file), problems = [], same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+  if (rec.narrativeAfter?.gitBlob !== gitBlobOf(raw)) problems.push('chapter-06 is ' + gitBlobOf(raw) + ', not the enhanced narrative ' + rec.narrativeAfter?.gitBlob + ' the enhancement record names');
+  const ch = JSON.parse(raw.toString('utf8')), N = ch.nodes || {};
+  for (const a of rec.addedNodes || []) {
+    if (!same(N[a.id], a.node)) problems.push('enhancement node ' + a.id + ' is not its recorded value');
+    delete N[a.id];
+  }
+  for (const r of [...(rec.insertedTextRuns || [])].reverse()) {
+    const t = N[r.node]?.text;
+    if (!Array.isArray(t) || !same(t[r.index], r.run)) { problems.push('enhancement text run ' + r.node + '[' + r.index + '] is not its recorded value'); continue; }
+    t.splice(r.index, 1);
+  }
+  for (const r of [...(rec.replacedTextRuns || [])].reverse()) {
+    const t = N[r.node]?.text;
+    if (!Array.isArray(t) || !same(t[r.index], r.after)) { problems.push('enhancement text run ' + r.node + '[' + r.index + '] is not its recorded replacement'); continue; }
+    t[r.index] = r.before;
+  }
+  for (const c of [...(rec.insertedChoices || [])].reverse()) {
+    const list = N[c.node]?.choices;
+    if (!Array.isArray(list) || !same(list[c.index], c.choice)) { problems.push('enhancement card ' + c.node + '/' + c.choice?.id + ' is not its recorded value'); continue; }
+    list.splice(c.index, 1);
+  }
+  const before = Buffer.from(JSON.stringify(ch, null, 2) + '\n');
+  if (gitBlobOf(before) !== rec.narrativeBefore?.gitBlob) problems.push('undoing the enhancement gives ' + gitBlobOf(before) + ', not the recorded narrative ' + rec.narrativeBefore?.gitBlob);
+  return { raw: before, problems, summary: { nodes: (rec.addedNodes || []).map((a) => a.id), items: rec.items || [], flags: rec.flags || [] } };
 }
 
 // The game build integration report (story/game-integration.json, written by the game's sync.js publish): key -> { path,
