@@ -14,7 +14,8 @@
 //    select default / installed / handwasher priority / handle removed, mutually exclusive; pixels differ from the
 //    handwasher-priority frame only inside the requested box
 // B  once only (static, every state): each item is given only by its pickup node, which sets its flag on entry; every
-//    card into a pickup node is gated notFlag <flag> + lacks <item>; nothing clears a pickup flag or takes the item
+//    card into a pickup node is gated notFlag <flag> (owner decision 2026-12-12, option B: no possession gate; the flag
+//    alone suffices, since holding the item implies its flag); nothing clears a pickup flag or takes the item
 // C  acquisition without carried inventory: from each of the five arrivals with NO item, a playthrough reaches each
 //    pickup and holds the item
 // D  coexistence and departures: from each arrival with no item, one playthrough collects all four and leaves by each
@@ -198,7 +199,7 @@ for (const id of ITEMS) {
   ok(!everyFx.some((e) => fxList(e.fx).some((x) => (x.take || []).includes(id))), id + ': no Chapter 6 effect takes it');
   ok(!everyFx.some((e) => fxList(e.fx).some((x) => x.set && P.flag in x.set && x.set[P.flag] !== true)), P.flag + ': never cleared');
   const into = ids.flatMap((n) => actions(N[n]).filter(({ c }) => [c.to, c.pass?.to, c.fail?.to].includes(P.node)).map(({ c }) => ({ n, c })));
-  ok(into.length > 0 && into.every(({ c }) => c.if?.notFlag === P.flag && c.if?.lacks === id && !c.check), P.node + ': every card into it (' + into.length + ') is gated notFlag ' + P.flag + ' + lacks ' + id);
+  ok(into.length > 0 && into.every(({ c }) => c.if?.notFlag === P.flag && !('lacks' in c.if) && !('has' in c.if) && !c.check), P.node + ': every card into it (' + into.length + ') is gated notFlag ' + P.flag + ' (flag only, no possession gate)');
 }
 
 // ---- C / E: acquisition with no carried inventory; no duplication on revisit ---------------------------------------

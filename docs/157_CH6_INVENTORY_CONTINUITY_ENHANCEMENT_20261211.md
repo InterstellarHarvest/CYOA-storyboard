@@ -6,7 +6,9 @@
 
 **Authorization:** owner, 2026-12-11. Add four approved carry-forward collectibles to the completed Chapter 6, preserving all integrated narrative, artwork, mechanics and save compatibility.
 
-**Not authorized:**
+**Owner acceptance, 2026-12-12:** the enhancement is accepted (the four collectibles, the nine images, the three added lines), with **option B** for the possession gates (section 6). Authorized: merge this PR normally, re-pin and merge the game PR, then the post-merge artwork reconciliation and the final re-pin. Not authorized: deploying the public game; Chapter 7 work.
+
+**Not authorized (before that acceptance):**
 - merging or publishing anything before the owner has reviewed the completed enhancement, *including its artwork*;
 - reopening other Chapter 6 decisions;
 - Chapter 7 uses of the items;
@@ -25,7 +27,7 @@ The names and descriptions are exactly as approved. The records use the existing
 
 ## 2. Narrative changes (`story/chapters/chapter-06.draft.json`, 170 → 174 nodes)
 
-**Pickup nodes.** Each pickup node gives its item and sets its flag on entry. Every card into it is gated `notFlag <flag>` + `lacks <item>`, so each item is acquired once. No Chapter 6 effect takes any of them. Their exits return the player where they were:
+**Pickup nodes.** Each pickup node gives its item and sets its flag on entry. Every card into it is gated `notFlag <flag>`, so each item is acquired once: the node sets the flag in the same entry effect that gives the item, nothing clears the flag, and nothing else gives the item, so holding the item always implies its flag. (The first version also gated each card `lacks <item>`; the owner chose option B on 2026-12-12 and those eleven redundant gates were removed, section 6.) No Chapter 6 effect takes any of them. Their exits return the player where they were:
 - the ball: the toilet, the restroom question, the cooking exhibit, the food exhibit;
 - the dinner: the presenter's own cards;
 - the handle: exactly `ch6_pressure_restore`'s exits, because in every restored state the restroom is the repaired one;
@@ -93,7 +95,7 @@ The other new text is the suggested narrative as given.
 
 ## 5. QA (local)
 
-Every storyboard-review step was run locally on this branch at `0d98b91` (after the art registration): 13 static gates, the 7 browser suites (Chromium + Firefox) and the new inventory suite.
+Every storyboard-review step was run locally on this branch at `0d98b91` (after the art registration): 13 static gates, the 7 browser suites (Chromium + Firefox) and the new inventory suite. After option B (section 6) the 13 static gates, `qa-ch6-inventory` (186/186) and `qa-ch6-artwork` (1658/1658) were rerun and pass; the browser suites were rerun too (section 6).
 
 | Suite | Result |
 |---|---|
@@ -106,7 +108,7 @@ Every storyboard-review step was run locally on this branch at `0d98b91` (after 
 **`qa-ch6-inventory`** (exact rules, independent of the game):
 - A: the record and schema; the eight item images approved, each equal byte-for-byte to its register selection, its record's approved SHA-256 and its registered preview.
 - A2: the handle-removed cabinet installed byte-for-byte; the four reachable cabinet states pick the right frame and never overlap; the pixels differ from handwasher priority only inside the requested box.
-- B: once-only, proved statically over every card.
+- B: once-only, proved statically over every card: each card into a pickup node is gated by its flag only (no possession gate).
 - C: each item acquired with no carried inventory from each of the five arrivals (20).
 - D: one playthrough per arrival and departure collects all four and leaves holding them (20).
 - E: no second pickup on a revisit.
@@ -120,13 +122,11 @@ Every storyboard-review step was run locally on this branch at `0d98b91` (after 
 - `qa-ch6-artwork` and the two browser suites expect 170 bound nodes plus the recorded enhancement nodes. `qa-ch6-artwork` also counts the enhancement's one conditional reference (from the inventory register), and accepts item previews registered from the inventory register.
 - The node map gains 4 rows.
 
-## 6. Open items for the owner
+## 6. Owner decisions
 
 1. The three text additions in section 2.
-2. **Possession gates vs CI time** (game docs/115 section 6). The eleven `lacks` gates keep the four items in the game's Chapter 6 witness-walk key, which doubles each Chapter 6 import (~73 s → ~151 s); the game's content QA job goes from ~36 to ~71 min. Section B above proves that the flags alone already make each pickup once-only.
-   - Kept as the brief asks, with the game's CI limit raised.
-   - Dropping the gates is a mechanical change to this record and the eleven cards, if preferred.
-3. The owner's review of both PRs, including the art as it appears in the game (game docs/115 section 7). The artwork is approved, registered and installed.
+2. **Possession gates: option B (owner decision 2026-12-12).** The eleven `lacks <item>` gates kept the four items in the game's Chapter 6 witness-walk key and doubled each Chapter 6 import (~73 s → ~151 s). They were redundant: section B proves the flags alone make each pickup once-only. All eleven were removed from the cards and from the recorded delta (its `narrativeAfter` blob moves `0377392…` → `b6cb36a…`; undoing the delta still rebuilds the activated narrative byte for byte, so the art pin holds). Every other acquisition requirement is unchanged (the restored pressure for the handle; the registrations and the registered machine for the voucher). `qa-ch6-inventory` B now asserts flag-only gating.
+3. ~~The owner's review of both PRs, including the art as it appears in the game.~~ Accepted 2026-12-12.
 
 ## 7. Merge order (after the owner's approval)
 
