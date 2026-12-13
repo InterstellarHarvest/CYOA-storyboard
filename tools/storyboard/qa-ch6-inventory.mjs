@@ -8,8 +8,11 @@
 //
 // A  record: the narrative is exactly the bound narrative + the recorded delta (tools/sync/lib.mjs); the delta adds no
 //    check, ending, fatality, take, restart or popup; four items with their schema; the eight item images approved at
-//    art/items/catering/<id>_{slot,inspect}.png (96x96, 565x451; assetPath null until the game reconciliation), each equal
-//    byte-for-byte to its register selection, the record's approved SHA-256 and its registered preview
+//    art/items/catering/<id>_{slot,inspect}.png (96x96, 565x451), each equal byte-for-byte to its register selection, the
+//    record's approved SHA-256 and its registered preview. Exactly one of two states (docs/157 section 7; the Chapter 6 rule,
+//    docs/156 section 7): approved with no path, its preview at its pending-integration copy cited to the review commit; or
+//    integrated at exactly suggestedFilename with story/game-integration.json listing the key once, at that path, with that
+//    SHA-256, its preview at the production path cited to that game build, and no pending-integration copy left
 // A2 handle-removed cabinet: the approved PNG installed as a conditional reference; the four reachable cabinet states
 //    select default / installed / handwasher priority / handle removed, mutually exclusive; pixels differ from the
 //    handwasher-priority frame only inside the requested box
@@ -33,7 +36,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import zlib from 'node:zlib';
 import crypto from 'node:crypto';
-import { ch6NarrativeAsBound, CH6_ENHANCEMENT_RECORD } from '../sync/lib.mjs';
+import { ch6NarrativeAsBound, CH6_ENHANCEMENT_RECORD, gameIntegration } from '../sync/lib.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const J = (p) => JSON.parse(fs.readFileSync(path.join(ROOT, p), 'utf8'));
@@ -45,6 +48,7 @@ const items = J('story/items.draft.json'), art = J('story/artwork.draft.json');
 const rec = J(CH6_ENHANCEMENT_RECORD);
 const REG = J('docs/chapter-06/artwork/CH6_INVENTORY_ARTWORK_REGISTER_157.json'), preview = J('story/artwork-preview.json');
 const sha = (b) => crypto.createHash('sha256').update(b).digest('hex');
+const INTEG = gameIntegration(ROOT);
 const approvedSha = (r) => (/SHA-256[^0-9a-f]{0,3}([0-9a-f]{64})/.exec(String(r?.notes || '')) || [])[1] || null;
 // 8-bit RGB / RGBA non-interlaced PNG -> RGB bytes (enough for the approved Focus frames).
 function decodeRgb(buf) {
@@ -142,14 +146,22 @@ const cardInto = (node, target) => N[node].choices.filter((c) => [c.to, c.pass?.
     ok(it && it.name === PICK[id].name && typeof it.description === 'string' && it.slotArt === null && it.inspectArt === null, id + ': item record (name, description, art from the registry)');
     for (const [side, dim] of [['slot', '96x96'], ['inspect', '565x451']]) {
       const r = a?.[side], k = 'items:' + id + '#' + side, d = REG.demands.find((x) => x.key === k), p = preview.images[k];
-      ok(r && r.status === 'approved' && r.assetPath === null && r.dimensions === dim && r.kind === 'item-' + side
-        && r.suggestedFilename === 'art/items/catering/' + id + '_' + side + '.png', id + ' ' + side + ': approved selection at its catering path, ' + dim + ', assetPath null until reconciliation');
+      const pending = 'assets/selected/pending-integration/items/' + id + '/' + side + '.png';
+      const integrated = r?.status === 'integrated';
+      ok(r && r.dimensions === dim && r.kind === 'item-' + side && r.suggestedFilename === 'art/items/catering/' + id + '_' + side + '.png'
+        && ((r.status === 'approved' && r.assetPath === null)
+          || (integrated && r.assetPath === r.suggestedFilename && INTEG.byKey.get(k)?.path === r.assetPath && INTEG.byKey.get(k)?.sha256 === approvedSha(r))),
+        id + ' ' + side + ': at its catering path, ' + dim + '; approved with no path, or integrated at it as the game report proves');
       if (!ok(d && d.status === 'approved' && /^[0-9a-f]{64}$/.test(d.sha256 || '') && d.selection?.file, k + ': register demand approved with its selection')) continue;
       const review = fs.readFileSync(path.join(ROOT, d.selection.file));
       ok(sha(review) === d.sha256 && approvedSha(r) === d.sha256, k + ': the selected review PNG, the register and the first SHA-256 of the record notes agree');
-      ok(p && p.sha256 === d.sha256 && p.file === 'assets/selected/pending-integration/items/' + id + '/' + side + '.png' && sha(fs.readFileSync(path.join(ROOT, p.file))) === d.sha256
-        && p.source.path === d.selection.file && p.source.commit === d.selection.commit, k + ': registered byte-for-byte (register-art.mjs), provenance = the review commit');
+      ok(p && p.sha256 === d.sha256 && sha(fs.readFileSync(path.join(ROOT, p.file))) === d.sha256 && (integrated
+        ? p.file === 'assets/selected/' + r.suggestedFilename && !fs.existsSync(path.join(ROOT, pending))
+          && p.source.repo === INTEG.game?.repo && p.source.commit === INTEG.game?.commit && p.source.path === r.suggestedFilename
+        : p.file === pending && p.source.path === d.selection.file && p.source.commit === d.selection.commit),
+        k + ': registered byte-for-byte (register-art.mjs); provenance = the review commit, or once integrated the game build at its production path');
       ok(d.gamePath === r.suggestedFilename, k + ': register gamePath = suggestedFilename');
+      if (integrated) ok(d.integratedByGame === INTEG.game?.commit, k + ': register integratedByGame = the game build of story/game-integration.json');
     }
   }
   ok(REG.demands.length === 9 && REG.demands.every((d) => d.status === 'approved'), 'all nine register demands approved');
