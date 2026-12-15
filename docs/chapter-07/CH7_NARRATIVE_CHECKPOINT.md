@@ -953,3 +953,42 @@ No new collectibles or fatalities in exterior batch. Safe bus or walking routes 
 
 ## Current continuation (supersedes preceding continuation)
 City Center road 07.177–07.179 accepted by owner continuation. Pedestrian exit, Street Furniture and Route 27 07.180–07.185 latest batch awaiting owner review. All major transportation branches now narratively developed. Next is final surviving exits/Chapter 8 convergence decision and transition batch; do not silently choose Chapter 8 location or force identical arrival narratives. Proposed surviving sites: Municipal Transportation Exchange (taxi, pneumatic, baggage, walking, bus), Residential Collection Point (pneumatic), Central Parcel Office (pneumatic misdelivery). All need coherent transitions, no successful bathroom relief; preserve prior paper-form transition convention and reconcile deferred fares. 185 numbered review checkpoints, eight fatality concepts, five proposed collectibles. No complete playable graph yet, no art or gameplay integration, main merge or deployment. After final narrative approval reconcile earlier route ledger, inventory, dice, one-shot conditions and fatalities before assembling storyboard chapter/draft PR.
+
+
+## Surviving chapter endings and proposed Chapter 8 convergence (07.186–07.189; final narrative batch for owner review)
+
+Owner accepted pedestrian and Route 27 batch (07.180–07.185) by continuation. All major transportation branches developed. The following remains a proposal, not approval of Chapter 8 setting.
+
+### 07.186 — Municipal Transportation Exchange
+Shared arrival for automatic taxi to Exchange (07.131A), pneumatic delivery (07.167), baggage vehicle (07.176), City Center road pedestrian and other walking options (07.179/180/183/184), municipal bus (07.185). Preserve each preceding arrival-specific lead-in; do not duplicate entire shared scene or imply a different vehicle was used.
+You stand before the Municipal Transportation Exchange. People emerge from the building and disappear into the surrounding streets. For the first time today, you seem to be surrounded by people who are actually going somewhere.
+- FOLLOW THE RESTROOM SIGN → You follow the familiar symbol toward a set of doors. A notice has been attached to them. PUBLIC CONVENIENCES TEMPORARILY CLOSED / We are making your convenience more convenient. You stare at the notice. Of course you are. You return to entrance. One-time, no relief, no fatality.
+- CONTINUE TOWARD THE RESIDENTIAL DISTRICT → You find a street sign pointing toward the part of town where you live. You follow it. → 07.189, proposed convergence.
+Conditional fare continuity: taxi deferred fare billed to home at agreed 35¢ including surcharge; don't charge again, even if a local taxi journey earlier. If arriving via Route 27 deferred fare, a fare clerk records the charge against residential address before onward departure; no physical receipt/IOU or currency requirement, no actual address stored/displayed. No additional gate, roll or surcharge proposed. Ticket redeemed only at chosen actual departure.
+
+### 07.187 — Residential Collection Point exit
+From 07.166 successful delivery, use compatible exterior lead-in without duplicating previous prose.
+You step outside into a quiet residential street. You recognize the surrounding area. You turn in the direction of home. For once, the next stage of your journey requires nothing more complicated than putting one foot in front of the other.
+- WALK TOWARD HOME → 07.189.
+
+### 07.188 — Central Parcel Office exit
+From 07.168 successful self-collection (BOTH or SHOW staff pass), not voluntary return-to-sender.
+You step outside the distribution building. Delivery vehicles pass through the loading yard. Across the road, a familiar street sign points toward the residential district. You decide that you would rather walk the remaining distance than risk being delivered anywhere else.
+- FOLLOW THE SIGN TOWARD HOME → 07.189.
+
+### 07.189 — Shared chapter ending
+You begin to recognize the streets.
+Somewhere beyond the next few blocks is your house.
+Your furniture.
+Your belongings.
+Your toilet.
+You have never thought of your own home as a particularly remarkable technological achievement.
+Today, it seems like paradise.
+You keep walking.
+Transition using established paper-form chapter transition presentation (verify exact existing contract during graph assembly; no newly introduced inventory form). Keep route-specific origin and state flags, inventory and prior items carried forward. No direct arrival at house or bathroom relief.
+
+## Chapter 8 setting — proposed, owner decision pending
+Recommended working title THE NEIGHBORHOOD OF TOMORROW. Actual residential district surrounding protagonist's real home, not another exhibition or Chapter 1 demonstration house. Objective get into actual home; themes municipal improvements, automated residential services, neighborhood regulations, domestic security and ordinary inconveniences inflated by bureaucracy. Alternative civic administration/municipal services district before residential access. Do not treat recommendation as approved until owner confirms or continues accepting final batch; adapt 07.186–07.189 if owner chooses otherwise. Do not write Chapter 8 narrative or title lock independently.
+
+## Current continuation (supersedes prior continuation)
+189 numbered review checkpoints; all major transportation branches reviewed by owner continuation, final 07.186–07.189 and Chapter 8 setting pending owner review. Eight fatality concepts, five proposed new collectibles; no completed graph or validated node counts. Next: owner decision on final endings and Chapter 8 location; then reconcile opening/route connections, choice availability, persistent one-shot flags, dice/modifiers and reachability, inventory/consumption and collectible register, fatality consistency, Chapter 6 handoff and Chapter 8 transition, existing engine/storyboard schema and conventions before assembling draft Chapter 7 storyboard and preparing draft PR. No artwork production, gameplay integration, main merge or public deployment.
