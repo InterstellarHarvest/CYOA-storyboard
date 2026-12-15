@@ -339,3 +339,60 @@ No rolls or changes to inventory. Home outside zone, City Center automobile acce
 ## Current continuation — supersedes previous handoff next-step
 Resume at 07.126: confirm selected destination and payment, allow cancel without charge or ticket loss, then short actual taxi ride. Develop one incident at a time, not entire remaining chapter. Consider payoff of navigation knowledge with a single brief incident; do not turn taxi into another demo car. Exchange may be a legitimate chapter exit but Chapter 8 setting not approved. Pedestrian exit taxi arrival proposed as local connection, reconcile with walk and Route 27. Define whether local journey permits another taxi later and what one-shot gating applies; do not apply demonstration automobile one-run rule indiscriminately to taxi. Keep no-date ruling. No successful restroom relief.
 Remaining chapter branches: monorail, pneumatic express, baggage transportation, City Center road, pedestrian exit/relocated bus stop, other restroom temptations, surviving exits, Chapter 8 destination. Preserve optional routes. Five fatality concepts and five proposed collectibles unchanged; numbered narrative checkpoints through 07.125, not actual node count. No art, gameplay, main merge or deployment. Earlier graph reconciliation items remain open.
+
+
+## 07.126–131 — Taxi departure, journey and arrival
+Collaborative review material, developed incrementally and advanced past; no graph registered. The owner explicitly agreed to the proposed single short navigation incident before 07.128. Keep taxi substantially shorter than demonstration automobile.
+
+### 07.126 — Ready for departure
+Driver: Excellent! I have all the information necessary to commence your journey.
+Action: A small printer beneath the dashboard produces a strip of paper. The driver tears it off and examines it.
+Driver: One passenger. One destination. No luggage. [He glances at your belongings.] No luggage of any conventional description, at least.
+Conditional payment: ticket → Your transportation is complimentary. Please deposit your ticket in the receptacle when you are seated. Deferred → Your fare of thirty-five cents will be billed to your residential address. Rest assured that our accounting department knows exactly where you live!
+Rear passenger door opens. Choices:
+- GET INTO THE TAXI → You slide onto the rear bench. It is an entirely conventional automobile seat. Nothing rises, unfolds, vibrates or attempts to determine your weight. You find this enormously reassuring. Ticket route: insert in receptacle, mechanism draws inside; Fare accepted! Thank you for participating in our integrated transportation scheme. Deferred route: Payment arrangements confirmed! Your financial obligation will arrive shortly. Commit payment at departure, remove ticket only then if selected; no money item, no real address recorded.
+- “HOW LONG WILL IT TAKE?” → Exchange: Approximately eight minutes, under normal operating conditions! [You look at him.] We are currently anticipating normal operating conditions. Pedestrian exit: Approximately forty seconds! Allow an additional twenty seconds for the opening and closing of doors. Return confirmation; question once.
+- “IS THERE A TOILET IN THIS ONE?” → No, sir! Our vehicles are designed exclusively for transportation. [You inspect the rear bench.] We do not anticipate passengers remaining inside our vehicles long enough to require such facilities. If completed demo automobile: You are surprised to find yourself rather pleased by the absence of a toilet. Otherwise: You suppose eight minutes without a toilet is preferable to another hour looking for one. Substitute another minute for eight minutes on local route. Return confirmation, question once.
+- “I'VE CHANGED MY MIND.” → Certainly! No journey, no charge! [The rear passenger door closes.] Another satisfied prospective customer! AVAILABLE sign illuminates, return 07.114; no charge/ticket loss.
+
+### 07.127 — Underway
+The rear passenger door closes. The driver turns his head completely around to face you.
+Driver: Please make yourself comfortable! [The taxi begins moving. His head remains facing you.] I sincerely hope you enjoy your journey.
+His head finally rotates toward the windshield. You watch the exhibition buildings begin to move past the window. For once, in the direction you expect.
+No roll. Preserve destination/payment; no changes to automobile demonstration states.
+
+### 07.128 — A minor navigational discrepancy
+Rear seat view. Taxi passes ornamental fountain, municipal flower bed and courteous driving sign, turns left, passes same landmarks and turns left again. You begin to recognize the flowers.
+Driver: We are making excellent progress! [You lean forward to examine the street directory.] Our estimated time of arrival remains unchanged.
+Choices:
+- “WE'RE GOING AROUND IN CIRCLES.” → That's quite impossible! Our navigation system automatically prevents unnecessary repetition. [The fountain appears again.] Ah! A fountain! [You stare at him.] Municipal landscaping has improved considerably, hasn't it? Return remaining choices; one-time dialogue.
+- GIVE THE DRIVER DIRECTIONS [risk] → You lean forward and study the approaching intersection. You recognize enough of the surrounding area to make a reasonably informed suggestion. [You point toward the next turning.] Hidden d6 need 4 (4–6, 50%), +1 if examined service area map (3–6, 66.7%). One attempt, persistent flag both outcomes. Success: Turn right? Certainly! Taxi turns right; directory advances; Ah! We appear to have discovered an alternative route! Thank you for participating in our continuous improvement program. Fountain disappears behind. Safe direct arrival. Failure: Turn right? Certainly! Taxi stops at locked municipal maintenance gate. You appear to have directed me toward a destination for which neither of us has any particular requirement. Ha! Ha! Ha! Driver reverses: I shall resume responsibility for navigation. Automatic route recovery; delayed arrival. No reroll, loss or death.
+- “RETURN TO THE LAST RECOGNIZED LOCATION.” conditional neck-plate knowledge from 07.124 → Service instruction recognized. Directory rotates backward, taxi slows and turns. Navigational discrepancy resolved. [His head turns toward you.] Good afternoon! I hope you're enjoying your journey! You suspect that he has forgotten the last several minutes. Guaranteed direct arrival, no roll.
+- WAIT FOR THE DRIVER TO CORRECT HIMSELF → count flowers across two circuits; An unexpected repetition has been detected! [He consults directory.] Please accept our apologies for the additional sightseeing. Taxi takes different turning. Guaranteed arrival with narrative delay, no real wait.
+- “LET ME OUT HERE.” → Certainly! Taxi stops at roadside passenger unloading area. Thank you for choosing Automatic Taxi Service! Player steps onto pavement; sign toward exhibition pedestrian exit; You could probably have walked here. Join pedestrian branch directly, no refund, skip arrival feedback if disembarked early.
+All outcomes advance; no second navigation incident, no fatality. Record outcome for arrival commentary; map modifier requires examination, not merely entering stand. Reconcile precise knowledge flag with map choices.
+
+### 07.129–130 — Arriving somewhere / Customer satisfaction
+Taxi slows; player doesn't recognize building ahead, encouraging development. For local destination adjust building wording if needed. Driver: We are approaching your destination! [Adjusts cap.] Please remain seated until the automobile has stopped moving.
+Conditional commentary: direction success → Your assistance in navigating our municipal road network is greatly appreciated! Failure → I trust you've enjoyed our excursion to the municipal maintenance gate! Service instruction → Your journey has proceeded without any recorded navigational discrepancies! Wait → We have traveled slightly farther than anticipated at no additional expense to yourself!
+Taxi stops, meter stops, rear door opens. We have arrived! [Head rotates.] Before you leave, would you describe your experience as satisfactory?
+- “ACTUALLY, YES.” → Wonderful! Another satisfied passenger! You find yourself sharing his enthusiasm. You have, after all, gone somewhere.
+- “EVENTUALLY.” → Excellent! Eventual satisfaction is one of our primary objectives! Little dashboard counter advances.
+- “I STILL HAVEN'T GOT HOME.” → Of course not! This isn't where you live! Ha! Ha! Ha! Player gets out before laughter ends.
+- GET OUT WITHOUT ANSWERING → No objections recorded. Thank you for your positive feedback! Hear counter advance.
+Converge on chosen destination, no roll or additional charge.
+
+### 07.131 — Arrival outcomes
+A Exchange: You step onto the pavement. Behind you, the taxi's AVAILABLE sign illuminates. It pulls away from the curb. You watch it disappear into traffic. For the first time in quite a while, you are standing somewhere other than an exhibition. Sign MUNICIPAL TRANSPORTATION EXCHANGE / THE CONNECTION THAT MAKES THE DIFFERENCE! Familiar restroom pictogram with arrow near entrance. You haven't given up hope. Potential surviving Chapter 7 transition, not approved Chapter 8 location; no interior or relief developed.
+B Pedestrian exit: You step onto the pavement. You recognize the automobile exhibition in the distance. It is considerably closer than you had expected. Driver: Thank you for choosing Automatic Taxi Service! We hope we've saved you a considerable amount of walking! Taxi leaves. You turn toward pedestrian exit. Join existing exterior pedestrian/relocated Route 27 branch, not chapter end.
+Reconcile local taxi revisit policy, payment and navigation one-shot states later; no repeat navigation roll. Taxi developed for review, no new collectibles or fatalities.
+
+## 07.132 — The Monorail of Tomorrow (latest proposal)
+Main scene: A slender concrete track extends above the exhibition grounds, supported by a series of elegantly tapered columns. A streamlined passenger train glides into an elevated station. Its rounded nose, panoramic windows and polished aluminum body make it look considerably faster than it is moving.
+Sign: THE MONORAIL OF TOMORROW / HALF THE RAILS. TWICE THE POSSIBILITIES. / PROVEN EXPERIMENTAL TRANSPORTATION.
+Narrative: You recall the information attendant describing the monorail as their longest-established experimental service. You wonder how long something has to remain experimental before somebody decides it doesn't work.
+A staircase leads to boarding platform; small ticket booth with uniformed attendant.
+Choices: APPROACH THE TICKET ATTENDANT; EXAMINE THE MONORAIL ROUTE MAP; GO UP TO THE BOARDING PLATFORM; EXAMINE THE SUPPORTING STRUCTURE; RETURN TO THE PROMENADE.
+Proposed direction, not approved: functioning network extends beyond exhibition; not every advertised station allows disembarkation. Central incident about train stopping vs actually being able to get off. Possible unfinished station, inventory-assisted solution, legitimate exit and potential sixth fatality, not yet developed or counted. Keep shorter than automobile, one principal hazardous incident, no dates or relief, optional ride. No art produced; review sketch only.
+## Current continuation
+Resume 07.133 ticket attendant, then return to route map, platform and supporting structure choices; develop one incident at a time. Determine whether unredeemed complimentary ticket accepted; no forced inventory or ride. Other branches remain pneumatic express, baggage transportation, City Center road, pedestrian exit/relocated Route 27, additional restroom temptations, surviving exits and Chapter 8 destination. All earlier reconciliation remains outstanding. 132 numbered narrative checkpoints (not validated graph node count), five developed fatality concepts and five proposed collectibles. No gameplay, art, main merge or publication.
