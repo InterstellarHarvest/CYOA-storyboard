@@ -150,3 +150,112 @@ Checkpoint supersedes earlier next-step notes concerning the inspection and init
 - Next incident: suspension demonstration (potholes), including callbacks for knowledge, coffee spills/covered cup, manual overflow, toilet disabled, entertainment, curtain and chosen bench; then return to salesman and exterior choices. Ensure every survivor crosses remaining road section once, do not force a second toilet attempt, and avoid replaying first road choices. Define if reboarding after completed ride is possible and its reset/one-shot behavior. Reconcile stationary inspection choices vs direct boarding and emergency handle gating; no hidden retry loops. 
 - Later: automatic taxi, monorail, pneumatic express, baggage, CITY CENTER road, pedestrian exit/bus stop, other restroom temptation, surviving exits; Chapter 8 destination undecided. Revisit ticket/timetable and previous item uses. 
 - No registered graph, artwork, game integration, main-branch changes or publication. Exact dialogue/card IDs, route testing, engine flag support and achievable inventory thresholds still require later reconciliation.
+
+## 07.106–119 — Suspension, automobile closeout, automatic taxi opening
+Date: 2026-12-14. This section supersedes the earlier outstanding notes on suspension and automobile reboarding. Prose and outcomes developed during collaborative review; not yet registered as playable graph.
+
+### 07.106 — Advanced suspension
+All surviving automobile paths converge here. Preserve state (seat, sanitation, curtain, entertainment, refreshment outcomes, prior road warning).
+Narrative: The automobile slows as it approaches a particularly neglected stretch of roadway. You can see several potholes ahead. Some appear to have been deliberately excavated.
+Chauffeur: We will now demonstrate our revolutionary Independent Passenger Suspension System. Conventional suspension systems attempt to compensate for irregularities in the road surface. Our engineers have approached the problem from an entirely different direction.
+Action: Something clicks beneath your seat.
+Chauffeur: We have suspended the passengers independently of the automobile.
+Narrative: Your bench rises several inches.
+Choices: A REMAIN SEATED; B EXAMINE THE SUSPENSION MECHANISM; C “I'D PREFER NOT TO PARTICIPATE.”; D PLACE YOUR FEET FIRMLY ON THE FLOOR.
+
+### 07.107 — A comfortable ride
+A: The automobile descends into the first pothole. You don't. For a brief moment, the experience is quite impressive. The automobile emerges from the pothole. Your seat descends. The two movements coincide rather abruptly.
+Chauffeur: As you can see, we have successfully reduced two separate impacts to a single impact.
+Safe onward. Conditional variations: coffee spilled on table → A little wave of coffee travels across the table and disappears into the ashtray. Coffee on shirt → You are pleased to discover that the coffee stain is no longer spreading. Saucer covering cup → The saucer rises into the air, rotates neatly and returns beneath the cup. Apparently, it was designed for that position after all. Toilet overflow → A small quantity of water emerges from beneath the opposite seat. You lift your feet. Curtain closed → The curtain sways violently around the unoccupied toilet. At least it is experiencing this privately.
+Apply only compatible states; check occupied bench/curtain wording when compiling. No forced second toilet attempt. Consider applying compatible callbacks across suspension variants without duplicating narration.
+
+### 07.108 — Independent suspension
+B: You lean forward. Each passenger bench is supported by a pair of telescoping hydraulic cylinders. A small manufacturer's plate is attached to the nearest cylinder.
+Plate: INDEPENDENT PASSENGER SUSPENSION / Automatically adjusts to passenger weight. / DO NOT REMOVE PASSENGER WHILE IN OPERATION.
+Narrative: You are becoming rather tired of machinery referring to you as a removable component.
+Choices A ASK HOW THE SYSTEM WORKS; B ATTEMPT TO CHANGE SEATS [risk]; C SIT BACK.
+A: Your seat is constantly attempting to determine where you would be if the road were perfectly smooth. It then attempts to put you there. Occasional discrepancies are to be expected. Return inspection choices.
+B: You wait for the two benches to reach approximately the same height. You make your move. Hidden d6 ≥4 (50%), +1 if prior pothole warning (66.7%). One attempt. Pass: You land neatly on the opposite bench. Passenger redistribution detected. Both benches adjust their height. You are rewarded with precisely the same degree of comfort. Fail: The opposite bench rises just as you attempt to sit on it. You land underneath the folding table. Unconventional seating arrangement detected. Please be advised that this position is not independently suspended. Both safe onward; set under-table state on fail, update bench on pass. No inventory loss.
+C: You decide against introducing any additional variables into the machinery's calculations. Safe onward.
+
+### 07.109 — Voluntary participation
+C from 07.106. Chauffeur: Of course. Participation in our suspension demonstration is entirely voluntary.
+Your bench descends to its original position.
+Chauffeur: You are now experiencing conventional motoring.
+The automobile strikes a pothole. Then another. Then something you suspect may once have been a pothole before undergoing considerable enlargement.
+Chauffeur: Would you care to reconsider?
+A “YES, PLEASE.” → Your bench rises again. The chauffeur thanks you for your renewed confidence in modern engineering. You hadn't intended to express anything of the sort.
+B “NO, THANK YOU.” → Very well. Your preference for discomfort has been recorded. The automobile strikes another pothole. You immediately regret establishing a preference.
+Both safe advance to end of demonstration, no repeated choice.
+
+### 07.110 — Feet on the ground
+D from 07.106: You place both feet firmly on the floor. The automobile descends into a pothole. Your seat remains suspended. You discover that the lower and upper halves of your body are participating in two entirely different demonstrations.
+Chauffeur: Resistance to passenger suspension detected. Increasing compensation.
+Your bench rises further.
+Choices A LIFT YOUR FEET; B CONTINUE RESISTING [risk]; C “STOP COMPENSATING!”
+A: The bench returns to its previous height. Passenger cooperation restored. You wonder how many machines have congratulated you today for doing absolutely nothing.
+B: You brace yourself against the floor. The suspension system appears to interpret this as a sudden increase in your body weight. Hidden d6 ≥5 (33.3%); no warning modifier; one attempt. Pass: The suspension reaches its maximum extension and disengages. Passenger weight exceeds demonstration parameters. You find this unnecessarily personal. Fail: Your feet slide forward. The bench rises sharply. Your head strikes the padded ceiling. You have just experienced our supplementary passenger cushioning system.
+C: Certainly. Compensation discontinued. The bench descends. Please accept my apologies for the uncompensated portion of your journey.
+All safe onward. No additional fatality.
+
+### 07.111 — Journey completed
+The road becomes smooth again. Both passenger benches descend into their original positions. Outside, you recognize the exhibition building. Then the revolving platform. Then the salesman. He is standing almost exactly where you left him.
+Chauffeur: We have arrived at our destination. Journey duration: four minutes. Distance traveled: approximately one mile. Net displacement: zero. Thank you for choosing the Automobile of Tomorrow.
+If under-table flag: You extricate yourself from beneath the table.
+Choices A EXIT THE AUTOMOBILE; B “CAN I USE THE TOILET NOW?”; C “WHAT WAS THE POINT OF THAT?”
+B: Personal convenience facilities are unavailable while stationary. [REMOVE original offer of another journey per owner ruling.] You open the passenger door. If damaged/disabled: Personal convenience facilities are currently undergoing assessment. Your interest in their continued operation has been noted.
+C: You have successfully demonstrated that it is possible to travel without operating an automobile. HAPPY illuminates. Where you travel is an entirely separate consideration.
+All exit.
+
+### 07.112–113 — A satisfied passenger / Customer feedback
+Salesman: Well! What did you think? Remarkable, isn't it? Four minutes ago you were standing right here, wondering what it would be like to experience the future. And now here you are!
+Choices A “I HAVEN'T GONE ANYWHERE.”; B “THERE'S SOMETHING WRONG WITH YOUR TOILET.”; C “TELL ME ABOUT THE AUTOMATIC TAXIS.”; D LEAVE.
+A: Well, no. It's a demonstration automobile. You wouldn't expect a demonstration refrigerator to come with a week's groceries, would you? You stare at him. Perhaps you'd be more interested in our taxi service.
+B conditional response: Automatic malfunction → Ah, yes. We've had some difficulty distinguishing between passengers who have left the seat and passengers who are temporarily above it. We're hoping to resolve that before production begins. Manual overflow → Oh, dear. He peers through the passenger window. That's going to affect the next demonstration of our waterproof upholstery. Purge activated → He examines the remains of the toilet. I see you've discovered the industrial setting. We don't normally demonstrate that. Otherwise → Well, it is rather difficult to demonstrate the convenience of something without inconveniencing somebody.
+C: Same basic technology, of course. Rather less luxurious. No refreshments, entertainment or personal convenience facilities. But they can actually leave the exhibition grounds. He points toward a nearby covered roadway. Departures are just over there.
+D return automobile approach. No fines, repair tasks, more automobile incidents. Conversation choices can remain available after journey.
+
+### LOCKED OWNER RULING — automobile one run only
+Owner: “only 1 run thru with the car, its already long.” One started demonstration journey per playthrough. May inspect/decline before departure and board later, but once departed must finish or die; after survival no reboarding, sanitation reset, or replay of missed checks. Remove offer of another journey from 07.111. Persist journey-started/completed state; no reset on returning to exhibit. If player asks for another ride: I'm afraid we limit demonstrations to one journey per visitor. Otherwise, some people might spend the entire afternoon going nowhere. Automobile narrative is finished for review; graph reconciliation only, no additional onboard incidents.
+
+### 07.114 — Automatic Taxi Service
+Available independently of whether player rode the demonstration automobile.
+Main scene: covered taxi roadway/canopy, row of identical yellow mid-century cabs with illuminated AVAILABLE signs. Advertisement ANYWHERE YOU WANT TO GO! / Within designated service areas.
+Narrative: A row of identical yellow automobiles waits beneath a canopy. Each displays an illuminated sign. AVAILABLE. Above the roadway hangs a large advertisement. For the first time in quite a while, you feel as though you might actually get home.
+Choices A APPROACH AN AVAILABLE TAXI; B EXAMINE THE SERVICE AREA MAP; C EXAMINE THE FARE INFORMATION; D RETURN TO THE PROMENADE.
+Keep taxi substantially shorter than demonstration automobile; no onboard toilet, refreshment, entertainment or suspension encounters. Potential real exit rather than another circular ride; exact route/ending unresolved.
+
+### 07.115 — Your automatic driver (owner direction)
+Owner: “taxis are automated, like johnny cab and the tram in an earlier chapter.”
+Mechanical humanoid taxi driver (distinct from the integrated voice of demonstration automobile); conventional driver position/steering wheel, chauffeur cap/uniform, molded fixed smile, turning mechanical head, conversational voice with canned laughter and limited comprehension. Earlier Chapter 2 tram conductor is in-game tone reference. No human driver. Yellow conventional cab, separate rear passenger area.
+Narrative: You approach the nearest taxi. The rear passenger door opens automatically. The driver's head turns toward you. His smile doesn't change.
+Driver: Good afternoon! I'm your automatic taxi driver. Where may I take you today?
+Choices A “HOME.”; B “THE CITY CENTER.”; C “HOW MUCH WILL IT COST?”; D EXAMINE THE DRIVER; E STEP AWAY FROM THE TAXI. Conditional SHOW SINGLE-JOURNEY TICKET (not yet developed).
+
+### 07.116 — Destination: Home
+A: Home! Certainly, sir! His head turns toward the dashboard. Several indicator lights illuminate. And where is home? You provide your address. One moment, please! A mechanical street directory begins revolving inside the dashboard. Eventually, it stops. Address located! Unfortunately, your residence is situated outside my authorized operating area. The nearest authorized destination is the Municipal Transportation Exchange. Would you like me to take you there?
+Choices A “HOW CLOSE IS THAT TO MY HOUSE?”; B “CAN'T YOU MAKE AN EXCEPTION?”; C “HOW MUCH IS THE FARE?”; D “NO, THANK YOU.”
+No real address shown/recorded.
+
+### 07.117 — Within walking distance
+A: Approximately thirty-seven minutes on foot! The driver's smile remains unchanged. Of course, if you could walk that distance, you wouldn't require a taxi! Ha! Ha! Ha! His laughter stops abruptly. Returns to destination conversation.
+
+### 07.118 — Special circumstances
+B: Certainly! Please describe your special circumstances.
+A “I'VE JUST LOST MY JOB.” → I'm terribly sorry to hear that! Would you prefer to be transported to an employment office?
+B “I DESPERATELY NEED A TOILET.” → I understand completely! Although, strictly speaking, I don't! Ha! Ha! Ha!
+C “I'VE HAD A VERY LONG DAY.” → There are twenty-four hours in every day, sir! Isn't that remarkable?
+All conclude: Unfortunately, your circumstances have not altered your geographical location. Return to destination conversation. No roll. No actual new destination from employment-office suggestion yet.
+
+### 07.119 — Destination: City Center
+B from 07.115: City Center! Excellent choice! The mechanical street directory revolves. Unfortunately, private automobile access to the City Center has been discontinued in favor of public transportation. I can take you to the Municipal Transportation Exchange! From there, you'll have access to a wonderful variety of transportation alternatives. You look back at the transportation exhibition.
+Choices A “HOW MUCH IS THE FARE?”; B “IS THERE ANYWHERE ELSE YOU CAN TAKE ME?”; C “FORGET IT.”
+Home and City Center can converge on same available taxi trip; fare requirements and trip remain to be developed. Exchange is a working proposal, not confirmed Chapter 8 destination. City Center road/pedestrian routes must eventually be reconciled with proposed access restriction.
+
+## Fresh-chat handoff — authoritative continuation point
+- Work as Chapter 7 — Going Nowhere Narrative PMO for Out of Order. Continue from 07.120, first develop the taxi fare conversation from 07.115 C / 07.116 C / 07.119 A and related fare information, then single-journey ticket SHOW, service area map, driver inspection, alternate destination question, actual taxi journey/exit. Do not bulk-author the rest of the chapter. Use actual second-person present prose, dialogue and player choices, follow outcomes and converge, track open routes. Nate's “cont”/“ok” advances to next creative checkpoint, not blanket approval. Keep taxi short.
+- Current totals: numbered checkpoints through 07.119 (not validated engine node count), five fatality concepts (F01–F05), five proposed collectibles. No successful toilet relief. No new items or fatalities in 07.106–119.
+- Locked: one automobile run per playthrough; no human or driver position in demonstration automobile; separate humanoid mechanical driver in taxi; hidden d6, risk marker, one attempt per item/method per encounter whether pass or fail; no retry loops, an item may be reused in distinct encounters; six visible inventory slots with scrolling; NPC speech unquoted, spoken player cards quoted, actions red; fatal art no face. Selector handle predeparture ≥2, screwdriver ≥5. Keep earlier accepted branches.
+- Outstanding reconciliation: emergency handle one-shot scope vs predeparture attempt (distinct encounter question); preboarding/inspection links; compatible state-driven narration (including curtain/bench and green lamp vs mode); exact routes/IDs, inventory flag support, inventory threshold audit, fatality art briefs; no graph registered or QA yet.
+- Other pending incidents: monorail, pneumatic express, baggage transportation, exterior CITY CENTER road, pedestrian exit, relocated Route 27 bus stop/shelter, other restroom encounters and surviving chapter exits. Chapter 8 location undecided. Preserve optional paths and avoid making car/taxi mandatory.
+- Repository review branch narrative/ch07-going-nowhere-review-20261214; prior checkpoint through 07.105 commit 6e3a76ecf8c618920fc84c20d18fb347e26cac27. This update records all remaining developed narrative through 07.119 and owner rulings. No main changes, no PR merge, no deployment, no artwork, no gameplay edits. The ledger is comprehensive for working route/decision continuity, but earlier entries are summaries with key prose, not a verbatim transcript or importable graph.
