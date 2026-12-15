@@ -869,3 +869,87 @@ Converge with 07.131A/07.167 shared Exchange arrival as candidate surviving exit
 
 ## Current continuation (supersedes preceding continuation)
 07.169–07.172 accepted; 07.173–07.176 batch pending approval, proposed F08 (eight fatality concepts if accepted), five collectibles unchanged. Baggage route ledger: public demonstration and carousel → promenade; public walkway → safe pedestrian exit/Route 27 (ask attendant); staff pass or survived conveyor → outbound vehicle to Exchange or pedestrian exit; failed conveyor → F08; 07.148 monorail receiving route → sorting area with same options. No mandatory participation. Next after review: City Center road, pedestrian exit and relocated Route 27 bus stop, additional restroom opportunities where appropriate and surviving chapter exits/Chapter 8 location. Owner requested batch for remaining baggage to accelerate review; ask no extra confirmation beyond normal review; continuation scope follow owner preference. 176 numbered review checkpoints (not actual graph nodes). No artwork, gameplay, main merge or deployment.
+
+
+## City Center road (07.177–07.179; reviewed by owner continuation)
+
+Owner accepted 07.173–07.176 baggage batch by continuation. F08 included in reviewed fatalities. Continue remaining sections as complete review batches to accelerate narrative completion; no independent graph assembly before narrative approval.
+
+### 07.177 — The road to the City Center
+You follow the road away from the exhibition. In the distance, you can see the familiar outline of the city.
+Sign: CITY CENTER / PUBLIC TRANSPORT ACCESS ONLY / Private automobile access has been discontinued for your convenience.
+You don't have an automobile. This is the first transportation restriction today that appears to be in your favor.
+Choices CONTINUE ALONG THE ROAD → 07.178; RETURN TO THE EXHIBITION → exterior; LOOK FOR PEDESTRIAN EXIT → 07.180.
+
+### 07.178 — Municipal Traffic Control
+You approach an automatic traffic barrier. A small speaker crackles into life.
+Traffic Control: Good afternoon. Please remain in your vehicle while your access authorization is verified.
+You look around.
+- “I'M WALKING.” → Pedestrian transportation is not subject to motor vehicle restrictions. Please proceed through the pedestrian access point. Once, remaining choices.
+- “I DON'T HAVE A VEHICLE.” → No vehicle detected. Congratulations on your compliance with municipal traffic restrictions. Once.
+- EXAMINE THE PEDESTRIAN GATE → Beside the elaborate traffic barrier stands a perfectly ordinary pedestrian gate. You push it open. It works. You are almost disappointed. → 07.179.
+- TURN BACK → exterior.
+
+### 07.179 — The pedestrian footpath
+Beyond the barrier, a narrow pavement follows the road toward the city. Signpost MUNICIPAL TRANSPORTATION EXCHANGE / MUNICIPAL BUS STOP — ROUTE 27.
+You consider the state of your bladder. Walking isn't particularly appealing, but neither is another experimental transportation system.
+- WALK TO THE TRANSPORTATION EXCHANGE → You walk. Nothing straps you into a seat, measures your weight, asks you to identify yourself or determines your destination on your behalf. Eventually, you arrive at the Municipal Transportation Exchange. You had forgotten that transportation could be so straightforward. Shared Exchange arrival.
+- FOLLOW THE SIGN TO BUS STOP → 07.180 pedestrian exit/stop branch.
+- RETURN TO THE EXHIBITION → exterior.
+Safe optional bypass from opening, consistent with taxi's private automobile restriction. No checks, items, fatalities.
+
+## Pedestrian exit and Route 27 (07.180–07.185; latest batch proposal for review)
+
+### 07.180 — The pedestrian exit
+All existing local pedestrian routes (exterior, 07.51 auto approach, taxi local destination and early disembark, baggage loading yard gate, 07.179 road footpath) converge with suitable entrance flavor. You arrive at a traditional bus stop pole beside the pavement. There is no shelter. A notice has been attached to the pole.
+ROUTE 27 — TEMPORARY STOP RELOCATION / For improved passenger comfort, your existing bus shelter has been relocated to the Street Furniture of Tomorrow exhibition.
+An arrow points toward a nearby pavilion.
+- FOLLOW ARROW TO EXHIBITION → 07.181.
+- EXAMINE RELOCATION NOTICE → directions to actual temporary stop beyond pavilion, unlock direct FOLLOW TEMPORARY STOP DIRECTIONS → 07.183.
+- READ ROUTE 27 TIMETABLE (if possessed) → confirms relocation details; if already read, knowledge persists and direct stop choice available, don't require rereading. Preserve timetable text from opening (departures every 20 minutes, relocation, see notices at original stop); no calendar dates or simulated time. Direct route available without item by examining notice.
+- WALK TO TRANSPORTATION EXCHANGE → safe 07.179 walking arrival route.
+- RETURN TO TRANSPORTATION EXHIBITION → exterior/public exhibition access.
+No mandatory street furniture participation.
+
+### 07.181 — Street Furniture of Tomorrow
+You enter a small outdoor exhibition featuring litter bins, benches, streetlights and public conveniences. Under an impressive new canopy stands a remarkably ordinary bus shelter. Its sign still reads ROUTE 27.
+- SIT IN BUS SHELTER → You sit down. A bus passes the exhibition without stopping. You watch it disappear around the corner. Exhibition Attendant: Very comfortable, isn't it? The shelter has been quite popular since we relocated it. Once.
+- “WHERE DOES THE BUS STOP?” → At the temporary stop, naturally. [He points toward the pavement beyond the pavilion.] We couldn't very well have buses driving through the exhibition. Once.
+- INSPECT AUTOMATIC PUBLIC CONVENIENCE → 07.182.
+- CONTINUE TO TEMPORARY BUS STOP → 07.183.
+Previous optional inspection flags persist.
+
+### 07.182 — The automatic public convenience
+Compact, gleaming cubicle beside display. THE PUBLIC CONVENIENCE OF TOMORROW / Coming soon to public spaces everywhere!
+You approach the door with renewed optimism.
+- OPEN THE DOOR → The door opens smoothly. Inside, you discover an illuminated cutaway showing the plumbing and mechanical equipment that will eventually occupy the cubicle. There is no toilet. You close the door. Once.
+- “IS THIS WORKING?” → Exhibition Attendant: The door is absolutely functional. The remaining components are currently in development. You consider which component you would have prioritized. Once.
+- WALK AWAY → 07.181 remaining choices. No relief, fatality, item or roll; suppress redundant convenience revisit after completion.
+
+### 07.183 — The temporary bus stop
+A small pole stands beside the road. There is no bench, no shelter and no experimental equipment of any description. Handwritten sign TEMPORARY ROUTE 27 STOP.
+You find its lack of sophistication immensely reassuring.
+- WAIT FOR THE BUS → After a short wait, a municipal bus approaches and stops beside you. The doors open. An ordinary human driver looks down at you. Bus Driver: Getting on? → 07.184.
+- READ THE TIMETABLE (if carried and not already read) → knowledge unchanged, no item consumption.
+- WALK TO TRANSPORTATION EXCHANGE → same safe walking arrival route.
+- RETURN TO EXHIBITION → return pedestrian/exhibition approach.
+No clock simulation, reroll or repeated wait. Ordinary bus, not the demonstration automobile or mechanical taxi.
+
+### 07.184 — A normal bus
+- “DOES THIS GO TOWARD TOWN?” → Bus Driver: Stops at the Transportation Exchange. Plenty of connections from there. Once; return boarding choices.
+- SHOW SINGLE-JOURNEY TICKET (if possessed) → That'll do. Board; consume ticket on actual departure only, not merely viewing/showing. No roll.
+- “I DON'T HAVE ANY CHANGE.” → You can settle the fare at the Exchange. Go on, take a seat. Board without currency item, no debt/receipt collectible. Deferred fare is narrative, exact settlement continuity to reconcile with Exchange transition; no forced additional encounter.
+- DECIDE TO WALK INSTEAD → safe pedestrian route to Exchange, no ticket consumption. No retry ride after boarding/departure.
+Two boarding methods ticket or deferred fare; walking non-boarding alternative. Integrate with taxi ticket used flag and preserve one-time acquisition.
+
+### 07.185 — Going somewhere
+You take a seat. The doors close. The bus pulls away from the stop. There are no announcements about the future of transportation. Nobody weighs you. Nothing attempts to classify you. You watch real buildings pass the window.
+Eventually, the driver calls out.
+Bus Driver: Transportation Exchange!
+The bus stops and you step onto the pavement.
+You have successfully traveled somewhere using a bus. Somehow, this feels like the most remarkable demonstration of the entire exhibition.
+Proceed shared Municipal Transportation Exchange arrival with bus-specific lead-in (07.131A, 07.167, 07.176, 07.179). No extra checks or inventory loss except ticket redemption if used.
+No new collectibles or fatalities in exterior batch. Safe bus or walking routes available without experimental machines.
+
+## Current continuation (supersedes preceding continuation)
+City Center road 07.177–07.179 accepted by owner continuation. Pedestrian exit, Street Furniture and Route 27 07.180–07.185 latest batch awaiting owner review. All major transportation branches now narratively developed. Next is final surviving exits/Chapter 8 convergence decision and transition batch; do not silently choose Chapter 8 location or force identical arrival narratives. Proposed surviving sites: Municipal Transportation Exchange (taxi, pneumatic, baggage, walking, bus), Residential Collection Point (pneumatic), Central Parcel Office (pneumatic misdelivery). All need coherent transitions, no successful bathroom relief; preserve prior paper-form transition convention and reconcile deferred fares. 185 numbered review checkpoints, eight fatality concepts, five proposed collectibles. No complete playable graph yet, no art or gameplay integration, main merge or deployment. After final narrative approval reconcile earlier route ledger, inventory, dice, one-shot conditions and fatalities before assembling storyboard chapter/draft PR.
