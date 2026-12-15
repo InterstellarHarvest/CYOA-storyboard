@@ -793,3 +793,79 @@ Misdelivery can be a surviving exit or voluntary return; destination not locked 
 
 ## Current continuation (supersedes previous continuation)
 07.162–07.167 reviewed via continuation; 07.168 latest proposal. Pneumatic Express now developed through all destination outcomes, pending owner review of latest proposal and later graph reconciliation. Next: 07.169 — Baggage Transportation (public entrance and receiving side, including 07.148 monorail escape). Keep remaining encounters short. Remaining ledger: baggage transportation, City Center road, pedestrian exit/relocated Route 27 bus stop, additional restroom temptations where appropriate, surviving chapter exit convergence and Chapter 8 destination. Estimated narrative remaining ~15–29 checkpoints after 07.168 (rough estimate, not graph size); current 168 review checkpoints, seven fatality concepts, five proposed collectibles. Potential exit sites Residential Collection Point, Municipal Transportation Exchange, Central Parcel Office; no Chapter 8 location finalized. No artwork, gameplay integration, main merge or deployment.
+
+
+## Automatic Baggage Transportation (07.169–07.176)
+
+Owner workflow adjustment at 07.173: explicitly requested all remaining baggage material in a single review batch to accelerate chapter completion. 07.169–07.172 accepted by continuation; 07.173–07.176 latest batch proposal, pending owner review. Pneumatic branch 07.168 accepted by continuation.
+
+### 07.169 — Automatic Baggage Transportation
+A series of conveyor belts carries brightly colored suitcases through an elaborate arrangement of rollers, mechanical arms and rotating platforms.
+AUTOMATIC BAGGAGE TRANSPORTATION / Your belongings can be there before you are!
+You watch a brown suitcase disappear through a rubber curtain. Moments later, an identical suitcase emerges from another opening. You aren't entirely certain it is the same suitcase.
+Attendant beside baggage intake counter. Choices APPROACH BAGGAGE ATTENDANT → 07.170; EXAMINE BAGGAGE INTAKE → 07.171; INSPECT COLLECTION CAROUSEL → 07.172; LEAVE EXHIBITION → public promenade.
+Alternative entry: 07.148 monorail machinery escape receiving-side FOLLOW CONVEYOR BELT → 07.173 sorting area directly. Other options in 07.148 unchanged.
+
+### 07.170 — Baggage attendant
+Baggage Attendant: Good afternoon! Where will your luggage be traveling today?
+You look down at your belongings.
+- “HOME.” → Excellent! Will you be traveling with your belongings or independently of them? Player: “I'D PREFER TO TRAVEL WITH THEM.” Attendant: Then I would recommend arranging transportation for yourself separately. Your belongings needn't be inconvenienced simply because you're having difficulty getting somewhere.
+- “I'M NOT ACTUALLY CARRYING ANY LUGGAGE.” → if carrying inventory: Personal effects are generally considered baggage when accompanied by a person. Without the person, they become freight. If empty: Oh! Then everything appears to be in order.
+- “CAN YOU TRANSPORT ME?” → Certainly not. Our equipment has been specifically designed for objects incapable of complaining about their treatment.
+- “HOW DOES THIS WORK?” → Our automatic system identifies, sorts, transports and delivers your luggage without human intervention. Simply place an article on the intake conveyor and our equipment will determine its requirements. You look toward the conveyor. You wonder whether those requirements will correspond to your own.
+- STEP AWAY → return 07.169. Inquiries one-time, return remaining choices. No inventory surrender.
+
+### 07.171 — Automatic baggage intake
+Waist-high conveyor into chrome sorter. Three indicators IDENTIFY — CLASSIFY — TRANSPORT. Small brown demonstration suitcase sits beside conveyor.
+- PLACE DEMONSTRATION SUITCASE ON CONVEYOR → suitcase passes sensing apparatus, lights illuminate. Automatic Announcement: Baggage successfully identified. Destination information unavailable. Selecting most appropriate destination. Suitcase disappears; DELIVERY IN PROGRESS indicator; flag demo dispatched; no inventory.
+- USE BROWN FEDORA (if carried) → machine examines hat. Automatic Announcement: Incomplete consignment detected. Associated head not present. Conveyor reverses and returns hat. You decide not to provide the missing component. Fedora retained.
+- EXAMINE SORTING MACHINE → reinforced glass, arms sort by shape and size; one conveyor leads to collection carousel, another through OUTBOUND BAGGAGE opening. You wonder where that one goes.
+- STEP AWAY → 07.169. Other interactions once, no dice/loss. Outbound belt connects to loading facilities.
+
+### 07.172 — Baggage collection carousel
+Circular conveyor carries assortment of suitcases of near identical appearance; loudspeaker announces baggage despite absence of arriving passengers.
+Automatic Announcement: Please ensure that the baggage you collect is the baggage you intended to collect.
+- COLLECT DEMONSTRATION SUITCASE (if previously dispatched, not yet collected) → recognize brown suitcase, lift off carousel, bell. Automatic Announcement: Please verify the contents of your baggage. Open suitcase: smaller brown suitcase. Open that: photograph of suitcase. Close everything and return to carousel. No item.
+- EXAMINE UNCLAIMED BAGGAGE → NOTICE: UNCLAIMED BAGGAGE WILL BE TRANSPORTED TO THE LOST PROPERTY DEPARTMENT FOR SUBSEQUENT LOSS. You leave them alone. Once.
+- FOLLOW BAGGAGE ENQUIRIES SIGN → around back of carousel, sorting/loading area 07.173, public entry variant.
+- RETURN TO INTAKE AREA → 07.171; respect flags.
+
+### 07.173 — Baggage sorting and loading department (batch proposal)
+You enter a large industrial room filled with intersecting conveyor belts. One carries suitcases toward collection carousel. Another leads through automatic protective wrapping machine toward outbound loading platform. A pedestrian walkway runs alongside the machinery.
+Choices:
+- EXAMINE OUTBOUND DESTINATION INDICATOR → NEXT OUTBOUND BAGGAGE DELIVERY — MUNICIPAL TRANSPORTATION EXCHANGE. Apparently, the suitcases have somewhere to go. Once.
+- FOLLOW PEDESTRIAN WALKWAY → safely 07.175, ordinary visitor access.
+- CLIMB ONTO OUTBOUND CONVEYOR [risk] → 07.174 one-shot hazard.
+- GO BACK → carousel 07.172 (public entry) or receiving department 07.148 (monorail entry); no return to ride.
+Receiving and public variants converge here.
+
+### 07.174 — Protective baggage wrapping (batch proposal)
+The conveyor carries you toward a pair of enormous rotating drums.
+Automatic Announcement: Irregularly shaped baggage detected. Preparing consignment for protective packaging.
+The drums begin to rotate. You notice a maintenance platform alongside the conveyor.
+Choices:
+- JUMP ONTO MAINTENANCE PLATFORM [risk] → hidden d6 need 4, rolls 4–6 (50%).
+- USE BOATHOOK — REACH PLATFORM RAILING [risk] (if present) → hidden d6 need 2, rolls 2–6 (83.3%), retained.
+- REMAIN MOTIONLESS [risk] → deterministic fatality, no dice or survival.
+One attempt total, no modifiers or repeats. Success: You scramble onto the maintenance platform as the conveyor carries on beneath you. Automatic Announcement: Consignment removed prior to packaging. You sincerely hope it doesn't come looking for you. Follow platform directly into restricted outbound loading area 07.175, bypass attendant checkpoint (board authorization flag).
+Failure: The machine closes around you. Automatic Announcement: Preparing baggage for maximum storage efficiency. The conveyor continues moving.
+F08 SEALED FOR YOUR PROTECTION — Baggage prepared for convenient transportation and storage. Future fatality art: tightly wrapped irregular package emerging onto conveyor; no face or graphic injury. No production now.
+
+### 07.175 — Outbound loading platform (batch proposal)
+Small motorized baggage vehicle beside loading platform, arms deposit suitcases onto flat cargo bed. Attendant checks manifest.
+Loading Attendant: Please stand clear. This vehicle is scheduled to depart shortly.
+- “WHERE IS THIS GOING?” → Municipal Transportation Exchange. You look at the vehicle. It certainly seems more dependable than some of your previous transportation options. Once, return remaining choices.
+- “HOW DO I GET OUT OF HERE?” → Through the gate beside the loading yard. Follow the pedestrian signs. Safe route joining existing pedestrian exit/relocated Route 27 branch. Offer FOLLOW PEDESTRIAN SIGNS after inquiry.
+- SHOW STAFF PASS (possession, not yet shown) → attendant examines pass. Oh! Personnel. You're welcome to accompany the consignment if you're responsible for its delivery. You find yourself acquiring responsibilities despite no longer being employed. Authorize boarding, pass retained, return remaining choices. No roll.
+- CLIMB ABOARD BAGGAGE VEHICLE (checkpoint bypass via 07.174 successful escape OR staff pass authorization) → 07.176.
+- RETURN TO EXHIBITION → public baggage area. No repeat conveyor hazard; retain flags.
+If player previously visited authorized side, retain authorization. No requirement to board vehicle.
+
+### 07.176 — Traveling with the luggage (batch proposal)
+You settle yourself between two large suitcases. The baggage vehicle pulls away from the loading platform. You pass through a service gate, travel along a public road and eventually arrive at another municipal building. The vehicle stops. A loading mechanism begins transferring the suitcases. You climb down before it decides to transfer you as well.
+Beyond the loading area, you recognize the sign (adapt if destination sign previously unknown): MUNICIPAL TRANSPORTATION EXCHANGE.
+You have finally managed to travel as a piece of baggage without actually becoming one.
+Converge with 07.131A/07.167 shared Exchange arrival as candidate surviving exit, no further checks, fare or losses. No repeat journey.
+
+## Current continuation (supersedes preceding continuation)
+07.169–07.172 accepted; 07.173–07.176 batch pending approval, proposed F08 (eight fatality concepts if accepted), five collectibles unchanged. Baggage route ledger: public demonstration and carousel → promenade; public walkway → safe pedestrian exit/Route 27 (ask attendant); staff pass or survived conveyor → outbound vehicle to Exchange or pedestrian exit; failed conveyor → F08; 07.148 monorail receiving route → sorting area with same options. No mandatory participation. Next after review: City Center road, pedestrian exit and relocated Route 27 bus stop, additional restroom opportunities where appropriate and surviving chapter exits/Chapter 8 location. Owner requested batch for remaining baggage to accelerate review; ask no extra confirmation beyond normal review; continuation scope follow owner preference. 176 numbered review checkpoints (not actual graph nodes). No artwork, gameplay, main merge or deployment.
