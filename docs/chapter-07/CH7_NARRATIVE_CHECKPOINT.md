@@ -717,3 +717,79 @@ No dice or fatality; once only, no retry. Secured/no items route skips incident 
 
 ## Current continuation (supersedes preceding continuation)
 07.156–07.160 reviewed and accepted by continuation; 07.161 latest proposal. Next: 07.162 — orientation/routing incident. Keep the remaining pneumatic sequence compact. Resolve THIS WAY UP orientation protection, URGENT priority routing, inspection diversion, destination-specific arrival, collection acknowledgement vs automatic return, and possible misdelivery to Central Parcel Office (not authorized passenger destination). Authorized destinations Residential Collection Point and Municipal Transportation Exchange are potential Chapter 7 exits, not yet approved Chapter 8 location. No direct home or bathroom relief. Outstanding: baggage public/receiving branches, City Center road, pedestrian exit and relocated Route 27, additional restroom temptations where appropriate, surviving chapter exits and Chapter 8 destination. Current review totals 161 checkpoints, seven fatality concepts, five proposed collectibles. Checkpoint is ledger, not playable graph. No artwork production, gameplay integration, main merge or deployment.
+
+
+## Pneumatic Express — orientation, collection and delivery outcomes (07.162–07.168)
+
+### 07.162 — This way up
+The capsule slows as it enters a sorting mechanism. You hear a series of metallic clicks as the capsule gradually rotates. Your stomach informs you that you are now upside down.
+Automatic Announcement: Your consignment is undergoing automatic orientation verification. Please refrain from adjusting your own orientation.
+THIS WAY UP: The capsule rotates again until you are lying comfortably against the seat.
+Automatic Announcement: Special handling requirements acknowledged. Correct orientation confirmed.
+For once, something works exactly as advertised. The capsule resumes its journey. Arrival orientation upright.
+All other classifications (FRAGILE, URGENT, STANDARD): The rotation stops. You remain suspended upside down by the padded restraint.
+Automatic Announcement: No special orientation requirements detected. Your consignment is correctly positioned for onward transportation.
+You would strongly disagree. The capsule resumes its journey. Arrival orientation upside down.
+No choice/check; earlier mutually exclusive handling label determines status used in 07.164. Retain diversion state.
+
+### 07.163 — Automatic sorting
+The capsule comes to a halt. You hear several relays clicking in succession.
+Automatic Announcement: Your consignment has reached the municipal distribution junction. Please stand by for automatic destination verification.
+If inspection diversion (07.161 ignore warning): overrides any handling classification. Inspection requirement confirmed. Forwarding to Central Parcel Office. No verification choice.
+Otherwise URGENT: Priority consignment detected. Destination verification waived. Capsule immediately accelerates toward originally chosen authorized destination. No routing check.
+Otherwise: Destination label could not be verified. Default destination: Central Parcel Office.
+You remember what the attendant said about the Central Parcel Office not being authorized to receive living contents.
+Please state your intended destination clearly.
+Choices:
+- “RESIDENTIAL COLLECTION POINT!” [risk] or “MUNICIPAL TRANSPORTATION EXCHANGE!” [risk] → one shared hidden d6 recognition check, need natural 3–6 (4/6, 66.7%); natural 1–2 fails (2/6, 33.3%), no mods. Success: Destination confirmed. Thank you for clarifying your delivery requirements. Proceed toward requested destination, including changed destination if selected. Failure: Destination not recognized. Proceeding to default destination. Set Central Parcel Office destination.
+- “I'M NOT A PARCEL!” → Unclassified contents detected. Forwarding to Central Parcel Office for identification.
+- SAY NOTHING → No correction received. Proceeding to default destination.
+All proceed 07.164 with actual destination. One attempt, no return to sorting choices. URGENT priority genuinely bypasses routing hazard in exchange for earlier impact survival penalty; inspection override retained. Central Parcel Office is unintended destination, not instant fatality.
+
+### 07.164 — Awaiting collection
+The capsule slows, rattles through a final section of tubing and settles into a receiving cradle. A bell rings somewhere outside.
+Automatic Announcement: Delivery successfully completed. Please collect your consignment.
+You wait for the lid to open. It doesn't. The small DELIVERY ACKNOWLEDGEMENT button illuminates.
+Automatic Announcement: Uncollected deliveries will be returned to sender.
+Choices:
+- PRESS DELIVERY ACKNOWLEDGEMENT → upright automatic success, upside down hidden d6 need 4 (natural 4–6, 3/6, 50%). +1 if examined delivery acknowledgement button at 07.153 (natural 3–6, 4/6, 66.7%). Risk indicator only when rolled.
+- USE SPOON — REACH THE BUTTON (upside down and park_teaspoon possessed) → hidden d6 need 3 (natural 3–6, 4/6, 66.7%), same +1 knowledge modifier if button examined (natural 2–6, 5/6, 83.3%); risk indicator; spoon retained.
+- WAIT FOR SOMEONE TO OPEN THE CAPSULE → automatic return, no check.
+Exactly one collection attempt total (not one per alternate method); no real-time timer. On success: The indicator turns green. Automatic Announcement: Recipient identification confirmed. Thank you for collecting yourself. The clamps disengage and the lid opens. You emerge at your assigned receiving terminal. Branch actual destination 07.166/167/168.
+Failure or wait: Before you can do anything else, the capsule moves. Automatic Announcement: Collection period expired. Returning undelivered contents to sender. You hear a familiar mechanical hum. → 07.165. No rerolls or repeated journey hazards on return. Reconcile internal button acknowledgement and public external collection button from 07.154.
+
+### 07.165 — Returned to sender
+After another thoroughly unpleasant journey, the capsule comes to rest. You hear someone press a button outside. The lid opens. The dispatch attendant peers down at you.
+Dispatch Attendant: Ah! You're back! Unfortunately, the intended recipient was unavailable to accept delivery.
+You stare at him.
+Choices:
+- “I WAS THE INTENDED RECIPIENT.” → Yes, that's what makes it particularly unfortunate. We generally recommend arranging for someone to be available at the destination. Return remaining choices, once.
+- “YOU SAID IT WOULD OPEN AUTOMATICALLY.” → And it has! [He gestures toward the open lid.] Return remaining choices, once.
+- GET OUT OF THE CAPSULE → You release the restraint and climb unsteadily onto the platform. Dispatch Attendant: Thank you for demonstrating our complimentary return service! You leave the dispatch area feeling considerably less grateful than he seems to think you should be. Return to exhibition, other transportation choices remain. All possessions retained, no repeat pneumatic journey or rerolls.
+
+### 07.166 — Residential Collection Point
+You climb out of the capsule into a small municipal building lined with parcel lockers. Beyond the glass doors, you can see houses, parked cars and neatly trimmed hedges. Actual houses. Not demonstration houses.
+Automatic Announcement: Welcome to your designated Residential Collection Point. We hope your contents have arrived in satisfactory condition.
+You straighten your clothes. For the first time since entering the World of Transportation, you appear to have been transported somewhere useful.
+- EXAMINE THE NEIGHBORHOOD MAP → A red YOU ARE HERE marker identifies your location. You recognize several nearby streets. You are not home, but you are considerably closer than you were before. At least you know which direction to walk. Once, return remaining choice.
+- LEAVE THE COLLECTION POINT → You step outside into the residential neighborhood. You have had quite enough of the future's transportation solutions. Perhaps walking home isn't such a terrible idea after all. Potential surviving Chapter 7 exit, specific Chapter 8 location pending. No further hazard/charge/item.
+
+### 07.167 — Municipal Transportation Exchange
+You emerge from the capsule into a receiving room. Along one wall, several pneumatic tubes disappear into the ceiling. A small sign directs passengers toward the public entrance.
+Automatic Announcement: Your delivery is complete. For onward travel, please consult one of our convenient transportation services.
+You are becoming rather apprehensive about the word convenient.
+- FOLLOW THE EXIT SIGN → You emerge onto the pavement in front of an imposing municipal building. Converge with 07.131A taxi arrival at shared exterior signage: MUNICIPAL TRANSPORTATION EXCHANGE / The connection that makes the difference! Beside the entrance, a familiar restroom symbol points inside. You haven't given up hope.
+Adapt arrival-specific lead-in only; share actual exit narrative. Potential surviving chapter exit, interior and Chapter 8 location not approved/developed. No dice or items.
+
+### 07.168 — Central Parcel Office (latest proposal for review)
+You emerge into an enormous parcel sorting room. Conveyors carry cardboard boxes beneath mechanical sorting arms. A clerk approaches your capsule, holding a clipboard. He looks at you. Then he looks at his clipboard.
+Parcel Clerk: Oh, dear. We aren't authorized to receive living contents. Are you the recipient or the consignment?
+Choices:
+- “BOTH.” → That would certainly simplify the paperwork. Sign here, please. [You sign for yourself.] He examines your signature, stamps the consignment record and points toward the public exit. Proceed to street outside parcel office, potential Chapter 7 exit; paperwork is not a collectible.
+- “I'VE BEEN DELIVERED TO THE WRONG ADDRESS.” → Yes. That's generally how people end up here. [He studies his clipboard.] If nobody is expecting you, you're perfectly welcome to collect yourself. Return remaining choices, once.
+- “PLEASE SEND ME BACK.” → Certainly. Undelivered goods are returned free of charge. You reluctantly climb back into the capsule. Return 07.165 without journey replays/hazards.
+- SHOW STAFF PASS (if possessed) → Identification confirmed. [He compares your name with the delivery record.] I can release the consignment into your custody. You take custody of yourself and proceed toward the public exit. Staff pass retained; no roll.
+Misdelivery can be a surviving exit or voluntary return; destination not locked Chapter 8. No additional fatality/item. No repeat dispatch.
+
+## Current continuation (supersedes previous continuation)
+07.162–07.167 reviewed via continuation; 07.168 latest proposal. Pneumatic Express now developed through all destination outcomes, pending owner review of latest proposal and later graph reconciliation. Next: 07.169 — Baggage Transportation (public entrance and receiving side, including 07.148 monorail escape). Keep remaining encounters short. Remaining ledger: baggage transportation, City Center road, pedestrian exit/relocated Route 27 bus stop, additional restroom temptations where appropriate, surviving chapter exit convergence and Chapter 8 destination. Estimated narrative remaining ~15–29 checkpoints after 07.168 (rough estimate, not graph size); current 168 review checkpoints, seven fatality concepts, five proposed collectibles. Potential exit sites Residential Collection Point, Municipal Transportation Exchange, Central Parcel Office; no Chapter 8 location finalized. No artwork, gameplay integration, main merge or deployment.
