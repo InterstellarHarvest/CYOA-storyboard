@@ -259,3 +259,83 @@ Home and City Center can converge on same available taxi trip; fare requirements
 - Outstanding reconciliation: emergency handle one-shot scope vs predeparture attempt (distinct encounter question); preboarding/inspection links; compatible state-driven narration (including curtain/bench and green lamp vs mode); exact routes/IDs, inventory flag support, inventory threshold audit, fatality art briefs; no graph registered or QA yet.
 - Other pending incidents: monorail, pneumatic express, baggage transportation, exterior CITY CENTER road, pedestrian exit, relocated Route 27 bus stop/shelter, other restroom encounters and surviving chapter exits. Chapter 8 location undecided. Preserve optional paths and avoid making car/taxi mandatory.
 - Repository review branch narrative/ch07-going-nowhere-review-20261214; prior checkpoint through 07.105 commit 6e3a76ecf8c618920fc84c20d18fb347e26cac27. This update records all remaining developed narrative through 07.119 and owner rulings. No main changes, no PR merge, no deployment, no artwork, no gameplay edits. The ledger is comprehensive for working route/decision continuity, but earlier entries are summaries with key prose, not a verbatim transcript or importable graph.
+
+
+## 07.120–125 — Taxi fares, ticket, map, driver and destinations
+Collaborative review checkpoint; not a playable graph. 07.120–124 presented and advanced past in review; owner explicitly corrected map expansion wording to remove dates. 07.125 is the latest proposal, not locked. No new fatality or collectible.
+
+### 07.120 — Taxi fares
+Incoming 07.115 C / 07.116 C / 07.119 A. Preserve selected destination if any; otherwise ask before departure.
+Driver: Our fares are extremely reasonable! Twenty-five cents for any journey within our authorized operating area.
+Action: You glance at the meter mounted beside his steering wheel.
+Driver: For your convenience, we also offer deferred payment. Your fare can be delivered directly to your home!
+Action: You look at him.
+Driver: Unfortunately, we cannot offer the same service to passengers. Ha! Ha! Ha!
+Choices:
+- “HOW DOES DEFERRED PAYMENT WORK?” → Simply provide your residential address. Our accounting department will send you a bill. There is a ten-cent administrative charge for this service. [You sigh.] Naturally, there is no charge for the delivery of your bill. We wouldn't dream of charging you for transportation you haven't received! FINE. I'LL PAY LATER. selects deferred payment, total 35 cents, no money/invoice item; record only on actual departure. I'LL THINK ABOUT IT returns to fare choices. Address never shown/recorded as real data.
+- “DO YOU ACCEPT TRANSPORTATION TICKETS?” → Certainly! We participate in the Municipal Integrated Transportation Scheme. A valid single-journey ticket entitles you to one journey. [You wait for the inevitable qualification.] Passengers requiring two journeys will require two tickets! Return fare choices.
+- “THAT SOUNDS REASONABLE.” → Splendid! And how would you like to pay? [His mechanical head tilts slightly to one side.] Offer deferred payment or conditional SHOW ticket. Cash acknowledged as accepted, but no new currency system; do not imply player has cash or add mandatory money.
+- “NO, THANK YOU.” → Thank you for considering Automatic Taxi Service! [You step away from the automobile.] I hope you get wherever you're going! Return 07.114.
+- Conditional SHOW Complimentary Single-Journey Ticket → 07.122.
+No roll, no mandatory ticket, no inventory change yet.
+
+### 07.121 — Fare information
+Independent 07.114 C. Sign: AUTOMATIC TAXI SERVICE / Modern Transportation at Yesterday's Prices! / Standard journey 25¢ / Deferred payment surcharge 10¢ / Valid transportation ticket FREE / NO TIPPING NECESSARY / Our drivers have no personal expenses.
+Narrative: You find the last statement rather reassuring.
+Choices approach taxi, examine service area map, step away. No dice.
+
+### 07.122 — One continuous journey
+Conditional SHOW ticket in driver, destination or fare conversation.
+Action: You hold the ticket up to the driver's window.
+Driver: Ah! A complimentary transportation ticket!
+Action: His head extends several inches from his collar. His eyes make a faint mechanical whirring sound as he examines the ticket.
+Driver: Valid for one continuous journey. Excellent!
+Action: His head retracts.
+Driver: You may travel absolutely free of charge. Where would you like to go?
+If destination already selected (Exchange or other accepted destination), name it and ask Shall we be on our way?
+Choices:
+- “DOES THIS GUARANTEE THAT I'LL GET THERE?” → Certainly not! Your ticket entitles you to transportation, not arrival. [You turn the ticket over and read the small print again.] We do, however, make every reasonable effort to ensure that the two coincide! Return ticket conversation; question exhausted.
+- “CAN I USE IT TO GET HOME?” → Unfortunately, a complimentary ticket does not extend our authorized operating area. [You look at your ticket.] You are entitled to travel considerably farther than I am permitted to take you! Return; question exhausted.
+- “LET'S GO.” → Splendid! [The driver extends a mechanical hand toward the rear passenger compartment.] Please retain your ticket until we are ready to depart. Select ticket payment and proceed to destination selection or confirmation.
+- “I'LL SAVE IT FOR LATER.” → Of course! There is no expiration date. We anticipate that transportation will continue to be necessary for the foreseeable future. Return previous conversation, retain ticket.
+Guaranteed recognition; consume only on actual departure, never merely SHOW or cancel; no extra fare or roll. Unredeemed ticket remains available for future services, not yet decided. Payment selection is not a commitment to board.
+
+### 07.123 — Within designated service areas
+Focus A, illuminated street map. A large illuminated street map occupies the wall beside the taxi stand. A substantial portion of the surrounding city is shaded green. You follow the roads leading away from the exhibition. The green area ends rather abruptly. A considerable number of streets continue beyond it.
+Map concept: YOUR CITY BY AUTOMATIC TAXI; green authorized zone, red restricted City Center, unshaded future service area/residential districts; exhibition and Municipal Transportation Exchange within green, house beyond boundary. OUR SERVICE AREA IS EXPANDING! / Expansion subject to municipal approval. No real geography or address; map sketch not art.
+Choices:
+- LOCATE YOUR HOUSE → You recognize your neighborhood. Your street lies just beyond the green area. You trace the distance between the nearest authorized road and your house with your finger. It doesn't look particularly far when your finger is doing the walking. Return map.
+- EXAMINE MUNICIPAL TRANSPORTATION EXCHANGE → illustration of building, buses, elevated railway tracks, covered walkways; ALL YOUR TRANSPORTATION NEEDS UNDER ONE ROOF! You study the illustration carefully. There appears to be a public restroom symbol near the entrance. At least it offers some possibilities. Return map; knowledge flag for restroom advertisement, not proof it works.
+- PRESS THE SERVICE AREA BUTTON → You press a small illuminated button beneath the map. The green area disappears. In its place, an enormous yellow area illuminates, covering nearly the entire city. EXPANDED SERVICE AREA — COMING SOON! You release the button. Your house becomes inaccessible again. Return map; no actual service change.
+- STEP AWAY FROM THE MAP → You have a considerably better understanding of where you cannot go. Return 07.114.
+OWNER RULING: “no dates. just ‘coming soon’ or something like that.” Remove original 1985 proposal; avoid explicit calendar dates/years in Chapter 7 in-world content. Use COMING SOON, PLANNED, IN DEVELOPMENT. No roll or item.
+
+### 07.124 — Your friendly automatic driver
+Focus A, molded plastic face, perforations at ears, pressed uniform, navy cap, mechanical hands on conventional steering wheel. Brass plate: MUNICIPAL AUTOMATIC TRANSPORTATION / COURTESY DRIVER / MODEL C / PERSONALITY FACTORY INSTALLED.
+Driver: Is there something I can help you with? [His fingers tap the steering wheel in a perfectly regular sequence.]
+Choices (conversation questions once each):
+- “HOW LONG HAVE YOU BEEN DRIVING?” → I have the combined driving experience of twelve thousand professional motorists! [You raise an eyebrow.] Personally, I've been driving since Tuesday. Ha! Ha! Ha!
+- “ARE YOU A GOOD DRIVER?” → I'm pleased to report that I've never been involved in an accident for which I've accepted responsibility. [His smile remains unchanged.] Passenger confidence is extremely important to us.
+- “DO YOU EVER GET TIRED?” → Never! I don't require sleep, refreshments, holidays or personal convenience breaks. [You sigh.] I'm told these were significant disadvantages of the previous generation of taxi drivers. You suspect you know how the previous generation feels.
+- EXAMINE THE BACK OF HIS HEAD → His head rotates as you move alongside the driver's door. You move a little farther. His head continues rotating. You eventually realize that examining the back of his head is going to require his cooperation. Driver: Please don't hesitate to look directly at me. Maintaining eye contact is an important aspect of friendly customer service.
+  - “LOOK STRAIGHT AHEAD, PLEASE.” → Certainly! His head rotates toward the windshield. His eyes remain turned toward you. Read neck plate.
+  - USE Pocket Periscope (if held) → You extend the little periscope behind his head. For once, you have found a practical application for something you picked up today. Read neck plate; retain item.
+  - GIVE UP → return inspection.
+  Neck plate: SERVICE INSTRUCTIONS / DO NOT ADJUST PERSONALITY / DO NOT LUBRICATE SMILE / IN THE EVENT OF NAVIGATIONAL ERROR, REQUEST A RETURN TO THE LAST RECOGNIZED LOCATION. This final instruction may prove useful. Both reading methods guaranteed; set navigation recovery knowledge flag. Once read, no need to reoffer methods. Later optional dialogue solution during short taxi journey; exact application undecided. Return inspection.
+- RETURN TO THE CONVERSATION → driver hub.
+No dice, new item, fatality.
+
+### 07.125 — Anywhere else? (latest proposal)
+From 07.119 B; also offer from destination discussions, including 07.115/116 as appropriate.
+Driver: Certainly! I have an extensive knowledge of the surrounding area. [The mechanical street directory revolves inside the dashboard.] I can take you to hundreds of exciting destinations! [The directory stops.] Which particular destination excites you?
+Choices:
+- “THE NEAREST PUBLIC TOILET.” → Certainly! One moment, please. [The street directory revolves.] The nearest public convenience accessible by automatic taxi is located at the Municipal Transportation Exchange. Would you like me to take you there? If map restroom known: You remember the little restroom symbol on the illustration. Otherwise: You hadn't intended to visit another transportation facility today, but this one sounds promising. Select Exchange, fare/departure confirmation. Advertised restroom not guaranteed operational.
+- “THE PEDESTRIAN EXIT.” → Certainly! The pedestrian exit is approximately two hundred yards from our present location. [He points through the windshield.] Would you prefer to travel there by automobile? It is, of course, considerably more convenient than walking to the place where you intend to begin walking! YES PLEASE selects pedestrian exit, a short optional local ride connecting to the existing exterior pedestrian/relocated Route 27 branch, not a chapter exit itself. I THINK I'LL WALK returns to taxi stand; walking remains free and available. This additional taxi destination is a new proposal.
+- “AN EMPLOYMENT OFFICE.” → Excellent! Seeking employment is an extremely productive use of your time! [The street directory revolves.] Unfortunately, all municipal employment offices are currently closed due to an exceptional increase in demand. Would you care to visit one of our recreational facilities instead? You have had quite enough recreation for one day. Return destination choices; question exhausted. Callback to 07.118.
+- “AS CLOSE TO MY HOUSE AS POSSIBLE.” → An excellent compromise! [You provide your address, if you haven't already done so.] The closest authorized destination is the Municipal Transportation Exchange. From there, you will be free to continue your journey without me! You consider this one of the more appealing features of the service. Select Exchange.
+- “NEVER MIND.” → Certainly! Please take all the time you require. I have nowhere else to be until somebody tells me where to go. Return driver hub.
+No rolls or changes to inventory. Home outside zone, City Center automobile access restricted, closest authorized point Exchange. Either proposed valid taxi destination can be selected without ticket via deferred payment.
+
+## Current continuation — supersedes previous handoff next-step
+Resume at 07.126: confirm selected destination and payment, allow cancel without charge or ticket loss, then short actual taxi ride. Develop one incident at a time, not entire remaining chapter. Consider payoff of navigation knowledge with a single brief incident; do not turn taxi into another demo car. Exchange may be a legitimate chapter exit but Chapter 8 setting not approved. Pedestrian exit taxi arrival proposed as local connection, reconcile with walk and Route 27. Define whether local journey permits another taxi later and what one-shot gating applies; do not apply demonstration automobile one-run rule indiscriminately to taxi. Keep no-date ruling. No successful restroom relief.
+Remaining chapter branches: monorail, pneumatic express, baggage transportation, City Center road, pedestrian exit/relocated bus stop, other restroom temptations, surviving exits, Chapter 8 destination. Preserve optional routes. Five fatality concepts and five proposed collectibles unchanged; numbered narrative checkpoints through 07.125, not actual node count. No art, gameplay, main merge or deployment. Earlier graph reconciliation items remain open.
