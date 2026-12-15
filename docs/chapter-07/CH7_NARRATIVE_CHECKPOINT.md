@@ -648,3 +648,72 @@ After examining either authorized terminal, allow select and proceed to weighing
 
 ## Current continuation
 Resume 07.156 weighing and parcel classification, one incident at a time, then dispatch, journey/hazards and delivery outcomes. Keep compact, use prior inventory where appropriate, one-shot checks and advancing failures. Reconcile free dispatch, restraint/acknowledgement knowledge, receiving mechanism and return-to-sender. Monorail removed repeat journey choice recorded. Other open branches: Baggage Transportation (public and receiving side), City Center road, pedestrian exit/Route 27, remaining restroom temptations, surviving exits, Chapter 8. 155 numbered review checkpoints (not graph count), six fatality concepts, five proposed collectibles. No graph, artwork, gameplay integration, main merge or deployment.
+
+
+## Pneumatic Express — dispatch and journey continuation (07.156–07.161)
+
+### 07.156 — Gross weight
+From selected authorized destination, attendant requires gross weight before dispatch. Attendant: We will first need to establish the gross weight of the contents.
+Choices:
+- STEP ON SCALE → one-time weighing. Inventory count is flavor only (no modeled weight; all counts accepted, no confiscation; ranges subject to engine inventory-count feasibility):
+  - 0: Traveling light! Excellent.
+  - 1–3: A modest quantity of personal effects. Perfectly acceptable.
+  - 4–7: I see you've accumulated a few souvenirs during your visit.
+  - 8–12: Are you sending yourself or moving house?
+  - 13+: Good heavens! Have you considered our commercial freight service?
+  Proceed to 07.157.
+- “WHAT DO YOU MEAN BY CONTENTS?” → attendant explains that contents include yourself and possessions; return to weighing choice, question once.
+- “I'VE CHANGED MY MIND.” → return to terminal without dispatch.
+Owner ruling: REMOVE “CAN'T YOU JUST ESTIMATE MY WEIGHT?” and its associated response entirely. Do not restore. No alternative weighing shortcut. 
+
+### 07.157 — Handling classification
+One label applied to capsule (not inventory); choice is mutually exclusive, fixed for journey. Attendant enquires whether you are particularly fragile. Options FRAGILE (+1 impact survival), URGENT (−1 acceleration/impact survival; intended priority routing), THIS WAY UP (orientation protection, define in later checkpoint), STANDARD (no modifier). Advance to loading. Priority and orientation outcomes still to be developed. No additional item, no fare.
+
+### 07.158 — Secure contents
+You climb inside the aluminum capsule. The attendant lowers the padded restraint, without checking its fit. Preparation before the lid closes:
+- TIGHTEN RESTRAINT → guaranteed, +1 to upcoming impact survival; once. Prior restraint inspection is knowledge/flavor only, no automatic bonus.
+- SECURE PERSONAL BELONGINGS (only if inventory count >0) → guaranteed; prevent loose-belongings obstruction in 07.161; no loss, once.
+- “I'M READY.” → lid closes, committed to one journey; 07.159.
+- “I'VE CHANGED MY MIND.” → release restraint and step out before dispatch; back to terminal.
+No rolls for preparation; FRAGILE and tight restraint stack. Once dispatched, no cancellation or repeat journey. 
+
+### 07.159 — Awaiting dispatch
+The lid closes above you, leaving you in near darkness. A small amber indicator illuminates the interior of the capsule.
+The attendant's voice comes through a small loudspeaker beside your head.
+Dispatch Attendant: Destination confirmed. Please remain comfortable during transportation.
+A mechanical clunk sounds beneath you.
+Your journey will commence automatically when sufficient pressure becomes available.
+You wait. Somewhere outside, a motor begins to hum. The amber indicator turns green.
+Thank you for choosing Pneumatic Express.
+The capsule suddenly accelerates.
+Risk-marked action choices, mutually exclusive, all proceed into 07.160:
+- BRACE YOURSELF → +1 impact survival.
+- GRIP THE RESTRAINT → no additional modifier.
+- REMAIN RELAXED → no additional modifier.
+Carry earlier preparation/classification forward.
+
+### 07.160 — Sudden acceleration
+You are pressed into the padded seat as the capsule gathers speed.
+A cheerful recorded message plays through the loudspeaker.
+Automatic Announcement: You are now traveling considerably faster than conventional surface transportation. Please enjoy the time you are saving.
+A metallic rumble grows louder. Without warning, the capsule changes direction.
+Hidden d6 survival: effective roll >=4; FRAGILE +1, tightened restraint +1, brace yourself +1, URGENT -1; THIS WAY UP and STANDARD 0. Net -1: natural 5–6 (2/6, 33.3%); 0: 4–6 (3/6, 50%); +1: 3–6 (4/6, 66.7%); +2: 2–6 (5/6, 83.3%); +3: 1–6 (6/6, 100%). Careful preparation can guarantee survival of this check. One roll only, no retries.
+Success: Your entire body jerks sideways against the restraint. For a moment, you are fairly certain you are traveling backward.
+Automatic Announcement: Your delivery remains on schedule.
+You sincerely hope the same can be said for your internal organs. → 07.161.
+Failure: The capsule strikes the junction with a tremendous metallic bang. Everything goes black.
+Automatic Announcement: Delivery interruption detected. We apologize for any inconvenience to the recipient.
+F07 DAMAGED IN TRANSIT — Some contents may have shifted during transportation. Proposed future artwork: visibly dented capsule at a pneumatic receiving terminal, red DAMAGED GOODS indicator; protagonist's face not visible. Terminal fatality.
+
+### 07.161 — Contents may have shifted (latest proposal for review)
+Only if carrying at least one item and belongings not secured at 07.158. Otherwise bypass this incident.
+Something lands beside your head. Several of your possessions have escaped from their usual places. One is now covering the ventilation openings.
+The amber indicator begins flashing.
+Automatic Announcement: An obstruction has been detected. Please ensure that the contents of your consignment do not interfere with the comfort of the contents of your consignment.
+Choices:
+- MOVE YOUR BELONGINGS → You gather your possessions and hold them against your chest. The amber light goes out. Automatic Announcement: Thank you for cooperating with yourself. Journey continues normally, no inventory loss.
+- IGNORE THE WARNING → A second warning sounds. Automatic Announcement: Your consignment has been identified for inspection. Your delivery destination is subject to amendment. You feel the capsule change direction. Set diversion-for-inspection flag, distinct receiving facility to be resolved.
+No dice or fatality; once only, no retry. Secured/no items route skips incident entirely. Both surviving outcomes advance into the next shared journey event, with destination/diversion state retained.
+
+## Current continuation (supersedes preceding continuation)
+07.156–07.160 reviewed and accepted by continuation; 07.161 latest proposal. Next: 07.162 — orientation/routing incident. Keep the remaining pneumatic sequence compact. Resolve THIS WAY UP orientation protection, URGENT priority routing, inspection diversion, destination-specific arrival, collection acknowledgement vs automatic return, and possible misdelivery to Central Parcel Office (not authorized passenger destination). Authorized destinations Residential Collection Point and Municipal Transportation Exchange are potential Chapter 7 exits, not yet approved Chapter 8 location. No direct home or bathroom relief. Outstanding: baggage public/receiving branches, City Center road, pedestrian exit and relocated Route 27, additional restroom temptations where appropriate, surviving chapter exits and Chapter 8 destination. Current review totals 161 checkpoints, seven fatality concepts, five proposed collectibles. Checkpoint is ledger, not playable graph. No artwork production, gameplay integration, main merge or deployment.
