@@ -1,0 +1,615 @@
+{
+  "schema": "ch7-mechanics-authoring-v1",
+  "sourceCheckpointHead": "cbe6d19f26b3e3882d8df17fd33bf8ade1479635",
+  "reviewCheckpoints": 189,
+  "items": [
+    {
+      "id": "ch7_single_journey_ticket",
+      "name": "COMPLIMENTARY SINGLE-JOURNEY TICKET",
+      "description": "A TICKET VALID FOR ONE CONTINUOUS JOURNEY. ARRIVAL AT A DESTINATION IS NOT GUARANTEED.",
+      "readText": "VALID FOR ONE CONTINUOUS JOURNEY. ARRIVAL AT A DESTINATION IS NOT GUARANTEED."
+    },
+    {
+      "id": "ch7_route27_timetable",
+      "name": "ROUTE 27 BUS TIMETABLE",
+      "description": "A PRINTED MUNICIPAL BUS TIMETABLE. THE STOP HAS BEEN TEMPORARILY RELOCATED.",
+      "readText": "WEEKDAY DEPARTURES EVERY 20 MINUTES. TEMPORARY STOP RELOCATION: SEE NOTICES AT THE ORIGINAL STOP."
+    },
+    {
+      "id": "ch7_flathead_screwdriver",
+      "name": "FLATHEAD SCREWDRIVER",
+      "description": "A SMALL FLATHEAD SCREWDRIVER FROM THE DEPARTURES BOARD MAINTENANCE STOOL."
+    },
+    {
+      "id": "ch7_brown_fedora",
+      "name": "BROWN FEDORA",
+      "description": "A BROWN FELT FEDORA RECOVERED FROM THE BUSINESS MOVING SIDEWALK."
+    },
+    {
+      "id": "ch7_pocket_periscope",
+      "name": "POCKET PERISCOPE",
+      "description": "A COMPACT TWO-MIRROR PERISCOPE FROM THE LOST-PROPERTY TABLE. USEFUL FOR LOOKING WHERE YOUR HEAD WILL NOT FIT."
+    }
+  ],
+  "fatalities": [
+    {
+      "id": "F01",
+      "popup": "ch7_executive_speed",
+      "title": "EXECUTIVE SPEED"
+    },
+    {
+      "id": "F02",
+      "popup": "ch7_return_service",
+      "title": "RETURN SERVICE"
+    },
+    {
+      "id": "F03",
+      "popup": "ch7_display_model_only",
+      "title": "DISPLAY MODEL ONLY"
+    },
+    {
+      "id": "F04",
+      "popup": "ch7_personal_convenience",
+      "title": "PERSONAL CONVENIENCE"
+    },
+    {
+      "id": "F05",
+      "popup": "ch7_flushed_with_success",
+      "title": "FLUSHED WITH SUCCESS"
+    },
+    {
+      "id": "F06",
+      "popup": "ch7_simulated_accident",
+      "title": "SIMULATED ACCIDENT"
+    },
+    {
+      "id": "F07",
+      "popup": "ch7_damaged_in_transit",
+      "title": "DAMAGED IN TRANSIT"
+    },
+    {
+      "id": "F08",
+      "popup": "ch7_sealed_for_your_protection",
+      "title": "SEALED FOR YOUR PROTECTION"
+    }
+  ],
+  "families": [
+    {
+      "family": "board_selector",
+      "checkpoint": "07.18",
+      "attemptScope": "per method, shared across mode variants and USE aliases",
+      "methods": [
+        {
+          "id": "finger",
+          "need": 6,
+          "pass": "toggle board",
+          "fail": "panel"
+        },
+        {
+          "id": "spoon",
+          "need": 4,
+          "pass": "toggle board",
+          "fail": "front",
+          "item": "park_teaspoon"
+        },
+        {
+          "id": "screwdriver",
+          "need": 2,
+          "pass": "toggle board",
+          "fail": "concourse",
+          "item": "ch7_flathead_screwdriver"
+        }
+      ]
+    },
+    {
+      "family": "leisurely_transfer",
+      "checkpoint": "07.22–27",
+      "attemptScope": "one total",
+      "methods": [
+        {
+          "id": "transfer",
+          "need": 4,
+          "pass": "Business journey",
+          "fail": "snag then safe auto approach"
+        }
+      ]
+    },
+    {
+      "family": "business_dismount",
+      "checkpoint": "07.28–31",
+      "attemptScope": "one running attempt",
+      "methods": [
+        {
+          "id": "run",
+          "need": 4,
+          "pass": "safe auto approach",
+          "fail": "tire and safe auto approach"
+        }
+      ],
+      "deterministic": "handrail safe"
+    },
+    {
+      "family": "business_executive_transfer",
+      "checkpoint": "07.28–31",
+      "attemptScope": "one standard-speed attempt",
+      "methods": [
+        {
+          "id": "transfer",
+          "need": 5,
+          "pass": "Executive journey",
+          "fail": "F01"
+        }
+      ],
+      "deterministic": "Economy route safe"
+    },
+    {
+      "family": "hat_retrieval",
+      "checkpoint": "07.28–31",
+      "attemptScope": "one total, even if fail or decline",
+      "methods": [
+        {
+          "id": "reach",
+          "need": 4,
+          "pass": "give fedora then auto approach",
+          "fail": "hat lost then auto approach"
+        },
+        {
+          "id": "boathook",
+          "need": 2,
+          "pass": "give fedora then auto approach",
+          "fail": "hat lost then auto approach",
+          "item": "park_boathook"
+        }
+      ]
+    },
+    {
+      "family": "executive_rubber_band_test",
+      "checkpoint": "07.32–35",
+      "attemptScope": "one test",
+      "methods": [
+        {
+          "id": "ball",
+          "need": 3,
+          "pass": "retain ball; +1 prep",
+          "fail": "take ball; sidewalk entrance",
+          "item": "rubber_band_ball"
+        }
+      ]
+    },
+    {
+      "family": "executive_board",
+      "checkpoint": "07.32–35",
+      "attemptScope": "one standard boarding",
+      "methods": [
+        {
+          "id": "board",
+          "need": 5,
+          "pass": "Executive journey",
+          "fail": "F01"
+        }
+      ],
+      "modifiers": [
+        {
+          "if": {
+            "flag": "ch7_exec_clicker_prepared"
+          },
+          "add": 1
+        },
+        {
+          "if": {
+            "flag": "ch7_exec_wood_prepared"
+          },
+          "add": 1
+        },
+        {
+          "if": {
+            "flag": "ch7_exec_rubber_prepared"
+          },
+          "add": 1
+        }
+      ],
+      "deterministic": "Economy boarding bypass; clicker and wood prep automatic"
+    },
+    {
+      "family": "executive_dismount",
+      "checkpoint": "07.36–39",
+      "attemptScope": "mutually exclusive dismount paths",
+      "methods": [
+        {
+          "id": "handrail",
+          "need": 5,
+          "pass": "auto approach",
+          "fail": "F02"
+        },
+        {
+          "id": "tire",
+          "need": 4,
+          "pass": "auto approach",
+          "fail": "F03"
+        }
+      ],
+      "deterministic": "emergency stop safe; Economy safe"
+    },
+    {
+      "family": "cabinet_open",
+      "checkpoint": "07.44",
+      "attemptScope": "one screwdriver attempt; key independent",
+      "methods": [
+        {
+          "id": "screwdriver",
+          "need": 4,
+          "pass": "open control cabinet",
+          "fail": "sidewalk entrance, cabinet locked",
+          "item": "ch7_flathead_screwdriver"
+        }
+      ],
+      "deterministic": "wc_key opens, retained"
+    },
+    {
+      "family": "car_selector",
+      "checkpoint": "07.66–69",
+      "attemptScope": "one per tool; handle shared with emergency control gate",
+      "methods": [
+        {
+          "id": "handle",
+          "need": 2,
+          "pass": "selector mode access",
+          "fail": "compartment inspection",
+          "item": "ch6_detachable_selector_handle"
+        },
+        {
+          "id": "screwdriver",
+          "need": 5,
+          "pass": "selector mode access",
+          "fail": "compartment inspection",
+          "item": "ch7_flathead_screwdriver"
+        }
+      ]
+    },
+    {
+      "family": "car_auto_escape",
+      "checkpoint": "07.81–82",
+      "attemptScope": "one escape across immediate/delayed variants",
+      "methods": [
+        {
+          "id": "immediate",
+          "need": 4,
+          "pass": "opposite bench, toilet disabled",
+          "fail": "F04"
+        },
+        {
+          "id": "delayed",
+          "need": 5,
+          "pass": "opposite bench, toilet disabled",
+          "fail": "F04"
+        }
+      ],
+      "modifiers": [
+        {
+          "if": {
+            "flag": "ch7_sanitation_plate_known"
+          },
+          "add": 1
+        },
+        {
+          "if": {
+            "flag": "ch7_curtain_closed"
+          },
+          "add": -1
+        }
+      ],
+      "deterministic": "CHECK AGAIN safe; YES CERTAIN fatal"
+    },
+    {
+      "family": "car_auto_still",
+      "checkpoint": "07.83",
+      "attemptScope": "one total mutually exclusive auto response",
+      "methods": [
+        {
+          "id": "still",
+          "need": 3,
+          "pass": "toilet disabled; safe onward",
+          "fail": "F04"
+        }
+      ],
+      "modifiers": [
+        {
+          "if": {
+            "flag": "ch7_sanitation_plate_known"
+          },
+          "add": 1
+        }
+      ]
+    },
+    {
+      "family": "car_emergency_handle",
+      "checkpoint": "07.84",
+      "attemptScope": "one unused handle across predeparture/emergency gating",
+      "methods": [
+        {
+          "id": "handle",
+          "need": 2,
+          "pass": "manual; toilet disabled; safe onward",
+          "fail": "F04",
+          "item": "ch6_detachable_selector_handle"
+        }
+      ]
+    },
+    {
+      "family": "car_purge_escape",
+      "checkpoint": "07.93",
+      "attemptScope": "one total",
+      "methods": [
+        {
+          "id": "escape",
+          "need": 5,
+          "pass": "opposite bench, toilet disabled",
+          "fail": "F05"
+        }
+      ],
+      "modifiers": [
+        {
+          "if": {
+            "flag": "ch7_sanitation_plate_known"
+          },
+          "add": 1
+        },
+        {
+          "if": {
+            "flag": "ch7_curtain_closed"
+          },
+          "add": -1
+        }
+      ],
+      "deterministic": "cancel purge and hold tight lethal; safe vacate or confirm from opposite seat"
+    },
+    {
+      "family": "car_coffee",
+      "checkpoint": "07.98",
+      "attemptScope": "one sip",
+      "methods": [
+        {
+          "id": "sip",
+          "need": 4,
+          "pass": "coffee enjoyed; onward",
+          "fail": "coffee on shirt; onward"
+        }
+      ]
+    },
+    {
+      "family": "car_seat_change",
+      "checkpoint": "07.108",
+      "attemptScope": "one attempt",
+      "methods": [
+        {
+          "id": "change",
+          "need": 4,
+          "pass": "opposite bench; onward",
+          "fail": "under table; onward"
+        }
+      ],
+      "modifiers": [
+        {
+          "if": {
+            "flag": "ch7_pothole_warning"
+          },
+          "add": 1
+        }
+      ]
+    },
+    {
+      "family": "car_suspension_resist",
+      "checkpoint": "07.110",
+      "attemptScope": "one attempt",
+      "methods": [
+        {
+          "id": "resist",
+          "need": 5,
+          "pass": "suspension disengages",
+          "fail": "padded ceiling impact; onward"
+        }
+      ]
+    },
+    {
+      "family": "taxi_navigation",
+      "checkpoint": "07.128",
+      "attemptScope": "one navigation roll per playthrough, no replay on subsequent local→Exchange trip",
+      "methods": [
+        {
+          "id": "directions",
+          "need": 4,
+          "pass": "direct arrival",
+          "fail": "automatic recovery delayed arrival"
+        }
+      ],
+      "modifiers": [
+        {
+          "if": {
+            "flag": "ch7_taxi_map_known"
+          },
+          "add": 1
+        }
+      ],
+      "deterministic": "neck plate instruction, waiting, local disembark safe"
+    },
+    {
+      "family": "monorail_vertical_hold",
+      "checkpoint": "07.140",
+      "attemptScope": "one attempt with visible display",
+      "methods": [
+        {
+          "id": "adjust",
+          "need": 3,
+          "pass": "playback known",
+          "fail": "display disabled"
+        }
+      ]
+    },
+    {
+      "family": "monorail_pressure",
+      "checkpoint": "07.141",
+      "attemptScope": "one survival attempt across increased/decreased mutually exclusive states",
+      "methods": [
+        {
+          "id": "increased_rack",
+          "need": 4,
+          "pass": "pressure survived; advance",
+          "fail": "F06"
+        },
+        {
+          "id": "decreased_wedge",
+          "need": 4,
+          "pass": "pressure survived; advance",
+          "fail": "F06"
+        }
+      ],
+      "deterministic": "normal safe; altered remain seated fatal"
+    },
+    {
+      "family": "monorail_escape",
+      "checkpoint": "07.146",
+      "attemptScope": "one total across bare/tool attempts",
+      "methods": [
+        {
+          "id": "step",
+          "need": 4,
+          "pass": "maintenance walkway",
+          "fail": "normal arrival"
+        },
+        {
+          "id": "boathook",
+          "need": 4,
+          "pass": "maintenance walkway",
+          "fail": "normal arrival",
+          "item": "park_boathook",
+          "methodBonus": 1
+        }
+      ],
+      "modifiers": [
+        {
+          "if": {
+            "flag": "ch7_monorail_walkway_known"
+          },
+          "add": 1
+        }
+      ],
+      "deterministic": "explicit motion shutdown safe"
+    },
+    {
+      "family": "pneumatic_impact",
+      "checkpoint": "07.160",
+      "attemptScope": "one mandatory roll per dispatched journey",
+      "methods": [
+        {
+          "id": "impact",
+          "need": 4,
+          "pass": "journey continues",
+          "fail": "F07",
+          "certain": true
+        }
+      ],
+      "modifiers": [
+        {
+          "if": {
+            "flagIs": [
+              "ch7_pneumatic_label",
+              "fragile"
+            ]
+          },
+          "add": 1
+        },
+        {
+          "if": {
+            "flag": "ch7_pneumatic_tight"
+          },
+          "add": 1
+        },
+        {
+          "if": {
+            "flag": "ch7_pneumatic_braced"
+          },
+          "add": 1
+        },
+        {
+          "if": {
+            "flagIs": [
+              "ch7_pneumatic_label",
+              "urgent"
+            ]
+          },
+          "add": -1
+        }
+      ]
+    },
+    {
+      "family": "pneumatic_recognition",
+      "checkpoint": "07.163",
+      "attemptScope": "one shared spoken destination",
+      "methods": [
+        {
+          "id": "residential",
+          "need": 3,
+          "pass": "residential destination",
+          "fail": "central parcel office"
+        },
+        {
+          "id": "exchange",
+          "need": 3,
+          "pass": "Exchange destination",
+          "fail": "central parcel office"
+        }
+      ],
+      "deterministic": "URGENT bypass unless inspection; ignore or not-a-parcel defaults to Central"
+    },
+    {
+      "family": "pneumatic_collection",
+      "checkpoint": "07.164",
+      "attemptScope": "one total across button/spoon/wait",
+      "methods": [
+        {
+          "id": "reach",
+          "need": 4,
+          "pass": "actual destination",
+          "fail": "return to sender"
+        },
+        {
+          "id": "spoon",
+          "need": 3,
+          "pass": "actual destination",
+          "fail": "return to sender",
+          "item": "park_teaspoon"
+        }
+      ],
+      "modifiers": [
+        {
+          "if": {
+            "flag": "ch7_pneumatic_button_known"
+          },
+          "add": 1
+        }
+      ],
+      "deterministic": "upright button automatic; wait return"
+    },
+    {
+      "family": "baggage_conveyor",
+      "checkpoint": "07.174",
+      "attemptScope": "one total across jump/boathook/obedience",
+      "methods": [
+        {
+          "id": "jump",
+          "need": 4,
+          "pass": "restricted loading platform",
+          "fail": "F08"
+        },
+        {
+          "id": "boathook",
+          "need": 2,
+          "pass": "restricted loading platform",
+          "fail": "F08",
+          "item": "park_boathook"
+        }
+      ],
+      "deterministic": "remain motionless fatal"
+    }
+  ]
+}
