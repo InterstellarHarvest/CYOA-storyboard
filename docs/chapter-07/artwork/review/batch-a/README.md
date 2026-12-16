@@ -1,6 +1,8 @@
-# Chapter 7 — Batch A calibration v01
+# Chapter 7 — Batch A calibration
 
-## Latest revision — v02 (owner review pending)
+**Owner approved all ten current native candidates on 2026-12-16.** [Approval receipt](CH7_BATCH_A_CALIBRATION_APPROVAL_20261216.json). A02 and A05a use v02; other assets remain v01. No canonical binding, narrative or gameplay changes.
+
+## Latest revision — v02 (approved)
 
 Nate requested sharper concourse signage and transport symbols and a clearer screwdriver. Both revisions retain the original camera. Use these current candidates in place of their v01 equivalents:
 
@@ -11,7 +13,7 @@ Nate requested sharper concourse signage and transport symbols and a clearer scr
 
 The original v01 calibration links below are retained for history, not the latest A02/A05a candidates.
 
-**Candidate artwork, pending Nate's review.** No artwork selected for canonical integration; no narrative or gameplay changes. [Production register](../../CH7_ARTWORK_REGISTER.json) remains the demand baseline. [QA receipt](CH7_BATCH_A_CALIBRATION_REVIEW_v01.json) contains per-file hashes, dimensions, alpha and state-pair difference bounds.
+**Historical v01 presentation; current accepted selection is above.** No artwork selected for canonical integration; no narrative or gameplay changes. [Production register](../../CH7_ARTWORK_REGISTER.json) remains the demand baseline. [QA receipt](CH7_BATCH_A_CALIBRATION_REVIEW_v01.json) contains per-file hashes, dimensions, alpha and state-pair difference bounds.
 
 [Six main frames at actual native resolution](CH7_batch_A_main_review_1x.png) · [Attendant composite at native resolution](P01_information_attendant_composite_v01_564x278.png) · [Ticket slot at 4x](I01a_single_journey_ticket_slot_v01_4x.png) · [Ticket inspection at native resolution](I01b_single_journey_ticket_inspect_v01_565x451.png)
 

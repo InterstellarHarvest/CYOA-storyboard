@@ -4,7 +4,7 @@
   "baseCommit": "dea106f26e3a43323376993105b88e48e8050a6d",
   "narrativePR": 96,
   "branch": "art/ch07-going-nowhere-review-20261216",
-  "scope": "Planning only; no source art generated or selected. Narrative, artwork registry, manifest, story layout, game integration and deployment untouched.",
+  "scope": "Artwork demand and review selections only. Owner-approved calibration assets selected for review; story/artwork.draft.json, narrative, manifest, layout, runtime and deployment untouched.",
   "notForGameplay": true,
   "sources": {
     "docs/chapter-07/CH7_NARRATIVE_CHECKPOINT.md": {
@@ -75,7 +75,7 @@
     {
       "batch": "A",
       "title": "Opening, concourse and departures board",
-      "status": "planned-unstarted"
+      "status": "calibration-approved-followup-pending"
     },
     {
       "batch": "B",
@@ -137,7 +137,7 @@
       "format": "opaque PNG",
       "brief": "Approach from the exhibition grounds; immense WORLD OF TRANSPORTATION marquee above a connected low 1960s exhibition complex and elevated decorative track. Road and pedestrian options visible; no people.",
       "storyboardStatus": "not-started",
-      "status": "planned-unstarted",
+      "status": "approved",
       "nodes": [
         "ch7_arrival",
         "ch7_exterior"
@@ -146,7 +146,22 @@
         "07.01–03"
       ],
       "variants": [],
-      "selected": null
+      "selected": {
+        "revision": "A01_exterior_v01_314x206",
+        "status": "approved",
+        "nativeSize": [
+          314,
+          206
+        ],
+        "repositoryPNG": "docs/chapter-07/artwork/review/batch-a/A01_exterior_v01_314x206.png",
+        "repositoryGitBlob": "bdbca4d9fd05fa012eab7cf1c633ea56e7e1142b",
+        "nativeSHA256": "c793dc306f1507e3c474b5796fc088491a58b8f1b7e57de76e886e0ad77439b1",
+        "preview": "docs/chapter-07/artwork/review/batch-a/A01_exterior_v01_4x.png",
+        "previewGitBlob": "8645c8e2d6c03dfa97a39223d8fdc02ba34f5694",
+        "displayScale": 4,
+        "approval": "Nate, 2026-12-16: good. approved all",
+        "scope": "Review branch approval only; no runtime or canonical storyboard binding."
+      }
     },
     {
       "id": "transportation/concourse",
@@ -161,7 +176,7 @@
       "format": "opaque PNG",
       "brief": "Interior arrival hall: mismatched large clocks, circular information desk below mechanical departures board, cream/teal wayfinding, real passenger-transport exits. Same architecture as exterior.",
       "storyboardStatus": "not-started",
-      "status": "planned-unstarted",
+      "status": "approved",
       "nodes": [
         "ch7_concourse"
       ],
@@ -169,7 +184,22 @@
         "07.04"
       ],
       "variants": [],
-      "selected": null
+      "selected": {
+        "revision": "A02_concourse_v02_314x206",
+        "status": "approved",
+        "nativeSize": [
+          314,
+          206
+        ],
+        "repositoryPNG": "docs/chapter-07/artwork/review/batch-a/A02_concourse_v02_314x206.png",
+        "repositoryGitBlob": "c765653cc8c6835d0f2f9486e3e49bb4488f359d",
+        "nativeSHA256": "9aa56823095d5df4cb3bc79d30e9b9f69cbc62794e9ab4d0cc73e501dc15d50b",
+        "preview": "docs/chapter-07/artwork/review/batch-a/A02_concourse_v02_4x.png",
+        "previewGitBlob": "5b51e079d4c42c098f696d49a6ceaf4284baca49",
+        "displayScale": 4,
+        "approval": "Nate, 2026-12-16: good. approved all",
+        "scope": "Review branch approval only; no runtime or canonical storyboard binding."
+      }
     },
     {
       "id": "transportation/information_desk",
@@ -184,7 +214,7 @@
       "format": "opaque PNG",
       "brief": "Same circular information desk; all three nodes are dialogue, so reuse the concourse fallback, and independently author the desk conversation background. Crossword, ticket and timetable props.",
       "storyboardStatus": "not-started",
-      "status": "planned-unstarted",
+      "status": "resolved-approved-reuse",
       "nodes": [
         "ch7_information",
         "ch7_info_home",
@@ -203,7 +233,23 @@
         "07.13"
       ],
       "variants": [],
-      "selected": null
+      "selected": {
+        "revision": "A02_concourse_v02_314x206",
+        "status": "approved",
+        "nativeSize": [
+          314,
+          206
+        ],
+        "repositoryPNG": "docs/chapter-07/artwork/review/batch-a/A02_concourse_v02_314x206.png",
+        "repositoryGitBlob": "c765653cc8c6835d0f2f9486e3e49bb4488f359d",
+        "nativeSHA256": "9aa56823095d5df4cb3bc79d30e9b9f69cbc62794e9ab4d0cc73e501dc15d50b",
+        "preview": "docs/chapter-07/artwork/review/batch-a/A02_concourse_v02_4x.png",
+        "previewGitBlob": "5b51e079d4c42c098f696d49a6ceaf4284baca49",
+        "displayScale": 4,
+        "approval": "Nate, 2026-12-16: good. approved all",
+        "scope": "Approved concourse fallback; runtime binding deferred.",
+        "reuseOf": "transportation/concourse"
+      }
     },
     {
       "id": "transportation/departures_board",
@@ -218,7 +264,7 @@
       "format": "opaque PNG",
       "brief": "Front-facing mechanical destination drums, CITY CENTER focal row. Demo mode has moving wait/inquiry language; actual mode has NO INFORMATION AVAILABLE; no microscopic gibberish.",
       "storyboardStatus": "not-started",
-      "status": "planned-unstarted",
+      "status": "approved",
       "nodes": [
         "ch7_departures"
       ],
@@ -235,12 +281,42 @@
           "trigger": "ch7_board_source = actual; demo otherwise",
           "brief": "Replace text/drums only; NO INFORMATION AVAILABLE. No visual frame wobble.",
           "priority": "required",
-          "status": "planned-unstarted",
-          "selected": null,
+          "status": "approved",
+          "selected": {
+            "revision": "A04b_departures_actual_v01_314x206",
+            "status": "approved",
+            "nativeSize": [
+              314,
+              206
+            ],
+            "repositoryPNG": "docs/chapter-07/artwork/review/batch-a/A04b_departures_actual_v01_314x206.png",
+            "repositoryGitBlob": "70c9a26a76939553a87547aa0f68f37e6f133fac",
+            "nativeSHA256": "1f2a0b8df3a8292e7ddcc931b310605831d635c7534368d0450d0195febd71ee",
+            "preview": "docs/chapter-07/artwork/review/batch-a/A04b_departures_actual_v01_4x.png",
+            "previewGitBlob": "841cf47b71c1892db25f3da24b2012eddfbb7427",
+            "displayScale": 4,
+            "approval": "Nate, 2026-12-16: good. approved all",
+            "scope": "Review branch approval only; no runtime or canonical storyboard binding."
+          },
           "notes": "Anchor candidates, not final selector predicates; validate against full graph, compact results and actual viewer/game support before canonical binding."
         }
       ],
-      "selected": null
+      "selected": {
+        "revision": "A04a_departures_demo_v01_314x206",
+        "status": "approved",
+        "nativeSize": [
+          314,
+          206
+        ],
+        "repositoryPNG": "docs/chapter-07/artwork/review/batch-a/A04a_departures_demo_v01_314x206.png",
+        "repositoryGitBlob": "19602f9c631fd119de17ca3f06d5dc6c8d524ce7",
+        "nativeSHA256": "f3acf8fcd7d2aa4854c0d260ec62e678ab7f834c092260d4568bc36806ff7b15",
+        "preview": "docs/chapter-07/artwork/review/batch-a/A04a_departures_demo_v01_4x.png",
+        "previewGitBlob": "2668b71d7a9c52e6ce7a599483f1f29a6066b306",
+        "displayScale": 4,
+        "approval": "Nate, 2026-12-16: good. approved all",
+        "scope": "Review branch approval only; no runtime or canonical storyboard binding."
+      }
     },
     {
       "id": "transportation/departures_panel",
@@ -255,7 +331,7 @@
       "format": "opaque PNG",
       "brief": "Open board mechanism adjacent to front; perforated paper loop, recessed DEMO/ACTUAL selector, stool and small flathead screwdriver. Keep selector visible from same view; preserve screw pickup state.",
       "storyboardStatus": "not-started",
-      "status": "planned-unstarted",
+      "status": "partial-approved",
       "nodes": [
         "ch7_departures_panel",
         "ch7_board_selector"
@@ -276,8 +352,23 @@
           "trigger": "ch7_screwdriver_acquired (not item possession; never reappears)",
           "brief": "Remove tool only; stool and selector unchanged.",
           "priority": "required",
-          "status": "planned-unstarted",
-          "selected": null,
+          "status": "approved",
+          "selected": {
+            "revision": "A05b_panel_screwdriver_absent_v01_314x206",
+            "status": "approved",
+            "nativeSize": [
+              314,
+              206
+            ],
+            "repositoryPNG": "docs/chapter-07/artwork/review/batch-a/A05b_panel_screwdriver_absent_v01_314x206.png",
+            "repositoryGitBlob": "4c496d440b0bcc398cfc399cdf541b6d3e2c86ba",
+            "nativeSHA256": "8ab8d63fab0e791baffa2d9ad52982b52803bae4fe0d45787c25e5dcd654bbea",
+            "preview": "docs/chapter-07/artwork/review/batch-a/A05b_panel_screwdriver_absent_v01_4x.png",
+            "previewGitBlob": "ea2c1f7399668cc94df0f7509f48c4416d9edcbc",
+            "displayScale": 4,
+            "approval": "Nate, 2026-12-16: good. approved all",
+            "scope": "Review branch approval only; no runtime or canonical storyboard binding."
+          },
           "notes": "Anchor candidates, not final selector predicates; validate against full graph, compact results and actual viewer/game support before canonical binding."
         },
         {
@@ -294,7 +385,22 @@
           "notes": "Anchor candidates, not final selector predicates; validate against full graph, compact results and actual viewer/game support before canonical binding."
         }
       ],
-      "selected": null
+      "selected": {
+        "revision": "A05a_panel_screwdriver_present_v02_314x206",
+        "status": "approved",
+        "nativeSize": [
+          314,
+          206
+        ],
+        "repositoryPNG": "docs/chapter-07/artwork/review/batch-a/A05a_panel_screwdriver_present_v02_314x206.png",
+        "repositoryGitBlob": "9c5e66af24857c72105eda94602270827b8565e2",
+        "nativeSHA256": "83e6d509f40b2b4f0ff5b067044f5f4db48947492c4a2221e02835829a1d9dd6",
+        "preview": "docs/chapter-07/artwork/review/batch-a/A05a_panel_screwdriver_present_v02_4x.png",
+        "previewGitBlob": "9e5f28e39dcc30239dc5e833ae2f2c915fd1a2c6",
+        "displayScale": 4,
+        "approval": "Nate, 2026-12-16: good. approved all",
+        "scope": "Review branch approval only; no runtime or canonical storyboard binding."
+      }
     },
     {
       "id": "transportation/promenade",
@@ -2659,8 +2765,37 @@
         "ch7_info_home",
         "ch7_info_bus"
       ],
-      "status": "planned-unstarted",
-      "selected": null,
+      "status": "approved",
+      "selected": {
+        "background": {
+          "revision": "P01a_information_desk_bg_v01_564x278",
+          "status": "approved",
+          "nativeSize": [
+            564,
+            278
+          ],
+          "repositoryPNG": "docs/chapter-07/artwork/review/batch-a/P01a_information_desk_bg_v01_564x278.png",
+          "repositoryGitBlob": "2629dba3fcfcd796c307e5080c972c96b8134887",
+          "nativeSHA256": "6c4f9a5059b809866a4cad3d6bcf942bb2e8e9e8204b67b1a3d735d09b6b667d",
+          "approval": "Nate, 2026-12-16: good. approved all",
+          "scope": "Review branch approval only; no runtime or canonical storyboard binding."
+        },
+        "foreground": {
+          "revision": "P01b_information_attendant_fg_v01_564x278",
+          "status": "approved",
+          "nativeSize": [
+            564,
+            278
+          ],
+          "repositoryPNG": "docs/chapter-07/artwork/review/batch-a/P01b_information_attendant_fg_v01_564x278.png",
+          "repositoryGitBlob": "0d2b7dde2710a158b4ca1015ad547a0149dc29fa",
+          "nativeSHA256": "9fdc4da92d0578548c5d9be67b25656e9044fbc66716ed711793707a4351ca40",
+          "approval": "Nate, 2026-12-16: good. approved all",
+          "scope": "Review branch approval only; no runtime or canonical storyboard binding."
+        },
+        "composite": "docs/chapter-07/artwork/review/batch-a/P01_information_attendant_composite_v01_564x278.png",
+        "status": "approved"
+      },
       "notes": "One default pose initially; no redundant expressive poses unless needed."
     },
     {
@@ -3024,8 +3159,23 @@
             96
           ],
           "format": "RGBA PNG hard alpha",
-          "status": "planned-unstarted",
-          "selected": null
+          "status": "approved",
+          "selected": {
+            "revision": "I01a_single_journey_ticket_slot_v01_96x96",
+            "status": "approved",
+            "nativeSize": [
+              96,
+              96
+            ],
+            "repositoryPNG": "docs/chapter-07/artwork/review/batch-a/I01a_single_journey_ticket_slot_v01_96x96.png",
+            "repositoryGitBlob": "388c0167f99fa56f838b1cdfc2919e80b4ee2c2b",
+            "nativeSHA256": "24025fa61d0a171dd1688081144750820e3068425cbd30db53ca918389445b36",
+            "preview": "docs/chapter-07/artwork/review/batch-a/I01a_single_journey_ticket_slot_v01_4x.png",
+            "previewGitBlob": "07f33b9b7d65b53bff59b591e65b1cbb4b938c88",
+            "displayScale": 4,
+            "approval": "Nate, 2026-12-16: good. approved all",
+            "scope": "Review branch approval only; no runtime or canonical storyboard binding."
+          }
         },
         {
           "kind": "inspect",
@@ -3034,8 +3184,20 @@
             451
           ],
           "format": "opaque PNG, native 1× (verified Chapter 6 dinner voucher inspect record)",
-          "status": "planned-unstarted",
-          "selected": null
+          "status": "approved",
+          "selected": {
+            "revision": "I01b_single_journey_ticket_inspect_v01_565x451",
+            "status": "approved",
+            "nativeSize": [
+              565,
+              451
+            ],
+            "repositoryPNG": "docs/chapter-07/artwork/review/batch-a/I01b_single_journey_ticket_inspect_v01_565x451.png",
+            "repositoryGitBlob": "b3dfb57f58cc10414d76e8be649d26644ad7fceb",
+            "nativeSHA256": "c8e8bf78cfcd89fc2350b1eb6d5dac6bcf6edfdf16a3b6c9c4a32d19d843c978",
+            "approval": "Nate, 2026-12-16: good. approved all",
+            "scope": "Review branch approval only; no runtime or canonical storyboard binding."
+          }
         }
       ]
     },
@@ -3313,7 +3475,7 @@
   ],
   "calibration": {
     "batch": "A",
-    "status": "proposed-awaiting-owner-review",
+    "status": "approved",
     "files": [
       "A01 exterior base — 314×206",
       "A02 concourse base — 314×206",
@@ -3338,7 +3500,15 @@
     "gates": [
       "Owner approval for architectural language, palette/density, crisp lettering, same-camera state preservation, portrait continuity and inventory legibility",
       "No generated/approved statuses until actual receipts and visual acceptance"
-    ]
+    ],
+    "approval": {
+      "date": "2026-12-16",
+      "owner": "Nate",
+      "message": "good. approved all",
+      "reviewHead": "e67abc8b3b3c57b29c56b10c32526f3f87a3096e",
+      "receipt": "docs/chapter-07/artwork/review/batch-a/CH7_BATCH_A_CALIBRATION_APPROVAL_20261216.json",
+      "approvedNativeCount": 10
+    }
   },
   "integrationRules": [
     "Keep every existing scene reference; reuse means same selected bytes or compatible state mapping, never remove narrative node IDs.",
@@ -3349,7 +3519,8 @@
     "Review at exact native resolution; no face in fatal artworks; 2× nearest neighbor. No tiny pseudo-text or dates; COMING SOON.",
     "Exact remaining context capacity unavailable; commit/record at batch boundaries, stop before large generation batches if context is uncertain; hand off exact branch/commit, next IDs, owner notes and open gates.",
     "Use established art register palette guidance: roughly 40–64 environment colors where suitable, no arbitrary global combined NPC cap. Preserve independently authored portrait ramps; art direction is not palette quantization by itself.",
-    "Any approved source art corrections use native pixel edits with explicit changed-pixel masks; prove unchanged pixels outside mask and exact nearest-neighbor review scale. Full regeneration only for camera/perspective/style failure."
+    "Any approved source art corrections use native pixel edits with explicit changed-pixel masks; prove unchanged pixels outside mask and exact nearest-neighbor review scale. Full regeneration only for camera/perspective/style failure.",
+    "All main scene previews stored permanently on the artwork review branch as verified 1×/4× PNGs or 1× and 4× comparison sheets. No temporary review download links."
   ],
   "validation": {
     "registeredSceneRefs": 63,
