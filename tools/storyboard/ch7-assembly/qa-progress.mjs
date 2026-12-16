@@ -1,4 +1,4 @@
-// Progressive assembly QA, NOT complete-chapter witness validation. No manifest registration.
+// Expanded authoring-graph scenario QA; compact route projection is tested by qa-graph.mjs.
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {graph} from './common.mjs';

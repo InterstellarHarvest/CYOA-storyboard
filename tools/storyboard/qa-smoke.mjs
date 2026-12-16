@@ -924,6 +924,24 @@ assert.equal(publishedCh4.nodes.length,120,'normal main dropdown renders all Cha
 assert.ok(publishedCh4.nodes.every(n=>/\bnode tl\b/.test(n.cls)),'published Chapter 4 uses the approved timeline layout');
 assert.match(tv.doc.getElementById('chapterTitle').textContent,/Chapter 4 — Something Old, Something Sold.*draft/,'published Chapter 4 title reports its draft status (gameplay integration review, game issue #27)');
 
+// Consolidated Chapter 7 shows response prose without separate continuation cards.
+await tSwitch(tv,7);
+assert.equal(snapshot(tv).nodes.length,181,'compact Chapter 7 displays 181 nodes');
+const ch7Pane=()=>flatten(tv.doc.getElementById('details'));
+const inspectCh7=async id=>{
+ const card=tv.doc.getElementById('nodes').children.find(n=>n.children[0].textContent===id);
+ assert(card,id);card.listeners.click({stopPropagation(){}});await settle();
+};
+await inspectCh7('ch7_information');
+assert.ok(ch7Pane().some(x=>x.className==='choice-result'&&String(x.textContent).includes('complimentary single-journey transportation ticket')),'choice response retains dialogue');
+assert.ok(ch7Pane().some(x=>x.textContent==='Item response'),'SHOW response displayed');
+await inspectCh7('ch7_board_selector');
+assert.ok(ch7Pane().some(x=>x.textContent==='PASS response'),'checked choice success response displayed');
+assert.ok(ch7Pane().some(x=>x.textContent==='FAIL response'),'checked choice failure response displayed');
+assert.ok(ch7Pane().some(x=>x.textContent==='PASS item response'),'checked USE success response displayed');
+assert.ok(ch7Pane().some(x=>x.textContent==='FAIL item response'),'checked USE failure response displayed');
+assert.ok(ch7Pane().some(x=>x.className==='choice-result'&&String(x.textContent).includes('NO INFORMATION AVAILABLE')),'conditional result remains reviewable');
+
 console.log(JSON.stringify({
  result:'PASS',nodes:Object.keys(chapter.nodes).length,chapters:manifest.chapters.map(c=>c.id),
  artRecords:productionRecords.length,
@@ -931,5 +949,5 @@ console.log(JSON.stringify({
    'timeline: 36+99+34 cards','no card/port/label overlap','all authored routes drawn, none invented','hover text','left-to-right forward routes','returns only on real cycles',
    'Ch1 five exits in right column + Ch2 ports','fatal chair terminal','Ch2 five incoming Ch1 routes','Ch2 five living endings link Ch3','Ch3 reboot timeline: 34 cards, 5 incoming, 7 surviving ends','fatal endings never cross chapters',
    'antidote loops attached','PASS/FAIL distinct','stable across reload','port navigation','Fit overview + Start','old cache archived not applied','restore archive',
-   'reset one chapter only','export revision+timeline','old v1 import','legacy Ch3 identical to published viewer','Prologue timeline + hand-off','pills select/inspect/drag, no auto-navigation','explicit inspector navigation','per-chapter view memory']
+   'reset one chapter only','export revision+timeline','old v1 import','legacy Ch3 identical to published viewer','Prologue timeline + hand-off','pills select/inspect/drag, no auto-navigation','explicit inspector navigation','per-chapter view memory','Chapter 7 compact graph and direct/checked choice/item response presentation']
 }));

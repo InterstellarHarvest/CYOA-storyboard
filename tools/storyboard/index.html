@@ -118,6 +118,20 @@
    }
    return "";
  }
+ // A compact response lives on its initiating choice/outcome, not a separate node.
+ function resultText(value) {
+   if(Array.isArray(value))return value.map(resultText).filter(Boolean).join("\n");
+   if(value&&typeof value==="object"){
+     const cond=value.if?"[IF "+JSON.stringify(value.if)+"] ":"";
+     for(const k of ["say","act","desc","think"])if(Object.hasOwn(value,k))return cond+"["+k.toUpperCase()+(k==="say"&&value.who?" · "+value.who:"")+"] "+value[k];
+     if(Object.hasOwn(value,"text"))return cond+resultText(value.text);
+   }
+   return textOf(value);
+ }
+ function appendResult(pane,label,value){
+   if(value===undefined)return;
+   pane.append(el("div","minor",label));pane.append(el("pre","choice-result",resultText(value)));
+ }
  function choicesFor(node){return Array.isArray(node.choices)?node.choices:[];}
  // Actual outgoing edges include item SHOW/USE transitions, not only choice cards.
  // Deduplicate destinations (four ways to keep one item should render one edge).
@@ -1390,25 +1404,33 @@
      else if(target)b.addEventListener("click",()=>loadRemote(target));
      else b.disabled=true;
      pane.append(b);
+     appendResult(pane,"Choice response",c.result);
      if(c.missingReason)b.append(el("span","minor",c.missingReason));
      for(const [label,to] of [["PASS",c.pass?.to],["FAIL",c.fail?.to]]){
        if(to&&state.chapter.nodes[to]){
          const outcome=el("button","choice",label+" → "+titleOf(to));
          outcome.append(el("span","minor","Storyboard check outcome · no die rolled"));
          outcome.onclick=()=>selectNode(to);pane.append(outcome);
+         appendResult(pane,label+" response",c[label.toLowerCase()]?.result);
        }
      }
    });
    const itemTransitions=[];
    for(const verb of ["show","use"])for(const [itemId,entry] of Object.entries(node[verb]||{})){
-     if(entry?.to && state.chapter.nodes[entry.to])itemTransitions.push({verb,itemId,entry});
+     if(entry&&(state.chapter.nodes[entry.to]||state.chapter.nodes[entry.pass?.to]||state.chapter.nodes[entry.fail?.to]))itemTransitions.push({verb,itemId,entry});
    }
    if(itemTransitions.length){
      pane.append(el("h3","","Item-triggered routes"));
      itemTransitions.forEach(({verb,itemId,entry})=>{
        const b=el("button","choice",verb.toUpperCase()+" "+titleOf(itemId));
-       b.append(el("span","minor","→ "+entry.to+(entry.if?" · IF "+JSON.stringify(entry.if):"")));
-       b.onclick=()=>selectNode(entry.to);pane.append(b);
+       b.append(el("span","minor",(entry.to?"→ "+entry.to:"Check outcome")+(entry.if?" · IF "+JSON.stringify(entry.if):"")));
+       if(entry.to)b.onclick=()=>selectNode(entry.to);else b.disabled=true;pane.append(b);
+       appendResult(pane,"Item response",entry.result);
+       for(const [label,outcome] of [["PASS",entry.pass],["FAIL",entry.fail]])if(outcome?.to&&state.chapter.nodes[outcome.to]){
+         const link=el("button","choice",label+" → "+titleOf(outcome.to));
+         link.onclick=()=>selectNode(outcome.to);pane.append(link);
+         appendResult(pane,label+" item response",outcome.result);
+       }
      });
    }
    if(node.storyboardNextChapter){
