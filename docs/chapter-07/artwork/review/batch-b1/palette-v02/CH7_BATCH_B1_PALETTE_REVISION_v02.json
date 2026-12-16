@@ -1,0 +1,241 @@
+{
+  "schema": "ch7-batch-b1-palette-revision-v2",
+  "date": "2026-12-16",
+  "ownerFeedback": "Palette, especially on NPC lady is limited too much; may mean redoing all scenes in shared environment.",
+  "status": "candidate-pending-owner-review",
+  "previousReviewCommit": "5a47d9b527ef88ed6bbbae7f95fb1e3b2f2e336d",
+  "nativeCandidates": 7,
+  "baseCameras": 5,
+  "approach": "Restore original source-color native samples instead of forced 64-color global quantization; maintain fixed native pixel grid and exact 4\u00d7 nearest-neighbor. Preserve prior native-grid lane labels and economy plaque in B01. Restore original fedora material colors and red emergency mushroom cap. Derive absent and economy frames directly from revised matching bases. No new camera or object layout.",
+  "visualNotes": [
+    "Lady in B03: mustard coat, brown skirt, pale gray-white hair, peach skin and distinct dark footwear recovered from original artwork; no additional people.",
+    "Rich foliage, warmer cream/ochre and yellow safety strips recovered across all connected scenes; teal lane identity remains.",
+    "Existing source shapes/perspective retained. Native signs retained where previous retouch corrected legibility.",
+    "No hard global color-count target. Color-count values are descriptive, not acceptance thresholds; inspect material and character color separation in context.",
+    "No canonical binding or gameplay activation."
+  ],
+  "qa": {
+    "dimensions": "pass",
+    "opaqueRGB": "pass",
+    "nearestNeighbor4x": "pass",
+    "economyPair": {
+      "changedPixels": 106,
+      "bounds": [
+        194,
+        98,
+        241,
+        102
+      ],
+      "unchangedOutsideMask": true
+    },
+    "fedoraPair": {
+      "changedPixels": 647,
+      "bounds": [
+        179,
+        148,
+        214,
+        172
+      ],
+      "unchangedOutsideMask": true
+    }
+  },
+  "files": {
+    "B01_economy_states_v02_4x_comparison.png": {
+      "dimensions": [
+        2532,
+        854
+      ],
+      "mode": "RGB",
+      "bytes": 218099,
+      "sha256": "0910655f0caf35ee5c425721b06cdfb8c656cce9fe7ff5570d2950999a09d1b6",
+      "gitBlob": "dca4a95b195fb2823b6aee960e3cd1087de882ad"
+    },
+    "B01_promenade_v02_314x206.png": {
+      "dimensions": [
+        314,
+        206
+      ],
+      "mode": "RGB",
+      "bytes": 130426,
+      "sha256": "fcac6ccf64b7d3be302627efe70d5ae14b0866dd72c1f269bca322f3b9929c29",
+      "gitBlob": "e146ba3a1bb630d0e6cbf8b7ed5400d57f01d455",
+      "rgbUniqueColors": 38012
+    },
+    "B01_promenade_v02_4x.png": {
+      "dimensions": [
+        1256,
+        824
+      ],
+      "mode": "RGB",
+      "bytes": 197816,
+      "sha256": "fb17c7b3026ff116731ba1717bd4c37e27dae60a436de01ca7640214140701a2",
+      "gitBlob": "eccd66a42d0ceda3d14a3e8fe963b1234a0d874a"
+    },
+    "B01b_promenade_economy_v02_314x206.png": {
+      "dimensions": [
+        314,
+        206
+      ],
+      "mode": "RGB",
+      "bytes": 130573,
+      "sha256": "f2fba6bcf5f6ed900f57d795029dacd76f98839a2ffe00e0a6ae20e4d3222223",
+      "gitBlob": "68317a277a7c9212f712395bb6b97ad6d222dce4",
+      "rgbUniqueColors": 38013
+    },
+    "B01b_promenade_economy_v02_4x.png": {
+      "dimensions": [
+        1256,
+        824
+      ],
+      "mode": "RGB",
+      "bytes": 197955,
+      "sha256": "b5b7901384403a630b43139882496d11021066651ddb174d11777cdb80e00601",
+      "gitBlob": "6d51884ed5fce9b11dc62edba61c1a0e70f89f73"
+    },
+    "B03_leisurely_sidewalk_v02_314x206.png": {
+      "dimensions": [
+        314,
+        206
+      ],
+      "mode": "RGB",
+      "bytes": 128470,
+      "sha256": "02aacdadd39656039a410052e1c00595cddb7753f68ea79945d8283786e80c2f",
+      "gitBlob": "55f322099e39646186df9b52badbc153c897fa49",
+      "rgbUniqueColors": 35048
+    },
+    "B03_leisurely_sidewalk_v02_4x.png": {
+      "dimensions": [
+        1256,
+        824
+      ],
+      "mode": "RGB",
+      "bytes": 195603,
+      "sha256": "28c7a2454f626bd98506197bdaba2529d7818b096f1c09941f31f7513747f77a",
+      "gitBlob": "23c5bc77d623fe9df055d710ca607beba33ebf16"
+    },
+    "B03_palette_v01_v02_4x_comparison.png": {
+      "dimensions": [
+        2532,
+        854
+      ],
+      "mode": "RGB",
+      "bytes": 326722,
+      "sha256": "b6d87896ec8930b9ae8d53db7fc3f028d1bc3f04718886f792cd62df994d9058",
+      "gitBlob": "28b308f73adec6908a7348f7dedc6e304f73a8c9"
+    },
+    "B04_business_sidewalk_v02_314x206.png": {
+      "dimensions": [
+        314,
+        206
+      ],
+      "mode": "RGB",
+      "bytes": 120394,
+      "sha256": "6081d79319d327771936a3ea4ffaddc9360ca60c38879ba5c4bf9b4a8ca2c30e",
+      "gitBlob": "a848d8312473fbff30709d0861327185a7598f8b",
+      "rgbUniqueColors": 32854
+    },
+    "B04_business_sidewalk_v02_4x.png": {
+      "dimensions": [
+        1256,
+        824
+      ],
+      "mode": "RGB",
+      "bytes": 183584,
+      "sha256": "dda12ba3e49751b87daf57e7f3352e8a41833c8dc719a2091d50dbd6d68484e2",
+      "gitBlob": "2c46c30ca6453e9dcbdff5ac98249706773174f0"
+    },
+    "B04_fedora_states_v02_4x_comparison.png": {
+      "dimensions": [
+        2532,
+        854
+      ],
+      "mode": "RGB",
+      "bytes": 204924,
+      "sha256": "064d6498a65af017b2e0f75315f8a12c4abc982bb2239ccdd33073da228b707a",
+      "gitBlob": "89c62b4f73f971c2940ffdde0bd5bd0137519483"
+    },
+    "B04b_business_sidewalk_fedora_absent_v02_314x206.png": {
+      "dimensions": [
+        314,
+        206
+      ],
+      "mode": "RGB",
+      "bytes": 119726,
+      "sha256": "d687ab32de257a8023ea5a3a84d82553049d590c37df728d56291f1882189b53",
+      "gitBlob": "303310d6368b1502e7bc08a8eeced2e61e92fbb6",
+      "rgbUniqueColors": 32324
+    },
+    "B04b_business_sidewalk_fedora_absent_v02_4x.png": {
+      "dimensions": [
+        1256,
+        824
+      ],
+      "mode": "RGB",
+      "bytes": 182262,
+      "sha256": "7e43dce91a5a5dea93ca12dd22370cd6a6cd233e93ed701f64aeda2c98658dfe",
+      "gitBlob": "ca842b7860bde3e7c7a69688899b848ae1eb5b62"
+    },
+    "B05_executive_boarding_v02_314x206.png": {
+      "dimensions": [
+        314,
+        206
+      ],
+      "mode": "RGB",
+      "bytes": 122837,
+      "sha256": "466eec7b4b1f809fe75820957ef50eb05b93dc4018518ac9c104ebd991a6031a",
+      "gitBlob": "f08be89988d61822edb40d15bd45b0578e2f8059",
+      "rgbUniqueColors": 33692
+    },
+    "B05_executive_boarding_v02_4x.png": {
+      "dimensions": [
+        1256,
+        824
+      ],
+      "mode": "RGB",
+      "bytes": 188324,
+      "sha256": "c7764a9396ddeaf4786f605ebd94349c6385d5f45082b22a2070e5669bb7431f",
+      "gitBlob": "50bf705a9bb6657165b8ac1fc2fb1a2cf442c122"
+    },
+    "B06_executive_sidewalk_v02_314x206.png": {
+      "dimensions": [
+        314,
+        206
+      ],
+      "mode": "RGB",
+      "bytes": 122691,
+      "sha256": "11d52e09a08357aed3e1ba7defa3e965a35869e395a9f94d0590de3b95cf6e0b",
+      "gitBlob": "a5e49ec16bc2d7f5f6e9702d8d05bd071911e92d",
+      "rgbUniqueColors": 33912
+    },
+    "B06_executive_sidewalk_v02_4x.png": {
+      "dimensions": [
+        1256,
+        824
+      ],
+      "mode": "RGB",
+      "bytes": 186924,
+      "sha256": "f40c3785be4bd04341f1732f108ef344a10a607085adce1e2e24b52bc01151d5",
+      "gitBlob": "f2e03582a06ecf5bdb927d0884944a0156fa913e"
+    },
+    "CH7_batch_B1_palette_comparison_1x.png": {
+      "dimensions": [
+        628,
+        1140
+      ],
+      "mode": "RGB",
+      "bytes": 1061594,
+      "sha256": "d0718d72a991f211bbe69495349a0cd0972c94234b47a4b36982556b26981e61",
+      "gitBlob": "92a3dd33e7a2b458f68ee9c2c397c37eff1fb783"
+    },
+    "CH7_batch_B1_v02_review_1x.png": {
+      "dimensions": [
+        942,
+        696
+      ],
+      "mode": "RGB",
+      "bytes": 647519,
+      "sha256": "0cf291f659f22c16ca52e834f7a4fded3f6a7cfe8dbc2c2b96191dfd5f3f1099",
+      "gitBlob": "cab50c7e4f4f437a5a3ad187b0dcd91a1f88aa71"
+    }
+  }
+}

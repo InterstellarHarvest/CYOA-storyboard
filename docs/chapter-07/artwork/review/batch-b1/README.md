@@ -1,5 +1,7 @@
 # Chapter 7 — Batch B1 | Moving sidewalks
 
+**Current candidates: [Batch B1 palette revision v02](palette-v02/README.md).** All seven v01 candidates below are superseded pending owner review; original files retained for history.
+
 **Seven native candidates, pending owner review.** Batch A approved/accepted selections are untouched. B01 and B02 share the same promenade camera. Five independent camera foundations, two targeted states. Each has exact 314×206 native and 1256×824 4× nearest-neighbor permanent preview files.
 
 [Native contact sheet](CH7_batch_B1_main_review_1x.png) · [Economy 4× comparison](B01_economy_states_4x_comparison.png) · [Fedora 4× comparison](B04_fedora_states_4x_comparison.png)
