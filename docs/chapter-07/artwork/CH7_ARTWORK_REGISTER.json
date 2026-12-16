@@ -82,7 +82,8 @@
     {
       "batch": "B",
       "title": "Moving sidewalks, conventional walking and lost property",
-      "status": "in-production"
+      "status": "B1-candidates-review-B2-pending",
+      "reviewReceipt": "docs/chapter-07/artwork/review/batch-b1/CH7_BATCH_B1_REVIEW_v01.json"
     },
     {
       "batch": "C",
@@ -450,7 +451,7 @@
       "format": "opaque PNG",
       "brief": "Wide hub view with 3 parallel independent moving lanes and ordinary static walkway, signs to attractions; clear end at automobile exhibition. WALKING WITHOUT WALKING.",
       "storyboardStatus": "not-started",
-      "status": "planned-unstarted",
+      "status": "candidate-pending-owner-review",
       "nodes": [
         "ch7_promenade"
       ],
@@ -467,12 +468,34 @@
           "trigger": "ch7_exec_economy; select only compatible nodes",
           "brief": "Add ECONOMY MODE marker to Executive lane; preserve lane geometry; remove after equalization.",
           "priority": "required",
-          "status": "planned-unstarted",
+          "status": "candidate-pending-owner-review",
           "selected": null,
-          "notes": "Anchor candidates, not final selector predicates; validate against full graph, compact results and actual viewer/game support before canonical binding."
+          "notes": "Anchor candidates, not final selector predicates; validate against full graph, compact results and actual viewer/game support before canonical binding.",
+          "candidate": {
+            "status": "candidate-pending-owner-review",
+            "repositoryPNG": "docs/chapter-07/artwork/review/batch-b1/B01b_promenade_economy_v01_314x206.png",
+            "repositoryGitBlob": "d5fbf6cd012dfa9f8667437d849aba594efc827c",
+            "nativeSize": [
+              314,
+              206
+            ],
+            "nativeSHA256": "8a5ae77263c85c7aa636e414cf0b5d52cf02b27f9bb241a89f447ad573f77c6b",
+            "preview": "docs/chapter-07/artwork/review/batch-b1/B01b_promenade_economy_v01_4x.png"
+          }
         }
       ],
-      "selected": null
+      "selected": null,
+      "candidate": {
+        "status": "candidate-pending-owner-review",
+        "repositoryPNG": "docs/chapter-07/artwork/review/batch-b1/B01_promenade_v01_314x206.png",
+        "repositoryGitBlob": "a0a00fbe41d21df39dc1de93d77dcd5cff05d6f5",
+        "nativeSize": [
+          314,
+          206
+        ],
+        "nativeSHA256": "f9a09505d08533e544238a4d80da90ef7b0efa1c7041954b1ba0918627022e17",
+        "preview": "docs/chapter-07/artwork/review/batch-b1/B01_promenade_v01_4x.png"
+      }
     },
     {
       "id": "transportation/sidewalks",
@@ -487,7 +510,7 @@
       "format": "opaque PNG",
       "brief": "Same hub, readable lane names LEISURELY / BUSINESS / EXECUTIVE at boarding; ECONOMY MODE only when slowed. Design camera to work as both hub and lane selection.",
       "storyboardStatus": "not-started",
-      "status": "planned-unstarted",
+      "status": "candidate-reuse-pending-owner-review",
       "nodes": [
         "ch7_sidewalks"
       ],
@@ -496,7 +519,19 @@
         "07.32–39"
       ],
       "variants": [],
-      "selected": null
+      "selected": null,
+      "candidate": {
+        "status": "candidate-pending-owner-review",
+        "repositoryPNG": "docs/chapter-07/artwork/review/batch-b1/B01_promenade_v01_314x206.png",
+        "repositoryGitBlob": "a0a00fbe41d21df39dc1de93d77dcd5cff05d6f5",
+        "nativeSize": [
+          314,
+          206
+        ],
+        "nativeSHA256": "f9a09505d08533e544238a4d80da90ef7b0efa1c7041954b1ba0918627022e17",
+        "preview": "docs/chapter-07/artwork/review/batch-b1/B01_promenade_v01_4x.png",
+        "reuseOf": "transportation/promenade"
+      }
     },
     {
       "id": "transportation/leisurely_sidewalk",
@@ -511,7 +546,7 @@
       "format": "opaque PNG",
       "brief": "Along slow lane and dividing rail, ordinary footpath alongside, slower-than-walking gag. One elderly woman only if narrative-critical, no crowd.",
       "storyboardStatus": "not-started",
-      "status": "planned-unstarted",
+      "status": "candidate-pending-owner-review",
       "nodes": [
         "ch7_leisurely",
         "ch7_leisurely_transfer",
@@ -527,7 +562,18 @@
         "07.27"
       ],
       "variants": [],
-      "selected": null
+      "selected": null,
+      "candidate": {
+        "status": "candidate-pending-owner-review",
+        "repositoryPNG": "docs/chapter-07/artwork/review/batch-b1/B03_leisurely_sidewalk_v01_314x206.png",
+        "repositoryGitBlob": "1358cd9ff208d65443a7e5a7733285520ac37452",
+        "nativeSize": [
+          314,
+          206
+        ],
+        "nativeSHA256": "5291305d89d873d9f64a65c9c4affb7a40260430710eb1661d54fba9b1b824b8",
+        "preview": "docs/chapter-07/artwork/review/batch-b1/B03_leisurely_sidewalk_v01_4x.png"
+      }
     },
     {
       "id": "transportation/business_sidewalk",
@@ -542,7 +588,7 @@
       "format": "opaque PNG",
       "brief": "Faster intermediate lane, dividing rail and several abandoned hats; distinctive brown fedora in reach. Native readable PREPARE TO DISEMBARK if feasible.",
       "storyboardStatus": "not-started",
-      "status": "planned-unstarted",
+      "status": "candidate-pending-owner-review",
       "nodes": [
         "ch7_business",
         "ch7_business_exec_transfer",
@@ -567,12 +613,34 @@
           "trigger": "ch7_hat_attempted after success/decline/fail only if revisiting compatible nodes; check graph text before selection",
           "brief": "Do not present an obtainable fedora as still available; if text still shows other hats, retain them.",
           "priority": "conditional",
-          "status": "planned-unstarted",
+          "status": "candidate-pending-owner-review",
           "selected": null,
-          "notes": "Anchor candidates, not final selector predicates; validate against full graph, compact results and actual viewer/game support before canonical binding."
+          "notes": "Anchor candidates, not final selector predicates; validate against full graph, compact results and actual viewer/game support before canonical binding.",
+          "candidate": {
+            "status": "candidate-pending-owner-review",
+            "repositoryPNG": "docs/chapter-07/artwork/review/batch-b1/B04b_business_sidewalk_fedora_absent_v01_314x206.png",
+            "repositoryGitBlob": "85e9944f2db8f4d41c9e85b3252fa0b50e77b528",
+            "nativeSize": [
+              314,
+              206
+            ],
+            "nativeSHA256": "24a594a1ceda7642624ff0122f42cdf5c53ebd485f965c34112fd7f8e6834250",
+            "preview": "docs/chapter-07/artwork/review/batch-b1/B04b_business_sidewalk_fedora_absent_v01_4x.png"
+          }
         }
       ],
-      "selected": null
+      "selected": null,
+      "candidate": {
+        "status": "candidate-pending-owner-review",
+        "repositoryPNG": "docs/chapter-07/artwork/review/batch-b1/B04_business_sidewalk_v01_314x206.png",
+        "repositoryGitBlob": "7d0cca0512281896ad66cc7f690671a5fcefad72",
+        "nativeSize": [
+          314,
+          206
+        ],
+        "nativeSHA256": "3052a0b8ef96f89247fe2f15d178ed486701e7d927ac496794baf96a0f957195",
+        "preview": "docs/chapter-07/artwork/review/batch-b1/B04_business_sidewalk_v01_4x.png"
+      }
     },
     {
       "id": "transportation/executive_entrance",
@@ -587,7 +655,7 @@
       "format": "opaque PNG",
       "brief": "Fast lane boarding point: yellow belt markers, emergency stop context; COMMIT FULLY WHEN BOARDING if native size allows. Never use blurred rendering to imply speed.",
       "storyboardStatus": "not-started",
-      "status": "planned-unstarted",
+      "status": "candidate-pending-owner-review",
       "nodes": [
         "ch7_executive",
         "ch7_exec_preparation"
@@ -601,7 +669,18 @@
         "07.32"
       ],
       "variants": [],
-      "selected": null
+      "selected": null,
+      "candidate": {
+        "status": "candidate-pending-owner-review",
+        "repositoryPNG": "docs/chapter-07/artwork/review/batch-b1/B05_executive_boarding_v01_314x206.png",
+        "repositoryGitBlob": "7ff54de677e95e2dc56ced70333f7b42d19737ea",
+        "nativeSize": [
+          314,
+          206
+        ],
+        "nativeSHA256": "a35fe267bc945d63de897708cea72034441e912b99f2d3da3eb81d49eb0a9490",
+        "preview": "docs/chapter-07/artwork/review/batch-b1/B05_executive_boarding_v01_4x.png"
+      }
     },
     {
       "id": "transportation/executive_sidewalk",
@@ -616,7 +695,7 @@
       "format": "opaque PNG",
       "brief": "POV near fast lane exit, handrail and emergency stop; automobile exhibit/two tire exhibits ahead, safe hollow tire clearly different from solid concrete display. Stationary version for stop.",
       "storyboardStatus": "not-started",
-      "status": "planned-unstarted",
+      "status": "candidate-pending-owner-review",
       "nodes": [
         "ch7_executive_ride",
         "ch7_f01",
@@ -646,7 +725,18 @@
           "notes": "Anchor candidates, not final selector predicates; validate against full graph, compact results and actual viewer/game support before canonical binding."
         }
       ],
-      "selected": null
+      "selected": null,
+      "candidate": {
+        "status": "candidate-pending-owner-review",
+        "repositoryPNG": "docs/chapter-07/artwork/review/batch-b1/B06_executive_sidewalk_v01_314x206.png",
+        "repositoryGitBlob": "84fcc958fd4c5c97c5b6e2e480769365244b8566",
+        "nativeSize": [
+          314,
+          206
+        ],
+        "nativeSHA256": "15269b023e048ed7636b434eb104ff26ae56f0e4070064d6bd4a38c86e2ca44c",
+        "preview": "docs/chapter-07/artwork/review/batch-b1/B06_executive_sidewalk_v01_4x.png"
+      }
     },
     {
       "id": "transportation/sidewalk_controls",
