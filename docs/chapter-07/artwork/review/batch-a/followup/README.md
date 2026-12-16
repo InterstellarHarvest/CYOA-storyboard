@@ -1,6 +1,6 @@
 # Chapter 7 — Batch A follow-up v01
 
-**Six new native candidates, pending Nate's review.** Approved calibration at `193b333` remains unchanged.
+**Six native candidates accepted to proceed after Nate's continuation.** [Acceptance receipt](CH7_BATCH_A_FOLLOWUP_APPROVAL.json). Approved calibration at `193b333` remains unchanged.
 
 | Candidate | Native | Permanent review |
 |---|---|---|

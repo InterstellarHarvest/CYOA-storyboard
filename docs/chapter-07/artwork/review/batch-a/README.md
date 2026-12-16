@@ -4,7 +4,7 @@
 
 ## Batch A follow-up — candidate review
 
-[Six follow-up native assets and review previews](followup/README.md): two ACTUAL-selector states, the timetable pair, and the screwdriver pair. Owner visual approval pending.
+[Six follow-up native assets and review previews](followup/README.md): two ACTUAL-selector states, the timetable pair, and the screwdriver pair. Accepted to proceed following owner continuation; canonical binding pending.
 
 ## Latest revision — v02 (approved)
 
