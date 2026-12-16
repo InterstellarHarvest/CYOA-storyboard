@@ -75,7 +75,8 @@
     {
       "batch": "A",
       "title": "Opening, concourse and departures board",
-      "status": "calibration-approved-followup-pending"
+      "status": "calibration-approved-followup-review",
+      "followupReceipt": "docs/chapter-07/artwork/review/batch-a/followup/CH7_BATCH_A_FOLLOWUP_REVIEW_v01.json"
     },
     {
       "batch": "B",
@@ -380,9 +381,33 @@
           "trigger": "ch7_board_source = actual",
           "brief": "Selector toggled to ACTUAL; combine correctly with tool absence via small local overlay; native sign if readable.",
           "priority": "required",
-          "status": "planned-unstarted",
+          "status": "candidate-pending-owner-review",
           "selected": null,
-          "notes": "Anchor candidates, not final selector predicates; validate against full graph, compact results and actual viewer/game support before canonical binding."
+          "notes": "Anchor candidates, not final selector predicates; validate against full graph, compact results and actual viewer/game support before canonical binding.",
+          "candidates": [
+            {
+              "status": "candidate-pending-owner-review",
+              "repositoryPNG": "docs/chapter-07/artwork/review/batch-a/followup/A05c_panel_actual_screwdriver_present_v01_314x206.png",
+              "repositoryGitBlob": "ab4a9fd965607a247232621f70fe0c861ac39147",
+              "nativeSize": [
+                314,
+                206
+              ],
+              "nativeSHA256": "a46e0344eecd2467caac1ac15d770f3981fc8e46f61887e070ec972d171a463d",
+              "state": "actual + screwdriver present"
+            },
+            {
+              "status": "candidate-pending-owner-review",
+              "repositoryPNG": "docs/chapter-07/artwork/review/batch-a/followup/A05d_panel_actual_screwdriver_absent_v01_314x206.png",
+              "repositoryGitBlob": "a0e28a0c2a21e6961a537a95989b56b14c3b091d",
+              "nativeSize": [
+                314,
+                206
+              ],
+              "nativeSHA256": "91260050ea6af18111babad8df10e8112fa2a854c10671127a7344a92ec53287",
+              "state": "actual + screwdriver absent"
+            }
+          ]
         }
       ],
       "selected": {
@@ -3216,8 +3241,18 @@
             96
           ],
           "format": "RGBA PNG hard alpha",
-          "status": "planned-unstarted",
-          "selected": null
+          "status": "candidate-pending-owner-review",
+          "selected": null,
+          "candidate": {
+            "status": "candidate-pending-owner-review",
+            "repositoryPNG": "docs/chapter-07/artwork/review/batch-a/followup/I02a_route27_timetable_slot_v01_96x96.png",
+            "repositoryGitBlob": "4e7561ddef7a17fdd8f0bb4d20a09f8306b7c036",
+            "nativeSize": [
+              96,
+              96
+            ],
+            "nativeSHA256": "dc8851ee9ff12470d2ef2d37d7966aa8b3560add28f5559edf008a6be8e6c240"
+          }
         },
         {
           "kind": "inspect",
@@ -3226,8 +3261,18 @@
             451
           ],
           "format": "opaque PNG, native 1× (verified Chapter 6 dinner voucher inspect record)",
-          "status": "planned-unstarted",
-          "selected": null
+          "status": "candidate-pending-owner-review",
+          "selected": null,
+          "candidate": {
+            "status": "candidate-pending-owner-review",
+            "repositoryPNG": "docs/chapter-07/artwork/review/batch-a/followup/I02b_route27_timetable_inspect_v01_565x451.png",
+            "repositoryGitBlob": "0ad509beff340117a2af6c969a28ef984b0558c0",
+            "nativeSize": [
+              565,
+              451
+            ],
+            "nativeSHA256": "6edead17674798b45410359b499cd4fbe68e6236990c8b361d6d6092cc3db000"
+          }
         }
       ]
     },
@@ -3245,8 +3290,18 @@
             96
           ],
           "format": "RGBA PNG hard alpha",
-          "status": "planned-unstarted",
-          "selected": null
+          "status": "candidate-pending-owner-review",
+          "selected": null,
+          "candidate": {
+            "status": "candidate-pending-owner-review",
+            "repositoryPNG": "docs/chapter-07/artwork/review/batch-a/followup/I03a_flathead_screwdriver_slot_v01_96x96.png",
+            "repositoryGitBlob": "e4dd2584afe49ba1552d8b005df8c7e42f2eb87a",
+            "nativeSize": [
+              96,
+              96
+            ],
+            "nativeSHA256": "fd60eeb49e4e652ad751b35b5b5104691437a620d86687cb410d3c7c763980db"
+          }
         },
         {
           "kind": "inspect",
@@ -3255,8 +3310,18 @@
             451
           ],
           "format": "opaque PNG, native 1× (verified Chapter 6 dinner voucher inspect record)",
-          "status": "planned-unstarted",
-          "selected": null
+          "status": "candidate-pending-owner-review",
+          "selected": null,
+          "candidate": {
+            "status": "candidate-pending-owner-review",
+            "repositoryPNG": "docs/chapter-07/artwork/review/batch-a/followup/I03b_flathead_screwdriver_inspect_v01_565x451.png",
+            "repositoryGitBlob": "914d07c6ae39e09ba88d622aa85a65fae63f7ff8",
+            "nativeSize": [
+              565,
+              451
+            ],
+            "nativeSHA256": "84a45794994274a438a5a03161fc274a12b36bf1eaf02f7bfcdbc7d19ba73fde"
+          }
         }
       ]
     },

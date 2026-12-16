@@ -2,6 +2,10 @@
 
 **Owner approved all ten current native candidates on 2026-12-16.** [Approval receipt](CH7_BATCH_A_CALIBRATION_APPROVAL_20261216.json). A02 and A05a use v02; other assets remain v01. No canonical binding, narrative or gameplay changes.
 
+## Batch A follow-up — candidate review
+
+[Six follow-up native assets and review previews](followup/README.md): two ACTUAL-selector states, the timetable pair, and the screwdriver pair. Owner visual approval pending.
+
 ## Latest revision — v02 (approved)
 
 Nate requested sharper concourse signage and transport symbols and a clearer screwdriver. Both revisions retain the original camera. Use these current candidates in place of their v01 equivalents:
