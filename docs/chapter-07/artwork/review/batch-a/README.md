@@ -1,5 +1,16 @@
 # Chapter 7 — Batch A calibration v01
 
+## Latest revision — v02 (owner review pending)
+
+Nate requested sharper concourse signage and transport symbols and a clearer screwdriver. Both revisions retain the original camera. Use these current candidates in place of their v01 equivalents:
+
+- **A02 concourse:** [native](A02_concourse_v02_314x206.png) · [4×](A02_concourse_v02_4x.png) · [1× and 4× side by side](A02_concourse_v02_1x_and_4x.png)
+- **A05a maintenance panel, screwdriver present:** [native](A05a_panel_screwdriver_present_v02_314x206.png) · [4×](A05a_panel_screwdriver_present_v02_4x.png) · [1× and 4× side by side](A05a_panel_screwdriver_v02_1x_and_4x.png)
+- A05b screwdriver absent remains the original v01; the current v02 present/absent pair is identical outside the prop region. All other candidates remain v01.
+- [Revision QA receipt](CH7_BATCH_A_CALIBRATION_REVISION_v02.json). All owner-facing previews live in this Git review directory.
+
+The original v01 calibration links below are retained for history, not the latest A02/A05a candidates.
+
 **Candidate artwork, pending Nate's review.** No artwork selected for canonical integration; no narrative or gameplay changes. [Production register](../../CH7_ARTWORK_REGISTER.json) remains the demand baseline. [QA receipt](CH7_BATCH_A_CALIBRATION_REVIEW_v01.json) contains per-file hashes, dimensions, alpha and state-pair difference bounds.
 
 [Six main frames at actual native resolution](CH7_batch_A_main_review_1x.png) · [Attendant composite at native resolution](P01_information_attendant_composite_v01_564x278.png) · [Ticket slot at 4x](I01a_single_journey_ticket_slot_v01_4x.png) · [Ticket inspection at native resolution](I01b_single_journey_ticket_inspect_v01_565x451.png)
