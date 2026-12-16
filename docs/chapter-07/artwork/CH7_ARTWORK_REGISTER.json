@@ -1,0 +1,3364 @@
+{
+  "schema": "ch7-art-demand-register-v1",
+  "date": "2026-12-16",
+  "baseCommit": "dea106f26e3a43323376993105b88e48e8050a6d",
+  "narrativePR": 96,
+  "branch": "art/ch07-going-nowhere-review-20261216",
+  "scope": "Planning only; no source art generated or selected. Narrative, artwork registry, manifest, story layout, game integration and deployment untouched.",
+  "notForGameplay": true,
+  "sources": {
+    "docs/chapter-07/CH7_NARRATIVE_CHECKPOINT.md": {
+      "gitBlob": "5b02c8e2185675bdc99f5b2cbc9ba7da2e7f5180"
+    },
+    "docs/chapter-07/CH7_RECONCILIATION.md": {
+      "gitBlob": "33fc1abee0c75d848244dac25d7f9e2e0bfcbed1"
+    },
+    "docs/chapter-07/CH7_MECHANICS.json": {
+      "gitBlob": "a11535263dc1dbd0c4dd30908509e00a9011c8f5"
+    },
+    "docs/chapter-07/CH7_GRAPH_COVERAGE.json": {
+      "gitBlob": "26a8b41260cd5cb9242485f236036f8f1fecbe25"
+    },
+    "docs/chapter-07/CH7_CONSOLIDATION_MAP.json": {
+      "gitBlob": "39cef68154cede8beb3262e7c7ae216f0735d685"
+    },
+    "story/chapters/chapter-07.draft.json": {
+      "gitBlob": "72384b41865e10fee48f03e711eafe73fe9c10ce"
+    },
+    "story/artwork.draft.json": {
+      "gitBlob": "bc88a1ea2b2b310c136cfe6add2f4eebf145dc6d"
+    }
+  },
+  "referenceSamples": [
+    "Chapter 2: biology_park/formal_entrance, biology_park/tour_tram (inspected actual published integrated native previews)",
+    "Chapter 5: security_park/demonstration_yard (inspected actual native integrated preview and production prompt)",
+    "Chapter 6: catering/cafeteria and ch6_catering_supervisor:default (inspected integrated base, states, composite and transparent foreground); CH6_ARTWORK_REGISTER.json and CH6_CANONICAL_BINDINGS_20261209.json for exact receipts and state selection",
+    "Chapter 6 register policies: 40–64 environmental colors typical, not mandatory cap; independent NPC color ramps; direct native-pixel surgical refinements; Focus A 564×278 at 1× per game stage ART_SPEC; item-inspection 565×451; fatal popup 314×206 at 2×."
+  ],
+  "stats": {
+    "nodes": 181,
+    "cards": 619,
+    "sceneReferences": 63,
+    "independentMainCameras": 57,
+    "derivedSceneReferences": 3,
+    "reusedSceneReferences": 3,
+    "sceneVariantWorkPackages": 59,
+    "dialogueNodes": 34,
+    "layeredPortraitCharacters": 8,
+    "machineVoiceDialogue": 1,
+    "focusArt": 3,
+    "collectibles": 5,
+    "itemViews": 10,
+    "fatalities": 8,
+    "checkpointLabels": 208,
+    "foldedResponseNodes": 273,
+    "existingSceneAliases": 12,
+    "checks": 50,
+    "approvedCheckpoints": 189,
+    "survivingArrivalLocations": 3
+  },
+  "sceneAliasesAlreadyInNarrative": {
+    "transportation/departures_selector": "transportation/departures_panel",
+    "transportation/car_chauffeur": "transportation/car_interior",
+    "transportation/car_table": "transportation/car_interior",
+    "transportation/car_selector": "transportation/car_toilet",
+    "transportation/car_underseat": "transportation/car_toilet",
+    "transportation/taxi_fare_sign": "transportation/taxi_stand",
+    "transportation/taxi_driver_focus": "transportation/taxi_driver",
+    "transportation/taxi_map": "transportation/taxi_stand",
+    "transportation/exchange_exterior": "transportation/transportation_exchange",
+    "transportation/monorail_pressure": "transportation/monorail_underplatform",
+    "transportation/monorail_emergency": "transportation/monorail_door",
+    "transportation/exchange_receiving": "transportation/transportation_exchange"
+  },
+  "batches": [
+    {
+      "batch": "A",
+      "title": "Opening, concourse and departures board",
+      "status": "planned-unstarted"
+    },
+    {
+      "batch": "B",
+      "title": "Moving sidewalks, conventional walking and lost property",
+      "status": "planned-unstarted"
+    },
+    {
+      "batch": "C",
+      "title": "Demonstration automobile",
+      "status": "planned-unstarted"
+    },
+    {
+      "batch": "D",
+      "title": "Automatic Taxi Service",
+      "status": "planned-unstarted"
+    },
+    {
+      "batch": "E",
+      "title": "Monorail of Tomorrow",
+      "status": "planned-unstarted"
+    },
+    {
+      "batch": "F",
+      "title": "Pneumatic Express and its two actual delivery routes",
+      "status": "planned-unstarted"
+    },
+    {
+      "batch": "G",
+      "title": "Automatic Baggage Transportation",
+      "status": "planned-unstarted"
+    },
+    {
+      "batch": "H",
+      "title": "City Center road, pedestrian option and Route 27",
+      "status": "planned-unstarted"
+    },
+    {
+      "batch": "I",
+      "title": "Municipal Exchange and living chapter handoff",
+      "status": "planned-unstarted"
+    },
+    {
+      "batch": "J",
+      "title": "Fatal aftermaths and final continuity QA",
+      "status": "planned-unstarted"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "transportation/exterior",
+      "productionId": "A01",
+      "batch": "A",
+      "delivery": "master",
+      "master": "transportation/exterior",
+      "dimensions": [
+        314,
+        206
+      ],
+      "format": "opaque PNG",
+      "brief": "Approach from the exhibition grounds; immense WORLD OF TRANSPORTATION marquee above a connected low 1960s exhibition complex and elevated decorative track. Road and pedestrian options visible; no people.",
+      "storyboardStatus": "not-started",
+      "status": "planned-unstarted",
+      "nodes": [
+        "ch7_arrival",
+        "ch7_exterior"
+      ],
+      "checkpoints": [
+        "07.01–03"
+      ],
+      "variants": [],
+      "selected": null
+    },
+    {
+      "id": "transportation/concourse",
+      "productionId": "A02",
+      "batch": "A",
+      "delivery": "master",
+      "master": "transportation/concourse",
+      "dimensions": [
+        314,
+        206
+      ],
+      "format": "opaque PNG",
+      "brief": "Interior arrival hall: mismatched large clocks, circular information desk below mechanical departures board, cream/teal wayfinding, real passenger-transport exits. Same architecture as exterior.",
+      "storyboardStatus": "not-started",
+      "status": "planned-unstarted",
+      "nodes": [
+        "ch7_concourse"
+      ],
+      "checkpoints": [
+        "07.04"
+      ],
+      "variants": [],
+      "selected": null
+    },
+    {
+      "id": "transportation/information_desk",
+      "productionId": "A03",
+      "batch": "A",
+      "delivery": "reuse",
+      "master": "transportation/concourse",
+      "dimensions": [
+        314,
+        206
+      ],
+      "format": "opaque PNG",
+      "brief": "Same circular information desk; all three nodes are dialogue, so reuse the concourse fallback, and independently author the desk conversation background. Crossword, ticket and timetable props.",
+      "storyboardStatus": "not-started",
+      "status": "planned-unstarted",
+      "nodes": [
+        "ch7_information",
+        "ch7_info_home",
+        "ch7_info_bus"
+      ],
+      "checkpoints": [
+        "07.05–13",
+        "07.05–08",
+        "07.06",
+        "07.07",
+        "07.08",
+        "07.09",
+        "07.10",
+        "07.11",
+        "07.12",
+        "07.13"
+      ],
+      "variants": [],
+      "selected": null
+    },
+    {
+      "id": "transportation/departures_board",
+      "productionId": "A04",
+      "batch": "A",
+      "delivery": "master",
+      "master": "transportation/departures_board",
+      "dimensions": [
+        314,
+        206
+      ],
+      "format": "opaque PNG",
+      "brief": "Front-facing mechanical destination drums, CITY CENTER focal row. Demo mode has moving wait/inquiry language; actual mode has NO INFORMATION AVAILABLE; no microscopic gibberish.",
+      "storyboardStatus": "not-started",
+      "status": "planned-unstarted",
+      "nodes": [
+        "ch7_departures"
+      ],
+      "checkpoints": [
+        "07.14–15",
+        "07.15"
+      ],
+      "variants": [
+        {
+          "id": "actual",
+          "anchors": [
+            "ch7_departures"
+          ],
+          "trigger": "ch7_board_source = actual; demo otherwise",
+          "brief": "Replace text/drums only; NO INFORMATION AVAILABLE. No visual frame wobble.",
+          "priority": "required",
+          "status": "planned-unstarted",
+          "selected": null,
+          "notes": "Anchor candidates, not final selector predicates; validate against full graph, compact results and actual viewer/game support before canonical binding."
+        }
+      ],
+      "selected": null
+    },
+    {
+      "id": "transportation/departures_panel",
+      "productionId": "A05",
+      "batch": "A",
+      "delivery": "master",
+      "master": "transportation/departures_panel",
+      "dimensions": [
+        314,
+        206
+      ],
+      "format": "opaque PNG",
+      "brief": "Open board mechanism adjacent to front; perforated paper loop, recessed DEMO/ACTUAL selector, stool and small flathead screwdriver. Keep selector visible from same view; preserve screw pickup state.",
+      "storyboardStatus": "not-started",
+      "status": "planned-unstarted",
+      "nodes": [
+        "ch7_departures_panel",
+        "ch7_board_selector"
+      ],
+      "checkpoints": [
+        "07.16–17",
+        "07.17",
+        "07.18",
+        "07.18–19"
+      ],
+      "variants": [
+        {
+          "id": "screwdriver_removed",
+          "anchors": [
+            "ch7_departures_panel",
+            "ch7_board_selector"
+          ],
+          "trigger": "ch7_screwdriver_acquired (not item possession; never reappears)",
+          "brief": "Remove tool only; stool and selector unchanged.",
+          "priority": "required",
+          "status": "planned-unstarted",
+          "selected": null,
+          "notes": "Anchor candidates, not final selector predicates; validate against full graph, compact results and actual viewer/game support before canonical binding."
+        },
+        {
+          "id": "selector_actual",
+          "anchors": [
+            "ch7_departures_panel",
+            "ch7_board_selector"
+          ],
+          "trigger": "ch7_board_source = actual",
+          "brief": "Selector toggled to ACTUAL; combine correctly with tool absence via small local overlay; native sign if readable.",
+          "priority": "required",
+          "status": "planned-unstarted",
+          "selected": null,
+          "notes": "Anchor candidates, not final selector predicates; validate against full graph, compact results and actual viewer/game support before canonical binding."
+        }
+      ],
+      "selected": null
+    },
+    {
+      "id": "transportation/promenade",
+      "productionId": "B01",
+      "batch": "B",
+      "delivery": "master",
+      "master": "transportation/promenade",
+      "dimensions": [
+        314,
+        206
+      ],
+      "format": "opaque PNG",
+      "brief": "Wide hub view with 3 parallel independent moving lanes and ordinary static walkway, signs to attractions; clear end at automobile exhibition. WALKING WITHOUT WALKING.",
+      "storyboardStatus": "not-started",
+      "status": "planned-unstarted",
+      "nodes": [
+        "ch7_promenade"
+      ],
+      "checkpoints": [
+        "07.20"
+      ],
+      "variants": [
+        {
+          "id": "economy_marker",
+          "anchors": [
+            "ch7_promenade",
+            "ch7_sidewalks"
+          ],
+          "trigger": "ch7_exec_economy; select only compatible nodes",
+          "brief": "Add ECONOMY MODE marker to Executive lane; preserve lane geometry; remove after equalization.",
+          "priority": "required",
+          "status": "planned-unstarted",
+          "selected": null,
+          "notes": "Anchor candidates, not final selector predicates; validate against full graph, compact results and actual viewer/game support before canonical binding."
+        }
+      ],
+      "selected": null
+    },
+    {
+      "id": "transportation/sidewalks",
+      "productionId": "B02",
+      "batch": "B",
+      "delivery": "reuse",
+      "master": "transportation/promenade",
+      "dimensions": [
+        314,
+        206
+      ],
+      "format": "opaque PNG",
+      "brief": "Same hub, readable lane names LEISURELY / BUSINESS / EXECUTIVE at boarding; ECONOMY MODE only when slowed. Design camera to work as both hub and lane selection.",
+      "storyboardStatus": "not-started",
+      "status": "planned-unstarted",
+      "nodes": [
+        "ch7_sidewalks"
+      ],
+      "checkpoints": [
+        "07.21",
+        "07.32–39"
+      ],
+      "variants": [],
+      "selected": null
+    },
+    {
+      "id": "transportation/leisurely_sidewalk",
+      "productionId": "B03",
+      "batch": "B",
+      "delivery": "master",
+      "master": "transportation/leisurely_sidewalk",
+      "dimensions": [
+        314,
+        206
+      ],
+      "format": "opaque PNG",
+      "brief": "Along slow lane and dividing rail, ordinary footpath alongside, slower-than-walking gag. One elderly woman only if narrative-critical, no crowd.",
+      "storyboardStatus": "not-started",
+      "status": "planned-unstarted",
+      "nodes": [
+        "ch7_leisurely",
+        "ch7_leisurely_transfer",
+        "ch7_leisurely_gentleman"
+      ],
+      "checkpoints": [
+        "07.22–27",
+        "07.22",
+        "07.23",
+        "07.24–25",
+        "07.25",
+        "07.26–27",
+        "07.27"
+      ],
+      "variants": [],
+      "selected": null
+    },
+    {
+      "id": "transportation/business_sidewalk",
+      "productionId": "B04",
+      "batch": "B",
+      "delivery": "master",
+      "master": "transportation/business_sidewalk",
+      "dimensions": [
+        314,
+        206
+      ],
+      "format": "opaque PNG",
+      "brief": "Faster intermediate lane, dividing rail and several abandoned hats; distinctive brown fedora in reach. Native readable PREPARE TO DISEMBARK if feasible.",
+      "storyboardStatus": "not-started",
+      "status": "planned-unstarted",
+      "nodes": [
+        "ch7_business",
+        "ch7_business_exec_transfer",
+        "ch7_business_hat"
+      ],
+      "checkpoints": [
+        "07.28–31",
+        "07.28",
+        "07.29",
+        "07.30",
+        "07.31",
+        "07.32–39"
+      ],
+      "variants": [
+        {
+          "id": "fedora_absent",
+          "anchors": [
+            "ch7_business",
+            "ch7_business_exec_transfer",
+            "ch7_business_hat"
+          ],
+          "trigger": "ch7_hat_attempted after success/decline/fail only if revisiting compatible nodes; check graph text before selection",
+          "brief": "Do not present an obtainable fedora as still available; if text still shows other hats, retain them.",
+          "priority": "conditional",
+          "status": "planned-unstarted",
+          "selected": null,
+          "notes": "Anchor candidates, not final selector predicates; validate against full graph, compact results and actual viewer/game support before canonical binding."
+        }
+      ],
+      "selected": null
+    },
+    {
+      "id": "transportation/executive_entrance",
+      "productionId": "B05",
+      "batch": "B",
+      "delivery": "master",
+      "master": "transportation/executive_entrance",
+      "dimensions": [
+        314,
+        206
+      ],
+      "format": "opaque PNG",
+      "brief": "Fast lane boarding point: yellow belt markers, emergency stop context; COMMIT FULLY WHEN BOARDING if native size allows. Never use blurred rendering to imply speed.",
+      "storyboardStatus": "not-started",
+      "status": "planned-unstarted",
+      "nodes": [
+        "ch7_executive",
+        "ch7_exec_preparation"
+      ],
+      "checkpoints": [
+        "07.32–35",
+        "07.33–35",
+        "07.33",
+        "07.34",
+        "07.35",
+        "07.32"
+      ],
+      "variants": [],
+      "selected": null
+    },
+    {
+      "id": "transportation/executive_sidewalk",
+      "productionId": "B06",
+      "batch": "B",
+      "delivery": "master",
+      "master": "transportation/executive_sidewalk",
+      "dimensions": [
+        314,
+        206
+      ],
+      "format": "opaque PNG",
+      "brief": "POV near fast lane exit, handrail and emergency stop; automobile exhibit/two tire exhibits ahead, safe hollow tire clearly different from solid concrete display. Stationary version for stop.",
+      "storyboardStatus": "not-started",
+      "status": "planned-unstarted",
+      "nodes": [
+        "ch7_executive_ride",
+        "ch7_f01",
+        "ch7_f02",
+        "ch7_f03",
+        "ch7_exec_stop"
+      ],
+      "checkpoints": [
+        "07.36–39",
+        "07.37",
+        "07.38",
+        "07.30–32",
+        "07.39–40",
+        "07.40"
+      ],
+      "variants": [
+        {
+          "id": "stopped",
+          "anchors": [
+            "ch7_exec_stop"
+          ],
+          "trigger": "Node-specific; post-press stop",
+          "brief": "Belt and markers stationary, maintenance attendant if foreground narrative warrants.",
+          "priority": "required",
+          "status": "planned-unstarted",
+          "selected": null,
+          "notes": "Anchor candidates, not final selector predicates; validate against full graph, compact results and actual viewer/game support before canonical binding."
+        }
+      ],
+      "selected": null
+    },
+    {
+      "id": "transportation/sidewalk_controls",
+      "productionId": "B07",
+      "batch": "B",
+      "delivery": "master",
+      "master": "transportation/sidewalk_controls",
+      "dimensions": [
+        314,
+        206
+      ],
+      "format": "opaque PNG",
+      "brief": "Accessible control cabinet; mechanical velocity controls and latch. Locked/accessible/equalized/economy visual states without extra machinery or duplicated views.",
+      "storyboardStatus": "not-started",
+      "status": "planned-unstarted",
+      "nodes": [
+        "ch7_sidewalk_cabinet",
+        "ch7_cabinet_equal",
+        "ch7_cabinet_locked_view"
+      ],
+      "checkpoints": [
+        "07.41–43",
+        "07.41",
+        "07.42",
+        "07.43",
+        "07.44"
+      ],
+      "variants": [
+        {
+          "id": "locked",
+          "anchors": [
+            "ch7_cabinet_locked_view"
+          ],
+          "trigger": "ch7_cabinet_locked or node-specific selector",
+          "brief": "Cabinet latch closed; no access to switches.",
+          "priority": "required",
+          "status": "planned-unstarted",
+          "selected": null,
+          "notes": "Anchor candidates, not final selector predicates; validate against full graph, compact results and actual viewer/game support before canonical binding."
+        },
+        {
+          "id": "economy_equalized",
+          "anchors": [
+            "ch7_sidewalk_cabinet",
+            "ch7_cabinet_equal"
+          ],
+          "trigger": "ch7_exec_economy or ch7_cabinet_equalized; mutually compatible gauge readings",
+          "brief": "Same switches/needle positions; differentiated economy and equal speeds via local dial/indicator masks, not a new set.",
+          "priority": "required",
+          "status": "planned-unstarted",
+          "selected": null,
+          "notes": "Anchor candidates, not final selector predicates; validate against full graph, compact results and actual viewer/game support before canonical binding."
+        }
+      ],
+      "selected": null
+    },
+    {
+      "id": "transportation/manual_walkway",
+      "productionId": "B08",
+      "batch": "B",
+      "delivery": "master",
+      "master": "transportation/manual_walkway",
+      "dimensions": [
+        314,
+        206
+      ],
+      "format": "opaque PNG",
+      "brief": "Painted starting line alongside ordinary manual walkway, timing station and young uniformed attendant with stopwatch when needed; no random pedestrians.",
+      "storyboardStatus": "not-started",
+      "status": "planned-unstarted",
+      "nodes": [
+        "ch7_manual_walk",
+        "ch7_manual_ready",
+        "ch7_manual_reverse",
+        "ch7_manual_time"
+      ],
+      "checkpoints": [
+        "07.45–48",
+        "07.46–48",
+        "07.46",
+        "07.47",
+        "07.48",
+        "07.48–49",
+        "07.49",
+        "07.49–50",
+        "07.50"
+      ],
+      "variants": [],
+      "selected": null
+    },
+    {
+      "id": "transportation/auto_approach",
+      "productionId": "B09",
+      "batch": "B",
+      "delivery": "master",
+      "master": "transportation/auto_approach",
+      "dimensions": [
+        314,
+        206
+      ],
+      "format": "opaque PNG",
+      "brief": "Convergence at automobile exhibition: revolving cream demo car, lost property table and pedestrian sign. Establish exact shared layout with C.",
+      "storyboardStatus": "not-started",
+      "status": "planned-unstarted",
+      "nodes": [
+        "ch7_auto_approach"
+      ],
+      "checkpoints": [
+        "07.51"
+      ],
+      "variants": [],
+      "selected": null
+    },
+    {
+      "id": "transportation/lost_property",
+      "productionId": "B10",
+      "batch": "B",
+      "delivery": "master",
+      "master": "transportation/lost_property",
+      "dimensions": [
+        314,
+        206
+      ],
+      "format": "opaque PNG",
+      "brief": "Same exhibit table from nearer view: mismatched shoes, lensless spectacles, tagged toupee, small periscope and recoverable wood ball only when appropriate. No extra collectible.",
+      "storyboardStatus": "not-started",
+      "status": "planned-unstarted",
+      "nodes": [
+        "ch7_lost_property",
+        "ch7_lost_hat",
+        "ch7_unclaimed"
+      ],
+      "checkpoints": [
+        "07.52–55",
+        "07.53",
+        "07.54–55",
+        "07.55",
+        "07.56"
+      ],
+      "variants": [
+        {
+          "id": "recoverable_wood",
+          "anchors": [
+            "ch7_lost_property"
+          ],
+          "trigger": "ch7_wood_in_transit and lacks ch6_educational_wooden_ball",
+          "brief": "Show only recoverable ball among shoes; remove when retrieved.",
+          "priority": "required",
+          "status": "planned-unstarted",
+          "selected": null,
+          "notes": "Anchor candidates, not final selector predicates; validate against full graph, compact results and actual viewer/game support before canonical binding."
+        },
+        {
+          "id": "periscope_absent",
+          "anchors": [
+            "ch7_unclaimed"
+          ],
+          "trigger": "ch7_periscope_acquired",
+          "brief": "Remove periscope from unclaimed table while retaining other objects.",
+          "priority": "required",
+          "status": "planned-unstarted",
+          "selected": null,
+          "notes": "Anchor candidates, not final selector predicates; validate against full graph, compact results and actual viewer/game support before canonical binding."
+        },
+        {
+          "id": "fedora_surrendered",
+          "anchors": [
+            "ch7_lost_property",
+            "ch7_lost_hat"
+          ],
+          "trigger": "Check actual surrender outcome via card ch7_lost_hat/card/leave/direct; no new flag",
+          "brief": "Only show returned fedora during text-supported response; no invented persistent art gate.",
+          "priority": "cue-review",
+          "status": "planned-unstarted",
+          "selected": null,
+          "notes": "Anchor candidates, not final selector predicates; validate against full graph, compact results and actual viewer/game support before canonical binding."
+        }
+      ],
+      "selected": null
+    },
+    {
+      "id": "transportation/automobile",
+      "productionId": "C01",
+      "batch": "C",
+      "delivery": "master",
+      "master": "transportation/automobile",
+      "dimensions": [
+        314,
+        206
+      ],
+      "format": "opaque PNG",
+      "brief": "Cream tail-finned car, panoramic glass, chrome and turntable; no steering wheel, pedals or driver. Facing upholstered benches visible. Salesman outside only; distinguish display from taxi fleet.",
+      "storyboardStatus": "not-started",
+      "status": "planned-unstarted",
+      "nodes": [
+        "ch7_automobile",
+        "ch7_car_salesman",
+        "ch7_car_exterior_inspect",
+        "ch7_car_door",
+        "ch7_car_feedback"
+      ],
+      "checkpoints": [
+        "07.57–58",
+        "07.58–61",
+        "07.59",
+        "07.59–60",
+        "07.60",
+        "07.61",
+        "07.62",
+        "07.112–113",
+        "07.112",
+        "07.113"
+      ],
+      "variants": [
+        {
+          "id": "door_open",
+          "anchors": [
+            "ch7_car_door"
+          ],
+          "trigger": "ch7_car_door is stationary invitation; close on travel/completion",
+          "brief": "Exact door hinge/camera; no driver position.",
+          "priority": "required",
+          "status": "planned-unstarted",
+          "selected": null,
+          "notes": "Anchor candidates, not final selector predicates; validate against full graph, compact results and actual viewer/game support before canonical binding."
+        }
+      ],
+      "selected": null
+    },
+    {
+      "id": "transportation/car_interior",
+      "productionId": "C02",
+      "batch": "C",
+      "delivery": "master",
+      "master": "transportation/car_interior",
+      "dimensions": [
+        314,
+        206
+      ],
+      "format": "opaque PNG",
+      "brief": "Opposed upholstered benches around folding table, holder, ashtray and artificial flower, integrated READY/HAPPY panel and curved pale-green privacy curtain. No human or humanoid driver.",
+      "storyboardStatus": "not-started",
+      "status": "planned-unstarted",
+      "nodes": [
+        "ch7_car_interior",
+        "ch7_car_chauffeur",
+        "ch7_car_chauffeur_inner",
+        "ch7_car_table",
+        "ch7_car_stationary_entertainment",
+        "ch7_car_privacy",
+        "ch7_car_board_toilet",
+        "ch7_car_board_opposite",
+        "ch7_car_first_road",
+        "ch7_car_delayed",
+        "ch7_car_refreshments",
+        "ch7_car_voucher",
+        "ch7_car_entertainment",
+        "ch7_car_stop",
+        "ch7_car_emergency",
+        "ch7_car_finish"
+      ],
+      "checkpoints": [
+        "07.63",
+        "07.64",
+        "07.72",
+        "07.73",
+        "07.74",
+        "07.75",
+        "07.76–77",
+        "07.77",
+        "07.78",
+        "07.94",
+        "07.96",
+        "07.97",
+        "07.98",
+        "07.99",
+        "07.100",
+        "07.101",
+        "07.102",
+        "07.103",
+        "07.104",
+        "07.105",
+        "07.111"
+      ],
+      "variants": [
+        {
+          "id": "curtain_closed",
+          "anchors": [
+            "ch7_car_privacy",
+            "ch7_car_first_road",
+            "ch7_car_delayed",
+            "ch7_car_finish"
+          ],
+          "trigger": "ch7_curtain_closed; verify applicable nodes including hazard",
+          "brief": "Curtain patch over correct bench. No contradictory transparent bowl view or showing player face.",
+          "priority": "required",
+          "status": "planned-unstarted",
+          "selected": null,
+          "notes": "Anchor candidates, not final selector predicates; validate against full graph, compact results and actual viewer/game support before canonical binding."
+        },
+        {
+          "id": "stationary_vs_moving",
+          "anchors": [
+            "ch7_car_interior",
+            "ch7_car_first_road",
+            "ch7_car_delayed",
+            "ch7_car_finish"
+          ],
+          "trigger": "By node and ch7_car_started/completed",
+          "brief": "Window view: exhibit platform -> demonstration road/cobbles -> same platform. Use reconfigurable window inserts, never imply travel home.",
+          "priority": "required",
+          "status": "planned-unstarted",
+          "selected": null,
+          "notes": "Anchor candidates, not final selector predicates; validate against full graph, compact results and actual viewer/game support before canonical binding."
+        },
+        {
+          "id": "refreshment",
+          "anchors": [
+            "ch7_car_refreshments",
+            "ch7_car_voucher",
+            "ch7_car_delayed",
+            "ch7_car_finish"
+          ],
+          "trigger": "Coffee presentation node; ch7_car_coffee_table / ch7_car_coffee_covered / ch7_car_coffee_shirt only where text warrants",
+          "brief": "Cup in holder, covered cup, spilled coffee as appropriate; no cup inventory. Use limited prop swaps.",
+          "priority": "required",
+          "status": "planned-unstarted",
+          "selected": null,
+          "notes": "Anchor candidates, not final selector predicates; validate against full graph, compact results and actual viewer/game support before canonical binding."
+        },
+        {
+          "id": "underside_view",
+          "anchors": [
+            "ch7_car_finish"
+          ],
+          "trigger": "Only if ch7_car_seat = under_table and displayed narrative warrants new POV",
+          "brief": "Review if special under-table return image needed; no new story or state. Avoid unnecessary unique background.",
+          "priority": "cue-review",
+          "status": "planned-unstarted",
+          "selected": null,
+          "notes": "Anchor candidates, not final selector predicates; validate against full graph, compact results and actual viewer/game support before canonical binding."
+        }
+      ],
+      "selected": null
+    },
+    {
+      "id": "transportation/car_toilet",
+      "productionId": "C03",
+      "batch": "C",
+      "delivery": "master",
+      "master": "transportation/car_toilet",
+      "dimensions": [
+        314,
+        206
+      ],
+      "format": "opaque PNG",
+      "brief": "Lifted cushion reveals porcelain toilet, available/sanitation lamps, recessed manual override; three-mode selector and underseat pipes/plate in same physical layout.",
+      "storyboardStatus": "not-started",
+      "status": "planned-unstarted",
+      "nodes": [
+        "ch7_car_toilet",
+        "ch7_car_selector",
+        "ch7_car_mode",
+        "ch7_car_underseat",
+        "ch7_car_toilet_motion",
+        "ch7_car_manual",
+        "ch7_car_manual_empty",
+        "ch7_car_manual_flush",
+        "ch7_car_delayed_toilet"
+      ],
+      "checkpoints": [
+        "07.65",
+        "07.66–69",
+        "07.67",
+        "07.68",
+        "07.69",
+        "07.70",
+        "07.71",
+        "07.79",
+        "07.85",
+        "07.86",
+        "07.87",
+        "07.88",
+        "07.95",
+        "07.97"
+      ],
+      "variants": [
+        {
+          "id": "selector_modes",
+          "anchors": [
+            "ch7_car_selector",
+            "ch7_car_mode",
+            "ch7_car_underseat",
+            "ch7_car_toilet"
+          ],
+          "trigger": "ch7_car_selector_access and ch7_car_sanitation_mode automatic/manual/purge; positional control states",
+          "brief": "Missing-handle vs exposed/accessible selector and mode marks. Underseat pipes/plate close crop only if necessary; focus independent.",
+          "priority": "required",
+          "status": "planned-unstarted",
+          "selected": null,
+          "notes": "Anchor candidates, not final selector predicates; validate against full graph, compact results and actual viewer/game support before canonical binding."
+        },
+        {
+          "id": "available",
+          "anchors": [
+            "ch7_car_toilet_motion",
+            "ch7_car_delayed_toilet"
+          ],
+          "trigger": "Moving during available scene; delayed toilet disabled by node",
+          "brief": "Green availability lamp then off; same cushion and bowl.",
+          "priority": "required",
+          "status": "planned-unstarted",
+          "selected": null,
+          "notes": "Anchor candidates, not final selector predicates; validate against full graph, compact results and actual viewer/game support before canonical binding."
+        },
+        {
+          "id": "overflow",
+          "anchors": [
+            "ch7_car_manual",
+            "ch7_car_manual_flush",
+            "ch7_car_manual_empty"
+          ],
+          "trigger": "Manual branch; water rises at flush; ch7_car_overflow only where appropriate",
+          "brief": "Water level/overflow localized; no successful relief.",
+          "priority": "required",
+          "status": "planned-unstarted",
+          "selected": null,
+          "notes": "Anchor candidates, not final selector predicates; validate against full graph, compact results and actual viewer/game support before canonical binding."
+        }
+      ],
+      "selected": null
+    },
+    {
+      "id": "transportation/car_toilet_hazard",
+      "productionId": "C04",
+      "batch": "C",
+      "delivery": "derived",
+      "master": "transportation/car_toilet",
+      "dimensions": [
+        314,
+        206
+      ],
+      "format": "opaque PNG",
+      "brief": "Same fixture during automatic sanitation, purge and obstruction states; retain bowl, lamps, nozzle placement, curtain logic. F04/F05 separate aftermath, no face.",
+      "storyboardStatus": "not-started",
+      "status": "planned-unstarted",
+      "nodes": [
+        "ch7_car_automatic",
+        "ch7_car_still_here",
+        "ch7_car_f04",
+        "ch7_car_purge",
+        "ch7_car_purge_obstruction",
+        "ch7_car_f05"
+      ],
+      "checkpoints": [
+        "07.80",
+        "07.81",
+        "07.82",
+        "07.83",
+        "07.84",
+        "07.81–84",
+        "07.89",
+        "07.90",
+        "07.91",
+        "07.92",
+        "07.93"
+      ],
+      "variants": [
+        {
+          "id": "auto_sanitation",
+          "anchors": [
+            "ch7_car_automatic",
+            "ch7_car_still_here"
+          ],
+          "trigger": "Automatic hazard node",
+          "brief": "Red sanitation light, foam/nozzles; same chamber layout, no protagonist face.",
+          "priority": "required",
+          "status": "planned-unstarted",
+          "selected": null,
+          "notes": "Anchor candidates, not final selector predicates; validate against full graph, compact results and actual viewer/game support before canonical binding."
+        },
+        {
+          "id": "purge_warning",
+          "anchors": [
+            "ch7_car_purge"
+          ],
+          "trigger": "Purge pre-obstruction node",
+          "brief": "Amber lamp and extended nozzles, distinctive from auto sanitation.",
+          "priority": "required",
+          "status": "planned-unstarted",
+          "selected": null,
+          "notes": "Anchor candidates, not final selector predicates; validate against full graph, compact results and actual viewer/game support before canonical binding."
+        },
+        {
+          "id": "purge_obstruction",
+          "anchors": [
+            "ch7_car_purge_obstruction"
+          ],
+          "trigger": "Purge obstruction node",
+          "brief": "Same nozzle assembly activated; no gore.",
+          "priority": "required",
+          "status": "planned-unstarted",
+          "selected": null,
+          "notes": "Anchor candidates, not final selector predicates; validate against full graph, compact results and actual viewer/game support before canonical binding."
+        }
+      ],
+      "selected": null
+    },
+    {
+      "id": "transportation/car_suspension",
+      "productionId": "C05",
+      "batch": "C",
+      "delivery": "derived",
+      "master": "transportation/car_interior",
+      "dimensions": [
+        314,
+        206
+      ],
+      "format": "opaque PNG",
+      "brief": "Same interior, hydraulic telescopic bench supports deployed or lowered; potholes outside and visual seat height differences. Preserve player-seat logic without a protagonist face.",
+      "storyboardStatus": "not-started",
+      "status": "planned-unstarted",
+      "nodes": [
+        "ch7_car_suspension",
+        "ch7_car_suspension_inspect",
+        "ch7_car_decline_suspension",
+        "ch7_car_feet"
+      ],
+      "checkpoints": [
+        "07.106",
+        "07.107",
+        "07.108",
+        "07.109",
+        "07.110",
+        "07.107–110"
+      ],
+      "variants": [
+        {
+          "id": "suspended",
+          "anchors": [
+            "ch7_car_suspension",
+            "ch7_car_suspension_inspect",
+            "ch7_car_feet"
+          ],
+          "trigger": "Suspension phase; set by node, seat logic ch7_car_seat",
+          "brief": "Raised telescoping cylinders, opposite bench still in correct orientation, potholes outside.",
+          "priority": "required",
+          "status": "planned-unstarted",
+          "selected": null,
+          "notes": "Anchor candidates, not final selector predicates; validate against full graph, compact results and actual viewer/game support before canonical binding."
+        },
+        {
+          "id": "lowered",
+          "anchors": [
+            "ch7_car_decline_suspension",
+            "ch7_car_finish"
+          ],
+          "trigger": "Voluntary decline / final return; compare destination scene after folded outcome",
+          "brief": "Lowered bench or return base; do not persist raised state.",
+          "priority": "required",
+          "status": "planned-unstarted",
+          "selected": null,
+          "notes": "Anchor candidates, not final selector predicates; validate against full graph, compact results and actual viewer/game support before canonical binding."
+        }
+      ],
+      "selected": null
+    },
+    {
+      "id": "transportation/taxi_stand",
+      "productionId": "D01",
+      "batch": "D",
+      "delivery": "master",
+      "master": "transportation/taxi_stand",
+      "dimensions": [
+        314,
+        206
+      ],
+      "format": "opaque PNG",
+      "brief": "Canopy and identical yellow taxis, AVAILABLE; wall-mounted fare/map boards. Architecture and road approach consistent with promenade.",
+      "storyboardStatus": "not-started",
+      "status": "planned-unstarted",
+      "nodes": [
+        "ch7_taxi",
+        "ch7_taxi_fare_sign",
+        "ch7_taxi_map"
+      ],
+      "checkpoints": [
+        "07.114",
+        "07.121",
+        "07.123"
+      ],
+      "variants": [
+        {
+          "id": "expanded_service_area",
+          "anchors": [
+            "ch7_taxi_map"
+          ],
+          "trigger": "ch7_taxi_map_button_seen is knowledge only; momentary press is folded then returns to green map",
+          "brief": "Yellow overlay only at press outcome if supported; base must reset immediately. Never persist yellow expansion.",
+          "priority": "cue-review",
+          "status": "planned-unstarted",
+          "selected": null,
+          "notes": "Anchor candidates, not final selector predicates; validate against full graph, compact results and actual viewer/game support before canonical binding."
+        }
+      ],
+      "selected": null
+    },
+    {
+      "id": "transportation/taxi_driver",
+      "productionId": "D02",
+      "batch": "D",
+      "delivery": "master",
+      "master": "transportation/taxi_driver",
+      "dimensions": [
+        314,
+        206
+      ],
+      "format": "opaque PNG",
+      "brief": "Close external passenger/driver-door angle into conventional steering-wheel cab; mechanical Model C humanoid, fixed smile, mechanical neck. Not a living human or autonomous demo-car panel.",
+      "storyboardStatus": "not-started",
+      "status": "planned-unstarted",
+      "nodes": [
+        "ch7_taxi_driver",
+        "ch7_taxi_home",
+        "ch7_taxi_exception",
+        "ch7_taxi_city",
+        "ch7_taxi_fares",
+        "ch7_taxi_deferred",
+        "ch7_taxi_pay",
+        "ch7_taxi_ticket",
+        "ch7_taxi_save_ticket",
+        "ch7_taxi_inspect",
+        "ch7_taxi_neck",
+        "ch7_taxi_other",
+        "ch7_taxi_local",
+        "ch7_taxi_destination_confirm",
+        "ch7_taxi_ready"
+      ],
+      "checkpoints": [
+        "07.115",
+        "07.116",
+        "07.117",
+        "07.118",
+        "07.119",
+        "07.120",
+        "07.122",
+        "07.124",
+        "07.125",
+        "07.125–126",
+        "07.126"
+      ],
+      "variants": [
+        {
+          "id": "head_rotated",
+          "anchors": [
+            "ch7_taxi_neck",
+            "ch7_taxi_inspect"
+          ],
+          "trigger": "Neck-plate inspection; specific reveal within node/choice result",
+          "brief": "Same molded head/fixed grin; no changed emotion; rear plate shown only after request/periscope if applicable.",
+          "priority": "required",
+          "status": "planned-unstarted",
+          "selected": null,
+          "notes": "Anchor candidates, not final selector predicates; validate against full graph, compact results and actual viewer/game support before canonical binding."
+        }
+      ],
+      "selected": null
+    },
+    {
+      "id": "transportation/taxi_interior",
+      "productionId": "D03",
+      "batch": "D",
+      "delivery": "master",
+      "master": "transportation/taxi_interior",
+      "dimensions": [
+        314,
+        206
+      ],
+      "format": "opaque PNG",
+      "brief": "Rear bench POV facing steering wheel, meter and mechanical street directory; same Model C driver looking forward or mechanically turned back. Ordinary vehicle interior and recurring fountain/flowerbed/road sign.",
+      "storyboardStatus": "not-started",
+      "status": "planned-unstarted",
+      "nodes": [
+        "ch7_taxi_underway",
+        "ch7_taxi_anomaly",
+        "ch7_taxi_arrival",
+        "ch7_taxi_feedback_yes",
+        "ch7_taxi_feedback_eventual",
+        "ch7_taxi_feedback_home",
+        "ch7_taxi_feedback_silent"
+      ],
+      "checkpoints": [
+        "07.127",
+        "07.128",
+        "07.129–130",
+        "07.130",
+        "07.131"
+      ],
+      "variants": [
+        {
+          "id": "head_rearward",
+          "anchors": [
+            "ch7_taxi_underway",
+            "ch7_taxi_arrival"
+          ],
+          "trigger": "Departure/arrival speech, when head faces player",
+          "brief": "Rotate mechanical head, same body/cab, no change to steering wheel. Use line cue for intra-node turn if supported.",
+          "priority": "required",
+          "status": "planned-unstarted",
+          "selected": null,
+          "notes": "Anchor candidates, not final selector predicates; validate against full graph, compact results and actual viewer/game support before canonical binding."
+        },
+        {
+          "id": "loop_landmarks",
+          "anchors": [
+            "ch7_taxi_anomaly"
+          ],
+          "trigger": "Per node; same fountain/flower bed/courtesy sign repeated, then resolved route",
+          "brief": "Window inserts; camera and cabin unchanged. Never imply arrival until text says so.",
+          "priority": "required",
+          "status": "planned-unstarted",
+          "selected": null,
+          "notes": "Anchor candidates, not final selector predicates; validate against full graph, compact results and actual viewer/game support before canonical binding."
+        },
+        {
+          "id": "stopped_door_open",
+          "anchors": [
+            "ch7_taxi_arrival",
+            "ch7_taxi_feedback_yes",
+            "ch7_taxi_feedback_eventual",
+            "ch7_taxi_feedback_home",
+            "ch7_taxi_feedback_silent"
+          ],
+          "trigger": "Arrival not underway; use nav/route only if visible text supports",
+          "brief": "Meter stopped, rear door open; exterior view may vary without changing dashboard.",
+          "priority": "required",
+          "status": "planned-unstarted",
+          "selected": null,
+          "notes": "Anchor candidates, not final selector predicates; validate against full graph, compact results and actual viewer/game support before canonical binding."
+        }
+      ],
+      "selected": null
+    },
+    {
+      "id": "transportation/monorail_exterior",
+      "productionId": "E01",
+      "batch": "E",
+      "delivery": "master",
+      "master": "transportation/monorail_exterior",
+      "dimensions": [
+        314,
+        206
+      ],
+      "format": "opaque PNG",
+      "brief": "Elevated platform, slender concrete decorative track on tapered supports, rounded aluminum carriage, booth/stair position consistent with later return. No exterior service door or additional passenger.",
+      "storyboardStatus": "not-started",
+      "status": "planned-unstarted",
+      "nodes": [
+        "ch7_monorail"
+      ],
+      "checkpoints": [
+        "07.132"
+      ],
+      "variants": [],
+      "selected": null
+    },
+    {
+      "id": "transportation/monorail_booth",
+      "productionId": "E02",
+      "batch": "E",
+      "delivery": "master",
+      "master": "transportation/monorail_booth",
+      "dimensions": [
+        314,
+        206
+      ],
+      "format": "opaque PNG",
+      "brief": "Ticket/destination booth at same platform; female attendant, selector and green button. Background must remain identical pre/post ride.",
+      "storyboardStatus": "not-started",
+      "status": "planned-unstarted",
+      "nodes": [
+        "ch7_mono_booth",
+        "ch7_mono_select",
+        "ch7_mono_board",
+        "ch7_mono_post"
+      ],
+      "checkpoints": [
+        "07.133",
+        "07.136",
+        "07.150"
+      ],
+      "variants": [],
+      "selected": null
+    },
+    {
+      "id": "transportation/monorail_map",
+      "productionId": "E03",
+      "batch": "E",
+      "delivery": "master",
+      "master": "transportation/monorail_map",
+      "dimensions": [
+        314,
+        206
+      ],
+      "format": "opaque PNG",
+      "brief": "Four illuminated direct colored branches to city, residential, Exchange, riverside; no intermediate stops/transfers, COMING SOON only. Destination lights/inset illustrations as local variants.",
+      "storyboardStatus": "not-started",
+      "status": "planned-unstarted",
+      "nodes": [
+        "ch7_mono_map",
+        "ch7_mono_map_city",
+        "ch7_mono_map_residential",
+        "ch7_mono_map_exchange",
+        "ch7_mono_map_riverside"
+      ],
+      "checkpoints": [
+        "07.134"
+      ],
+      "variants": [
+        {
+          "id": "destination_highlights",
+          "anchors": [
+            "ch7_mono_map_city",
+            "ch7_mono_map_residential",
+            "ch7_mono_map_exchange",
+            "ch7_mono_map_riverside"
+          ],
+          "trigger": "Node-specific (not lingering selected destination)",
+          "brief": "Four local illuminated paths/inset images; use one map plate, not four new backgrounds.",
+          "priority": "required",
+          "status": "planned-unstarted",
+          "selected": null,
+          "notes": "Anchor candidates, not final selector predicates; validate against full graph, compact results and actual viewer/game support before canonical binding."
+        }
+      ],
+      "selected": null
+    },
+    {
+      "id": "transportation/monorail_underplatform",
+      "productionId": "E04",
+      "batch": "E",
+      "delivery": "master",
+      "master": "transportation/monorail_underplatform",
+      "dimensions": [
+        314,
+        206
+      ],
+      "format": "opaque PNG",
+      "brief": "Polished panels conceal simulator underside; thick rubber hoses, pressure gauge and small dial. No early full reveal; normal/increased/decreased needle.",
+      "storyboardStatus": "not-started",
+      "status": "planned-unstarted",
+      "nodes": [
+        "ch7_mono_structure",
+        "ch7_mono_pressure_dial"
+      ],
+      "checkpoints": [
+        "07.135"
+      ],
+      "variants": [
+        {
+          "id": "pressure_increased_decreased",
+          "anchors": [
+            "ch7_mono_pressure_dial"
+          ],
+          "trigger": "ch7_mono_pressure = increased/decreased; default normal",
+          "brief": "Gauge and dial positions only. No early hazard reveal.",
+          "priority": "required",
+          "status": "planned-unstarted",
+          "selected": null,
+          "notes": "Anchor candidates, not final selector predicates; validate against full graph, compact results and actual viewer/game support before canonical binding."
+        }
+      ],
+      "selected": null
+    },
+    {
+      "id": "transportation/monorail_interior",
+      "productionId": "E05",
+      "batch": "E",
+      "delivery": "master",
+      "master": "transportation/monorail_interior",
+      "dimensions": [
+        314,
+        206
+      ],
+      "format": "opaque PNG",
+      "brief": "Solo empty carriage with one-seat passenger POV, TV-like windows concealed initially, luggage rack, announcements panel, floor trim, passenger door. Identical geometry for all destination media and later faults.",
+      "storyboardStatus": "not-started",
+      "status": "planned-unstarted",
+      "nodes": [
+        "ch7_mono_depart",
+        "ch7_mono_scenery",
+        "ch7_mono_glitch",
+        "ch7_mono_hazard",
+        "ch7_mono_panel",
+        "ch7_mono_arrival"
+      ],
+      "checkpoints": [
+        "07.137",
+        "07.138",
+        "07.138–139",
+        "07.139",
+        "07.141",
+        "07.142",
+        "07.149"
+      ],
+      "variants": [
+        {
+          "id": "destination_media",
+          "anchors": [
+            "ch7_mono_depart",
+            "ch7_mono_scenery",
+            "ch7_mono_glitch",
+            "ch7_mono_hazard",
+            "ch7_mono_panel"
+          ],
+          "trigger": "ch7_mono_destination city/residential/exchange/riverside; window insert only",
+          "brief": "Four destination media window plates: clean -> subtle scanlines -> glitch progression; maintain identical seat/rack/camera. Don't use actual moving monorail stock footage.",
+          "priority": "required",
+          "status": "planned-unstarted",
+          "selected": null,
+          "notes": "Anchor candidates, not final selector predicates; validate against full graph, compact results and actual viewer/game support before canonical binding."
+        },
+        {
+          "id": "glitch_scanlines",
+          "anchors": [
+            "ch7_mono_scenery",
+            "ch7_mono_glitch"
+          ],
+          "trigger": "Node progression, ch7_mono_display visible or compatible state",
+          "brief": "Light scanlines/birds repeat -> vertical roll/black band/inverted picture; opposite screen relatively better. Hard pixels, not blur.",
+          "priority": "required",
+          "status": "planned-unstarted",
+          "selected": null,
+          "notes": "Anchor candidates, not final selector predicates; validate against full graph, compact results and actual viewer/game support before canonical binding."
+        },
+        {
+          "id": "display_dark_washed_stable_disabled",
+          "anchors": [
+            "ch7_mono_glitch",
+            "ch7_mono_hazard",
+            "ch7_mono_panel",
+            "ch7_mono_arrival"
+          ],
+          "trigger": "ch7_mono_display dark/washed/stable/disabled; check per-node prose and arrival overrides",
+          "brief": "Local window masks. Dark/disabled cannot show horizon or scanline scenery. Stable avoids rolling; washed is deliberate localized effect, not overall desaturation.",
+          "priority": "required",
+          "status": "planned-unstarted",
+          "selected": null,
+          "notes": "Anchor candidates, not final selector predicates; validate against full graph, compact results and actual viewer/game support before canonical binding."
+        },
+        {
+          "id": "panel_loose_detached",
+          "anchors": [
+            "ch7_mono_panel"
+          ],
+          "trigger": "Normal/increased/decreased pressure aftermath; ch7_mono_pressure_survived",
+          "brief": "Loose, partially detached, or floor panel per exact conditional prose; no accidental early external view.",
+          "priority": "required",
+          "status": "planned-unstarted",
+          "selected": null,
+          "notes": "Anchor candidates, not final selector predicates; validate against full graph, compact results and actual viewer/game support before canonical binding."
+        },
+        {
+          "id": "arrival_platform",
+          "anchors": [
+            "ch7_mono_arrival"
+          ],
+          "trigger": "Arrival node after playback; actual original station recognizable through opened passenger door",
+          "brief": "Use original booth/stair/columns continuity; distinguish simulated arrival windows from actual doorway. Override destination-dependent windows only as prose supports.",
+          "priority": "required",
+          "status": "planned-unstarted",
+          "selected": null,
+          "notes": "Anchor candidates, not final selector predicates; validate against full graph, compact results and actual viewer/game support before canonical binding."
+        }
+      ],
+      "selected": null
+    },
+    {
+      "id": "transportation/monorail_window_controls",
+      "productionId": "E06",
+      "batch": "E",
+      "delivery": "master",
+      "master": "transportation/monorail_window_controls",
+      "dimensions": [
+        314,
+        206
+      ],
+      "format": "opaque PNG",
+      "brief": "Close window rubber trim and recessed brightness/contrast/vertical hold. Clearly physical CRT screen mechanism, not a true window. Use faithful inset for variants.",
+      "storyboardStatus": "not-started",
+      "status": "planned-unstarted",
+      "nodes": [
+        "ch7_mono_controls"
+      ],
+      "checkpoints": [
+        "07.140"
+      ],
+      "variants": [],
+      "selected": null
+    },
+    {
+      "id": "transportation/monorail_pressure_hazard",
+      "productionId": "E07",
+      "batch": "E",
+      "delivery": "derived",
+      "master": "transportation/monorail_interior",
+      "dimensions": [
+        314,
+        206
+      ],
+      "format": "opaque PNG",
+      "brief": "Same cabin, raised/tilted or dropped side depending on pressure, loose possessions and distorted CRTs; no genuine external motion.",
+      "storyboardStatus": "not-started",
+      "status": "planned-unstarted",
+      "nodes": [
+        "ch7_mono_increased",
+        "ch7_mono_decreased",
+        "ch7_mono_rack_death",
+        "ch7_mono_wedge_death",
+        "ch7_f06"
+      ],
+      "checkpoints": [
+        "07.141"
+      ],
+      "variants": [
+        {
+          "id": "increased",
+          "anchors": [
+            "ch7_mono_increased",
+            "ch7_mono_rack_death"
+          ],
+          "trigger": "ch7_mono_pressure=increased",
+          "brief": "Tilt cabin markedly; overhead rack and screen position physically coherent.",
+          "priority": "required",
+          "status": "planned-unstarted",
+          "selected": null,
+          "notes": "Anchor candidates, not final selector predicates; validate against full graph, compact results and actual viewer/game support before canonical binding."
+        },
+        {
+          "id": "decreased",
+          "anchors": [
+            "ch7_mono_decreased",
+            "ch7_mono_wedge_death"
+          ],
+          "trigger": "ch7_mono_pressure=decreased",
+          "brief": "Dropped side, wedging geometry, distinct from raised tilt; F06 still shared.",
+          "priority": "required",
+          "status": "planned-unstarted",
+          "selected": null,
+          "notes": "Anchor candidates, not final selector predicates; validate against full graph, compact results and actual viewer/game support before canonical binding."
+        }
+      ],
+      "selected": null
+    },
+    {
+      "id": "transportation/monorail_motion_assembly",
+      "productionId": "E08",
+      "batch": "E",
+      "delivery": "master",
+      "master": "transportation/monorail_motion_assembly",
+      "dimensions": [
+        314,
+        206
+      ],
+      "format": "opaque PNG",
+      "brief": "Under detached floor panel, cables/rubber hoses/linkage; fixed concrete floor and distinct motion supply vs television. RUN/STOP position variants.",
+      "storyboardStatus": "not-started",
+      "status": "planned-unstarted",
+      "nodes": [
+        "ch7_mono_assembly",
+        "ch7_mono_connections"
+      ],
+      "checkpoints": [
+        "07.142–143",
+        "07.143",
+        "07.144"
+      ],
+      "variants": [
+        {
+          "id": "motion_stopped",
+          "anchors": [
+            "ch7_mono_assembly",
+            "ch7_mono_connections"
+          ],
+          "trigger": "ch7_mono_motion_stopped; RUN/STOP switch, separate TV supply",
+          "brief": "Machine still; do not blank windows solely because motion system off.",
+          "priority": "required",
+          "status": "planned-unstarted",
+          "selected": null,
+          "notes": "Anchor candidates, not final selector predicates; validate against full graph, compact results and actual viewer/game support before canonical binding."
+        }
+      ],
+      "selected": null
+    },
+    {
+      "id": "transportation/monorail_door",
+      "productionId": "E09",
+      "batch": "E",
+      "delivery": "master",
+      "master": "transportation/monorail_door",
+      "dimensions": [
+        314,
+        206
+      ],
+      "format": "opaque PNG",
+      "brief": "Passenger door and covered emergency release, then door ajar revealing narrow maintenance walkway/concrete wall. Not a separate service door.",
+      "storyboardStatus": "not-started",
+      "status": "planned-unstarted",
+      "nodes": [
+        "ch7_mono_emergency",
+        "ch7_mono_door"
+      ],
+      "checkpoints": [
+        "07.145",
+        "07.146"
+      ],
+      "variants": [
+        {
+          "id": "ajar",
+          "anchors": [
+            "ch7_mono_door"
+          ],
+          "trigger": "Door release after covered emergency handle",
+          "brief": "Narrow gap to walkway and concrete wall; no external service door; no rails or outside sky.",
+          "priority": "required",
+          "status": "planned-unstarted",
+          "selected": null,
+          "notes": "Anchor candidates, not final selector predicates; validate against full graph, compact results and actual viewer/game support before canonical binding."
+        }
+      ],
+      "selected": null
+    },
+    {
+      "id": "transportation/monorail_chamber",
+      "productionId": "E10",
+      "batch": "E",
+      "delivery": "master",
+      "master": "transportation/monorail_chamber",
+      "dimensions": [
+        314,
+        206
+      ],
+      "format": "opaque PNG",
+      "brief": "From narrow walkway, reveal stationary carriage on hydraulic platform inside industrial room: no wheels or rails, attached equipment cabinets and stairs. Still or tipping per motion state.",
+      "storyboardStatus": "not-started",
+      "status": "planned-unstarted",
+      "nodes": [
+        "ch7_mono_chamber"
+      ],
+      "checkpoints": [
+        "07.147"
+      ],
+      "variants": [
+        {
+          "id": "stationary",
+          "anchors": [
+            "ch7_mono_chamber"
+          ],
+          "trigger": "ch7_mono_motion_stopped or ch7_mono_motion_active=false, otherwise leaning",
+          "brief": "Same room, hydraulic platform stopped or tilted; no real track.",
+          "priority": "required",
+          "status": "planned-unstarted",
+          "selected": null,
+          "notes": "Anchor candidates, not final selector predicates; validate against full graph, compact results and actual viewer/game support before canonical binding."
+        }
+      ],
+      "selected": null
+    },
+    {
+      "id": "transportation/monorail_video",
+      "productionId": "E11",
+      "batch": "E",
+      "delivery": "master",
+      "master": "transportation/monorail_video",
+      "dimensions": [
+        314,
+        206
+      ],
+      "format": "opaque PNG",
+      "brief": "Industrial videotape playback cabinet with four destination sources and fifth universal arrival machine. Large readable key labels only.",
+      "storyboardStatus": "not-started",
+      "status": "planned-unstarted",
+      "nodes": [
+        "ch7_mono_video"
+      ],
+      "checkpoints": [
+        "07.147"
+      ],
+      "variants": [],
+      "selected": null
+    },
+    {
+      "id": "transportation/monorail_receiving",
+      "productionId": "E12",
+      "batch": "E",
+      "delivery": "master",
+      "master": "transportation/monorail_receiving",
+      "dimensions": [
+        314,
+        206
+      ],
+      "format": "opaque PNG",
+      "brief": "Yellow line and stair approaching BAGGAGE RECEIVING DEPARTMENT; simulation freight crates and luggage trolley. Connect physically to G sorting area.",
+      "storyboardStatus": "not-started",
+      "status": "planned-unstarted",
+      "nodes": [
+        "ch7_mono_receiving"
+      ],
+      "checkpoints": [
+        "07.148",
+        "07.148, 07.173"
+      ],
+      "variants": [],
+      "selected": null
+    },
+    {
+      "id": "transportation/pneumatic_exterior",
+      "productionId": "F01",
+      "batch": "F",
+      "delivery": "master",
+      "master": "transportation/pneumatic_exterior",
+      "dimensions": [
+        314,
+        206
+      ],
+      "format": "opaque PNG",
+      "brief": "Enormous curved tubes rise above building then sink below pavement; PNEUMATIC EXPRESS sign. Real transportation, distinct from monorail simulator.",
+      "storyboardStatus": "not-started",
+      "status": "planned-unstarted",
+      "nodes": [
+        "ch7_pneumatic"
+      ],
+      "checkpoints": [
+        "07.151"
+      ],
+      "variants": [],
+      "selected": null
+    },
+    {
+      "id": "transportation/pneumatic_dispatch",
+      "productionId": "F02",
+      "batch": "F",
+      "delivery": "master",
+      "master": "transportation/pneumatic_dispatch",
+      "dimensions": [
+        314,
+        206
+      ],
+      "format": "opaque PNG",
+      "brief": "Dispatch counter, weighing scale, attendant position, label selector, capsule cradle; return-to-sender view uses dispatch continuity.",
+      "storyboardStatus": "not-started",
+      "status": "planned-unstarted",
+      "nodes": [
+        "ch7_pneumatic_dispatch",
+        "ch7_pneumatic_weigh",
+        "ch7_pneumatic_handling",
+        "ch7_pneumatic_returned"
+      ],
+      "checkpoints": [
+        "07.152",
+        "07.156",
+        "07.157",
+        "07.165"
+      ],
+      "variants": [
+        {
+          "id": "return_capsule_open",
+          "anchors": [
+            "ch7_pneumatic_returned"
+          ],
+          "trigger": "Return-to-sender node",
+          "brief": "Attendant peering down from dispatch side, open capsule, same dispatch geometry; not a new terminal.",
+          "priority": "required",
+          "status": "planned-unstarted",
+          "selected": null,
+          "notes": "Anchor candidates, not final selector predicates; validate against full graph, compact results and actual viewer/game support before canonical binding."
+        }
+      ],
+      "selected": null
+    },
+    {
+      "id": "transportation/pneumatic_capsule",
+      "productionId": "F03",
+      "batch": "F",
+      "delivery": "master",
+      "master": "transportation/pneumatic_capsule",
+      "dimensions": [
+        314,
+        206
+      ],
+      "format": "opaque PNG",
+      "brief": "Aluminum capsule on horizontal cradle, rubber rings, hinged top, reclining padded seat, adjustable restraint, vents and acknowledgement button. Loading state consistent with dispatch.",
+      "storyboardStatus": "not-started",
+      "status": "planned-unstarted",
+      "nodes": [
+        "ch7_pneumatic_capsule",
+        "ch7_pneumatic_loading"
+      ],
+      "checkpoints": [
+        "07.153",
+        "07.158"
+      ],
+      "variants": [
+        {
+          "id": "loaded",
+          "anchors": [
+            "ch7_pneumatic_loading"
+          ],
+          "trigger": "Loaded before dispatch, ch7_pneumatic_tight and secured flags as applicable",
+          "brief": "Restraint lowered vs open inspection; no player face, POV or clothing fragments only. Inventory flavor not individually illustrated.",
+          "priority": "required",
+          "status": "planned-unstarted",
+          "selected": null,
+          "notes": "Anchor candidates, not final selector predicates; validate against full graph, compact results and actual viewer/game support before canonical binding."
+        }
+      ],
+      "selected": null
+    },
+    {
+      "id": "transportation/pneumatic_receiving_demo",
+      "productionId": "F04",
+      "batch": "F",
+      "delivery": "master",
+      "master": "transportation/pneumatic_receiving_demo",
+      "dimensions": [
+        314,
+        206
+      ],
+      "format": "opaque PNG",
+      "brief": "Descending receiving tube feeds padded cradle; demonstration capsule, collection button and indicator. Closed/open variants.",
+      "storyboardStatus": "not-started",
+      "status": "planned-unstarted",
+      "nodes": [
+        "ch7_pneumatic_demo_arrival"
+      ],
+      "checkpoints": [
+        "07.154"
+      ],
+      "variants": [
+        {
+          "id": "open",
+          "anchors": [
+            "ch7_pneumatic_demo_arrival"
+          ],
+          "trigger": "ch7_pneumatic_demo_open",
+          "brief": "Same cradle and demo capsule: open/closed; indicator and label consistent.",
+          "priority": "required",
+          "status": "planned-unstarted",
+          "selected": null,
+          "notes": "Anchor candidates, not final selector predicates; validate against full graph, compact results and actual viewer/game support before canonical binding."
+        }
+      ],
+      "selected": null
+    },
+    {
+      "id": "transportation/pneumatic_map",
+      "productionId": "F05",
+      "batch": "F",
+      "delivery": "master",
+      "master": "transportation/pneumatic_map",
+      "dimensions": [
+        314,
+        206
+      ],
+      "format": "opaque PNG",
+      "brief": "Municipal pneumatic network lit routes to residential and Exchange; Central Parcel Office shown but not a selectable initial destination. Readable labels/insets, no dates.",
+      "storyboardStatus": "not-started",
+      "status": "planned-unstarted",
+      "nodes": [
+        "ch7_pneumatic_map",
+        "ch7_pneumatic_map_residential",
+        "ch7_pneumatic_map_exchange"
+      ],
+      "checkpoints": [
+        "07.155"
+      ],
+      "variants": [
+        {
+          "id": "destination_highlights",
+          "anchors": [
+            "ch7_pneumatic_map_residential",
+            "ch7_pneumatic_map_exchange"
+          ],
+          "trigger": "Node-specific residential/Exchange choices; Central Parcel is non-selectable",
+          "brief": "Two lights/inset illustrations on same map. Distinguish actual destinations from central diversion.",
+          "priority": "required",
+          "status": "planned-unstarted",
+          "selected": null,
+          "notes": "Anchor candidates, not final selector predicates; validate against full graph, compact results and actual viewer/game support before canonical binding."
+        }
+      ],
+      "selected": null
+    },
+    {
+      "id": "transportation/pneumatic_interior",
+      "productionId": "F06",
+      "batch": "F",
+      "delivery": "master",
+      "master": "transportation/pneumatic_interior",
+      "dimensions": [
+        314,
+        206
+      ],
+      "format": "opaque PNG",
+      "brief": "Enclosed near-dark capsule POV with amber lamp, restraint, vents and delivery acknowledgement; after impact loose contents, orientation and lid states. No visible protagonist face.",
+      "storyboardStatus": "not-started",
+      "status": "planned-unstarted",
+      "nodes": [
+        "ch7_pneumatic_await",
+        "ch7_f07",
+        "ch7_pneumatic_impact_survive",
+        "ch7_pneumatic_obstruction",
+        "ch7_pneumatic_sort",
+        "ch7_pneumatic_verify",
+        "ch7_pneumatic_arrival",
+        "ch7_pneumatic_collected"
+      ],
+      "checkpoints": [
+        "07.159",
+        "07.160",
+        "07.161",
+        "07.162",
+        "07.163",
+        "07.164",
+        "07.164–165"
+      ],
+      "variants": [
+        {
+          "id": "loose_contents",
+          "anchors": [
+            "ch7_pneumatic_obstruction"
+          ],
+          "trigger": "ch7_pneumatic_loose; obstruction node",
+          "brief": "A generic item obscures vents, amber warning; no specific item invented, do not remove actual inventory.",
+          "priority": "required",
+          "status": "planned-unstarted",
+          "selected": null,
+          "notes": "Anchor candidates, not final selector predicates; validate against full graph, compact results and actual viewer/game support before canonical binding."
+        },
+        {
+          "id": "upright_vs_inverted",
+          "anchors": [
+            "ch7_pneumatic_sort",
+            "ch7_pneumatic_verify",
+            "ch7_pneumatic_arrival",
+            "ch7_pneumatic_collected"
+          ],
+          "trigger": "ch7_pneumatic_upright; arrival orientation determined by label, verify exact node gates",
+          "brief": "Different orientation for button access (upright automatic, upside-down hard reach), not a flipped UI/text layer.",
+          "priority": "required",
+          "status": "planned-unstarted",
+          "selected": null,
+          "notes": "Anchor candidates, not final selector predicates; validate against full graph, compact results and actual viewer/game support before canonical binding."
+        },
+        {
+          "id": "acknowledged_open",
+          "anchors": [
+            "ch7_pneumatic_collected"
+          ],
+          "trigger": "Collection node",
+          "brief": "Green acknowledgement, disengaged clamps, opening lid; match actual destination via next shot, no new receiving site.",
+          "priority": "required",
+          "status": "planned-unstarted",
+          "selected": null,
+          "notes": "Anchor candidates, not final selector predicates; validate against full graph, compact results and actual viewer/game support before canonical binding."
+        }
+      ],
+      "selected": null
+    },
+    {
+      "id": "transportation/pneumatic_receiving",
+      "productionId": "F07",
+      "batch": "F",
+      "delivery": "reuse",
+      "master": "destination-specific",
+      "dimensions": [
+        314,
+        206
+      ],
+      "format": "opaque PNG",
+      "brief": "Node routes to actual residential collection or Exchange receiving; choose existing destination scene/receiving view by ch7_pneumatic_residential. No fourth invented terminal; retain reference.",
+      "storyboardStatus": "not-started",
+      "status": "planned-unstarted",
+      "nodes": [
+        "ch7_pneumatic_destination_dispatch"
+      ],
+      "checkpoints": [
+        "07.164"
+      ],
+      "variants": [
+        {
+          "id": "destination",
+          "anchors": [
+            "ch7_pneumatic_destination_dispatch"
+          ],
+          "trigger": "ch7_pneumatic_residential true: residential; otherwise Exchange",
+          "brief": "Reuse F residential interior or I Exchange receiving, no generic fourth place; same route conditions.",
+          "priority": "required",
+          "status": "planned-unstarted",
+          "selected": null,
+          "notes": "Anchor candidates, not final selector predicates; validate against full graph, compact results and actual viewer/game support before canonical binding."
+        }
+      ],
+      "selected": null
+    },
+    {
+      "id": "transportation/residential_collection_point",
+      "productionId": "F08",
+      "batch": "F",
+      "delivery": "master",
+      "master": "transportation/residential_collection_point",
+      "dimensions": [
+        314,
+        206
+      ],
+      "format": "opaque PNG",
+      "brief": "Small municipal parcel-locker building, receiving capsule and glass doors looking onto real houses, parked cars/hedges; exterior step-out variant shares authentic streets.",
+      "storyboardStatus": "not-started",
+      "status": "planned-unstarted",
+      "nodes": [
+        "ch7_residential_collection",
+        "ch7_residential_exit"
+      ],
+      "checkpoints": [
+        "07.166",
+        "07.187"
+      ],
+      "variants": [
+        {
+          "id": "outside",
+          "anchors": [
+            "ch7_residential_exit"
+          ],
+          "trigger": "Node-specific outside view",
+          "brief": "Real municipal collection point exterior, quiet actual residential street; consistent with I final street.",
+          "priority": "required",
+          "status": "planned-unstarted",
+          "selected": null,
+          "notes": "Anchor candidates, not final selector predicates; validate against full graph, compact results and actual viewer/game support before canonical binding."
+        }
+      ],
+      "selected": null
+    },
+    {
+      "id": "transportation/central_parcel_office",
+      "productionId": "F09",
+      "batch": "F",
+      "delivery": "master",
+      "master": "transportation/central_parcel_office",
+      "dimensions": [
+        314,
+        206
+      ],
+      "format": "opaque PNG",
+      "brief": "Large parcel sorting room with cardboard boxes, mechanical sorting arms and capsule at clerk station. Distinct from public baggage demo and quiet residential facility.",
+      "storyboardStatus": "not-started",
+      "status": "planned-unstarted",
+      "nodes": [
+        "ch7_central_parcel"
+      ],
+      "checkpoints": [
+        "07.168"
+      ],
+      "variants": [],
+      "selected": null
+    },
+    {
+      "id": "transportation/baggage_exhibit",
+      "productionId": "G01",
+      "batch": "G",
+      "delivery": "master",
+      "master": "transportation/baggage_exhibit",
+      "dimensions": [
+        314,
+        206
+      ],
+      "format": "opaque PNG",
+      "brief": "Public polished display: colorful luggage, rollers, mechanical arms, rotating platforms. One attendant when supported; public-side continuity with receiving department.",
+      "storyboardStatus": "not-started",
+      "status": "planned-unstarted",
+      "nodes": [
+        "ch7_baggage",
+        "ch7_baggage_attendant"
+      ],
+      "checkpoints": [
+        "07.169",
+        "07.170"
+      ],
+      "variants": [],
+      "selected": null
+    },
+    {
+      "id": "transportation/baggage_intake",
+      "productionId": "G02",
+      "batch": "G",
+      "delivery": "master",
+      "master": "transportation/baggage_intake",
+      "dimensions": [
+        314,
+        206
+      ],
+      "format": "opaque PNG",
+      "brief": "Waist-high conveyor, chrome sorter and brown demo suitcase; fedora test, demo suitcase sent and returned/claim states only if graph supports them. Suitcase never inventory.",
+      "storyboardStatus": "not-started",
+      "status": "planned-unstarted",
+      "nodes": [
+        "ch7_baggage_intake"
+      ],
+      "checkpoints": [
+        "07.171"
+      ],
+      "variants": [
+        {
+          "id": "demo_sent",
+          "anchors": [
+            "ch7_baggage_intake"
+          ],
+          "trigger": "ch7_baggage_demo_sent; distinguish demo on belt from absent after sending",
+          "brief": "Same intake and case color; no extra suitcase collectible.",
+          "priority": "required",
+          "status": "planned-unstarted",
+          "selected": null,
+          "notes": "Anchor candidates, not final selector predicates; validate against full graph, compact results and actual viewer/game support before canonical binding."
+        },
+        {
+          "id": "fedora_test",
+          "anchors": [
+            "ch7_baggage_intake"
+          ],
+          "trigger": "Folded USE/card result; flag ch7_baggage_hat_tested is only history",
+          "brief": "Momentary fedora on conveyor/return if supported; don't leave it in scene after returned.",
+          "priority": "cue-review",
+          "status": "planned-unstarted",
+          "selected": null,
+          "notes": "Anchor candidates, not final selector predicates; validate against full graph, compact results and actual viewer/game support before canonical binding."
+        }
+      ],
+      "selected": null
+    },
+    {
+      "id": "transportation/baggage_carousel",
+      "productionId": "G03",
+      "batch": "G",
+      "delivery": "master",
+      "master": "transportation/baggage_carousel",
+      "dimensions": [
+        314,
+        206
+      ],
+      "format": "opaque PNG",
+      "brief": "Circular collection belt with nearly identical cases; accessible enquiries route. Same type/color of demo suitcase and fedora as intake.",
+      "storyboardStatus": "not-started",
+      "status": "planned-unstarted",
+      "nodes": [
+        "ch7_baggage_carousel"
+      ],
+      "checkpoints": [
+        "07.172"
+      ],
+      "variants": [
+        {
+          "id": "claim_status",
+          "anchors": [
+            "ch7_baggage_carousel"
+          ],
+          "trigger": "ch7_baggage_demo_sent and ch7_baggage_demo_claimed; before sending no demo case identified",
+          "brief": "Same carousel, show matching demo suitcase only where relevant.",
+          "priority": "required",
+          "status": "planned-unstarted",
+          "selected": null,
+          "notes": "Anchor candidates, not final selector predicates; validate against full graph, compact results and actual viewer/game support before canonical binding."
+        }
+      ],
+      "selected": null
+    },
+    {
+      "id": "transportation/baggage_sorting",
+      "productionId": "G04",
+      "batch": "G",
+      "delivery": "master",
+      "master": "transportation/baggage_sorting",
+      "dimensions": [
+        314,
+        206
+      ],
+      "format": "opaque PNG",
+      "brief": "Industrial intersection of conveyors to carousel and protective wrapper/outbound platform; pedestrian walkway maintained; connecting receiving entry from E.",
+      "storyboardStatus": "not-started",
+      "status": "planned-unstarted",
+      "nodes": [
+        "ch7_baggage_sorting"
+      ],
+      "checkpoints": [
+        "07.173"
+      ],
+      "variants": [],
+      "selected": null
+    },
+    {
+      "id": "transportation/baggage_wrapping",
+      "productionId": "G05",
+      "batch": "G",
+      "delivery": "master",
+      "master": "transportation/baggage_wrapping",
+      "dimensions": [
+        314,
+        206
+      ],
+      "format": "opaque PNG",
+      "brief": "Huge rotating wrapping drums on outbound conveyor and visible maintenance escape platform/railing. No gore. F08 separately.",
+      "storyboardStatus": "not-started",
+      "status": "planned-unstarted",
+      "nodes": [
+        "ch7_baggage_wrap",
+        "ch7_f08"
+      ],
+      "checkpoints": [
+        "07.174"
+      ],
+      "variants": [
+        {
+          "id": "drums_active",
+          "anchors": [
+            "ch7_baggage_wrap"
+          ],
+          "trigger": "Node/line sequence: preparing then drums start",
+          "brief": "Local state of rotating wrapper and accessible maintenance platform. F08 separate aftermath.",
+          "priority": "required",
+          "status": "planned-unstarted",
+          "selected": null,
+          "notes": "Anchor candidates, not final selector predicates; validate against full graph, compact results and actual viewer/game support before canonical binding."
+        }
+      ],
+      "selected": null
+    },
+    {
+      "id": "transportation/baggage_loading",
+      "productionId": "G06",
+      "batch": "G",
+      "delivery": "master",
+      "master": "transportation/baggage_loading",
+      "dimensions": [
+        314,
+        206
+      ],
+      "format": "opaque PNG",
+      "brief": "Small flat-bed motorized baggage vehicle beside dock, arms loading suitcases, attendant/manifest and pedestrian signs. Not public-road truck.",
+      "storyboardStatus": "not-started",
+      "status": "planned-unstarted",
+      "nodes": [
+        "ch7_baggage_loading"
+      ],
+      "checkpoints": [
+        "07.175"
+      ],
+      "variants": [],
+      "selected": null
+    },
+    {
+      "id": "transportation/baggage_vehicle",
+      "productionId": "G07",
+      "batch": "G",
+      "delivery": "master",
+      "master": "transportation/baggage_vehicle",
+      "dimensions": [
+        314,
+        206
+      ],
+      "format": "opaque PNG",
+      "brief": "Low cargo-bed POV among suitcases, real service gate/public road; arrives at Exchange. No additional passenger or invented delivery truck.",
+      "storyboardStatus": "not-started",
+      "status": "planned-unstarted",
+      "nodes": [
+        "ch7_baggage_vehicle"
+      ],
+      "checkpoints": [
+        "07.176"
+      ],
+      "variants": [],
+      "selected": null
+    },
+    {
+      "id": "transportation/city_center_road",
+      "productionId": "H01",
+      "batch": "H",
+      "delivery": "master",
+      "master": "transportation/city_center_road",
+      "dimensions": [
+        314,
+        206
+      ],
+      "format": "opaque PNG",
+      "brief": "Road away from exhibition with city skyline and restricted private-auto access signage; pedestrian alternative.",
+      "storyboardStatus": "not-started",
+      "status": "planned-unstarted",
+      "nodes": [
+        "ch7_city_road"
+      ],
+      "checkpoints": [
+        "07.177"
+      ],
+      "variants": [],
+      "selected": null
+    },
+    {
+      "id": "transportation/traffic_control",
+      "productionId": "H02",
+      "batch": "H",
+      "delivery": "master",
+      "master": "transportation/traffic_control",
+      "dimensions": [
+        314,
+        206
+      ],
+      "format": "opaque PNG",
+      "brief": "Mundane automatic traffic barrier and speaker, adjacent practical pedestrian gate; keep road continuity.",
+      "storyboardStatus": "not-started",
+      "status": "planned-unstarted",
+      "nodes": [
+        "ch7_traffic_barrier"
+      ],
+      "checkpoints": [
+        "07.178"
+      ],
+      "variants": [],
+      "selected": null
+    },
+    {
+      "id": "transportation/pedestrian_footpath",
+      "productionId": "H03",
+      "batch": "H",
+      "delivery": "master",
+      "master": "transportation/pedestrian_footpath",
+      "dimensions": [
+        314,
+        206
+      ],
+      "format": "opaque PNG",
+      "brief": "Narrow pavement toward city, signs to Exchange and Route 27. No futuristic gimmick, safe choice visually credible.",
+      "storyboardStatus": "not-started",
+      "status": "planned-unstarted",
+      "nodes": [
+        "ch7_pedestrian_footpath"
+      ],
+      "checkpoints": [
+        "07.179",
+        "07.179, 07.180, 07.183, 07.184"
+      ],
+      "variants": [],
+      "selected": null
+    },
+    {
+      "id": "transportation/original_bus_stop",
+      "productionId": "H04",
+      "batch": "H",
+      "delivery": "master",
+      "master": "transportation/original_bus_stop",
+      "dimensions": [
+        314,
+        206
+      ],
+      "format": "opaque PNG",
+      "brief": "Ordinary Route 27 pole with relocation notice, no shelter; exact relationship to footpath and exhibit arrow.",
+      "storyboardStatus": "not-started",
+      "status": "planned-unstarted",
+      "nodes": [
+        "ch7_pedestrian_exit"
+      ],
+      "checkpoints": [
+        "07.179, 07.180, 07.183, 07.184",
+        "07.180"
+      ],
+      "variants": [],
+      "selected": null
+    },
+    {
+      "id": "transportation/street_furniture",
+      "productionId": "H05",
+      "batch": "H",
+      "delivery": "master",
+      "master": "transportation/street_furniture",
+      "dimensions": [
+        314,
+        206
+      ],
+      "format": "opaque PNG",
+      "brief": "Small outdoor display of bins, benches, streetlights and public conveniences. Original ordinary bus shelter under fancy canopy, Route 27 sign; does not serve buses.",
+      "storyboardStatus": "not-started",
+      "status": "planned-unstarted",
+      "nodes": [
+        "ch7_street_furniture"
+      ],
+      "checkpoints": [
+        "07.181"
+      ],
+      "variants": [],
+      "selected": null
+    },
+    {
+      "id": "transportation/public_convenience_display",
+      "productionId": "H06",
+      "batch": "H",
+      "delivery": "master",
+      "master": "transportation/public_convenience_display",
+      "dimensions": [
+        314,
+        206
+      ],
+      "format": "opaque PNG",
+      "brief": "Gleaming compact cubicle with COMING SOON; closed door vs open illuminated plumbing/mechanical cutaway; no toilet in cutaway.",
+      "storyboardStatus": "not-started",
+      "status": "planned-unstarted",
+      "nodes": [
+        "ch7_street_furniture_toilet",
+        "ch7_street_toilet_cutaway"
+      ],
+      "checkpoints": [
+        "07.182"
+      ],
+      "variants": [
+        {
+          "id": "cutaway",
+          "anchors": [
+            "ch7_street_toilet_cutaway"
+          ],
+          "trigger": "Opened-door scene, then closes in prose",
+          "brief": "Reveal illuminated exposed mechanism, NO toilet; keep cubicle identical. Cue close later if runtime supports.",
+          "priority": "required",
+          "status": "planned-unstarted",
+          "selected": null,
+          "notes": "Anchor candidates, not final selector predicates; validate against full graph, compact results and actual viewer/game support before canonical binding."
+        }
+      ],
+      "selected": null
+    },
+    {
+      "id": "transportation/temporary_bus_stop",
+      "productionId": "H07",
+      "batch": "H",
+      "delivery": "master",
+      "master": "transportation/temporary_bus_stop",
+      "dimensions": [
+        314,
+        206
+      ],
+      "format": "opaque PNG",
+      "brief": "Roadside temporary Route 27 pole only, no shelter/bench/equipment; same city road.",
+      "storyboardStatus": "not-started",
+      "status": "planned-unstarted",
+      "nodes": [
+        "ch7_temporary_bus_stop"
+      ],
+      "checkpoints": [
+        "07.179, 07.180, 07.183, 07.184",
+        "07.183"
+      ],
+      "variants": [],
+      "selected": null
+    },
+    {
+      "id": "transportation/municipal_bus",
+      "productionId": "H08",
+      "batch": "H",
+      "delivery": "master",
+      "master": "transportation/municipal_bus",
+      "dimensions": [
+        314,
+        206
+      ],
+      "format": "opaque PNG",
+      "brief": "Normal human-driven Route 27 bus at temporary stop; door/boarding view and independent conventional cabin ride view. Real buildings pass windows, no onboard automation gimmick.",
+      "storyboardStatus": "not-started",
+      "status": "planned-unstarted",
+      "nodes": [
+        "ch7_bus_boarding",
+        "ch7_bus_ticket",
+        "ch7_bus_deferred",
+        "ch7_bus_journey"
+      ],
+      "checkpoints": [
+        "07.179, 07.180, 07.183, 07.184",
+        "07.184",
+        "07.185"
+      ],
+      "variants": [
+        {
+          "id": "boarding",
+          "anchors": [
+            "ch7_bus_boarding",
+            "ch7_bus_ticket",
+            "ch7_bus_deferred"
+          ],
+          "trigger": "At-door/front boarding; base is actual Route 27 bus",
+          "brief": "Door open; ordinary human driver is only visible where necessary. Match temporary stop location.",
+          "priority": "required",
+          "status": "planned-unstarted",
+          "selected": null,
+          "notes": "Anchor candidates, not final selector predicates; validate against full graph, compact results and actual viewer/game support before canonical binding."
+        },
+        {
+          "id": "ride_interior",
+          "anchors": [
+            "ch7_bus_journey"
+          ],
+          "trigger": "Starts after actual boarding",
+          "brief": "New independent camera: seats and real city outside; no simulation; reaches Exchange. Native 314×206.",
+          "priority": "required",
+          "status": "planned-unstarted",
+          "selected": null,
+          "notes": "Anchor candidates, not final selector predicates; validate against full graph, compact results and actual viewer/game support before canonical binding."
+        }
+      ],
+      "selected": null
+    },
+    {
+      "id": "transportation/transportation_exchange",
+      "productionId": "I01",
+      "batch": "I",
+      "delivery": "master",
+      "master": "transportation/transportation_exchange",
+      "dimensions": [
+        314,
+        206
+      ],
+      "format": "opaque PNG",
+      "brief": "Imposing MUNICIPAL TRANSPORTATION EXCHANGE real municipal facade, restroom pictogram leading inside. Same exterior for taxi/bus/walk/baggage; separately authored pneumatic receiving room and interior route/deferred fare desk if necessary.",
+      "storyboardStatus": "not-started",
+      "status": "planned-unstarted",
+      "nodes": [
+        "ch7_pneumatic_exchange",
+        "ch7_exchange_arrival",
+        "ch7_exchange_depart"
+      ],
+      "checkpoints": [
+        "07.167",
+        "07.186"
+      ],
+      "variants": [
+        {
+          "id": "pneumatic_receiving",
+          "anchors": [
+            "ch7_pneumatic_exchange"
+          ],
+          "trigger": "Arriving inside receiver, not exterior",
+          "brief": "Independent receiving-room camera, tubes/terminal and exit signage; shared with F pneumatic_receiving alias.",
+          "priority": "required",
+          "status": "planned-unstarted",
+          "selected": null,
+          "notes": "Anchor candidates, not final selector predicates; validate against full graph, compact results and actual viewer/game support before canonical binding."
+        },
+        {
+          "id": "deferred_fare",
+          "anchors": [
+            "ch7_exchange_depart"
+          ],
+          "trigger": "ch7_bus_deferred_fare and not yet recorded; optional narration only for fare clerk",
+          "brief": "Interior fare desk or exit hallway; avoid rendering fare clerk if not in route; otherwise exterior/street fallback. No new fee item.",
+          "priority": "conditional",
+          "status": "planned-unstarted",
+          "selected": null,
+          "notes": "Anchor candidates, not final selector predicates; validate against full graph, compact results and actual viewer/game support before canonical binding."
+        }
+      ],
+      "selected": null
+    },
+    {
+      "id": "transportation/exchange_restroom",
+      "productionId": "I02",
+      "batch": "I",
+      "delivery": "master",
+      "master": "transportation/exchange_restroom",
+      "dimensions": [
+        314,
+        206
+      ],
+      "format": "opaque PNG",
+      "brief": "Ordinary closed convenience doors with readable TEMPORARILY CLOSED focal notice; no working toilet.",
+      "storyboardStatus": "not-started",
+      "status": "planned-unstarted",
+      "nodes": [
+        "ch7_exchange_restroom"
+      ],
+      "checkpoints": [
+        "07.186"
+      ],
+      "variants": [],
+      "selected": null
+    },
+    {
+      "id": "transportation/central_parcel_street",
+      "productionId": "I03",
+      "batch": "I",
+      "delivery": "master",
+      "master": "transportation/central_parcel_street",
+      "dimensions": [
+        314,
+        206
+      ],
+      "format": "opaque PNG",
+      "brief": "Outside Central Parcel Office distribution building, delivery vehicles passing in yard per canon, street sign toward residential district. No futuristic ride.",
+      "storyboardStatus": "not-started",
+      "status": "planned-unstarted",
+      "nodes": [
+        "ch7_parcel_exit"
+      ],
+      "checkpoints": [
+        "07.188"
+      ],
+      "variants": [],
+      "selected": null
+    },
+    {
+      "id": "transportation/residential_street",
+      "productionId": "I04",
+      "batch": "I",
+      "delivery": "master",
+      "master": "transportation/residential_street",
+      "dimensions": [
+        314,
+        206
+      ],
+      "format": "opaque PNG",
+      "brief": "Actual familiar quiet residential streets, modest houses, hedges; final convergence. Do not show protagonist entering their house, bathroom relief or Chapter 8 content.",
+      "storyboardStatus": "not-started",
+      "status": "planned-unstarted",
+      "nodes": [
+        "ch7_final_exit"
+      ],
+      "checkpoints": [
+        "07.189"
+      ],
+      "variants": [],
+      "selected": null
+    }
+  ],
+  "portraits": [
+    {
+      "id": "ch7_information_attendant:default",
+      "batch": "A",
+      "kind": "layered-portrait",
+      "dimensions": [
+        564,
+        278
+      ],
+      "backgroundScene": "transportation/information_desk",
+      "foregroundFormat": "RGBA PNG hard 0/255 alpha",
+      "backgroundFormat": "opaque PNG",
+      "brief": "Female desk attendant, crossword and institutional uniform; composed helpfulness. Desk background excludes her.",
+      "dialogueNodes": [
+        "ch7_information",
+        "ch7_info_home",
+        "ch7_info_bus"
+      ],
+      "status": "planned-unstarted",
+      "selected": null,
+      "notes": "One default pose initially; no redundant expressive poses unless needed."
+    },
+    {
+      "id": "ch7_elderly_gentleman:default",
+      "batch": "B",
+      "kind": "layered-portrait",
+      "dimensions": [
+        564,
+        278
+      ],
+      "backgroundScene": "transportation/leisurely_sidewalk",
+      "foregroundFormat": "RGBA PNG hard 0/255 alpha",
+      "backgroundFormat": "opaque PNG",
+      "brief": "Elderly leisurely-lane gentleman, hatless as dialogue implies; stable belt rail viewpoint, no generic bystanders.",
+      "dialogueNodes": [
+        "ch7_leisurely_gentleman"
+      ],
+      "status": "planned-unstarted",
+      "selected": null,
+      "notes": "One default pose initially; no redundant expressive poses unless needed."
+    },
+    {
+      "id": "ch7_car_salesman:default",
+      "batch": "C",
+      "kind": "layered-portrait",
+      "dimensions": [
+        564,
+        278
+      ],
+      "backgroundScene": "transportation/automobile",
+      "foregroundFormat": "RGBA PNG hard 0/255 alpha",
+      "backgroundFormat": "opaque PNG",
+      "brief": "Enthusiastic period salesman OUTSIDE car; bench/toilet display supports sales pitch with vehicle continuity.",
+      "dialogueNodes": [
+        "ch7_car_salesman",
+        "ch7_car_feedback"
+      ],
+      "status": "planned-unstarted",
+      "selected": null,
+      "notes": "One default pose initially; no redundant expressive poses unless needed."
+    },
+    {
+      "id": "ch7_taxi_driver:default",
+      "batch": "D",
+      "kind": "layered-portrait",
+      "dimensions": [
+        564,
+        278
+      ],
+      "backgroundScene": "transportation/taxi_driver",
+      "foregroundFormat": "RGBA PNG hard 0/255 alpha",
+      "backgroundFormat": "opaque PNG",
+      "brief": "Original Model C mechanical humanoid head, molded fixed reassuring smile, distinct joints and conventional steering wheel. Same cab and model in both conversation phases.",
+      "dialogueNodes": [
+        "ch7_taxi_driver",
+        "ch7_taxi_home",
+        "ch7_taxi_exception",
+        "ch7_taxi_city",
+        "ch7_taxi_fares",
+        "ch7_taxi_deferred",
+        "ch7_taxi_pay",
+        "ch7_taxi_ticket",
+        "ch7_taxi_save_ticket",
+        "ch7_taxi_other",
+        "ch7_taxi_local",
+        "ch7_taxi_ready",
+        "ch7_taxi_feedback_yes",
+        "ch7_taxi_feedback_eventual",
+        "ch7_taxi_feedback_home",
+        "ch7_taxi_feedback_silent"
+      ],
+      "status": "planned-unstarted",
+      "selected": null,
+      "notes": "Reuse one independently composed cab conversation background and default mechanical foreground across both dialogue contexts if renderer resolves it by portrait background scene. Preserve all existing poses; if destination-scene resolution demands a second angle, propose alternate portrait presentation binding only after verifying, not a narrative edit. Main rearward-head state remains separate."
+    },
+    {
+      "id": "ch7_monorail_attendant:default",
+      "batch": "E",
+      "kind": "layered-portrait",
+      "dimensions": [
+        564,
+        278
+      ],
+      "backgroundScene": "transportation/monorail_booth",
+      "foregroundFormat": "RGBA PNG hard 0/255 alpha",
+      "backgroundFormat": "opaque PNG",
+      "brief": "Female attendant at booth selector, reassuring posture; same place at return.",
+      "dialogueNodes": [
+        "ch7_mono_booth",
+        "ch7_mono_select",
+        "ch7_mono_board",
+        "ch7_mono_post"
+      ],
+      "status": "planned-unstarted",
+      "selected": null,
+      "notes": "One default pose initially; no redundant expressive poses unless needed."
+    },
+    {
+      "id": "ch7_pneumatic_attendant:default",
+      "batch": "F",
+      "kind": "layered-portrait",
+      "dimensions": [
+        564,
+        278
+      ],
+      "backgroundScene": "transportation/pneumatic_dispatch",
+      "foregroundFormat": "RGBA PNG hard 0/255 alpha",
+      "backgroundFormat": "opaque PNG",
+      "brief": "Dispatch attendant at scale/labels/capsule cradle; no human in passenger capsule.",
+      "dialogueNodes": [
+        "ch7_pneumatic_dispatch",
+        "ch7_pneumatic_weigh",
+        "ch7_pneumatic_handling"
+      ],
+      "status": "planned-unstarted",
+      "selected": null,
+      "notes": "One default pose initially; no redundant expressive poses unless needed."
+    },
+    {
+      "id": "ch7_baggage_attendant:default",
+      "batch": "G",
+      "kind": "layered-portrait",
+      "dimensions": [
+        564,
+        278
+      ],
+      "backgroundScene": "transportation/baggage_exhibit",
+      "foregroundFormat": "RGBA PNG hard 0/255 alpha",
+      "backgroundFormat": "opaque PNG",
+      "brief": "Public baggage attendant, sorting display behind, uniform distinct from other services.",
+      "dialogueNodes": [
+        "ch7_baggage_attendant"
+      ],
+      "status": "planned-unstarted",
+      "selected": null,
+      "notes": "One default pose initially; no redundant expressive poses unless needed."
+    },
+    {
+      "id": "ch7_bus_driver:default",
+      "batch": "H",
+      "kind": "layered-portrait",
+      "dimensions": [
+        564,
+        278
+      ],
+      "backgroundScene": "transportation/municipal_bus",
+      "foregroundFormat": "RGBA PNG hard 0/255 alpha",
+      "backgroundFormat": "opaque PNG",
+      "brief": "Ordinary human municipal bus driver, plain uniform, conventional front cab and fare box.",
+      "dialogueNodes": [
+        "ch7_bus_ticket",
+        "ch7_bus_deferred"
+      ],
+      "status": "planned-unstarted",
+      "selected": null,
+      "notes": "One default pose initially; no redundant expressive poses unless needed."
+    },
+    {
+      "id": "ch7_automatic_chauffeur:default",
+      "batch": "C",
+      "kind": "machine-voice-opaque-complete-candidate",
+      "dimensions": [
+        564,
+        278
+      ],
+      "backgroundScene": "transportation/car_interior",
+      "format": "opaque PNG",
+      "brief": "Close integrated polished READY/HAPPY panel/speaker within driverless passenger compartment. Absolutely no face, body, steering wheel or pedals. Follow House intercom opaque-complete precedent; no-image voice alternative only after verifying runtime/display behavior.",
+      "dialogueNodes": [
+        "ch7_car_chauffeur",
+        "ch7_car_chauffeur_inner"
+      ],
+      "status": "planned-unstarted",
+      "selected": null
+    }
+  ],
+  "narrativeOnlySpeakers": [
+    {
+      "speaker": "ch7_sidewalk_attendant",
+      "nodes": [
+        "ch7_exec_stop",
+        "ch7_cabinet_equal"
+      ],
+      "treatment": "Narrative-mode spoken role only, use necessary small in-scene figure or offscreen voice as prose permits. No separate portrait without owner-approved presentation need."
+    },
+    {
+      "speaker": "ch7_manual_demonstrator",
+      "nodes": [
+        "ch7_manual_walk",
+        "ch7_manual_ready",
+        "ch7_manual_reverse",
+        "ch7_manual_time"
+      ],
+      "treatment": "Narrative-mode spoken role only, use necessary small in-scene figure or offscreen voice as prose permits. No separate portrait without owner-approved presentation need."
+    },
+    {
+      "speaker": "ch7_lost_property_attendant",
+      "nodes": [
+        "ch7_lost_property",
+        "ch7_lost_hat",
+        "ch7_unclaimed"
+      ],
+      "treatment": "Narrative-mode spoken role only, use necessary small in-scene figure or offscreen voice as prose permits. No separate portrait without owner-approved presentation need."
+    },
+    {
+      "speaker": "ch7_monorail_announcement",
+      "nodes": [
+        "ch7_mono_map",
+        "ch7_mono_map_city",
+        "ch7_mono_map_residential",
+        "ch7_mono_map_exchange",
+        "ch7_mono_map_riverside",
+        "ch7_mono_depart",
+        "ch7_mono_scenery",
+        "ch7_mono_glitch",
+        "ch7_mono_controls",
+        "ch7_mono_hazard",
+        "ch7_mono_increased",
+        "ch7_mono_decreased",
+        "ch7_mono_panel",
+        "ch7_mono_assembly",
+        "ch7_mono_connections",
+        "ch7_mono_emergency",
+        "ch7_mono_door",
+        "ch7_mono_chamber",
+        "ch7_mono_arrival"
+      ],
+      "treatment": "Non-anthropomorphic speaker/intercom or announcement panel; no portrait."
+    },
+    {
+      "speaker": "ch7_pneumatic_announcement",
+      "nodes": [
+        "ch7_pneumatic_demo_arrival",
+        "ch7_f07",
+        "ch7_pneumatic_impact_survive",
+        "ch7_pneumatic_obstruction",
+        "ch7_pneumatic_sort",
+        "ch7_pneumatic_verify",
+        "ch7_pneumatic_arrival",
+        "ch7_pneumatic_collected",
+        "ch7_residential_collection",
+        "ch7_pneumatic_exchange"
+      ],
+      "treatment": "Non-anthropomorphic speaker/intercom or announcement panel; no portrait."
+    },
+    {
+      "speaker": "ch7_parcel_clerk",
+      "nodes": [
+        "ch7_central_parcel"
+      ],
+      "treatment": "Narrative-mode spoken role only, use necessary small in-scene figure or offscreen voice as prose permits. No separate portrait without owner-approved presentation need."
+    },
+    {
+      "speaker": "ch7_baggage_announcement",
+      "nodes": [
+        "ch7_baggage_intake",
+        "ch7_baggage_carousel",
+        "ch7_baggage_wrap",
+        "ch7_f08"
+      ],
+      "treatment": "Non-anthropomorphic speaker/intercom or announcement panel; no portrait."
+    },
+    {
+      "speaker": "ch7_loading_attendant",
+      "nodes": [
+        "ch7_baggage_loading"
+      ],
+      "treatment": "Narrative-mode spoken role only, use necessary small in-scene figure or offscreen voice as prose permits. No separate portrait without owner-approved presentation need."
+    },
+    {
+      "speaker": "ch7_traffic_control",
+      "nodes": [
+        "ch7_traffic_barrier"
+      ],
+      "treatment": "Non-anthropomorphic speaker/intercom or announcement panel; no portrait."
+    },
+    {
+      "speaker": "ch7_street_furniture_attendant",
+      "nodes": [
+        "ch7_street_furniture",
+        "ch7_street_furniture_toilet"
+      ],
+      "treatment": "Narrative-mode spoken role only, use necessary small in-scene figure or offscreen voice as prose permits. No separate portrait without owner-approved presentation need."
+    }
+  ],
+  "focus": [
+    {
+      "id": "transportation/car_toilet/convenience",
+      "batch": "C",
+      "dimensions": [
+        564,
+        278
+      ],
+      "format": "opaque PNG",
+      "brief": "Exposed porcelain convenience beneath bench cushion; two lamps AVAILABLE IN MOTION / SANITATION IN PROGRESS, missing MANUAL OVERRIDE handle. Native close detail and preserve car geometry.",
+      "nodes": [
+        "ch7_car_toilet"
+      ],
+      "status": "planned-unstarted",
+      "selected": null,
+      "runtime": "Chapter 6 approved focusProductionPolicy verifies game/js/stage.js ART_SPEC and storyboard docs/108: native 564×278 at 1×, NOT 565×451 (item inspection/Scene Pickup). The current Chapter 7 565×451 placeholder needs art-registry-only correction at binding after verification. Produce independent wide native focus art, not crops/resizes of main scenes or inspection masters.",
+      "registeredPlaceholderDimensions": [
+        565,
+        451
+      ]
+    },
+    {
+      "id": "transportation/taxi_map",
+      "batch": "D",
+      "dimensions": [
+        564,
+        278
+      ],
+      "format": "opaque PNG",
+      "brief": "Illuminated map: green authorized region ends abruptly, many streets beyond, service-area button; household outside region, Exchange symbol if legible. Expanded yellow momentary mode only if cue binding possible.",
+      "nodes": [
+        "ch7_taxi_map"
+      ],
+      "status": "planned-unstarted",
+      "selected": null,
+      "runtime": "Chapter 6 approved focusProductionPolicy verifies game/js/stage.js ART_SPEC and storyboard docs/108: native 564×278 at 1×, NOT 565×451 (item inspection/Scene Pickup). The current Chapter 7 565×451 placeholder needs art-registry-only correction at binding after verification. Produce independent wide native focus art, not crops/resizes of main scenes or inspection masters.",
+      "registeredPlaceholderDimensions": [
+        565,
+        451
+      ]
+    },
+    {
+      "id": "transportation/taxi_driver",
+      "batch": "D",
+      "dimensions": [
+        564,
+        278
+      ],
+      "format": "opaque PNG",
+      "brief": "Model C plate MUNICIPAL AUTOMATIC TRANSPORTATION / COURTESY DRIVER / MODEL C / PERSONALITY FACTORY INSTALLED; fixed smile, mechanical neck/hands and real steering wheel. No invented model lettering. Match both taxi views.",
+      "nodes": [
+        "ch7_taxi_inspect"
+      ],
+      "status": "planned-unstarted",
+      "selected": null,
+      "runtime": "Chapter 6 approved focusProductionPolicy verifies game/js/stage.js ART_SPEC and storyboard docs/108: native 564×278 at 1×, NOT 565×451 (item inspection/Scene Pickup). The current Chapter 7 565×451 placeholder needs art-registry-only correction at binding after verification. Produce independent wide native focus art, not crops/resizes of main scenes or inspection masters.",
+      "registeredPlaceholderDimensions": [
+        565,
+        451
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "ch7_single_journey_ticket",
+      "name": "COMPLIMENTARY SINGLE-JOURNEY TICKET",
+      "description": "A TICKET VALID FOR ONE CONTINUOUS JOURNEY. ARRIVAL AT A DESTINATION IS NOT GUARANTEED.",
+      "readText": "VALID FOR ONE CONTINUOUS JOURNEY. ARRIVAL AT A DESTINATION IS NOT GUARANTEED.",
+      "batch": "A",
+      "brief": "Paper travel ticket, distinct from dinner voucher; slot icon with punched/graphic marks, inspection exact name and one-continuous-journey disclaimer.",
+      "views": [
+        {
+          "kind": "slot",
+          "dimensions": [
+            96,
+            96
+          ],
+          "format": "RGBA PNG hard alpha",
+          "status": "planned-unstarted",
+          "selected": null
+        },
+        {
+          "kind": "inspect",
+          "dimensions": [
+            565,
+            451
+          ],
+          "format": "opaque PNG, native 1× (verified Chapter 6 dinner voucher inspect record)",
+          "status": "planned-unstarted",
+          "selected": null
+        }
+      ]
+    },
+    {
+      "id": "ch7_route27_timetable",
+      "name": "ROUTE 27 BUS TIMETABLE",
+      "description": "A PRINTED MUNICIPAL BUS TIMETABLE. THE STOP HAS BEEN TEMPORARILY RELOCATED.",
+      "readText": "WEEKDAY DEPARTURES EVERY 20 MINUTES. TEMPORARY STOP RELOCATION: SEE NOTICES AT THE ORIGINAL STOP.",
+      "batch": "A",
+      "brief": "Printed municipal timetable; slot non-letter rows/blocks, inspection readable ROUTE 27, weekday departures every 20 minutes, temporary relocation notice direction.",
+      "views": [
+        {
+          "kind": "slot",
+          "dimensions": [
+            96,
+            96
+          ],
+          "format": "RGBA PNG hard alpha",
+          "status": "planned-unstarted",
+          "selected": null
+        },
+        {
+          "kind": "inspect",
+          "dimensions": [
+            565,
+            451
+          ],
+          "format": "opaque PNG, native 1× (verified Chapter 6 dinner voucher inspect record)",
+          "status": "planned-unstarted",
+          "selected": null
+        }
+      ]
+    },
+    {
+      "id": "ch7_flathead_screwdriver",
+      "name": "FLATHEAD SCREWDRIVER",
+      "description": "A SMALL FLATHEAD SCREWDRIVER FROM THE DEPARTURES BOARD MAINTENANCE STOOL.",
+      "batch": "A",
+      "brief": "Small flat-head screwdriver from stool; simple period handle, slotted steel tip; consistent silhouette and color at both sizes.",
+      "views": [
+        {
+          "kind": "slot",
+          "dimensions": [
+            96,
+            96
+          ],
+          "format": "RGBA PNG hard alpha",
+          "status": "planned-unstarted",
+          "selected": null
+        },
+        {
+          "kind": "inspect",
+          "dimensions": [
+            565,
+            451
+          ],
+          "format": "opaque PNG, native 1× (verified Chapter 6 dinner voucher inspect record)",
+          "status": "planned-unstarted",
+          "selected": null
+        }
+      ]
+    },
+    {
+      "id": "ch7_brown_fedora",
+      "name": "BROWN FEDORA",
+      "description": "A BROWN FELT FEDORA RECOVERED FROM THE BUSINESS MOVING SIDEWALK.",
+      "batch": "B",
+      "brief": "Brown felt fedora with band, clear silhouette and brim; exactly the Business lane hat and lost-property/fedora test prop.",
+      "views": [
+        {
+          "kind": "slot",
+          "dimensions": [
+            96,
+            96
+          ],
+          "format": "RGBA PNG hard alpha",
+          "status": "planned-unstarted",
+          "selected": null
+        },
+        {
+          "kind": "inspect",
+          "dimensions": [
+            565,
+            451
+          ],
+          "format": "opaque PNG, native 1× (verified Chapter 6 dinner voucher inspect record)",
+          "status": "planned-unstarted",
+          "selected": null
+        }
+      ]
+    },
+    {
+      "id": "ch7_pocket_periscope",
+      "name": "POCKET PERISCOPE",
+      "description": "A COMPACT TWO-MIRROR PERISCOPE FROM THE LOST-PROPERTY TABLE. USEFUL FOR LOOKING WHERE YOUR HEAD WILL NOT FIT.",
+      "batch": "B",
+      "brief": "Compact two-mirror pocket periscope from the lost-property table, period metal/body, optical ends distinct; same prop in all inspections.",
+      "views": [
+        {
+          "kind": "slot",
+          "dimensions": [
+            96,
+            96
+          ],
+          "format": "RGBA PNG hard alpha",
+          "status": "planned-unstarted",
+          "selected": null
+        },
+        {
+          "kind": "inspect",
+          "dimensions": [
+            565,
+            451
+          ],
+          "format": "opaque PNG, native 1× (verified Chapter 6 dinner voucher inspect record)",
+          "status": "planned-unstarted",
+          "selected": null
+        }
+      ]
+    }
+  ],
+  "deaths": [
+    {
+      "id": "transportation/ch7_executive_speed",
+      "node": "ch7_f01",
+      "batch": "J",
+      "incidentBatch": "B",
+      "title": "EXECUTIVE SPEED",
+      "brief": "Shoes delivered separately at automobile exhibit; no visible body/face, no gore.",
+      "dimensions": [
+        314,
+        206
+      ],
+      "preview": [
+        628,
+        412
+      ],
+      "format": "opaque PNG; no face, gore or baked popup UI",
+      "status": "planned-unstarted",
+      "selected": null
+    },
+    {
+      "id": "transportation/ch7_return_service",
+      "node": "ch7_f02",
+      "batch": "J",
+      "incidentBatch": "B",
+      "title": "RETURN SERVICE",
+      "brief": "Underside of Executive belt mechanism; caught clothing only, no body/face.",
+      "dimensions": [
+        314,
+        206
+      ],
+      "preview": [
+        628,
+        412
+      ],
+      "format": "opaque PNG; no face, gore or baked popup UI",
+      "status": "planned-unstarted",
+      "selected": null
+    },
+    {
+      "id": "transportation/ch7_display_model_only",
+      "node": "ch7_f03",
+      "batch": "J",
+      "incidentBatch": "B",
+      "title": "DISPLAY MODEL ONLY",
+      "brief": "Solid concrete tire display undamaged, overturned sign; clearly not hollow tire. No visible body/face.",
+      "dimensions": [
+        314,
+        206
+      ],
+      "preview": [
+        628,
+        412
+      ],
+      "format": "opaque PNG; no face, gore or baked popup UI",
+      "status": "planned-unstarted",
+      "selected": null
+    },
+    {
+      "id": "transportation/ch7_personal_convenience",
+      "node": "ch7_car_f04",
+      "batch": "J",
+      "incidentBatch": "C",
+      "title": "PERSONAL CONVENIENCE",
+      "brief": "Car toilet compartment foam, discarded shoe, red sanitation light; no gore or face.",
+      "dimensions": [
+        314,
+        206
+      ],
+      "preview": [
+        628,
+        412
+      ],
+      "format": "opaque PNG; no face, gore or baked popup UI",
+      "status": "planned-unstarted",
+      "selected": null
+    },
+    {
+      "id": "transportation/ch7_flushed_with_success",
+      "node": "ch7_car_f05",
+      "batch": "J",
+      "incidentBatch": "C",
+      "title": "FLUSHED WITH SUCCESS",
+      "brief": "Empty damaged compartment with porcelain and clothing fragments; distinct from foam sanitation, no face.",
+      "dimensions": [
+        314,
+        206
+      ],
+      "preview": [
+        628,
+        412
+      ],
+      "format": "opaque PNG; no face, gore or baked popup UI",
+      "status": "planned-unstarted",
+      "selected": null
+    },
+    {
+      "id": "transportation/ch7_simulated_accident",
+      "node": "ch7_f06",
+      "batch": "J",
+      "incidentBatch": "E",
+      "title": "SIMULATED ACCIDENT",
+      "brief": "Tilted empty simulator cabin, CRT distortion, dislodged possessions; no actual railway derailment, no face.",
+      "dimensions": [
+        314,
+        206
+      ],
+      "preview": [
+        628,
+        412
+      ],
+      "format": "opaque PNG; no face, gore or baked popup UI",
+      "status": "planned-unstarted",
+      "selected": null
+    },
+    {
+      "id": "transportation/damaged_in_transit",
+      "node": "ch7_f07",
+      "batch": "J",
+      "incidentBatch": "F",
+      "title": "DAMAGED IN TRANSIT",
+      "brief": "Dented capsule at receiving station, red DAMAGED GOODS indicator if readable; no face.",
+      "dimensions": [
+        314,
+        206
+      ],
+      "preview": [
+        628,
+        412
+      ],
+      "format": "opaque PNG; no face, gore or baked popup UI",
+      "status": "planned-unstarted",
+      "selected": null
+    },
+    {
+      "id": "transportation/sealed_for_your_protection",
+      "node": "ch7_f08",
+      "batch": "J",
+      "incidentBatch": "G",
+      "title": "SEALED FOR YOUR PROTECTION",
+      "brief": "Irregular wrapped package leaving wrapper, no visible injury or face.",
+      "dimensions": [
+        314,
+        206
+      ],
+      "preview": [
+        628,
+        412
+      ],
+      "format": "opaque PNG; no face, gore or baked popup UI",
+      "status": "planned-unstarted",
+      "selected": null
+    }
+  ],
+  "calibration": {
+    "batch": "A",
+    "status": "proposed-awaiting-owner-review",
+    "files": [
+      "A01 exterior base — 314×206",
+      "A02 concourse base — 314×206",
+      "A04 departures board DEMO base — 314×206",
+      "A04 departures board ACTUAL variant — 314×206",
+      "A05 maintenance panel tool present — 314×206",
+      "A05 maintenance panel tool absent — 314×206",
+      "Information desk background — 564×278 opaque",
+      "Information attendant foreground — 564×278 hard-alpha RGBA",
+      "Single-journey ticket slot — 96×96 hard-alpha RGBA",
+      "Single-journey ticket inspection — 565×451"
+    ],
+    "reviewComposites": [
+      "4× exact nearest-neighbor for six main scene files",
+      "Portrait background, foreground and composited native 1×",
+      "Ticket slot native plus nearest-neighbor enlarged, inspect native"
+    ],
+    "deferredWithinA": [
+      "Selector ACTUAL position combinations and board/counter fine-state review",
+      "Remaining timetable and screwdriver item pairs"
+    ],
+    "gates": [
+      "Owner approval for architectural language, palette/density, crisp lettering, same-camera state preservation, portrait continuity and inventory legibility",
+      "No generated/approved statuses until actual receipts and visual acceptance"
+    ]
+  },
+  "integrationRules": [
+    "Keep every existing scene reference; reuse means same selected bytes or compatible state mapping, never remove narrative node IDs.",
+    "Variant work packages are not finalized PNG count; local edits and independent camera inserts must be reconciled after calibrated art and runtime selector supports.",
+    "Folded response-only beats are audited by CH7_CONSOLIDATION_MAP; if a momentary action needs a visible transition, review exact outcome cue support before committing. Never persist a temporary visual based only on a knowledge flag.",
+    "Before canonical art binding, verify at/if selections against graph and actual viewer/runtime, priority/exclusivity, expected dimensions, alpha, native/NN preview hash, deterministic filename and actual git blob. No story rewrite or gameplay activation.",
+    "No previous asset regeneration. Keep previous chapter selected bytes, manifest, runtime and narrative unchanged.",
+    "Review at exact native resolution; no face in fatal artworks; 2× nearest neighbor. No tiny pseudo-text or dates; COMING SOON.",
+    "Exact remaining context capacity unavailable; commit/record at batch boundaries, stop before large generation batches if context is uncertain; hand off exact branch/commit, next IDs, owner notes and open gates.",
+    "Use established art register palette guidance: roughly 40–64 environment colors where suitable, no arbitrary global combined NPC cap. Preserve independently authored portrait ramps; art direction is not palette quantization by itself.",
+    "Any approved source art corrections use native pixel edits with explicit changed-pixel masks; prove unchanged pixels outside mask and exact nearest-neighbor review scale. Full regeneration only for camera/perspective/style failure."
+  ],
+  "validation": {
+    "registeredSceneRefs": 63,
+    "missingSceneRefs": [],
+    "unmappedStoryNodes": [],
+    "unmappedDialogueNodes": [],
+    "invalidVariantAnchors": [],
+    "missingFocusRefs": [],
+    "missingDeathRefs": [],
+    "missingItemRefs": []
+  }
+}
