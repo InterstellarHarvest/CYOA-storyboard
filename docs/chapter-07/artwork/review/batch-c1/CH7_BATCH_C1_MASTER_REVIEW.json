@@ -1,0 +1,272 @@
+{
+  "schema": "ch7-batch-c1-master-review-v1",
+  "date": "2026-12-17",
+  "baseReviewCommit": "6048a80b1e90ae5582ebdb5343df2d444e7c37de",
+  "branch": "art/ch07-going-nowhere-review-20261216",
+  "notForGameplay": true,
+  "ownerApproval": "pending",
+  "scope": "C1 only: exterior closed/open door state and stationary cabin master. Remaining C variants, toilet/hazard/suspension, portraits and Focus remain pending. No prior artwork changed.",
+  "sourceAuthority": [
+    "Approved B1 coral-red exterior, cream roof, chrome, powder-blue/ochre flanking display cars",
+    "B09 approved auto approach and B10 approved lost property",
+    "Ch7 frozen narrative and artwork register"
+  ],
+  "candidates": {
+    "C01": {
+      "revision": "C01_automobile_v01_314x206",
+      "status": "candidate-pending-owner-review",
+      "nativeSize": [
+        314,
+        206
+      ],
+      "format": "RGB PNG",
+      "repositoryPNG": "docs/chapter-07/artwork/review/batch-c1/C01_automobile_v01_314x206.png",
+      "repositoryGitBlob": "1f6080833c22b4ca200272d172c579cbea9a9fb3",
+      "nativeSHA256": "167e158abd4b645dbe61829e5f5651294d493d6d9377843dc66cfbc07e47341d",
+      "scope": "Review-only candidate, notForGameplay; no canonical binding, game activation, main merge or deployment.",
+      "preview": "docs/chapter-07/artwork/review/batch-c1/C01_automobile_v01_4x.png",
+      "previewGitBlob": "52ee47b1d56116004e0f459d2a1efdcb0ac48e0e",
+      "previewSHA256": "733f1006bbc79c7a9f0a8fcf71cf7f58cbb1c744e1f8265fd74aa0fdde5abad4",
+      "displayScale": 4
+    },
+    "C01_door_open": {
+      "revision": "C01b_automobile_door_open_v01_314x206",
+      "status": "candidate-pending-owner-review",
+      "nativeSize": [
+        314,
+        206
+      ],
+      "format": "RGB PNG",
+      "repositoryPNG": "docs/chapter-07/artwork/review/batch-c1/C01b_automobile_door_open_v01_314x206.png",
+      "repositoryGitBlob": "46833d01c8ad48ceede7fdbfe4080c46df5ee89b",
+      "nativeSHA256": "f37ca40a6f5fe1ee529b8a44128cd2c45367116c924f7d5e33963e2aeb2edcf3",
+      "scope": "Review-only candidate, notForGameplay; no canonical binding, game activation, main merge or deployment.",
+      "preview": "docs/chapter-07/artwork/review/batch-c1/C01b_automobile_door_open_v01_4x.png",
+      "previewGitBlob": "e769af4457f159e11e708c2d65e318a843ba6dc5",
+      "previewSHA256": "6188ffda46833560a5f96e997eba3d32dc1ed976898ab7c1e5f47a68ca3b1f04",
+      "displayScale": 4
+    },
+    "C02": {
+      "revision": "C02_car_interior_v03_314x206",
+      "status": "candidate-pending-owner-review",
+      "nativeSize": [
+        314,
+        206
+      ],
+      "format": "RGB PNG",
+      "repositoryPNG": "docs/chapter-07/artwork/review/batch-c1/C02_car_interior_v03_314x206.png",
+      "repositoryGitBlob": "355232ef1ad8058eed5f76b2098f394600aaea53",
+      "nativeSHA256": "30a328d40c24b1e3bf0b1ce7fa907c97f9c19eaac1bdcab80981fa5926225c32",
+      "scope": "Review-only candidate, notForGameplay; no canonical binding, game activation, main merge or deployment.",
+      "preview": "docs/chapter-07/artwork/review/batch-c1/C02_car_interior_v03_4x.png",
+      "previewGitBlob": "c1b48330b4cb843981e3c97c205cb2363cb9396c",
+      "previewSHA256": "d21a7ff2c242f64af66d60befda98bd65faea930b76be3e5be6cf2147f9b4efb",
+      "displayScale": 4
+    }
+  },
+  "masterContinuity": {
+    "exterior": "Same display camera, stage, large tail fins and sole salesman on right outside automobile. Open door only localized native replacement; source confirms two benches and table. No steering wheel/pedals/driver/robot.",
+    "interior": "Door-side view inward: left/right opposed cream vinyl benches with teal bases, central cream table, ashtray/cup holders/flower/three buttons, READY/HAPPY fixed wall panel and speaker; pale sage curtain retracted at right-side toilet bench on curved chrome rail. No toilet visible before cushion raised. Stationary concourse in central window. Future motion views must preserve geometry and avoid an apparent open door while underway.",
+    "lockedOwnerColorRuling": "Artwork follows later owner-approved coral-red body and cream roof; older ch7_automobile opening text says cream-colored automobile. Flag for narrative reconciliation if owner authorizes later; no narrative text changed."
+  },
+  "localNativeEdits": [
+    {
+      "purpose": "C01 door state; opening, reveal, door shadow only",
+      "changedPixels": 3840,
+      "base": "docs/chapter-07/artwork/review/batch-c1/C01_automobile_v01_314x206.png",
+      "mask": "docs/chapter-07/artwork/review/batch-c1/qa/C01b_door_delta_mask_v01_314x206.png",
+      "unchangedOutsideMask": true
+    },
+    {
+      "purpose": "C02 replacement of incorrect duplicate demonstration car through central panoramic window",
+      "changedPixels": 6787,
+      "base": "docs/chapter-07/artwork/review/batch-c1/qa/C02_car_interior_v01_314x206.png",
+      "output": "docs/chapter-07/artwork/review/batch-c1/qa/C02_car_interior_v02_314x206.png",
+      "mask": "docs/chapter-07/artwork/review/batch-c1/qa/C02_window_delta_mask_v02_314x206.png",
+      "unchangedOutsideMask": true
+    },
+    {
+      "purpose": "C02 native legible READY/HAPPY plus distant EXIT arrow instead of illegible pseudo-text",
+      "changedPixels": 353,
+      "base": "docs/chapter-07/artwork/review/batch-c1/qa/C02_car_interior_v02_314x206.png",
+      "mask": "docs/chapter-07/artwork/review/batch-c1/qa/C02_label_delta_mask_v03_314x206.png",
+      "unchangedOutsideMask": true
+    }
+  ],
+  "technicalQA": {
+    "nativeAllRGB314x206": true,
+    "allExactNearestNeighbor4x": true,
+    "allDeltaMasksVerified": true,
+    "files": [
+      {
+        "name": "C01_automobile_v01_314x206.png",
+        "size": [
+          314,
+          206
+        ],
+        "mode": "RGB",
+        "sha256": "167e158abd4b645dbe61829e5f5651294d493d6d9377843dc66cfbc07e47341d",
+        "blob": "1f6080833c22b4ca200272d172c579cbea9a9fb3",
+        "byteLength": 127429,
+        "path": "docs/chapter-07/artwork/review/batch-c1/C01_automobile_v01_314x206.png"
+      },
+      {
+        "name": "C01_automobile_v01_4x.png",
+        "size": [
+          1256,
+          824
+        ],
+        "mode": "RGB",
+        "sha256": "733f1006bbc79c7a9f0a8fcf71cf7f58cbb1c744e1f8265fd74aa0fdde5abad4",
+        "blob": "52ee47b1d56116004e0f459d2a1efdcb0ac48e0e",
+        "byteLength": 196802,
+        "path": "docs/chapter-07/artwork/review/batch-c1/C01_automobile_v01_4x.png"
+      },
+      {
+        "name": "C01b_automobile_door_open_v01_314x206.png",
+        "size": [
+          314,
+          206
+        ],
+        "mode": "RGB",
+        "sha256": "f37ca40a6f5fe1ee529b8a44128cd2c45367116c924f7d5e33963e2aeb2edcf3",
+        "blob": "46833d01c8ad48ceede7fdbfe4080c46df5ee89b",
+        "byteLength": 128829,
+        "path": "docs/chapter-07/artwork/review/batch-c1/C01b_automobile_door_open_v01_314x206.png"
+      },
+      {
+        "name": "C01b_automobile_door_open_v01_4x.png",
+        "size": [
+          1256,
+          824
+        ],
+        "mode": "RGB",
+        "sha256": "6188ffda46833560a5f96e997eba3d32dc1ed976898ab7c1e5f47a68ca3b1f04",
+        "blob": "e769af4457f159e11e708c2d65e318a843ba6dc5",
+        "byteLength": 198649,
+        "path": "docs/chapter-07/artwork/review/batch-c1/C01b_automobile_door_open_v01_4x.png"
+      },
+      {
+        "name": "C02_car_interior_v03_314x206.png",
+        "size": [
+          314,
+          206
+        ],
+        "mode": "RGB",
+        "sha256": "30a328d40c24b1e3bf0b1ce7fa907c97f9c19eaac1bdcab80981fa5926225c32",
+        "blob": "355232ef1ad8058eed5f76b2098f394600aaea53",
+        "byteLength": 132965,
+        "path": "docs/chapter-07/artwork/review/batch-c1/C02_car_interior_v03_314x206.png"
+      },
+      {
+        "name": "C02_car_interior_v03_4x.png",
+        "size": [
+          1256,
+          824
+        ],
+        "mode": "RGB",
+        "sha256": "d21a7ff2c242f64af66d60befda98bd65faea930b76be3e5be6cf2147f9b4efb",
+        "blob": "c1b48330b4cb843981e3c97c205cb2363cb9396c",
+        "byteLength": 201638,
+        "path": "docs/chapter-07/artwork/review/batch-c1/C02_car_interior_v03_4x.png"
+      },
+      {
+        "name": "C01b_door_delta_mask_v01_314x206.png",
+        "size": [
+          314,
+          206
+        ],
+        "mode": "L",
+        "sha256": "33b89f00ad3e511a8946c47d8f3cbe3370b0ed4ec400eff958f56c027609b674",
+        "blob": "cca02ac1c024c44cf5dddcb80b8797fc4ecf46fe",
+        "byteLength": 373,
+        "path": "docs/chapter-07/artwork/review/batch-c1/qa/C01b_door_delta_mask_v01_314x206.png"
+      },
+      {
+        "name": "C02_car_interior_v01_314x206.png",
+        "size": [
+          314,
+          206
+        ],
+        "mode": "RGB",
+        "sha256": "c4bf2587d0fedf147feba1b1dded4b0b9076b07ecf77c8aaa7fd51837bb13a19",
+        "blob": "54060c35cff4ecd9584e2ccbd423de0b0895d2cf",
+        "byteLength": 132193,
+        "path": "docs/chapter-07/artwork/review/batch-c1/qa/C02_car_interior_v01_314x206.png"
+      },
+      {
+        "name": "C02_car_interior_v02_314x206.png",
+        "size": [
+          314,
+          206
+        ],
+        "mode": "RGB",
+        "sha256": "fb17933707ed5b40a27afae41fdfa0adeab1b73ec852bd9d3de25895a8ed7e23",
+        "blob": "a4827e961eb9a4bdcd8539b229d0a2f9b91dd796",
+        "byteLength": 133499,
+        "path": "docs/chapter-07/artwork/review/batch-c1/qa/C02_car_interior_v02_314x206.png"
+      },
+      {
+        "name": "C02_window_delta_mask_v02_314x206.png",
+        "size": [
+          314,
+          206
+        ],
+        "mode": "L",
+        "sha256": "61ef63685e26ca5aa2a800c8d74ae661e084b4bf9fa68892fd1cc8051f7c1700",
+        "blob": "8f026921b8a6f798f3d68b2ebcf66b477458c96d",
+        "byteLength": 394,
+        "path": "docs/chapter-07/artwork/review/batch-c1/qa/C02_window_delta_mask_v02_314x206.png"
+      },
+      {
+        "name": "C02_label_delta_mask_v03_314x206.png",
+        "size": [
+          314,
+          206
+        ],
+        "mode": "L",
+        "sha256": "350474bce8308ee408e21c8e3580dba6c2756091ffc05b7f1ad2566e14118513",
+        "blob": "d81fc861d56e09c062b37138484aa5ce9e8dada8",
+        "byteLength": 193,
+        "path": "docs/chapter-07/artwork/review/batch-c1/qa/C02_label_delta_mask_v03_314x206.png"
+      }
+    ]
+  },
+  "generationPrompts": [
+    {
+      "key": "C01",
+      "refs": [
+        "B09_auto_approach_v02_314x206.png",
+        "B10_lost_property_v02_314x206.png",
+        "B04_business_sidewalk_v03_314x206.png"
+      ],
+      "prompt": "Create a new original Out of Order game MAIN SCENE, 314x206 logical pixel art aspect ~3:2. Use the first TWO approved scene reference images as exact design and architecture authority: same Automobile of Tomorrow exhibition, same 1959–1960 coral-red body sedan with long tail fins at rear right, cream roof, chrome bumpers and trim, whitewalls, broad panoramic windshield, front left, same circular cream stepped turntable with teal stripe, dark green fan-like art deco showcase and cream arch inside sunlit glazed pavilion. Camera moves closer from B09, centered in front of turntable, three-quarter front-left view showing whole car at environmental scale and sufficient stage context. CAR DESIGN locked to reference, not a different model; exhibit body coral red, not cream body. Cream roof, blue and ochre flanking cars only partially visible if framing permits. Windows reveal no driver position; two opposed upholstered passenger benches visible inside, small table, no dashboard wheel, steering column, pedals, people or humanoid robot inside. Passenger door is CLOSED. The sole salesman stands outside on right side of turntable, natural adult proportions, restrained mid-century tan gray suit, uncomplicated small silhouette (similar main-scene NPCs, NOT a dominant portrait). One broad simple prominent exhibition title on backdrop 'AUTOMOBILE OF TOMORROW' if readable at native scale; if no room leave backdrop clean, no pseudo-text. Clear focal hierarchy and stable geometry for later opened-door state. Match native 314x206 craft in source references: clean crisp edge clusters, no outlines, no dithering, no gradients, no heavy pixel exaggeration, quiet cream, teal, coral, distinct material color ramps. No overlay UI, not a concept painting. Render at 3:2 suitable for exact nearest-neighbor native sampling."
+    },
+    {
+      "key": "C02",
+      "refs": [
+        "B09_auto_approach_v02_314x206.png",
+        "B03_leisurely_sidewalk_v03_314x206.png",
+        "A03_cafeteria_v02.png"
+      ],
+      "prompt": "New Out of Order original main game scene, 314x206 logical 3:2 pixel art. Interior of the exact 1960 Automobile of Tomorrow shown in first reference: coral-red exterior, cream roof, expansive panoramic windows and chrome. A passenger side entry viewpoint, camera looking across cabin through OPEN SIDE DOOR (door out of frame), wide enough to understand the living-room arrangement: two opposed upholstered benches, one on LEFT facing RIGHT, one on RIGHT facing LEFT across compact folding table. Bench on RIGHT is the concealed toilet-equipped bench; normal uninterrupted upholstered seat cushion (toilet NOT visible yet), curved ceiling rail around RIGHT bench with pale sage-green privacy curtain fully retracted neatly to far right. Left bench unobstructed. Table is compact ivory/cream, contains two circular cup-holder recesses, ashtray and small artificial flower in fixed vase, three distinct simple illuminated physical control buttons (no tiny writing). To far wall, integrated chrome and ivory polished rectangular automatic chauffeur panel with small speaker grille, two distinct green indicators, clearly legible short READY / HAPPY if possible; absolutely no driver position, no steering wheel, no visible dash steering apparatus, no pedals, no human/humanoid/robot, no faces. Panoramic windows show exact approved glass pavilion, teal showcase, turntable area, stationary car (not traveling), no scenery TV or horizon highway. Body interior wraps around with cream headliner, muted teal and cream vinyl benches, chrome edges, darker floor with believable passenger footwell, clear perspective. Make the bench base, table, window openings and curtain locations distinct and physically plausible, designed for later localized state overlays and underseat mechanism / suspension. This is real 314x206 scale main artwork, not inspection or portrait. Style strictly match approved second and third references: clean coherent pixel clusters, restrained color ramps, no busy dither/photorealism, no giant pixel simulation, no blur, no decorative outline. No text except two panel words if legible; no UI, no framing. Use upright 3:2 horizontal composition."
+    },
+    {
+      "key": "C02_v02",
+      "refs": [
+        "generated_images/exec-495fa1eb-2555-4ac9-a696-b384ab8a5395.png",
+        "refs/B03_leisurely_sidewalk_v03_314x206.png"
+      ],
+      "prompt": "Precisely edit only the exterior view through the CENTER panoramic window in the FIRST image. The viewer is already inside the coral-red demonstration automobile, so a duplicate red car and identical turntable outside is impossible. Replace ONLY the central rear window view (inside existing chrome frame) with a stationary view of the same cream-and-teal glass exhibition pavilion looking toward its moving walkways and tiled concourse, similar to the second reference, distant plant pots, clear sight down hall, no red car, no turntable at all in this central window. No new people. Keep the side window glimpses and entire cabin EXACTLY pixel aligned, same front and rear benches, folded table, curtain rail, retracted green curtain, cream ceiling, READY/HAPPY integrated speaker panel, chrome trim, camera, colors and lighting. The exact source composition must be retained. Actual pixel art original game assets, no text changes or layout alterations. Match the original aspect ratio."
+    },
+    {
+      "key": "C01_door",
+      "refs": [
+        "generated_images/exec-b5350f43-feb3-4719-8c36-5f97d0d20a2c.png",
+        "generated_images/exec-495fa1eb-2555-4ac9-a696-b384ab8a5395.png"
+      ],
+      "prompt": "Create a strictly aligned localized action-state edit of the FIRST image, same exact original Out of Order car design and showcase. ONLY change the nearer large passenger side door so it swings open outward on its hinge, revealing clean cream and teal upholstery and table inside the driverless cabin as seen in second reference. Keep the original precise composition, camera, exact tire positions, whole car silhouette except changed door, tail fins, cream roof, front chrome grille, coral-red paint, all background details, glass arches, banner lettering, salesman in exact position, plants and lighting. Genuine hinged open passenger door, do not cut away the body or remove windows. No human or machine driver, no steering wheel, no pedals. Ground/turntable only minor localized door shadow if needed. Do not change any other image area. Crisp classic pixel art matching first source, preserve aspect ratio and exact scene composition."
+    }
+  ],
+  "next": "Owner reviews these anchor masters before producing C02 privacy, roadway and coffee state variants; C03/C04 convenience and sanitation states and Focus; C05 suspension; salesman and automatic chauffeur dialogue. Fatalities remain Batch J."
+}
