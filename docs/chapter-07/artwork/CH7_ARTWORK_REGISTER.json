@@ -97,7 +97,7 @@
     {
       "batch": "C",
       "title": "Demonstration automobile",
-      "status": "C3-C4-toilet-states-candidate-pending-owner-review",
+      "status": "C3-C4-held-style-calibration-pending-owner-review",
       "c1ReviewReceipt": "docs/chapter-07/artwork/review/batch-c1/CH7_BATCH_C1_MASTER_REVIEW.json",
       "c1ReviewIndex": "docs/chapter-07/artwork/review/batch-c1/README.md",
       "c1ApprovalReceipt": "docs/chapter-07/artwork/review/batch-c1/CH7_BATCH_C1_MASTER_APPROVAL.json",
@@ -108,7 +108,9 @@
       "c3ReviewReceipt": "docs/chapter-07/artwork/review/batch-c3/CH7_BATCH_C3_C4_TOILET_STATE_REVIEW.json",
       "c3ReviewIndex": "docs/chapter-07/artwork/review/batch-c3/README.md",
       "c4ReviewIndex": "docs/chapter-07/artwork/review/batch-c4/README.md",
-      "c4Checkpoint": "docs/chapter-07/artwork/review/batch-c4/CONTINUATION_CHECKPOINT.md"
+      "c4Checkpoint": "docs/chapter-07/artwork/review/batch-c4/CONTINUATION_CHECKPOINT.md",
+      "styleCalibrationIndex": "docs/chapter-07/artwork/review/style-calibration-20261217/README.md",
+      "styleCalibrationReceipt": "docs/chapter-07/artwork/review/style-calibration-20261217/STYLE_CALIBRATION_RECEIPT.json"
     },
     {
       "batch": "D",
@@ -4763,7 +4765,8 @@
     "Approved continuity (Nate, 2026-12-16): Batch B1 v03 establishes the demonstration automobile's coral-red body, cream roof, chrome trim, and flanking powder-blue and golden-ochre display cars. Carry the same demonstration vehicle into B09 and C; locked no-driver/no-steering-wheel/no-pedals rule remains.",
     "B2 economy and equalized are distinct node/flag-sensitive states within one variant work package. The three B10 prop state delta masks are pairwise disjoint; confirm runtime state combinations during binding QA. No new flags.",
     "Owner B2 review feedback: native lettering on all prominent signs must be clear; main-scene NPCs use natural adult proportions and restrained facial/garment clusters comparable to approved Chapter 4 ballroom and Chapter 6 cafeteria. Main-scene props must not be portrait/inspection level: use environmental scale and simplify small clusters. Apply common fixes to all variant frames from the same base. Avoid blanket palette reduction.",
-    "Owner B2 v03 feedback: cabinet lettering must be legible at game scale, not merely technically crisp. Enlarge physical label plates and use full uncondensed glyphs, consistent across action states; if an in-scene NPC appears coarse or fragmented, replace with a natural-proportioned figure with coherent shade clusters at appropriate environmental scale, not global quantization."
+    "Owner B2 v03 feedback: cabinet lettering must be legible at game scale, not merely technically crisp. Enlarge physical label plates and use full uncondensed glyphs, consistent across action states; if an in-scene NPC appears coarse or fragmented, replace with a natural-proportioned figure with coherent shade clusters at appropriate environmental scale, not global quantization.",
+    "Owner feedback 2026-12-17: Chapter 7 work is starting to look blurry from excessive detail and wide palettes. Hold C03/C04 v01 and C05 until balanced style calibration is accepted. Native unique RGB audit against approved Chapters 2,5,6 and Ch7 A/B/C is documented in docs/chapter-07/artwork/review/style-calibration-20261217/STYLE_CALIBRATION_RECEIPT.json. Prefer coherent connected clusters, discreet material ramps, direct native nearest-neighbor sampling; no interpolated redraws, noisy dithering or blanket forced 64-color quantization. Audit extreme palette counts, compare at native size. Do not replace approved B1/B2/C1/C2 or mix a redrawn master with earlier state variants without coordinated re-review."
   ],
   "validation": {
     "registeredSceneRefs": 63,
