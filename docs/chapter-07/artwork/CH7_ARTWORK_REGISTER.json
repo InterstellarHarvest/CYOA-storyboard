@@ -82,9 +82,10 @@
     {
       "batch": "B",
       "title": "Moving sidewalks, conventional walking and lost property",
-      "status": "B1-approved-B2-pending",
+      "status": "B1-approved-B2-environments-review-B2-portraits-items-pending",
       "reviewReceipt": "docs/chapter-07/artwork/review/batch-b1/car-color-v03/CH7_BATCH_B1_CAR_COLOR_REVISION_v03.json",
-      "approvalReceipt": "docs/chapter-07/artwork/review/batch-b1/car-color-v03/CH7_BATCH_B1_APPROVAL.json"
+      "approvalReceipt": "docs/chapter-07/artwork/review/batch-b1/car-color-v03/CH7_BATCH_B1_APPROVAL.json",
+      "environmentReviewReceipt": "docs/chapter-07/artwork/review/batch-b2/environments-v01/CH7_BATCH_B2_ENVIRONMENT_REVIEW_v01.json"
     },
     {
       "batch": "C",
@@ -834,9 +835,22 @@
           "trigger": "Node-specific; post-press stop",
           "brief": "Belt and markers stationary, maintenance attendant if foreground narrative warrants.",
           "priority": "required",
-          "status": "planned-unstarted",
+          "status": "candidate-pending-owner-review",
           "selected": null,
-          "notes": "Anchor candidates, not final selector predicates; validate against full graph, compact results and actual viewer/game support before canonical binding."
+          "notes": "Anchor candidates, not final selector predicates; validate against full graph, compact results and actual viewer/game support before canonical binding.",
+          "candidate": {
+            "status": "candidate-pending-owner-review",
+            "repositoryPNG": "docs/chapter-07/artwork/review/batch-b2/environments-v01/B06_stopped_v01_314x206.png",
+            "repositoryGitBlob": "91824351281ea67a8f671d6569bb87f8ea86532d",
+            "nativeSize": [
+              314,
+              206
+            ],
+            "nativeSHA256": "da27080247ef0ca3e6b08b67c433cb4bff6c54414ecd5858208ca2ddac986972",
+            "preview": "docs/chapter-07/artwork/review/batch-b2/environments-v01/B06_stopped_v01_4x.png",
+            "previewGitBlob": "f7fc4a8c506bd20ec7d60f56038e57e0ea4df3aa",
+            "revision": "v01 B2 environment review"
+          }
         }
       ],
       "selected": {
@@ -881,7 +895,7 @@
       "format": "opaque PNG",
       "brief": "Accessible control cabinet; mechanical velocity controls and latch. Locked/accessible/equalized/economy visual states without extra machinery or duplicated views.",
       "storyboardStatus": "not-started",
-      "status": "planned-unstarted",
+      "status": "candidate-pending-owner-review",
       "nodes": [
         "ch7_sidewalk_cabinet",
         "ch7_cabinet_equal",
@@ -903,9 +917,22 @@
           "trigger": "ch7_cabinet_locked or node-specific selector",
           "brief": "Cabinet latch closed; no access to switches.",
           "priority": "required",
-          "status": "planned-unstarted",
+          "status": "candidate-pending-owner-review",
           "selected": null,
-          "notes": "Anchor candidates, not final selector predicates; validate against full graph, compact results and actual viewer/game support before canonical binding."
+          "notes": "Anchor candidates, not final selector predicates; validate against full graph, compact results and actual viewer/game support before canonical binding.",
+          "candidate": {
+            "status": "candidate-pending-owner-review",
+            "repositoryPNG": "docs/chapter-07/artwork/review/batch-b2/environments-v01/B07_locked_v01_314x206.png",
+            "repositoryGitBlob": "72ec31bdc77061ca35d23649eb8ec9a664ada5e2",
+            "nativeSize": [
+              314,
+              206
+            ],
+            "nativeSHA256": "990f90c5c813dfbe6f75c44fcfab198e31415107101f79e7fca28c539fac3be7",
+            "preview": "docs/chapter-07/artwork/review/batch-b2/environments-v01/B07_locked_v01_4x.png",
+            "previewGitBlob": "e03cf671d3aeb4841212e3406fa97fdefd9ccd61",
+            "revision": "v01 B2 environment review"
+          }
         },
         {
           "id": "economy_equalized",
@@ -916,12 +943,63 @@
           "trigger": "ch7_exec_economy or ch7_cabinet_equalized; mutually compatible gauge readings",
           "brief": "Same switches/needle positions; differentiated economy and equal speeds via local dial/indicator masks, not a new set.",
           "priority": "required",
-          "status": "planned-unstarted",
+          "status": "candidate-pending-owner-review",
           "selected": null,
-          "notes": "Anchor candidates, not final selector predicates; validate against full graph, compact results and actual viewer/game support before canonical binding."
+          "notes": "Anchor candidates, not final selector predicates; validate against full graph, compact results and actual viewer/game support before canonical binding. One work package contains two distinct state candidates; equalized cannot be selected just from the persistent historical flag.",
+          "stateCandidates": [
+            {
+              "id": "economy",
+              "anchor": "ch7_sidewalk_cabinet",
+              "trigger": "ch7_exec_economy and cabinet accessible, not ch7_cabinet_equal",
+              "candidate": {
+                "status": "candidate-pending-owner-review",
+                "repositoryPNG": "docs/chapter-07/artwork/review/batch-b2/environments-v01/B07_economy_v01_314x206.png",
+                "repositoryGitBlob": "79de036ae742b613a2b54b6195ee0c44ba893a90",
+                "nativeSize": [
+                  314,
+                  206
+                ],
+                "nativeSHA256": "5f87a6821772455a865a7e6b5fe56de4f2fb30edbc1705ed3b375a65851f10de",
+                "preview": "docs/chapter-07/artwork/review/batch-b2/environments-v01/B07_economy_v01_4x.png",
+                "previewGitBlob": "6ba43125aa1096f317eb59e126fbfe27417fed98",
+                "revision": "v01 B2 environment review"
+              }
+            },
+            {
+              "id": "equalized",
+              "anchor": "ch7_cabinet_equal",
+              "trigger": "node-specific ch7_cabinet_equal, not persistent flag alone",
+              "candidate": {
+                "status": "candidate-pending-owner-review",
+                "repositoryPNG": "docs/chapter-07/artwork/review/batch-b2/environments-v01/B07_equalized_v01_314x206.png",
+                "repositoryGitBlob": "a1be523099f6bf4cb9ecda8ca11e4b13c6542ae3",
+                "nativeSize": [
+                  314,
+                  206
+                ],
+                "nativeSHA256": "3f5e87815b14b51b3371d7767161669c8aa268f2b9a40da415c386963d70c774",
+                "preview": "docs/chapter-07/artwork/review/batch-b2/environments-v01/B07_equalized_v01_4x.png",
+                "previewGitBlob": "f09005bcd05362ed07ed9822fe1c8d645497f718",
+                "revision": "v01 B2 environment review"
+              }
+            }
+          ]
         }
       ],
-      "selected": null
+      "selected": null,
+      "candidate": {
+        "status": "candidate-pending-owner-review",
+        "repositoryPNG": "docs/chapter-07/artwork/review/batch-b2/environments-v01/B07_control_cabinet_v01_314x206.png",
+        "repositoryGitBlob": "b726d649008490e2d797f0148c1208e797ea6558",
+        "nativeSize": [
+          314,
+          206
+        ],
+        "nativeSHA256": "c897d75c14c2eed8f5c26e97748fc51f2358fa54327834e77673411d033af740",
+        "preview": "docs/chapter-07/artwork/review/batch-b2/environments-v01/B07_control_cabinet_v01_4x.png",
+        "previewGitBlob": "cdc6f360caccb047b28f6fbab2da91e0385a5c88",
+        "revision": "v01 B2 environment review"
+      }
     },
     {
       "id": "transportation/manual_walkway",
@@ -936,7 +1014,7 @@
       "format": "opaque PNG",
       "brief": "Painted starting line alongside ordinary manual walkway, timing station and young uniformed attendant with stopwatch when needed; no random pedestrians.",
       "storyboardStatus": "not-started",
-      "status": "planned-unstarted",
+      "status": "candidate-pending-owner-review",
       "nodes": [
         "ch7_manual_walk",
         "ch7_manual_ready",
@@ -955,7 +1033,20 @@
         "07.50"
       ],
       "variants": [],
-      "selected": null
+      "selected": null,
+      "candidate": {
+        "status": "candidate-pending-owner-review",
+        "repositoryPNG": "docs/chapter-07/artwork/review/batch-b2/environments-v01/B08_manual_walkway_v01_314x206.png",
+        "repositoryGitBlob": "d0969a64cbfe3887d43a8b5468bfba7300e32de5",
+        "nativeSize": [
+          314,
+          206
+        ],
+        "nativeSHA256": "d693736736c5bbaf355c0e95c0225e7ffbace6e5b35c78232fd799d9e9e139c1",
+        "preview": "docs/chapter-07/artwork/review/batch-b2/environments-v01/B08_manual_walkway_v01_4x.png",
+        "previewGitBlob": "0adb8994bb5dfb602e7e7ff2e7ebe4a3ee909ee4",
+        "revision": "v01 B2 environment review"
+      }
     },
     {
       "id": "transportation/auto_approach",
@@ -970,7 +1061,7 @@
       "format": "opaque PNG",
       "brief": "Convergence at automobile exhibition: revolving coral-red demo car with cream roof and chrome, lost property table and pedestrian sign. Establish exact shared layout with C.",
       "storyboardStatus": "not-started",
-      "status": "planned-unstarted",
+      "status": "candidate-pending-owner-review",
       "nodes": [
         "ch7_auto_approach"
       ],
@@ -978,7 +1069,20 @@
         "07.51"
       ],
       "variants": [],
-      "selected": null
+      "selected": null,
+      "candidate": {
+        "status": "candidate-pending-owner-review",
+        "repositoryPNG": "docs/chapter-07/artwork/review/batch-b2/environments-v01/B09_auto_approach_v01_314x206.png",
+        "repositoryGitBlob": "e19178837263595eecd9e397f6930eae2bf9a661",
+        "nativeSize": [
+          314,
+          206
+        ],
+        "nativeSHA256": "a14108f212e3ced7e4beae3cd58e3f6a1a00f4f6242432515ab2d6c4bbb9190c",
+        "preview": "docs/chapter-07/artwork/review/batch-b2/environments-v01/B09_auto_approach_v01_4x.png",
+        "previewGitBlob": "e0a56650c10d3c256bb30c143773155574f1d818",
+        "revision": "v01 B2 environment review"
+      }
     },
     {
       "id": "transportation/lost_property",
@@ -993,7 +1097,7 @@
       "format": "opaque PNG",
       "brief": "Same exhibit table from nearer view: mismatched shoes, lensless spectacles, tagged toupee, small periscope and recoverable wood ball only when appropriate. No extra collectible.",
       "storyboardStatus": "not-started",
-      "status": "planned-unstarted",
+      "status": "candidate-pending-owner-review",
       "nodes": [
         "ch7_lost_property",
         "ch7_lost_hat",
@@ -1015,9 +1119,22 @@
           "trigger": "ch7_wood_in_transit and lacks ch6_educational_wooden_ball",
           "brief": "Show only recoverable ball among shoes; remove when retrieved.",
           "priority": "required",
-          "status": "planned-unstarted",
+          "status": "candidate-pending-owner-review",
           "selected": null,
-          "notes": "Anchor candidates, not final selector predicates; validate against full graph, compact results and actual viewer/game support before canonical binding."
+          "notes": "Anchor candidates, not final selector predicates; validate against full graph, compact results and actual viewer/game support before canonical binding. All three prop state delta masks are disjoint; compatible combinations may be composed from approved native state images during binding QA. Fedora surrender is transient; do not invent a flag.",
+          "candidate": {
+            "status": "candidate-pending-owner-review",
+            "repositoryPNG": "docs/chapter-07/artwork/review/batch-b2/environments-v01/B10_recoverable_wood_v01_314x206.png",
+            "repositoryGitBlob": "3096d5a199474b56a14c495461203844e9969f62",
+            "nativeSize": [
+              314,
+              206
+            ],
+            "nativeSHA256": "22506c70db90ab49406d4d09a1de07cb7399c882b0c551372e398a4c7502c6bb",
+            "preview": "docs/chapter-07/artwork/review/batch-b2/environments-v01/B10_recoverable_wood_v01_4x.png",
+            "previewGitBlob": "2cbf7be16125650e7d3be4c93b09d6f6d83bdd9c",
+            "revision": "v01 B2 environment review"
+          }
         },
         {
           "id": "periscope_absent",
@@ -1027,9 +1144,22 @@
           "trigger": "ch7_periscope_acquired",
           "brief": "Remove periscope from unclaimed table while retaining other objects.",
           "priority": "required",
-          "status": "planned-unstarted",
+          "status": "candidate-pending-owner-review",
           "selected": null,
-          "notes": "Anchor candidates, not final selector predicates; validate against full graph, compact results and actual viewer/game support before canonical binding."
+          "notes": "Anchor candidates, not final selector predicates; validate against full graph, compact results and actual viewer/game support before canonical binding. All three prop state delta masks are disjoint; compatible combinations may be composed from approved native state images during binding QA. Fedora surrender is transient; do not invent a flag.",
+          "candidate": {
+            "status": "candidate-pending-owner-review",
+            "repositoryPNG": "docs/chapter-07/artwork/review/batch-b2/environments-v01/B10_periscope_absent_v01_314x206.png",
+            "repositoryGitBlob": "26a266e3ee64151bb6070aa681276503007fa95b",
+            "nativeSize": [
+              314,
+              206
+            ],
+            "nativeSHA256": "d7e188d2c1ae7ef251d0ec6bc9ba6780abeca2a16f83f816d22e2c179f17eaec",
+            "preview": "docs/chapter-07/artwork/review/batch-b2/environments-v01/B10_periscope_absent_v01_4x.png",
+            "previewGitBlob": "2a58633a32999b7c40b710e3dd7680fa4fba575a",
+            "revision": "v01 B2 environment review"
+          }
         },
         {
           "id": "fedora_surrendered",
@@ -1040,12 +1170,38 @@
           "trigger": "Check actual surrender outcome via card ch7_lost_hat/card/leave/direct; no new flag",
           "brief": "Only show returned fedora during text-supported response; no invented persistent art gate.",
           "priority": "cue-review",
-          "status": "planned-unstarted",
+          "status": "candidate-pending-owner-review",
           "selected": null,
-          "notes": "Anchor candidates, not final selector predicates; validate against full graph, compact results and actual viewer/game support before canonical binding."
+          "notes": "Anchor candidates, not final selector predicates; validate against full graph, compact results and actual viewer/game support before canonical binding. All three prop state delta masks are disjoint; compatible combinations may be composed from approved native state images during binding QA. Fedora surrender is transient; do not invent a flag.",
+          "candidate": {
+            "status": "candidate-pending-owner-review",
+            "repositoryPNG": "docs/chapter-07/artwork/review/batch-b2/environments-v01/B10_fedora_surrendered_v01_314x206.png",
+            "repositoryGitBlob": "e57d04450a2c975122fc0aa18227e781e6aeaf1f",
+            "nativeSize": [
+              314,
+              206
+            ],
+            "nativeSHA256": "8414de9723edc8a2b9d94cc71e45127812dca53d130c4666254a2451d217a0d9",
+            "preview": "docs/chapter-07/artwork/review/batch-b2/environments-v01/B10_fedora_surrendered_v01_4x.png",
+            "previewGitBlob": "99693f0934d81bcf0226678667511f9068c5dd81",
+            "revision": "v01 B2 environment review"
+          }
         }
       ],
-      "selected": null
+      "selected": null,
+      "candidate": {
+        "status": "candidate-pending-owner-review",
+        "repositoryPNG": "docs/chapter-07/artwork/review/batch-b2/environments-v01/B10_lost_property_v01_314x206.png",
+        "repositoryGitBlob": "812a29d88f575521dd86c1fe610dc4803a493f5a",
+        "nativeSize": [
+          314,
+          206
+        ],
+        "nativeSHA256": "7b96b92626065fb13c7b87436fbab8563d46a9f662e9598969ef6244adcc7c75",
+        "preview": "docs/chapter-07/artwork/review/batch-b2/environments-v01/B10_lost_property_v01_4x.png",
+        "previewGitBlob": "558e4e067ec9256f9f06deef4b44d5b0603e412f",
+        "revision": "v01 B2 environment review"
+      }
     },
     {
       "id": "transportation/automobile",
@@ -3830,7 +3986,8 @@
     "Any approved source art corrections use native pixel edits with explicit changed-pixel masks; prove unchanged pixels outside mask and exact nearest-neighbor review scale. Full regeneration only for camera/perspective/style failure.",
     "All main scene previews stored permanently on the artwork review branch as verified 1×/4× PNGs or 1× and 4× comparison sheets. No temporary review download links.",
     "Owner palette feedback 2026-12-16: never force a global 64-color target. Preserve the original source's distinct color families and material/NPC ramps; use native nearest-neighbor sampling, selective local color corrections only where visually necessary, and assess color continuity across connected scene families. Pixel edges, no blur and no excessive dithering remain required.",
-    "Approved continuity (Nate, 2026-12-16): Batch B1 v03 establishes the demonstration automobile's coral-red body, cream roof, chrome trim, and flanking powder-blue and golden-ochre display cars. Carry the same demonstration vehicle into B09 and C; locked no-driver/no-steering-wheel/no-pedals rule remains."
+    "Approved continuity (Nate, 2026-12-16): Batch B1 v03 establishes the demonstration automobile's coral-red body, cream roof, chrome trim, and flanking powder-blue and golden-ochre display cars. Carry the same demonstration vehicle into B09 and C; locked no-driver/no-steering-wheel/no-pedals rule remains.",
+    "B2 economy and equalized are distinct node/flag-sensitive states within one variant work package. The three B10 prop state delta masks are pairwise disjoint; confirm runtime state combinations during binding QA. No new flags."
   ],
   "validation": {
     "registeredSceneRefs": 63,
