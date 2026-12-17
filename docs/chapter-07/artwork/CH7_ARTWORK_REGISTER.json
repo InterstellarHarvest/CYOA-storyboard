@@ -97,13 +97,14 @@
     {
       "batch": "C",
       "title": "Demonstration automobile",
-      "status": "C2-cabin-state-candidates-pending-owner-review",
+      "status": "C2-cabin-states-approved-C3-C4-pending",
       "c1ReviewReceipt": "docs/chapter-07/artwork/review/batch-c1/CH7_BATCH_C1_MASTER_REVIEW.json",
       "c1ReviewIndex": "docs/chapter-07/artwork/review/batch-c1/README.md",
       "c1ApprovalReceipt": "docs/chapter-07/artwork/review/batch-c1/CH7_BATCH_C1_MASTER_APPROVAL.json",
       "c2ReviewReceipt": "docs/chapter-07/artwork/review/batch-c2/CH7_BATCH_C2_CABIN_STATE_REVIEW.json",
       "c2ReviewIndex": "docs/chapter-07/artwork/review/batch-c2/README.md",
-      "c2Checkpoint": "docs/chapter-07/artwork/review/batch-c2/CONTINUATION_CHECKPOINT.md"
+      "c2Checkpoint": "docs/chapter-07/artwork/review/batch-c2/CONTINUATION_CHECKPOINT.md",
+      "c2ApprovalReceipt": "docs/chapter-07/artwork/review/batch-c2/CH7_BATCH_C2_CABIN_STATE_APPROVAL.json"
     },
     {
       "batch": "D",
@@ -1535,13 +1536,11 @@
           "trigger": "ch7_curtain_closed; verify applicable nodes including hazard",
           "brief": "Curtain patch over correct bench. No contradictory transparent bowl view or showing player face.",
           "priority": "required",
-          "status": "candidate-pending-owner-review",
-          "selected": null,
-          "notes": "Anchor candidates, not final selector predicates; validate against full graph, compact results and actual viewer/game support before canonical binding.",
-          "candidate": {
+          "status": "approved",
+          "selected": {
             "revision": "C02a_curtain_closed_v01_314x206",
             "label": "Curtain fully drawn",
-            "status": "candidate-pending-owner-review",
+            "status": "approved",
             "nativeSize": [
               314,
               206
@@ -1558,8 +1557,11 @@
             "deltaMaskGitBlob": "d987b67266e62ca09ce9b7fb5f29bb2d74ca7ec2",
             "deltaMaskSHA256": "754e53d2121625db551c57faadcaef4e95125d4fb797801048d46d5c7421561c",
             "deltaPixels": 19535,
-            "scope": "Closed pale sage curtain over right bench only; retain table and controls. Mask applied after road windows."
-          }
+            "scope": "Closed pale sage curtain over right bench only; retain table and controls. Mask applied after road windows.",
+            "approval": "Nate, 2026-12-17: approved."
+          },
+          "notes": "Anchor candidates, not final selector predicates; validate against full graph, compact results and actual viewer/game support before canonical binding.",
+          "approval": "Nate, 2026-12-17: approved."
         },
         {
           "id": "stationary_vs_moving",
@@ -1572,14 +1574,12 @@
           "trigger": "By node and ch7_car_started/completed",
           "brief": "Window view: exhibit platform -> demonstration road/cobbles -> same platform. Use reconfigurable window inserts, never imply travel home.",
           "priority": "required",
-          "status": "candidate-pending-owner-review",
-          "selected": null,
-          "notes": "Anchor candidates, not final selector predicates; validate against full graph, compact results and actual viewer/game support before canonical binding.",
-          "candidates": [
-            {
+          "status": "approved",
+          "selected": {
+            "smooth": {
               "revision": "C02b_ideal_road_v01_314x206",
               "label": "Smooth demonstration road",
-              "status": "candidate-pending-owner-review",
+              "status": "approved",
               "nativeSize": [
                 314,
                 206
@@ -1596,12 +1596,13 @@
               "deltaMaskGitBlob": "a48a8bd19df958f95c7461b111fef89bcaed7f32",
               "deltaMaskSHA256": "ae37e8c12f5202ce0c050b2e515e924aaf8c05db6bd603ac95d765dbfeb858b5",
               "deltaPixels": 12468,
-              "scope": "Window apertures only; same exhibition landscape as cobblestones; no cabin geometry or frame movement."
+              "scope": "Window apertures only; same exhibition landscape as cobblestones; no cabin geometry or frame movement.",
+              "approval": "Nate, 2026-12-17: approved."
             },
-            {
+            "cobblestone": {
               "revision": "C02c_cobblestone_road_v01_314x206",
               "label": "Cobblestone demonstration road",
-              "status": "candidate-pending-owner-review",
+              "status": "approved",
               "nativeSize": [
                 314,
                 206
@@ -1618,10 +1619,13 @@
               "deltaMaskGitBlob": "a48a8bd19df958f95c7461b111fef89bcaed7f32",
               "deltaMaskSHA256": "ae37e8c12f5202ce0c050b2e515e924aaf8c05db6bd603ac95d765dbfeb858b5",
               "deltaPixels": 12468,
-              "scope": "Same window apertures and landscape; cobbles replace smooth paved road. Return and delayed smooth-window reuse are timing dependent."
+              "scope": "Same window apertures and landscape; cobbles replace smooth paved road. Return and delayed smooth-window reuse are timing dependent.",
+              "approval": "Nate, 2026-12-17: approved."
             }
-          ],
-          "stationaryReuse": "docs/chapter-07/artwork/review/batch-c1/C02_car_interior_v03_314x206.png"
+          },
+          "notes": "Anchor candidates, not final selector predicates; validate against full graph, compact results and actual viewer/game support before canonical binding.",
+          "stationaryReuse": "docs/chapter-07/artwork/review/batch-c1/C02_car_interior_v03_314x206.png",
+          "approval": "Nate, 2026-12-17: approved."
         },
         {
           "id": "refreshment",
@@ -1634,14 +1638,12 @@
           "trigger": "Coffee presentation node; ch7_car_coffee_table / ch7_car_coffee_covered / ch7_car_coffee_shirt only where text warrants",
           "brief": "Cup in holder, covered cup, spilled coffee as appropriate; no cup inventory. Use limited prop swaps.",
           "priority": "required",
-          "status": "candidate-pending-owner-review",
-          "selected": null,
-          "notes": "Anchor candidates, not final selector predicates; validate against full graph, compact results and actual viewer/game support before canonical binding. Coffee plates deliberately on stationary master solely to expose local deltas; combine appropriate windows and curtain by actual node/flags. ch7_car_coffee_shirt does not warrant showing player clothing.",
-          "candidates": [
-            {
+          "status": "approved",
+          "selected": {
+            "delivered": {
               "revision": "C02d_cup_present_v01_314x206",
               "label": "Coffee delivered",
-              "status": "candidate-pending-owner-review",
+              "status": "approved",
               "nativeSize": [
                 314,
                 206
@@ -1658,12 +1660,13 @@
               "deltaMaskGitBlob": "2ae271a57424c2beaed6a802eb7a363ad1a41e93",
               "deltaMaskSHA256": "07e84312594f5a906365b8d03e167d651e6e082a8c69a1e1d482d4c2a49b3953",
               "deltaPixels": 216,
-              "scope": "Cup with visible coffee on tabletop in holder; exact localized patch, no inventory item."
+              "scope": "Cup with visible coffee on tabletop in holder; exact localized patch, no inventory item.",
+              "approval": "Nate, 2026-12-17: approved."
             },
-            {
+            "covered": {
               "revision": "C02e_cup_covered_v01_314x206",
               "label": "Coffee covered",
-              "status": "candidate-pending-owner-review",
+              "status": "approved",
               "nativeSize": [
                 314,
                 206
@@ -1680,12 +1683,13 @@
               "deltaMaskGitBlob": "ecc2de2b186115ae889f33f2cb3a8bda6723bf26",
               "deltaMaskSHA256": "9e2351f26caef7a61299d179e186503dc9b9f92608c4cc5444d14fe4f7c80ae0",
               "deltaPixels": 276,
-              "scope": "Saucer/lid covers the cup; same holder and position; only local tabletop changes."
+              "scope": "Saucer/lid covers the cup; same holder and position; only local tabletop changes.",
+              "approval": "Nate, 2026-12-17: approved."
             },
-            {
+            "spilled": {
               "revision": "C02f_coffee_spilled_v01_314x206",
               "label": "Coffee spilled",
-              "status": "candidate-pending-owner-review",
+              "status": "approved",
               "nativeSize": [
                 314,
                 206
@@ -1702,9 +1706,12 @@
               "deltaMaskGitBlob": "75b8e5db12b86a27fd3c625c34b19e2cef6a8d37",
               "deltaMaskSHA256": "bf5eff8749a4551327b1e708345b64f7251438114b7bef940370929de56871bd",
               "deltaPixels": 281,
-              "scope": "Small brown pool and drop adjacent to cup on tabletop; player and clothing remain out of view."
+              "scope": "Small brown pool and drop adjacent to cup on tabletop; player and clothing remain out of view.",
+              "approval": "Nate, 2026-12-17: approved."
             }
-          ]
+          },
+          "notes": "Anchor candidates, not final selector predicates; validate against full graph, compact results and actual viewer/game support before canonical binding. Coffee plates deliberately on stationary master solely to expose local deltas; combine appropriate windows and curtain by actual node/flags. ch7_car_coffee_shirt does not warrant showing player clothing.",
+          "approval": "Nate, 2026-12-17: approved."
         },
         {
           "id": "underside_view",
@@ -1714,9 +1721,10 @@
           "trigger": "Only if ch7_car_seat = under_table and displayed narrative warrants new POV",
           "brief": "Review if special under-table return image needed; no new story or state. Avoid unnecessary unique background.",
           "priority": "cue-review",
-          "status": "cue-reviewed-no-unique-camera-proposed",
+          "status": "approved-no-unique-camera-required",
           "selected": null,
-          "notes": "Anchor candidates, not final selector predicates; validate against full graph, compact results and actual viewer/game support before canonical binding. C02 stationary return camera is proposed for folded under-table extrication; exact return-state timing must be checked by integration consultant. No standalone underside frame generated; owner may request one."
+          "notes": "Anchor candidates, not final selector predicates; validate against full graph, compact results and actual viewer/game support before canonical binding. C02 stationary return camera is proposed for folded under-table extrication; exact return-state timing must be checked by integration consultant. No standalone underside frame generated; owner may request one. Owner approved C2 review including the proposed stationary camera reuse (no additional image); final node timing remains integration QA.",
+          "approval": "Nate, 2026-12-17: approved."
         }
       ],
       "selected": {

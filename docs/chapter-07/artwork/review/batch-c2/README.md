@@ -1,6 +1,6 @@
 # Chapter 7 — Batch C2: automobile cabin states
 
-**Owner review requested** — these are derivative artwork candidates, not approved/bound gameplay art. The three C1 master images remain approved and byte-identical.
+**Approved by Nate on 2026-12-17** — all six derivative cabin-state plates have been approved for the review branch. No gameplay binding yet. See [approval receipt](CH7_BATCH_C2_CABIN_STATE_APPROVAL.json). The three C1 master images remain approved and byte-identical.
 
 Original master: [native 314×206](../batch-c1/C02_car_interior_v03_314x206.png) · [4×](../batch-c1/C02_car_interior_v03_4x.png).
 
@@ -27,4 +27,4 @@ Coffee plates above isolate the prop on the approved stationary master; the actu
 - Smooth and cobblestone inserts intentionally share a landscape. The road surface changes, not the vehicle or surrounding scene.
 - No separate under-table return camera proposed; narrative already places player back out from beneath the table. No change to story, flags or state.
 - Future binding must confirm actual nodes, folded narrative and runtime selector/variant support; not activated.
-- Continue with C03/C04 toilet mechanism and hazards only after C2 review. See [checkpoint](CONTINUATION_CHECKPOINT.md).
+- Continue with C03/C04 toilet mechanism and hazards now that C2 is approved. See [checkpoint](CONTINUATION_CHECKPOINT.md).
