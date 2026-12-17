@@ -82,10 +82,12 @@
     {
       "batch": "B",
       "title": "Moving sidewalks, conventional walking and lost property",
-      "status": "B1-approved-B2-environments-v02-review-B2-portraits-items-pending",
+      "status": "B1-approved-B2-environment-targeted-v03-review-B2-portraits-items-pending",
       "reviewReceipt": "docs/chapter-07/artwork/review/batch-b1/car-color-v03/CH7_BATCH_B1_CAR_COLOR_REVISION_v03.json",
       "approvalReceipt": "docs/chapter-07/artwork/review/batch-b1/car-color-v03/CH7_BATCH_B1_APPROVAL.json",
-      "environmentReviewReceipt": "docs/chapter-07/artwork/review/batch-b2/environments-v02/CH7_BATCH_B2_ENVIRONMENT_REVISION_v02.json"
+      "environmentReviewReceipt": "docs/chapter-07/artwork/review/batch-b2/environments-v02/CH7_BATCH_B2_ENVIRONMENT_REVISION_v02.json",
+      "targetedRefinementReceipt": "docs/chapter-07/artwork/review/batch-b2/targeted-v03/CH7_BATCH_B2_TARGETED_REFINEMENT_v03.json",
+      "reviewIndex": "docs/chapter-07/artwork/review/batch-b2/targeted-v03/README.md"
     },
     {
       "batch": "C",
@@ -840,6 +842,19 @@
           "notes": "Anchor candidates, not final selector predicates; validate against full graph, compact results and actual viewer/game support before canonical binding.",
           "candidate": {
             "status": "candidate-pending-owner-review",
+            "repositoryPNG": "docs/chapter-07/artwork/review/batch-b2/targeted-v03/B06_stopped_v03_314x206.png",
+            "repositoryGitBlob": "2c57b5a2021e40aad95c8b0a80d498885a9dc083",
+            "nativeSize": [
+              314,
+              206
+            ],
+            "nativeSHA256": "11e7162873d7b6d14167a2d3cb1ab1b3874b3d3d1d2cf2f4206e27e9d51dca7e",
+            "preview": "docs/chapter-07/artwork/review/batch-b2/targeted-v03/B06_stopped_v03_4x.png",
+            "previewGitBlob": "c35cc505f743ff5a9c785e99f740c4e1634a13bd",
+            "revision": "v03 targeted refinement: cleaner character and larger typography"
+          },
+          "priorCandidate": {
+            "status": "candidate-pending-owner-review",
             "repositoryPNG": "docs/chapter-07/artwork/review/batch-b2/environments-v02/B06_stopped_v02_314x206.png",
             "repositoryGitBlob": "36fa81adecdf246f96984d1100c3d99a9406ef0e",
             "nativeSize": [
@@ -850,19 +865,6 @@
             "preview": "docs/chapter-07/artwork/review/batch-b2/environments-v02/B06_stopped_v02_4x.png",
             "previewGitBlob": "4ca3901abf1526e4b84b577656c70d015ab17abc",
             "revision": "v02 owner feedback: legibility, environmental-scale NPCs/props"
-          },
-          "priorCandidate": {
-            "status": "candidate-pending-owner-review",
-            "repositoryPNG": "docs/chapter-07/artwork/review/batch-b2/environments-v01/B06_stopped_v01_314x206.png",
-            "repositoryGitBlob": "91824351281ea67a8f671d6569bb87f8ea86532d",
-            "nativeSize": [
-              314,
-              206
-            ],
-            "nativeSHA256": "da27080247ef0ca3e6b08b67c433cb4bff6c54414ecd5858208ca2ddac986972",
-            "preview": "docs/chapter-07/artwork/review/batch-b2/environments-v01/B06_stopped_v01_4x.png",
-            "previewGitBlob": "f7fc4a8c506bd20ec7d60f56038e57e0ea4df3aa",
-            "revision": "v01 B2 environment review"
           }
         }
       ],
@@ -935,6 +937,19 @@
           "notes": "Anchor candidates, not final selector predicates; validate against full graph, compact results and actual viewer/game support before canonical binding.",
           "candidate": {
             "status": "candidate-pending-owner-review",
+            "repositoryPNG": "docs/chapter-07/artwork/review/batch-b2/targeted-v03/B07_locked_v03_314x206.png",
+            "repositoryGitBlob": "22e5864a7a1555095c0fa961e7f71dfa745ec911",
+            "nativeSize": [
+              314,
+              206
+            ],
+            "nativeSHA256": "ad04f6d6bce4e03765b8cea36876375b608e123413ba078a2724b42fd18f9e64",
+            "preview": "docs/chapter-07/artwork/review/batch-b2/targeted-v03/B07_locked_v03_4x.png",
+            "previewGitBlob": "590f95657c3250a1f069cf0003097b6f9f9c65d0",
+            "revision": "v03 targeted refinement: cleaner character and larger typography"
+          },
+          "priorCandidate": {
+            "status": "candidate-pending-owner-review",
             "repositoryPNG": "docs/chapter-07/artwork/review/batch-b2/environments-v02/B07_locked_v02_314x206.png",
             "repositoryGitBlob": "4715ae8070f7803adeddb97116b9817c82e284c0",
             "nativeSize": [
@@ -945,19 +960,6 @@
             "preview": "docs/chapter-07/artwork/review/batch-b2/environments-v02/B07_locked_v02_4x.png",
             "previewGitBlob": "4a69ec02acc296cfbee69d86e2b81c3b0f514b86",
             "revision": "v02 owner feedback: legibility, environmental-scale NPCs/props"
-          },
-          "priorCandidate": {
-            "status": "candidate-pending-owner-review",
-            "repositoryPNG": "docs/chapter-07/artwork/review/batch-b2/environments-v01/B07_locked_v01_314x206.png",
-            "repositoryGitBlob": "72ec31bdc77061ca35d23649eb8ec9a664ada5e2",
-            "nativeSize": [
-              314,
-              206
-            ],
-            "nativeSHA256": "990f90c5c813dfbe6f75c44fcfab198e31415107101f79e7fca28c539fac3be7",
-            "preview": "docs/chapter-07/artwork/review/batch-b2/environments-v01/B07_locked_v01_4x.png",
-            "previewGitBlob": "e03cf671d3aeb4841212e3406fa97fdefd9ccd61",
-            "revision": "v01 B2 environment review"
           }
         },
         {
@@ -979,6 +981,19 @@
               "trigger": "ch7_exec_economy and cabinet accessible, not ch7_cabinet_equal",
               "candidate": {
                 "status": "candidate-pending-owner-review",
+                "repositoryPNG": "docs/chapter-07/artwork/review/batch-b2/targeted-v03/B07_economy_v03_314x206.png",
+                "repositoryGitBlob": "ef6a466b6d04fefd248a648df3efffa90efb1d85",
+                "nativeSize": [
+                  314,
+                  206
+                ],
+                "nativeSHA256": "073b68e30240b0b6e331e6c4b29a6bc7b89846072cca05213b9d072cca9bb149",
+                "preview": "docs/chapter-07/artwork/review/batch-b2/targeted-v03/B07_economy_v03_4x.png",
+                "previewGitBlob": "2d5ee77231e3478af0daa8bc17bc9ca182835668",
+                "revision": "v03 targeted refinement: cleaner character and larger typography"
+              },
+              "priorCandidate": {
+                "status": "candidate-pending-owner-review",
                 "repositoryPNG": "docs/chapter-07/artwork/review/batch-b2/environments-v02/B07_economy_v02_314x206.png",
                 "repositoryGitBlob": "a886a73c8992f41ebc03b151d2ec74ebb2319e48",
                 "nativeSize": [
@@ -989,19 +1004,6 @@
                 "preview": "docs/chapter-07/artwork/review/batch-b2/environments-v02/B07_economy_v02_4x.png",
                 "previewGitBlob": "6efa9b758f1b0f2f8cd465a279c75ad6d5c17a6b",
                 "revision": "v02 owner feedback: legibility, environmental-scale NPCs/props"
-              },
-              "priorCandidate": {
-                "status": "candidate-pending-owner-review",
-                "repositoryPNG": "docs/chapter-07/artwork/review/batch-b2/environments-v01/B07_economy_v01_314x206.png",
-                "repositoryGitBlob": "79de036ae742b613a2b54b6195ee0c44ba893a90",
-                "nativeSize": [
-                  314,
-                  206
-                ],
-                "nativeSHA256": "5f87a6821772455a865a7e6b5fe56de4f2fb30edbc1705ed3b375a65851f10de",
-                "preview": "docs/chapter-07/artwork/review/batch-b2/environments-v01/B07_economy_v01_4x.png",
-                "previewGitBlob": "6ba43125aa1096f317eb59e126fbfe27417fed98",
-                "revision": "v01 B2 environment review"
               }
             },
             {
@@ -1009,6 +1011,19 @@
               "anchor": "ch7_cabinet_equal",
               "trigger": "node-specific ch7_cabinet_equal, not persistent flag alone",
               "candidate": {
+                "status": "candidate-pending-owner-review",
+                "repositoryPNG": "docs/chapter-07/artwork/review/batch-b2/targeted-v03/B07_equalized_v03_314x206.png",
+                "repositoryGitBlob": "e4f30cf8bec0ed60f56adf3a8558517336328f27",
+                "nativeSize": [
+                  314,
+                  206
+                ],
+                "nativeSHA256": "1eca157670b8e695e23a8ba46bb3ee832eea434ef1dc1746586f22f94b799b64",
+                "preview": "docs/chapter-07/artwork/review/batch-b2/targeted-v03/B07_equalized_v03_4x.png",
+                "previewGitBlob": "fd0ddd18ec8ba4dae97535157d228a72ebbe0670",
+                "revision": "v03 targeted refinement: cleaner character and larger typography"
+              },
+              "priorCandidate": {
                 "status": "candidate-pending-owner-review",
                 "repositoryPNG": "docs/chapter-07/artwork/review/batch-b2/environments-v02/B07_equalized_v02_314x206.png",
                 "repositoryGitBlob": "47059b037cb5b9fb0f8b1589f49de230e4a6edf3",
@@ -1020,19 +1035,6 @@
                 "preview": "docs/chapter-07/artwork/review/batch-b2/environments-v02/B07_equalized_v02_4x.png",
                 "previewGitBlob": "021e569732018cdefc1c9acf88dcfa5afb3eb212",
                 "revision": "v02 owner feedback: legibility, environmental-scale NPCs/props"
-              },
-              "priorCandidate": {
-                "status": "candidate-pending-owner-review",
-                "repositoryPNG": "docs/chapter-07/artwork/review/batch-b2/environments-v01/B07_equalized_v01_314x206.png",
-                "repositoryGitBlob": "a1be523099f6bf4cb9ecda8ca11e4b13c6542ae3",
-                "nativeSize": [
-                  314,
-                  206
-                ],
-                "nativeSHA256": "3f5e87815b14b51b3371d7767161669c8aa268f2b9a40da415c386963d70c774",
-                "preview": "docs/chapter-07/artwork/review/batch-b2/environments-v01/B07_equalized_v01_4x.png",
-                "previewGitBlob": "f09005bcd05362ed07ed9822fe1c8d645497f718",
-                "revision": "v01 B2 environment review"
               }
             }
           ]
@@ -1040,6 +1042,19 @@
       ],
       "selected": null,
       "candidate": {
+        "status": "candidate-pending-owner-review",
+        "repositoryPNG": "docs/chapter-07/artwork/review/batch-b2/targeted-v03/B07_control_cabinet_v03_314x206.png",
+        "repositoryGitBlob": "10e9bacf77c0993e9a21bec8dfc50f0868432348",
+        "nativeSize": [
+          314,
+          206
+        ],
+        "nativeSHA256": "9a2dd89762ee00f719e7d720d8959af028b1e262bbf0dd2073bb250d559034f7",
+        "preview": "docs/chapter-07/artwork/review/batch-b2/targeted-v03/B07_control_cabinet_v03_4x.png",
+        "previewGitBlob": "17c0a69427a763b4bb3b44d0a1da6f7a10004116",
+        "revision": "v03 targeted refinement: cleaner character and larger typography"
+      },
+      "priorCandidate": {
         "status": "candidate-pending-owner-review",
         "repositoryPNG": "docs/chapter-07/artwork/review/batch-b2/environments-v02/B07_control_cabinet_v02_314x206.png",
         "repositoryGitBlob": "b4010359c350393963b0d77e50dd7061db9dc4b6",
@@ -1051,19 +1066,6 @@
         "preview": "docs/chapter-07/artwork/review/batch-b2/environments-v02/B07_control_cabinet_v02_4x.png",
         "previewGitBlob": "32d6f115f4872bf5263025ad7b57db5d08b1a38f",
         "revision": "v02 owner feedback: legibility, environmental-scale NPCs/props"
-      },
-      "priorCandidate": {
-        "status": "candidate-pending-owner-review",
-        "repositoryPNG": "docs/chapter-07/artwork/review/batch-b2/environments-v01/B07_control_cabinet_v01_314x206.png",
-        "repositoryGitBlob": "b726d649008490e2d797f0148c1208e797ea6558",
-        "nativeSize": [
-          314,
-          206
-        ],
-        "nativeSHA256": "c897d75c14c2eed8f5c26e97748fc51f2358fa54327834e77673411d033af740",
-        "preview": "docs/chapter-07/artwork/review/batch-b2/environments-v01/B07_control_cabinet_v01_4x.png",
-        "previewGitBlob": "cdc6f360caccb047b28f6fbab2da91e0385a5c88",
-        "revision": "v01 B2 environment review"
       }
     },
     {
@@ -4131,7 +4133,8 @@
     "Owner palette feedback 2026-12-16: never force a global 64-color target. Preserve the original source's distinct color families and material/NPC ramps; use native nearest-neighbor sampling, selective local color corrections only where visually necessary, and assess color continuity across connected scene families. Pixel edges, no blur and no excessive dithering remain required.",
     "Approved continuity (Nate, 2026-12-16): Batch B1 v03 establishes the demonstration automobile's coral-red body, cream roof, chrome trim, and flanking powder-blue and golden-ochre display cars. Carry the same demonstration vehicle into B09 and C; locked no-driver/no-steering-wheel/no-pedals rule remains.",
     "B2 economy and equalized are distinct node/flag-sensitive states within one variant work package. The three B10 prop state delta masks are pairwise disjoint; confirm runtime state combinations during binding QA. No new flags.",
-    "Owner B2 review feedback: native lettering on all prominent signs must be clear; main-scene NPCs use natural adult proportions and restrained facial/garment clusters comparable to approved Chapter 4 ballroom and Chapter 6 cafeteria. Main-scene props must not be portrait/inspection level: use environmental scale and simplify small clusters. Apply common fixes to all variant frames from the same base. Avoid blanket palette reduction."
+    "Owner B2 review feedback: native lettering on all prominent signs must be clear; main-scene NPCs use natural adult proportions and restrained facial/garment clusters comparable to approved Chapter 4 ballroom and Chapter 6 cafeteria. Main-scene props must not be portrait/inspection level: use environmental scale and simplify small clusters. Apply common fixes to all variant frames from the same base. Avoid blanket palette reduction.",
+    "Owner B2 v03 feedback: cabinet lettering must be legible at game scale, not merely technically crisp. Enlarge physical label plates and use full uncondensed glyphs, consistent across action states; if an in-scene NPC appears coarse or fragmented, replace with a natural-proportioned figure with coherent shade clusters at appropriate environmental scale, not global quantization."
   ],
   "validation": {
     "registeredSceneRefs": 63,
