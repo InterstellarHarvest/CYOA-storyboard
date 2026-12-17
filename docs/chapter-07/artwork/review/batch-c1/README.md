@@ -1,6 +1,6 @@
 # Chapter 7 — Batch C1: Automobile of Tomorrow master views
 
-**Candidate pending owner review.** Three core main views; notForGameplay. Batch A, B1 and B2 remain approved.
+**Owner approved (2026-12-17); binding pending.** Three core main views; notForGameplay. Batch A, B1 and B2 remain approved.
 
 ## C01 — exterior, closed
 
@@ -30,4 +30,4 @@ Left and right opposed cream/teal benches, folding table, flower, ashtray, cup h
 
 The later owner B1 paint ruling supersedes the older cream-colored automobile wording for visual production; narrative remains untouched. All three native files opaque 314×206 RGB, exact 1256×824 nearest-neighbor previews; exact masks verified. [Review receipt](CH7_BATCH_C1_MASTER_REVIEW.json).
 
-Pending approval of master layout before C02 action states, C03 toilet, C04 hazard, C05 suspension, C03 Focus and dialogue art; no canonical/runtime activation.
+Master layout approved. [Approval receipt](CH7_BATCH_C1_MASTER_APPROVAL.json). Next C02 action states, C03 toilet, C04 hazard, C05 suspension, C03 Focus and dialogue art; no canonical/runtime activation.
