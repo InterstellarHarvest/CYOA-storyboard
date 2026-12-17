@@ -90,7 +90,8 @@
       "reviewIndex": "docs/chapter-07/artwork/review/batch-b2/targeted-v03/README.md",
       "environmentApprovalReceipt": "docs/chapter-07/artwork/review/batch-b2/targeted-v03/CH7_BATCH_B2_ENVIRONMENT_APPROVAL.json",
       "portraitItemsReviewReceipt": "docs/chapter-07/artwork/review/batch-b2/portrait-items-v02/CH7_BATCH_B2_PORTRAIT_ITEMS_REVIEW_v02.json",
-      "portraitItemsReviewIndex": "docs/chapter-07/artwork/review/batch-b2/portrait-items-v02/README.md"
+      "portraitItemsReviewIndex": "docs/chapter-07/artwork/review/batch-b2/portrait-items-v02/README.md",
+      "portraitItemsRevisionReceipt": "docs/chapter-07/artwork/review/batch-b2/portrait-items-v02/CH7_I05_PERISCOPE_INSPECTION_REVIEW_v03.json"
     },
     {
       "batch": "C",
@@ -4058,8 +4059,22 @@
           "status": "candidate-pending-owner-review",
           "selected": null,
           "candidate": {
-            "revision": "I05b_pocket_periscope_inspect_v02_565x451",
+            "revision": "I05b_pocket_periscope_inspect_v03_565x451",
             "status": "candidate-pending-owner-review",
+            "nativeSize": [
+              565,
+              451
+            ],
+            "format": "RGB PNG",
+            "repositoryPNG": "docs/chapter-07/artwork/review/batch-b2/portrait-items-v02/I05b_pocket_periscope_inspect_v03_565x451.png",
+            "repositoryGitBlob": "a5e1421c75de9edb1505f8c6f3bc683c3a8926f3",
+            "nativeSHA256": "bb6f1ecdefb042a41422df15b6129d3e4e5e28ad5d51ac39937595f7089ced53",
+            "scope": "Candidate only; notForGameplay=true; no canonical storyboard binding, game activation, merge or deployment.",
+            "displayScale": 1
+          },
+          "priorCandidate": {
+            "revision": "I05b_pocket_periscope_inspect_v02_565x451",
+            "status": "superseded-by-owner-feedback",
             "nativeSize": [
               565,
               451
@@ -4069,7 +4084,8 @@
             "repositoryGitBlob": "22d77b4cb65ce20663766dcb27863047a440e479",
             "nativeSHA256": "4d93c4330a9a1dc74ef7fc928d0223e58a670637a6fd4208a9577955260e022c",
             "scope": "Candidate only; notForGameplay=true; no canonical storyboard binding, game activation, merge or deployment.",
-            "displayScale": 1
+            "displayScale": 1,
+            "note": "Nate requested greater detail and a less straight-on perspective."
           }
         }
       ]

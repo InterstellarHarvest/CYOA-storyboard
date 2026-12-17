@@ -1,4 +1,4 @@
-# Chapter 7 — Batch B2 portrait and inventory review (v02)
+# Chapter 7 — Batch B2 portrait and inventory review (v03 I05 revision)
 
 **Status: candidate pending Nate's approval.** Review-only, notForGameplay. B1 and B2 environment approvals remain untouched. Six native candidate assets, one 1× portrait composite and two exact 4× slot previews. No narrative, manifest or game changes.
 
@@ -26,7 +26,9 @@ Olive/brass rectangular body with opposing dark optical housings and the same fo
 
 ![Periscope exact 4x slot](I05a_pocket_periscope_slot_v01_4x.png)
 
-![Periscope inspection](I05b_pocket_periscope_inspect_v02_565x451.png)
+![Periscope inspection v03](I05b_pocket_periscope_inspect_v03_565x451.png)
+
+Revised following owner feedback: a three-quarter elevated perspective, recessed optical glass, knurled rings and metal fasteners. The slot icon remains unchanged. [Revision receipt](CH7_I05_PERISCOPE_INSPECTION_REVIEW_v03.json).
 
 [96×96 slot](I05a_pocket_periscope_slot_v01_96x96.png)
 
