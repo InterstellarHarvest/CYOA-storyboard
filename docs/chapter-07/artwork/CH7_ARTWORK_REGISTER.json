@@ -82,7 +82,7 @@
     {
       "batch": "B",
       "title": "Moving sidewalks, conventional walking and lost property",
-      "status": "B1-and-B2-environments-approved-B2-portrait-items-candidate-pending-owner-review",
+      "status": "artwork-review-complete-binding-pending",
       "reviewReceipt": "docs/chapter-07/artwork/review/batch-b1/car-color-v03/CH7_BATCH_B1_CAR_COLOR_REVISION_v03.json",
       "approvalReceipt": "docs/chapter-07/artwork/review/batch-b1/car-color-v03/CH7_BATCH_B1_APPROVAL.json",
       "environmentReviewReceipt": "docs/chapter-07/artwork/review/batch-b2/environments-v02/CH7_BATCH_B2_ENVIRONMENT_REVISION_v02.json",
@@ -91,7 +91,8 @@
       "environmentApprovalReceipt": "docs/chapter-07/artwork/review/batch-b2/targeted-v03/CH7_BATCH_B2_ENVIRONMENT_APPROVAL.json",
       "portraitItemsReviewReceipt": "docs/chapter-07/artwork/review/batch-b2/portrait-items-v02/CH7_BATCH_B2_PORTRAIT_ITEMS_REVIEW_v02.json",
       "portraitItemsReviewIndex": "docs/chapter-07/artwork/review/batch-b2/portrait-items-v02/README.md",
-      "portraitItemsRevisionReceipt": "docs/chapter-07/artwork/review/batch-b2/portrait-items-v02/CH7_I05_PERISCOPE_INSPECTION_REVIEW_v03.json"
+      "portraitItemsRevisionReceipt": "docs/chapter-07/artwork/review/batch-b2/portrait-items-v02/CH7_I05_PERISCOPE_INSPECTION_REVIEW_v03.json",
+      "portraitItemsApprovalReceipt": "docs/chapter-07/artwork/review/batch-b2/portrait-items-v02/CH7_BATCH_B2_PORTRAIT_ITEMS_APPROVAL.json"
     },
     {
       "batch": "C",
@@ -3399,14 +3400,11 @@
       "dialogueNodes": [
         "ch7_leisurely_gentleman"
       ],
-      "status": "candidate-pending-owner-review",
-      "selected": null,
-      "notes": "One default pose initially; no redundant expressive poses unless needed.",
-      "candidate": {
-        "status": "candidate-pending-owner-review",
+      "status": "approved",
+      "selected": {
         "background": {
           "revision": "P02a_leisurely_gentleman_bg_v02_564x278",
-          "status": "candidate-pending-owner-review",
+          "status": "approved",
           "nativeSize": [
             564,
             278
@@ -3415,11 +3413,12 @@
           "repositoryPNG": "docs/chapter-07/artwork/review/batch-b2/portrait-items-v02/P02a_leisurely_gentleman_bg_v02_564x278.png",
           "repositoryGitBlob": "442ca287abd03b906b79e2946ef1df58ed4ee5b4",
           "nativeSHA256": "3dbc453c8f185cd6fd9764f50213c4348bc35fa43fb36192831d933af7b2a22c",
-          "scope": "Candidate only; notForGameplay=true; no canonical storyboard binding, game activation, merge or deployment."
+          "scope": "Review branch approval only; no canonical storyboard binding, game activation, main merge or deployment.",
+          "approval": "Nate, 2026-12-17: approved (after the I05 inspection v03 revision)."
         },
         "foreground": {
           "revision": "P02b_leisurely_gentleman_fg_v02_564x278",
-          "status": "candidate-pending-owner-review",
+          "status": "approved",
           "nativeSize": [
             564,
             278
@@ -3428,15 +3427,17 @@
           "repositoryPNG": "docs/chapter-07/artwork/review/batch-b2/portrait-items-v02/P02b_leisurely_gentleman_fg_v02_564x278.png",
           "repositoryGitBlob": "413d7d0dc0ce88e485a8d61d206e77f5b2cf40c0",
           "nativeSHA256": "77d2c24e9852450fa998f38b41e4167bffc25dceda4d7576e38a3263f61c65ff",
-          "scope": "Candidate only; notForGameplay=true; no canonical storyboard binding, game activation, merge or deployment.",
+          "scope": "Review branch approval only; no canonical storyboard binding, game activation, main merge or deployment.",
           "alphaValues": [
             0,
             255
-          ]
+          ],
+          "approval": "Nate, 2026-12-17: approved (after the I05 inspection v03 revision)."
         },
-        "composite": {
+        "composite": "docs/chapter-07/artwork/review/batch-b2/portrait-items-v02/P02_leisurely_gentleman_composite_v02_564x278.png",
+        "compositeReceipt": {
           "revision": "P02_leisurely_gentleman_composite_v02_564x278",
-          "status": "candidate-pending-owner-review",
+          "status": "approved",
           "nativeSize": [
             564,
             278
@@ -3445,10 +3446,14 @@
           "repositoryPNG": "docs/chapter-07/artwork/review/batch-b2/portrait-items-v02/P02_leisurely_gentleman_composite_v02_564x278.png",
           "repositoryGitBlob": "8c64d054a05018e432d97dda2780064822c0d838",
           "nativeSHA256": "a45557c1bcfd1a11e061e37c52c67ee744f896af0fce31df8c70431dd7691d28",
-          "scope": "Candidate only; notForGameplay=true; no canonical storyboard binding, game activation, merge or deployment."
+          "scope": "Review branch approval only; no canonical storyboard binding, game activation, main merge or deployment.",
+          "approval": "Nate, 2026-12-17: approved (after the I05 inspection v03 revision)."
         },
-        "displayScale": 1
-      }
+        "status": "approved",
+        "displayScale": 1,
+        "approval": "Nate, 2026-12-17: approved (after the I05 inspection v03 revision)."
+      },
+      "notes": "One default pose initially; no redundant expressive poses unless needed."
     },
     {
       "id": "ch7_car_salesman:default",
@@ -3961,11 +3966,10 @@
             96
           ],
           "format": "RGBA PNG hard alpha",
-          "status": "candidate-pending-owner-review",
-          "selected": null,
-          "candidate": {
+          "status": "approved",
+          "selected": {
             "revision": "I04a_brown_fedora_slot_v01_96x96",
-            "status": "candidate-pending-owner-review",
+            "status": "approved",
             "nativeSize": [
               96,
               96
@@ -3974,7 +3978,7 @@
             "repositoryPNG": "docs/chapter-07/artwork/review/batch-b2/portrait-items-v02/I04a_brown_fedora_slot_v01_96x96.png",
             "repositoryGitBlob": "a65659df455e201ead7ca66bbfaca8bbac45f78c",
             "nativeSHA256": "b614f3c1c0290529c4f08b2bb7ddf5dc877672ccb73233d2bf2186b6c8eebc71",
-            "scope": "Candidate only; notForGameplay=true; no canonical storyboard binding, game activation, merge or deployment.",
+            "scope": "Review branch approval only; no canonical storyboard binding, game activation, main merge or deployment.",
             "alphaValues": [
               0,
               255
@@ -3982,7 +3986,8 @@
             "displayScale": 4,
             "preview": "docs/chapter-07/artwork/review/batch-b2/portrait-items-v02/I04a_brown_fedora_slot_v01_4x.png",
             "previewGitBlob": "9988863273b3ce4f0fa8ae03f0a601eb66fc3ae9",
-            "previewSHA256": "4530149d81e76d1c4d74bbb48f880d6ba8854ce93c188810ecb4748c1af6d3ce"
+            "previewSHA256": "4530149d81e76d1c4d74bbb48f880d6ba8854ce93c188810ecb4748c1af6d3ce",
+            "approval": "Nate, 2026-12-17: approved (after the I05 inspection v03 revision)."
           }
         },
         {
@@ -3992,11 +3997,10 @@
             451
           ],
           "format": "opaque PNG, native 1× (verified Chapter 6 dinner voucher inspect record)",
-          "status": "candidate-pending-owner-review",
-          "selected": null,
-          "candidate": {
+          "status": "approved",
+          "selected": {
             "revision": "I04b_brown_fedora_inspect_v02_565x451",
-            "status": "candidate-pending-owner-review",
+            "status": "approved",
             "nativeSize": [
               565,
               451
@@ -4005,8 +4009,9 @@
             "repositoryPNG": "docs/chapter-07/artwork/review/batch-b2/portrait-items-v02/I04b_brown_fedora_inspect_v02_565x451.png",
             "repositoryGitBlob": "ddfc22ec44bad9770b4da2992bcfe204cce3a909",
             "nativeSHA256": "567554deed4bde6f3b5a35f2d9444a074595cc7ff500e3e213ff3b21f9cdadcd",
-            "scope": "Candidate only; notForGameplay=true; no canonical storyboard binding, game activation, merge or deployment.",
-            "displayScale": 1
+            "scope": "Review branch approval only; no canonical storyboard binding, game activation, main merge or deployment.",
+            "displayScale": 1,
+            "approval": "Nate, 2026-12-17: approved (after the I05 inspection v03 revision)."
           }
         }
       ]
@@ -4025,11 +4030,10 @@
             96
           ],
           "format": "RGBA PNG hard alpha",
-          "status": "candidate-pending-owner-review",
-          "selected": null,
-          "candidate": {
+          "status": "approved",
+          "selected": {
             "revision": "I05a_pocket_periscope_slot_v01_96x96",
-            "status": "candidate-pending-owner-review",
+            "status": "approved",
             "nativeSize": [
               96,
               96
@@ -4038,7 +4042,7 @@
             "repositoryPNG": "docs/chapter-07/artwork/review/batch-b2/portrait-items-v02/I05a_pocket_periscope_slot_v01_96x96.png",
             "repositoryGitBlob": "cab56bf2230dc027906c3ea7d1b8ac1d73b736cd",
             "nativeSHA256": "5e4625afca9e2874cb67c4fbeb8a0aed690247061b4a1f70cfff07ef7b075cb6",
-            "scope": "Candidate only; notForGameplay=true; no canonical storyboard binding, game activation, merge or deployment.",
+            "scope": "Review branch approval only; no canonical storyboard binding, game activation, main merge or deployment.",
             "alphaValues": [
               0,
               255
@@ -4046,7 +4050,8 @@
             "displayScale": 4,
             "preview": "docs/chapter-07/artwork/review/batch-b2/portrait-items-v02/I05a_pocket_periscope_slot_v01_4x.png",
             "previewGitBlob": "ccec6bc1804c1541a3e80c59ee6e90e1adf0bec7",
-            "previewSHA256": "cd03d2e03266e223d10b66bf7f7c5fff31d131b44193cadc74b7d36a660992e6"
+            "previewSHA256": "cd03d2e03266e223d10b66bf7f7c5fff31d131b44193cadc74b7d36a660992e6",
+            "approval": "Nate, 2026-12-17: approved (after the I05 inspection v03 revision)."
           }
         },
         {
@@ -4056,11 +4061,10 @@
             451
           ],
           "format": "opaque PNG, native 1× (verified Chapter 6 dinner voucher inspect record)",
-          "status": "candidate-pending-owner-review",
-          "selected": null,
-          "candidate": {
+          "status": "approved",
+          "selected": {
             "revision": "I05b_pocket_periscope_inspect_v03_565x451",
-            "status": "candidate-pending-owner-review",
+            "status": "approved",
             "nativeSize": [
               565,
               451
@@ -4069,8 +4073,9 @@
             "repositoryPNG": "docs/chapter-07/artwork/review/batch-b2/portrait-items-v02/I05b_pocket_periscope_inspect_v03_565x451.png",
             "repositoryGitBlob": "a5e1421c75de9edb1505f8c6f3bc683c3a8926f3",
             "nativeSHA256": "bb6f1ecdefb042a41422df15b6129d3e4e5e28ad5d51ac39937595f7089ced53",
-            "scope": "Candidate only; notForGameplay=true; no canonical storyboard binding, game activation, merge or deployment.",
-            "displayScale": 1
+            "scope": "Review branch approval only; no canonical storyboard binding, game activation, main merge or deployment.",
+            "displayScale": 1,
+            "approval": "Nate, 2026-12-17: approved (after the I05 inspection v03 revision)."
           },
           "priorCandidate": {
             "revision": "I05b_pocket_periscope_inspect_v02_565x451",

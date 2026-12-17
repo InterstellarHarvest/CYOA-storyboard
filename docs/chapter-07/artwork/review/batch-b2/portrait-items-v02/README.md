@@ -1,6 +1,6 @@
 # Chapter 7 — Batch B2 portrait and inventory review (v03 I05 revision)
 
-**Status: candidate pending Nate's approval.** Review-only, notForGameplay. B1 and B2 environment approvals remain untouched. Six native candidate assets, one 1× portrait composite and two exact 4× slot previews. No narrative, manifest or game changes.
+**Status: owner-approved, binding pending (2026-12-17).** Review-only, notForGameplay. B1 and B2 environment approvals remain untouched. Six native candidate assets, one 1× portrait composite and two exact 4× slot previews. No narrative, manifest or game changes.
 
 ## P02 — elderly gentleman (hatless)
 
@@ -36,4 +36,4 @@ Revised following owner feedback: a three-quarter elevated perspective, recessed
 
 All six runtime-format candidate files have exact required dimensions and formats; native portrait and slot alpha values are strictly 0/255. The opaque composite is the exact result of compositing the two native layers. Both 4× slot previews are exact nearest-neighbor. Native paint correction on the new backplate changed exactly 408 pixels; [delta mask](qa/P02a_bg_car_color_delta_mask_v02_564x278.png) and [uncorrected new backplate](qa/P02a_leisurely_gentleman_bg_v01_564x278.png) are QA-only, not review candidates. [Receipt and hashes](CH7_BATCH_B2_PORTRAIT_ITEMS_REVIEW_v02.json).
 
-No approval is inferred. Await owner review before stamping selections or starting Batch C.
+Nate approved the package after reviewing the v03 periscope inspection. [Owner approval receipt](CH7_BATCH_B2_PORTRAIT_ITEMS_APPROVAL.json). B2 artwork review complete; Batch C next.
