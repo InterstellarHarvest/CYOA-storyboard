@@ -82,12 +82,13 @@
     {
       "batch": "B",
       "title": "Moving sidewalks, conventional walking and lost property",
-      "status": "B1-approved-B2-environment-targeted-v03-review-B2-portraits-items-pending",
+      "status": "B1-and-B2-environments-approved-B2-portrait-items-pending",
       "reviewReceipt": "docs/chapter-07/artwork/review/batch-b1/car-color-v03/CH7_BATCH_B1_CAR_COLOR_REVISION_v03.json",
       "approvalReceipt": "docs/chapter-07/artwork/review/batch-b1/car-color-v03/CH7_BATCH_B1_APPROVAL.json",
       "environmentReviewReceipt": "docs/chapter-07/artwork/review/batch-b2/environments-v02/CH7_BATCH_B2_ENVIRONMENT_REVISION_v02.json",
       "targetedRefinementReceipt": "docs/chapter-07/artwork/review/batch-b2/targeted-v03/CH7_BATCH_B2_TARGETED_REFINEMENT_v03.json",
-      "reviewIndex": "docs/chapter-07/artwork/review/batch-b2/targeted-v03/README.md"
+      "reviewIndex": "docs/chapter-07/artwork/review/batch-b2/targeted-v03/README.md",
+      "environmentApprovalReceipt": "docs/chapter-07/artwork/review/batch-b2/targeted-v03/CH7_BATCH_B2_ENVIRONMENT_APPROVAL.json"
     },
     {
       "batch": "C",
@@ -837,22 +838,24 @@
           "trigger": "Node-specific; post-press stop",
           "brief": "Belt and markers stationary, maintenance attendant if foreground narrative warrants.",
           "priority": "required",
-          "status": "candidate-pending-owner-review",
-          "selected": null,
-          "notes": "Anchor candidates, not final selector predicates; validate against full graph, compact results and actual viewer/game support before canonical binding.",
-          "candidate": {
-            "status": "candidate-pending-owner-review",
-            "repositoryPNG": "docs/chapter-07/artwork/review/batch-b2/targeted-v03/B06_stopped_v03_314x206.png",
-            "repositoryGitBlob": "2c57b5a2021e40aad95c8b0a80d498885a9dc083",
+          "status": "approved",
+          "selected": {
+            "revision": "B06_stopped_v03_314x206",
+            "status": "approved",
             "nativeSize": [
               314,
               206
             ],
+            "repositoryPNG": "docs/chapter-07/artwork/review/batch-b2/targeted-v03/B06_stopped_v03_314x206.png",
+            "repositoryGitBlob": "2c57b5a2021e40aad95c8b0a80d498885a9dc083",
             "nativeSHA256": "11e7162873d7b6d14167a2d3cb1ab1b3874b3d3d1d2cf2f4206e27e9d51dca7e",
             "preview": "docs/chapter-07/artwork/review/batch-b2/targeted-v03/B06_stopped_v03_4x.png",
             "previewGitBlob": "c35cc505f743ff5a9c785e99f740c4e1634a13bd",
-            "revision": "v03 targeted refinement: cleaner character and larger typography"
+            "displayScale": 4,
+            "approval": "Nate, 2026-12-17: approved",
+            "scope": "Review branch approval only; no canonical storyboard binding, game activation, main merge or deployment."
           },
+          "notes": "Anchor candidates, not final selector predicates; validate against full graph, compact results and actual viewer/game support before canonical binding.",
           "priorCandidate": {
             "status": "candidate-pending-owner-review",
             "repositoryPNG": "docs/chapter-07/artwork/review/batch-b2/environments-v02/B06_stopped_v02_314x206.png",
@@ -910,7 +913,7 @@
       "format": "opaque PNG",
       "brief": "Accessible control cabinet; mechanical velocity controls and latch. Locked/accessible/equalized/economy visual states without extra machinery or duplicated views.",
       "storyboardStatus": "not-started",
-      "status": "candidate-pending-owner-review",
+      "status": "approved",
       "nodes": [
         "ch7_sidewalk_cabinet",
         "ch7_cabinet_equal",
@@ -932,22 +935,24 @@
           "trigger": "ch7_cabinet_locked or node-specific selector",
           "brief": "Cabinet latch closed; no access to switches.",
           "priority": "required",
-          "status": "candidate-pending-owner-review",
-          "selected": null,
-          "notes": "Anchor candidates, not final selector predicates; validate against full graph, compact results and actual viewer/game support before canonical binding.",
-          "candidate": {
-            "status": "candidate-pending-owner-review",
-            "repositoryPNG": "docs/chapter-07/artwork/review/batch-b2/targeted-v03/B07_locked_v03_314x206.png",
-            "repositoryGitBlob": "22e5864a7a1555095c0fa961e7f71dfa745ec911",
+          "status": "approved",
+          "selected": {
+            "revision": "B07_locked_v03_314x206",
+            "status": "approved",
             "nativeSize": [
               314,
               206
             ],
+            "repositoryPNG": "docs/chapter-07/artwork/review/batch-b2/targeted-v03/B07_locked_v03_314x206.png",
+            "repositoryGitBlob": "22e5864a7a1555095c0fa961e7f71dfa745ec911",
             "nativeSHA256": "ad04f6d6bce4e03765b8cea36876375b608e123413ba078a2724b42fd18f9e64",
             "preview": "docs/chapter-07/artwork/review/batch-b2/targeted-v03/B07_locked_v03_4x.png",
             "previewGitBlob": "590f95657c3250a1f069cf0003097b6f9f9c65d0",
-            "revision": "v03 targeted refinement: cleaner character and larger typography"
+            "displayScale": 4,
+            "approval": "Nate, 2026-12-17: approved",
+            "scope": "Review branch approval only; no canonical storyboard binding, game activation, main merge or deployment."
           },
+          "notes": "Anchor candidates, not final selector predicates; validate against full graph, compact results and actual viewer/game support before canonical binding.",
           "priorCandidate": {
             "status": "candidate-pending-owner-review",
             "repositoryPNG": "docs/chapter-07/artwork/review/batch-b2/environments-v02/B07_locked_v02_314x206.png",
@@ -971,27 +976,14 @@
           "trigger": "ch7_exec_economy or ch7_cabinet_equalized; mutually compatible gauge readings",
           "brief": "Same switches/needle positions; differentiated economy and equal speeds via local dial/indicator masks, not a new set.",
           "priority": "required",
-          "status": "candidate-pending-owner-review",
+          "status": "approved",
           "selected": null,
-          "notes": "Anchor candidates, not final selector predicates; validate against full graph, compact results and actual viewer/game support before canonical binding. One work package contains two distinct state candidates; equalized cannot be selected just from the persistent historical flag.",
+          "notes": "Anchor candidates, not final selector predicates; validate against full graph, compact results and actual viewer/game support before canonical binding. One work package contains two distinct state candidates; equalized cannot be selected just from the persistent historical flag. Both state-specific images are owner-approved; individual selections recorded in stateCandidates[].selected, never treat as one shared frame.",
           "stateCandidates": [
             {
               "id": "economy",
               "anchor": "ch7_sidewalk_cabinet",
               "trigger": "ch7_exec_economy and cabinet accessible, not ch7_cabinet_equal",
-              "candidate": {
-                "status": "candidate-pending-owner-review",
-                "repositoryPNG": "docs/chapter-07/artwork/review/batch-b2/targeted-v03/B07_economy_v03_314x206.png",
-                "repositoryGitBlob": "ef6a466b6d04fefd248a648df3efffa90efb1d85",
-                "nativeSize": [
-                  314,
-                  206
-                ],
-                "nativeSHA256": "073b68e30240b0b6e331e6c4b29a6bc7b89846072cca05213b9d072cca9bb149",
-                "preview": "docs/chapter-07/artwork/review/batch-b2/targeted-v03/B07_economy_v03_4x.png",
-                "previewGitBlob": "2d5ee77231e3478af0daa8bc17bc9ca182835668",
-                "revision": "v03 targeted refinement: cleaner character and larger typography"
-              },
               "priorCandidate": {
                 "status": "candidate-pending-owner-review",
                 "repositoryPNG": "docs/chapter-07/artwork/review/batch-b2/environments-v02/B07_economy_v02_314x206.png",
@@ -1004,25 +996,29 @@
                 "preview": "docs/chapter-07/artwork/review/batch-b2/environments-v02/B07_economy_v02_4x.png",
                 "previewGitBlob": "6efa9b758f1b0f2f8cd465a279c75ad6d5c17a6b",
                 "revision": "v02 owner feedback: legibility, environmental-scale NPCs/props"
-              }
+              },
+              "selected": {
+                "revision": "B07_economy_v03_314x206",
+                "status": "approved",
+                "nativeSize": [
+                  314,
+                  206
+                ],
+                "repositoryPNG": "docs/chapter-07/artwork/review/batch-b2/targeted-v03/B07_economy_v03_314x206.png",
+                "repositoryGitBlob": "ef6a466b6d04fefd248a648df3efffa90efb1d85",
+                "nativeSHA256": "073b68e30240b0b6e331e6c4b29a6bc7b89846072cca05213b9d072cca9bb149",
+                "preview": "docs/chapter-07/artwork/review/batch-b2/targeted-v03/B07_economy_v03_4x.png",
+                "previewGitBlob": "2d5ee77231e3478af0daa8bc17bc9ca182835668",
+                "displayScale": 4,
+                "approval": "Nate, 2026-12-17: approved",
+                "scope": "Review branch approval only; no canonical storyboard binding, game activation, main merge or deployment."
+              },
+              "status": "approved"
             },
             {
               "id": "equalized",
               "anchor": "ch7_cabinet_equal",
               "trigger": "node-specific ch7_cabinet_equal, not persistent flag alone",
-              "candidate": {
-                "status": "candidate-pending-owner-review",
-                "repositoryPNG": "docs/chapter-07/artwork/review/batch-b2/targeted-v03/B07_equalized_v03_314x206.png",
-                "repositoryGitBlob": "e4f30cf8bec0ed60f56adf3a8558517336328f27",
-                "nativeSize": [
-                  314,
-                  206
-                ],
-                "nativeSHA256": "1eca157670b8e695e23a8ba46bb3ee832eea434ef1dc1746586f22f94b799b64",
-                "preview": "docs/chapter-07/artwork/review/batch-b2/targeted-v03/B07_equalized_v03_4x.png",
-                "previewGitBlob": "fd0ddd18ec8ba4dae97535157d228a72ebbe0670",
-                "revision": "v03 targeted refinement: cleaner character and larger typography"
-              },
               "priorCandidate": {
                 "status": "candidate-pending-owner-review",
                 "repositoryPNG": "docs/chapter-07/artwork/review/batch-b2/environments-v02/B07_equalized_v02_314x206.png",
@@ -1035,24 +1031,43 @@
                 "preview": "docs/chapter-07/artwork/review/batch-b2/environments-v02/B07_equalized_v02_4x.png",
                 "previewGitBlob": "021e569732018cdefc1c9acf88dcfa5afb3eb212",
                 "revision": "v02 owner feedback: legibility, environmental-scale NPCs/props"
-              }
+              },
+              "selected": {
+                "revision": "B07_equalized_v03_314x206",
+                "status": "approved",
+                "nativeSize": [
+                  314,
+                  206
+                ],
+                "repositoryPNG": "docs/chapter-07/artwork/review/batch-b2/targeted-v03/B07_equalized_v03_314x206.png",
+                "repositoryGitBlob": "e4f30cf8bec0ed60f56adf3a8558517336328f27",
+                "nativeSHA256": "1eca157670b8e695e23a8ba46bb3ee832eea434ef1dc1746586f22f94b799b64",
+                "preview": "docs/chapter-07/artwork/review/batch-b2/targeted-v03/B07_equalized_v03_4x.png",
+                "previewGitBlob": "fd0ddd18ec8ba4dae97535157d228a72ebbe0670",
+                "displayScale": 4,
+                "approval": "Nate, 2026-12-17: approved",
+                "scope": "Review branch approval only; no canonical storyboard binding, game activation, main merge or deployment."
+              },
+              "status": "approved"
             }
           ]
         }
       ],
-      "selected": null,
-      "candidate": {
-        "status": "candidate-pending-owner-review",
-        "repositoryPNG": "docs/chapter-07/artwork/review/batch-b2/targeted-v03/B07_control_cabinet_v03_314x206.png",
-        "repositoryGitBlob": "10e9bacf77c0993e9a21bec8dfc50f0868432348",
+      "selected": {
+        "revision": "B07_control_cabinet_v03_314x206",
+        "status": "approved",
         "nativeSize": [
           314,
           206
         ],
+        "repositoryPNG": "docs/chapter-07/artwork/review/batch-b2/targeted-v03/B07_control_cabinet_v03_314x206.png",
+        "repositoryGitBlob": "10e9bacf77c0993e9a21bec8dfc50f0868432348",
         "nativeSHA256": "9a2dd89762ee00f719e7d720d8959af028b1e262bbf0dd2073bb250d559034f7",
         "preview": "docs/chapter-07/artwork/review/batch-b2/targeted-v03/B07_control_cabinet_v03_4x.png",
         "previewGitBlob": "17c0a69427a763b4bb3b44d0a1da6f7a10004116",
-        "revision": "v03 targeted refinement: cleaner character and larger typography"
+        "displayScale": 4,
+        "approval": "Nate, 2026-12-17: approved",
+        "scope": "Review branch approval only; no canonical storyboard binding, game activation, main merge or deployment."
       },
       "priorCandidate": {
         "status": "candidate-pending-owner-review",
@@ -1081,7 +1096,7 @@
       "format": "opaque PNG",
       "brief": "Painted starting line alongside ordinary manual walkway, timing station and young uniformed attendant with stopwatch when needed; no random pedestrians.",
       "storyboardStatus": "not-started",
-      "status": "candidate-pending-owner-review",
+      "status": "approved",
       "nodes": [
         "ch7_manual_walk",
         "ch7_manual_ready",
@@ -1100,19 +1115,21 @@
         "07.50"
       ],
       "variants": [],
-      "selected": null,
-      "candidate": {
-        "status": "candidate-pending-owner-review",
-        "repositoryPNG": "docs/chapter-07/artwork/review/batch-b2/environments-v02/B08_manual_walkway_v02_314x206.png",
-        "repositoryGitBlob": "e38ec65c9fa6f52004de8d63d063db00924e8c61",
+      "selected": {
+        "revision": "B08_manual_walkway_v02_314x206",
+        "status": "approved",
         "nativeSize": [
           314,
           206
         ],
+        "repositoryPNG": "docs/chapter-07/artwork/review/batch-b2/environments-v02/B08_manual_walkway_v02_314x206.png",
+        "repositoryGitBlob": "e38ec65c9fa6f52004de8d63d063db00924e8c61",
         "nativeSHA256": "9d1c581efcb257e9991b104941cb8984cfda4bd0d2d50514c5382638aaa4b0ba",
         "preview": "docs/chapter-07/artwork/review/batch-b2/environments-v02/B08_manual_walkway_v02_4x.png",
         "previewGitBlob": "f4117004a9a78bfdd05c17885918e5badb182e8a",
-        "revision": "v02 owner feedback: legibility, environmental-scale NPCs/props"
+        "displayScale": 4,
+        "approval": "Nate, 2026-12-17: approved",
+        "scope": "Review branch approval only; no canonical storyboard binding, game activation, main merge or deployment."
       },
       "priorCandidate": {
         "status": "candidate-pending-owner-review",
@@ -1141,7 +1158,7 @@
       "format": "opaque PNG",
       "brief": "Convergence at automobile exhibition: revolving coral-red demo car with cream roof and chrome, lost property table and pedestrian sign. Establish exact shared layout with C.",
       "storyboardStatus": "not-started",
-      "status": "candidate-pending-owner-review",
+      "status": "approved",
       "nodes": [
         "ch7_auto_approach"
       ],
@@ -1149,19 +1166,21 @@
         "07.51"
       ],
       "variants": [],
-      "selected": null,
-      "candidate": {
-        "status": "candidate-pending-owner-review",
-        "repositoryPNG": "docs/chapter-07/artwork/review/batch-b2/environments-v02/B09_auto_approach_v02_314x206.png",
-        "repositoryGitBlob": "a04b9dec0a02574469a0532488348692861f8767",
+      "selected": {
+        "revision": "B09_auto_approach_v02_314x206",
+        "status": "approved",
         "nativeSize": [
           314,
           206
         ],
+        "repositoryPNG": "docs/chapter-07/artwork/review/batch-b2/environments-v02/B09_auto_approach_v02_314x206.png",
+        "repositoryGitBlob": "a04b9dec0a02574469a0532488348692861f8767",
         "nativeSHA256": "89f1047d022d23c563ba888acd847f62f8bde7dafb99aed7576337ef1bb709e7",
         "preview": "docs/chapter-07/artwork/review/batch-b2/environments-v02/B09_auto_approach_v02_4x.png",
         "previewGitBlob": "e70e522c04d679835622f8ee089620f20ef87f7b",
-        "revision": "v02 owner feedback: legibility, environmental-scale NPCs/props"
+        "displayScale": 4,
+        "approval": "Nate, 2026-12-17: approved",
+        "scope": "Review branch approval only; no canonical storyboard binding, game activation, main merge or deployment."
       },
       "priorCandidate": {
         "status": "candidate-pending-owner-review",
@@ -1190,7 +1209,7 @@
       "format": "opaque PNG",
       "brief": "Same exhibit table from nearer view: mismatched shoes, lensless spectacles, tagged toupee, small periscope and recoverable wood ball only when appropriate. No extra collectible.",
       "storyboardStatus": "not-started",
-      "status": "candidate-pending-owner-review",
+      "status": "approved",
       "nodes": [
         "ch7_lost_property",
         "ch7_lost_hat",
@@ -1212,22 +1231,24 @@
           "trigger": "ch7_wood_in_transit and lacks ch6_educational_wooden_ball",
           "brief": "Show only recoverable ball among shoes; remove when retrieved.",
           "priority": "required",
-          "status": "candidate-pending-owner-review",
-          "selected": null,
-          "notes": "Anchor candidates, not final selector predicates; validate against full graph, compact results and actual viewer/game support before canonical binding. All three prop state delta masks are disjoint; compatible combinations may be composed from approved native state images during binding QA. Fedora surrender is transient; do not invent a flag.",
-          "candidate": {
-            "status": "candidate-pending-owner-review",
-            "repositoryPNG": "docs/chapter-07/artwork/review/batch-b2/environments-v02/B10_recoverable_wood_v02_314x206.png",
-            "repositoryGitBlob": "10041e173b39c9824636955d87124a567b16c1fd",
+          "status": "approved",
+          "selected": {
+            "revision": "B10_recoverable_wood_v02_314x206",
+            "status": "approved",
             "nativeSize": [
               314,
               206
             ],
+            "repositoryPNG": "docs/chapter-07/artwork/review/batch-b2/environments-v02/B10_recoverable_wood_v02_314x206.png",
+            "repositoryGitBlob": "10041e173b39c9824636955d87124a567b16c1fd",
             "nativeSHA256": "414dd2bbcb6324854dcdf4894d8a00c1b8febd4487c330db4e39c6d316f6b06d",
             "preview": "docs/chapter-07/artwork/review/batch-b2/environments-v02/B10_recoverable_wood_v02_4x.png",
             "previewGitBlob": "ff42428a461fae8b0637fc087ad701b91acba0aa",
-            "revision": "v02 owner feedback: legibility, environmental-scale NPCs/props"
+            "displayScale": 4,
+            "approval": "Nate, 2026-12-17: approved",
+            "scope": "Review branch approval only; no canonical storyboard binding, game activation, main merge or deployment."
           },
+          "notes": "Anchor candidates, not final selector predicates; validate against full graph, compact results and actual viewer/game support before canonical binding. All three prop state delta masks are disjoint; compatible combinations may be composed from approved native state images during binding QA. Fedora surrender is transient; do not invent a flag.",
           "priorCandidate": {
             "status": "candidate-pending-owner-review",
             "repositoryPNG": "docs/chapter-07/artwork/review/batch-b2/environments-v01/B10_recoverable_wood_v01_314x206.png",
@@ -1250,22 +1271,24 @@
           "trigger": "ch7_periscope_acquired",
           "brief": "Remove periscope from unclaimed table while retaining other objects.",
           "priority": "required",
-          "status": "candidate-pending-owner-review",
-          "selected": null,
-          "notes": "Anchor candidates, not final selector predicates; validate against full graph, compact results and actual viewer/game support before canonical binding. All three prop state delta masks are disjoint; compatible combinations may be composed from approved native state images during binding QA. Fedora surrender is transient; do not invent a flag.",
-          "candidate": {
-            "status": "candidate-pending-owner-review",
-            "repositoryPNG": "docs/chapter-07/artwork/review/batch-b2/environments-v02/B10_periscope_absent_v02_314x206.png",
-            "repositoryGitBlob": "df81b33644113a945016acc6a0aed2322160f208",
+          "status": "approved",
+          "selected": {
+            "revision": "B10_periscope_absent_v02_314x206",
+            "status": "approved",
             "nativeSize": [
               314,
               206
             ],
+            "repositoryPNG": "docs/chapter-07/artwork/review/batch-b2/environments-v02/B10_periscope_absent_v02_314x206.png",
+            "repositoryGitBlob": "df81b33644113a945016acc6a0aed2322160f208",
             "nativeSHA256": "2e8f45289864604c3646d4e9367e55a8e53a18f57c62007f24ce4ba3c8614a4b",
             "preview": "docs/chapter-07/artwork/review/batch-b2/environments-v02/B10_periscope_absent_v02_4x.png",
             "previewGitBlob": "ddb130351601aebf719e90a13816b52886bea896",
-            "revision": "v02 owner feedback: legibility, environmental-scale NPCs/props"
+            "displayScale": 4,
+            "approval": "Nate, 2026-12-17: approved",
+            "scope": "Review branch approval only; no canonical storyboard binding, game activation, main merge or deployment."
           },
+          "notes": "Anchor candidates, not final selector predicates; validate against full graph, compact results and actual viewer/game support before canonical binding. All three prop state delta masks are disjoint; compatible combinations may be composed from approved native state images during binding QA. Fedora surrender is transient; do not invent a flag.",
           "priorCandidate": {
             "status": "candidate-pending-owner-review",
             "repositoryPNG": "docs/chapter-07/artwork/review/batch-b2/environments-v01/B10_periscope_absent_v01_314x206.png",
@@ -1289,22 +1312,24 @@
           "trigger": "Check actual surrender outcome via card ch7_lost_hat/card/leave/direct; no new flag",
           "brief": "Only show returned fedora during text-supported response; no invented persistent art gate.",
           "priority": "cue-review",
-          "status": "candidate-pending-owner-review",
-          "selected": null,
-          "notes": "Anchor candidates, not final selector predicates; validate against full graph, compact results and actual viewer/game support before canonical binding. All three prop state delta masks are disjoint; compatible combinations may be composed from approved native state images during binding QA. Fedora surrender is transient; do not invent a flag.",
-          "candidate": {
-            "status": "candidate-pending-owner-review",
-            "repositoryPNG": "docs/chapter-07/artwork/review/batch-b2/environments-v02/B10_fedora_surrendered_v02_314x206.png",
-            "repositoryGitBlob": "b5473ce346f9ea14edb571c4922f7fb8491573b4",
+          "status": "approved",
+          "selected": {
+            "revision": "B10_fedora_surrendered_v02_314x206",
+            "status": "approved",
             "nativeSize": [
               314,
               206
             ],
+            "repositoryPNG": "docs/chapter-07/artwork/review/batch-b2/environments-v02/B10_fedora_surrendered_v02_314x206.png",
+            "repositoryGitBlob": "b5473ce346f9ea14edb571c4922f7fb8491573b4",
             "nativeSHA256": "f79ab5f97a190e5c34c21ba0b4f817bafdba019e4a566b5a2c0f5e862f55f1ec",
             "preview": "docs/chapter-07/artwork/review/batch-b2/environments-v02/B10_fedora_surrendered_v02_4x.png",
             "previewGitBlob": "7790be2641464dae5fffa1125de7f8ba532276b2",
-            "revision": "v02 owner feedback: legibility, environmental-scale NPCs/props"
+            "displayScale": 4,
+            "approval": "Nate, 2026-12-17: approved",
+            "scope": "Review branch approval only; no canonical storyboard binding, game activation, main merge or deployment."
           },
+          "notes": "Anchor candidates, not final selector predicates; validate against full graph, compact results and actual viewer/game support before canonical binding. All three prop state delta masks are disjoint; compatible combinations may be composed from approved native state images during binding QA. Fedora surrender is transient; do not invent a flag.",
           "priorCandidate": {
             "status": "candidate-pending-owner-review",
             "repositoryPNG": "docs/chapter-07/artwork/review/batch-b2/environments-v01/B10_fedora_surrendered_v01_314x206.png",
@@ -1320,19 +1345,21 @@
           }
         }
       ],
-      "selected": null,
-      "candidate": {
-        "status": "candidate-pending-owner-review",
-        "repositoryPNG": "docs/chapter-07/artwork/review/batch-b2/environments-v02/B10_lost_property_v02_314x206.png",
-        "repositoryGitBlob": "12d498e53df2d4708287a1650704929e1c5525f1",
+      "selected": {
+        "revision": "B10_lost_property_v02_314x206",
+        "status": "approved",
         "nativeSize": [
           314,
           206
         ],
+        "repositoryPNG": "docs/chapter-07/artwork/review/batch-b2/environments-v02/B10_lost_property_v02_314x206.png",
+        "repositoryGitBlob": "12d498e53df2d4708287a1650704929e1c5525f1",
         "nativeSHA256": "b9a66a12703ffec48a1738d5debec87f0d12a317be3c88179e270dac059c865e",
         "preview": "docs/chapter-07/artwork/review/batch-b2/environments-v02/B10_lost_property_v02_4x.png",
         "previewGitBlob": "94a55091710292f2dcbcb125504122e916bde20f",
-        "revision": "v02 owner feedback: legibility, environmental-scale NPCs/props"
+        "displayScale": 4,
+        "approval": "Nate, 2026-12-17: approved",
+        "scope": "Review branch approval only; no canonical storyboard binding, game activation, main merge or deployment."
       },
       "priorCandidate": {
         "status": "candidate-pending-owner-review",

@@ -1,6 +1,6 @@
 # Chapter 7 — Batch B2 environments v02
 
-**Superseded in part by [targeted v03 refinements](../targeted-v03/README.md).** Six v02 frames remain current; B06 stopped and all four cabinet frames are superseded. Pending owner review. Supersedes [v01](../environments-v01/README.md). All opaque 314×206 native PNGs, plus exact nearest-neighbor 1256×824 previews. No global palette cap.
+**Superseded in part by [targeted v03 refinements](../targeted-v03/README.md).** Six v02 frames remain current; B06 stopped and all four cabinet frames are superseded. The six retained v02 frames were approved by Nate, 2026-12-17, with the five v03 replacements. See [approval receipt](../targeted-v03/CH7_BATCH_B2_ENVIRONMENT_APPROVAL.json). Supersedes [v01](../environments-v01/README.md). All opaque 314×206 native PNGs, plus exact nearest-neighbor 1256×824 previews. No global palette cap.
 
 Owner feedback: better control lettering, more consistent in-scene NPCs, legible pedestrian exit sign, less detailed lost-property NPC/props, and check all variants.
 

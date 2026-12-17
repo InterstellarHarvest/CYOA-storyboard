@@ -1,6 +1,6 @@
 # Chapter 7 — Batch B2 targeted refinements v03
 
-**Five revised frames pending owner review.** Owner feedback: stopped-sidewalk NPC too pixelated and cabinet controls still illegible. The other six B2 v02 candidates are unchanged. Main scene artwork remains native 314×206 opaque RGB, permanent exact 1256×824 nearest-neighbor previews.
+**Owner-approved complete B2 environment set (Nate, 2026-12-17).** Five v03 frames and the six retained v02 frames. Owner feedback: stopped-sidewalk NPC too pixelated and cabinet controls still illegible. The other six B2 v02 candidates are unchanged. Main scene artwork remains native 314×206 opaque RGB, permanent exact 1256×824 nearest-neighbor previews.
 
 - B06: replacement maintenance attendant, standing a few steps closer in a plain khaki jacket and dark teal trousers; coherent color clusters, natural adult proportions. Composed on the exact approved B1 background, with v02 depressed stop button copied unchanged.
 - B07: larger enamel plates with the complete LEISURELY, BUSINESS and EXECUTIVE labels, bold cabinet title and locked warning; ECONOMY MODE indicator re-lettered. All dial positions, switches and surrounding environment preserved. Four shared headings and three open control-label plates pixel-identical across variants.
@@ -26,4 +26,6 @@
 | B10 periscope absent | [1×](../environments-v02/B10_periscope_absent_v02_314x206.png) | [4×](../environments-v02/B10_periscope_absent_v02_4x.png) |
 | B10 fedora surrendered | [1×](../environments-v02/B10_fedora_surrendered_v02_314x206.png) | [4×](../environments-v02/B10_fedora_surrendered_v02_4x.png) |
 
-[QA and hash receipt](CH7_BATCH_B2_TARGETED_REFINEMENT_v03.json). Built-in ImageGen for replacement figure, localized native pixel assembly and deterministic larger cabinet lettering. Five v03 candidates plus six v02 candidates comprise the current eleven-frame B2 environment review set. B2 portrait and inventory remain pending. No canonical artwork, narrative, mechanics, gameplay activation, main branch or deployment changes.
+[QA and hash receipt](CH7_BATCH_B2_TARGETED_REFINEMENT_v03.json). Built-in ImageGen for replacement figure, localized native pixel assembly and deterministic larger cabinet lettering. Five v03 selections plus six v02 selections comprise the approved eleven-frame B2 environment set. B2 portrait and inventory remain pending. No canonical artwork, narrative, mechanics, gameplay activation, main branch or deployment changes.
+
+[Owner approval receipt](CH7_BATCH_B2_ENVIRONMENT_APPROVAL.json).
