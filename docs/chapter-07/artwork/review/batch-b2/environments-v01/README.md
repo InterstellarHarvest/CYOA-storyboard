@@ -1,6 +1,6 @@
 # Chapter 7 — Batch B2 environments v01
 
-**Eleven native candidate frames pending owner review.** Batch B1 v03 remains approved. Four new camera foundations and seven local or closely related action states. The approved B1 executive exit is the source for the stopped variant. All 1× frames are 314×206, all 4× previews are exact 1256×824 nearest-neighbor, opaque RGB. No blanket palette cap. The approach and the lost-property table share the coral-red demonstration automobile, cream roof, chrome, and glass arcade established in B1.
+**Superseded by [v02 environment corrections](../environments-v02/README.md).** Historical v01 candidate set. Batch B1 v03 remains approved. Four new camera foundations and seven local or closely related action states. The approved B1 executive exit is the source for the stopped variant. All 1× frames are 314×206, all 4× previews are exact 1256×824 nearest-neighbor, opaque RGB. No blanket palette cap. The approach and the lost-property table share the coral-red demonstration automobile, cream roof, chrome, and glass arcade established in B1.
 
 [Native contact sheet](CH7_batch_B2_environments_1x.png) · [Automobile approach 1×/4× comparison](B09_auto_approach_v01_1x_4x_comparison.png) · [Lost property 1×/4× comparison](B10_lost_property_v01_1x_4x_comparison.png)
 
