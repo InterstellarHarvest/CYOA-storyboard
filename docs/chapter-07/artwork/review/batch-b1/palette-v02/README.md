@@ -1,6 +1,6 @@
 # Chapter 7 — Batch B1 palette revision v02
 
-**Seven current candidates pending owner review.** Owner feedback: palette too limited, particularly the elderly woman. All five independent cameras and two related variants have been restored from original source-color samples, without a forced global palette cap. Prior layout preserved. No narrative or gameplay changes.
+**Superseded by [car-color revision v03](../car-color-v03/README.md).** Seven historical v02 candidates. Owner feedback: palette too limited, particularly the elderly woman. All five independent cameras and two related variants have been restored from original source-color samples, without a forced global palette cap. Prior layout preserved. No narrative or gameplay changes.
 
 [Five base-camera before/after comparison at native resolution](CH7_batch_B1_palette_comparison_1x.png) · [B03 before/after at real 4×](B03_palette_v01_v02_4x_comparison.png) · [Current native contact sheet](CH7_batch_B1_v02_review_1x.png)
 
