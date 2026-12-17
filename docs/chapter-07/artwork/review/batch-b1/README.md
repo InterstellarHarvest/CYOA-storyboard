@@ -1,8 +1,8 @@
 # Chapter 7 — Batch B1 | Moving sidewalks
 
-**Current candidates: [Batch B1 car-color revision v03](car-color-v03/README.md).** v01 and [v02 palette restoration](palette-v02/README.md) are superseded as review candidates; original files retained for history.
+**Approved selections: [Batch B1 car-color revision v03](car-color-v03/README.md).** v01 and [v02 palette restoration](palette-v02/README.md) are superseded by the approved v03 artwork; original files retained for history.
 
-**Seven native candidates, pending owner review.** Batch A approved/accepted selections are untouched. B01 and B02 share the same promenade camera. Five independent camera foundations, two targeted states. Each has exact 314×206 native and 1256×824 4× nearest-neighbor permanent preview files.
+**Historical v01 candidates below (superseded).** Batch A approved/accepted selections are untouched. B01 and B02 share the same promenade camera. Five independent camera foundations, two targeted states. Each has exact 314×206 native and 1256×824 4× nearest-neighbor permanent preview files.
 
 [Native contact sheet](CH7_batch_B1_main_review_1x.png) · [Economy 4× comparison](B01_economy_states_4x_comparison.png) · [Fedora 4× comparison](B04_fedora_states_4x_comparison.png)
 
