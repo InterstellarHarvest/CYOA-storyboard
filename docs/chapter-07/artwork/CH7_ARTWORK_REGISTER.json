@@ -140,14 +140,17 @@
     {
       "batch": "D",
       "title": "Automatic Taxi Service",
-      "status": "D01-D02-and-ModelC-portrait-pending-owner-review-D03-focus-planned",
+      "status": "D01-D02-portrait-driver-focus-pending-owner-review-D03-map-planned",
       "d01ReviewReceipt": "docs/chapter-07/artwork/review/taxi-stand-pilot/CH7_D01_TAXI_STAND_RECEIPT.json",
       "d01ReviewIndex": "docs/chapter-07/artwork/review/taxi-stand-pilot/README.md",
-      "latestCheckpoint": "docs/chapter-07/artwork/review/taxi-driver-portrait/CONTINUATION_CHECKPOINT.md",
+      "latestCheckpoint": "docs/chapter-07/artwork/review/taxi-driver-focus/CONTINUATION_CHECKPOINT.md",
       "d02ReviewReceipt": "docs/chapter-07/artwork/review/taxi-driver-pilot/CH7_D02_DRIVER_REVIEW_RECEIPT.json",
       "d02ReviewIndex": "docs/chapter-07/artwork/review/taxi-driver-pilot/README.md",
       "driverPortraitReceipt": "docs/chapter-07/artwork/review/taxi-driver-portrait/CH7_MODELC_PORTRAIT_RECEIPT.json",
-      "driverPortraitReviewIndex": "docs/chapter-07/artwork/review/taxi-driver-portrait/README.md"
+      "driverPortraitReviewIndex": "docs/chapter-07/artwork/review/taxi-driver-portrait/README.md",
+      "driverFocusReceipt": "docs/chapter-07/artwork/review/taxi-driver-focus/CH7_MODELC_DRIVER_FOCUS_RECEIPT.json",
+      "driverFocusReviewIndex": "docs/chapter-07/artwork/review/taxi-driver-focus/README.md",
+      "driverBadgeOwnerFeedback": "docs/chapter-07/artwork/review/taxi-driver-focus/OWNER_FEEDBACK.md"
     },
     {
       "batch": "E",
@@ -4886,13 +4889,57 @@
       "nodes": [
         "ch7_taxi_inspect"
       ],
-      "status": "planned-unstarted",
+      "status": "candidates-pending-owner-review",
       "selected": null,
       "runtime": "Chapter 6 approved focusProductionPolicy verifies game/js/stage.js ART_SPEC and storyboard docs/108: native 564×278 at 1×, NOT 565×451 (item inspection/Scene Pickup). The current Chapter 7 565×451 placeholder needs art-registry-only correction at binding after verification. Produce independent wide native focus art, not crops/resizes of main scenes or inspection masters.",
       "registeredPlaceholderDimensions": [
         565,
         451
-      ]
+      ],
+      "proposedCalibrated": {
+        "identification": {
+          "revision": "F02a_ModelC_identification_v02_small_badge_564x278",
+          "label": "Front identification: corrected small MODEL C badge",
+          "status": "candidate-pending-owner-review",
+          "nativeSize": [
+            564,
+            278
+          ],
+          "format": "RGB PNG opaque",
+          "repositoryPNG": "docs/chapter-07/artwork/review/taxi-driver-focus/F02a_ModelC_identification_v02_small_badge_564x278.png",
+          "repositoryGitBlob": "8e269e11f17d36b393eeda03c17c38b64768f97c",
+          "nativeSHA256": "0cdf79f9c690ebbb55abee1e73a9d2b2e23ac2beca48b64a970cadec70b83c95",
+          "preview": "docs/chapter-07/artwork/review/taxi-driver-focus/F02a_ModelC_identification_v02_small_badge_4x.png",
+          "previewGitBlob": "e8e2c52a211562084cd505adb07f54cbef17086d",
+          "previewSHA256": "1cc7c114a6785e674bd7159fe9c5f7a23f16b04651dd4009205fbefc1cb6367b",
+          "displayScale": 4,
+          "preview2x": "docs/chapter-07/artwork/review/taxi-driver-focus/F02a_ModelC_identification_v02_small_badge_2x.png",
+          "scope": "Review-only independent inspection camera; no canonical or runtime binding.",
+          "deltaMask": "docs/chapter-07/artwork/review/taxi-driver-focus/qa/front_small_badge_delta_mask_564x278.png",
+          "deltaPixels": 11239,
+          "ownerRuling": "Small MODEL C badge only; full identification stays in narrative. Oversized chest plaque rejected."
+        },
+        "rearServiceInstructions": {
+          "revision": "F02b_ModelC_service_instructions_v01_564x278",
+          "label": "Rear service instructions",
+          "status": "candidate-pending-owner-review",
+          "nativeSize": [
+            564,
+            278
+          ],
+          "format": "RGB PNG opaque",
+          "repositoryPNG": "docs/chapter-07/artwork/review/taxi-driver-focus/F02b_ModelC_service_instructions_v01_564x278.png",
+          "repositoryGitBlob": "8ab28108f545b8dbcad132918377d9c5317bfd59",
+          "nativeSHA256": "096e46eee091db598a9ace25066fc7fd5f3070b76c40e310a11c175d6aaf697d",
+          "preview": "docs/chapter-07/artwork/review/taxi-driver-focus/F02b_ModelC_service_instructions_v01_4x.png",
+          "previewGitBlob": "88962105cac323415f4c516eefd463729abd3fb7",
+          "previewSHA256": "8098376ffd656cbc43bfd3e0809089de3694831a515288f06d8171b0ceebd583",
+          "displayScale": 4,
+          "preview2x": "docs/chapter-07/artwork/review/taxi-driver-focus/F02b_ModelC_service_instructions_v01_2x.png",
+          "scope": "Review-only independent inspection camera; no canonical or runtime binding."
+        }
+      },
+      "reviewNotes": "Nate: label too large on npc chest. Front v02 restores small MODEL C badge only; full municipal identification remains narrative. Rear service plate belongs after cooperation/periscope, not initial eye-contact/head-tracking. Proposed only; reconcile Focus/main timing during later binding."
     }
   ],
   "items": [
