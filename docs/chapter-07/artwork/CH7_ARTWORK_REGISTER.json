@@ -165,16 +165,18 @@
     {
       "batch": "E",
       "title": "Monorail of Tomorrow",
-      "status": "E01-E03-P06-candidates-pending-review-rest-planned",
+      "status": "E01-E04-P06-candidates-pending-review-rest-planned",
       "stationPilotReceipt": "docs/chapter-07/artwork/review/monorail-station-pilot/CH7_MONORAIL_STATION_RECEIPT.json",
       "stationPilotReviewIndex": "docs/chapter-07/artwork/review/monorail-station-pilot/README.md",
-      "latestCheckpoint": "docs/chapter-07/artwork/review/monorail-route-map/CONTINUATION_CHECKPOINT.md",
+      "latestCheckpoint": "docs/chapter-07/artwork/review/monorail-pressure/CONTINUATION_CHECKPOINT.md",
       "stationTitleRevisionReceipt": "docs/chapter-07/artwork/review/monorail-station-pilot/title-v02/CH7_E01_TITLE_REVISION_RECEIPT.json",
       "stationTitleRevisionReviewIndex": "docs/chapter-07/artwork/review/monorail-station-pilot/title-v02/README.md",
       "attendantPortraitReceipt": "docs/chapter-07/artwork/review/monorail-attendant-portrait/CH7_MONORAIL_ATTENDANT_PORTRAIT_RECEIPT.json",
       "attendantPortraitReviewIndex": "docs/chapter-07/artwork/review/monorail-attendant-portrait/README.md",
       "routeMapReceipt": "docs/chapter-07/artwork/review/monorail-route-map/CH7_E03_ROUTE_MAP_RECEIPT.json",
-      "routeMapReviewIndex": "docs/chapter-07/artwork/review/monorail-route-map/README.md"
+      "routeMapReviewIndex": "docs/chapter-07/artwork/review/monorail-route-map/README.md",
+      "pressureReceipt": "docs/chapter-07/artwork/review/monorail-pressure/CH7_E04_PRESSURE_RECEIPT.json",
+      "pressureReviewIndex": "docs/chapter-07/artwork/review/monorail-pressure/README.md"
     },
     {
       "batch": "F",
@@ -3339,7 +3341,7 @@
       "format": "opaque PNG",
       "brief": "Polished panels conceal simulator underside; thick rubber hoses, pressure gauge and small dial. No early full reveal; normal/increased/decreased needle.",
       "storyboardStatus": "not-started",
-      "status": "planned-unstarted",
+      "status": "candidates-pending-owner-review",
       "nodes": [
         "ch7_mono_structure",
         "ch7_mono_pressure_dial"
@@ -3356,12 +3358,78 @@
           "trigger": "ch7_mono_pressure = increased/decreased; default normal",
           "brief": "Gauge and dial positions only. No early hazard reveal.",
           "priority": "required",
-          "status": "planned-unstarted",
+          "status": "candidates-pending-owner-review",
           "selected": null,
-          "notes": "Anchor candidates, not final selector predicates; validate against full graph, compact results and actual viewer/game support before canonical binding."
+          "notes": "Anchor candidates, not final selector predicates; validate against full graph, compact results and actual viewer/game support before canonical binding.",
+          "proposedCalibrated": {
+            "increased": {
+              "revision": "E04b_pressure_increased_v01_314x206",
+              "label": "increased",
+              "status": "candidate-pending-owner-review",
+              "nativeSize": [
+                314,
+                206
+              ],
+              "format": "RGB PNG",
+              "repositoryPNG": "docs/chapter-07/artwork/review/monorail-pressure/E04b_pressure_increased_v01_314x206.png",
+              "repositoryGitBlob": "5e8f18541aca52933504f6ae7d97bf0f1863e9f2",
+              "nativeSHA256": "d6fe8f2a72ad95e9f940f0ae90e6c7bc94f1006343e0402dc65ccd7991f44172",
+              "preview": "docs/chapter-07/artwork/review/monorail-pressure/E04b_pressure_increased_v01_4x.png",
+              "previewGitBlob": "b1100bf4abeb437a02a64002ce5a0f099f9ca711",
+              "previewSHA256": "c741234a98af4c3cfc77f4c0204c846ee38ce9aed6cbd32e5c280f5eb2fe04d6",
+              "displayScale": 4,
+              "deltaParent": "docs/chapter-07/artwork/review/monorail-pressure/E04a_underplatform_normal_v01_314x206.png",
+              "deltaMask": "docs/chapter-07/artwork/review/monorail-pressure/qa/E04b_pressure_increased_v01_delta_mask_314x206.png",
+              "deltaPixels": 69,
+              "scope": "Review only. Physical pressure flag while E04 displayed; no override of E01 folded choice result or canonical/runtime binding."
+            },
+            "decreased": {
+              "revision": "E04c_pressure_decreased_v01_314x206",
+              "label": "decreased",
+              "status": "candidate-pending-owner-review",
+              "nativeSize": [
+                314,
+                206
+              ],
+              "format": "RGB PNG",
+              "repositoryPNG": "docs/chapter-07/artwork/review/monorail-pressure/E04c_pressure_decreased_v01_314x206.png",
+              "repositoryGitBlob": "7e6cdaea3f66e349aae57a570bb8ac479b75ef5f",
+              "nativeSHA256": "b5e7bac7a16932ada1c8ffbedeaafa476320e6b3dcf7e8ce1df179abc7fe773e",
+              "preview": "docs/chapter-07/artwork/review/monorail-pressure/E04c_pressure_decreased_v01_4x.png",
+              "previewGitBlob": "6fbdc62815d1d1584c5918974e90d4b52bca2965",
+              "previewSHA256": "502716d01361d3881c5dce62a4f93e1df70c9a40d2cc6b4ecc7f45c83257644d",
+              "displayScale": 4,
+              "deltaParent": "docs/chapter-07/artwork/review/monorail-pressure/E04a_underplatform_normal_v01_314x206.png",
+              "deltaMask": "docs/chapter-07/artwork/review/monorail-pressure/qa/E04c_pressure_decreased_v01_delta_mask_314x206.png",
+              "deltaPixels": 69,
+              "scope": "Review only. Physical pressure flag while E04 displayed; no override of E01 folded choice result or canonical/runtime binding."
+            }
+          },
+          "previewTimingRuling": "Physical pressure flag only while E04 is displayed. Both adjustment choices return to E01, with folded result prose; no immediate timed result override."
         }
       ],
-      "selected": null
+      "selected": null,
+      "proposedCalibrated": {
+        "revision": "E04a_underplatform_normal_v01_314x206",
+        "label": "normal",
+        "status": "candidate-pending-owner-review",
+        "nativeSize": [
+          314,
+          206
+        ],
+        "format": "RGB PNG",
+        "repositoryPNG": "docs/chapter-07/artwork/review/monorail-pressure/E04a_underplatform_normal_v01_314x206.png",
+        "repositoryGitBlob": "26d0308b2d7e989b7a58ca80f2c9cb302f3525b6",
+        "nativeSHA256": "87bef03dec3a9c50301993f72161105f17abf05bd25a33d717eafd6a240ac6bb",
+        "preview": "docs/chapter-07/artwork/review/monorail-pressure/E04a_underplatform_normal_v01_4x.png",
+        "previewGitBlob": "9d315011940949f71635acae5ba5790b81297ac8",
+        "previewSHA256": "48851efbeda18d81fafa4ae08395f463a25e76586486bdeee3c31b80798774be",
+        "displayScale": 4,
+        "deltaParent": "docs/chapter-07/artwork/review/monorail-pressure/E04a_underplatform_normal_v01_314x206.png",
+        "deltaMask": "docs/chapter-07/artwork/review/monorail-pressure/qa/E04a_underplatform_normal_v01_delta_mask_314x206.png",
+        "deltaPixels": 0,
+        "scope": "Review only. Physical pressure flag while E04 displayed; no override of E01 folded choice result or canonical/runtime binding."
+      }
     },
     {
       "id": "transportation/monorail_interior",
