@@ -140,10 +140,12 @@
     {
       "batch": "D",
       "title": "Automatic Taxi Service",
-      "status": "D01-pilot-pending-owner-review-D02-D03-planned",
+      "status": "D01-D02-pilots-pending-owner-review-D03-portrait-focus-planned",
       "d01ReviewReceipt": "docs/chapter-07/artwork/review/taxi-stand-pilot/CH7_D01_TAXI_STAND_RECEIPT.json",
       "d01ReviewIndex": "docs/chapter-07/artwork/review/taxi-stand-pilot/README.md",
-      "latestCheckpoint": "docs/chapter-07/artwork/review/taxi-stand-pilot/CONTINUATION_CHECKPOINT.md"
+      "latestCheckpoint": "docs/chapter-07/artwork/review/taxi-driver-pilot/CONTINUATION_CHECKPOINT.md",
+      "d02ReviewReceipt": "docs/chapter-07/artwork/review/taxi-driver-pilot/CH7_D02_DRIVER_REVIEW_RECEIPT.json",
+      "d02ReviewIndex": "docs/chapter-07/artwork/review/taxi-driver-pilot/README.md"
     },
     {
       "batch": "E",
@@ -2752,7 +2754,7 @@
       "format": "opaque PNG",
       "brief": "Close external passenger/driver-door angle into conventional steering-wheel cab; mechanical Model C humanoid, fixed smile, mechanical neck. Not a living human or autonomous demo-car panel.",
       "storyboardStatus": "not-started",
-      "status": "planned-unstarted",
+      "status": "candidates-pending-owner-review",
       "nodes": [
         "ch7_taxi_driver",
         "ch7_taxi_home",
@@ -2793,12 +2795,51 @@
           "trigger": "Neck-plate inspection; specific reveal within node/choice result",
           "brief": "Same molded head/fixed grin; no changed emotion; rear plate shown only after request/periscope if applicable.",
           "priority": "required",
-          "status": "planned-unstarted",
+          "status": "candidate-pending-owner-review",
           "selected": null,
-          "notes": "Anchor candidates, not final selector predicates; validate against full graph, compact results and actual viewer/game support before canonical binding."
+          "notes": "Anchor candidates, not final selector predicates; validate against full graph, compact results and actual viewer/game support before canonical binding.",
+          "proposedCalibrated": {
+            "revision": "D02b_driver_head_turned_v01_314x206",
+            "label": "Head toward windshield: service plate visible",
+            "status": "candidate-pending-owner-review",
+            "nativeSize": [
+              314,
+              206
+            ],
+            "format": "RGB PNG",
+            "repositoryPNG": "docs/chapter-07/artwork/review/taxi-driver-pilot/D02b_driver_head_turned_v01_314x206.png",
+            "repositoryGitBlob": "67c7e0d7afea33e2c51209807cc55b52efba3b9a",
+            "nativeSHA256": "166a0b9829769aa9bd6bdf7aef329887bcd8c718acdd51a2e16962e29adce840",
+            "preview": "docs/chapter-07/artwork/review/taxi-driver-pilot/D02b_driver_head_turned_v01_4x.png",
+            "previewGitBlob": "0ad44f211599231c8149a1f19fff2a17696874e5",
+            "previewSHA256": "c2fb17d44b979d2cab97ca499fb0b509fd103f1db7ad350d19878821059c204f",
+            "displayScale": 4,
+            "scope": "Review-only Model C identity/external cab pilot; no canonical or runtime binding.",
+            "deltaMask": "docs/chapter-07/artwork/review/taxi-driver-pilot/qa/head_turn_delta_mask_314x206.png",
+            "deltaPixels": 2648,
+            "deltaParent": "docs/chapter-07/artwork/review/taxi-driver-pilot/D02a_driver_greeting_v01_314x206.png"
+          }
         }
       ],
-      "selected": null
+      "selected": null,
+      "proposedCalibrated": {
+        "revision": "D02a_driver_greeting_v01_314x206",
+        "label": "Greeting: fixed molded smile",
+        "status": "candidate-pending-owner-review",
+        "nativeSize": [
+          314,
+          206
+        ],
+        "format": "RGB PNG",
+        "repositoryPNG": "docs/chapter-07/artwork/review/taxi-driver-pilot/D02a_driver_greeting_v01_314x206.png",
+        "repositoryGitBlob": "50c7b66783e10d10fd81c8b0db07783a2db6ef29",
+        "nativeSHA256": "64338f428aa821130e5089e131862ee1a1bad5ce76026b01daedcafd6025a8b5",
+        "preview": "docs/chapter-07/artwork/review/taxi-driver-pilot/D02a_driver_greeting_v01_4x.png",
+        "previewGitBlob": "466f51e644fe0644c35be81655fbe04eada9dfa4",
+        "previewSHA256": "314aa76776ee9ea53d1c071aa95f4a60f3eef9713248d2e2f9ce584f18099a20",
+        "displayScale": 4,
+        "scope": "Review-only Model C identity/external cab pilot; no canonical or runtime binding."
+      }
     },
     {
       "id": "transportation/taxi_interior",
