@@ -97,7 +97,7 @@
     {
       "batch": "C",
       "title": "Demonstration automobile",
-      "status": "calibrated-C02-C03-master-approved-remaining-C03-C04-variants-pending",
+      "status": "calibrated-C03-availability-water-selector-candidates-pending-owner-review",
       "c1ReviewReceipt": "docs/chapter-07/artwork/review/batch-c1/CH7_BATCH_C1_MASTER_REVIEW.json",
       "c1ReviewIndex": "docs/chapter-07/artwork/review/batch-c1/README.md",
       "c1ApprovalReceipt": "docs/chapter-07/artwork/review/batch-c1/CH7_BATCH_C1_MASTER_APPROVAL.json",
@@ -119,7 +119,10 @@
       "controlMountRevisionReceipt": "docs/chapter-07/artwork/review/cabin-control-fix/CH7_END_PANEL_REVISION_RECEIPT.json",
       "controlMountReviewIndex": "docs/chapter-07/artwork/review/cabin-control-fix/README.md",
       "controlMountCheckpoint": "docs/chapter-07/artwork/review/cabin-control-fix/CONTINUATION_CHECKPOINT.md",
-      "controlMountApproval": "docs/chapter-07/artwork/review/cabin-control-fix/CH7_END_PANEL_APPROVAL.json"
+      "controlMountApproval": "docs/chapter-07/artwork/review/cabin-control-fix/CH7_END_PANEL_APPROVAL.json",
+      "calibratedC03StatesReceipt": "docs/chapter-07/artwork/review/c03-states-calibrated/CH7_C03_AVAILABILITY_WATER_RECEIPT.json",
+      "calibratedC03StatesReviewIndex": "docs/chapter-07/artwork/review/c03-states-calibrated/README.md",
+      "calibratedC03StatesCheckpoint": "docs/chapter-07/artwork/review/c03-states-calibrated/CONTINUATION_CHECKPOINT.md"
     },
     {
       "batch": "D",
@@ -1923,7 +1926,55 @@
               "scope": "Optional proposed low-angle 314×206 main scene for ch7_car_underseat; same toilet, teal bench, two jewels, single slotted selector, backside of instruction plate. Independent view, not Focus, no player."
             }
           },
-          "notes": "Anchor candidates, not final selector predicates; validate against full graph, compact results and actual viewer/game support before canonical binding."
+          "notes": "Anchor candidates, not final selector predicates; validate against full graph, compact results and actual viewer/game support before canonical binding.",
+          "proposedCalibrated": {
+            "manual": {
+              "revision": "C03c_selector_manual_v02_end_panel_314x206",
+              "label": "MANUAL",
+              "status": "candidate-pending-owner-review",
+              "nativeSize": [
+                314,
+                206
+              ],
+              "format": "RGB PNG",
+              "repositoryPNG": "docs/chapter-07/artwork/review/c03-states-calibrated/C03c_selector_manual_v02_end_panel_314x206.png",
+              "repositoryGitBlob": "260f13aa20b38d2674bb2c84ab385dbfb7d64a35",
+              "nativeSHA256": "3f1d4cdf79541c52b39494c0471a32a233f46516ea5f59f1cbc6d2abc16f9600",
+              "preview": "docs/chapter-07/artwork/review/c03-states-calibrated/C03c_selector_manual_v02_end_panel_4x.png",
+              "previewGitBlob": "bd76a17559c426859103a196319af2f84a0ac41e",
+              "previewSHA256": "05011e3a09012eb1923e9f49e9fbff28bcf183ea173e30dca45be2c95eeb066d",
+              "displayScale": 4,
+              "deltaMask": "docs/chapter-07/artwork/review/c03-states-calibrated/qa/C03c_selector_manual_v02_end_panel_delta_mask_314x206.png",
+              "deltaMaskGitBlob": "df9c34cfe440423a9c0207a20ecb63079bae6d2c",
+              "deltaMaskSHA256": "3b4d695c48cf5100623bfded8b0efa6ddcf8bb6bc4381a2c1c7dd08896958223",
+              "deltaPixels": 15,
+              "deltaParent": "C03_toilet_reveal_v02_end_panel_314x206.png",
+              "scope": "Ascending diagonal slot only."
+            },
+            "purge": {
+              "revision": "C03d_selector_purge_v02_end_panel_314x206",
+              "label": "PURGE",
+              "status": "candidate-pending-owner-review",
+              "nativeSize": [
+                314,
+                206
+              ],
+              "format": "RGB PNG",
+              "repositoryPNG": "docs/chapter-07/artwork/review/c03-states-calibrated/C03d_selector_purge_v02_end_panel_314x206.png",
+              "repositoryGitBlob": "e73d8848d7dae5885dc5434d1dcb805e47f45df9",
+              "nativeSHA256": "500fbfab40bbea25af8201fe42048bf6ece5f0943f2dac708bef8aaab0b906bd",
+              "preview": "docs/chapter-07/artwork/review/c03-states-calibrated/C03d_selector_purge_v02_end_panel_4x.png",
+              "previewGitBlob": "bb1c539d06ea9b328ad265d4faff6373a7a9a651",
+              "previewSHA256": "4ffe447e1468d032ba47c16e15d9661fd785e2fe114791593563d9291c345530",
+              "displayScale": 4,
+              "deltaMask": "docs/chapter-07/artwork/review/c03-states-calibrated/qa/C03d_selector_purge_v02_end_panel_delta_mask_314x206.png",
+              "deltaMaskGitBlob": "e411a0d4c9067668b8ca8182a4e755b736892ac4",
+              "deltaMaskSHA256": "3daf77bb47d1a04dd343f67da8f250a90390028eb16d717f959ac86e63de68a6",
+              "deltaPixels": 16,
+              "deltaParent": "C03_toilet_reveal_v02_end_panel_314x206.png",
+              "scope": "Descending diagonal slot only."
+            }
+          }
         },
         {
           "id": "available",
@@ -1984,7 +2035,55 @@
               "approvalReceipt": "docs/chapter-07/artwork/review/cabin-control-fix/CH7_END_PANEL_APPROVAL.json"
             }
           },
-          "notes": "Anchor candidates, not final selector predicates; validate against full graph, compact results and actual viewer/game support before canonical binding."
+          "notes": "Anchor candidates, not final selector predicates; validate against full graph, compact results and actual viewer/game support before canonical binding.",
+          "proposedCalibrated": {
+            "available": {
+              "revision": "C03a_available_v02_end_panel_314x206",
+              "label": "Revealed/available",
+              "status": "candidate-pending-owner-review",
+              "nativeSize": [
+                314,
+                206
+              ],
+              "format": "RGB PNG",
+              "repositoryPNG": "docs/chapter-07/artwork/review/c03-states-calibrated/C03a_available_v02_end_panel_314x206.png",
+              "repositoryGitBlob": "2f11d40a39999e3b70df972b7ab782d158f0dcd5",
+              "nativeSHA256": "20fbb83ce20dd8421ba8000c2a48d9c3b3542906a60f016a60414f17ea9dc441",
+              "preview": "docs/chapter-07/artwork/review/c03-states-calibrated/C03a_available_v02_end_panel_4x.png",
+              "previewGitBlob": "438278af916ced896285b3535d4719d68e19911b",
+              "previewSHA256": "76ed1e749463197ea45e701ce3c3684a52c1443adbbc963d7064de3d99134fdc",
+              "displayScale": 4,
+              "deltaMask": "docs/chapter-07/artwork/review/c03-states-calibrated/qa/C03a_available_v02_end_panel_delta_mask_314x206.png",
+              "deltaMaskGitBlob": "d698a8e18fe6431d9d0ee288fef34ea48145d63a",
+              "deltaMaskSHA256": "fc6f32bc4cb6cac7f8811fe2be734719a8fbf459f033dab97732c6286f2c6d7a",
+              "deltaPixels": 19,
+              "deltaParent": "C03_toilet_reveal_v02_end_panel_314x206.png",
+              "scope": "Green jewel only at new fixed end-panel mount."
+            },
+            "closedAvailable": {
+              "revision": "C02g_available_closed_v01_end_panel_314x206",
+              "label": "Closed/available",
+              "status": "candidate-pending-owner-review",
+              "nativeSize": [
+                314,
+                206
+              ],
+              "format": "RGB PNG",
+              "repositoryPNG": "docs/chapter-07/artwork/review/c03-states-calibrated/C02g_available_closed_v01_end_panel_314x206.png",
+              "repositoryGitBlob": "cec8e6e1cac158b17a575c1ff976b1137a258ebb",
+              "nativeSHA256": "e318376e9940aa6d2602641873a401ec8e217e0aa9f1a42c2436cb56f1682eaa",
+              "preview": "docs/chapter-07/artwork/review/c03-states-calibrated/C02g_available_closed_v01_end_panel_4x.png",
+              "previewGitBlob": "7a5de126ca018b9302184edd0476277ae2ca6881",
+              "previewSHA256": "2ed34f663c7e710a4a5caa51b178db98ebc5bf8587864de5bc40a949307883d5",
+              "displayScale": 4,
+              "deltaMask": "docs/chapter-07/artwork/review/c03-states-calibrated/qa/C02g_available_closed_v01_end_panel_delta_mask_314x206.png",
+              "deltaMaskGitBlob": "d698a8e18fe6431d9d0ee288fef34ea48145d63a",
+              "deltaMaskSHA256": "fc6f32bc4cb6cac7f8811fe2be734719a8fbf459f033dab97732c6286f2c6d7a",
+              "deltaPixels": 19,
+              "deltaParent": "C02_car_interior_v05_end_panel_314x206.png",
+              "scope": "Exactly same 19-pixel jewel change. Use in first-road beat when flag allows."
+            }
+          }
         },
         {
           "id": "overflow",
@@ -2019,7 +2118,30 @@
             "deltaPixels": 229,
             "scope": "Near-rim water within existing bowl. No successful relief or invented flood; folded upholstery spill not separately depicted."
           },
-          "notes": "Anchor candidates, not final selector predicates; validate against full graph, compact results and actual viewer/game support before canonical binding."
+          "notes": "Anchor candidates, not final selector predicates; validate against full graph, compact results and actual viewer/game support before canonical binding.",
+          "proposedCalibrated": {
+            "revision": "C03b_rising_water_v02_end_panel_314x206",
+            "label": "Rising water",
+            "status": "candidate-pending-owner-review",
+            "nativeSize": [
+              314,
+              206
+            ],
+            "format": "RGB PNG",
+            "repositoryPNG": "docs/chapter-07/artwork/review/c03-states-calibrated/C03b_rising_water_v02_end_panel_314x206.png",
+            "repositoryGitBlob": "0e2819dbbaae6cde6f1b54fc401d75aca5013a38",
+            "nativeSHA256": "4c16e54d96db768cf8505689a99b7cfa006e178bd44a608733d06e77377fe30d",
+            "preview": "docs/chapter-07/artwork/review/c03-states-calibrated/C03b_rising_water_v02_end_panel_4x.png",
+            "previewGitBlob": "313c0fd77605c090c1f27c1bede44e0155fd9dae",
+            "previewSHA256": "81f580762dd4c5c5e602d15ee3d569e736771e9687ce91872c0b556a85bb81a2",
+            "displayScale": 4,
+            "deltaMask": "docs/chapter-07/artwork/review/c03-states-calibrated/qa/C03b_rising_water_v02_end_panel_delta_mask_314x206.png",
+            "deltaMaskGitBlob": "c26ab72ce6a779fb4134d634c4d2aa40eeee0f5e",
+            "deltaMaskSHA256": "dbefa06f07a5482ea2ab48437f6d53d712c8bb9eaedceb41da785a577ad7432c",
+            "deltaPixels": 207,
+            "deltaParent": "C03_toilet_reveal_v02_end_panel_314x206.png",
+            "scope": "Manual-flush water rises almost to rim; compose selector and road independently; no successful relief."
+          }
         }
       ],
       "selected": {
