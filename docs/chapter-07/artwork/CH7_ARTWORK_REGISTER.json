@@ -140,10 +140,10 @@
     {
       "batch": "D",
       "title": "Automatic Taxi Service",
-      "status": "D-scene-portrait-driver-focus-candidates-pending-review-map-focus-planned",
+      "status": "D-scene-portrait-focus-candidates-pending-review-reconciliation-next",
       "d01ReviewReceipt": "docs/chapter-07/artwork/review/taxi-stand-pilot/CH7_D01_TAXI_STAND_RECEIPT.json",
       "d01ReviewIndex": "docs/chapter-07/artwork/review/taxi-stand-pilot/README.md",
-      "latestCheckpoint": "docs/chapter-07/artwork/review/taxi-rear-cabin/v02/CONTINUATION_CHECKPOINT.md",
+      "latestCheckpoint": "docs/chapter-07/artwork/review/taxi-map-focus/CONTINUATION_CHECKPOINT.md",
       "d02ReviewReceipt": "docs/chapter-07/artwork/review/taxi-driver-pilot/CH7_D02_DRIVER_REVIEW_RECEIPT.json",
       "d02ReviewIndex": "docs/chapter-07/artwork/review/taxi-driver-pilot/README.md",
       "driverPortraitReceipt": "docs/chapter-07/artwork/review/taxi-driver-portrait/CH7_MODELC_PORTRAIT_RECEIPT.json",
@@ -152,7 +152,9 @@
       "driverFocusReviewIndex": "docs/chapter-07/artwork/review/taxi-driver-focus/README.md",
       "driverBadgeOwnerFeedback": "docs/chapter-07/artwork/review/taxi-driver-focus/OWNER_FEEDBACK.md",
       "d03ReviewReceipt": "docs/chapter-07/artwork/review/taxi-rear-cabin/v02/CH7_D03_REAR_CABIN_RECEIPT.json",
-      "d03ReviewIndex": "docs/chapter-07/artwork/review/taxi-rear-cabin/v02/README.md"
+      "d03ReviewIndex": "docs/chapter-07/artwork/review/taxi-rear-cabin/v02/README.md",
+      "mapFocusReceipt": "docs/chapter-07/artwork/review/taxi-map-focus/CH7_TAXI_MAP_FOCUS_RECEIPT.json",
+      "mapFocusReviewIndex": "docs/chapter-07/artwork/review/taxi-map-focus/README.md"
     },
     {
       "batch": "E",
@@ -5009,13 +5011,54 @@
       "nodes": [
         "ch7_taxi_map"
       ],
-      "status": "planned-unstarted",
+      "status": "candidates-pending-owner-review",
       "selected": null,
       "runtime": "Chapter 6 approved focusProductionPolicy verifies game/js/stage.js ART_SPEC and storyboard docs/108: native 564×278 at 1×, NOT 565×451 (item inspection/Scene Pickup). The current Chapter 7 565×451 placeholder needs art-registry-only correction at binding after verification. Produce independent wide native focus art, not crops/resizes of main scenes or inspection masters.",
       "registeredPlaceholderDimensions": [
         565,
         451
-      ]
+      ],
+      "proposedCalibrated": {
+        "authorized": {
+          "revision": "F03a_taxi_map_authorized_v01_564x278",
+          "label": "Authorized service area",
+          "status": "candidate-pending-owner-review",
+          "nativeSize": [
+            564,
+            278
+          ],
+          "format": "RGB PNG",
+          "repositoryPNG": "docs/chapter-07/artwork/review/taxi-map-focus/F03a_taxi_map_authorized_v01_564x278.png",
+          "repositoryGitBlob": "c0ace57c52d6b9daff72c70548d0ccde4a405839",
+          "nativeSHA256": "90bffcc7dd73bac600c58ee61b3ddc7e3c8403ad0d4055251cf4aa27346f0ac7",
+          "preview": "docs/chapter-07/artwork/review/taxi-map-focus/F03a_taxi_map_authorized_v01_4x.png",
+          "previewGitBlob": "42020f96fd5f09aef9d8aa71ce5a09f3b02c4aab",
+          "previewSHA256": "d043ec698fb9918651984481812c1e8a0532c1a6caa221da1c19de93030d01a6",
+          "preview2x": "docs/chapter-07/artwork/review/taxi-map-focus/F03a_taxi_map_authorized_v01_2x.png",
+          "displayScale": 4,
+          "scope": "Independent review-only map Focus. Expanded state held-button cue only; exact baseline on release. No canonical/runtime binding."
+        },
+        "expandedButtonHeldCueReview": {
+          "revision": "F03b_taxi_map_expanded_held_v01_564x278",
+          "label": "Momentary button-held expansion",
+          "status": "candidate-pending-owner-review",
+          "nativeSize": [
+            564,
+            278
+          ],
+          "format": "RGB PNG",
+          "repositoryPNG": "docs/chapter-07/artwork/review/taxi-map-focus/F03b_taxi_map_expanded_held_v01_564x278.png",
+          "repositoryGitBlob": "d5901f16e3d0209f1532211f93249935eca74421",
+          "nativeSHA256": "7f677c5934105c187d5757a2df27dd58db02932419daa5a662538b9c53b88e65",
+          "preview": "docs/chapter-07/artwork/review/taxi-map-focus/F03b_taxi_map_expanded_held_v01_4x.png",
+          "previewGitBlob": "edc798fbe6fd304068d81663c9823df453644870",
+          "previewSHA256": "83e3cf7be0cf2583c9e6cb85c8e42c5d0543514cd2cb56c602f2d88febdeb0e3",
+          "preview2x": "docs/chapter-07/artwork/review/taxi-map-focus/F03b_taxi_map_expanded_held_v01_2x.png",
+          "displayScale": 4,
+          "scope": "Independent review-only map Focus. Expanded state held-button cue only; exact baseline on release. No canonical/runtime binding."
+        }
+      },
+      "momentaryBindingRuling": "Yellow only between press and release in ch7_taxi_map/card/button/direct folded result; never select by ch7_taxi_map_button_seen. Cue support must be verified before binding. Authorized baseline returns exactly."
     },
     {
       "id": "transportation/taxi_driver",
