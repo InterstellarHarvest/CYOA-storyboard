@@ -97,7 +97,7 @@
     {
       "batch": "C",
       "title": "Demonstration automobile",
-      "status": "calibrated-scenes-focus-and-salesman-pending-owner-review-chauffeur-planned",
+      "status": "C-scene-focus-portrait-candidates-prepared-pending-owner-review-and-demand-reconciliation",
       "c1ReviewReceipt": "docs/chapter-07/artwork/review/batch-c1/CH7_BATCH_C1_MASTER_REVIEW.json",
       "c1ReviewIndex": "docs/chapter-07/artwork/review/batch-c1/README.md",
       "c1ApprovalReceipt": "docs/chapter-07/artwork/review/batch-c1/CH7_BATCH_C1_MASTER_APPROVAL.json",
@@ -127,11 +127,13 @@
       "calibratedC03eC04ReviewIndex": "docs/chapter-07/artwork/review/c03-c04-consistency/README.md",
       "c05SuspensionReceipt": "docs/chapter-07/artwork/review/c05-suspension/CH7_C05_SUSPENSION_RECEIPT.json",
       "c05SuspensionReviewIndex": "docs/chapter-07/artwork/review/c05-suspension/README.md",
-      "latestCheckpoint": "docs/chapter-07/artwork/review/salesman-portrait/CONTINUATION_CHECKPOINT.md",
+      "latestCheckpoint": "docs/chapter-07/artwork/review/automatic-chauffeur/CONTINUATION_CHECKPOINT.md",
       "convenienceFocusReceipt": "docs/chapter-07/artwork/review/convenience-focus/CH7_CONVENIENCE_FOCUS_RECEIPT.json",
       "convenienceFocusReviewIndex": "docs/chapter-07/artwork/review/convenience-focus/README.md",
       "salesmanPortraitReceipt": "docs/chapter-07/artwork/review/salesman-portrait/CH7_SALESMAN_PORTRAIT_RECEIPT.json",
-      "salesmanPortraitReviewIndex": "docs/chapter-07/artwork/review/salesman-portrait/README.md"
+      "salesmanPortraitReviewIndex": "docs/chapter-07/artwork/review/salesman-portrait/README.md",
+      "automaticChauffeurReceipt": "docs/chapter-07/artwork/review/automatic-chauffeur/CH7_AUTOMATIC_CHAUFFEUR_RECEIPT.json",
+      "automaticChauffeurReviewIndex": "docs/chapter-07/artwork/review/automatic-chauffeur/README.md"
     },
     {
       "batch": "D",
@@ -4566,8 +4568,26 @@
         "ch7_car_chauffeur",
         "ch7_car_chauffeur_inner"
       ],
-      "status": "planned-unstarted",
-      "selected": null
+      "status": "candidate-pending-owner-review",
+      "selected": null,
+      "proposedCalibrated": {
+        "revision": "P04_automatic_chauffeur_v01_564x278",
+        "status": "candidate-pending-owner-review",
+        "nativeSize": [
+          564,
+          278
+        ],
+        "format": "RGB PNG opaque complete",
+        "repositoryPNG": "docs/chapter-07/artwork/review/automatic-chauffeur/P04_automatic_chauffeur_v01_564x278.png",
+        "repositoryGitBlob": "ac43cb36479fff5fbb9fbe115a7c7f5ca1e56a4e",
+        "nativeSHA256": "28d645c3d0a79fa3f55a755dcdc68897fae35c4843db9c1cfa56ccec354b3d6d",
+        "preview": "docs/chapter-07/artwork/review/automatic-chauffeur/P04_automatic_chauffeur_v01_4x.png",
+        "previewGitBlob": "8030cc66ae0e32c6d2d55de095ae8f9842987c45",
+        "previewSHA256": "53dd018b34d8199f9aefbcd5c7e8e2ba863fefc86c2dd643b52729d878b59367",
+        "displayScale": 4,
+        "preview2x": "docs/chapter-07/artwork/review/automatic-chauffeur/P04_automatic_chauffeur_v01_2x.png",
+        "scope": "Non-anthropomorphic integrated speaker/status panel. Review-only candidate; no canonical/runtime binding."
+      }
     }
   ],
   "narrativeOnlySpeakers": [
