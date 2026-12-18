@@ -140,12 +140,14 @@
     {
       "batch": "D",
       "title": "Automatic Taxi Service",
-      "status": "D01-D02-pilots-pending-owner-review-D03-portrait-focus-planned",
+      "status": "D01-D02-and-ModelC-portrait-pending-owner-review-D03-focus-planned",
       "d01ReviewReceipt": "docs/chapter-07/artwork/review/taxi-stand-pilot/CH7_D01_TAXI_STAND_RECEIPT.json",
       "d01ReviewIndex": "docs/chapter-07/artwork/review/taxi-stand-pilot/README.md",
-      "latestCheckpoint": "docs/chapter-07/artwork/review/taxi-driver-pilot/CONTINUATION_CHECKPOINT.md",
+      "latestCheckpoint": "docs/chapter-07/artwork/review/taxi-driver-portrait/CONTINUATION_CHECKPOINT.md",
       "d02ReviewReceipt": "docs/chapter-07/artwork/review/taxi-driver-pilot/CH7_D02_DRIVER_REVIEW_RECEIPT.json",
-      "d02ReviewIndex": "docs/chapter-07/artwork/review/taxi-driver-pilot/README.md"
+      "d02ReviewIndex": "docs/chapter-07/artwork/review/taxi-driver-pilot/README.md",
+      "driverPortraitReceipt": "docs/chapter-07/artwork/review/taxi-driver-portrait/CH7_MODELC_PORTRAIT_RECEIPT.json",
+      "driverPortraitReviewIndex": "docs/chapter-07/artwork/review/taxi-driver-portrait/README.md"
     },
     {
       "batch": "E",
@@ -4530,9 +4532,60 @@
         "ch7_taxi_feedback_home",
         "ch7_taxi_feedback_silent"
       ],
-      "status": "planned-unstarted",
+      "status": "candidate-pending-owner-review",
       "selected": null,
-      "notes": "Reuse one independently composed cab conversation background and default mechanical foreground across both dialogue contexts if renderer resolves it by portrait background scene. Preserve all existing poses; if destination-scene resolution demands a second angle, propose alternate portrait presentation binding only after verifying, not a narrative edit. Main rearward-head state remains separate."
+      "notes": "Reuse one independently composed cab conversation background and default mechanical foreground across both dialogue contexts if renderer resolves it by portrait background scene. Preserve all existing poses; if destination-scene resolution demands a second angle, propose alternate portrait presentation binding only after verifying, not a narrative edit. Main rearward-head state remains separate.",
+      "proposedCalibrated": {
+        "background": {
+          "revision": "P05a_ModelC_bg_v01_564x278",
+          "status": "candidate-pending-owner-review",
+          "nativeSize": [
+            564,
+            278
+          ],
+          "format": "RGB PNG",
+          "repositoryPNG": "docs/chapter-07/artwork/review/taxi-driver-portrait/P05a_ModelC_bg_v01_564x278.png",
+          "repositoryGitBlob": "8eef9a004f4b81f40a7acd183c491bdfd6eaeda0",
+          "nativeSHA256": "baf7a3d463a4e1e98fa63a199a706e24cae6a4be26bf5c354442a405b50df652",
+          "preview": "docs/chapter-07/artwork/review/taxi-driver-portrait/P05a_ModelC_bg_v01_4x.png",
+          "displayScale": 4,
+          "scope": "Review-only layered Model C default portrait. Initial/arrival background resolution remains a later binding check."
+        },
+        "foreground": {
+          "revision": "P05b_ModelC_fg_v01_564x278",
+          "status": "candidate-pending-owner-review",
+          "nativeSize": [
+            564,
+            278
+          ],
+          "format": "RGBA PNG hard0/255 alpha",
+          "repositoryPNG": "docs/chapter-07/artwork/review/taxi-driver-portrait/P05b_ModelC_fg_v01_564x278.png",
+          "repositoryGitBlob": "36be9fa614adaf512a67ceb0618f3ae0546df693",
+          "nativeSHA256": "8b9c9918936ae43eb9d6075dac0155c6ed1ee471ca604acd387fbe866f99a361",
+          "preview": "docs/chapter-07/artwork/review/taxi-driver-portrait/P05b_ModelC_fg_v01_4x.png",
+          "displayScale": 4,
+          "scope": "Review-only layered Model C default portrait. Initial/arrival background resolution remains a later binding check.",
+          "alphaValues": [
+            0,
+            255
+          ]
+        },
+        "composite": {
+          "revision": "P05_ModelC_composite_v01_564x278",
+          "status": "candidate-pending-owner-review",
+          "nativeSize": [
+            564,
+            278
+          ],
+          "format": "RGB PNG",
+          "repositoryPNG": "docs/chapter-07/artwork/review/taxi-driver-portrait/P05_ModelC_composite_v01_564x278.png",
+          "repositoryGitBlob": "06512d4fbce153d9b7af0552f2cb3d6599a33c7d",
+          "nativeSHA256": "38dd14c903d82e8b4a35c29c18b06bbcf09d31a477dc22c479e03ddb08a8a91e",
+          "preview": "docs/chapter-07/artwork/review/taxi-driver-portrait/P05_ModelC_composite_v01_4x.png",
+          "displayScale": 4,
+          "scope": "Review-only layered Model C default portrait. Initial/arrival background resolution remains a later binding check."
+        }
+      }
     },
     {
       "id": "ch7_monorail_attendant:default",
