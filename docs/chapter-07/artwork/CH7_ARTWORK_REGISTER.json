@@ -97,7 +97,7 @@
     {
       "batch": "C",
       "title": "Demonstration automobile",
-      "status": "calibrated-scenes-suspension-and-convenience-focus-candidates-pending-owner-review",
+      "status": "calibrated-scenes-focus-and-salesman-pending-owner-review-chauffeur-planned",
       "c1ReviewReceipt": "docs/chapter-07/artwork/review/batch-c1/CH7_BATCH_C1_MASTER_REVIEW.json",
       "c1ReviewIndex": "docs/chapter-07/artwork/review/batch-c1/README.md",
       "c1ApprovalReceipt": "docs/chapter-07/artwork/review/batch-c1/CH7_BATCH_C1_MASTER_APPROVAL.json",
@@ -127,9 +127,11 @@
       "calibratedC03eC04ReviewIndex": "docs/chapter-07/artwork/review/c03-c04-consistency/README.md",
       "c05SuspensionReceipt": "docs/chapter-07/artwork/review/c05-suspension/CH7_C05_SUSPENSION_RECEIPT.json",
       "c05SuspensionReviewIndex": "docs/chapter-07/artwork/review/c05-suspension/README.md",
-      "latestCheckpoint": "docs/chapter-07/artwork/review/convenience-focus/CONTINUATION_CHECKPOINT.md",
+      "latestCheckpoint": "docs/chapter-07/artwork/review/salesman-portrait/CONTINUATION_CHECKPOINT.md",
       "convenienceFocusReceipt": "docs/chapter-07/artwork/review/convenience-focus/CH7_CONVENIENCE_FOCUS_RECEIPT.json",
-      "convenienceFocusReviewIndex": "docs/chapter-07/artwork/review/convenience-focus/README.md"
+      "convenienceFocusReviewIndex": "docs/chapter-07/artwork/review/convenience-focus/README.md",
+      "salesmanPortraitReceipt": "docs/chapter-07/artwork/review/salesman-portrait/CH7_SALESMAN_PORTRAIT_RECEIPT.json",
+      "salesmanPortraitReviewIndex": "docs/chapter-07/artwork/review/salesman-portrait/README.md"
     },
     {
       "batch": "D",
@@ -4378,9 +4380,60 @@
         "ch7_car_salesman",
         "ch7_car_feedback"
       ],
-      "status": "planned-unstarted",
+      "status": "candidate-pending-owner-review",
       "selected": null,
-      "notes": "One default pose initially; no redundant expressive poses unless needed."
+      "notes": "One default pose initially; no redundant expressive poses unless needed.",
+      "proposedCalibrated": {
+        "background": {
+          "revision": "P03a_salesman_bg_v01_564x278",
+          "status": "candidate-pending-owner-review",
+          "nativeSize": [
+            564,
+            278
+          ],
+          "format": "RGB PNG",
+          "repositoryPNG": "docs/chapter-07/artwork/review/salesman-portrait/P03a_salesman_bg_v01_564x278.png",
+          "repositoryGitBlob": "de69d72b25e1eae02079117332c6b10cbbed738b",
+          "nativeSHA256": "7faa3bf51beff0e6cf1736e5f2316b70d6f698c83b545f8da3ed559fb6d0a066",
+          "preview": "docs/chapter-07/artwork/review/salesman-portrait/P03a_salesman_bg_v01_4x.png",
+          "displayScale": 4,
+          "scope": "Review-only layered salesman portrait; no binding or selection advancement."
+        },
+        "foreground": {
+          "revision": "P03b_salesman_fg_v01_564x278",
+          "status": "candidate-pending-owner-review",
+          "nativeSize": [
+            564,
+            278
+          ],
+          "format": "RGBA PNG hard 0/255 alpha",
+          "repositoryPNG": "docs/chapter-07/artwork/review/salesman-portrait/P03b_salesman_fg_v01_564x278.png",
+          "repositoryGitBlob": "b5269dd758d0463047586af2cada6bd0a0bfbfe4",
+          "nativeSHA256": "04600037445350214784d7c94daaad8fb1e63421799c09789edac072610f2425",
+          "preview": "docs/chapter-07/artwork/review/salesman-portrait/P03b_salesman_fg_v01_4x.png",
+          "displayScale": 4,
+          "scope": "Review-only layered salesman portrait; no binding or selection advancement.",
+          "alphaValues": [
+            0,
+            255
+          ]
+        },
+        "composite": {
+          "revision": "P03_salesman_composite_v01_564x278",
+          "status": "candidate-pending-owner-review",
+          "nativeSize": [
+            564,
+            278
+          ],
+          "format": "RGB PNG",
+          "repositoryPNG": "docs/chapter-07/artwork/review/salesman-portrait/P03_salesman_composite_v01_564x278.png",
+          "repositoryGitBlob": "1887261e0685a02eab8d5193754e4a2956a23384",
+          "nativeSHA256": "714f3f7d82212a5d45dbc04a854d9d86f2d6af57ea23068ce7db283c906c4bf5",
+          "preview": "docs/chapter-07/artwork/review/salesman-portrait/P03_salesman_composite_v01_4x.png",
+          "displayScale": 4,
+          "scope": "Review-only layered salesman portrait; no binding or selection advancement."
+        }
+      }
     },
     {
       "id": "ch7_taxi_driver:default",
