@@ -165,14 +165,16 @@
     {
       "batch": "E",
       "title": "Monorail of Tomorrow",
-      "status": "E01-E02-P06-candidates-pending-review-rest-planned",
+      "status": "E01-E03-P06-candidates-pending-review-rest-planned",
       "stationPilotReceipt": "docs/chapter-07/artwork/review/monorail-station-pilot/CH7_MONORAIL_STATION_RECEIPT.json",
       "stationPilotReviewIndex": "docs/chapter-07/artwork/review/monorail-station-pilot/README.md",
-      "latestCheckpoint": "docs/chapter-07/artwork/review/monorail-attendant-portrait/CONTINUATION_CHECKPOINT.md",
+      "latestCheckpoint": "docs/chapter-07/artwork/review/monorail-route-map/CONTINUATION_CHECKPOINT.md",
       "stationTitleRevisionReceipt": "docs/chapter-07/artwork/review/monorail-station-pilot/title-v02/CH7_E01_TITLE_REVISION_RECEIPT.json",
       "stationTitleRevisionReviewIndex": "docs/chapter-07/artwork/review/monorail-station-pilot/title-v02/README.md",
       "attendantPortraitReceipt": "docs/chapter-07/artwork/review/monorail-attendant-portrait/CH7_MONORAIL_ATTENDANT_PORTRAIT_RECEIPT.json",
-      "attendantPortraitReviewIndex": "docs/chapter-07/artwork/review/monorail-attendant-portrait/README.md"
+      "attendantPortraitReviewIndex": "docs/chapter-07/artwork/review/monorail-attendant-portrait/README.md",
+      "routeMapReceipt": "docs/chapter-07/artwork/review/monorail-route-map/CH7_E03_ROUTE_MAP_RECEIPT.json",
+      "routeMapReviewIndex": "docs/chapter-07/artwork/review/monorail-route-map/README.md"
     },
     {
       "batch": "F",
@@ -3186,7 +3188,7 @@
       "format": "opaque PNG",
       "brief": "Four illuminated direct colored branches to city, residential, Exchange, riverside; no intermediate stops/transfers, COMING SOON only. Destination lights/inset illustrations as local variants.",
       "storyboardStatus": "not-started",
-      "status": "planned-unstarted",
+      "status": "candidates-pending-owner-review",
       "nodes": [
         "ch7_mono_map",
         "ch7_mono_map_city",
@@ -3209,12 +3211,120 @@
           "trigger": "Node-specific (not lingering selected destination)",
           "brief": "Four local illuminated paths/inset images; use one map plate, not four new backgrounds.",
           "priority": "required",
-          "status": "planned-unstarted",
+          "status": "candidates-pending-owner-review",
           "selected": null,
-          "notes": "Anchor candidates, not final selector predicates; validate against full graph, compact results and actual viewer/game support before canonical binding."
+          "notes": "Anchor candidates, not final selector predicates; validate against full graph, compact results and actual viewer/game support before canonical binding.",
+          "proposedCalibrated": {
+            "city": {
+              "revision": "E03b_city_preview_v01_314x206",
+              "label": "city",
+              "status": "candidate-pending-owner-review",
+              "nativeSize": [
+                314,
+                206
+              ],
+              "format": "RGB PNG",
+              "repositoryPNG": "docs/chapter-07/artwork/review/monorail-route-map/E03b_city_preview_v01_314x206.png",
+              "repositoryGitBlob": "3882ccef238155474cde1398f33012618b6954aa",
+              "nativeSHA256": "923b5e4abd3fdc2602ed35d8f46877fda4b3006c7e9ca3fa0e5a9835a55e6ad9",
+              "preview": "docs/chapter-07/artwork/review/monorail-route-map/E03b_city_preview_v01_4x.png",
+              "previewGitBlob": "d7ba41f37ab6df362da6a1545a58f88276946acf",
+              "previewSHA256": "a3ecfaade9d8515c8b8f0c43db1b6306587e0f327503a634e91f8fa6e743db65",
+              "displayScale": 4,
+              "deltaParent": "docs/chapter-07/artwork/review/monorail-route-map/E03a_monorail_map_v01_314x206.png",
+              "deltaMask": "docs/chapter-07/artwork/review/monorail-route-map/qa/E03b_city_preview_v01_delta_mask_314x206.png",
+              "deltaPixels": 2778,
+              "scope": "Review-only exact shared route map. Emphasis only at current destination-preview node; exact base on return. No canonical/runtime binding."
+            },
+            "residential": {
+              "revision": "E03c_residential_preview_v01_314x206",
+              "label": "residential",
+              "status": "candidate-pending-owner-review",
+              "nativeSize": [
+                314,
+                206
+              ],
+              "format": "RGB PNG",
+              "repositoryPNG": "docs/chapter-07/artwork/review/monorail-route-map/E03c_residential_preview_v01_314x206.png",
+              "repositoryGitBlob": "83f49903a51c43bb649ef1035f23a50bf0d10dfe",
+              "nativeSHA256": "90be164d64511e28ac92965c06601b37fb6de0c77b6d679b6b90d28ce8cdbb00",
+              "preview": "docs/chapter-07/artwork/review/monorail-route-map/E03c_residential_preview_v01_4x.png",
+              "previewGitBlob": "a9088fff30462f33a3374d8fc903dba69233b756",
+              "previewSHA256": "b0b2352be5b7e087cdbaaa7bce36625f1c6799cc3422abfbd913357cf8f39d94",
+              "displayScale": 4,
+              "deltaParent": "docs/chapter-07/artwork/review/monorail-route-map/E03a_monorail_map_v01_314x206.png",
+              "deltaMask": "docs/chapter-07/artwork/review/monorail-route-map/qa/E03c_residential_preview_v01_delta_mask_314x206.png",
+              "deltaPixels": 2682,
+              "scope": "Review-only exact shared route map. Emphasis only at current destination-preview node; exact base on return. No canonical/runtime binding."
+            },
+            "exchange": {
+              "revision": "E03d_exchange_preview_v01_314x206",
+              "label": "exchange",
+              "status": "candidate-pending-owner-review",
+              "nativeSize": [
+                314,
+                206
+              ],
+              "format": "RGB PNG",
+              "repositoryPNG": "docs/chapter-07/artwork/review/monorail-route-map/E03d_exchange_preview_v01_314x206.png",
+              "repositoryGitBlob": "f19c31533eeb70f1f0fb0d3ba2bff8cc92431a8f",
+              "nativeSHA256": "a2bdf06e2945c64c4faa7f637cb673faff19eecb0838cccdba1cdb5c9ca545b0",
+              "preview": "docs/chapter-07/artwork/review/monorail-route-map/E03d_exchange_preview_v01_4x.png",
+              "previewGitBlob": "7309138a86fbe87fac44bc7e4ab7232536c7979d",
+              "previewSHA256": "4db644f268ab588adbf40fa2424d34828f306f0383556df339096cdb1cb01383",
+              "displayScale": 4,
+              "deltaParent": "docs/chapter-07/artwork/review/monorail-route-map/E03a_monorail_map_v01_314x206.png",
+              "deltaMask": "docs/chapter-07/artwork/review/monorail-route-map/qa/E03d_exchange_preview_v01_delta_mask_314x206.png",
+              "deltaPixels": 2579,
+              "scope": "Review-only exact shared route map. Emphasis only at current destination-preview node; exact base on return. No canonical/runtime binding."
+            },
+            "riverside": {
+              "revision": "E03e_riverside_preview_v01_314x206",
+              "label": "riverside",
+              "status": "candidate-pending-owner-review",
+              "nativeSize": [
+                314,
+                206
+              ],
+              "format": "RGB PNG",
+              "repositoryPNG": "docs/chapter-07/artwork/review/monorail-route-map/E03e_riverside_preview_v01_314x206.png",
+              "repositoryGitBlob": "04ef9b9cf9991e9ce8d9d348a7d8eaf9e486d395",
+              "nativeSHA256": "6e8bbe6d8e25f0b3c500741d1f903e47fafecec3521fb60f2c6e9a2b3fe55255",
+              "preview": "docs/chapter-07/artwork/review/monorail-route-map/E03e_riverside_preview_v01_4x.png",
+              "previewGitBlob": "ad0af32cd10588db2fa10e45572b906d1e4fcad1",
+              "previewSHA256": "ee4d812d312cb7f815132f2713d2e1f92f1e5b1ff4236ff266bf673d1321d711",
+              "displayScale": 4,
+              "deltaParent": "docs/chapter-07/artwork/review/monorail-route-map/E03a_monorail_map_v01_314x206.png",
+              "deltaMask": "docs/chapter-07/artwork/review/monorail-route-map/qa/E03e_riverside_preview_v01_delta_mask_314x206.png",
+              "deltaPixels": 2614,
+              "scope": "Review-only exact shared route map. Emphasis only at current destination-preview node; exact base on return. No canonical/runtime binding."
+            }
+          },
+          "previewTimingRuling": "Only current ch7_mono_map_city/residential/exchange/riverside node; base ch7_mono_map returns exact E03a. Never persist highlight by knowledge/selected/started flags."
         }
       ],
-      "selected": null
+      "selected": null,
+      "proposedCalibrated": {
+        "revision": "E03a_monorail_map_v01_314x206",
+        "label": "baseline",
+        "status": "candidate-pending-owner-review",
+        "nativeSize": [
+          314,
+          206
+        ],
+        "format": "RGB PNG",
+        "repositoryPNG": "docs/chapter-07/artwork/review/monorail-route-map/E03a_monorail_map_v01_314x206.png",
+        "repositoryGitBlob": "906e248a3968b9530914ee59e60412f1c10a44a5",
+        "nativeSHA256": "aa7891fd748b482f8872622e95c9982b94465da68c5ff1081d718ffd8413e78c",
+        "preview": "docs/chapter-07/artwork/review/monorail-route-map/E03a_monorail_map_v01_4x.png",
+        "previewGitBlob": "8060972b764e7af475ecb9133e43f732c0aaa122",
+        "previewSHA256": "886bcc1aed431530239b129d9e19be97e2f738343efa32ef1bd764d136349abc",
+        "displayScale": 4,
+        "deltaParent": "docs/chapter-07/artwork/review/monorail-route-map/E03a_monorail_map_v01_314x206.png",
+        "deltaMask": "docs/chapter-07/artwork/review/monorail-route-map/qa/E03a_monorail_map_v01_delta_mask_314x206.png",
+        "deltaPixels": 0,
+        "scope": "Review-only exact shared route map. Emphasis only at current destination-preview node; exact base on return. No canonical/runtime binding."
+      }
     },
     {
       "id": "transportation/monorail_underplatform",
