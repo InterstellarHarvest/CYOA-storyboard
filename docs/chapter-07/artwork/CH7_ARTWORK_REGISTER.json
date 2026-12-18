@@ -140,17 +140,19 @@
     {
       "batch": "D",
       "title": "Automatic Taxi Service",
-      "status": "D01-D02-portrait-driver-focus-pending-owner-review-D03-map-planned",
+      "status": "D-scene-portrait-driver-focus-candidates-pending-review-map-focus-planned",
       "d01ReviewReceipt": "docs/chapter-07/artwork/review/taxi-stand-pilot/CH7_D01_TAXI_STAND_RECEIPT.json",
       "d01ReviewIndex": "docs/chapter-07/artwork/review/taxi-stand-pilot/README.md",
-      "latestCheckpoint": "docs/chapter-07/artwork/review/taxi-driver-focus/CONTINUATION_CHECKPOINT.md",
+      "latestCheckpoint": "docs/chapter-07/artwork/review/taxi-rear-cabin/CONTINUATION_CHECKPOINT.md",
       "d02ReviewReceipt": "docs/chapter-07/artwork/review/taxi-driver-pilot/CH7_D02_DRIVER_REVIEW_RECEIPT.json",
       "d02ReviewIndex": "docs/chapter-07/artwork/review/taxi-driver-pilot/README.md",
       "driverPortraitReceipt": "docs/chapter-07/artwork/review/taxi-driver-portrait/CH7_MODELC_PORTRAIT_RECEIPT.json",
       "driverPortraitReviewIndex": "docs/chapter-07/artwork/review/taxi-driver-portrait/README.md",
       "driverFocusReceipt": "docs/chapter-07/artwork/review/taxi-driver-focus/CH7_MODELC_DRIVER_FOCUS_RECEIPT.json",
       "driverFocusReviewIndex": "docs/chapter-07/artwork/review/taxi-driver-focus/README.md",
-      "driverBadgeOwnerFeedback": "docs/chapter-07/artwork/review/taxi-driver-focus/OWNER_FEEDBACK.md"
+      "driverBadgeOwnerFeedback": "docs/chapter-07/artwork/review/taxi-driver-focus/OWNER_FEEDBACK.md",
+      "d03ReviewReceipt": "docs/chapter-07/artwork/review/taxi-rear-cabin/CH7_D03_REAR_CABIN_RECEIPT.json",
+      "d03ReviewIndex": "docs/chapter-07/artwork/review/taxi-rear-cabin/README.md"
     },
     {
       "batch": "E",
@@ -2859,7 +2861,7 @@
       "format": "opaque PNG",
       "brief": "Rear bench POV facing steering wheel, meter and mechanical street directory; same Model C driver looking forward or mechanically turned back. Ordinary vehicle interior and recurring fountain/flowerbed/road sign.",
       "storyboardStatus": "not-started",
-      "status": "planned-unstarted",
+      "status": "candidates-pending-owner-review",
       "nodes": [
         "ch7_taxi_underway",
         "ch7_taxi_anomaly",
@@ -2886,9 +2888,53 @@
           "trigger": "Departure/arrival speech, when head faces player",
           "brief": "Rotate mechanical head, same body/cab, no change to steering wheel. Use line cue for intra-node turn if supported.",
           "priority": "required",
-          "status": "planned-unstarted",
+          "status": "candidate-pending-owner-review",
           "selected": null,
-          "notes": "Anchor candidates, not final selector predicates; validate against full graph, compact results and actual viewer/game support before canonical binding."
+          "notes": "Anchor candidates, not final selector predicates; validate against full graph, compact results and actual viewer/game support before canonical binding.",
+          "proposedCalibrated": {
+            "road": {
+              "revision": "D03b_taxi_head_rearward_v01_314x206",
+              "label": "Road, head rearward",
+              "status": "candidate-pending-owner-review",
+              "nativeSize": [
+                314,
+                206
+              ],
+              "format": "RGB PNG",
+              "repositoryPNG": "docs/chapter-07/artwork/review/taxi-rear-cabin/D03b_taxi_head_rearward_v01_314x206.png",
+              "repositoryGitBlob": "9f18408124bfa4ca00660ed6099aa4896f0c006a",
+              "nativeSHA256": "517f8c87f56d2960674817d69d06a0f4576b7a40129ab7da4f6ddb2cce41d916",
+              "preview": "docs/chapter-07/artwork/review/taxi-rear-cabin/D03b_taxi_head_rearward_v01_4x.png",
+              "previewGitBlob": "8851a3323a90e4f7428f7eee7cfe39b163803779",
+              "previewSHA256": "fdb9e3f1ec6d62fc5c5869ca700be76a77e0b29dc5c04a4856e2988263c10c17",
+              "displayScale": 4,
+              "deltaMask": "docs/chapter-07/artwork/review/taxi-rear-cabin/qa/D03b_taxi_head_rearward_v01_delta_mask_314x206.png",
+              "deltaPixels": 3517,
+              "deltaParent": "docs/chapter-07/artwork/review/taxi-rear-cabin/D03a_taxi_head_forward_v01_314x206.png",
+              "scope": "Review-only fixed rear-cabin camera; four independent masks, no canonical/runtime binding."
+            },
+            "stopped": {
+              "revision": "D03f_arrival_door_open_rearward_v01_314x206",
+              "label": "Stopped, door open, head rearward",
+              "status": "candidate-pending-owner-review",
+              "nativeSize": [
+                314,
+                206
+              ],
+              "format": "RGB PNG",
+              "repositoryPNG": "docs/chapter-07/artwork/review/taxi-rear-cabin/D03f_arrival_door_open_rearward_v01_314x206.png",
+              "repositoryGitBlob": "b4a56de1a78a69ccd258e09354c64ec1209d7002",
+              "nativeSHA256": "ee0d725a2e4dfa01cbc63938e2dbb7e646c2486587f160d5bc857e8563ac3941",
+              "preview": "docs/chapter-07/artwork/review/taxi-rear-cabin/D03f_arrival_door_open_rearward_v01_4x.png",
+              "previewGitBlob": "9faef92b388d4de115ef57ac45544ec4254deb29",
+              "previewSHA256": "29ae6ac014d2384c947e5491ca7c2c5125550313537df792c07e22def8cfa192",
+              "displayScale": 4,
+              "deltaMask": "docs/chapter-07/artwork/review/taxi-rear-cabin/qa/D03f_arrival_door_open_rearward_v01_delta_mask_314x206.png",
+              "deltaPixels": 14905,
+              "deltaParent": "docs/chapter-07/artwork/review/taxi-rear-cabin/D03a_taxi_head_forward_v01_314x206.png",
+              "scope": "Review-only fixed rear-cabin camera; four independent masks, no canonical/runtime binding."
+            }
+          }
         },
         {
           "id": "loop_landmarks",
@@ -2898,9 +2944,30 @@
           "trigger": "Per node; same fountain/flower bed/courtesy sign repeated, then resolved route",
           "brief": "Window inserts; camera and cabin unchanged. Never imply arrival until text says so.",
           "priority": "required",
-          "status": "planned-unstarted",
+          "status": "candidate-pending-owner-review",
           "selected": null,
-          "notes": "Anchor candidates, not final selector predicates; validate against full graph, compact results and actual viewer/game support before canonical binding."
+          "notes": "Anchor candidates, not final selector predicates; validate against full graph, compact results and actual viewer/game support before canonical binding.",
+          "proposedCalibrated": {
+            "revision": "D03c_loop_landmarks_forward_v01_314x206",
+            "label": "Repeating landmarks, head forward",
+            "status": "candidate-pending-owner-review",
+            "nativeSize": [
+              314,
+              206
+            ],
+            "format": "RGB PNG",
+            "repositoryPNG": "docs/chapter-07/artwork/review/taxi-rear-cabin/D03c_loop_landmarks_forward_v01_314x206.png",
+            "repositoryGitBlob": "4d73bd0e0abc3e407bbd30681ff12a7ccbbd2641",
+            "nativeSHA256": "17ca590ad5c62188cf8bcf025ae1977730080ba188cca1402097354a6e446327",
+            "preview": "docs/chapter-07/artwork/review/taxi-rear-cabin/D03c_loop_landmarks_forward_v01_4x.png",
+            "previewGitBlob": "676d91eea999fc5f98e7269451bb13def78551b7",
+            "previewSHA256": "bef4425d12fd4d8ac6adb5147249fe788fdc7e3cf198e6aa11f7f266d168c549",
+            "displayScale": 4,
+            "deltaMask": "docs/chapter-07/artwork/review/taxi-rear-cabin/qa/D03c_loop_landmarks_forward_v01_delta_mask_314x206.png",
+            "deltaPixels": 5329,
+            "deltaParent": "docs/chapter-07/artwork/review/taxi-rear-cabin/D03a_taxi_head_forward_v01_314x206.png",
+            "scope": "Review-only fixed rear-cabin camera; four independent masks, no canonical/runtime binding."
+          }
         },
         {
           "id": "stopped_door_open",
@@ -2914,12 +2981,82 @@
           "trigger": "Arrival not underway; use nav/route only if visible text supports",
           "brief": "Meter stopped, rear door open; exterior view may vary without changing dashboard.",
           "priority": "required",
-          "status": "planned-unstarted",
+          "status": "candidate-pending-owner-review",
           "selected": null,
-          "notes": "Anchor candidates, not final selector predicates; validate against full graph, compact results and actual viewer/game support before canonical binding."
+          "notes": "Anchor candidates, not final selector predicates; validate against full graph, compact results and actual viewer/game support before canonical binding.",
+          "proposedCalibrated": {
+            "headForward": {
+              "revision": "D03e_arrival_door_open_forward_v01_314x206",
+              "label": "Stopped, door open, head forward",
+              "status": "candidate-pending-owner-review",
+              "nativeSize": [
+                314,
+                206
+              ],
+              "format": "RGB PNG",
+              "repositoryPNG": "docs/chapter-07/artwork/review/taxi-rear-cabin/D03e_arrival_door_open_forward_v01_314x206.png",
+              "repositoryGitBlob": "93d945f6e74852fc7c202ecbcbe2cb241c50eb09",
+              "nativeSHA256": "8b1c4934c52c5ca48b9997573222164ccf5f652bbf092ac3e4b054f29686f633",
+              "preview": "docs/chapter-07/artwork/review/taxi-rear-cabin/D03e_arrival_door_open_forward_v01_4x.png",
+              "previewGitBlob": "291b0a282fc91c883364a978d6e85e3e713c90e1",
+              "previewSHA256": "349d45e00663048819da38b51836b4bbf7f45d0e60205745a29760ceaaad73e1",
+              "displayScale": 4,
+              "deltaMask": "docs/chapter-07/artwork/review/taxi-rear-cabin/qa/D03e_arrival_door_open_forward_v01_delta_mask_314x206.png",
+              "deltaPixels": 11388,
+              "deltaParent": "docs/chapter-07/artwork/review/taxi-rear-cabin/D03a_taxi_head_forward_v01_314x206.png",
+              "scope": "Review-only fixed rear-cabin camera; four independent masks, no canonical/runtime binding."
+            },
+            "headRearward": {
+              "revision": "D03f_arrival_door_open_rearward_v01_314x206",
+              "label": "Stopped, door open, head rearward",
+              "status": "candidate-pending-owner-review",
+              "nativeSize": [
+                314,
+                206
+              ],
+              "format": "RGB PNG",
+              "repositoryPNG": "docs/chapter-07/artwork/review/taxi-rear-cabin/D03f_arrival_door_open_rearward_v01_314x206.png",
+              "repositoryGitBlob": "b4a56de1a78a69ccd258e09354c64ec1209d7002",
+              "nativeSHA256": "ee0d725a2e4dfa01cbc63938e2dbb7e646c2486587f160d5bc857e8563ac3941",
+              "preview": "docs/chapter-07/artwork/review/taxi-rear-cabin/D03f_arrival_door_open_rearward_v01_4x.png",
+              "previewGitBlob": "9faef92b388d4de115ef57ac45544ec4254deb29",
+              "previewSHA256": "29ae6ac014d2384c947e5491ca7c2c5125550313537df792c07e22def8cfa192",
+              "displayScale": 4,
+              "deltaMask": "docs/chapter-07/artwork/review/taxi-rear-cabin/qa/D03f_arrival_door_open_rearward_v01_delta_mask_314x206.png",
+              "deltaPixels": 14905,
+              "deltaParent": "docs/chapter-07/artwork/review/taxi-rear-cabin/D03a_taxi_head_forward_v01_314x206.png",
+              "scope": "Review-only fixed rear-cabin camera; four independent masks, no canonical/runtime binding."
+            }
+          }
         }
       ],
-      "selected": null
+      "selected": null,
+      "proposedCalibrated": {
+        "revision": "D03a_taxi_head_forward_v01_314x206",
+        "label": "Road, head forward",
+        "status": "candidate-pending-owner-review",
+        "nativeSize": [
+          314,
+          206
+        ],
+        "format": "RGB PNG",
+        "repositoryPNG": "docs/chapter-07/artwork/review/taxi-rear-cabin/D03a_taxi_head_forward_v01_314x206.png",
+        "repositoryGitBlob": "69c83d1436ce10dd0f4498e0f4e097ef31cdc1cd",
+        "nativeSHA256": "39de23177fd5c93880669dd60b1de9be84dbfbfd117ab4a11ab121bb3ce98f17",
+        "preview": "docs/chapter-07/artwork/review/taxi-rear-cabin/D03a_taxi_head_forward_v01_4x.png",
+        "previewGitBlob": "8d309d63bcd76a1cd91de73ec04b5abb90e9d557",
+        "previewSHA256": "3cdc90851840734f45988f4ddfc269993072b24197c50a8cd958379585bd7279",
+        "displayScale": 4,
+        "deltaMask": "docs/chapter-07/artwork/review/taxi-rear-cabin/qa/D03a_taxi_head_forward_v01_delta_mask_314x206.png",
+        "deltaPixels": 0,
+        "deltaParent": "docs/chapter-07/artwork/review/taxi-rear-cabin/D03a_taxi_head_forward_v01_314x206.png",
+        "scope": "Review-only fixed rear-cabin camera; four independent masks, no canonical/runtime binding."
+      },
+      "compositionQAOnly": {
+        "native": "docs/chapter-07/artwork/review/taxi-rear-cabin/D03d_loop_landmarks_rearward_QA_v01_314x206.png",
+        "preview": "docs/chapter-07/artwork/review/taxi-rear-cabin/D03d_loop_landmarks_rearward_QA_v01_4x.png",
+        "scope": "Mask-composition QA only; not a registered narrative or gameplay state."
+      }
     },
     {
       "id": "transportation/monorail_exterior",
