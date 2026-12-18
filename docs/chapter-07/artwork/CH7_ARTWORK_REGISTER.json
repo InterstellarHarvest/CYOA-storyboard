@@ -165,7 +165,10 @@
     {
       "batch": "E",
       "title": "Monorail of Tomorrow",
-      "status": "planned-unstarted"
+      "status": "E01-E02-pilot-candidates-pending-review-rest-planned",
+      "stationPilotReceipt": "docs/chapter-07/artwork/review/monorail-station-pilot/CH7_MONORAIL_STATION_RECEIPT.json",
+      "stationPilotReviewIndex": "docs/chapter-07/artwork/review/monorail-station-pilot/README.md",
+      "latestCheckpoint": "docs/chapter-07/artwork/review/monorail-station-pilot/CONTINUATION_CHECKPOINT.md"
     },
     {
       "batch": "F",
@@ -3082,7 +3085,7 @@
       "format": "opaque PNG",
       "brief": "Elevated platform, slender concrete decorative track on tapered supports, rounded aluminum carriage, booth/stair position consistent with later return. No exterior service door or additional passenger.",
       "storyboardStatus": "not-started",
-      "status": "planned-unstarted",
+      "status": "candidate-pending-owner-review",
       "nodes": [
         "ch7_monorail"
       ],
@@ -3090,7 +3093,25 @@
         "07.132"
       ],
       "variants": [],
-      "selected": null
+      "selected": null,
+      "proposedCalibrated": {
+        "revision": "E01_monorail_station_v01_314x206",
+        "label": "Monorail platform / approach",
+        "status": "candidate-pending-owner-review",
+        "nativeSize": [
+          314,
+          206
+        ],
+        "format": "RGB PNG",
+        "repositoryPNG": "docs/chapter-07/artwork/review/monorail-station-pilot/E01_monorail_station_v01_314x206.png",
+        "repositoryGitBlob": "9ca0c16ce5ab97d2a3e104a250a97404da9132b3",
+        "nativeSHA256": "3d10be4200c4047fcb3e49fe567ae56bfe07b089661a5dfdc53ab9d52eac6382",
+        "preview": "docs/chapter-07/artwork/review/monorail-station-pilot/E01_monorail_station_v01_4x.png",
+        "previewGitBlob": "a97de56d55361bd9a0430c1611555a42fe5a2837",
+        "previewSHA256": "43d09b0e500f579886328f2f2c27e5fcc8e3b3c5b9967c1c1c894c92a3648f07",
+        "displayScale": 4,
+        "scope": "Review-only independent station camera; no canonical/runtime binding."
+      }
     },
     {
       "id": "transportation/monorail_booth",
@@ -3105,7 +3126,7 @@
       "format": "opaque PNG",
       "brief": "Ticket/destination booth at same platform; female attendant, selector and green button. Background must remain identical pre/post ride.",
       "storyboardStatus": "not-started",
-      "status": "planned-unstarted",
+      "status": "candidate-pending-owner-review",
       "nodes": [
         "ch7_mono_booth",
         "ch7_mono_select",
@@ -3118,7 +3139,31 @@
         "07.150"
       ],
       "variants": [],
-      "selected": null
+      "selected": null,
+      "proposedCalibrated": {
+        "revision": "E02_monorail_booth_v01_314x206",
+        "label": "Attendant booth / before and after",
+        "status": "candidate-pending-owner-review",
+        "nativeSize": [
+          314,
+          206
+        ],
+        "format": "RGB PNG",
+        "repositoryPNG": "docs/chapter-07/artwork/review/monorail-station-pilot/E02_monorail_booth_v01_314x206.png",
+        "repositoryGitBlob": "0c7319c97b51e9903cf7cca83ca8299fd64f5b43",
+        "nativeSHA256": "01ecaf86107de26d42c2ca337158bebd7aa40833415541156bc9ea1f382cdce3",
+        "preview": "docs/chapter-07/artwork/review/monorail-station-pilot/E02_monorail_booth_v01_4x.png",
+        "previewGitBlob": "459240323b0663903499702c48f2e8c68895db7d",
+        "previewSHA256": "aed596356f9df42c3f75b0288c29743c18fa6a9c596884f65e8250ec473091fa",
+        "displayScale": 4,
+        "scope": "Review-only independent station camera; no canonical/runtime binding."
+      },
+      "exactReuseBeforeAfter": {
+        "ch7_mono_booth": "docs/chapter-07/artwork/review/monorail-station-pilot/E02_monorail_booth_v01_314x206.png",
+        "ch7_mono_select": "docs/chapter-07/artwork/review/monorail-station-pilot/E02_monorail_booth_v01_314x206.png",
+        "ch7_mono_board": "docs/chapter-07/artwork/review/monorail-station-pilot/E02_monorail_booth_v01_314x206.png",
+        "ch7_mono_post": "docs/chapter-07/artwork/review/monorail-station-pilot/E02_monorail_booth_v01_314x206.png"
+      }
     },
     {
       "id": "transportation/monorail_map",
