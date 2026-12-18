@@ -1,0 +1,474 @@
+{
+  "schema": "ch7-C-demand-reconciliation-v1",
+  "date": "2026-12-17",
+  "registerSnapshotCommit": "5d3af8798888c6105977cd59806e09704e03d79a",
+  "registerSHA256": "b961773759337057347429af602a30decc04ac53296fb8051bc8dafd84cb3dd7",
+  "scope": "Read-only C artwork demand coverage, native/hash/preview audit. No approval or canonical binding.",
+  "demandCount": 21,
+  "allDemandsHaveCandidateOrApprovedReuse": true,
+  "uniqueNativeAssetCount": 28,
+  "demands": [
+    {
+      "id": "C01",
+      "status": "approved",
+      "coverage": "source-files-present",
+      "files": [
+        "docs/chapter-07/artwork/review/batch-c1/C01_automobile_v01_314x206.png"
+      ],
+      "approved": true
+    },
+    {
+      "id": "C01/door_open",
+      "status": "approved",
+      "coverage": "source-files-present",
+      "files": [
+        "docs/chapter-07/artwork/review/batch-c1/C01b_automobile_door_open_v01_314x206.png"
+      ],
+      "approved": true
+    },
+    {
+      "id": "C02",
+      "status": "approved",
+      "coverage": "source-files-present",
+      "files": [
+        "docs/chapter-07/artwork/review/cabin-control-fix/C02_car_interior_v05_end_panel_314x206.png"
+      ],
+      "approved": true
+    },
+    {
+      "id": "C02/curtain_closed",
+      "status": "approved",
+      "coverage": "source-files-present",
+      "files": [
+        "docs/chapter-07/artwork/review/cabin-control-fix/C02a_curtain_closed_v03_end_panel_314x206.png"
+      ],
+      "approved": true
+    },
+    {
+      "id": "C02/stationary_vs_moving",
+      "status": "approved",
+      "coverage": "source-files-present",
+      "files": [
+        "docs/chapter-07/artwork/review/cabin-control-fix/C02b_ideal_road_v03_end_panel_314x206.png",
+        "docs/chapter-07/artwork/review/cabin-control-fix/C02c_cobbled_road_v03_end_panel_314x206.png"
+      ],
+      "approved": true
+    },
+    {
+      "id": "C02/refreshment",
+      "status": "approved",
+      "coverage": "source-files-present",
+      "files": [
+        "docs/chapter-07/artwork/review/cabin-control-fix/C02d_cup_present_v03_end_panel_314x206.png",
+        "docs/chapter-07/artwork/review/cabin-control-fix/C02e_cup_covered_v03_end_panel_314x206.png",
+        "docs/chapter-07/artwork/review/cabin-control-fix/C02f_coffee_spilled_v03_end_panel_314x206.png"
+      ],
+      "approved": true
+    },
+    {
+      "id": "C02/underside_view",
+      "status": "approved-no-unique-camera-required",
+      "coverage": "approved-reuse-no-new-camera",
+      "files": [],
+      "approved": true
+    },
+    {
+      "id": "C03",
+      "status": "master-approved-variants-pending-review",
+      "coverage": "source-files-present",
+      "files": [
+        "docs/chapter-07/artwork/review/cabin-control-fix/C03_toilet_reveal_v02_end_panel_314x206.png"
+      ],
+      "approved": false
+    },
+    {
+      "id": "C03/selector_modes",
+      "status": "candidate-pending-owner-review",
+      "coverage": "source-files-present",
+      "files": [
+        "docs/chapter-07/artwork/review/c03-c04-consistency/C03e_underseat_mechanism_v02_end_panel_314x206.png",
+        "docs/chapter-07/artwork/review/c03-states-calibrated/C03c_selector_manual_v02_end_panel_314x206.png",
+        "docs/chapter-07/artwork/review/c03-states-calibrated/C03d_selector_purge_v02_end_panel_314x206.png",
+        "docs/chapter-07/artwork/review/cabin-control-fix/C03_toilet_reveal_v02_end_panel_314x206.png"
+      ],
+      "approved": false
+    },
+    {
+      "id": "C03/available",
+      "status": "candidate-pending-owner-review",
+      "coverage": "source-files-present",
+      "files": [
+        "docs/chapter-07/artwork/review/c03-states-calibrated/C02g_available_closed_v01_end_panel_314x206.png",
+        "docs/chapter-07/artwork/review/c03-states-calibrated/C03a_available_v02_end_panel_314x206.png",
+        "docs/chapter-07/artwork/review/cabin-control-fix/C03_toilet_reveal_v02_end_panel_314x206.png"
+      ],
+      "approved": false
+    },
+    {
+      "id": "C03/overflow",
+      "status": "candidate-pending-owner-review",
+      "coverage": "source-files-present",
+      "files": [
+        "docs/chapter-07/artwork/review/c03-states-calibrated/C03b_rising_water_v02_end_panel_314x206.png"
+      ],
+      "approved": false
+    },
+    {
+      "id": "C04",
+      "status": "calibrated-candidates-pending-owner-review",
+      "coverage": "source-files-present",
+      "files": [
+        "docs/chapter-07/artwork/review/c03-c04-consistency/C04a_automatic_sanitation_v02_end_panel_314x206.png"
+      ],
+      "approved": false
+    },
+    {
+      "id": "C04/auto_sanitation",
+      "status": "candidate-pending-owner-review",
+      "coverage": "source-files-present",
+      "files": [
+        "docs/chapter-07/artwork/review/c03-c04-consistency/C04a_automatic_sanitation_v02_end_panel_314x206.png"
+      ],
+      "approved": false
+    },
+    {
+      "id": "C04/purge_warning",
+      "status": "candidate-pending-owner-review",
+      "coverage": "source-files-present",
+      "files": [
+        "docs/chapter-07/artwork/review/c03-c04-consistency/C04b_purge_warning_v02_end_panel_314x206.png"
+      ],
+      "approved": false
+    },
+    {
+      "id": "C04/purge_obstruction",
+      "status": "candidate-pending-owner-review",
+      "coverage": "source-files-present",
+      "files": [
+        "docs/chapter-07/artwork/review/c03-c04-consistency/C04c_purge_obstruction_v02_end_panel_314x206.png"
+      ],
+      "approved": false
+    },
+    {
+      "id": "C05",
+      "status": "candidates-pending-owner-review",
+      "coverage": "source-files-present",
+      "files": [
+        "docs/chapter-07/artwork/review/c05-suspension/C05a_suspension_lowered_v01_314x206.png",
+        "docs/chapter-07/artwork/review/c05-suspension/C05b_suspension_left_raised_v01_314x206.png",
+        "docs/chapter-07/artwork/review/c05-suspension/C05c_suspension_right_raised_v01_314x206.png",
+        "docs/chapter-07/artwork/review/c05-suspension/C05d_suspension_both_raised_v01_314x206.png"
+      ],
+      "approved": false
+    },
+    {
+      "id": "C05/suspended",
+      "status": "candidate-pending-owner-review",
+      "coverage": "source-files-present",
+      "files": [
+        "docs/chapter-07/artwork/review/c05-suspension/C05b_suspension_left_raised_v01_314x206.png",
+        "docs/chapter-07/artwork/review/c05-suspension/C05c_suspension_right_raised_v01_314x206.png",
+        "docs/chapter-07/artwork/review/c05-suspension/C05d_suspension_both_raised_v01_314x206.png"
+      ],
+      "approved": false
+    },
+    {
+      "id": "C05/lowered",
+      "status": "candidate-pending-owner-review",
+      "coverage": "source-files-present",
+      "files": [
+        "docs/chapter-07/artwork/review/c05-suspension/C05a_suspension_lowered_v01_314x206.png"
+      ],
+      "approved": false
+    },
+    {
+      "id": "ch7_car_salesman:default",
+      "status": "candidate-pending-owner-review",
+      "coverage": "source-files-present",
+      "files": [
+        "docs/chapter-07/artwork/review/salesman-portrait/P03_salesman_composite_v01_564x278.png",
+        "docs/chapter-07/artwork/review/salesman-portrait/P03a_salesman_bg_v01_564x278.png",
+        "docs/chapter-07/artwork/review/salesman-portrait/P03b_salesman_fg_v01_564x278.png"
+      ],
+      "approved": false
+    },
+    {
+      "id": "ch7_automatic_chauffeur:default",
+      "status": "candidate-pending-owner-review",
+      "coverage": "source-files-present",
+      "files": [
+        "docs/chapter-07/artwork/review/automatic-chauffeur/P04_automatic_chauffeur_v01_564x278.png"
+      ],
+      "approved": false
+    },
+    {
+      "id": "transportation/car_toilet/convenience",
+      "status": "candidate-pending-owner-review",
+      "coverage": "source-files-present",
+      "files": [
+        "docs/chapter-07/artwork/review/convenience-focus/F01_convenience_focus_v01_564x278.png"
+      ],
+      "approved": false
+    }
+  ],
+  "verifiedAssets": {
+    "docs/chapter-07/artwork/review/batch-c1/C01_automobile_v01_314x206.png": {
+      "dimensions": [
+        314,
+        206
+      ],
+      "sha256": "167e158abd4b645dbe61829e5f5651294d493d6d9377843dc66cfbc07e47341d",
+      "gitBlob": "1f6080833c22b4ca200272d172c579cbea9a9fb3",
+      "previewVerified": true
+    },
+    "docs/chapter-07/artwork/review/batch-c1/C01b_automobile_door_open_v01_314x206.png": {
+      "dimensions": [
+        314,
+        206
+      ],
+      "sha256": "f37ca40a6f5fe1ee529b8a44128cd2c45367116c924f7d5e33963e2aeb2edcf3",
+      "gitBlob": "46833d01c8ad48ceede7fdbfe4080c46df5ee89b",
+      "previewVerified": true
+    },
+    "docs/chapter-07/artwork/review/cabin-control-fix/C02_car_interior_v05_end_panel_314x206.png": {
+      "dimensions": [
+        314,
+        206
+      ],
+      "sha256": "0b916bbe60c36cb2d5ef3dfc34aeab6fe16a559529ea5ccf7e8592c1345b583a",
+      "gitBlob": "fbfa547c67f445367076891c696a26930990c49c",
+      "previewVerified": true
+    },
+    "docs/chapter-07/artwork/review/cabin-control-fix/C02a_curtain_closed_v03_end_panel_314x206.png": {
+      "dimensions": [
+        314,
+        206
+      ],
+      "sha256": "25633158ddd147daa9ffd46461078a3f99b1adf3ca29ea9e7675c6f1cd50f839",
+      "gitBlob": "28999eb847b720fecee96c4bf7cbcd06f265305e",
+      "previewVerified": true
+    },
+    "docs/chapter-07/artwork/review/cabin-control-fix/C02b_ideal_road_v03_end_panel_314x206.png": {
+      "dimensions": [
+        314,
+        206
+      ],
+      "sha256": "860366b99bfa11da730ef3aaf6c3f85cce3ff4b6f51d1798c0e7ccd913b71afa",
+      "gitBlob": "d703d813019b0a9f483dd108090be7de00a7cfe3",
+      "previewVerified": true
+    },
+    "docs/chapter-07/artwork/review/cabin-control-fix/C02c_cobbled_road_v03_end_panel_314x206.png": {
+      "dimensions": [
+        314,
+        206
+      ],
+      "sha256": "6171b0f4399d4ab13f14463e2145257caf8d9d71f77f8159154697273c75b978",
+      "gitBlob": "5443f11cbb6c2babee6f0135ed7381ede16a9d11",
+      "previewVerified": true
+    },
+    "docs/chapter-07/artwork/review/cabin-control-fix/C02d_cup_present_v03_end_panel_314x206.png": {
+      "dimensions": [
+        314,
+        206
+      ],
+      "sha256": "0f0c0ae368db9948061d4f8fa14656ea14862cd184ac0ea4c7138da65c796c83",
+      "gitBlob": "71407ef9f6a47e093a6dd26e90f0e5edf0c5e08f",
+      "previewVerified": true
+    },
+    "docs/chapter-07/artwork/review/cabin-control-fix/C02e_cup_covered_v03_end_panel_314x206.png": {
+      "dimensions": [
+        314,
+        206
+      ],
+      "sha256": "44036eaef4a671e3edad4420c0f0eb0b4fb03361e58060d9914273a4dde05a6c",
+      "gitBlob": "cac0067e0ddcaa2e38c65b1da97748cb110882b5",
+      "previewVerified": true
+    },
+    "docs/chapter-07/artwork/review/cabin-control-fix/C02f_coffee_spilled_v03_end_panel_314x206.png": {
+      "dimensions": [
+        314,
+        206
+      ],
+      "sha256": "237c352e39f0c223972c62ead910079e167a61fed912c67a9f76ece8a27af20e",
+      "gitBlob": "a954b7fe9521af2ad11e0bcafc6f9d6889d907f4",
+      "previewVerified": true
+    },
+    "docs/chapter-07/artwork/review/cabin-control-fix/C03_toilet_reveal_v02_end_panel_314x206.png": {
+      "dimensions": [
+        314,
+        206
+      ],
+      "sha256": "318a8b02126903842a5236e2f2462314347282e466140a48160659723740a460",
+      "gitBlob": "71e6eb883bbdc0bd690b2d03021fbb6830f34bd8",
+      "previewVerified": true
+    },
+    "docs/chapter-07/artwork/review/c03-states-calibrated/C03d_selector_purge_v02_end_panel_314x206.png": {
+      "dimensions": [
+        314,
+        206
+      ],
+      "sha256": "500fbfab40bbea25af8201fe42048bf6ece5f0943f2dac708bef8aaab0b906bd",
+      "gitBlob": "e73d8848d7dae5885dc5434d1dcb805e47f45df9",
+      "previewVerified": true
+    },
+    "docs/chapter-07/artwork/review/c03-c04-consistency/C03e_underseat_mechanism_v02_end_panel_314x206.png": {
+      "dimensions": [
+        314,
+        206
+      ],
+      "sha256": "b29a8ac79dd12408f6854d9b94342b12c1af90a48fca166d0f982000fd2b6cd0",
+      "gitBlob": "e0c694d42a6c19bca9475dc1dae83cd2385b09cb",
+      "previewVerified": true
+    },
+    "docs/chapter-07/artwork/review/c03-states-calibrated/C03c_selector_manual_v02_end_panel_314x206.png": {
+      "dimensions": [
+        314,
+        206
+      ],
+      "sha256": "3f1d4cdf79541c52b39494c0471a32a233f46516ea5f59f1cbc6d2abc16f9600",
+      "gitBlob": "260f13aa20b38d2674bb2c84ab385dbfb7d64a35",
+      "previewVerified": true
+    },
+    "docs/chapter-07/artwork/review/c03-states-calibrated/C02g_available_closed_v01_end_panel_314x206.png": {
+      "dimensions": [
+        314,
+        206
+      ],
+      "sha256": "e318376e9940aa6d2602641873a401ec8e217e0aa9f1a42c2436cb56f1682eaa",
+      "gitBlob": "cec8e6e1cac158b17a575c1ff976b1137a258ebb",
+      "previewVerified": true
+    },
+    "docs/chapter-07/artwork/review/c03-states-calibrated/C03a_available_v02_end_panel_314x206.png": {
+      "dimensions": [
+        314,
+        206
+      ],
+      "sha256": "20fbb83ce20dd8421ba8000c2a48d9c3b3542906a60f016a60414f17ea9dc441",
+      "gitBlob": "2f11d40a39999e3b70df972b7ab782d158f0dcd5",
+      "previewVerified": true
+    },
+    "docs/chapter-07/artwork/review/c03-states-calibrated/C03b_rising_water_v02_end_panel_314x206.png": {
+      "dimensions": [
+        314,
+        206
+      ],
+      "sha256": "4c16e54d96db768cf8505689a99b7cfa006e178bd44a608733d06e77377fe30d",
+      "gitBlob": "0e2819dbbaae6cde6f1b54fc401d75aca5013a38",
+      "previewVerified": true
+    },
+    "docs/chapter-07/artwork/review/c03-c04-consistency/C04a_automatic_sanitation_v02_end_panel_314x206.png": {
+      "dimensions": [
+        314,
+        206
+      ],
+      "sha256": "d8f0fb9a3a3613ede00f88a8f4f075a4155e2b0cdff665a31bcdd421ebb930c8",
+      "gitBlob": "180b8d5e23fb33c64d68e0c664ba34f26bd64123",
+      "previewVerified": true
+    },
+    "docs/chapter-07/artwork/review/c03-c04-consistency/C04b_purge_warning_v02_end_panel_314x206.png": {
+      "dimensions": [
+        314,
+        206
+      ],
+      "sha256": "3e97b9d8f780320c56a25fce41768d18eb870947affaebc3b58054109578a5b9",
+      "gitBlob": "3e9d682270f9273d5e8d01f6dca518fcb9e81a8c",
+      "previewVerified": true
+    },
+    "docs/chapter-07/artwork/review/c03-c04-consistency/C04c_purge_obstruction_v02_end_panel_314x206.png": {
+      "dimensions": [
+        314,
+        206
+      ],
+      "sha256": "45c2a71d16d53df98b7e0c801c29d7937c461951821f370db3e72dca94c3f333",
+      "gitBlob": "cd7a4b6125dca1fff67d1fd0b60403a9ccebf20f",
+      "previewVerified": true
+    },
+    "docs/chapter-07/artwork/review/c05-suspension/C05a_suspension_lowered_v01_314x206.png": {
+      "dimensions": [
+        314,
+        206
+      ],
+      "sha256": "4f2cb6e647626a4021b0ae717d7b7ea806a20062ff46ecd298a47e79727face9",
+      "gitBlob": "f958ef7ed46629933a8a5ed88edc71a62637c495",
+      "previewVerified": true
+    },
+    "docs/chapter-07/artwork/review/c05-suspension/C05b_suspension_left_raised_v01_314x206.png": {
+      "dimensions": [
+        314,
+        206
+      ],
+      "sha256": "bfddbb4d8d7ccdff383b0138b363e82560bc982bee1ce755586e7c2359e10008",
+      "gitBlob": "c96be5a853374196859e57e2051925f1bf6c100a",
+      "previewVerified": true
+    },
+    "docs/chapter-07/artwork/review/c05-suspension/C05c_suspension_right_raised_v01_314x206.png": {
+      "dimensions": [
+        314,
+        206
+      ],
+      "sha256": "bda5319d747fe42b6ded17fb5fdd83f8d3313cf55af453e92f2c838cc3e4083a",
+      "gitBlob": "2259c07cb4007ea0400ff5ecc1a92ea238d399ec",
+      "previewVerified": true
+    },
+    "docs/chapter-07/artwork/review/c05-suspension/C05d_suspension_both_raised_v01_314x206.png": {
+      "dimensions": [
+        314,
+        206
+      ],
+      "sha256": "4815ca488d920f6b9f1366e416e2aad5d95616de950a1efaa78e5b9670bd9b24",
+      "gitBlob": "8fe193f30cfed66e68a5c72e32fa11f92db0ddaa",
+      "previewVerified": true
+    },
+    "docs/chapter-07/artwork/review/salesman-portrait/P03a_salesman_bg_v01_564x278.png": {
+      "dimensions": [
+        564,
+        278
+      ],
+      "sha256": "7faa3bf51beff0e6cf1736e5f2316b70d6f698c83b545f8da3ed559fb6d0a066",
+      "gitBlob": "de69d72b25e1eae02079117332c6b10cbbed738b",
+      "previewVerified": true
+    },
+    "docs/chapter-07/artwork/review/salesman-portrait/P03b_salesman_fg_v01_564x278.png": {
+      "dimensions": [
+        564,
+        278
+      ],
+      "sha256": "04600037445350214784d7c94daaad8fb1e63421799c09789edac072610f2425",
+      "gitBlob": "b5269dd758d0463047586af2cada6bd0a0bfbfe4",
+      "previewVerified": true
+    },
+    "docs/chapter-07/artwork/review/salesman-portrait/P03_salesman_composite_v01_564x278.png": {
+      "dimensions": [
+        564,
+        278
+      ],
+      "sha256": "714f3f7d82212a5d45dbc04a854d9d86f2d6af57ea23068ce7db283c906c4bf5",
+      "gitBlob": "1887261e0685a02eab8d5193754e4a2956a23384",
+      "previewVerified": true
+    },
+    "docs/chapter-07/artwork/review/automatic-chauffeur/P04_automatic_chauffeur_v01_564x278.png": {
+      "dimensions": [
+        564,
+        278
+      ],
+      "sha256": "28d645c3d0a79fa3f55a755dcdc68897fae35c4843db9c1cfa56ccec354b3d6d",
+      "gitBlob": "ac43cb36479fff5fbb9fbe115a7c7f5ca1e56a4e",
+      "previewVerified": true
+    },
+    "docs/chapter-07/artwork/review/convenience-focus/F01_convenience_focus_v01_564x278.png": {
+      "dimensions": [
+        564,
+        278
+      ],
+      "sha256": "fbd7c884e131574c7d98030d2123c201122334ff47a1569a5f3b4b84757c6a41",
+      "gitBlob": "7f686e65a7aa700eb7b87df3d36eecd6a0b59b02",
+      "previewVerified": true
+    }
+  },
+  "remainingGates": [
+    "Explicit owner visual acceptance for pending C03 states, C03e/C04, C05 suspension, Focus and portraits.",
+    "Later binding: temporal overlays/window states, curtain concealment, actual reachable suspension/seat/fixture combinations. No new flags or narrative changes.",
+    "C04 two fatal aftermaths remain separate batch J demands, not missing incident frames."
+  ],
+  "nextProduction": "D01 taxi stand pilot may proceed independently; no C activation or approval inferred."
+}

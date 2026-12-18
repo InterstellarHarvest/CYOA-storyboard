@@ -133,12 +133,17 @@
       "salesmanPortraitReceipt": "docs/chapter-07/artwork/review/salesman-portrait/CH7_SALESMAN_PORTRAIT_RECEIPT.json",
       "salesmanPortraitReviewIndex": "docs/chapter-07/artwork/review/salesman-portrait/README.md",
       "automaticChauffeurReceipt": "docs/chapter-07/artwork/review/automatic-chauffeur/CH7_AUTOMATIC_CHAUFFEUR_RECEIPT.json",
-      "automaticChauffeurReviewIndex": "docs/chapter-07/artwork/review/automatic-chauffeur/README.md"
+      "automaticChauffeurReviewIndex": "docs/chapter-07/artwork/review/automatic-chauffeur/README.md",
+      "demandReconciliation": "docs/chapter-07/artwork/review/c-reconciliation/CH7_C_DEMAND_RECONCILIATION.json",
+      "demandReconciliationSummary": "All21 registered entries have sources or approved reuse;28 unique native assets verified. Pending visual acceptance and future binding reconciliation unchanged."
     },
     {
       "batch": "D",
       "title": "Automatic Taxi Service",
-      "status": "planned-unstarted"
+      "status": "D01-pilot-pending-owner-review-D02-D03-planned",
+      "d01ReviewReceipt": "docs/chapter-07/artwork/review/taxi-stand-pilot/CH7_D01_TAXI_STAND_RECEIPT.json",
+      "d01ReviewIndex": "docs/chapter-07/artwork/review/taxi-stand-pilot/README.md",
+      "latestCheckpoint": "docs/chapter-07/artwork/review/taxi-stand-pilot/CONTINUATION_CHECKPOINT.md"
     },
     {
       "batch": "E",
@@ -2690,7 +2695,7 @@
       "format": "opaque PNG",
       "brief": "Canopy and identical yellow taxis, AVAILABLE; wall-mounted fare/map boards. Architecture and road approach consistent with promenade.",
       "storyboardStatus": "not-started",
-      "status": "planned-unstarted",
+      "status": "candidate-pending-owner-review",
       "nodes": [
         "ch7_taxi",
         "ch7_taxi_fare_sign",
@@ -2715,7 +2720,24 @@
           "notes": "Anchor candidates, not final selector predicates; validate against full graph, compact results and actual viewer/game support before canonical binding."
         }
       ],
-      "selected": null
+      "selected": null,
+      "proposedCalibrated": {
+        "revision": "D01_taxi_stand_v01_314x206",
+        "status": "candidate-pending-owner-review",
+        "nativeSize": [
+          314,
+          206
+        ],
+        "format": "RGB PNG",
+        "repositoryPNG": "docs/chapter-07/artwork/review/taxi-stand-pilot/D01_taxi_stand_v01_314x206.png",
+        "repositoryGitBlob": "c4f84449ecb6f9f9cb2612f4ebcd1cfb4e34afa1",
+        "nativeSHA256": "8329a136fa7d74294d010dca9e16501f51c148a91bc71f592a3e9227eaadc261",
+        "preview": "docs/chapter-07/artwork/review/taxi-stand-pilot/D01_taxi_stand_v01_4x.png",
+        "previewGitBlob": "d00a49b68a2aaee0f261364adfe0da414d75f57a",
+        "previewSHA256": "bdce5e1754f1a2ff54a4857d5bd9524bd2d595813426f2e10eb82162e94e31fa",
+        "displayScale": 4,
+        "scope": "Review pilot only. Yellow fleet/cream roofs, green service-area map, no driver close-up yet. No binding."
+      }
     },
     {
       "id": "transportation/taxi_driver",
