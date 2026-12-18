@@ -165,12 +165,14 @@
     {
       "batch": "E",
       "title": "Monorail of Tomorrow",
-      "status": "E01-E02-pilot-candidates-pending-review-rest-planned",
+      "status": "E01-E02-P06-candidates-pending-review-rest-planned",
       "stationPilotReceipt": "docs/chapter-07/artwork/review/monorail-station-pilot/CH7_MONORAIL_STATION_RECEIPT.json",
       "stationPilotReviewIndex": "docs/chapter-07/artwork/review/monorail-station-pilot/README.md",
-      "latestCheckpoint": "docs/chapter-07/artwork/review/monorail-station-pilot/title-v02/CONTINUATION_CHECKPOINT.md",
+      "latestCheckpoint": "docs/chapter-07/artwork/review/monorail-attendant-portrait/CONTINUATION_CHECKPOINT.md",
       "stationTitleRevisionReceipt": "docs/chapter-07/artwork/review/monorail-station-pilot/title-v02/CH7_E01_TITLE_REVISION_RECEIPT.json",
-      "stationTitleRevisionReviewIndex": "docs/chapter-07/artwork/review/monorail-station-pilot/title-v02/README.md"
+      "stationTitleRevisionReviewIndex": "docs/chapter-07/artwork/review/monorail-station-pilot/title-v02/README.md",
+      "attendantPortraitReceipt": "docs/chapter-07/artwork/review/monorail-attendant-portrait/CH7_MONORAIL_ATTENDANT_PORTRAIT_RECEIPT.json",
+      "attendantPortraitReviewIndex": "docs/chapter-07/artwork/review/monorail-attendant-portrait/README.md"
     },
     {
       "batch": "F",
@@ -4807,9 +4809,84 @@
         "ch7_mono_board",
         "ch7_mono_post"
       ],
-      "status": "planned-unstarted",
+      "status": "candidate-pending-owner-review",
       "selected": null,
-      "notes": "One default pose initially; no redundant expressive poses unless needed."
+      "notes": "One default pose initially; no redundant expressive poses unless needed.",
+      "proposedCalibrated": {
+        "background": {
+          "revision": "P06a_monorail_attendant_bg_v01_564x278",
+          "status": "candidate-pending-owner-review",
+          "nativeSize": [
+            564,
+            278
+          ],
+          "format": "RGB PNG",
+          "repositoryPNG": "docs/chapter-07/artwork/review/monorail-attendant-portrait/P06a_monorail_attendant_bg_v01_564x278.png",
+          "repositoryGitBlob": "3ccb5f597ee28ec2d3732619ce718454c87120e7",
+          "nativeSHA256": "a8319690a434914e9f0e7059cb84ebc9433fb5879f72d89e6efcaddb04842e92",
+          "preview": "docs/chapter-07/artwork/review/monorail-attendant-portrait/P06a_monorail_attendant_bg_v01_4x.png",
+          "previewGitBlob": "1e8f18d6f3a685d9a0540285a1232adfb324d720",
+          "previewSHA256": "fc51048d66060e10425610793211965ae7399ad7c6b2518bb957e43d927d6113",
+          "preview2x": "docs/chapter-07/artwork/review/monorail-attendant-portrait/P06a_monorail_attendant_bg_v01_2x.png",
+          "displayScale": 4,
+          "scope": "Review-only layered attendant portrait; one exact BG/FG pair before/after ride. Composite is proof only, no canonical/runtime binding."
+        },
+        "foreground": {
+          "revision": "P06b_monorail_attendant_fg_v01_564x278",
+          "status": "candidate-pending-owner-review",
+          "nativeSize": [
+            564,
+            278
+          ],
+          "format": "RGBA PNG hard0/255 alpha",
+          "repositoryPNG": "docs/chapter-07/artwork/review/monorail-attendant-portrait/P06b_monorail_attendant_fg_v01_564x278.png",
+          "repositoryGitBlob": "6e4822403b8f694fb9f1d037f3b3c4cd05a8b479",
+          "nativeSHA256": "6ab7db51f4b374cd047a5f498a209ee37a769158a2a12f8c1c3b196296da36a1",
+          "preview": "docs/chapter-07/artwork/review/monorail-attendant-portrait/P06b_monorail_attendant_fg_v01_4x.png",
+          "previewGitBlob": "c21bfc4d947072fae039cfb5bb10e79bc1d9d8db",
+          "previewSHA256": "d1e62e14195bd635b2b43af62c39a9b62ff79ca405da3a08f9145ef6a837f434",
+          "preview2x": "docs/chapter-07/artwork/review/monorail-attendant-portrait/P06b_monorail_attendant_fg_v01_2x.png",
+          "displayScale": 4,
+          "scope": "Review-only layered attendant portrait; one exact BG/FG pair before/after ride. Composite is proof only, no canonical/runtime binding."
+        },
+        "composite": {
+          "revision": "P06_monorail_attendant_composite_v01_564x278",
+          "status": "candidate-pending-owner-review",
+          "nativeSize": [
+            564,
+            278
+          ],
+          "format": "RGB PNG",
+          "repositoryPNG": "docs/chapter-07/artwork/review/monorail-attendant-portrait/P06_monorail_attendant_composite_v01_564x278.png",
+          "repositoryGitBlob": "39cea3bed3b1cb1a1c24dcbbe576c0a5f8eccf5b",
+          "nativeSHA256": "514e568f99d79707cb1c389628607e3cdc1c21dd7639ff2315c17c77d6d1d650",
+          "preview": "docs/chapter-07/artwork/review/monorail-attendant-portrait/P06_monorail_attendant_composite_v01_4x.png",
+          "previewGitBlob": "b1bce7eb29dc9487206f84135f20345d2528624b",
+          "previewSHA256": "483af5bafca4045f5915a92d91d4110a0a02df4d6041a1b3c50747a99a8bfc6f",
+          "preview2x": "docs/chapter-07/artwork/review/monorail-attendant-portrait/P06_monorail_attendant_composite_v01_2x.png",
+          "displayScale": 4,
+          "scope": "Review-only layered attendant portrait; one exact BG/FG pair before/after ride. Composite is proof only, no canonical/runtime binding."
+        }
+      },
+      "sameBeforeAfterLayers": {
+        "ch7_mono_booth": {
+          "background": "a8319690a434914e9f0e7059cb84ebc9433fb5879f72d89e6efcaddb04842e92",
+          "foreground": "6ab7db51f4b374cd047a5f498a209ee37a769158a2a12f8c1c3b196296da36a1"
+        },
+        "ch7_mono_select": {
+          "background": "a8319690a434914e9f0e7059cb84ebc9433fb5879f72d89e6efcaddb04842e92",
+          "foreground": "6ab7db51f4b374cd047a5f498a209ee37a769158a2a12f8c1c3b196296da36a1"
+        },
+        "ch7_mono_board": {
+          "background": "a8319690a434914e9f0e7059cb84ebc9433fb5879f72d89e6efcaddb04842e92",
+          "foreground": "6ab7db51f4b374cd047a5f498a209ee37a769158a2a12f8c1c3b196296da36a1"
+        },
+        "ch7_mono_post": {
+          "background": "a8319690a434914e9f0e7059cb84ebc9433fb5879f72d89e6efcaddb04842e92",
+          "foreground": "6ab7db51f4b374cd047a5f498a209ee37a769158a2a12f8c1c3b196296da36a1"
+        }
+      },
+      "portraitReviewReceipt": "docs/chapter-07/artwork/review/monorail-attendant-portrait/CH7_MONORAIL_ATTENDANT_PORTRAIT_RECEIPT.json"
     },
     {
       "id": "ch7_pneumatic_attendant:default",

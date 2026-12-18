@@ -1,0 +1,182 @@
+{
+  "schema": "ch7-P06-attendant-layered-review-v1",
+  "date": "2026-12-18",
+  "sourceCommit": "b6fe98224c97771996733289d012d3d3fb46993a",
+  "status": "candidate-pending-owner-review",
+  "notForGameplay": true,
+  "nativeDimensions": [
+    564,
+    278
+  ],
+  "artwork": {
+    "background": {
+      "native": {
+        "path": "P06a_monorail_attendant_bg_v01_564x278.png",
+        "bytes": 123990,
+        "sha256": "a8319690a434914e9f0e7059cb84ebc9433fb5879f72d89e6efcaddb04842e92",
+        "gitBlob": "3ccb5f597ee28ec2d3732619ce718454c87120e7"
+      },
+      "preview2x": {
+        "path": "P06a_monorail_attendant_bg_v01_2x.png",
+        "bytes": 159917,
+        "sha256": "2da179881ce6dbf9d1779d0c2b23afb8eb0e2f721571f368b6f4b4476389478a",
+        "gitBlob": "4f6814b4302ec0d44353a58454bffedb2f06393f"
+      },
+      "preview4x": {
+        "path": "P06a_monorail_attendant_bg_v01_4x.png",
+        "bytes": 195216,
+        "sha256": "fc51048d66060e10425610793211965ae7399ad7c6b2518bb957e43d927d6113",
+        "gitBlob": "1e8f18d6f3a685d9a0540285a1232adfb324d720"
+      }
+    },
+    "foreground": {
+      "native": {
+        "path": "P06b_monorail_attendant_fg_v01_564x278.png",
+        "bytes": 49621,
+        "sha256": "6ab7db51f4b374cd047a5f498a209ee37a769158a2a12f8c1c3b196296da36a1",
+        "gitBlob": "6e4822403b8f694fb9f1d037f3b3c4cd05a8b479"
+      },
+      "preview2x": {
+        "path": "P06b_monorail_attendant_fg_v01_2x.png",
+        "bytes": 64893,
+        "sha256": "8812a1b88053f87b3e9fac029a6ce720b0b73dcd1e3fc30197bde10ca25e8db0",
+        "gitBlob": "e16bf26e50b523501fe27ffdeba62bafabe9998b"
+      },
+      "preview4x": {
+        "path": "P06b_monorail_attendant_fg_v01_4x.png",
+        "bytes": 84900,
+        "sha256": "d1e62e14195bd635b2b43af62c39a9b62ff79ca405da3a08f9145ef6a837f434",
+        "gitBlob": "c21bfc4d947072fae039cfb5bb10e79bc1d9d8db"
+      }
+    },
+    "composite": {
+      "native": {
+        "path": "P06_monorail_attendant_composite_v01_564x278.png",
+        "bytes": 147185,
+        "sha256": "514e568f99d79707cb1c389628607e3cdc1c21dd7639ff2315c17c77d6d1d650",
+        "gitBlob": "39cea3bed3b1cb1a1c24dcbbe576c0a5f8eccf5b"
+      },
+      "preview2x": {
+        "path": "P06_monorail_attendant_composite_v01_2x.png",
+        "bytes": 185373,
+        "sha256": "e1e744db1f993f9532e0b13dd9244acbf448e1b3e11e5de510b9161ac2fdca7a",
+        "gitBlob": "95a42fa6f5f58ab62f0f8868ee8dafc4634966e7"
+      },
+      "preview4x": {
+        "path": "P06_monorail_attendant_composite_v01_4x.png",
+        "bytes": 225481,
+        "sha256": "483af5bafca4045f5915a92d91d4110a0a02df4d6041a1b3c50747a99a8bfc6f",
+        "gitBlob": "b1bce7eb29dc9487206f84135f20345d2528624b"
+      }
+    }
+  },
+  "foregroundTransform": {
+    "sourceAlphaBounds": [
+      611,
+      108,
+      1154,
+      766
+    ],
+    "sampledSize": [
+      190,
+      230
+    ],
+    "offset": [
+      178,
+      25
+    ],
+    "method": "nearest-neighbor, original aspect ratio"
+  },
+  "paletteColors": {
+    "background": 124,
+    "foregroundVisible": 101
+  },
+  "alphaValues": [
+    0,
+    255
+  ],
+  "method": "Built-in ImageGen independent opaque booth background and transparent attendant. Closer background camera revision keeps room for a conversation portrait. Nearest-neighbor native sampling, independent112-color material palettes plus small explicit control-hue ramps, alpha threshold128, zero hiddenRGB, exact layered composite and NN2x/4x. Native5x7 SELECT lettering in local mask.",
+  "controlsMaterialDeltaPixels": 1002,
+  "controlsMaterialAllowedMask": {
+    "path": "qa/controls_material_allowed_mask_564x278.png",
+    "bytes": 544,
+    "sha256": "163753b6689c25e60677f93dc60fd8c7c8d065282a58c673f664446a2960f3b2",
+    "gitBlob": "efe9fdec425dcdb6b9610c03d159f5f54b40a3cf"
+  },
+  "controlsMaterialDeltaMask": {
+    "path": "qa/controls_material_delta_mask_564x278.png",
+    "bytes": 544,
+    "sha256": "163753b6689c25e60677f93dc60fd8c7c8d065282a58c673f664446a2960f3b2",
+    "gitBlob": "efe9fdec425dcdb6b9610c03d159f5f54b40a3cf"
+  },
+  "labelDeltaPixels": 1021,
+  "labelAllowedMask": {
+    "path": "qa/label_allowed_mask_564x278.png",
+    "bytes": 280,
+    "sha256": "117ec9f743c96f7e683b5946d6211128541444691d76b87a9ff05d16ed75b6c6",
+    "gitBlob": "7f4027f5d6f623a5130c32780a1e4b9fed87c4e4"
+  },
+  "labelDeltaMask": {
+    "path": "qa/label_delta_mask_564x278.png",
+    "bytes": 586,
+    "sha256": "9d3c22feafc1c9e26a02b170ca6ba8c92c26890106c126d702066b06dccc86d2",
+    "gitBlob": "d8b43b836fd895e4d26cc86a7a53ff6d4043bf90"
+  },
+  "sources": [
+    {
+      "path": "sources/attendant_foreground_imagegen.png",
+      "bytes": 472141,
+      "sha256": "181db2e3ec7d1b2e80f4b7d93aaf024f613a0cf18ed78d7270017e984f3d0560",
+      "gitBlob": "f034466a148a72dc05fd139d71f912aebc394fa4"
+    },
+    {
+      "path": "sources/booth_background_close_imagegen.png",
+      "bytes": 1416764,
+      "sha256": "2c638ca164a3a6be4ffe9303f96315f1b6139000cbee9f09d83e8c6fca668020",
+      "gitBlob": "0ee19b57ec56411d2efd1c6d2c64b073b3c52951"
+    },
+    {
+      "path": "sources/booth_background_initial_imagegen.png",
+      "bytes": 1553192,
+      "sha256": "59eb9e07139dd630b349aa8339f8cbf9a7210d3fb4214f00eae1a9853cc03a9e",
+      "gitBlob": "4d404b81ffea36c3230333e3d4a8c07c7692bea5"
+    }
+  ],
+  "sameLayerReuse": {
+    "ch7_mono_booth": {
+      "background": "a8319690a434914e9f0e7059cb84ebc9433fb5879f72d89e6efcaddb04842e92",
+      "foreground": "6ab7db51f4b374cd047a5f498a209ee37a769158a2a12f8c1c3b196296da36a1"
+    },
+    "ch7_mono_select": {
+      "background": "a8319690a434914e9f0e7059cb84ebc9433fb5879f72d89e6efcaddb04842e92",
+      "foreground": "6ab7db51f4b374cd047a5f498a209ee37a769158a2a12f8c1c3b196296da36a1"
+    },
+    "ch7_mono_board": {
+      "background": "a8319690a434914e9f0e7059cb84ebc9433fb5879f72d89e6efcaddb04842e92",
+      "foreground": "6ab7db51f4b374cd047a5f498a209ee37a769158a2a12f8c1c3b196296da36a1"
+    },
+    "ch7_mono_post": {
+      "background": "a8319690a434914e9f0e7059cb84ebc9433fb5879f72d89e6efcaddb04842e92",
+      "foreground": "6ab7db51f4b374cd047a5f498a209ee37a769158a2a12f8c1c3b196296da36a1"
+    }
+  },
+  "checks": {
+    "independentPortraitCamera": true,
+    "exactNativeComposite": true,
+    "binaryAlpha": true,
+    "hiddenRGBZero": true,
+    "exactNN2xAnd4x": true,
+    "bookAndSelectorUnobscured": true,
+    "counterFrontUnchanged": true,
+    "sameBeforeAfterLayers": true,
+    "noLargeChestBadge": true,
+    "noExtraPersonOrDoor": true
+  },
+  "notes": [
+    "Auburn-brown bob, warm natural skin, dusty-rose jacket with teal piping, cream blouse, gentle closed-mouth smile and resting folded hands follow E02 identity.",
+    "Same opaque BG/transparent FG for pre/post ride. Composite is review proof, never an opaque-complete replacement.",
+    "E01 current larger-title v02 and E02 main v01 remain untouched. No new expression variants.",
+    "Initial wider background retained as source history; the closer independent camera supplies the final background.",
+    "No canonical selection, narrative, runtime, activation, merge or deployment change."
+  ]
+}
