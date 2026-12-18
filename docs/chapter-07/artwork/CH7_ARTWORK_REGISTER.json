@@ -97,7 +97,7 @@
     {
       "batch": "C",
       "title": "Demonstration automobile",
-      "status": "calibrated-C03-C04-and-C05-suspension-candidates-pending-owner-review",
+      "status": "calibrated-scenes-suspension-and-convenience-focus-candidates-pending-owner-review",
       "c1ReviewReceipt": "docs/chapter-07/artwork/review/batch-c1/CH7_BATCH_C1_MASTER_REVIEW.json",
       "c1ReviewIndex": "docs/chapter-07/artwork/review/batch-c1/README.md",
       "c1ApprovalReceipt": "docs/chapter-07/artwork/review/batch-c1/CH7_BATCH_C1_MASTER_APPROVAL.json",
@@ -127,7 +127,9 @@
       "calibratedC03eC04ReviewIndex": "docs/chapter-07/artwork/review/c03-c04-consistency/README.md",
       "c05SuspensionReceipt": "docs/chapter-07/artwork/review/c05-suspension/CH7_C05_SUSPENSION_RECEIPT.json",
       "c05SuspensionReviewIndex": "docs/chapter-07/artwork/review/c05-suspension/README.md",
-      "latestCheckpoint": "docs/chapter-07/artwork/review/c05-suspension/CONTINUATION_CHECKPOINT.md"
+      "latestCheckpoint": "docs/chapter-07/artwork/review/convenience-focus/CONTINUATION_CHECKPOINT.md",
+      "convenienceFocusReceipt": "docs/chapter-07/artwork/review/convenience-focus/CH7_CONVENIENCE_FOCUS_RECEIPT.json",
+      "convenienceFocusReviewIndex": "docs/chapter-07/artwork/review/convenience-focus/README.md"
     },
     {
       "batch": "D",
@@ -4637,13 +4639,31 @@
       "nodes": [
         "ch7_car_toilet"
       ],
-      "status": "planned-unstarted",
+      "status": "candidate-pending-owner-review",
       "selected": null,
       "runtime": "Chapter 6 approved focusProductionPolicy verifies game/js/stage.js ART_SPEC and storyboard docs/108: native 564×278 at 1×, NOT 565×451 (item inspection/Scene Pickup). The current Chapter 7 565×451 placeholder needs art-registry-only correction at binding after verification. Produce independent wide native focus art, not crops/resizes of main scenes or inspection masters.",
       "registeredPlaceholderDimensions": [
         565,
         451
-      ]
+      ],
+      "proposedCalibrated": {
+        "revision": "F01_convenience_focus_v01_564x278",
+        "status": "candidate-pending-owner-review",
+        "nativeSize": [
+          564,
+          278
+        ],
+        "format": "RGB PNG",
+        "repositoryPNG": "docs/chapter-07/artwork/review/convenience-focus/F01_convenience_focus_v01_564x278.png",
+        "repositoryGitBlob": "7f686e65a7aa700eb7b87df3d36eecd6a0b59b02",
+        "nativeSHA256": "fbd7c884e131574c7d98030d2123c201122334ff47a1569a5f3b4b84757c6a41",
+        "preview": "docs/chapter-07/artwork/review/convenience-focus/F01_convenience_focus_v01_4x.png",
+        "previewGitBlob": "ab498496a5b3cb865010d7deb1ac0b031b387d24",
+        "previewSHA256": "da76a366197f98519ca9bded7d15839375f750b6e654250125bda9d851665574",
+        "displayScale": 4,
+        "preview2x": "docs/chapter-07/artwork/review/convenience-focus/F01_convenience_focus_v01_2x.png",
+        "scope": "Independent Focus camera, fixed end-face mount, both jewels unlit, missing handle, explicit native labels. Review only; no placeholder/canonical/runtime binding change."
+      }
     },
     {
       "id": "transportation/taxi_map",

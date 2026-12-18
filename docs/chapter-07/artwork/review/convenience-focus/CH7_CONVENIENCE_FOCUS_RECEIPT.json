@@ -1,0 +1,112 @@
+{
+  "schema": "ch7-convenience-focus-review-v1",
+  "date": "2026-12-17",
+  "sourceCommit": "4f3d2239873ff763c4be434230917bd7db5805fa",
+  "status": "candidate-pending-owner-review",
+  "notForGameplay": true,
+  "method": "Built-in ImageGen independent close camera based on approved cabin/end-face mount and Chapter6 Focus craft. Nearest-neighbor native sampling; same 96 cabin colors plus six intentional dark-glass shades only inside jewels. Generated correction isolated by explicit jewel masks; no other image pixels changed by jewel correction. Printed labels rebuilt with explicit 5x7 bitmap glyphs inside separate local text masks; hardware unchanged.",
+  "native": {
+    "path": "F01_convenience_focus_v01_564x278.png",
+    "bytes": 95077,
+    "sha256": "fbd7c884e131574c7d98030d2123c201122334ff47a1569a5f3b4b84757c6a41",
+    "gitBlob": "7f686e65a7aa700eb7b87df3d36eecd6a0b59b02"
+  },
+  "preview": {
+    "path": "F01_convenience_focus_v01_4x.png",
+    "bytes": 150641,
+    "sha256": "da76a366197f98519ca9bded7d15839375f750b6e654250125bda9d851665574",
+    "gitBlob": "ab498496a5b3cb865010d7deb1ac0b031b387d24"
+  },
+  "preview2x": {
+    "path": "F01_convenience_focus_v01_2x.png",
+    "bytes": 116908,
+    "sha256": "484b5a98fc4ebb29ee3a594a4e1027ddfd37fd77cd9287f6a148373c28e5bb3f",
+    "gitBlob": "10eb012874437bd8109e106e8da170366db5e59c"
+  },
+  "jewelCorrectionDeltaMask": {
+    "path": "qa/unlit_jewel_delta_mask_564x278.png",
+    "bytes": 444,
+    "sha256": "d169df42adc1e853fdf3b45bbac33773919e3ee0ceab39a831d60ecc80d8ab71",
+    "gitBlob": "229a1d06afade9b02d167874cc9e377d0c538855"
+  },
+  "jewelCorrectionAllowedMask": {
+    "path": "qa/unlit_jewel_allowed_mask_564x278.png",
+    "bytes": 415,
+    "sha256": "a20d1c3de184fb08c6d9fe3fb0d0b936803e1a4de77f5a9a874d8396be60ebe5",
+    "gitBlob": "bdb42015039d8aa50a9fddef8562f5117e5818b7"
+  },
+  "jewelCorrectionDeltaPixels": 894,
+  "letteringDeltaPixels": 4727,
+  "letteringDeltaMask": {
+    "path": "qa/native_lettering_delta_mask_564x278.png",
+    "bytes": 1577,
+    "sha256": "eaddc39d2941f4f141970bbc05b4670beca71aa52bb51c67d039a86ae1e16755",
+    "gitBlob": "5d00e2f3a3bc2b584d781b7e4184b80d98178d49"
+  },
+  "letteringAllowedMask": {
+    "path": "qa/native_lettering_allowed_mask_564x278.png",
+    "bytes": 393,
+    "sha256": "264a1efa3a7e7dcbfee63cbfbff6c4a117fc4dfd6fd80f183951bf4bf5beeed4",
+    "gitBlob": "81ef0e530b2f7507059b1d6e5c28b60e96fcdbee"
+  },
+  "paletteColors": 91,
+  "sourcePaletteColors": 96,
+  "additionalGlassRampColors": [
+    [
+      18,
+      36,
+      25
+    ],
+    [
+      24,
+      48,
+      33
+    ],
+    [
+      113,
+      132,
+      102
+    ],
+    [
+      47,
+      15,
+      15
+    ],
+    [
+      63,
+      24,
+      22
+    ],
+    [
+      161,
+      115,
+      101
+    ]
+  ],
+  "nativeDimensions": [
+    564,
+    278
+  ],
+  "previewDimensions": [
+    2256,
+    1112
+  ],
+  "checks": {
+    "independentCamera": true,
+    "correctFixedEndFaceMount": true,
+    "oneControlPlate": true,
+    "bothJewelsUnlit": true,
+    "recessedSlotNoHandle": true,
+    "exactNN4x": true,
+    "exactNN2x": true,
+    "labelsReviewedAtNative": true
+  },
+  "printedLabels": [
+    "AVAILABLE IN MOTION",
+    "SANITATION IN PROGRESS",
+    "MANUAL OVERRIDE",
+    "AUTOMATIC",
+    "MANUAL",
+    "PURGE"
+  ]
+}
