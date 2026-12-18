@@ -1,0 +1,236 @@
+{
+  "schema": "ch7-cabin-end-panel-review-v1",
+  "date": "2026-12-17",
+  "sourceCommit": "9f548253cfa288c0c600f5693816093e6de74c91",
+  "ownerRuling": "Control plate belongs inside the large chrome-bordered teal end face to the right of the former aisle-facing mount. Nate confirmed with \u201cok\u201d.",
+  "status": "candidate-pending-owner-review",
+  "design": "Position fixed and visible with ordinary cushion closed; indicators inactive in initial states. Fully drawn curtain conceals panel. No duplicate hardware. Old aisle area restored as regular teal base and continuous trim. No story changes.",
+  "method": "Built-in ImageGen precise object relocation with the approved style pilot seat crop, existing common palette, native nearest-neighbor sampling, technical localized compositing; identical plate pixels across uncurtained states.",
+  "sourcePrompt": "Move entire existing indicator and slotted selector plate from the narrow aisle-facing teal base to the large empty teal end face inside the chrome border. Restore uninterrupted teal base and piping, dark green and red unlit lamps. Preserve all other geometry and pixel clusters, no letters or duplicates.",
+  "nativeSize": [
+    314,
+    206
+  ],
+  "nearestNeighbor4xVerified": true,
+  "housingInvariantVerified": true,
+  "curtainConcealmentVerified": true,
+  "artwork": [
+    {
+      "native": {
+        "path": "C02_car_interior_v05_end_panel_314x206.png",
+        "bytes": 75974,
+        "sha256": "0b916bbe60c36cb2d5ef3dfc34aeab6fe16a559529ea5ccf7e8592c1345b583a",
+        "gitBlob": "fbfa547c67f445367076891c696a26930990c49c"
+      },
+      "preview": {
+        "path": "C02_car_interior_v05_end_panel_4x.png",
+        "bytes": 110683,
+        "sha256": "1b2fc1dbfd0434124ae1b20af09aaf10e3a29c532268e9a106912fea7fce4b2b",
+        "gitBlob": "0d4ec6065259db15e8edef9614a8b8e7d94b963e"
+      },
+      "deltaMask": {
+        "path": "qa/C02_car_interior_v05_end_panel_delta_mask_314x206.png",
+        "bytes": 355,
+        "sha256": "5fe7d3fdc63bc9ab891ff83764b64c67e64c0d3435a4415f8f87779358cd1e5d",
+        "gitBlob": "2f4e7ee231f34773fe80726e1d3d24825f2547eb"
+      },
+      "deltaPixels": 1410,
+      "deltaParent": "C02_car_interior_v04_calibrated_314x206.png",
+      "paletteColors": 96
+    },
+    {
+      "native": {
+        "path": "C03_toilet_reveal_v02_end_panel_314x206.png",
+        "bytes": 77519,
+        "sha256": "318a8b02126903842a5236e2f2462314347282e466140a48160659723740a460",
+        "gitBlob": "71e6eb883bbdc0bd690b2d03021fbb6830f34bd8"
+      },
+      "preview": {
+        "path": "C03_toilet_reveal_v02_end_panel_4x.png",
+        "bytes": 112442,
+        "sha256": "ce487c3ebade33a4ed761d0e1ad5a266f137a58a093aee5a41aaf19533c8c4ba",
+        "gitBlob": "7fc1caf20091488019881dd963f1f46655e33dd6"
+      },
+      "deltaMask": {
+        "path": "qa/C03_toilet_reveal_v02_end_panel_delta_mask_314x206.png",
+        "bytes": 357,
+        "sha256": "ab2b187507a172e06d00ba09d6ff56e908dff622c100b50da6721b059a1689a5",
+        "gitBlob": "a9c18ece6ae7aa04ab92154e95301ab5a0adc8a9"
+      },
+      "deltaPixels": 1398,
+      "deltaParent": "C03_wide_balanced_314x206.png",
+      "paletteColors": 96
+    },
+    {
+      "native": {
+        "path": "C02a_curtain_closed_v03_end_panel_314x206.png",
+        "bytes": 60465,
+        "sha256": "25633158ddd147daa9ffd46461078a3f99b1adf3ca29ea9e7675c6f1cd50f839",
+        "gitBlob": "28999eb847b720fecee96c4bf7cbcd06f265305e"
+      },
+      "preview": {
+        "path": "C02a_curtain_closed_v03_end_panel_4x.png",
+        "bytes": 89690,
+        "sha256": "76cdb1bed9c8c3d1837cbe9dcb75eaf1d985d6ca298ad9ad3452931a9d6526ed",
+        "gitBlob": "eb163e47444b1370eb6ed9ce4e871cdab004de39"
+      },
+      "deltaMask": {
+        "path": "qa/C02a_curtain_closed_v03_end_panel_delta_mask_314x206.png",
+        "bytes": 1332,
+        "sha256": "f0e83672cce601c919d5721c726c9b21ec791273fc4ee1156f4cf676b84fb705",
+        "gitBlob": "ac42621805894efff5a6ecbddffccb4b6f04c8c0"
+      },
+      "deltaPixels": 17125,
+      "deltaParent": "C02_car_interior_v05_end_panel_314x206.png",
+      "paletteColors": 96
+    },
+    {
+      "native": {
+        "path": "C02b_ideal_road_v03_end_panel_314x206.png",
+        "bytes": 71549,
+        "sha256": "860366b99bfa11da730ef3aaf6c3f85cce3ff4b6f51d1798c0e7ccd913b71afa",
+        "gitBlob": "d703d813019b0a9f483dd108090be7de00a7cfe3"
+      },
+      "preview": {
+        "path": "C02b_ideal_road_v03_end_panel_4x.png",
+        "bytes": 105343,
+        "sha256": "bad9eb04ba8eac6cce81284025c185b4e879574bef85298249df018499d5eec1",
+        "gitBlob": "734bd2f31868b6f5ce61725aa30a5152d4b427ff"
+      },
+      "deltaMask": {
+        "path": "qa/C02b_ideal_road_v03_end_panel_delta_mask_314x206.png",
+        "bytes": 1678,
+        "sha256": "1666d8a2f4d24d62971e8cf2fa5836d71c9bbd595c5e4b697371abcf48819b85",
+        "gitBlob": "4e8f20dc04f8f13a9dd132b8fc84ec79a3cb68f3"
+      },
+      "deltaPixels": 11104,
+      "deltaParent": "C02_car_interior_v05_end_panel_314x206.png",
+      "paletteColors": 103
+    },
+    {
+      "native": {
+        "path": "C02c_cobbled_road_v03_end_panel_314x206.png",
+        "bytes": 74352,
+        "sha256": "6171b0f4399d4ab13f14463e2145257caf8d9d71f77f8159154697273c75b978",
+        "gitBlob": "5443f11cbb6c2babee6f0135ed7381ede16a9d11"
+      },
+      "preview": {
+        "path": "C02c_cobbled_road_v03_end_panel_4x.png",
+        "bytes": 108645,
+        "sha256": "82a987e73de7bc375a21155a37ab2533e0d7aa4f338a3f9282a3d8c11eb3b0a1",
+        "gitBlob": "727f755e111be1ededf847d2f7dbb6e244b80dc8"
+      },
+      "deltaMask": {
+        "path": "qa/C02c_cobbled_road_v03_end_panel_delta_mask_314x206.png",
+        "bytes": 1572,
+        "sha256": "e67079a584d5f40f6bdd2f021f910b74554513df57203c9c23c439e13b05a0f7",
+        "gitBlob": "a45fd97a0492ce9aa4a3cfcb05656dbf5553f49a"
+      },
+      "deltaPixels": 11539,
+      "deltaParent": "C02_car_interior_v05_end_panel_314x206.png",
+      "paletteColors": 103
+    },
+    {
+      "native": {
+        "path": "C02d_cup_present_v03_end_panel_314x206.png",
+        "bytes": 76121,
+        "sha256": "0f0c0ae368db9948061d4f8fa14656ea14862cd184ac0ea4c7138da65c796c83",
+        "gitBlob": "71407ef9f6a47e093a6dd26e90f0e5edf0c5e08f"
+      },
+      "preview": {
+        "path": "C02d_cup_present_v03_end_panel_4x.png",
+        "bytes": 110902,
+        "sha256": "3049bcbda5e3f18c752ff452c548e038f7e03b0449b00d529fa42c18aa8c5ec7",
+        "gitBlob": "c7725829b8bdfb26a5e73106c300470a75573500"
+      },
+      "deltaMask": {
+        "path": "qa/C02d_cup_present_v03_end_panel_delta_mask_314x206.png",
+        "bytes": 234,
+        "sha256": "ebbcbdc6ee38f78abeaf8c7b1f0064cd795527ac03f2d39bd8a610cb03d11f57",
+        "gitBlob": "3119974e66c9082abc93f7647f8af9d4797a09a6"
+      },
+      "deltaPixels": 189,
+      "deltaParent": "C02_car_interior_v05_end_panel_314x206.png",
+      "paletteColors": 96
+    },
+    {
+      "native": {
+        "path": "C02e_cup_covered_v03_end_panel_314x206.png",
+        "bytes": 76196,
+        "sha256": "44036eaef4a671e3edad4420c0f0eb0b4fb03361e58060d9914273a4dde05a6c",
+        "gitBlob": "cac0067e0ddcaa2e38c65b1da97748cb110882b5"
+      },
+      "preview": {
+        "path": "C02e_cup_covered_v03_end_panel_4x.png",
+        "bytes": 110970,
+        "sha256": "8a1be7188551126459b97f99f6b4adc12dc9fcfc9d20c2074fb52205b3de52d7",
+        "gitBlob": "fd332a8be356ac6fae46c84d928e39493dcf30d8"
+      },
+      "deltaMask": {
+        "path": "qa/C02e_cup_covered_v03_end_panel_delta_mask_314x206.png",
+        "bytes": 248,
+        "sha256": "54fbd29cf6ef524f7392538f25629c59dbe3db3375b6e69d787d14a4b45f5d69",
+        "gitBlob": "70331a52fdc9653b8de0b2965a802965b33a265f"
+      },
+      "deltaPixels": 257,
+      "deltaParent": "C02_car_interior_v05_end_panel_314x206.png",
+      "paletteColors": 96
+    },
+    {
+      "native": {
+        "path": "C02f_coffee_spilled_v03_end_panel_314x206.png",
+        "bytes": 76296,
+        "sha256": "237c352e39f0c223972c62ead910079e167a61fed912c67a9f76ece8a27af20e",
+        "gitBlob": "a954b7fe9521af2ad11e0bcafc6f9d6889d907f4"
+      },
+      "preview": {
+        "path": "C02f_coffee_spilled_v03_end_panel_4x.png",
+        "bytes": 111038,
+        "sha256": "6b7e346a2ae3819d6f1dc32034216b0ffe0308a11b441a348aae7ee39b5ea17c",
+        "gitBlob": "9ce3ca1256d7ac738a107fb6b6587593203f8a61"
+      },
+      "deltaMask": {
+        "path": "qa/C02f_coffee_spilled_v03_end_panel_delta_mask_314x206.png",
+        "bytes": 268,
+        "sha256": "bdfa4a1ee065e8b041787285299930de984b246872bacb0fe01e2a36a26ddc87",
+        "gitBlob": "fc1396c6127224583de9d6171ec3a0ef18a04f05"
+      },
+      "deltaPixels": 235,
+      "deltaParent": "C02_car_interior_v05_end_panel_314x206.png",
+      "paletteColors": 96
+    }
+  ],
+  "supportFiles": [
+    {
+      "path": "cabin_corrected_states_1x.png",
+      "bytes": 286294,
+      "sha256": "c1e395a6a991163c1cca525afcab7af95661c81b0fcbeb8bd27d852446c81cb8",
+      "gitBlob": "f954fb99f2141f48cf05b457997b33cc7e47a17d"
+    },
+    {
+      "path": "control_placement_comparison_2x.png",
+      "bytes": 43874,
+      "sha256": "12441f1c94ea134600eb9cca1f72f161cef15c63efd075fa4b975650ad84ec63",
+      "gitBlob": "5f42d83db4f08e48c6a286f64bc93a68d597bc99"
+    },
+    {
+      "path": "qa/C03_reveal_delta_vs_C02_v05_314x206.png",
+      "bytes": 1027,
+      "sha256": "1704f1e9a5cb16ee85f19dae0c26fb197ace0c89b8544f91cdef0059a207c1e4",
+      "gitBlob": "4d781f5266da7e14a74fdee5a600ec4a4be26791"
+    },
+    {
+      "path": "qa/new_end_panel_local_edit_mask_314x206.png",
+      "bytes": 232,
+      "sha256": "2e558c20a3844f6eee40b651efbad1f266d88b1b7948fdb233e3f69f8039811c",
+      "gitBlob": "2319d8c6d46f7696525ec52c1c21f2a56bdbd68b"
+    },
+    {
+      "path": "qa/old_aisle_plate_local_edit_mask_314x206.png",
+      "bytes": 266,
+      "sha256": "0063ed7c4b5e6f8d258129eefcbf02eade82a26102c32d8837ff57906cce2ee5",
+      "gitBlob": "612aa36664df0776e7da0b7541c6e3737a3dd40b"
+    }
+  ],
+  "noGameplayIntegration": true
+}
