@@ -1,0 +1,70 @@
+{
+  "schema": "ch7-E01-larger-title-v2",
+  "date": "2026-12-18",
+  "sourceCommit": "17043412b315e04fc4ea714549be3c277ec8b599",
+  "status": "candidate-pending-owner-review",
+  "notForGameplay": true,
+  "ownerRequest": "can we make the monorail of tomorrow sign text larger?",
+  "native": {
+    "path": "E01_monorail_station_v02_larger_title_314x206.png",
+    "bytes": 53094,
+    "sha256": "cd551bde695be267d509d0eb568de3d6911deadff725218b47273f8867634797",
+    "gitBlob": "37ad42857c8f216d430fccf32bdd1b4b79bae162"
+  },
+  "preview": {
+    "path": "E01_monorail_station_v02_larger_title_4x.png",
+    "bytes": 77770,
+    "sha256": "b3c7267947f8669f8712782b8bc2695b859509b7074ffd9cdc85d750b9ba3c9a",
+    "gitBlob": "cfa291c83cd2cc651af534323f2396f462f33f41"
+  },
+  "nativeDimensions": [
+    314,
+    206
+  ],
+  "previewDimensions": [
+    1256,
+    824
+  ],
+  "lettering": "THE MONORAIL OF TOMORROW",
+  "oldGlyph": [
+    3,
+    5
+  ],
+  "newGlyph": [
+    4,
+    7
+  ],
+  "glyphHeightIncreasePercent": 40,
+  "plate": [
+    106,
+    79,
+    226,
+    87
+  ],
+  "allowedMask": {
+    "path": "title_allowed_mask_314x206.png",
+    "bytes": 176,
+    "sha256": "51e75e4f8c0c1ca50c6e550a59cd95f162d4497bec80da935add146fd334ad29",
+    "gitBlob": "7cf84dd22b0a5d4197c665b06b713839653d4d7f"
+  },
+  "deltaMask": {
+    "path": "title_delta_mask_314x206.png",
+    "bytes": 402,
+    "sha256": "f91f56566e09f61c242077f87e2132542c086c48b8ca84b919aaf6e183549e1b",
+    "gitBlob": "0427f17c40ee8c0cdbdc3733be1fbd04bd8ff382"
+  },
+  "deltaPixels": 394,
+  "method": "Revised editable native bitmap typography, not regenerated scenery. Wider4x7 condensed native glyphs replace3x5; native palette unchanged, exactNN4x.",
+  "checks": {
+    "exactOutsideTitlePlate": true,
+    "exactNN4x": true,
+    "noNewColors": true,
+    "boothImageUnchanged": true,
+    "fullTitleWordingPreserved": true
+  },
+  "notes": [
+    "Full native title height grows5 to7 pixels,20 to28 at4x, with wider glyphs.",
+    "Entire original title and both slogans retained; staircase, rails, carriage and booth untouched outside local plate.",
+    "Original E01 v01 remains preserved; E02 v01 remains current unchanged; no canonical/runtime/narrative/activation/merge/deploy."
+  ]
+}

@@ -168,7 +168,9 @@
       "status": "E01-E02-pilot-candidates-pending-review-rest-planned",
       "stationPilotReceipt": "docs/chapter-07/artwork/review/monorail-station-pilot/CH7_MONORAIL_STATION_RECEIPT.json",
       "stationPilotReviewIndex": "docs/chapter-07/artwork/review/monorail-station-pilot/README.md",
-      "latestCheckpoint": "docs/chapter-07/artwork/review/monorail-station-pilot/CONTINUATION_CHECKPOINT.md"
+      "latestCheckpoint": "docs/chapter-07/artwork/review/monorail-station-pilot/title-v02/CONTINUATION_CHECKPOINT.md",
+      "stationTitleRevisionReceipt": "docs/chapter-07/artwork/review/monorail-station-pilot/title-v02/CH7_E01_TITLE_REVISION_RECEIPT.json",
+      "stationTitleRevisionReviewIndex": "docs/chapter-07/artwork/review/monorail-station-pilot/title-v02/README.md"
     },
     {
       "batch": "F",
@@ -3095,23 +3097,27 @@
       "variants": [],
       "selected": null,
       "proposedCalibrated": {
-        "revision": "E01_monorail_station_v01_314x206",
-        "label": "Monorail platform / approach",
+        "revision": "E01_monorail_station_v02_larger_title_314x206",
+        "label": "Monorail platform / larger title",
         "status": "candidate-pending-owner-review",
         "nativeSize": [
           314,
           206
         ],
         "format": "RGB PNG",
-        "repositoryPNG": "docs/chapter-07/artwork/review/monorail-station-pilot/E01_monorail_station_v01_314x206.png",
-        "repositoryGitBlob": "9ca0c16ce5ab97d2a3e104a250a97404da9132b3",
-        "nativeSHA256": "3d10be4200c4047fcb3e49fe567ae56bfe07b089661a5dfdc53ab9d52eac6382",
-        "preview": "docs/chapter-07/artwork/review/monorail-station-pilot/E01_monorail_station_v01_4x.png",
-        "previewGitBlob": "a97de56d55361bd9a0430c1611555a42fe5a2837",
-        "previewSHA256": "43d09b0e500f579886328f2f2c27e5fcc8e3b3c5b9967c1c1c894c92a3648f07",
+        "repositoryPNG": "docs/chapter-07/artwork/review/monorail-station-pilot/title-v02/E01_monorail_station_v02_larger_title_314x206.png",
+        "repositoryGitBlob": "37ad42857c8f216d430fccf32bdd1b4b79bae162",
+        "nativeSHA256": "cd551bde695be267d509d0eb568de3d6911deadff725218b47273f8867634797",
+        "preview": "docs/chapter-07/artwork/review/monorail-station-pilot/title-v02/E01_monorail_station_v02_larger_title_4x.png",
+        "previewGitBlob": "cfa291c83cd2cc651af534323f2396f462f33f41",
+        "previewSHA256": "b3c7267947f8669f8712782b8bc2695b859509b7074ffd9cdc85d750b9ba3c9a",
         "displayScale": 4,
-        "scope": "Review-only independent station camera; no canonical/runtime binding."
-      }
+        "scope": "Review-only native title enlargement; every pixel outside title plate unchanged.",
+        "deltaParent": "docs/chapter-07/artwork/review/monorail-station-pilot/E01_monorail_station_v01_314x206.png",
+        "deltaMask": "docs/chapter-07/artwork/review/monorail-station-pilot/title-v02/title_delta_mask_314x206.png",
+        "deltaPixels": 394
+      },
+      "ownerTitleFeedback": "Enlarge THE MONORAIL OF TOMORROW title; v02 uses4x7 native letterforms,40% taller than3x5. v01 preserved."
     },
     {
       "id": "transportation/monorail_booth",

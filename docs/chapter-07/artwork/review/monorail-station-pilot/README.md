@@ -1,3 +1,5 @@
+> **Current E01: [v02 larger title](title-v02/README.md). E02 remains unchanged v01.** Original pilot below retained.
+
 # Chapter 7 — monorail station pilot
 
 **E01 and E02 candidates pending Nate's visual approval.** Two new independent main cameras,314×206 native, exact nearest-neighbor4×1256×824.
