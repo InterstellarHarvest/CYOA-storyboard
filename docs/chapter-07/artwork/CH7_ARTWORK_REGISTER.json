@@ -143,7 +143,7 @@
       "status": "D-scene-portrait-driver-focus-candidates-pending-review-map-focus-planned",
       "d01ReviewReceipt": "docs/chapter-07/artwork/review/taxi-stand-pilot/CH7_D01_TAXI_STAND_RECEIPT.json",
       "d01ReviewIndex": "docs/chapter-07/artwork/review/taxi-stand-pilot/README.md",
-      "latestCheckpoint": "docs/chapter-07/artwork/review/taxi-rear-cabin/CONTINUATION_CHECKPOINT.md",
+      "latestCheckpoint": "docs/chapter-07/artwork/review/taxi-rear-cabin/v02/CONTINUATION_CHECKPOINT.md",
       "d02ReviewReceipt": "docs/chapter-07/artwork/review/taxi-driver-pilot/CH7_D02_DRIVER_REVIEW_RECEIPT.json",
       "d02ReviewIndex": "docs/chapter-07/artwork/review/taxi-driver-pilot/README.md",
       "driverPortraitReceipt": "docs/chapter-07/artwork/review/taxi-driver-portrait/CH7_MODELC_PORTRAIT_RECEIPT.json",
@@ -151,8 +151,8 @@
       "driverFocusReceipt": "docs/chapter-07/artwork/review/taxi-driver-focus/CH7_MODELC_DRIVER_FOCUS_RECEIPT.json",
       "driverFocusReviewIndex": "docs/chapter-07/artwork/review/taxi-driver-focus/README.md",
       "driverBadgeOwnerFeedback": "docs/chapter-07/artwork/review/taxi-driver-focus/OWNER_FEEDBACK.md",
-      "d03ReviewReceipt": "docs/chapter-07/artwork/review/taxi-rear-cabin/CH7_D03_REAR_CABIN_RECEIPT.json",
-      "d03ReviewIndex": "docs/chapter-07/artwork/review/taxi-rear-cabin/README.md"
+      "d03ReviewReceipt": "docs/chapter-07/artwork/review/taxi-rear-cabin/v02/CH7_D03_REAR_CABIN_RECEIPT.json",
+      "d03ReviewIndex": "docs/chapter-07/artwork/review/taxi-rear-cabin/v02/README.md"
     },
     {
       "batch": "E",
@@ -2893,7 +2893,7 @@
           "notes": "Anchor candidates, not final selector predicates; validate against full graph, compact results and actual viewer/game support before canonical binding.",
           "proposedCalibrated": {
             "road": {
-              "revision": "D03b_taxi_head_rearward_v01_314x206",
+              "revision": "D03b_taxi_head_rearward_v02_314x206",
               "label": "Road, head rearward",
               "status": "candidate-pending-owner-review",
               "nativeSize": [
@@ -2901,20 +2901,20 @@
                 206
               ],
               "format": "RGB PNG",
-              "repositoryPNG": "docs/chapter-07/artwork/review/taxi-rear-cabin/D03b_taxi_head_rearward_v01_314x206.png",
-              "repositoryGitBlob": "9f18408124bfa4ca00660ed6099aa4896f0c006a",
-              "nativeSHA256": "517f8c87f56d2960674817d69d06a0f4576b7a40129ab7da4f6ddb2cce41d916",
-              "preview": "docs/chapter-07/artwork/review/taxi-rear-cabin/D03b_taxi_head_rearward_v01_4x.png",
-              "previewGitBlob": "8851a3323a90e4f7428f7eee7cfe39b163803779",
-              "previewSHA256": "fdb9e3f1ec6d62fc5c5869ca700be76a77e0b29dc5c04a4856e2988263c10c17",
+              "repositoryPNG": "docs/chapter-07/artwork/review/taxi-rear-cabin/v02/D03b_taxi_head_rearward_v02_314x206.png",
+              "repositoryGitBlob": "2f42f8b7251dcbf79b2d79a693b09b7140d6a5f6",
+              "nativeSHA256": "d74f16c794e1fee65e9acc2bdfec564828d0e0d3c5cb12b830f065c332528db6",
+              "preview": "docs/chapter-07/artwork/review/taxi-rear-cabin/v02/D03b_taxi_head_rearward_v02_4x.png",
+              "previewGitBlob": "de4636d3fda52303b6f06f6546774ab5da849091",
+              "previewSHA256": "d27a6f0e6c48ebb51cc080f24a80c2916e9df034ef7a6eff13b1e9a514bdba5b",
               "displayScale": 4,
-              "deltaMask": "docs/chapter-07/artwork/review/taxi-rear-cabin/qa/D03b_taxi_head_rearward_v01_delta_mask_314x206.png",
-              "deltaPixels": 3517,
-              "deltaParent": "docs/chapter-07/artwork/review/taxi-rear-cabin/D03a_taxi_head_forward_v01_314x206.png",
+              "deltaMask": "docs/chapter-07/artwork/review/taxi-rear-cabin/v02/qa/D03b_taxi_head_rearward_v02_delta_mask_314x206.png",
+              "deltaPixels": 3624,
+              "deltaParent": "docs/chapter-07/artwork/review/taxi-rear-cabin/v02/D03a_taxi_head_forward_v02_314x206.png",
               "scope": "Review-only fixed rear-cabin camera; four independent masks, no canonical/runtime binding."
             },
             "stopped": {
-              "revision": "D03f_arrival_door_open_rearward_v01_314x206",
+              "revision": "D03f_arrival_door_open_rearward_v02_314x206",
               "label": "Stopped, door open, head rearward",
               "status": "candidate-pending-owner-review",
               "nativeSize": [
@@ -2922,16 +2922,16 @@
                 206
               ],
               "format": "RGB PNG",
-              "repositoryPNG": "docs/chapter-07/artwork/review/taxi-rear-cabin/D03f_arrival_door_open_rearward_v01_314x206.png",
-              "repositoryGitBlob": "b4a56de1a78a69ccd258e09354c64ec1209d7002",
-              "nativeSHA256": "ee0d725a2e4dfa01cbc63938e2dbb7e646c2486587f160d5bc857e8563ac3941",
-              "preview": "docs/chapter-07/artwork/review/taxi-rear-cabin/D03f_arrival_door_open_rearward_v01_4x.png",
-              "previewGitBlob": "9faef92b388d4de115ef57ac45544ec4254deb29",
-              "previewSHA256": "29ae6ac014d2384c947e5491ca7c2c5125550313537df792c07e22def8cfa192",
+              "repositoryPNG": "docs/chapter-07/artwork/review/taxi-rear-cabin/v02/D03f_arrival_door_open_rearward_v02_314x206.png",
+              "repositoryGitBlob": "bc1bffa63ac3be3acb8b4cbe61e400a8ccac8c8f",
+              "nativeSHA256": "c11bb28343d9b9233be87fbaae3459c195cdded21141defe8e42ad438fefe921",
+              "preview": "docs/chapter-07/artwork/review/taxi-rear-cabin/v02/D03f_arrival_door_open_rearward_v02_4x.png",
+              "previewGitBlob": "f73be45b33e5caa77b6fda3e70faf1cffe5995cc",
+              "previewSHA256": "c5880765d799240c4f5349da74d977e8830499a593d400499e89e326b211bbf1",
               "displayScale": 4,
-              "deltaMask": "docs/chapter-07/artwork/review/taxi-rear-cabin/qa/D03f_arrival_door_open_rearward_v01_delta_mask_314x206.png",
-              "deltaPixels": 14905,
-              "deltaParent": "docs/chapter-07/artwork/review/taxi-rear-cabin/D03a_taxi_head_forward_v01_314x206.png",
+              "deltaMask": "docs/chapter-07/artwork/review/taxi-rear-cabin/v02/qa/D03f_arrival_door_open_rearward_v02_delta_mask_314x206.png",
+              "deltaPixels": 15029,
+              "deltaParent": "docs/chapter-07/artwork/review/taxi-rear-cabin/v02/D03a_taxi_head_forward_v02_314x206.png",
               "scope": "Review-only fixed rear-cabin camera; four independent masks, no canonical/runtime binding."
             }
           }
@@ -2948,7 +2948,7 @@
           "selected": null,
           "notes": "Anchor candidates, not final selector predicates; validate against full graph, compact results and actual viewer/game support before canonical binding.",
           "proposedCalibrated": {
-            "revision": "D03c_loop_landmarks_forward_v01_314x206",
+            "revision": "D03c_loop_landmarks_forward_v02_314x206",
             "label": "Repeating landmarks, head forward",
             "status": "candidate-pending-owner-review",
             "nativeSize": [
@@ -2956,16 +2956,16 @@
               206
             ],
             "format": "RGB PNG",
-            "repositoryPNG": "docs/chapter-07/artwork/review/taxi-rear-cabin/D03c_loop_landmarks_forward_v01_314x206.png",
-            "repositoryGitBlob": "4d73bd0e0abc3e407bbd30681ff12a7ccbbd2641",
-            "nativeSHA256": "17ca590ad5c62188cf8bcf025ae1977730080ba188cca1402097354a6e446327",
-            "preview": "docs/chapter-07/artwork/review/taxi-rear-cabin/D03c_loop_landmarks_forward_v01_4x.png",
-            "previewGitBlob": "676d91eea999fc5f98e7269451bb13def78551b7",
-            "previewSHA256": "bef4425d12fd4d8ac6adb5147249fe788fdc7e3cf198e6aa11f7f266d168c549",
+            "repositoryPNG": "docs/chapter-07/artwork/review/taxi-rear-cabin/v02/D03c_loop_landmarks_forward_v02_314x206.png",
+            "repositoryGitBlob": "ff14df11077284e29419ab7f66b087005494f3d2",
+            "nativeSHA256": "e4ea5c9feaa0aee67f13ec450c5aea4d43defa670fc2c61dab6816609c889b72",
+            "preview": "docs/chapter-07/artwork/review/taxi-rear-cabin/v02/D03c_loop_landmarks_forward_v02_4x.png",
+            "previewGitBlob": "af0c1dabb9aa56a8041a7f0e2401fc7a96d3f010",
+            "previewSHA256": "1c1218cdb5c8d7d914f8fb24a010b99a75d1656a635a14049e6c0ff2187e08f1",
             "displayScale": 4,
-            "deltaMask": "docs/chapter-07/artwork/review/taxi-rear-cabin/qa/D03c_loop_landmarks_forward_v01_delta_mask_314x206.png",
-            "deltaPixels": 5329,
-            "deltaParent": "docs/chapter-07/artwork/review/taxi-rear-cabin/D03a_taxi_head_forward_v01_314x206.png",
+            "deltaMask": "docs/chapter-07/artwork/review/taxi-rear-cabin/v02/qa/D03c_loop_landmarks_forward_v02_delta_mask_314x206.png",
+            "deltaPixels": 6495,
+            "deltaParent": "docs/chapter-07/artwork/review/taxi-rear-cabin/v02/D03a_taxi_head_forward_v02_314x206.png",
             "scope": "Review-only fixed rear-cabin camera; four independent masks, no canonical/runtime binding."
           }
         },
@@ -2986,7 +2986,7 @@
           "notes": "Anchor candidates, not final selector predicates; validate against full graph, compact results and actual viewer/game support before canonical binding.",
           "proposedCalibrated": {
             "headForward": {
-              "revision": "D03e_arrival_door_open_forward_v01_314x206",
+              "revision": "D03e_arrival_door_open_forward_v02_314x206",
               "label": "Stopped, door open, head forward",
               "status": "candidate-pending-owner-review",
               "nativeSize": [
@@ -2994,20 +2994,20 @@
                 206
               ],
               "format": "RGB PNG",
-              "repositoryPNG": "docs/chapter-07/artwork/review/taxi-rear-cabin/D03e_arrival_door_open_forward_v01_314x206.png",
-              "repositoryGitBlob": "93d945f6e74852fc7c202ecbcbe2cb241c50eb09",
-              "nativeSHA256": "8b1c4934c52c5ca48b9997573222164ccf5f652bbf092ac3e4b054f29686f633",
-              "preview": "docs/chapter-07/artwork/review/taxi-rear-cabin/D03e_arrival_door_open_forward_v01_4x.png",
-              "previewGitBlob": "291b0a282fc91c883364a978d6e85e3e713c90e1",
-              "previewSHA256": "349d45e00663048819da38b51836b4bbf7f45d0e60205745a29760ceaaad73e1",
+              "repositoryPNG": "docs/chapter-07/artwork/review/taxi-rear-cabin/v02/D03e_arrival_door_open_forward_v02_314x206.png",
+              "repositoryGitBlob": "c9b643d250419284b01989c80729501d29553b37",
+              "nativeSHA256": "375df09e300734a2c1cca83fbba80935046b38e0d7f33da3e47aff3d52db9e33",
+              "preview": "docs/chapter-07/artwork/review/taxi-rear-cabin/v02/D03e_arrival_door_open_forward_v02_4x.png",
+              "previewGitBlob": "9788b5ad822bffcad27b33c72522a80afb937484",
+              "previewSHA256": "5e196086547573ebcda9c8cf4bf55fb33dc528082783cb0c69597ec8b24d08c7",
               "displayScale": 4,
-              "deltaMask": "docs/chapter-07/artwork/review/taxi-rear-cabin/qa/D03e_arrival_door_open_forward_v01_delta_mask_314x206.png",
-              "deltaPixels": 11388,
-              "deltaParent": "docs/chapter-07/artwork/review/taxi-rear-cabin/D03a_taxi_head_forward_v01_314x206.png",
+              "deltaMask": "docs/chapter-07/artwork/review/taxi-rear-cabin/v02/qa/D03e_arrival_door_open_forward_v02_delta_mask_314x206.png",
+              "deltaPixels": 11405,
+              "deltaParent": "docs/chapter-07/artwork/review/taxi-rear-cabin/v02/D03a_taxi_head_forward_v02_314x206.png",
               "scope": "Review-only fixed rear-cabin camera; four independent masks, no canonical/runtime binding."
             },
             "headRearward": {
-              "revision": "D03f_arrival_door_open_rearward_v01_314x206",
+              "revision": "D03f_arrival_door_open_rearward_v02_314x206",
               "label": "Stopped, door open, head rearward",
               "status": "candidate-pending-owner-review",
               "nativeSize": [
@@ -3015,16 +3015,16 @@
                 206
               ],
               "format": "RGB PNG",
-              "repositoryPNG": "docs/chapter-07/artwork/review/taxi-rear-cabin/D03f_arrival_door_open_rearward_v01_314x206.png",
-              "repositoryGitBlob": "b4a56de1a78a69ccd258e09354c64ec1209d7002",
-              "nativeSHA256": "ee0d725a2e4dfa01cbc63938e2dbb7e646c2486587f160d5bc857e8563ac3941",
-              "preview": "docs/chapter-07/artwork/review/taxi-rear-cabin/D03f_arrival_door_open_rearward_v01_4x.png",
-              "previewGitBlob": "9faef92b388d4de115ef57ac45544ec4254deb29",
-              "previewSHA256": "29ae6ac014d2384c947e5491ca7c2c5125550313537df792c07e22def8cfa192",
+              "repositoryPNG": "docs/chapter-07/artwork/review/taxi-rear-cabin/v02/D03f_arrival_door_open_rearward_v02_314x206.png",
+              "repositoryGitBlob": "bc1bffa63ac3be3acb8b4cbe61e400a8ccac8c8f",
+              "nativeSHA256": "c11bb28343d9b9233be87fbaae3459c195cdded21141defe8e42ad438fefe921",
+              "preview": "docs/chapter-07/artwork/review/taxi-rear-cabin/v02/D03f_arrival_door_open_rearward_v02_4x.png",
+              "previewGitBlob": "f73be45b33e5caa77b6fda3e70faf1cffe5995cc",
+              "previewSHA256": "c5880765d799240c4f5349da74d977e8830499a593d400499e89e326b211bbf1",
               "displayScale": 4,
-              "deltaMask": "docs/chapter-07/artwork/review/taxi-rear-cabin/qa/D03f_arrival_door_open_rearward_v01_delta_mask_314x206.png",
-              "deltaPixels": 14905,
-              "deltaParent": "docs/chapter-07/artwork/review/taxi-rear-cabin/D03a_taxi_head_forward_v01_314x206.png",
+              "deltaMask": "docs/chapter-07/artwork/review/taxi-rear-cabin/v02/qa/D03f_arrival_door_open_rearward_v02_delta_mask_314x206.png",
+              "deltaPixels": 15029,
+              "deltaParent": "docs/chapter-07/artwork/review/taxi-rear-cabin/v02/D03a_taxi_head_forward_v02_314x206.png",
               "scope": "Review-only fixed rear-cabin camera; four independent masks, no canonical/runtime binding."
             }
           }
@@ -3032,7 +3032,7 @@
       ],
       "selected": null,
       "proposedCalibrated": {
-        "revision": "D03a_taxi_head_forward_v01_314x206",
+        "revision": "D03a_taxi_head_forward_v02_314x206",
         "label": "Road, head forward",
         "status": "candidate-pending-owner-review",
         "nativeSize": [
@@ -3040,23 +3040,26 @@
           206
         ],
         "format": "RGB PNG",
-        "repositoryPNG": "docs/chapter-07/artwork/review/taxi-rear-cabin/D03a_taxi_head_forward_v01_314x206.png",
-        "repositoryGitBlob": "69c83d1436ce10dd0f4498e0f4e097ef31cdc1cd",
-        "nativeSHA256": "39de23177fd5c93880669dd60b1de9be84dbfbfd117ab4a11ab121bb3ce98f17",
-        "preview": "docs/chapter-07/artwork/review/taxi-rear-cabin/D03a_taxi_head_forward_v01_4x.png",
-        "previewGitBlob": "8d309d63bcd76a1cd91de73ec04b5abb90e9d557",
-        "previewSHA256": "3cdc90851840734f45988f4ddfc269993072b24197c50a8cd958379585bd7279",
+        "repositoryPNG": "docs/chapter-07/artwork/review/taxi-rear-cabin/v02/D03a_taxi_head_forward_v02_314x206.png",
+        "repositoryGitBlob": "4c7809a97a11c1023178a1507598cc0f78d6ed3b",
+        "nativeSHA256": "e6e9ed1ffa5b22ae2030e9e23d7471d06e2ffe75fb96a831153917b155a24c88",
+        "preview": "docs/chapter-07/artwork/review/taxi-rear-cabin/v02/D03a_taxi_head_forward_v02_4x.png",
+        "previewGitBlob": "3445c778fa126f08e1d9e75b77393a8b0355e5de",
+        "previewSHA256": "6487b813d5d59ee712564192026c950795a72c824280b4d1cd4d35b54856c319",
         "displayScale": 4,
-        "deltaMask": "docs/chapter-07/artwork/review/taxi-rear-cabin/qa/D03a_taxi_head_forward_v01_delta_mask_314x206.png",
+        "deltaMask": "docs/chapter-07/artwork/review/taxi-rear-cabin/v02/qa/D03a_taxi_head_forward_v02_delta_mask_314x206.png",
         "deltaPixels": 0,
-        "deltaParent": "docs/chapter-07/artwork/review/taxi-rear-cabin/D03a_taxi_head_forward_v01_314x206.png",
+        "deltaParent": "docs/chapter-07/artwork/review/taxi-rear-cabin/v02/D03a_taxi_head_forward_v02_314x206.png",
         "scope": "Review-only fixed rear-cabin camera; four independent masks, no canonical/runtime binding."
       },
       "compositionQAOnly": {
-        "native": "docs/chapter-07/artwork/review/taxi-rear-cabin/D03d_loop_landmarks_rearward_QA_v01_314x206.png",
-        "preview": "docs/chapter-07/artwork/review/taxi-rear-cabin/D03d_loop_landmarks_rearward_QA_v01_4x.png",
+        "native": "docs/chapter-07/artwork/review/taxi-rear-cabin/v02/D03d_loop_landmarks_rearward_QA_v02_314x206.png",
+        "preview": "docs/chapter-07/artwork/review/taxi-rear-cabin/v02/D03d_loop_landmarks_rearward_QA_v02_4x.png",
         "scope": "Mask-composition QA only; not a registered narrative or gameplay state."
-      }
+      },
+      "priorD03Review": "docs/chapter-07/artwork/review/taxi-rear-cabin/README.md",
+      "ownerDetailFeedback": "maybe a little too pixelated detail?",
+      "detailRevision": "v02 lighter texture; five candidates pending review, v01 preserved; do not mix families."
     },
     {
       "id": "transportation/monorail_exterior",

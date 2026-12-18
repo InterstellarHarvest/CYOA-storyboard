@@ -1,3 +1,5 @@
+> **Current review: [v02 lighter detail](v02/README.md)**, following owner feedback about pixelated detail. Original v01 package below is preserved. Neither family has visual approval.
+
 # Chapter 7 — D03 rear-passenger taxi cabin
 
 **Five candidates pending Nate's visual approval; one additional composition-QA frame.** Single fixed rear-bench camera,314×206 native and exactNN4×. [Key states at1×](D03_key_states_review_1x.png) · [Key states at2×](D03_key_states_review_2x.png) · [All six at1×](D03_all_states_review_1x.png) · [Receipt](CH7_D03_REAR_CABIN_RECEIPT.json)

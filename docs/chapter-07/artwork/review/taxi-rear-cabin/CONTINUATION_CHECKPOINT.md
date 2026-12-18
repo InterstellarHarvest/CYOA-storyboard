@@ -1,3 +1,5 @@
+> **Current checkpoint: [v02 lighter detail](v02/CONTINUATION_CHECKPOINT.md)**. Original checkpoint below retained for history.
+
 # Chapter 7 artwork PMO — D03 rear-cabin checkpoint
 
 Repository InterstellarHarvest/CYOA-storyboard. Review branch art/ch07-going-nowhere-review-20261216. This file's containing REMOTE commit is current head. Predecessor0b20cf2ae3da79ac2d228e02849e0bfdda479d45. Narrative authority dea106f26e3a43323376993105b88e48e8050a6d. Read latest register and relevant review indexes before next batch.
