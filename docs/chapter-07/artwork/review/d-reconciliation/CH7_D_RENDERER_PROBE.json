@@ -1,0 +1,54 @@
+{
+  "schema": "ch7-D-renderer-probe-v1",
+  "gameCommit": "86870011cfd5a1f547cc30e49b53a5a81ff3f89f",
+  "rulesGitBlob": "6dc8db5c50ee187fc7aebe1bdf2d664423f41d2e",
+  "readOnly": true,
+  "tests": [
+    {
+      "name": "Unmodified baseline fixture validates",
+      "passed": true
+    },
+    {
+      "name": "Map folded-result beats are rejected by current validator",
+      "passed": true
+    },
+    {
+      "name": "Folded result is tagged result, not node text, in actual transcript",
+      "passed": true
+    },
+    {
+      "name": "Knowledge-only selector would incorrectly retain yellow after release",
+      "passed": true
+    },
+    {
+      "name": "Rear instruction plate is absent from destination node text",
+      "passed": true
+    },
+    {
+      "name": "Cooperation rotates the head; periscope reveals it without a stated turn",
+      "passed": true
+    },
+    {
+      "name": "Gated rear-plate result cue is also rejected by current validator",
+      "passed": true
+    },
+    {
+      "name": "Departure/arrival node-text cues validate with actual Chapter7 prose",
+      "passed": true
+    },
+    {
+      "name": "Head turn and return select at their node-text beats",
+      "passed": true
+    },
+    {
+      "name": "Arrival door remains closed before the stop cue",
+      "passed": true
+    },
+    {
+      "name": "Layered portrait default background is independent of main-scene id",
+      "passed": true
+    }
+  ],
+  "passed": 11,
+  "limitations": "Rules-level and pinned-source audit, not Chapter7 browser integration or live activation. Folded-result tests intentionally confirm current validator rejection."
+}
