@@ -97,7 +97,7 @@
     {
       "batch": "C",
       "title": "Demonstration automobile",
-      "status": "calibrated-C03-availability-water-selector-candidates-pending-owner-review",
+      "status": "calibrated-C03-C04-and-C05-suspension-candidates-pending-owner-review",
       "c1ReviewReceipt": "docs/chapter-07/artwork/review/batch-c1/CH7_BATCH_C1_MASTER_REVIEW.json",
       "c1ReviewIndex": "docs/chapter-07/artwork/review/batch-c1/README.md",
       "c1ApprovalReceipt": "docs/chapter-07/artwork/review/batch-c1/CH7_BATCH_C1_MASTER_APPROVAL.json",
@@ -115,14 +115,19 @@
       "cabinRemasterReceipt": "docs/chapter-07/artwork/review/cabin-remaster/CH7_C02_CALIBRATED_REVIEW.json",
       "cabinRemasterReviewIndex": "docs/chapter-07/artwork/review/cabin-remaster/README.md",
       "cabinRemasterCheckpoint": "docs/chapter-07/artwork/review/cabin-remaster/CONTINUATION_CHECKPOINT.md",
-      "controlMountRuling": "Nate confirmed whole control plate should be on the chrome-bordered teal seat-end face immediately right of the prior aisle-facing location; keep fixed across states. Existing selections and historic files are unchanged. New revision candidates pending visual review.",
+      "controlMountRuling": "Approved fixed mounting: entire plate inside chrome-bordered teal seat-end face, no duplicate panel. Curtain hides fixture and control. C05 exact plate moves with its bench.",
       "controlMountRevisionReceipt": "docs/chapter-07/artwork/review/cabin-control-fix/CH7_END_PANEL_REVISION_RECEIPT.json",
       "controlMountReviewIndex": "docs/chapter-07/artwork/review/cabin-control-fix/README.md",
       "controlMountCheckpoint": "docs/chapter-07/artwork/review/cabin-control-fix/CONTINUATION_CHECKPOINT.md",
       "controlMountApproval": "docs/chapter-07/artwork/review/cabin-control-fix/CH7_END_PANEL_APPROVAL.json",
       "calibratedC03StatesReceipt": "docs/chapter-07/artwork/review/c03-states-calibrated/CH7_C03_AVAILABILITY_WATER_RECEIPT.json",
       "calibratedC03StatesReviewIndex": "docs/chapter-07/artwork/review/c03-states-calibrated/README.md",
-      "calibratedC03StatesCheckpoint": "docs/chapter-07/artwork/review/c03-states-calibrated/CONTINUATION_CHECKPOINT.md"
+      "calibratedC03StatesCheckpoint": "docs/chapter-07/artwork/review/c03-states-calibrated/CONTINUATION_CHECKPOINT.md",
+      "calibratedC03eC04Receipt": "docs/chapter-07/artwork/review/c03-c04-consistency/CH7_C03E_C04_CONSISTENCY_RECEIPT.json",
+      "calibratedC03eC04ReviewIndex": "docs/chapter-07/artwork/review/c03-c04-consistency/README.md",
+      "c05SuspensionReceipt": "docs/chapter-07/artwork/review/c05-suspension/CH7_C05_SUSPENSION_RECEIPT.json",
+      "c05SuspensionReviewIndex": "docs/chapter-07/artwork/review/c05-suspension/README.md",
+      "latestCheckpoint": "docs/chapter-07/artwork/review/c05-suspension/CONTINUATION_CHECKPOINT.md"
     },
     {
       "batch": "D",
@@ -1973,6 +1978,27 @@
               "deltaPixels": 16,
               "deltaParent": "C03_toilet_reveal_v02_end_panel_314x206.png",
               "scope": "Descending diagonal slot only."
+            },
+            "underseat": {
+              "revision": "C03e_underseat_mechanism_v02_end_panel_314x206",
+              "label": "C03e: underseat, lamps inactive",
+              "status": "candidate-pending-owner-review",
+              "nativeSize": [
+                314,
+                206
+              ],
+              "format": "RGB PNG",
+              "repositoryPNG": "docs/chapter-07/artwork/review/c03-c04-consistency/C03e_underseat_mechanism_v02_end_panel_314x206.png",
+              "repositoryGitBlob": "e0c694d42a6c19bca9475dc1dae83cd2385b09cb",
+              "nativeSHA256": "b29a8ac79dd12408f6854d9b94342b12c1af90a48fca166d0f982000fd2b6cd0",
+              "preview": "docs/chapter-07/artwork/review/c03-c04-consistency/C03e_underseat_mechanism_v02_end_panel_4x.png",
+              "previewGitBlob": "60ad9218a619bb207bd0e27c7da883ebccbae786",
+              "previewSHA256": "738d82921aa5766af3c7f0bf0a81e1681918029f5cc277d85ff2ef20e74aec70",
+              "displayScale": 4,
+              "deltaMask": "docs/chapter-07/artwork/review/c03-c04-consistency/qa/C03e_underseat_mechanism_v02_end_panel_delta_mask_314x206.png",
+              "deltaPixels": 531,
+              "deltaParent": "docs/chapter-07/artwork/review/style-calibration-20261217/C03e_underseat_balanced_314x206.png",
+              "scope": "Review-only candidate; historical selections unchanged. No canonical/runtime binding."
             }
           }
         },
@@ -2183,7 +2209,7 @@
       "format": "opaque PNG",
       "brief": "Same fixture during automatic sanitation, purge and obstruction states; retain bowl, lamps, nozzle placement, curtain logic. F04/F05 separate aftermath, no face.",
       "storyboardStatus": "not-started",
-      "status": "candidate-pending-owner-review",
+      "status": "calibrated-candidates-pending-owner-review",
       "nodes": [
         "ch7_car_automatic",
         "ch7_car_still_here",
@@ -2238,7 +2264,28 @@
             "deltaPixels": 1897,
             "scope": "Exact local C03 delta; red sanitation light, green off, compact cleaning arms and cleaning spray/suds. No body or fatality."
           },
-          "notes": "Anchor candidates, not final selector predicates; validate against full graph, compact results and actual viewer/game support before canonical binding."
+          "notes": "Anchor candidates, not final selector predicates; validate against full graph, compact results and actual viewer/game support before canonical binding.",
+          "proposedCalibrated": {
+            "revision": "C04a_automatic_sanitation_v02_end_panel_314x206",
+            "label": "C04a: automatic sanitation",
+            "status": "candidate-pending-owner-review",
+            "nativeSize": [
+              314,
+              206
+            ],
+            "format": "RGB PNG",
+            "repositoryPNG": "docs/chapter-07/artwork/review/c03-c04-consistency/C04a_automatic_sanitation_v02_end_panel_314x206.png",
+            "repositoryGitBlob": "180b8d5e23fb33c64d68e0c664ba34f26bd64123",
+            "nativeSHA256": "d8f0fb9a3a3613ede00f88a8f4f075a4155e2b0cdff665a31bcdd421ebb930c8",
+            "preview": "docs/chapter-07/artwork/review/c03-c04-consistency/C04a_automatic_sanitation_v02_end_panel_4x.png",
+            "previewGitBlob": "4a18a45712534f3266031276673ffa5b59d0c4cf",
+            "previewSHA256": "eb5850e8911ee21d8aef432908a8e1fdade2d47e2b4ab03211ae1143e83379c9",
+            "displayScale": 4,
+            "deltaMask": "docs/chapter-07/artwork/review/c03-c04-consistency/qa/C04a_automatic_sanitation_v02_end_panel_delta_mask_314x206.png",
+            "deltaPixels": 667,
+            "deltaParent": "docs/chapter-07/artwork/review/cabin-control-fix/C03_toilet_reveal_v02_end_panel_314x206.png",
+            "scope": "Review-only candidate; historical selections unchanged. No canonical/runtime binding."
+          }
         },
         {
           "id": "purge_warning",
@@ -2271,7 +2318,28 @@
             "deltaPixels": 1304,
             "scope": "Exact local C03 delta; two pressure nozzles with amber collar jewels, no spray yet."
           },
-          "notes": "Anchor candidates, not final selector predicates; validate against full graph, compact results and actual viewer/game support before canonical binding."
+          "notes": "Anchor candidates, not final selector predicates; validate against full graph, compact results and actual viewer/game support before canonical binding.",
+          "proposedCalibrated": {
+            "revision": "C04b_purge_warning_v02_end_panel_314x206",
+            "label": "C04b: purge warning",
+            "status": "candidate-pending-owner-review",
+            "nativeSize": [
+              314,
+              206
+            ],
+            "format": "RGB PNG",
+            "repositoryPNG": "docs/chapter-07/artwork/review/c03-c04-consistency/C04b_purge_warning_v02_end_panel_314x206.png",
+            "repositoryGitBlob": "3e9d682270f9273d5e8d01f6dca518fcb9e81a8c",
+            "nativeSHA256": "3e97b9d8f780320c56a25fce41768d18eb870947affaebc3b58054109578a5b9",
+            "preview": "docs/chapter-07/artwork/review/c03-c04-consistency/C04b_purge_warning_v02_end_panel_4x.png",
+            "previewGitBlob": "1ec92dc1360d0dd46dc17c598142231c63ec3577",
+            "previewSHA256": "a353a843d1788321e226046399a4101d8d9ff1aaa2a3007a647d32222990c366",
+            "displayScale": 4,
+            "deltaMask": "docs/chapter-07/artwork/review/c03-c04-consistency/qa/C04b_purge_warning_v02_end_panel_delta_mask_314x206.png",
+            "deltaPixels": 346,
+            "deltaParent": "docs/chapter-07/artwork/review/cabin-control-fix/C03_toilet_reveal_v02_end_panel_314x206.png",
+            "scope": "Review-only candidate; historical selections unchanged. No canonical/runtime binding."
+          }
         },
         {
           "id": "purge_obstruction",
@@ -2304,7 +2372,28 @@
             "deltaPixels": 1433,
             "scope": "Exact local C03 delta and separate activation-only delta from C04b. Same mounts/amber jewels, nozzle tips reposition slightly as jets spray into existing porcelain. No body or aftermath."
           },
-          "notes": "Anchor candidates, not final selector predicates; validate against full graph, compact results and actual viewer/game support before canonical binding."
+          "notes": "Anchor candidates, not final selector predicates; validate against full graph, compact results and actual viewer/game support before canonical binding.",
+          "proposedCalibrated": {
+            "revision": "C04c_purge_obstruction_v02_end_panel_314x206",
+            "label": "C04c: obstruction removal",
+            "status": "candidate-pending-owner-review",
+            "nativeSize": [
+              314,
+              206
+            ],
+            "format": "RGB PNG",
+            "repositoryPNG": "docs/chapter-07/artwork/review/c03-c04-consistency/C04c_purge_obstruction_v02_end_panel_314x206.png",
+            "repositoryGitBlob": "cd7a4b6125dca1fff67d1fd0b60403a9ccebf20f",
+            "nativeSHA256": "45c2a71d16d53df98b7e0c801c29d7937c461951821f370db3e72dca94c3f333",
+            "preview": "docs/chapter-07/artwork/review/c03-c04-consistency/C04c_purge_obstruction_v02_end_panel_4x.png",
+            "previewGitBlob": "bba65ece71011da85b590de84dac5c6fa9f3cdbf",
+            "previewSHA256": "7f7e13f50e5d92cb4cced545606cf8f4da8251e2b0e5166ae013e1655e5b4e3d",
+            "displayScale": 4,
+            "deltaMask": "docs/chapter-07/artwork/review/c03-c04-consistency/qa/C04c_purge_obstruction_v02_end_panel_delta_mask_314x206.png",
+            "deltaPixels": 205,
+            "deltaParent": "docs/chapter-07/artwork/review/c03-c04-consistency/C04b_purge_warning_v02_end_panel_314x206.png",
+            "scope": "Review-only candidate; historical selections unchanged. No canonical/runtime binding."
+          }
         }
       ],
       "selected": {
@@ -2328,6 +2417,27 @@
         "deltaMaskSHA256": "78a02fc8951e4baaa9d68eb58d5aabe18dd4e18d3a328414f9509f4b2a93f804",
         "deltaPixels": 1897,
         "scope": "Exact local C03 delta; red sanitation light, green off, compact cleaning arms and cleaning spray/suds. No body or fatality."
+      },
+      "proposedCalibrated": {
+        "revision": "C04a_automatic_sanitation_v02_end_panel_314x206",
+        "label": "C04a: automatic sanitation",
+        "status": "candidate-pending-owner-review",
+        "nativeSize": [
+          314,
+          206
+        ],
+        "format": "RGB PNG",
+        "repositoryPNG": "docs/chapter-07/artwork/review/c03-c04-consistency/C04a_automatic_sanitation_v02_end_panel_314x206.png",
+        "repositoryGitBlob": "180b8d5e23fb33c64d68e0c664ba34f26bd64123",
+        "nativeSHA256": "d8f0fb9a3a3613ede00f88a8f4f075a4155e2b0cdff665a31bcdd421ebb930c8",
+        "preview": "docs/chapter-07/artwork/review/c03-c04-consistency/C04a_automatic_sanitation_v02_end_panel_4x.png",
+        "previewGitBlob": "4a18a45712534f3266031276673ffa5b59d0c4cf",
+        "previewSHA256": "eb5850e8911ee21d8aef432908a8e1fdade2d47e2b4ab03211ae1143e83379c9",
+        "displayScale": 4,
+        "deltaMask": "docs/chapter-07/artwork/review/c03-c04-consistency/qa/C04a_automatic_sanitation_v02_end_panel_delta_mask_314x206.png",
+        "deltaPixels": 667,
+        "deltaParent": "docs/chapter-07/artwork/review/cabin-control-fix/C03_toilet_reveal_v02_end_panel_314x206.png",
+        "scope": "Review-only candidate; historical selections unchanged. No canonical/runtime binding."
       }
     },
     {
@@ -2343,7 +2453,7 @@
       "format": "opaque PNG",
       "brief": "Same interior, hydraulic telescopic bench supports deployed or lowered; potholes outside and visual seat height differences. Preserve player-seat logic without a protagonist face.",
       "storyboardStatus": "not-started",
-      "status": "planned-unstarted",
+      "status": "candidates-pending-owner-review",
       "nodes": [
         "ch7_car_suspension",
         "ch7_car_suspension_inspect",
@@ -2369,9 +2479,74 @@
           "trigger": "Suspension phase; set by node, seat logic ch7_car_seat",
           "brief": "Raised telescoping cylinders, opposite bench still in correct orientation, potholes outside.",
           "priority": "required",
-          "status": "planned-unstarted",
+          "status": "candidate-pending-owner-review",
           "selected": null,
-          "notes": "Anchor candidates, not final selector predicates; validate against full graph, compact results and actual viewer/game support before canonical binding."
+          "notes": "Anchor candidates, not final selector predicates; validate against full graph, compact results and actual viewer/game support before canonical binding.",
+          "proposedCalibrated": {
+            "leftRaised": {
+              "revision": "C05b_suspension_left_raised_v01_314x206",
+              "label": "C05b: left bench raised",
+              "status": "candidate-pending-owner-review",
+              "nativeSize": [
+                314,
+                206
+              ],
+              "format": "RGB PNG",
+              "repositoryPNG": "docs/chapter-07/artwork/review/c05-suspension/C05b_suspension_left_raised_v01_314x206.png",
+              "repositoryGitBlob": "c96be5a853374196859e57e2051925f1bf6c100a",
+              "nativeSHA256": "bfddbb4d8d7ccdff383b0138b363e82560bc982bee1ce755586e7c2359e10008",
+              "preview": "docs/chapter-07/artwork/review/c05-suspension/C05b_suspension_left_raised_v01_4x.png",
+              "previewGitBlob": "7fb1b6134c3676e60232a8e00ae1d3584d9323b2",
+              "previewSHA256": "014ee0c88cf5f5e99e2fdc750ffeb2e225886fc53e12d52f7ecb53d7876a6b6e",
+              "displayScale": 4,
+              "deltaMask": "docs/chapter-07/artwork/review/c05-suspension/qa/C05b_suspension_left_raised_v01_delta_mask_314x206.png",
+              "deltaPixels": 9928,
+              "deltaParent": "docs/chapter-07/artwork/review/cabin-control-fix/C02c_cobbled_road_v03_end_panel_314x206.png",
+              "scope": "Review-only candidate; historical selections unchanged. No canonical/runtime binding."
+            },
+            "rightRaised": {
+              "revision": "C05c_suspension_right_raised_v01_314x206",
+              "label": "C05c: right bench raised",
+              "status": "candidate-pending-owner-review",
+              "nativeSize": [
+                314,
+                206
+              ],
+              "format": "RGB PNG",
+              "repositoryPNG": "docs/chapter-07/artwork/review/c05-suspension/C05c_suspension_right_raised_v01_314x206.png",
+              "repositoryGitBlob": "2259c07cb4007ea0400ff5ecc1a92ea238d399ec",
+              "nativeSHA256": "bda5319d747fe42b6ded17fb5fdd83f8d3313cf55af453e92f2c838cc3e4083a",
+              "preview": "docs/chapter-07/artwork/review/c05-suspension/C05c_suspension_right_raised_v01_4x.png",
+              "previewGitBlob": "6f8369a95560dd8d50509972a8b776a826625288",
+              "previewSHA256": "8d7148ef49bf6485eda2757ec04c9b4cd9288c394a80e0a7404628a021e833f8",
+              "displayScale": 4,
+              "deltaMask": "docs/chapter-07/artwork/review/c05-suspension/qa/C05c_suspension_right_raised_v01_delta_mask_314x206.png",
+              "deltaPixels": 7938,
+              "deltaParent": "docs/chapter-07/artwork/review/cabin-control-fix/C02c_cobbled_road_v03_end_panel_314x206.png",
+              "scope": "Review-only candidate; historical selections unchanged. No canonical/runtime binding."
+            },
+            "bothRaised": {
+              "revision": "C05d_suspension_both_raised_v01_314x206",
+              "label": "C05d: both benches raised",
+              "status": "candidate-pending-owner-review",
+              "nativeSize": [
+                314,
+                206
+              ],
+              "format": "RGB PNG",
+              "repositoryPNG": "docs/chapter-07/artwork/review/c05-suspension/C05d_suspension_both_raised_v01_314x206.png",
+              "repositoryGitBlob": "8fe193f30cfed66e68a5c72e32fa11f92db0ddaa",
+              "nativeSHA256": "4815ca488d920f6b9f1366e416e2aad5d95616de950a1efaa78e5b9670bd9b24",
+              "preview": "docs/chapter-07/artwork/review/c05-suspension/C05d_suspension_both_raised_v01_4x.png",
+              "previewGitBlob": "4a0dde4235c7e1811db6e4d2702917f97088657c",
+              "previewSHA256": "8dcf7b7feaca2b591ba8f115ddd35fed7b9ce9c1328a63214868659c35f76ebd",
+              "displayScale": 4,
+              "deltaMask": "docs/chapter-07/artwork/review/c05-suspension/qa/C05d_suspension_both_raised_v01_delta_mask_314x206.png",
+              "deltaPixels": 17380,
+              "deltaParent": "docs/chapter-07/artwork/review/cabin-control-fix/C02c_cobbled_road_v03_end_panel_314x206.png",
+              "scope": "Review-only candidate; historical selections unchanged. No canonical/runtime binding."
+            }
+          }
         },
         {
           "id": "lowered",
@@ -2382,12 +2557,119 @@
           "trigger": "Voluntary decline / final return; compare destination scene after folded outcome",
           "brief": "Lowered bench or return base; do not persist raised state.",
           "priority": "required",
-          "status": "planned-unstarted",
+          "status": "candidate-pending-owner-review",
           "selected": null,
-          "notes": "Anchor candidates, not final selector predicates; validate against full graph, compact results and actual viewer/game support before canonical binding."
+          "notes": "Anchor candidates, not final selector predicates; validate against full graph, compact results and actual viewer/game support before canonical binding.",
+          "proposedCalibrated": {
+            "revision": "C05a_suspension_lowered_v01_314x206",
+            "label": "C05a: lowered, pothole road",
+            "status": "candidate-pending-owner-review",
+            "nativeSize": [
+              314,
+              206
+            ],
+            "format": "RGB PNG",
+            "repositoryPNG": "docs/chapter-07/artwork/review/c05-suspension/C05a_suspension_lowered_v01_314x206.png",
+            "repositoryGitBlob": "f958ef7ed46629933a8a5ed88edc71a62637c495",
+            "nativeSHA256": "4f2cb6e647626a4021b0ae717d7b7ea806a20062ff46ecd298a47e79727face9",
+            "preview": "docs/chapter-07/artwork/review/c05-suspension/C05a_suspension_lowered_v01_4x.png",
+            "previewGitBlob": "1c44977796f50694e7123de42066ceff03a093c5",
+            "previewSHA256": "f490e41de97745e03cddd2724490b3c803ced04f774bc98b879f015e2af6e663",
+            "displayScale": 4,
+            "deltaMask": "docs/chapter-07/artwork/review/c05-suspension/qa/C05a_suspension_lowered_v01_delta_mask_314x206.png",
+            "deltaPixels": 486,
+            "deltaParent": "docs/chapter-07/artwork/review/cabin-control-fix/C02c_cobbled_road_v03_end_panel_314x206.png",
+            "scope": "Review-only candidate; historical selections unchanged. No canonical/runtime binding."
+          }
         }
       ],
-      "selected": null
+      "selected": null,
+      "proposedCalibrated": {
+        "lowered": {
+          "revision": "C05a_suspension_lowered_v01_314x206",
+          "label": "C05a: lowered, pothole road",
+          "status": "candidate-pending-owner-review",
+          "nativeSize": [
+            314,
+            206
+          ],
+          "format": "RGB PNG",
+          "repositoryPNG": "docs/chapter-07/artwork/review/c05-suspension/C05a_suspension_lowered_v01_314x206.png",
+          "repositoryGitBlob": "f958ef7ed46629933a8a5ed88edc71a62637c495",
+          "nativeSHA256": "4f2cb6e647626a4021b0ae717d7b7ea806a20062ff46ecd298a47e79727face9",
+          "preview": "docs/chapter-07/artwork/review/c05-suspension/C05a_suspension_lowered_v01_4x.png",
+          "previewGitBlob": "1c44977796f50694e7123de42066ceff03a093c5",
+          "previewSHA256": "f490e41de97745e03cddd2724490b3c803ced04f774bc98b879f015e2af6e663",
+          "displayScale": 4,
+          "deltaMask": "docs/chapter-07/artwork/review/c05-suspension/qa/C05a_suspension_lowered_v01_delta_mask_314x206.png",
+          "deltaPixels": 486,
+          "deltaParent": "docs/chapter-07/artwork/review/cabin-control-fix/C02c_cobbled_road_v03_end_panel_314x206.png",
+          "scope": "Review-only candidate; historical selections unchanged. No canonical/runtime binding."
+        },
+        "leftRaised": {
+          "revision": "C05b_suspension_left_raised_v01_314x206",
+          "label": "C05b: left bench raised",
+          "status": "candidate-pending-owner-review",
+          "nativeSize": [
+            314,
+            206
+          ],
+          "format": "RGB PNG",
+          "repositoryPNG": "docs/chapter-07/artwork/review/c05-suspension/C05b_suspension_left_raised_v01_314x206.png",
+          "repositoryGitBlob": "c96be5a853374196859e57e2051925f1bf6c100a",
+          "nativeSHA256": "bfddbb4d8d7ccdff383b0138b363e82560bc982bee1ce755586e7c2359e10008",
+          "preview": "docs/chapter-07/artwork/review/c05-suspension/C05b_suspension_left_raised_v01_4x.png",
+          "previewGitBlob": "7fb1b6134c3676e60232a8e00ae1d3584d9323b2",
+          "previewSHA256": "014ee0c88cf5f5e99e2fdc750ffeb2e225886fc53e12d52f7ecb53d7876a6b6e",
+          "displayScale": 4,
+          "deltaMask": "docs/chapter-07/artwork/review/c05-suspension/qa/C05b_suspension_left_raised_v01_delta_mask_314x206.png",
+          "deltaPixels": 9928,
+          "deltaParent": "docs/chapter-07/artwork/review/cabin-control-fix/C02c_cobbled_road_v03_end_panel_314x206.png",
+          "scope": "Review-only candidate; historical selections unchanged. No canonical/runtime binding."
+        },
+        "rightRaised": {
+          "revision": "C05c_suspension_right_raised_v01_314x206",
+          "label": "C05c: right bench raised",
+          "status": "candidate-pending-owner-review",
+          "nativeSize": [
+            314,
+            206
+          ],
+          "format": "RGB PNG",
+          "repositoryPNG": "docs/chapter-07/artwork/review/c05-suspension/C05c_suspension_right_raised_v01_314x206.png",
+          "repositoryGitBlob": "2259c07cb4007ea0400ff5ecc1a92ea238d399ec",
+          "nativeSHA256": "bda5319d747fe42b6ded17fb5fdd83f8d3313cf55af453e92f2c838cc3e4083a",
+          "preview": "docs/chapter-07/artwork/review/c05-suspension/C05c_suspension_right_raised_v01_4x.png",
+          "previewGitBlob": "6f8369a95560dd8d50509972a8b776a826625288",
+          "previewSHA256": "8d7148ef49bf6485eda2757ec04c9b4cd9288c394a80e0a7404628a021e833f8",
+          "displayScale": 4,
+          "deltaMask": "docs/chapter-07/artwork/review/c05-suspension/qa/C05c_suspension_right_raised_v01_delta_mask_314x206.png",
+          "deltaPixels": 7938,
+          "deltaParent": "docs/chapter-07/artwork/review/cabin-control-fix/C02c_cobbled_road_v03_end_panel_314x206.png",
+          "scope": "Review-only candidate; historical selections unchanged. No canonical/runtime binding."
+        },
+        "bothRaised": {
+          "revision": "C05d_suspension_both_raised_v01_314x206",
+          "label": "C05d: both benches raised",
+          "status": "candidate-pending-owner-review",
+          "nativeSize": [
+            314,
+            206
+          ],
+          "format": "RGB PNG",
+          "repositoryPNG": "docs/chapter-07/artwork/review/c05-suspension/C05d_suspension_both_raised_v01_314x206.png",
+          "repositoryGitBlob": "8fe193f30cfed66e68a5c72e32fa11f92db0ddaa",
+          "nativeSHA256": "4815ca488d920f6b9f1366e416e2aad5d95616de950a1efaa78e5b9670bd9b24",
+          "preview": "docs/chapter-07/artwork/review/c05-suspension/C05d_suspension_both_raised_v01_4x.png",
+          "previewGitBlob": "4a0dde4235c7e1811db6e4d2702917f97088657c",
+          "previewSHA256": "8dcf7b7feaca2b591ba8f115ddd35fed7b9ce9c1328a63214868659c35f76ebd",
+          "displayScale": 4,
+          "deltaMask": "docs/chapter-07/artwork/review/c05-suspension/qa/C05d_suspension_both_raised_v01_delta_mask_314x206.png",
+          "deltaPixels": 17380,
+          "deltaParent": "docs/chapter-07/artwork/review/cabin-control-fix/C02c_cobbled_road_v03_end_panel_314x206.png",
+          "scope": "Review-only candidate; historical selections unchanged. No canonical/runtime binding."
+        }
+      }
     },
     {
       "id": "transportation/taxi_stand",
