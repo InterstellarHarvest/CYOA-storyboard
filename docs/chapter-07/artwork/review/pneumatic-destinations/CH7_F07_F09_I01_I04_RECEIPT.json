@@ -1,0 +1,968 @@
+{
+  "schema": "ch7-pneumatic-destinations-review-v1",
+  "sourceCommit": "f882584a9d31a2ba743d928f1f266522a175c7a1",
+  "status": "candidates-pending-owner-review",
+  "notForGameplay": true,
+  "art": {
+    "residentialInside": {
+      "native": {
+        "path": "F08a_residential_collection_v01_314x206.png",
+        "bytes": 61998,
+        "sha256": "6906f4cf507473c71758ebab0aa8cf3bc47741b6822cfb32a36df18239c03f33",
+        "gitBlob": "d1fd5a3df6b4a1861f85b08a20b0cd520fad8eac"
+      },
+      "preview4x": {
+        "path": "F08a_residential_collection_v01_4x.png",
+        "bytes": 91698,
+        "sha256": "14cedc006b1b7c72942755d66d4533820112d64efe81983a6f140c9189e861d9",
+        "gitBlob": "4a31d7a38a5404c901818cbb401df1bac1ff20f7"
+      },
+      "nativeDimensions": [
+        314,
+        206
+      ],
+      "format": "RGB",
+      "colors": 102,
+      "source": {
+        "path": "sources/F08_residential_interior_imagegen.png",
+        "bytes": 1754644,
+        "sha256": "93ed0c93ea6b2081ed5c5835005846992c931bec31346a24425fbbae59fe2ef5",
+        "gitBlob": "6c310bcec49c16b0cce26ca88acec33bd04d7554"
+      },
+      "labels": [
+        {
+          "text": "RESIDENTIAL",
+          "allowedBox": [
+            74,
+            38,
+            171,
+            53
+          ],
+          "font": "regular",
+          "drop": 0,
+          "scale": 1,
+          "glyphOrigin": [
+            90,
+            38
+          ],
+          "width": 65,
+          "height": 7
+        },
+        {
+          "text": "COLLECTION POINT",
+          "allowedBox": [
+            74,
+            38,
+            171,
+            53
+          ],
+          "font": "regular",
+          "drop": 0,
+          "scale": 1,
+          "glyphOrigin": [
+            75,
+            46
+          ],
+          "width": 95,
+          "height": 7
+        },
+        {
+          "text": "NOTICE",
+          "allowedBox": [
+            252,
+            89,
+            274,
+            101
+          ],
+          "font": "tiny",
+          "drop": 1,
+          "scale": 1,
+          "glyphOrigin": [
+            252,
+            91
+          ],
+          "width": 22,
+          "height": 5
+        },
+        {
+          "text": "CAPSULE",
+          "allowedBox": [
+            202,
+            145,
+            238,
+            156
+          ],
+          "font": "tiny",
+          "drop": 1,
+          "scale": 1,
+          "glyphOrigin": [
+            207,
+            147
+          ],
+          "width": 27,
+          "height": 5
+        }
+      ],
+      "exactNearest": true,
+      "greenMaterialAllowedMask": {
+        "path": "qa/F08a_residential_collection_v01_material_allowed.png",
+        "bytes": 205,
+        "sha256": "c7f492f764ffcf80f7a103f14f64a583ed9b588e8b0dfc37778bd924b99dcb4c",
+        "gitBlob": "be32758aa9b01e9378d9a7cdb2d4b0a8b702a152"
+      },
+      "greenMaterialDeltaMask": {
+        "path": "qa/F08a_residential_collection_v01_material_delta.png",
+        "bytes": 205,
+        "sha256": "c7f492f764ffcf80f7a103f14f64a583ed9b588e8b0dfc37778bd924b99dcb4c",
+        "gitBlob": "be32758aa9b01e9378d9a7cdb2d4b0a8b702a152"
+      },
+      "greenMaterialDeltaPixels": 56,
+      "exactOutsideMaterialMask": true,
+      "letteringAllowedMask": {
+        "path": "qa/F08a_residential_collection_v01_lettering_allowed.png",
+        "bytes": 258,
+        "sha256": "e08c19c90d6e63307441794459dc3945fb2f5eedf74de3c06ade07bcf2d09b59",
+        "gitBlob": "d6bc8eb5622ffac8bfe01ed7b62a34aca428acd4"
+      },
+      "letteringDeltaMask": {
+        "path": "qa/F08a_residential_collection_v01_lettering_delta.png",
+        "bytes": 508,
+        "sha256": "902e2aa859490e92098185d0e90e7e52660f9ccb3980cef482e3e30429289908",
+        "gitBlob": "a8f31910b2d90ae7f6708bfb12cf4c625401f3a6"
+      },
+      "letteringDeltaPixels": 498,
+      "exactOutsideLetteringMask": true
+    },
+    "residentialOutside": {
+      "native": {
+        "path": "F08b_residential_collection_outside_v01_314x206.png",
+        "bytes": 61696,
+        "sha256": "20bdfb2e185e092dc4b2534e54bcf5ab5e5fae0376cfaa0bbd500f07ee2f6967",
+        "gitBlob": "95f07c41ada33ed689c0d7c9bfb58575fecc5721"
+      },
+      "preview4x": {
+        "path": "F08b_residential_collection_outside_v01_4x.png",
+        "bytes": 91764,
+        "sha256": "7b1dad0456422c32967cd6fc287ace1a07142c28322e46d1890a1162b6cb7bb5",
+        "gitBlob": "84dde5387cb2eb48ca62af2b7ef3fd0263cd9bfb"
+      },
+      "nativeDimensions": [
+        314,
+        206
+      ],
+      "format": "RGB",
+      "colors": 97,
+      "source": {
+        "path": "sources/F08_residential_exterior_imagegen.png",
+        "bytes": 1875513,
+        "sha256": "57d5b939d27e5dfa62aadc61d2d11a4d3fafd158e3df0f2b7eed86077c0f2b1b",
+        "gitBlob": "b0452081d87309f145dbb1d1bc691199b87fc2d2"
+      },
+      "labels": [
+        {
+          "text": "RESIDENTIAL",
+          "allowedBox": [
+            64,
+            74,
+            141,
+            92
+          ],
+          "font": "tiny",
+          "drop": 2,
+          "scale": 1,
+          "glyphOrigin": [
+            83,
+            75
+          ],
+          "width": 40,
+          "height": 5
+        },
+        {
+          "text": "COLLECTION POINT",
+          "allowedBox": [
+            64,
+            74,
+            141,
+            92
+          ],
+          "font": "tiny",
+          "drop": 3,
+          "scale": 1,
+          "glyphOrigin": [
+            73,
+            82
+          ],
+          "width": 59,
+          "height": 5
+        }
+      ],
+      "exactNearest": true,
+      "letteringAllowedMask": {
+        "path": "qa/F08b_residential_collection_outside_v01_lettering_allowed.png",
+        "bytes": 196,
+        "sha256": "386cc8efb95199bc8009108af67ae5769954ed3f1fc921785a7172d549e25da7",
+        "gitBlob": "c144824164ec902ce9fbe03cbce51964563f65ed"
+      },
+      "letteringDeltaMask": {
+        "path": "qa/F08b_residential_collection_outside_v01_lettering_delta.png",
+        "bytes": 355,
+        "sha256": "161180cd1d91d9097870e1b548bfdbedf2b6ce8025c67f2fe0b4ded3205e7fa9",
+        "gitBlob": "5766d1e74fe5aa478f931cf9b33694524932b5ab"
+      },
+      "letteringDeltaPixels": 211,
+      "exactOutsideLetteringMask": true
+    },
+    "centralOffice": {
+      "native": {
+        "path": "F09_central_parcel_office_v01_314x206.png",
+        "bytes": 82956,
+        "sha256": "0480e374ab93cbf465879082cf35a625fdb7a4ea7def26c6b4513ef3b2594fdc",
+        "gitBlob": "791903b16ec19a9cd9019b6fc30d2b9b7233e517"
+      },
+      "preview4x": {
+        "path": "F09_central_parcel_office_v01_4x.png",
+        "bytes": 119268,
+        "sha256": "75738a8bcc2a8f0f550d0358547371a30789cc26e3bf9b2a9f42a6f39bd871e4",
+        "gitBlob": "9c517c83f2f18724b06fc34f88f9a0c839693f19"
+      },
+      "nativeDimensions": [
+        314,
+        206
+      ],
+      "format": "RGB",
+      "colors": 103,
+      "source": {
+        "path": "sources/F09_central_parcel_office_industrial_imagegen.png",
+        "bytes": 2033625,
+        "sha256": "2defb75a04145f7298ffbe461076985fe856b27efb515032fdbf8ff8481b59b1",
+        "gitBlob": "487ce76cf58465fdbb82b9d656f00cca3250c76c"
+      },
+      "labels": [
+        {
+          "text": "CENTRAL PARCEL",
+          "allowedBox": [
+            150,
+            43,
+            253,
+            59
+          ],
+          "font": "regular",
+          "drop": 0,
+          "scale": 1,
+          "glyphOrigin": [
+            160,
+            43
+          ],
+          "width": 83,
+          "height": 7
+        },
+        {
+          "text": "OFFICE",
+          "allowedBox": [
+            150,
+            43,
+            253,
+            59
+          ],
+          "font": "regular",
+          "drop": 0,
+          "scale": 1,
+          "glyphOrigin": [
+            184,
+            51
+          ],
+          "width": 35,
+          "height": 7
+        },
+        {
+          "text": "EXIT",
+          "allowedBox": [
+            275,
+            58,
+            296,
+            66
+          ],
+          "font": "tiny",
+          "drop": 0,
+          "scale": 1,
+          "glyphOrigin": [
+            279,
+            60
+          ],
+          "width": 13,
+          "height": 5
+        },
+        {
+          "text": "NOTICE",
+          "allowedBox": [
+            107,
+            109,
+            129,
+            120
+          ],
+          "font": "tiny",
+          "drop": 1,
+          "scale": 1,
+          "glyphOrigin": [
+            107,
+            112
+          ],
+          "width": 22,
+          "height": 5
+        },
+        {
+          "text": "CAPSULE",
+          "allowedBox": [
+            60,
+            161,
+            99,
+            174
+          ],
+          "font": "tiny",
+          "drop": 1,
+          "scale": 1,
+          "glyphOrigin": [
+            66,
+            164
+          ],
+          "width": 27,
+          "height": 5
+        },
+        {
+          "text": "PRESS",
+          "allowedBox": [
+            218,
+            162,
+            238,
+            171
+          ],
+          "font": "tiny",
+          "drop": 0,
+          "scale": 1,
+          "glyphOrigin": [
+            219,
+            164
+          ],
+          "width": 19,
+          "height": 5
+        }
+      ],
+      "exactNearest": true,
+      "greenMaterialAllowedMask": {
+        "path": "qa/F09_central_parcel_office_v01_material_allowed.png",
+        "bytes": 256,
+        "sha256": "d4309fd6a981c2a08878845d083a26be3dd391de2ad400bb7005a58c759cf2cb",
+        "gitBlob": "3a3a1315ad0b3e304706fd909e805d2d23ce6e2c"
+      },
+      "greenMaterialDeltaMask": {
+        "path": "qa/F09_central_parcel_office_v01_material_delta.png",
+        "bytes": 256,
+        "sha256": "d4309fd6a981c2a08878845d083a26be3dd391de2ad400bb7005a58c759cf2cb",
+        "gitBlob": "3a3a1315ad0b3e304706fd909e805d2d23ce6e2c"
+      },
+      "greenMaterialDeltaPixels": 130,
+      "exactOutsideMaterialMask": true,
+      "letteringAllowedMask": {
+        "path": "qa/F09_central_parcel_office_v01_lettering_allowed.png",
+        "bytes": 303,
+        "sha256": "16955fa9a2d0793de1980ef7f59780bb9105485cf796f3fa3939ee65af6d04c4",
+        "gitBlob": "473ac29849be64051fdb9f61f6759ddeed998ba2"
+      },
+      "letteringDeltaMask": {
+        "path": "qa/F09_central_parcel_office_v01_lettering_delta.png",
+        "bytes": 534,
+        "sha256": "602783d7d6ffdf35824057bfe050004d76ac7a422cc651ed75541b6e564dc8e2",
+        "gitBlob": "52e17d0085c567202d4957b4bc566d0983477cd9"
+      },
+      "letteringDeltaPixels": 471,
+      "exactOutsideLetteringMask": true
+    },
+    "exchangeReceiving": {
+      "native": {
+        "path": "I01b_exchange_pneumatic_receiving_v01_314x206.png",
+        "bytes": 72723,
+        "sha256": "58cef4f27fc6d9e2f9705aa1391b8863a03881fa0ded7cd364c4b83bd9242bb0",
+        "gitBlob": "6977a298ebb99017468638e7876fce6f7d20d90d"
+      },
+      "preview4x": {
+        "path": "I01b_exchange_pneumatic_receiving_v01_4x.png",
+        "bytes": 106618,
+        "sha256": "ebd1d7c6639320f2d9920eedc4300a92dd1d9bc1ce75f1fdf861b8c9c1b2a635",
+        "gitBlob": "bb4265c9a1aa393d2b9aee4e86b26cd2a5bfa50b"
+      },
+      "nativeDimensions": [
+        314,
+        206
+      ],
+      "format": "RGB",
+      "colors": 103,
+      "source": {
+        "path": "sources/I01_exchange_receiving_equipment_imagegen.png",
+        "bytes": 1869231,
+        "sha256": "ca52bd63bab7e104dced4b25c4c3eb676d1671a9e3fc8f11cad8b43a42af3cef",
+        "gitBlob": "19f08cc7d9986cd9da22981bd0e93bd925a07aac"
+      },
+      "labels": [
+        {
+          "text": "EXIT",
+          "allowedBox": [
+            244,
+            40,
+            297,
+            56
+          ],
+          "font": "bold",
+          "drop": 0,
+          "scale": 1,
+          "glyphOrigin": [
+            257,
+            44
+          ],
+          "width": 27,
+          "height": 8
+        },
+        {
+          "text": "NOTICE",
+          "allowedBox": [
+            156,
+            86,
+            182,
+            101
+          ],
+          "font": "tiny",
+          "drop": 1,
+          "scale": 1,
+          "glyphOrigin": [
+            158,
+            89
+          ],
+          "width": 22,
+          "height": 5
+        },
+        {
+          "text": "CAPSULE",
+          "allowedBox": [
+            96,
+            153,
+            141,
+            166
+          ],
+          "font": "tiny",
+          "drop": 1,
+          "scale": 1,
+          "glyphOrigin": [
+            105,
+            157
+          ],
+          "width": 27,
+          "height": 5
+        }
+      ],
+      "exactNearest": true,
+      "greenMaterialAllowedMask": {
+        "path": "qa/I01b_exchange_pneumatic_receiving_v01_material_allowed.png",
+        "bytes": 220,
+        "sha256": "d85efd7e53b9544d0a2f1718da8328c86e7d924b546f50f1b182046630a14407",
+        "gitBlob": "ecaf19c75d3e0909e3863f83a1972ce11c2196a4"
+      },
+      "greenMaterialDeltaMask": {
+        "path": "qa/I01b_exchange_pneumatic_receiving_v01_material_delta.png",
+        "bytes": 220,
+        "sha256": "d85efd7e53b9544d0a2f1718da8328c86e7d924b546f50f1b182046630a14407",
+        "gitBlob": "ecaf19c75d3e0909e3863f83a1972ce11c2196a4"
+      },
+      "greenMaterialDeltaPixels": 66,
+      "exactOutsideMaterialMask": true,
+      "letteringAllowedMask": {
+        "path": "qa/I01b_exchange_pneumatic_receiving_v01_lettering_allowed.png",
+        "bytes": 266,
+        "sha256": "c07b6444831cb47529d1f85165214d5460b7fff7a12a6506d3ecfc3c190fb68b",
+        "gitBlob": "24120976f607c5f6ac0208d76f57a3f30e3a6fcd"
+      },
+      "letteringDeltaMask": {
+        "path": "qa/I01b_exchange_pneumatic_receiving_v01_lettering_delta.png",
+        "bytes": 336,
+        "sha256": "cf9baf4d113c9166893678b9e0e5003348ef7e4cc6099ed1276a4efb73a96c26",
+        "gitBlob": "41589766bb127bdd10cf74e51c653c1d369de435"
+      },
+      "letteringDeltaPixels": 239,
+      "exactOutsideLetteringMask": true
+    },
+    "exchangeExterior": {
+      "native": {
+        "path": "I01a_transportation_exchange_v01_314x206.png",
+        "bytes": 61658,
+        "sha256": "a04daf18fcd91026fc43e836ae629e54c800b41a76efd0ffd5f2867fe89d7fa3",
+        "gitBlob": "011d1136bf5b54e38372cfa7d977057f3f3f6632"
+      },
+      "preview4x": {
+        "path": "I01a_transportation_exchange_v01_4x.png",
+        "bytes": 93121,
+        "sha256": "ddec498d75518e1460b6ca4262104dcba334a11ade30ad58c4bc5f3de605d847",
+        "gitBlob": "4cc50df83365e93b563dfb489e14c84f01de0d44"
+      },
+      "nativeDimensions": [
+        314,
+        206
+      ],
+      "format": "RGB",
+      "colors": 97,
+      "source": {
+        "path": "sources/I01_exchange_exterior_imagegen.png",
+        "bytes": 1577978,
+        "sha256": "b2e16c31659be168e6411a3dd0aa0092010ec021f34dc99cd331a4c15f093600",
+        "gitBlob": "d2048ab16dc337b3e018923817e4d161430649b7"
+      },
+      "labels": [
+        {
+          "text": "MUNICIPAL",
+          "allowedBox": [
+            85,
+            77,
+            228,
+            102
+          ],
+          "font": "bold",
+          "drop": 0,
+          "scale": 1,
+          "glyphOrigin": [
+            126,
+            79
+          ],
+          "width": 62,
+          "height": 8
+        },
+        {
+          "text": "TRANSPORTATION EXCHANGE",
+          "allowedBox": [
+            85,
+            77,
+            228,
+            102
+          ],
+          "font": "regular",
+          "drop": 0,
+          "scale": 1,
+          "glyphOrigin": [
+            88,
+            90
+          ],
+          "width": 137,
+          "height": 7
+        }
+      ],
+      "exactNearest": true,
+      "letteringAllowedMask": {
+        "path": "qa/I01a_transportation_exchange_v01_lettering_allowed.png",
+        "bytes": 203,
+        "sha256": "601edc033e333129e15f73e67b25e34b8a8c5d9432b61d75466b6336a039b462",
+        "gitBlob": "3902147b34c61769fdcba5b7eff80139d6fd684a"
+      },
+      "letteringDeltaMask": {
+        "path": "qa/I01a_transportation_exchange_v01_lettering_delta.png",
+        "bytes": 449,
+        "sha256": "05dffc10736ddb74af48efa1786f0f020d9724de3c8f1270def59573f87bbf94",
+        "gitBlob": "66238ac70c07d15e057faeb5c190347281b7b9af"
+      },
+      "letteringDeltaPixels": 648,
+      "exactOutsideLetteringMask": true
+    },
+    "restroom": {
+      "native": {
+        "path": "I02_exchange_restroom_closed_v01_314x206.png",
+        "bytes": 56954,
+        "sha256": "3a6cd6087d33faabb2349afd0136ab8f3617c3a2b906a19f33376f8d784ff9c8",
+        "gitBlob": "a0205548e620504bb74c870fef7f7aabe9d70977"
+      },
+      "preview4x": {
+        "path": "I02_exchange_restroom_closed_v01_4x.png",
+        "bytes": 87050,
+        "sha256": "fa426d347396d1533638113b3c1932ef08e55058f900767cb509f05d61835e08",
+        "gitBlob": "e31c0c8b2212c2fab4a476932d25a1cd46645cde"
+      },
+      "nativeDimensions": [
+        314,
+        206
+      ],
+      "format": "RGB",
+      "colors": 98,
+      "source": {
+        "path": "sources/I02_exchange_restroom_imagegen.png",
+        "bytes": 1540169,
+        "sha256": "fc2295eb8aee1cdbc96da8e98b0ea514404d3820a368cc7ed85ee7917ba6f549",
+        "gitBlob": "3eea0092dc284f5e865bac852af9a80e427ba38f"
+      },
+      "labels": [
+        {
+          "text": "PUBLIC CONVENIENCES",
+          "allowedBox": [
+            112,
+            31,
+            203,
+            45
+          ],
+          "font": "tiny",
+          "drop": 0,
+          "scale": 1,
+          "glyphOrigin": [
+            122,
+            35
+          ],
+          "width": 72,
+          "height": 5
+        },
+        {
+          "text": "TEMPORARILY",
+          "allowedBox": [
+            97,
+            80,
+            217,
+            130
+          ],
+          "font": "tiny",
+          "drop": 0,
+          "scale": 2,
+          "glyphOrigin": [
+            115,
+            81
+          ],
+          "width": 84,
+          "height": 10
+        },
+        {
+          "text": "CLOSED",
+          "allowedBox": [
+            97,
+            80,
+            217,
+            130
+          ],
+          "font": "tiny",
+          "drop": 0,
+          "scale": 2,
+          "glyphOrigin": [
+            134,
+            94
+          ],
+          "width": 46,
+          "height": 10
+        },
+        {
+          "text": "WE ARE MAKING YOUR",
+          "allowedBox": [
+            97,
+            80,
+            217,
+            130
+          ],
+          "font": "tiny",
+          "drop": 0,
+          "scale": 1,
+          "glyphOrigin": [
+            124,
+            112
+          ],
+          "width": 67,
+          "height": 5
+        },
+        {
+          "text": "CONVENIENCE MORE CONVENIENT",
+          "allowedBox": [
+            97,
+            80,
+            217,
+            130
+          ],
+          "font": "tiny",
+          "drop": 0,
+          "scale": 1,
+          "glyphOrigin": [
+            104,
+            119
+          ],
+          "width": 106,
+          "height": 5
+        }
+      ],
+      "exactNearest": true,
+      "letteringAllowedMask": {
+        "path": "qa/I02_exchange_restroom_closed_v01_lettering_allowed.png",
+        "bytes": 284,
+        "sha256": "6d029311f5e1f37ef798fb269a4139ba740759ae2bba1e0564add0276fc12009",
+        "gitBlob": "b3fcd04d0b62e05a3ad609c30bab527ebcd2b3ab"
+      },
+      "letteringDeltaMask": {
+        "path": "qa/I02_exchange_restroom_closed_v01_lettering_delta.png",
+        "bytes": 645,
+        "sha256": "41985efff50317a67253685feea04ea08154fe15092be1dcef6df5f9240c161c",
+        "gitBlob": "1623e38d544abca5f8228b38813da931a9d9052b"
+      },
+      "letteringDeltaPixels": 1120,
+      "exactOutsideLetteringMask": true
+    },
+    "parcelStreet": {
+      "native": {
+        "path": "I03_central_parcel_street_v01_314x206.png",
+        "bytes": 67811,
+        "sha256": "2c6a826ed7af603f38e68bb8e8fa27db7200f79f269e6050c78c6b31bee4b83f",
+        "gitBlob": "4ad3aa099c8db15ed52458b98a5e695d72f1917a"
+      },
+      "preview4x": {
+        "path": "I03_central_parcel_street_v01_4x.png",
+        "bytes": 97863,
+        "sha256": "d4c53ab5cff4c7859881d6e523da3b14fdece52cbc1c87010dda944cea386668",
+        "gitBlob": "16d68c88138ee08cb1c740dac1b7e316dc327a48"
+      },
+      "nativeDimensions": [
+        314,
+        206
+      ],
+      "format": "RGB",
+      "colors": 98,
+      "source": {
+        "path": "sources/I03_central_parcel_street_sign_imagegen.png",
+        "bytes": 2112313,
+        "sha256": "f4c79e4c96487f98767be790e25af85884f2b8e762c5af270d302623e46b8abc",
+        "gitBlob": "af5fe291fd2e5c8c3a441813d875cc8a3de2a940"
+      },
+      "labels": [
+        {
+          "text": "CENTRAL PARCEL",
+          "allowedBox": [
+            102,
+            47,
+            210,
+            71
+          ],
+          "font": "regular",
+          "drop": 2,
+          "scale": 1,
+          "glyphOrigin": [
+            115,
+            49
+          ],
+          "width": 83,
+          "height": 7
+        },
+        {
+          "text": "OFFICE",
+          "allowedBox": [
+            102,
+            47,
+            210,
+            71
+          ],
+          "font": "regular",
+          "drop": 1,
+          "scale": 1,
+          "glyphOrigin": [
+            139,
+            60
+          ],
+          "width": 35,
+          "height": 7
+        },
+        {
+          "text": "RESIDENTIAL",
+          "allowedBox": [
+            230,
+            132,
+            278,
+            146
+          ],
+          "font": "tiny",
+          "drop": 0,
+          "scale": 1,
+          "glyphOrigin": [
+            234,
+            133
+          ],
+          "width": 40,
+          "height": 5
+        },
+        {
+          "text": "DISTRICT",
+          "allowedBox": [
+            230,
+            132,
+            278,
+            146
+          ],
+          "font": "tiny",
+          "drop": 0,
+          "scale": 1,
+          "glyphOrigin": [
+            241,
+            140
+          ],
+          "width": 27,
+          "height": 5
+        }
+      ],
+      "exactNearest": true,
+      "letteringAllowedMask": {
+        "path": "qa/I03_central_parcel_street_v01_lettering_allowed.png",
+        "bytes": 241,
+        "sha256": "217f45ebb476b863acfd1e3cc9d90cb179659bff9bbb0a161f725deadf2dd7fb",
+        "gitBlob": "c2ea0bc62c6a3202f49532407cbb100a0e9e4e8a"
+      },
+      "letteringDeltaMask": {
+        "path": "qa/I03_central_parcel_street_v01_lettering_delta.png",
+        "bytes": 497,
+        "sha256": "51d02c2559f8bf1530385ebee393820c4376342190c0c242253f35c8ffbee103",
+        "gitBlob": "225efc9138a7512098d6430148ac5af125dcb7cb"
+      },
+      "letteringDeltaPixels": 440,
+      "exactOutsideLetteringMask": true
+    },
+    "residentialStreet": {
+      "native": {
+        "path": "I04_residential_street_v01_314x206.png",
+        "bytes": 68987,
+        "sha256": "f4bb8e33c40c9b8c9cd18ec2c5ac8c50fcebb3d43ae9dbb97467f883672294b4",
+        "gitBlob": "915a3de28a32c46e96c22e3ff0dd0c67dd5d2a4f"
+      },
+      "preview4x": {
+        "path": "I04_residential_street_v01_4x.png",
+        "bytes": 102599,
+        "sha256": "c6ad0477906fcf66f110b3f66cd00826fd896a4f4c7274a3d86cdfdc392772e4",
+        "gitBlob": "296ada2ee62822255fd405e6a7728173b293f160"
+      },
+      "nativeDimensions": [
+        314,
+        206
+      ],
+      "format": "RGB",
+      "colors": 96,
+      "source": {
+        "path": "sources/I04_residential_street_imagegen.png",
+        "bytes": 1693209,
+        "sha256": "02fe8605d06417a9112528700293ba6b6c1b6bbeee6f78125ef5dbb07376a611",
+        "gitBlob": "cdfdae6eb9713fef5e99856fc482ea0367fb9d29"
+      },
+      "labels": [],
+      "exactNearest": true
+    }
+  },
+  "reviewSheets": {
+    "residentialParcel": {
+      "path": "CH7_F08_F09_I03_REVIEW_2x.png",
+      "bytes": 354210,
+      "sha256": "dda9628ae3c080d9a0662b9f7604984db30d5f2b9f03c90c893824214f5cd9bf",
+      "gitBlob": "4be272893c11323e22524fef76562280e0566f03"
+    },
+    "exchangeFinal": {
+      "path": "CH7_I01_I02_I04_REVIEW_2x.png",
+      "bytes": 344266,
+      "sha256": "4b8af10f64269acdfb9363de8dca47e07d751093490f380fc9669749d2143c41",
+      "gitBlob": "1aa52ad53a85f1617dde152b0dcfe00e0032f822"
+    }
+  },
+  "sources": [
+    {
+      "path": "sources/F08_residential_exterior_imagegen.png",
+      "bytes": 1875513,
+      "sha256": "57d5b939d27e5dfa62aadc61d2d11a4d3fafd158e3df0f2b7eed86077c0f2b1b",
+      "gitBlob": "b0452081d87309f145dbb1d1bc691199b87fc2d2"
+    },
+    {
+      "path": "sources/F08_residential_interior_imagegen.png",
+      "bytes": 1754644,
+      "sha256": "93ed0c93ea6b2081ed5c5835005846992c931bec31346a24425fbbae59fe2ef5",
+      "gitBlob": "6c310bcec49c16b0cce26ca88acec33bd04d7554"
+    },
+    {
+      "path": "sources/F09_central_parcel_office_imagegen.png",
+      "bytes": 1982621,
+      "sha256": "cf6df14359d98f19366f956d95c30512494526441b5a22775c20c1f0dc4e889e",
+      "gitBlob": "b443a3807010d8d43f698288efa909a6277a8098"
+    },
+    {
+      "path": "sources/F09_central_parcel_office_industrial_imagegen.png",
+      "bytes": 2033625,
+      "sha256": "2defb75a04145f7298ffbe461076985fe856b27efb515032fdbf8ff8481b59b1",
+      "gitBlob": "487ce76cf58465fdbb82b9d656f00cca3250c76c"
+    },
+    {
+      "path": "sources/I01_exchange_exterior_imagegen.png",
+      "bytes": 1577978,
+      "sha256": "b2e16c31659be168e6411a3dd0aa0092010ec021f34dc99cd331a4c15f093600",
+      "gitBlob": "d2048ab16dc337b3e018923817e4d161430649b7"
+    },
+    {
+      "path": "sources/I01_exchange_receiving_equipment_imagegen.png",
+      "bytes": 1869231,
+      "sha256": "ca52bd63bab7e104dced4b25c4c3eb676d1671a9e3fc8f11cad8b43a42af3cef",
+      "gitBlob": "19f08cc7d9986cd9da22981bd0e93bd925a07aac"
+    },
+    {
+      "path": "sources/I01_exchange_receiving_imagegen.png",
+      "bytes": 1730504,
+      "sha256": "da955232dbf5ebe7911040b3e66ef4c300bb4c02568a251a8fcfd8251d171e84",
+      "gitBlob": "dbfbcf98d4010cf4da21dee2c6f550275b2b051e"
+    },
+    {
+      "path": "sources/I02_exchange_restroom_imagegen.png",
+      "bytes": 1540169,
+      "sha256": "fc2295eb8aee1cdbc96da8e98b0ea514404d3820a368cc7ed85ee7917ba6f549",
+      "gitBlob": "3eea0092dc284f5e865bac852af9a80e427ba38f"
+    },
+    {
+      "path": "sources/I03_central_parcel_street_imagegen.png",
+      "bytes": 2292987,
+      "sha256": "da3d39f01ceb232f1bdc7d14269abcbfe409a02f05b9c1cef06dcdec4d84a67f",
+      "gitBlob": "6428ca26e34b204ab9d35d5c35adefcbc4cc95f3"
+    },
+    {
+      "path": "sources/I03_central_parcel_street_sign_imagegen.png",
+      "bytes": 2112313,
+      "sha256": "f4c79e4c96487f98767be790e25af85884f2b8e762c5af270d302623e46b8abc",
+      "gitBlob": "af5fe291fd2e5c8c3a441813d875cc8a3de2a940"
+    },
+    {
+      "path": "sources/I04_residential_street_imagegen.png",
+      "bytes": 1693209,
+      "sha256": "02fe8605d06417a9112528700293ba6b6c1b6bbeee6f78125ef5dbb07376a611",
+      "gitBlob": "cdfdae6eb9713fef5e99856fc482ea0367fb9d29"
+    }
+  ],
+  "graphChecks": {
+    "ch7_pneumatic_destination_dispatch": "transportation/pneumatic_receiving",
+    "ch7_residential_collection": "transportation/residential_collection_point",
+    "ch7_residential_exit": "transportation/residential_collection_point",
+    "ch7_central_parcel": "transportation/central_parcel_office",
+    "ch7_pneumatic_exchange": "transportation/transportation_exchange",
+    "ch7_exchange_arrival": "transportation/transportation_exchange",
+    "ch7_exchange_depart": "transportation/transportation_exchange",
+    "ch7_exchange_restroom": "transportation/exchange_restroom",
+    "ch7_parcel_exit": "transportation/central_parcel_street",
+    "ch7_final_exit": "transportation/residential_street"
+  },
+  "reuse": {
+    "F07": {
+      "residential": "6906f4cf507473c71758ebab0aa8cf3bc47741b6822cfb32a36df18239c03f33",
+      "exchange": "58cef4f27fc6d9e2f9705aa1391b8863a03881fa0ded7cd364c4b83bd9242bb0"
+    },
+    "residentialMapFolded": true,
+    "parcelClerkNarrativeMode": true,
+    "deferredFare": "No unique art proposed; conditional narration may retain exterior, review actual renderer timing at integration."
+  },
+  "checks": {
+    "native314x206": true,
+    "exact4xNearest": true,
+    "regularITStemWeight": true,
+    "signPlaneAlignment": true,
+    "noProtagonistFace": true,
+    "noInventedReceivingLocation": true,
+    "noSeparateClerkPortrait": true,
+    "narrativeUnchanged": true
+  },
+  "productionNotes": [
+    "ImageGen provided location/camera source artwork. Native independent constrained palettes, exact bitmap sign typography and hand-hinted tilted baselines; no pseudo text.",
+    "F09 industrial revision removes fair globe and glass exhibit roof; clerk remains one small in-scene NPC. Exchange receiver revision restores established cream seat and teal restraint. The yard sign was enlarged for legible directional text.",
+    "F08 real houses and blue sedan are echoed between doors and street; I04 is a later ordinary residential street, not the protagonist house.",
+    "Neighborhood map is already depicted in master F08a with red marker; its examination is a folded result and does not need another scene. No new portrait because parcel clerk is narrative mode only.",
+    "I01b interior is node-specific even though actual narrative scene aliases exchange_receiving to transportation_exchange. F07 reuses F08a or I01b based on actual residential flag. No canonical binding yet.",
+    "Deferred fare is conditional narration only for now. No unique fee item or unneeded NPC. All three destination capsule indicators are corrected to acknowledged green, with source-local pixel masks. No activation/runtime changes or approvals inferred."
+  ]
+}
