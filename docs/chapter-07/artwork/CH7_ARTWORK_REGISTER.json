@@ -168,7 +168,7 @@
       "status": "source-coverage-audited-pending-visual-approval-and-binding",
       "stationPilotReceipt": "docs/chapter-07/artwork/review/monorail-station-pilot/CH7_MONORAIL_STATION_RECEIPT.json",
       "stationPilotReviewIndex": "docs/chapter-07/artwork/review/monorail-station-pilot/README.md",
-      "latestCheckpoint": "docs/chapter-07/artwork/review/e-reconciliation/CONTINUATION_CHECKPOINT.md",
+      "latestCheckpoint": "docs/chapter-07/artwork/review/typography-calibration/CONTINUATION_CHECKPOINT.md",
       "stationTitleRevisionReceipt": "docs/chapter-07/artwork/review/monorail-station-pilot/title-v02/CH7_E01_TITLE_REVISION_RECEIPT.json",
       "stationTitleRevisionReviewIndex": "docs/chapter-07/artwork/review/monorail-station-pilot/title-v02/README.md",
       "attendantPortraitReceipt": "docs/chapter-07/artwork/review/monorail-attendant-portrait/CH7_MONORAIL_ATTENDANT_PORTRAIT_RECEIPT.json",
@@ -200,8 +200,13 @@
       "videoReviewIndex": "docs/chapter-07/artwork/review/monorail-video/README.md",
       "receivingReceipt": "docs/chapter-07/artwork/review/monorail-receiving/CH7_E12_RECEIVING_RECEIPT.json",
       "receivingReviewIndex": "docs/chapter-07/artwork/review/monorail-receiving/README.md",
-      "demandReconciliation": "docs/chapter-07/artwork/review/e-reconciliation/CH7_E_DEMAND_RECONCILIATION.json",
-      "demandReconciliationSummary": "E01–E12 and P06 registered sources present; approval statuses unchanged; state composition and binding gates remain."
+      "demandReconciliation": "docs/chapter-07/artwork/review/typography-calibration/CH7_E_DEMAND_RECONCILIATION.json",
+      "demandReconciliationSummary": "E01–E12 and P06 registered sources present; approval statuses unchanged; state composition and binding gates remain.",
+      "typographyReceipt": "docs/chapter-07/artwork/review/typography-calibration/CH7_TYPOGRAPHY_REVISION_RECEIPT.json",
+      "typographyComparison": "docs/chapter-07/artwork/review/typography-calibration/CH7_typography_before_after_4x.png",
+      "typographyRegularFont": "docs/chapter-07/artwork/review/typography-calibration/font4x7_regular.json",
+      "typographyReviewIndex": "docs/chapter-07/artwork/review/typography-calibration/README.md",
+      "preTypographyDemandReconciliation": "docs/chapter-07/artwork/review/e-reconciliation/CH7_E_DEMAND_RECONCILIATION.json"
     },
     {
       "batch": "F",
@@ -3128,7 +3133,7 @@
       "variants": [],
       "selected": null,
       "proposedCalibrated": {
-        "revision": "E01_monorail_station_v02_larger_title_314x206",
+        "revision": "E01_monorail_station_v03_regular_stems_314x206",
         "label": "Monorail platform / larger title",
         "status": "candidate-pending-owner-review",
         "nativeSize": [
@@ -3136,17 +3141,19 @@
           206
         ],
         "format": "RGB PNG",
-        "repositoryPNG": "docs/chapter-07/artwork/review/monorail-station-pilot/title-v02/E01_monorail_station_v02_larger_title_314x206.png",
-        "repositoryGitBlob": "37ad42857c8f216d430fccf32bdd1b4b79bae162",
-        "nativeSHA256": "cd551bde695be267d509d0eb568de3d6911deadff725218b47273f8867634797",
-        "preview": "docs/chapter-07/artwork/review/monorail-station-pilot/title-v02/E01_monorail_station_v02_larger_title_4x.png",
-        "previewGitBlob": "cfa291c83cd2cc651af534323f2396f462f33f41",
-        "previewSHA256": "b3c7267947f8669f8712782b8bc2695b859509b7074ffd9cdc85d750b9ba3c9a",
+        "repositoryPNG": "docs/chapter-07/artwork/review/typography-calibration/e01/E01_monorail_station_v03_regular_stems_314x206.png",
+        "repositoryGitBlob": "d8502d74dc9779f2c5b105cf082211c0caaaa8df",
+        "nativeSHA256": "5a3e5a760b96f646160d1c7ee22711ec9c7cde03bebebf0b6a89762d47664df6",
+        "preview": "docs/chapter-07/artwork/review/typography-calibration/e01/E01_monorail_station_v03_regular_stems_4x.png",
+        "previewGitBlob": "efa420ee341a746759278c96ba51578594a2a0d0",
+        "previewSHA256": "cf51c6d7cf7fe696d765700d5c491797b475f73ed845959121f4fe8c4f5f5034",
         "displayScale": 4,
         "scope": "Review-only native title enlargement; every pixel outside title plate unchanged.",
-        "deltaParent": "docs/chapter-07/artwork/review/monorail-station-pilot/E01_monorail_station_v01_314x206.png",
-        "deltaMask": "docs/chapter-07/artwork/review/monorail-station-pilot/title-v02/title_delta_mask_314x206.png",
-        "deltaPixels": 394
+        "deltaParent": "docs/chapter-07/artwork/review/monorail-station-pilot/title-v02/E01_monorail_station_v02_larger_title_314x206.png",
+        "deltaMask": "docs/chapter-07/artwork/review/typography-calibration/qa/E01_monorail_station_v03_regular_stems_delta_mask.png",
+        "deltaPixels": 21,
+        "previousTypographyRevision": "E01_monorail_station_v02_larger_title_314x206",
+        "typographyRule": "Uniform single-pixel I/T stems; all other pixels identical."
       },
       "ownerTitleFeedback": "Enlarge THE MONORAIL OF TOMORROW title; v02 uses4x7 native letterforms,40% taller than3x5. v01 preserved."
     },
@@ -4563,7 +4570,7 @@
           "proposedCalibrated": {
             "rolling": {
               "city": {
-                "revision": "E06a_city_rolling_v01_314x206",
+                "revision": "E06a_city_rolling_v02_regular_stems_314x206",
                 "label": "city / rolling",
                 "status": "candidate-pending-owner-review",
                 "nativeSize": [
@@ -4571,17 +4578,22 @@
                   206
                 ],
                 "format": "RGB PNG",
-                "repositoryPNG": "docs/chapter-07/artwork/review/monorail-controls/E06a_city_rolling_v01_314x206.png",
-                "repositoryGitBlob": "f4207860cec8f723c74c63d65e5ff3bb40ef30c6",
-                "nativeSHA256": "c812b4f98fb07833dc93d9d442d9a4bd70e27017384fdc8c33526f0febc07bdb",
-                "preview": "docs/chapter-07/artwork/review/monorail-controls/E06a_city_rolling_v01_4x.png",
-                "previewGitBlob": "b742b3e096c3a6e44d614a790b971817954fef3e",
-                "previewSHA256": "b7ac6ed7ce9e3f35196bc5cba2c8eb1381269c06c3ace9252469444475ba90af",
+                "repositoryPNG": "docs/chapter-07/artwork/review/typography-calibration/e06/E06a_city_rolling_v02_regular_stems_314x206.png",
+                "repositoryGitBlob": "11feb0a964fae02e6a6c36a7a82d476a4f61a025",
+                "nativeSHA256": "4aa7e0b04768556d12bcba0f3429f5edaf5af6bafbb30afa2639183e6c386f1e",
+                "preview": "docs/chapter-07/artwork/review/typography-calibration/e06/E06a_city_rolling_v02_regular_stems_4x.png",
+                "previewGitBlob": "d6fa924d80cbf7232be434dd7866c4dbd6fc714d",
+                "previewSHA256": "e0cf3031cdf996de53e4bd17c6a24fb375c5a6b7f6ca2ff762fd241a4cf95719",
                 "displayScale": 4,
-                "scope": "Review-only E06 physical CRT close-up. Screen aperture only changes; no folded-result cue or canonical/runtime binding."
+                "scope": "Review-only E06 physical CRT close-up. Screen aperture only changes; no folded-result cue or canonical/runtime binding.",
+                "previousTypographyRevision": "E06a_city_rolling_v01_314x206",
+                "deltaParent": "docs/chapter-07/artwork/review/monorail-controls/E06a_city_rolling_v01_314x206.png",
+                "deltaMask": "docs/chapter-07/artwork/review/typography-calibration/qa/E06a_city_rolling_v02_regular_stems_delta_mask.png",
+                "deltaPixels": 28,
+                "typographyRule": "Uniform single-pixel I/T stems; all other pixels identical."
               },
               "residential": {
-                "revision": "E06a_residential_rolling_v01_314x206",
+                "revision": "E06a_residential_rolling_v02_regular_stems_314x206",
                 "label": "residential / rolling",
                 "status": "candidate-pending-owner-review",
                 "nativeSize": [
@@ -4589,17 +4601,22 @@
                   206
                 ],
                 "format": "RGB PNG",
-                "repositoryPNG": "docs/chapter-07/artwork/review/monorail-controls/E06a_residential_rolling_v01_314x206.png",
-                "repositoryGitBlob": "f943acc26eb467026e10d651d0bdbace16813d24",
-                "nativeSHA256": "98728d2abfd9fddcae0183966b4667011df755e39f19c3b386095ba72dfeb854",
-                "preview": "docs/chapter-07/artwork/review/monorail-controls/E06a_residential_rolling_v01_4x.png",
-                "previewGitBlob": "7ecbd0be43ba5c6350a58f3a64221217b6b7b909",
-                "previewSHA256": "d2c7bd43b62bee1335baf354dcdd8c0e49957b539b5644eedcf34474403921d3",
+                "repositoryPNG": "docs/chapter-07/artwork/review/typography-calibration/e06/E06a_residential_rolling_v02_regular_stems_314x206.png",
+                "repositoryGitBlob": "968041d71027515f4a52ec49a02284cd7bbd4403",
+                "nativeSHA256": "5961d0cfac042a7bc601cbcf8fb00395d8ff9b40f82fd0e35e48b11b68dc673c",
+                "preview": "docs/chapter-07/artwork/review/typography-calibration/e06/E06a_residential_rolling_v02_regular_stems_4x.png",
+                "previewGitBlob": "34f37b0eea17edf8ac0f37277ac23b2519b83fda",
+                "previewSHA256": "9899eb68257c6f1c2326571fb4b0fe16a18a6d122ddf9af4104a7144445e41b0",
                 "displayScale": 4,
-                "scope": "Review-only E06 physical CRT close-up. Screen aperture only changes; no folded-result cue or canonical/runtime binding."
+                "scope": "Review-only E06 physical CRT close-up. Screen aperture only changes; no folded-result cue or canonical/runtime binding.",
+                "previousTypographyRevision": "E06a_residential_rolling_v01_314x206",
+                "deltaParent": "docs/chapter-07/artwork/review/monorail-controls/E06a_residential_rolling_v01_314x206.png",
+                "deltaMask": "docs/chapter-07/artwork/review/typography-calibration/qa/E06a_residential_rolling_v02_regular_stems_delta_mask.png",
+                "deltaPixels": 28,
+                "typographyRule": "Uniform single-pixel I/T stems; all other pixels identical."
               },
               "exchange": {
-                "revision": "E06a_exchange_rolling_v01_314x206",
+                "revision": "E06a_exchange_rolling_v02_regular_stems_314x206",
                 "label": "exchange / rolling",
                 "status": "candidate-pending-owner-review",
                 "nativeSize": [
@@ -4607,17 +4624,22 @@
                   206
                 ],
                 "format": "RGB PNG",
-                "repositoryPNG": "docs/chapter-07/artwork/review/monorail-controls/E06a_exchange_rolling_v01_314x206.png",
-                "repositoryGitBlob": "dd44ee63c0eebe9096d0017854d17f4500d7ec44",
-                "nativeSHA256": "e67e84ce1f3d27496a34b8af3959fabf35f398f130ffe852fdaec017b4f855fd",
-                "preview": "docs/chapter-07/artwork/review/monorail-controls/E06a_exchange_rolling_v01_4x.png",
-                "previewGitBlob": "ad28d7e1a4c568647efbc2364e3f3b6b8c6b8a6d",
-                "previewSHA256": "75e2edd1976faedce57569f7dc79034353b9e6ea9e519dfe100e7f39becf430f",
+                "repositoryPNG": "docs/chapter-07/artwork/review/typography-calibration/e06/E06a_exchange_rolling_v02_regular_stems_314x206.png",
+                "repositoryGitBlob": "1dd49663e60df6004835178e8cbff43b8ca0b956",
+                "nativeSHA256": "2d4480c15223d2511377343df222920d6f355de09c60b9ef18051ce805f903f2",
+                "preview": "docs/chapter-07/artwork/review/typography-calibration/e06/E06a_exchange_rolling_v02_regular_stems_4x.png",
+                "previewGitBlob": "d3fe82009e8260fd0e2f639e2ceea7f25c755296",
+                "previewSHA256": "5fb86f8fabad2bc2827f3f126569a16a055dce05913a0581b2a2856c903b4599",
                 "displayScale": 4,
-                "scope": "Review-only E06 physical CRT close-up. Screen aperture only changes; no folded-result cue or canonical/runtime binding."
+                "scope": "Review-only E06 physical CRT close-up. Screen aperture only changes; no folded-result cue or canonical/runtime binding.",
+                "previousTypographyRevision": "E06a_exchange_rolling_v01_314x206",
+                "deltaParent": "docs/chapter-07/artwork/review/monorail-controls/E06a_exchange_rolling_v01_314x206.png",
+                "deltaMask": "docs/chapter-07/artwork/review/typography-calibration/qa/E06a_exchange_rolling_v02_regular_stems_delta_mask.png",
+                "deltaPixels": 28,
+                "typographyRule": "Uniform single-pixel I/T stems; all other pixels identical."
               },
               "riverside": {
-                "revision": "E06a_riverside_rolling_v01_314x206",
+                "revision": "E06a_riverside_rolling_v02_regular_stems_314x206",
                 "label": "riverside / rolling",
                 "status": "candidate-pending-owner-review",
                 "nativeSize": [
@@ -4625,19 +4647,24 @@
                   206
                 ],
                 "format": "RGB PNG",
-                "repositoryPNG": "docs/chapter-07/artwork/review/monorail-controls/E06a_riverside_rolling_v01_314x206.png",
-                "repositoryGitBlob": "cad7007b93ba80c45774900f9ec700915e9010f5",
-                "nativeSHA256": "464d0f7022a0cae9243397a0339d9b7de5d4068be233f776543e9e612a0294f0",
-                "preview": "docs/chapter-07/artwork/review/monorail-controls/E06a_riverside_rolling_v01_4x.png",
-                "previewGitBlob": "7c0dd4907788460f18edae66af276fee7ed37417",
-                "previewSHA256": "2230eb03f6704d931d3ca86a0f7692ffc5edbfa7f2c3e45b7684acda0949cabd",
+                "repositoryPNG": "docs/chapter-07/artwork/review/typography-calibration/e06/E06a_riverside_rolling_v02_regular_stems_314x206.png",
+                "repositoryGitBlob": "a22e3563c869664754c0a991a9cc03bde4e29fa7",
+                "nativeSHA256": "988b062385a9f04fb6267fcef6231eff7d4094cf260f3a719f844a64252c1ff5",
+                "preview": "docs/chapter-07/artwork/review/typography-calibration/e06/E06a_riverside_rolling_v02_regular_stems_4x.png",
+                "previewGitBlob": "95705b0ee35931b238c3b5f5aecbf4445feefbd7",
+                "previewSHA256": "19fc0c0b9b11fda1b5433279138c0afdd5b7dd3682f757c5540473abd1d18c57",
                 "displayScale": 4,
-                "scope": "Review-only E06 physical CRT close-up. Screen aperture only changes; no folded-result cue or canonical/runtime binding."
+                "scope": "Review-only E06 physical CRT close-up. Screen aperture only changes; no folded-result cue or canonical/runtime binding.",
+                "previousTypographyRevision": "E06a_riverside_rolling_v01_314x206",
+                "deltaParent": "docs/chapter-07/artwork/review/monorail-controls/E06a_riverside_rolling_v01_314x206.png",
+                "deltaMask": "docs/chapter-07/artwork/review/typography-calibration/qa/E06a_riverside_rolling_v02_regular_stems_delta_mask.png",
+                "deltaPixels": 28,
+                "typographyRule": "Uniform single-pixel I/T stems; all other pixels identical."
               }
             },
             "washed": {
               "city": {
-                "revision": "E06b_city_washed_v01_314x206",
+                "revision": "E06b_city_washed_v02_regular_stems_314x206",
                 "label": "city / washed",
                 "status": "candidate-pending-owner-review",
                 "nativeSize": [
@@ -4645,17 +4672,22 @@
                   206
                 ],
                 "format": "RGB PNG",
-                "repositoryPNG": "docs/chapter-07/artwork/review/monorail-controls/E06b_city_washed_v01_314x206.png",
-                "repositoryGitBlob": "bdac1098473796dc071b89e5a2442ca56535d076",
-                "nativeSHA256": "a8a789ac42246b3c55d32005b91f0a276c717dfe6c85e0740b2218b85706b707",
-                "preview": "docs/chapter-07/artwork/review/monorail-controls/E06b_city_washed_v01_4x.png",
-                "previewGitBlob": "9d59515af03741b87796bad2cd7dfffdc4007155",
-                "previewSHA256": "7d58c29322df61e9d8f30e3e6a37d92082a192b517da25c4f6f3b7e469a6ce45",
+                "repositoryPNG": "docs/chapter-07/artwork/review/typography-calibration/e06/E06b_city_washed_v02_regular_stems_314x206.png",
+                "repositoryGitBlob": "14a76985355a6ac103890f04711d32e9447572f4",
+                "nativeSHA256": "f60618b7ad1d108274171d3aa9ba9ab88b1485d8671954f12d6bc94b3da82c0a",
+                "preview": "docs/chapter-07/artwork/review/typography-calibration/e06/E06b_city_washed_v02_regular_stems_4x.png",
+                "previewGitBlob": "c05adfaf0d84a326b78b60b2858abdb86190301e",
+                "previewSHA256": "66b4a614aa25bdd5dc48b67bf5adefe96aaa6e580269d170c492639dbf1134f3",
                 "displayScale": 4,
-                "scope": "Review-only E06 physical CRT close-up. Screen aperture only changes; no folded-result cue or canonical/runtime binding."
+                "scope": "Review-only E06 physical CRT close-up. Screen aperture only changes; no folded-result cue or canonical/runtime binding.",
+                "previousTypographyRevision": "E06b_city_washed_v01_314x206",
+                "deltaParent": "docs/chapter-07/artwork/review/monorail-controls/E06b_city_washed_v01_314x206.png",
+                "deltaMask": "docs/chapter-07/artwork/review/typography-calibration/qa/E06b_city_washed_v02_regular_stems_delta_mask.png",
+                "deltaPixels": 28,
+                "typographyRule": "Uniform single-pixel I/T stems; all other pixels identical."
               },
               "residential": {
-                "revision": "E06b_residential_washed_v01_314x206",
+                "revision": "E06b_residential_washed_v02_regular_stems_314x206",
                 "label": "residential / washed",
                 "status": "candidate-pending-owner-review",
                 "nativeSize": [
@@ -4663,17 +4695,22 @@
                   206
                 ],
                 "format": "RGB PNG",
-                "repositoryPNG": "docs/chapter-07/artwork/review/monorail-controls/E06b_residential_washed_v01_314x206.png",
-                "repositoryGitBlob": "aae9e2947869df4e8ad51b817914a9108491eb91",
-                "nativeSHA256": "59da3e5ccb9850d3e87bd0cc8cab205aa561ded3059e2039cff02684d3dc713f",
-                "preview": "docs/chapter-07/artwork/review/monorail-controls/E06b_residential_washed_v01_4x.png",
-                "previewGitBlob": "ef8246de789a4c78f2af98b3ec2fa77c9266d815",
-                "previewSHA256": "6f1642283819de7dfeb94771f7c35ff6388079eed110ae1524015033f34d40b8",
+                "repositoryPNG": "docs/chapter-07/artwork/review/typography-calibration/e06/E06b_residential_washed_v02_regular_stems_314x206.png",
+                "repositoryGitBlob": "fde3548f5939b0a45886359bcdd91d62b97fcf74",
+                "nativeSHA256": "092232cc663c96590e72f8bd63327a18a7eeaa0e5f8b2ee2fccae77da88485ba",
+                "preview": "docs/chapter-07/artwork/review/typography-calibration/e06/E06b_residential_washed_v02_regular_stems_4x.png",
+                "previewGitBlob": "539ca92626cab4e859f62f74c1fc39ff3def3097",
+                "previewSHA256": "df935620b601a5b545b4d415f35ff3830c417b49817d5ece8e5eab5491fe3b2c",
                 "displayScale": 4,
-                "scope": "Review-only E06 physical CRT close-up. Screen aperture only changes; no folded-result cue or canonical/runtime binding."
+                "scope": "Review-only E06 physical CRT close-up. Screen aperture only changes; no folded-result cue or canonical/runtime binding.",
+                "previousTypographyRevision": "E06b_residential_washed_v01_314x206",
+                "deltaParent": "docs/chapter-07/artwork/review/monorail-controls/E06b_residential_washed_v01_314x206.png",
+                "deltaMask": "docs/chapter-07/artwork/review/typography-calibration/qa/E06b_residential_washed_v02_regular_stems_delta_mask.png",
+                "deltaPixels": 28,
+                "typographyRule": "Uniform single-pixel I/T stems; all other pixels identical."
               },
               "exchange": {
-                "revision": "E06b_exchange_washed_v01_314x206",
+                "revision": "E06b_exchange_washed_v02_regular_stems_314x206",
                 "label": "exchange / washed",
                 "status": "candidate-pending-owner-review",
                 "nativeSize": [
@@ -4681,17 +4718,22 @@
                   206
                 ],
                 "format": "RGB PNG",
-                "repositoryPNG": "docs/chapter-07/artwork/review/monorail-controls/E06b_exchange_washed_v01_314x206.png",
-                "repositoryGitBlob": "f12c513af730370d548b9a1eeb8d65850dd1e02a",
-                "nativeSHA256": "b59c7e8f63e00afea12751dafc11068f63f3ecf4680a52b99c73890ede171616",
-                "preview": "docs/chapter-07/artwork/review/monorail-controls/E06b_exchange_washed_v01_4x.png",
-                "previewGitBlob": "1065885cc2f42340006c8a9a5cc444b32035daec",
-                "previewSHA256": "140ebefb235d03fd0b67c5938d6f3746f252eb8220483f941cea4ed2d0f8331e",
+                "repositoryPNG": "docs/chapter-07/artwork/review/typography-calibration/e06/E06b_exchange_washed_v02_regular_stems_314x206.png",
+                "repositoryGitBlob": "26ab219be2cd930e421d659dfea2e48f766e38c1",
+                "nativeSHA256": "b870b7f780989ffe2cc93d88ffe9dba4c3251ab02c2b73ed039b6bade9db3f7a",
+                "preview": "docs/chapter-07/artwork/review/typography-calibration/e06/E06b_exchange_washed_v02_regular_stems_4x.png",
+                "previewGitBlob": "7e09f747f7638b7f3b6dcc21da0114c8cc4a5e44",
+                "previewSHA256": "8306d5f234375e9af132bbe9d0c83965fba21b8b0b15e7052ef9b33d75864bc2",
                 "displayScale": 4,
-                "scope": "Review-only E06 physical CRT close-up. Screen aperture only changes; no folded-result cue or canonical/runtime binding."
+                "scope": "Review-only E06 physical CRT close-up. Screen aperture only changes; no folded-result cue or canonical/runtime binding.",
+                "previousTypographyRevision": "E06b_exchange_washed_v01_314x206",
+                "deltaParent": "docs/chapter-07/artwork/review/monorail-controls/E06b_exchange_washed_v01_314x206.png",
+                "deltaMask": "docs/chapter-07/artwork/review/typography-calibration/qa/E06b_exchange_washed_v02_regular_stems_delta_mask.png",
+                "deltaPixels": 28,
+                "typographyRule": "Uniform single-pixel I/T stems; all other pixels identical."
               },
               "riverside": {
-                "revision": "E06b_riverside_washed_v01_314x206",
+                "revision": "E06b_riverside_washed_v02_regular_stems_314x206",
                 "label": "riverside / washed",
                 "status": "candidate-pending-owner-review",
                 "nativeSize": [
@@ -4699,19 +4741,24 @@
                   206
                 ],
                 "format": "RGB PNG",
-                "repositoryPNG": "docs/chapter-07/artwork/review/monorail-controls/E06b_riverside_washed_v01_314x206.png",
-                "repositoryGitBlob": "06ec64e186bdeccb03228fe54eec8a36f99c8302",
-                "nativeSHA256": "5b2814860fadb41bfb1a2698cc3bc94b3be0d809e1b205721a9baa6269a529a5",
-                "preview": "docs/chapter-07/artwork/review/monorail-controls/E06b_riverside_washed_v01_4x.png",
-                "previewGitBlob": "eb2d9cf339b2df701145a2293b20e7481d1422da",
-                "previewSHA256": "4802324a2dd4955fda2576169fc5cd0db5d3dfcc1b278405c8d46462f3a2b090",
+                "repositoryPNG": "docs/chapter-07/artwork/review/typography-calibration/e06/E06b_riverside_washed_v02_regular_stems_314x206.png",
+                "repositoryGitBlob": "e2e191cd7eafd8626add3f5b96b48e51583c95d5",
+                "nativeSHA256": "73ba40f4e1d3b60804c26e5aa55ed80ad2941a1fa04dbddb95bc10978d2e6002",
+                "preview": "docs/chapter-07/artwork/review/typography-calibration/e06/E06b_riverside_washed_v02_regular_stems_4x.png",
+                "previewGitBlob": "4a899946f4296a75902f8e4d660b06b1942be198",
+                "previewSHA256": "8310571eece58be690b523b3d566a75f196912dea86a18ed79e683b60ec7280c",
                 "displayScale": 4,
-                "scope": "Review-only E06 physical CRT close-up. Screen aperture only changes; no folded-result cue or canonical/runtime binding."
+                "scope": "Review-only E06 physical CRT close-up. Screen aperture only changes; no folded-result cue or canonical/runtime binding.",
+                "previousTypographyRevision": "E06b_riverside_washed_v01_314x206",
+                "deltaParent": "docs/chapter-07/artwork/review/monorail-controls/E06b_riverside_washed_v01_314x206.png",
+                "deltaMask": "docs/chapter-07/artwork/review/typography-calibration/qa/E06b_riverside_washed_v02_regular_stems_delta_mask.png",
+                "deltaPixels": 28,
+                "typographyRule": "Uniform single-pixel I/T stems; all other pixels identical."
               }
             },
             "dark": {
               "all": {
-                "revision": "E06c_all_dark_v01_314x206",
+                "revision": "E06c_all_dark_v02_regular_stems_314x206",
                 "label": "all / dark",
                 "status": "candidate-pending-owner-review",
                 "nativeSize": [
@@ -4719,14 +4766,19 @@
                   206
                 ],
                 "format": "RGB PNG",
-                "repositoryPNG": "docs/chapter-07/artwork/review/monorail-controls/E06c_all_dark_v01_314x206.png",
-                "repositoryGitBlob": "1ee08226bbde951a43785fa7e17d1ea2ab3b27fe",
-                "nativeSHA256": "29b44d09219b3703a543b2fe5d846c6c4f618ebaa081ce42420e7dbfd6fddf36",
-                "preview": "docs/chapter-07/artwork/review/monorail-controls/E06c_all_dark_v01_4x.png",
-                "previewGitBlob": "25ec8b148ca39e1317a78e4252f45b4b76c4d2f8",
-                "previewSHA256": "e904c10d08322696d147f85fb9f0fdf7b0279ca01f9e676445f0ace4b0f7918f",
+                "repositoryPNG": "docs/chapter-07/artwork/review/typography-calibration/e06/E06c_all_dark_v02_regular_stems_314x206.png",
+                "repositoryGitBlob": "8920707f61f11b7e593d6d79fc208b784a6c9627",
+                "nativeSHA256": "89e28bca9c4b39869205234d843c7a64750b21051cbaee94bf60d4ca3f010141",
+                "preview": "docs/chapter-07/artwork/review/typography-calibration/e06/E06c_all_dark_v02_regular_stems_4x.png",
+                "previewGitBlob": "a69085ffc8fee2cf5088aac599d162cd38cd5dba",
+                "previewSHA256": "3e5de20d2fe0d774d799d0615bdcffe4d1c7a3fe81a54c2ffa4e0072db312940",
                 "displayScale": 4,
-                "scope": "Review-only E06 physical CRT close-up. Screen aperture only changes; no folded-result cue or canonical/runtime binding."
+                "scope": "Review-only E06 physical CRT close-up. Screen aperture only changes; no folded-result cue or canonical/runtime binding.",
+                "previousTypographyRevision": "E06c_all_dark_v01_314x206",
+                "deltaParent": "docs/chapter-07/artwork/review/monorail-controls/E06c_all_dark_v01_314x206.png",
+                "deltaMask": "docs/chapter-07/artwork/review/typography-calibration/qa/E06c_all_dark_v02_regular_stems_delta_mask.png",
+                "deltaPixels": 28,
+                "typographyRule": "Uniform single-pixel I/T stems; all other pixels identical."
               }
             }
           }
@@ -4734,7 +4786,7 @@
       ],
       "selected": null,
       "proposedCalibrated": {
-        "revision": "E06a_city_rolling_v01_314x206",
+        "revision": "E06a_city_rolling_v02_regular_stems_314x206",
         "label": "city / rolling",
         "status": "candidate-pending-owner-review",
         "nativeSize": [
@@ -4742,14 +4794,19 @@
           206
         ],
         "format": "RGB PNG",
-        "repositoryPNG": "docs/chapter-07/artwork/review/monorail-controls/E06a_city_rolling_v01_314x206.png",
-        "repositoryGitBlob": "f4207860cec8f723c74c63d65e5ff3bb40ef30c6",
-        "nativeSHA256": "c812b4f98fb07833dc93d9d442d9a4bd70e27017384fdc8c33526f0febc07bdb",
-        "preview": "docs/chapter-07/artwork/review/monorail-controls/E06a_city_rolling_v01_4x.png",
-        "previewGitBlob": "b742b3e096c3a6e44d614a790b971817954fef3e",
-        "previewSHA256": "b7ac6ed7ce9e3f35196bc5cba2c8eb1381269c06c3ace9252469444475ba90af",
+        "repositoryPNG": "docs/chapter-07/artwork/review/typography-calibration/e06/E06a_city_rolling_v02_regular_stems_314x206.png",
+        "repositoryGitBlob": "11feb0a964fae02e6a6c36a7a82d476a4f61a025",
+        "nativeSHA256": "4aa7e0b04768556d12bcba0f3429f5edaf5af6bafbb30afa2639183e6c386f1e",
+        "preview": "docs/chapter-07/artwork/review/typography-calibration/e06/E06a_city_rolling_v02_regular_stems_4x.png",
+        "previewGitBlob": "d6fa924d80cbf7232be434dd7866c4dbd6fc714d",
+        "previewSHA256": "e0cf3031cdf996de53e4bd17c6a24fb375c5a6b7f6ca2ff762fd241a4cf95719",
         "displayScale": 4,
-        "scope": "Review-only E06 physical CRT close-up. Screen aperture only changes; no folded-result cue or canonical/runtime binding."
+        "scope": "Review-only E06 physical CRT close-up. Screen aperture only changes; no folded-result cue or canonical/runtime binding.",
+        "previousTypographyRevision": "E06a_city_rolling_v01_314x206",
+        "deltaParent": "docs/chapter-07/artwork/review/monorail-controls/E06a_city_rolling_v01_314x206.png",
+        "deltaMask": "docs/chapter-07/artwork/review/typography-calibration/qa/E06a_city_rolling_v02_regular_stems_delta_mask.png",
+        "deltaPixels": 28,
+        "typographyRule": "Uniform single-pixel I/T stems; all other pixels identical."
       },
       "previewTimingRuling": "Rolling entry, washed and dark revisits only. Four destinations for visible/washed. Dark shared with no destination media. Folded hold pass/fail leaves E06 for hazard; OSD/collapse/disabled close-up are proof-only; no validated result cue or runtime binding."
     },
@@ -5030,7 +5087,7 @@
           "notes": "Anchor candidates, not final selector predicates; validate against full graph, compact results and actual viewer/game support before canonical binding. Same E09 camera. No distinct boathook, escape pass/fail or walkway-known artwork.",
           "proposedCalibrated": {
             "ajar": {
-              "revision": "E09b_door_ajar_v01_314x206",
+              "revision": "E09b_door_ajar_v02_regular_stems_314x206",
               "label": "AJAR",
               "status": "candidate-pending-owner-review",
               "nativeSize": [
@@ -5038,21 +5095,26 @@
                 206
               ],
               "format": "RGB PNG",
-              "repositoryPNG": "docs/chapter-07/artwork/review/monorail-door/E09b_door_ajar_v01_314x206.png",
-              "repositoryGitBlob": "dcd3bce614a18eab96073e76474075fbe6a17af3",
-              "nativeSHA256": "984db549cff8519fcfb2a9a3f9fdab4c808f6d95c426b9a5a32b4ae9a9edb54a",
-              "preview": "docs/chapter-07/artwork/review/monorail-door/E09b_door_ajar_v01_4x.png",
-              "previewGitBlob": "8011bb116a5651f3a0973d444498d855fa3e07de",
-              "previewSHA256": "48bee4013fded25dc389bf215c57d0abe6d7a584802dfe04e32efc96af20530e",
+              "repositoryPNG": "docs/chapter-07/artwork/review/typography-calibration/e09/E09b_door_ajar_v02_regular_stems_314x206.png",
+              "repositoryGitBlob": "1bb41b20d2ffc29fe45ad43fe8ad0c363b203c23",
+              "nativeSHA256": "ddd5db72a140a2b1e002385b49f3ac5f28eeee26bb8849e73fed44f5858aeb40",
+              "preview": "docs/chapter-07/artwork/review/typography-calibration/e09/E09b_door_ajar_v02_regular_stems_4x.png",
+              "previewGitBlob": "dcb85be22ca2d03cbb55724dab6d56b96ee733b5",
+              "previewSHA256": "a4c40960d4f9707d68c950e394f390725413bf6ddcd429ee1bffbf619f22bd6a",
               "displayScale": 4,
-              "scope": "One E09 passenger doorway camera; localized door/release states; no runtime or canonical binding."
+              "scope": "One E09 passenger doorway camera; localized door/release states; no runtime or canonical binding.",
+              "previousTypographyRevision": "E09b_door_ajar_v01_314x206",
+              "deltaParent": "docs/chapter-07/artwork/review/monorail-door/E09b_door_ajar_v01_314x206.png",
+              "deltaMask": "docs/chapter-07/artwork/review/typography-calibration/qa/E09b_door_ajar_v02_regular_stems_delta_mask.png",
+              "deltaPixels": 28,
+              "typographyRule": "Uniform single-pixel I/T stems; all other pixels identical."
             }
           }
         }
       ],
       "selected": null,
       "proposedCalibrated": {
-        "revision": "E09a_door_closed_v01_314x206",
+        "revision": "E09a_door_closed_v02_regular_stems_314x206",
         "label": "CLOSED",
         "status": "candidate-pending-owner-review",
         "nativeSize": [
@@ -5060,14 +5122,19 @@
           206
         ],
         "format": "RGB PNG",
-        "repositoryPNG": "docs/chapter-07/artwork/review/monorail-door/E09a_door_closed_v01_314x206.png",
-        "repositoryGitBlob": "c38276dca67f522b06a889a66ef0c95142eb27d9",
-        "nativeSHA256": "a8e2242604527f3ae55799c1aea0fc2bfa26a70b0bb10fb7565685017c608671",
-        "preview": "docs/chapter-07/artwork/review/monorail-door/E09a_door_closed_v01_4x.png",
-        "previewGitBlob": "fe67b1ba5d8e3f7008a161994d58154ad4883803",
-        "previewSHA256": "d908396672a2ae131c14f94c25ea9564d41b3cd3246a498da7ea41ecf6f011bc",
+        "repositoryPNG": "docs/chapter-07/artwork/review/typography-calibration/e09/E09a_door_closed_v02_regular_stems_314x206.png",
+        "repositoryGitBlob": "6923997fd6951dee077030951816e78cc48092ad",
+        "nativeSHA256": "4e702075915d4dfa1a48f7b3aedfba2c366b3a346ff28cb662a8d143e3c3aff8",
+        "preview": "docs/chapter-07/artwork/review/typography-calibration/e09/E09a_door_closed_v02_regular_stems_4x.png",
+        "previewGitBlob": "d0bbc32bf2f0192114bdaded1815d39306ba9a40",
+        "previewSHA256": "1ef5e30f3e15c760f759e80e02e7235e6e771b6b67f59e6170b4e67fb7709460",
         "displayScale": 4,
-        "scope": "One E09 passenger doorway camera; localized door/release states; no runtime or canonical binding."
+        "scope": "One E09 passenger doorway camera; localized door/release states; no runtime or canonical binding.",
+        "previousTypographyRevision": "E09a_door_closed_v01_314x206",
+        "deltaParent": "docs/chapter-07/artwork/review/monorail-door/E09a_door_closed_v01_314x206.png",
+        "deltaMask": "docs/chapter-07/artwork/review/typography-calibration/qa/E09a_door_closed_v02_regular_stems_delta_mask.png",
+        "deltaPixels": 28,
+        "typographyRule": "Uniform single-pixel I/T stems; all other pixels identical."
       },
       "previewTimingRuling": "Closed/covered at emergency; ajar/released at door node. No extra boathook, escape pass/fail or walkway-known artwork. Return to E05 arrival on close/fail. No CRT reset; no runtime binding."
     },
@@ -5230,7 +5297,7 @@
       "variants": [],
       "selected": null,
       "proposedCalibrated": {
-        "revision": "E12_receiving_v01_314x206",
+        "revision": "E12_receiving_v02_regular_stems_314x206",
         "label": "BAGGAGE RECEIVING",
         "status": "candidate-pending-owner-review",
         "nativeSize": [
@@ -5238,14 +5305,19 @@
           206
         ],
         "format": "RGB PNG",
-        "repositoryPNG": "docs/chapter-07/artwork/review/monorail-receiving/E12_receiving_v01_314x206.png",
-        "repositoryGitBlob": "31ff42685c1415cf43e9ac64046db99f2b5d40d1",
-        "nativeSHA256": "6f976c95a57b26b5917e562788331b72a99c1fdc8b15bee1e3b3d829038e836c",
-        "preview": "docs/chapter-07/artwork/review/monorail-receiving/E12_receiving_v01_4x.png",
-        "previewGitBlob": "aa6364202db1d4485dfe795baa7f6c34812ac5c0",
-        "previewSHA256": "f4c3b22a9571c71a59d2d87d1323927519ea4c2b06e9de4b7740ed8e340fc039",
+        "repositoryPNG": "docs/chapter-07/artwork/review/typography-calibration/e12/E12_receiving_v02_regular_stems_314x206.png",
+        "repositoryGitBlob": "aa7387db3c7a02ecb69461d5866d2a769af11b9b",
+        "nativeSHA256": "5df8f73c850a82c44ceb718c7b701701e3769f8be7c7b2e60eb417fec8115f74",
+        "preview": "docs/chapter-07/artwork/review/typography-calibration/e12/E12_receiving_v02_regular_stems_4x.png",
+        "previewGitBlob": "c5befdacd386a83ec2080d94cc5ac086438c0b20",
+        "previewSHA256": "c49ae6d390e3f6b9c7f537615e422c81a07f8d8c861853b05ba86d7c2c1c7739",
         "displayScale": 4,
-        "scope": "One receiving approach with crate, trolley, pedestrian path and conveyor; no independent inspection or result scene."
+        "scope": "One receiving approach with crate, trolley, pedestrian path and conveyor; no independent inspection or result scene.",
+        "previousTypographyRevision": "E12_receiving_v01_314x206",
+        "deltaParent": "docs/chapter-07/artwork/review/monorail-receiving/E12_receiving_v01_314x206.png",
+        "deltaMask": "docs/chapter-07/artwork/review/typography-calibration/qa/E12_receiving_v02_regular_stems_delta_mask.png",
+        "deltaPixels": 36,
+        "typographyRule": "Uniform single-pixel I/T stems; all other pixels identical."
       },
       "previewTimingRuling": "Same view at ch7_mono_receiving and on return from G04; no separate crate/trolley inspection frame. Future G04 preserves conveyor, yellow pedestrian line and industrial room materials."
     },
