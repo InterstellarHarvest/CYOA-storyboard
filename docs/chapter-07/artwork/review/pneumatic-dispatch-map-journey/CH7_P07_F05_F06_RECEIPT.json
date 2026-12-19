@@ -1,0 +1,694 @@
+{
+  "schema": "ch7-p07-f05-f06-review-v1",
+  "sourceCommit": "4616cbf16557b7c5726ece2b172bf004bee19447",
+  "status": "candidates-pending-owner-review",
+  "notForGameplay": true,
+  "portrait": {
+    "background": {
+      "native": {
+        "path": "P07a_dispatch_attendant_bg_v01_564x278.png",
+        "bytes": 153214,
+        "sha256": "a98b478e8de0d96d12658ce2d7e9a5441874a216db617059bd2633b0c89a164b",
+        "gitBlob": "f8d022ee7be55c418d842877a984d5e68185926e"
+      },
+      "nativeDimensions": [
+        564,
+        278
+      ],
+      "format": "RGB",
+      "preview2x": {
+        "path": "P07a_dispatch_attendant_bg_v01_2x.png",
+        "bytes": 186712,
+        "sha256": "bcdf09c23733b2221e694d6e4a60a27d43c86115f9a06994b5537a8d4568c423",
+        "gitBlob": "c4e7d836086f6b888298f2d2e34b885cfcbbd4d8"
+      },
+      "preview4x": {
+        "path": "P07a_dispatch_attendant_bg_v01_4x.png",
+        "bytes": 231651,
+        "sha256": "e9c06f3a6d84e435dc20aa8b47494ea011b5cf89e695986af24953d9bf39f1f7",
+        "gitBlob": "fb84e581507f3784a68cad2f20d00ea050141e3a"
+      },
+      "exactNearest": true,
+      "colors": 114
+    },
+    "foreground": {
+      "native": {
+        "path": "P07b_dispatch_attendant_fg_v01_564x278.png",
+        "bytes": 36362,
+        "sha256": "3bc012fd594bfb249b0d3f09db60d40fd3f1d3720bc5a645601287ae7336763d",
+        "gitBlob": "7c666506865ab6db5aa40a8aa0d153697b1c6d81"
+      },
+      "nativeDimensions": [
+        564,
+        278
+      ],
+      "format": "RGBA",
+      "preview2x": {
+        "path": "P07b_dispatch_attendant_fg_v01_2x.png",
+        "bytes": 47905,
+        "sha256": "c2e2ba08fa160603cf097d419934c286f8a2b0c92afb0ab4aad3df2b6408ddd0",
+        "gitBlob": "85c8df9e7b79ce95899a9da7d2a568140e24ffc3"
+      },
+      "preview4x": {
+        "path": "P07b_dispatch_attendant_fg_v01_4x.png",
+        "bytes": 64271,
+        "sha256": "ce86e1431db45739d7991207263607336c7a8a1854863e3199a337fe471c680d",
+        "gitBlob": "19480d7298ac60ff244f42b76951fc6696133748"
+      },
+      "exactNearest": true,
+      "colors": 77
+    },
+    "composite": {
+      "native": {
+        "path": "P07_dispatch_attendant_composite_v01_564x278.png",
+        "bytes": 168615,
+        "sha256": "b90bf8bdb7000c2b96790e32d02c98edc3ad2b7860f11a4197f4372fd84b03cb",
+        "gitBlob": "8effcb9d5dc1f9cbf6fe13b451ec1612acbe9ad4"
+      },
+      "nativeDimensions": [
+        564,
+        278
+      ],
+      "format": "RGB",
+      "preview2x": {
+        "path": "P07_dispatch_attendant_composite_v01_2x.png",
+        "bytes": 206502,
+        "sha256": "6195b169102a79e278f7a9db889521345eff949bb36d800056b84781518a3d00",
+        "gitBlob": "6362f4445b24ff72e8d452aa8060e35b49375b9c"
+      },
+      "preview4x": {
+        "path": "P07_dispatch_attendant_composite_v01_4x.png",
+        "bytes": 253727,
+        "sha256": "9054fdd86af80d6731065105b1f7fcb0e2c599831927823ac7455275f551e89d",
+        "gitBlob": "ad50c33b388d027674e5e1dc7a6a96100dfc237a"
+      },
+      "exactNearest": true,
+      "colors": 190
+    },
+    "sourceAlphaBounds": [
+      179,
+      89,
+      1075,
+      1144
+    ],
+    "foregroundOffset": [
+      145,
+      15
+    ],
+    "foregroundDimensions": [
+      176,
+      207
+    ],
+    "alphaValues": [
+      0,
+      255
+    ],
+    "hiddenRGBZero": true,
+    "exactComposite": true,
+    "letteringProof": {
+      "deltaPixels": 446,
+      "allowedMask": {
+        "path": "qa/P07_bg_lettering_allowed_mask.png",
+        "bytes": 342,
+        "sha256": "fdf6b3374d13d6d37310bb85e63e2bc0dccd903c7de337e8f26fc76d2d0d6ced",
+        "gitBlob": "880bd67fb658b735584422b2f884ddb7d8081bad"
+      },
+      "deltaMask": {
+        "path": "qa/P07_bg_lettering_delta_mask.png",
+        "bytes": 540,
+        "sha256": "db383c2ec8dadcb83ead4d004abc0c0b3376addac514eddf0b36c83b82c55655",
+        "gitBlob": "8e46179611751e4bf8a59233fff001b1fe483aa2"
+      },
+      "exactOutsideMask": true
+    },
+    "sameLayers": {
+      "ch7_pneumatic_dispatch": {
+        "background": "a98b478e8de0d96d12658ce2d7e9a5441874a216db617059bd2633b0c89a164b",
+        "foreground": "3bc012fd594bfb249b0d3f09db60d40fd3f1d3720bc5a645601287ae7336763d"
+      },
+      "ch7_pneumatic_weigh": {
+        "background": "a98b478e8de0d96d12658ce2d7e9a5441874a216db617059bd2633b0c89a164b",
+        "foreground": "3bc012fd594bfb249b0d3f09db60d40fd3f1d3720bc5a645601287ae7336763d"
+      },
+      "ch7_pneumatic_handling": {
+        "background": "a98b478e8de0d96d12658ce2d7e9a5441874a216db617059bd2633b0c89a164b",
+        "foreground": "3bc012fd594bfb249b0d3f09db60d40fd3f1d3720bc5a645601287ae7336763d"
+      }
+    }
+  },
+  "map": {
+    "states": {
+      "base": {
+        "native": {
+          "path": "F05a_pneumatic_map_v01_314x206.png",
+          "bytes": 44136,
+          "sha256": "c7ee49e8f90905a3807d52a1e69b082ed934f77c838971ab5ad4f97f520a8691",
+          "gitBlob": "35a34ac42e33e81278451b456b851241fbf1f37b"
+        },
+        "nativeDimensions": [
+          314,
+          206
+        ],
+        "format": "RGB",
+        "preview4x": {
+          "path": "F05a_pneumatic_map_v01_4x.png",
+          "bytes": 67205,
+          "sha256": "715f53e2471aa27fa87fbb424a963dca1e4edf6d0cbe9592e20ca6e0c641e2cb",
+          "gitBlob": "0b443d02e3ce1eff09d22f1105ce7de6f0657213"
+        },
+        "exactNearest": true,
+        "colors": 117
+      },
+      "residential": {
+        "native": {
+          "path": "F05b_residential_highlight_v01_314x206.png",
+          "bytes": 44181,
+          "sha256": "6307de9482a0919898015f61a3c1fc59e0f0a780bd9226c6c58b0baa59226c25",
+          "gitBlob": "3f313331dc8d9928a67ca12e503b9b0fb85ec310"
+        },
+        "nativeDimensions": [
+          314,
+          206
+        ],
+        "format": "RGB",
+        "preview4x": {
+          "path": "F05b_residential_highlight_v01_4x.png",
+          "bytes": 67242,
+          "sha256": "afe2c7a15d3ae6cb614ab19910a2bbbc8929b3caa549f5d0fa1a42599f756989",
+          "gitBlob": "b394fa33a1a5679dc08c28554448366634f9f878"
+        },
+        "exactNearest": true,
+        "colors": 123,
+        "deltaPixels": 2407,
+        "allowedMask": {
+          "path": "qa/F05b_residential_highlight_v01_allowed_mask.png",
+          "bytes": 267,
+          "sha256": "f5bbf7e94118be1ec65a4f28765e561ec6eb5a0c16477eb91b58b320027d5c9b",
+          "gitBlob": "173f856a47591bb81dd5997284c3d6a7a27129ca"
+        },
+        "deltaMask": {
+          "path": "qa/F05b_residential_highlight_v01_delta_mask.png",
+          "bytes": 463,
+          "sha256": "4c0f40d7a417afd4e687cd2b1b63c1a203ad620326b69970e580c74a8be5e9f3",
+          "gitBlob": "cf0a9fba15a8a4556664fbf65cc5650da6841c2d"
+        },
+        "exactOutsideMask": true
+      },
+      "exchange": {
+        "native": {
+          "path": "F05c_exchange_highlight_v01_314x206.png",
+          "bytes": 44238,
+          "sha256": "40262cf2c27bd566bb930f971605dac52fa398dfb4bfa18af5b49450dbf18217",
+          "gitBlob": "b115b4c9cf8ab7be5a7097bbc7f900f01bf00c92"
+        },
+        "nativeDimensions": [
+          314,
+          206
+        ],
+        "format": "RGB",
+        "preview4x": {
+          "path": "F05c_exchange_highlight_v01_4x.png",
+          "bytes": 67231,
+          "sha256": "97e8e8447604bde240523b18e4c21dd465614cdd7d2cb74162fc045a96f99d74",
+          "gitBlob": "67ec413da605ea85513023bead1d6a8c466de9fd"
+        },
+        "exactNearest": true,
+        "colors": 123,
+        "deltaPixels": 2376,
+        "allowedMask": {
+          "path": "qa/F05c_exchange_highlight_v01_allowed_mask.png",
+          "bytes": 216,
+          "sha256": "172707c9f5e2e3b6359b78b53addc805683364fa1e3a142d6d9df1ee718b05e9",
+          "gitBlob": "477d9116c5578726f53757a10c5a016f73c0f465"
+        },
+        "deltaMask": {
+          "path": "qa/F05c_exchange_highlight_v01_delta_mask.png",
+          "bytes": 481,
+          "sha256": "3f9563df4048968ec1af24c527492e1f79f7ab4fcb5ba053161ee65511d37ee5",
+          "gitBlob": "91167466495ec18e9ef1de41c9f7cf65da5043f6"
+        },
+        "exactOutsideMask": true
+      }
+    },
+    "topology": {
+      "origin": "exhibition",
+      "junction": "municipal_distribution",
+      "selectable": [
+        "residential",
+        "exchange"
+      ],
+      "centralParcelOffice": "depicted only, not authorized for living contents",
+      "routes": [
+        {
+          "id": "residential",
+          "y": 82,
+          "box": [
+            163,
+            70,
+            270,
+            94
+          ],
+          "line": [
+            [
+              145,
+              101
+            ],
+            [
+              151,
+              101
+            ],
+            [
+              151,
+              82
+            ],
+            [
+              163,
+              82
+            ]
+          ],
+          "dark": [
+            115,
+            91,
+            38
+          ],
+          "color": [
+            198,
+            149,
+            42
+          ],
+          "light": [
+            250,
+            218,
+            110
+          ],
+          "labels": [
+            "RESIDENTIAL",
+            "COLLECTION POINT"
+          ]
+        },
+        {
+          "id": "exchange",
+          "y": 108,
+          "box": [
+            163,
+            96,
+            270,
+            120
+          ],
+          "line": [
+            [
+              145,
+              107
+            ],
+            [
+              163,
+              107
+            ]
+          ],
+          "dark": [
+            28,
+            89,
+            116
+          ],
+          "color": [
+            47,
+            138,
+            181
+          ],
+          "light": [
+            120,
+            208,
+            232
+          ],
+          "labels": [
+            "MUNICIPAL",
+            "TRANSPORTATION",
+            "EXCHANGE"
+          ]
+        },
+        {
+          "id": "central",
+          "y": 134,
+          "box": [
+            163,
+            122,
+            270,
+            146
+          ],
+          "line": [
+            [
+              145,
+              113
+            ],
+            [
+              151,
+              113
+            ],
+            [
+              151,
+              134
+            ],
+            [
+              163,
+              134
+            ]
+          ],
+          "dark": [
+            101,
+            105,
+            97
+          ],
+          "color": [
+            157,
+            151,
+            132
+          ],
+          "light": [
+            179,
+            170,
+            143
+          ],
+          "labels": [
+            "CENTRAL PARCEL",
+            "OFFICE",
+            "PARCELS ONLY"
+          ]
+        }
+      ]
+    },
+    "exactStateReuse": true
+  },
+  "capsule": {
+    "states": {
+      "awaitAmber": {
+        "native": {
+          "path": "F06a_capsule_await_amber_v01_314x206.png",
+          "bytes": 47512,
+          "sha256": "842835f406b06c89331cb0c27b2133fc72a785d2024a90705ae983b429a8d4fc",
+          "gitBlob": "11ec17799c49db928b2ca43fec3b86517d76aa6d"
+        },
+        "nativeDimensions": [
+          314,
+          206
+        ],
+        "format": "RGB",
+        "preview4x": {
+          "path": "F06a_capsule_await_amber_v01_4x.png",
+          "bytes": 72960,
+          "sha256": "cf7dc3140b107fdc64c681d1bd03a4f2c00b7d983ce2f09737fcadb95945b2d3",
+          "gitBlob": "61c007d023e3fcd840840123297fb27efa26e92f"
+        },
+        "exactNearest": true,
+        "colors": 103
+      },
+      "travelGreen": {
+        "native": {
+          "path": "F06b_capsule_travelling_green_v01_314x206.png",
+          "bytes": 47603,
+          "sha256": "41c45d18da740797bfe89bdf3f0ac8cfc22a7d142f628007c3258b9a2b6dc19e",
+          "gitBlob": "cbabeeac54cd663bdef87c91c82ea1137c898eaa"
+        },
+        "nativeDimensions": [
+          314,
+          206
+        ],
+        "format": "RGB",
+        "preview4x": {
+          "path": "F06b_capsule_travelling_green_v01_4x.png",
+          "bytes": 73007,
+          "sha256": "69d77033f51d2495070add05395aa61f7bb56373c534d58a783592b5cf72bd64",
+          "gitBlob": "582c28f155a2831ab4e38d835bc9e520c8890b6a"
+        },
+        "exactNearest": true,
+        "colors": 115,
+        "deltaPixels": 3527,
+        "allowedMask": {
+          "path": "qa/F06b_capsule_travelling_green_v01_allowed_mask.png",
+          "bytes": 805,
+          "sha256": "c311d9a4144ffcd7351b6a9824f9d7dc719d8edf9d74779ec95b1238ad23847c",
+          "gitBlob": "bc083aa020e511750a86926b2ebf632ec9611d50"
+        },
+        "deltaMask": {
+          "path": "qa/F06b_capsule_travelling_green_v01_delta_mask.png",
+          "bytes": 805,
+          "sha256": "c311d9a4144ffcd7351b6a9824f9d7dc719d8edf9d74779ec95b1238ad23847c",
+          "gitBlob": "bc083aa020e511750a86926b2ebf632ec9611d50"
+        },
+        "exactOutsideMask": true
+      },
+      "ventObstructionAmber": {
+        "native": {
+          "path": "F06c_vent_obstruction_v01_314x206.png",
+          "bytes": 47757,
+          "sha256": "c5264a9eb609d91c43d5851910b65073e7fe566df9bc8abf12b279af2e7da4b6",
+          "gitBlob": "2748f551305cb7e7db1c3c8fcf24433226dfd07b"
+        },
+        "nativeDimensions": [
+          314,
+          206
+        ],
+        "format": "RGB",
+        "preview4x": {
+          "path": "F06c_vent_obstruction_v01_4x.png",
+          "bytes": 73414,
+          "sha256": "11ca2daef788b122c35467c66e51d25c2acb94fd50e00b989e13b252075483ec",
+          "gitBlob": "ab20245fff51096124311dcc217128c4d6a8a183"
+        },
+        "exactNearest": true,
+        "colors": 103,
+        "deltaPixels": 2844,
+        "allowedMask": {
+          "path": "qa/F06c_vent_obstruction_allowed_mask.png",
+          "bytes": 353,
+          "sha256": "f12a3e52b5720409778f74e61b45305acf7be8fc3e07073e79b78782729b58d3",
+          "gitBlob": "7d31ce5b7ecf378c9589b4f705002f147e822e38"
+        },
+        "deltaMask": {
+          "path": "qa/F06c_vent_obstruction_delta_mask.png",
+          "bytes": 579,
+          "sha256": "7a1b35dc5655a8861ae0e47a0717e9004c3c70d9200ee3a892d096c60bbb21a1",
+          "gitBlob": "a4a9e93aaaa712767110cf3179fa6e6d3398a09a"
+        },
+        "exactOutsideMask": true
+      },
+      "invertedArrivalAmber": {
+        "native": {
+          "path": "F06d_capsule_inverted_arrival_amber_v01_314x206.png",
+          "bytes": 57679,
+          "sha256": "1f0f182e2b2a0122eb47ee472f2fd4bd48ce5c5b1a59fff751af59a3bbe39079",
+          "gitBlob": "5465327ed5eb1609c2bc44a88e5f5130f2a39bf0"
+        },
+        "nativeDimensions": [
+          314,
+          206
+        ],
+        "format": "RGB",
+        "preview4x": {
+          "path": "F06d_capsule_inverted_arrival_amber_v01_4x.png",
+          "bytes": 87950,
+          "sha256": "4fdfa671ecf77e76211e99685ff30bc056c30dbd71869c63b839a7da55b46c04",
+          "gitBlob": "638552df5637865b4f0c8bf94ce99d1aa6dc52ed"
+        },
+        "exactNearest": true,
+        "colors": 105
+      },
+      "invertedTravelGreen": {
+        "native": {
+          "path": "F06e_capsule_inverted_travel_green_v01_314x206.png",
+          "bytes": 57848,
+          "sha256": "f87712616833696e811721edec83d1a7a5be6bd345151550daecb7c03977a73d",
+          "gitBlob": "1f87a50838140b82759f055b109a9c99d9db1f2b"
+        },
+        "nativeDimensions": [
+          314,
+          206
+        ],
+        "format": "RGB",
+        "preview4x": {
+          "path": "F06e_capsule_inverted_travel_green_v01_4x.png",
+          "bytes": 88141,
+          "sha256": "53d1af415e52d8836dcc6dfb2bdb6f1fcf64db0706349c99334d7f7f84c13b7b",
+          "gitBlob": "119291b29da3fa932f28ec34642b0f7e7d023ecf"
+        },
+        "exactNearest": true,
+        "colors": 118,
+        "deltaPixels": 4044,
+        "allowedMask": {
+          "path": "qa/F06e_capsule_inverted_travel_green_v01_allowed_mask.png",
+          "bytes": 930,
+          "sha256": "0deac4d1e4d73c08d62ac1ca06869768df3c2bf441c75faf34a1dc408663bede",
+          "gitBlob": "be2ecdbf76e2e29dcc6c2574b99ce2b065c5c559"
+        },
+        "deltaMask": {
+          "path": "qa/F06e_capsule_inverted_travel_green_v01_delta_mask.png",
+          "bytes": 930,
+          "sha256": "0deac4d1e4d73c08d62ac1ca06869768df3c2bf441c75faf34a1dc408663bede",
+          "gitBlob": "be2ecdbf76e2e29dcc6c2574b99ce2b065c5c559"
+        },
+        "exactOutsideMask": true
+      },
+      "acknowledgedOpen": {
+        "native": {
+          "path": "F06f_capsule_acknowledged_open_v01_314x206.png",
+          "bytes": 44720,
+          "sha256": "da27365eef6df4942b03202f66bfd8ab5fa9b57ab7e990734641b8bc90d51d1b",
+          "gitBlob": "146de8861d678ec1c8e58dbc78e627e88e3aff29"
+        },
+        "nativeDimensions": [
+          314,
+          206
+        ],
+        "format": "RGB",
+        "preview4x": {
+          "path": "F06f_capsule_acknowledged_open_v01_4x.png",
+          "bytes": 68335,
+          "sha256": "4cd81b27e8abebfbb191a37a4eccf7bd8fd340b4391237edcca059f5a17da707",
+          "gitBlob": "42e96ead819a18473a72f0b0a9ea267e683999a6"
+        },
+        "exactNearest": true,
+        "colors": 104,
+        "deltaPixels": 28419,
+        "allowedMask": {
+          "path": "qa/F06f_capsule_acknowledged_open_allowed_mask.png",
+          "bytes": 502,
+          "sha256": "634a47c1d86389f3a0752069bc34096d59155c6194fc1764424e4203600484b1",
+          "gitBlob": "7069c5cb136592301e86bc00a4dc8a0c21677d07"
+        },
+        "deltaMask": {
+          "path": "qa/F06f_capsule_acknowledged_open_delta_mask.png",
+          "bytes": 918,
+          "sha256": "a9bbfb2da20f54d5158ae84b6e7ac42d6a757a2325bacdc015154ecae317d88f",
+          "gitBlob": "5e353fe97f11d055834432eece87214d482302ec"
+        },
+        "exactOutsideMask": true
+      },
+      "invertedAcknowledgedOpen": {
+        "native": {
+          "path": "F06g_capsule_inverted_acknowledged_open_v01_314x206.png",
+          "bytes": 58878,
+          "sha256": "8bcb34d425e28715473e379d991ce5b66757b2c96cac6fd47d79e75e13ea0fb3",
+          "gitBlob": "c32fcf08b70ab91338ba8e05866fbad28f8b212b"
+        },
+        "nativeDimensions": [
+          314,
+          206
+        ],
+        "format": "RGB",
+        "preview4x": {
+          "path": "F06g_capsule_inverted_acknowledged_open_v01_4x.png",
+          "bytes": 88764,
+          "sha256": "6e2121858d08f9184891097a1ff6a839bb4a116e5b0b3a7690131642ed434b0d",
+          "gitBlob": "f0141d8ccb3aefa3d2eeb46bbe6b5ac88e4d2d15"
+        },
+        "exactNearest": true,
+        "colors": 105,
+        "deltaPixels": 22635,
+        "allowedMask": {
+          "path": "qa/F06g_capsule_inverted_acknowledged_open_allowed_mask.png",
+          "bytes": 490,
+          "sha256": "31263d1d964eccee2678fb06b2780461ff7ca338edcceab4c612e711714ae3e7",
+          "gitBlob": "010b74b64348cfbc654990553ea99fbfea8a6ca6"
+        },
+        "deltaMask": {
+          "path": "qa/F06g_capsule_inverted_acknowledged_open_delta_mask.png",
+          "bytes": 1363,
+          "sha256": "5ad02a3fe8609c1c3406cdd18daea6e2f1e3650500ea49e85a14c262bce053f3",
+          "gitBlob": "29f12efdd1e1ff2127ceb3cd0eed353fe8f27457"
+        },
+        "exactOutsideMask": true
+      }
+    },
+    "stateNotes": [
+      "Amber await; same lamp turns green during departure. Upright arrival reuses exact amber master.",
+      "Obstruction only when loose belongings flag is true; generic folded cloth art covers six vents, no inventory identity. Clear uses green travel frame again.",
+      "Inverted camera physically altered: suspended legs and shifted restraint/seat relationship. Not a rotated text/UI layer. Green traveling and amber arrival versions share identical geometry.",
+      "Separate destination-neutral release views preserve both upright and suspended camera geometry; no speculative destination shown.",
+      "No new images for brace/grip/relax or recognition dialogue. The departure/arrival states and orientation reuse frame families."
+    ]
+  },
+  "sources": [
+    {
+      "path": "sources/F05_board_imagegen.png",
+      "bytes": 1645681,
+      "sha256": "fc18bfe65e3bbfa11f6ab1c6f5264d8db2c67dc37d6a746a172b703907855651",
+      "gitBlob": "8d519a4adaef13c73d1a75f314b5e7a9fcc2473e"
+    },
+    {
+      "path": "sources/F06_closed_imagegen.png",
+      "bytes": 1608486,
+      "sha256": "19c0ba7347a5c9fb7a43adb8f68325dca1c4ce85b1c9cb30d27591b44d97c1b8",
+      "gitBlob": "355b8aed648914f7e7d4093658c99f736f5f16e7"
+    },
+    {
+      "path": "sources/F06_inverted_imagegen.png",
+      "bytes": 1708153,
+      "sha256": "758076544cd8bb071aa8fa527cdba2a1e8f003c3f16cccddf4fbed9f692b9999",
+      "gitBlob": "ac8400c8e9f32c1359c1b562669d0e408cd650be"
+    },
+    {
+      "path": "sources/F06_inverted_open_imagegen.png",
+      "bytes": 1797817,
+      "sha256": "0a4a1c3654ad78146708bc1de438e651fedcca2896d5ec5b1c425de1596fe5d6",
+      "gitBlob": "bbfb25d8a865e162ad8dd39eda4e18e86dd3bf6e"
+    },
+    {
+      "path": "sources/F06_obstruction_imagegen.png",
+      "bytes": 1639961,
+      "sha256": "10dabf41c77eaada049f3963018ab95d8e98a25cc10931bf5fec06092de41f38",
+      "gitBlob": "41fd075740bc87c909dd7819158b69e9106f2607"
+    },
+    {
+      "path": "sources/F06_open_imagegen.png",
+      "bytes": 1529437,
+      "sha256": "f3c22f95f987cf4916e69e4106341d3ca443c485ce0ce6abf6832515c4022731",
+      "gitBlob": "7e0a4dc1b5d06d0a67c75aaafc216a80394cffe2"
+    },
+    {
+      "path": "sources/P07_background_imagegen.png",
+      "bytes": 1805982,
+      "sha256": "c881abfe050646d740fa097dd1c74f2f85c3237679675030eb243da12f0522cf",
+      "gitBlob": "8192acde95db508c1eeac4fe05738671a1c25de9"
+    },
+    {
+      "path": "sources/P07_foreground_imagegen.png",
+      "bytes": 819633,
+      "sha256": "f98a18a446774c12511a55d3106a88a1f1ab634d01ae6401f357c4eef57365ea",
+      "gitBlob": "ef692a5ef9e201447e9a15a11b5fcdd00209947e"
+    }
+  ],
+  "reviewSheets": {
+    "map": {
+      "path": "CH7_F05_MAP_REVIEW_2x.png",
+      "bytes": 127888,
+      "sha256": "ea6da1d67efcb49a88811f2e4facfb127ea15144af244b82e559567256efaac8",
+      "gitBlob": "907718861244b4a4e7c5ac1bf951171f1e67123c"
+    },
+    "journey": {
+      "path": "CH7_F06_JOURNEY_REVIEW_2x.png",
+      "bytes": 424639,
+      "sha256": "409576fae154cc4b43c088f09c9f7fd61838fc72a29a3b976408e5b347077627",
+      "gitBlob": "587e0407bb0515cdc089d57f1b2868422f7baa47"
+    }
+  },
+  "checks": {
+    "portraitLayersExact": true,
+    "binaryAlpha": true,
+    "nearestPreviews": true,
+    "noPlayerFace": true,
+    "twoSelectableInitialDestinations": true,
+    "centralInspectionOnly": true,
+    "disjointMapHighlights": true,
+    "localVentAndLampVariants": true,
+    "separateOrientationCameras": true,
+    "destinationNeutralOpenings": true,
+    "physicalSignPlaneLettering": true,
+    "narrativeUnmodified": true
+  },
+  "productionNotes": [
+    "ImageGen authored independent portrait layers, physical network cabinet and capsule journey sources. Established native pixel sampling, bitmap signage, no interpolation, bounded state composition and palette control.",
+    "Central depicted as parcels only; not a third initial route selection. Compacted central inspection is a folded result returning to F05a; no extra scene. The shared sorting junction follows actual dispatch narrative.",
+    "Native small lettering uses regular I/T stems and stepped tilted plaques. No dates, no added collectible identities.",
+    "Closed capsule near-dark artwork preserves F03b visual equipment and framing but is independently re-lit. Approved historical work and pending F01\u2013F04 are unmodified.",
+    "All new bindings are review proposals only. Orientation is folded into obstruction choice results leading to sort; state selection must honor precise result-line timing and actual runtime support before integration. No approval inferred."
+  ]
+}
