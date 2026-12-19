@@ -1,0 +1,77 @@
+{
+  "productionId": "E08",
+  "status": "candidate-pending-owner-review",
+  "nativeSize": [
+    314,
+    206
+  ],
+  "exact4x": true,
+  "source": {
+    "path": "monorail-motion/sources/E08_assembly_imagegen.png",
+    "bytes": 1827661,
+    "sha256": "2f54cc0da222d1f51295cecfe12fa11e7a2ba289d432927f4e09d10ea80838bf",
+    "gitBlob": "1643c1a5ced0a759452102651ec838430a36e7b6"
+  },
+  "frames": [
+    {
+      "state": "run",
+      "native": {
+        "path": "monorail-motion/E08a_motion_run_v01_314x206.png",
+        "bytes": 58821,
+        "sha256": "c5e3642454c5b4bd19ec763c9b295b6fc7328368acad9721dd5f3be42a7265d4",
+        "gitBlob": "9ec7f6ca6231895c0de0f1de64ab8608f3d66fa0"
+      },
+      "preview": {
+        "path": "monorail-motion/E08a_motion_run_v01_4x.png",
+        "bytes": 87732,
+        "sha256": "ac7c2036443c448ff6d7a8950215392da6a2d5bd36c08aa5f54c9d48433f4226",
+        "gitBlob": "e1236679221d055023751cc7fe1f628add6b4ba3"
+      },
+      "colors": 65
+    },
+    {
+      "state": "stop",
+      "native": {
+        "path": "monorail-motion/E08b_motion_stop_v01_314x206.png",
+        "bytes": 58777,
+        "sha256": "1b6cc689887078cfd403b5ba0c7e8c015d3e1fcd8328031d238a01261b5c21bf",
+        "gitBlob": "2cb7546fbdd4c650446988f5106406d3e6b65161"
+      },
+      "preview": {
+        "path": "monorail-motion/E08b_motion_stop_v01_4x.png",
+        "bytes": 87730,
+        "sha256": "1cc67711a8e75c8ba820f568239234ed360a1782ff95971243f3223325d82dae",
+        "gitBlob": "5a70c72ffb5325626d17b45495cf9aa93a554a3d"
+      },
+      "colors": 65
+    }
+  ],
+  "switchAllowedMask": {
+    "path": "monorail-motion/qa/E08_switch_allowed_mask_314x206.png",
+    "bytes": 214,
+    "sha256": "5af5b03907b93e54e346f0a0ec9eb9628367400b35df5fc720918bcca21ab8cf",
+    "gitBlob": "d38814fbbab8edde4fe8ed830d141ca89c5e1bb4"
+  },
+  "switchDeltaMask": {
+    "path": "monorail-motion/qa/E08_switch_delta_mask_314x206.png",
+    "bytes": 246,
+    "sha256": "6cfb488fd0f03c1fe1a732ab55ce70451d362e1e61261d221e7da9654cb63ad3",
+    "gitBlob": "0da1e724b9672c545d1d61fa13a712ec97c18a3c"
+  },
+  "deltaPixels": 88,
+  "allowedPixels": 137,
+  "untouchedOutsideSwitch": 64547,
+  "stopOverlay": {
+    "path": "monorail-motion/E08_stop_switch_overlay_314x206.png",
+    "bytes": 696,
+    "sha256": "880f27cf934aeee97ae6782d931fb931960fed207771ee919b59be54a6b2b12b",
+    "gitBlob": "621e25eb9fb9b9bf8f65b22603a3bdc78575d78c"
+  },
+  "sheet": {
+    "path": "monorail-motion/E08_switch_review_1x.png",
+    "bytes": 65757,
+    "sha256": "dd34103b323650a49d0d83c736e59618c04a9dca1983ffd8ecbd8138f2524e5b",
+    "gitBlob": "93d5e842e8e7d25eb348985cf3847fc891d565f8"
+  },
+  "timing": "One E08 view for assembly and connections. Explicit stopped flag only switches RUN to STOP. Degraded pressure survival not stopped. No CRT reset, no expanded periscope view, no cue binding or runtime change."
+}

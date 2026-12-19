@@ -4912,7 +4912,7 @@
       "format": "opaque PNG",
       "brief": "Under detached floor panel, cables/rubber hoses/linkage; fixed concrete floor and distinct motion supply vs television. RUN/STOP position variants.",
       "storyboardStatus": "not-started",
-      "status": "planned-unstarted",
+      "status": "one-assembly-camera-two-switch-states-pending-owner-review",
       "nodes": [
         "ch7_mono_assembly",
         "ch7_mono_connections"
@@ -4932,12 +4932,51 @@
           "trigger": "ch7_mono_motion_stopped; RUN/STOP switch, separate TV supply",
           "brief": "Machine still; do not blank windows solely because motion system off.",
           "priority": "required",
-          "status": "planned-unstarted",
+          "status": "local-switch-state-candidate-pending-owner-review",
           "selected": null,
-          "notes": "Anchor candidates, not final selector predicates; validate against full graph, compact results and actual viewer/game support before canonical binding."
+          "notes": "Anchor candidates, not final selector predicates; validate against full graph, compact results and actual viewer/game support before canonical binding. Same scene for assembly/connections; degraded alone is not stopped. No other scene for periscope or folded results.",
+          "proposedCalibrated": {
+            "stop": {
+              "revision": "E08b_motion_stop_v01_314x206",
+              "label": "STOP",
+              "status": "candidate-pending-owner-review",
+              "nativeSize": [
+                314,
+                206
+              ],
+              "format": "RGB PNG",
+              "repositoryPNG": "docs/chapter-07/artwork/review/monorail-motion/E08b_motion_stop_v01_314x206.png",
+              "repositoryGitBlob": "2cb7546fbdd4c650446988f5106406d3e6b65161",
+              "nativeSHA256": "1b6cc689887078cfd403b5ba0c7e8c015d3e1fcd8328031d238a01261b5c21bf",
+              "preview": "docs/chapter-07/artwork/review/monorail-motion/E08b_motion_stop_v01_4x.png",
+              "previewGitBlob": "5a70c72ffb5325626d17b45495cf9aa93a554a3d",
+              "previewSHA256": "1cc67711a8e75c8ba820f568239234ed360a1782ff95971243f3223325d82dae",
+              "displayScale": 4,
+              "scope": "Same E08 close-up for assembly and electrical connections. Exact local RUN/STOP switch difference, review-only; no canonical/runtime binding."
+            }
+          }
         }
       ],
-      "selected": null
+      "selected": null,
+      "proposedCalibrated": {
+        "revision": "E08a_motion_run_v01_314x206",
+        "label": "RUN",
+        "status": "candidate-pending-owner-review",
+        "nativeSize": [
+          314,
+          206
+        ],
+        "format": "RGB PNG",
+        "repositoryPNG": "docs/chapter-07/artwork/review/monorail-motion/E08a_motion_run_v01_314x206.png",
+        "repositoryGitBlob": "9ec7f6ca6231895c0de0f1de64ab8608f3d66fa0",
+        "nativeSHA256": "c5e3642454c5b4bd19ec763c9b295b6fc7328368acad9721dd5f3be42a7265d4",
+        "preview": "docs/chapter-07/artwork/review/monorail-motion/E08a_motion_run_v01_4x.png",
+        "previewGitBlob": "e1236679221d055023751cc7fe1f628add6b4ba3",
+        "previewSHA256": "ac7c2036443c448ff6d7a8950215392da6a2d5bd36c08aa5f54c9d48433f4226",
+        "displayScale": 4,
+        "scope": "Same E08 close-up for assembly and electrical connections. Exact local RUN/STOP switch difference, review-only; no canonical/runtime binding."
+      },
+      "previewTimingRuling": "One E08 view for assembly and connections. Explicit stopped flag only switches RUN to STOP. Degraded pressure survival not stopped. No CRT reset, no expanded periscope view, no cue binding or runtime change."
     },
     {
       "id": "transportation/monorail_door",

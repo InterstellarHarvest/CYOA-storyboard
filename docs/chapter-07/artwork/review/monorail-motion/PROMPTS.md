@@ -1,0 +1,3 @@
+# E08 source direction
+
+Reference: E05 detached plate at left bench base. First source exploration (not delivered) was too frontal and routed the two electrical cables into a single enclosure. The revised ImageGen source preserves the cylinder and linkage, tilts the chrome/cream opening slightly in perspective, widens the switch panel, provides an independent television connector, and leaves a clear patch of stationary concrete behind the assembly. Match teal seat edge, warm foreground floor and chrome base, no broader room or maintenance walkway. Blank plaques for native lettering, no generated text, hands, faces, wheels or tracks. No additional camera for inspecting connections. Exact final RUN/STOP states are native localized switch rotations on one source.
