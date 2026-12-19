@@ -165,10 +165,10 @@
     {
       "batch": "E",
       "title": "Monorail of Tomorrow",
-      "status": "E04-approved-E01-E03-P06-E05a-d-pending-review-rest-planned",
+      "status": "source-coverage-audited-pending-visual-approval-and-binding",
       "stationPilotReceipt": "docs/chapter-07/artwork/review/monorail-station-pilot/CH7_MONORAIL_STATION_RECEIPT.json",
       "stationPilotReviewIndex": "docs/chapter-07/artwork/review/monorail-station-pilot/README.md",
-      "latestCheckpoint": "docs/chapter-07/artwork/review/monorail-arrival/CONTINUATION_CHECKPOINT.md",
+      "latestCheckpoint": "docs/chapter-07/artwork/review/e-reconciliation/CONTINUATION_CHECKPOINT.md",
       "stationTitleRevisionReceipt": "docs/chapter-07/artwork/review/monorail-station-pilot/title-v02/CH7_E01_TITLE_REVISION_RECEIPT.json",
       "stationTitleRevisionReviewIndex": "docs/chapter-07/artwork/review/monorail-station-pilot/title-v02/README.md",
       "attendantPortraitReceipt": "docs/chapter-07/artwork/review/monorail-attendant-portrait/CH7_MONORAIL_ATTENDANT_PORTRAIT_RECEIPT.json",
@@ -185,7 +185,23 @@
       "panelCarriageReceipt": "docs/chapter-07/artwork/review/monorail-floor-panel/CH7_E05_PANEL_RECEIPT.json",
       "panelCarriageReviewIndex": "docs/chapter-07/artwork/review/monorail-floor-panel/README.md",
       "platformArrivalReceipt": "docs/chapter-07/artwork/review/monorail-arrival/CH7_E05_PLATFORM_ARRIVAL_RECEIPT.json",
-      "platformArrivalReviewIndex": "docs/chapter-07/artwork/review/monorail-arrival/README.md"
+      "platformArrivalReviewIndex": "docs/chapter-07/artwork/review/monorail-arrival/README.md",
+      "controlsReceipt": "docs/chapter-07/artwork/review/monorail-controls/CH7_E06_TRIM_RECEIPT.json",
+      "controlsReviewIndex": "docs/chapter-07/artwork/review/monorail-controls/README.md",
+      "hazardReceipt": "docs/chapter-07/artwork/review/monorail-hazard/CH7_E07_HAZARD_RECEIPT.json",
+      "hazardReviewIndex": "docs/chapter-07/artwork/review/monorail-hazard/README.md",
+      "motionAssemblyReceipt": "docs/chapter-07/artwork/review/monorail-motion/CH7_E08_MOTION_RECEIPT.json",
+      "motionAssemblyReviewIndex": "docs/chapter-07/artwork/review/monorail-motion/README.md",
+      "doorReceipt": "docs/chapter-07/artwork/review/monorail-door/CH7_E09_DOOR_RECEIPT.json",
+      "doorReviewIndex": "docs/chapter-07/artwork/review/monorail-door/README.md",
+      "chamberReceipt": "docs/chapter-07/artwork/review/monorail-chamber/CH7_E10_CHAMBER_RECEIPT.json",
+      "chamberReviewIndex": "docs/chapter-07/artwork/review/monorail-chamber/README.md",
+      "videoReceipt": "docs/chapter-07/artwork/review/monorail-video/CH7_E11_VIDEO_RECEIPT.json",
+      "videoReviewIndex": "docs/chapter-07/artwork/review/monorail-video/README.md",
+      "receivingReceipt": "docs/chapter-07/artwork/review/monorail-receiving/CH7_E12_RECEIVING_RECEIPT.json",
+      "receivingReviewIndex": "docs/chapter-07/artwork/review/monorail-receiving/README.md",
+      "demandReconciliation": "docs/chapter-07/artwork/review/e-reconciliation/CH7_E_DEMAND_RECONCILIATION.json",
+      "demandReconciliationSummary": "E01–E12 and P06 registered sources present; approval statuses unchanged; state composition and binding gates remain."
     },
     {
       "batch": "F",
@@ -5203,7 +5219,7 @@
       "format": "opaque PNG",
       "brief": "Yellow line and stair approaching BAGGAGE RECEIVING DEPARTMENT; simulation freight crates and luggage trolley. Connect physically to G sorting area.",
       "storyboardStatus": "not-started",
-      "status": "planned-unstarted",
+      "status": "one-receiving-approach-candidate-pending-owner-review",
       "nodes": [
         "ch7_mono_receiving"
       ],
@@ -5212,7 +5228,26 @@
         "07.148, 07.173"
       ],
       "variants": [],
-      "selected": null
+      "selected": null,
+      "proposedCalibrated": {
+        "revision": "E12_receiving_v01_314x206",
+        "label": "BAGGAGE RECEIVING",
+        "status": "candidate-pending-owner-review",
+        "nativeSize": [
+          314,
+          206
+        ],
+        "format": "RGB PNG",
+        "repositoryPNG": "docs/chapter-07/artwork/review/monorail-receiving/E12_receiving_v01_314x206.png",
+        "repositoryGitBlob": "31ff42685c1415cf43e9ac64046db99f2b5d40d1",
+        "nativeSHA256": "6f976c95a57b26b5917e562788331b72a99c1fdc8b15bee1e3b3d829038e836c",
+        "preview": "docs/chapter-07/artwork/review/monorail-receiving/E12_receiving_v01_4x.png",
+        "previewGitBlob": "aa6364202db1d4485dfe795baa7f6c34812ac5c0",
+        "previewSHA256": "f4c3b22a9571c71a59d2d87d1323927519ea4c2b06e9de4b7740ed8e340fc039",
+        "displayScale": 4,
+        "scope": "One receiving approach with crate, trolley, pedestrian path and conveyor; no independent inspection or result scene."
+      },
+      "previewTimingRuling": "Same view at ch7_mono_receiving and on return from G04; no separate crate/trolley inspection frame. Future G04 preserves conveyor, yellow pedestrian line and industrial room materials."
     },
     {
       "id": "transportation/pneumatic_exterior",
