@@ -4750,7 +4750,7 @@
       "format": "opaque PNG",
       "brief": "Same cabin, raised/tilted or dropped side depending on pressure, loose possessions and distorted CRTs; no genuine external motion.",
       "storyboardStatus": "not-started",
-      "status": "hazard-pose-and-leadin-candidates-pending-owner-review",
+      "status": "two-hazard-variants-pending-owner-visual-review",
       "nodes": [
         "ch7_mono_increased",
         "ch7_mono_decreased",
@@ -4771,9 +4771,9 @@
           "trigger": "ch7_mono_pressure=increased",
           "brief": "Tilt cabin markedly; overhead rack and screen position physically coherent.",
           "priority": "required",
-          "status": "pose-and-failure-leadin-candidates-pending-owner-review",
+          "status": "single-hazard-variant-pending-owner-review",
           "selected": null,
-          "notes": "Anchor candidates, not final selector predicates; validate against full graph, compact results and actual viewer/game support before canonical binding. Offline matrix proves persistence; representative files use city rolling and are not defaults. No activation.",
+          "notes": "Anchor candidates, not final selector predicates; validate against full graph, compact results and actual viewer/game support before canonical binding. Offline matrix proves persistence; representative files use city rolling and are not defaults. No activation. Owner approved reuse of this same hazard pose during its associated failure lead-in; extra pose archived, not a delivery demand.",
           "proposedCalibrated": {
             "increased": {
               "revision": "E07a_increased_city_rolling_v01_314x206",
@@ -4792,11 +4792,13 @@
               "previewSHA256": "adcd8dcfbb6b582e5e8594ef021684dda7b9496d9be9558e1bf79b7999cccd03",
               "displayScale": 4,
               "scope": "Representative city rolling display. Other destinations/display conditions in offline state matrix; derive individual final exports later. Review-only, no canonical/runtime binding."
-            },
+            }
+          },
+          "archivedProofs": {
             "increased_rack_leadin": {
               "revision": "E07c_increased_rack_leadin_city_rolling_v01_314x206",
               "label": "increased_rack_leadin",
-              "status": "candidate-pending-owner-review",
+              "status": "archived-proof-reuse-ruling",
               "nativeSize": [
                 314,
                 206
@@ -4822,9 +4824,9 @@
           "trigger": "ch7_mono_pressure=decreased",
           "brief": "Dropped side, wedging geometry, distinct from raised tilt; F06 still shared.",
           "priority": "required",
-          "status": "pose-and-failure-leadin-candidates-pending-owner-review",
+          "status": "single-hazard-variant-pending-owner-review",
           "selected": null,
-          "notes": "Anchor candidates, not final selector predicates; validate against full graph, compact results and actual viewer/game support before canonical binding. Offline matrix proves persistence; representative files use city rolling and are not defaults. No activation.",
+          "notes": "Anchor candidates, not final selector predicates; validate against full graph, compact results and actual viewer/game support before canonical binding. Offline matrix proves persistence; representative files use city rolling and are not defaults. No activation. Owner approved reuse of this same hazard pose during its associated failure lead-in; extra pose archived, not a delivery demand.",
           "proposedCalibrated": {
             "decreased": {
               "revision": "E07b_decreased_city_rolling_v01_314x206",
@@ -4843,11 +4845,13 @@
               "previewSHA256": "b17fe920f51690377991467ebdb12f100ad3263be369584bf3cbdcd29a6cd693",
               "displayScale": 4,
               "scope": "Representative city rolling display. Other destinations/display conditions in offline state matrix; derive individual final exports later. Review-only, no canonical/runtime binding."
-            },
+            }
+          },
+          "archivedProofs": {
             "decreased_drop_leadin": {
               "revision": "E07d_decreased_drop_leadin_city_rolling_v01_314x206",
               "label": "decreased_drop_leadin",
-              "status": "candidate-pending-owner-review",
+              "status": "archived-proof-reuse-ruling",
               "nativeSize": [
                 314,
                 206
@@ -4884,7 +4888,16 @@
         "displayScale": 4,
         "scope": "Representative city rolling display. Other destinations/display conditions in offline state matrix; derive individual final exports later. Review-only, no canonical/runtime binding."
       },
-      "previewTimingRuling": "E07 increased/decreased and distinct failure lead-ins, after pressure hazard; normal gentle bank proof only. No detached panel, machinery or concrete floor reveal yet. Surviving returns E05 panel state; no state reset. Stable continuing picture no OSD, washed history retained. Shared F06 fatality not produced. No runtime or canonical binding."
+      "previewTimingRuling": "Owner approved reuse strategy 2026-12-18: only increased and decreased hazard artwork variants; respective death lead-ins reuse those variants, normal banking reuses E05. Destination and CRT conditions are interchangeable media layers, not distinct scene IDs. No new visual approval implied. Preserve prior lead-in and normal-bank work as archived technical proofs. F06 remains separate. No canonical/runtime binding.",
+      "ownerReuseRuling": {
+        "date": "2026-12-18",
+        "approvalScope": "Scene/variant consolidation only; visual candidates remain pending review.",
+        "normalBank": "reuse E05",
+        "increasedAndRackFailure": "reuse E07a",
+        "decreasedAndDropFailure": "reuse E07b",
+        "fatality": "F06 separate",
+        "displayStates": "interchangeable aperture layers; no independent scene identities"
+      }
     },
     {
       "id": "transportation/monorail_motion_assembly",

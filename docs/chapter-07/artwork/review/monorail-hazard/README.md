@@ -30,3 +30,7 @@ Each sheet is four destinations (rows) × five physical display conditions (colu
 [Builder](build_review.py) · [QA receipt](CH7_E07_HAZARD_RECEIPT.json)
 
 Opaque RGB native 314×206, exact NN4× 1256×824, 91–98 colors in representative candidates. No undefined corners, source chroma or blur. All 100 offline compositions checked for exact fixed pixels outside projected apertures; for each pose and destination, display changes preserve every pixel outside left aperture. No runtime camera effect, selection, activation, narrative change, merge or deployment.
+
+## Owner reuse ruling — 2026-12-18 (supersedes four-pose delivery above)
+
+Only E07a increased and E07b decreased are current artwork candidates. Rack failure reuses E07a; drop failure reuses E07b; normal bank reuses E05. E07c/E07d and normal bank are preserved as archived technical proofs, not independent scene or artwork demands. Destination and CRT states use interchangeable media layers. The owner approved consolidation, not visual approval of the candidate images. No narrative or runtime changes.
