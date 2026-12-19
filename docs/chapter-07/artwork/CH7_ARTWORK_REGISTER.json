@@ -165,10 +165,10 @@
     {
       "batch": "E",
       "title": "Monorail of Tomorrow",
-      "status": "E04-approved-E01-E03-P06-E05a-b-pending-review-rest-planned",
+      "status": "E04-approved-E01-E03-P06-E05a-c-pending-review-rest-planned",
       "stationPilotReceipt": "docs/chapter-07/artwork/review/monorail-station-pilot/CH7_MONORAIL_STATION_RECEIPT.json",
       "stationPilotReviewIndex": "docs/chapter-07/artwork/review/monorail-station-pilot/README.md",
-      "latestCheckpoint": "docs/chapter-07/artwork/review/monorail-display/CONTINUATION_CHECKPOINT.md",
+      "latestCheckpoint": "docs/chapter-07/artwork/review/monorail-floor-panel/CONTINUATION_CHECKPOINT.md",
       "stationTitleRevisionReceipt": "docs/chapter-07/artwork/review/monorail-station-pilot/title-v02/CH7_E01_TITLE_REVISION_RECEIPT.json",
       "stationTitleRevisionReviewIndex": "docs/chapter-07/artwork/review/monorail-station-pilot/title-v02/README.md",
       "attendantPortraitReceipt": "docs/chapter-07/artwork/review/monorail-attendant-portrait/CH7_MONORAIL_ATTENDANT_PORTRAIT_RECEIPT.json",
@@ -181,7 +181,9 @@
       "cleanCarriageReceipt": "docs/chapter-07/artwork/review/monorail-carriage/CH7_E05_CLEAN_MEDIA_RECEIPT.json",
       "cleanCarriageReviewIndex": "docs/chapter-07/artwork/review/monorail-carriage/README.md",
       "displayCarriageReceipt": "docs/chapter-07/artwork/review/monorail-display/CH7_E05_DISPLAY_RECEIPT.json",
-      "displayCarriageReviewIndex": "docs/chapter-07/artwork/review/monorail-display/README.md"
+      "displayCarriageReviewIndex": "docs/chapter-07/artwork/review/monorail-display/README.md",
+      "panelCarriageReceipt": "docs/chapter-07/artwork/review/monorail-floor-panel/CH7_E05_PANEL_RECEIPT.json",
+      "panelCarriageReviewIndex": "docs/chapter-07/artwork/review/monorail-floor-panel/README.md"
     },
     {
       "batch": "F",
@@ -3455,7 +3457,7 @@
       "format": "opaque PNG",
       "brief": "Solo empty carriage with one-seat passenger POV, TV-like windows concealed initially, luggage rack, announcements panel, floor trim, passenger door. Identical geometry for all destination media and later faults.",
       "storyboardStatus": "not-started",
-      "status": "master-clean-media-display-candidates-pending-owner-review-panel-arrival-planned",
+      "status": "master-clean-media-display-panel-candidates-pending-owner-review-arrival-planned",
       "nodes": [
         "ch7_mono_depart",
         "ch7_mono_scenery",
@@ -4221,9 +4223,84 @@
           "trigger": "Normal/increased/decreased pressure aftermath; ch7_mono_pressure_survived",
           "brief": "Loose, partially detached, or floor panel per exact conditional prose; no accidental early external view.",
           "priority": "required",
-          "status": "planned-unstarted",
+          "status": "candidates-pending-owner-review",
           "selected": null,
-          "notes": "Anchor candidates, not final selector predicates; validate against full graph, compact results and actual viewer/game support before canonical binding."
+          "notes": "Anchor candidates, not final selector predicates; validate against full graph, compact results and actual viewer/game support before canonical binding.",
+          "proposedCalibrated": {
+            "loose": {
+              "revision": "E05m_panel_loose_v01_314x206",
+              "label": "loose decorative panel",
+              "status": "candidate-pending-owner-review",
+              "nativeSize": [
+                314,
+                206
+              ],
+              "format": "RGB PNG",
+              "repositoryPNG": "docs/chapter-07/artwork/review/monorail-floor-panel/E05m_panel_loose_v01_314x206.png",
+              "repositoryGitBlob": "2ec7b0503dc80a4ebaffc344e847378d6e798068",
+              "nativeSHA256": "a13f731ab063dd47946fb684f6add9c73bb5e032284de8f545a23a376167a13c",
+              "preview": "docs/chapter-07/artwork/review/monorail-floor-panel/E05m_panel_loose_v01_4x.png",
+              "previewGitBlob": "31d3534d38c22393153448ff95fd076ea611971c",
+              "previewSHA256": "9a08e5aa8d5ff438abcdd67084c82305e4f373d2f1b3a142d211fc2ba80dc06a",
+              "displayScale": 4,
+              "deltaParent": "docs/chapter-07/artwork/review/monorail-carriage/E05a_city_clean_v01_314x206.png",
+              "deltaMask": "docs/chapter-07/artwork/review/monorail-floor-panel/qa/E05m_panel_loose_v01_delta_mask_314x206.png",
+              "deltaPixels": 205,
+              "overlay": "docs/chapter-07/artwork/review/monorail-floor-panel/overlays/E05m_panel_loose_v01_overlay_314x206.png",
+              "overlayGitBlob": "41c81227046621ffb35f612d21e89916e1b07bf0",
+              "overlaySHA256": "1ff579fa868e789f8a43ab49f3ec1c5d92c1fdb6a58a496221056d5e9fe9677f",
+              "scope": "Review only. Local independent physical panel delta; all E05a/b media combinations validated offline. No early linkage reveal, runtime compositing, selector or canonical binding."
+            },
+            "hanging": {
+              "revision": "E05n_panel_hanging_v01_314x206",
+              "label": "hanging decorative panel",
+              "status": "candidate-pending-owner-review",
+              "nativeSize": [
+                314,
+                206
+              ],
+              "format": "RGB PNG",
+              "repositoryPNG": "docs/chapter-07/artwork/review/monorail-floor-panel/E05n_panel_hanging_v01_314x206.png",
+              "repositoryGitBlob": "2701a1e1190f8535e853ff3f73b9f083aefc51ed",
+              "nativeSHA256": "ac7a0eb24986cbf45e30651bacacd93d0847373b165925d7aa6ab41aaae8b78e",
+              "preview": "docs/chapter-07/artwork/review/monorail-floor-panel/E05n_panel_hanging_v01_4x.png",
+              "previewGitBlob": "44ad360452b0ea43d29f6224d370e56c3e576957",
+              "previewSHA256": "b677f07ced05d982c7ccaef50676ac8383b3c3fa2b272452b832ce5ba4108570",
+              "displayScale": 4,
+              "deltaParent": "docs/chapter-07/artwork/review/monorail-carriage/E05a_city_clean_v01_314x206.png",
+              "deltaMask": "docs/chapter-07/artwork/review/monorail-floor-panel/qa/E05n_panel_hanging_v01_delta_mask_314x206.png",
+              "deltaPixels": 277,
+              "overlay": "docs/chapter-07/artwork/review/monorail-floor-panel/overlays/E05n_panel_hanging_v01_overlay_314x206.png",
+              "overlayGitBlob": "bbd69e0822fd902073cee77ffa621ffadcdd3f98",
+              "overlaySHA256": "e12b6bec0090a7a6b500c6c83b191e4c96cfd98cc0bf5ed7a470a96f49b377fe",
+              "scope": "Review only. Local independent physical panel delta; all E05a/b media combinations validated offline. No early linkage reveal, runtime compositing, selector or canonical binding."
+            },
+            "detached": {
+              "revision": "E05o_panel_detached_v01_314x206",
+              "label": "detached decorative panel",
+              "status": "candidate-pending-owner-review",
+              "nativeSize": [
+                314,
+                206
+              ],
+              "format": "RGB PNG",
+              "repositoryPNG": "docs/chapter-07/artwork/review/monorail-floor-panel/E05o_panel_detached_v01_314x206.png",
+              "repositoryGitBlob": "a63557a1e2b79448189c0fb5a01e397fa3773409",
+              "nativeSHA256": "6a27d5e273aeaa7e067cbce7b0869705424ca566e76192a91470ae76d8b5a3b3",
+              "preview": "docs/chapter-07/artwork/review/monorail-floor-panel/E05o_panel_detached_v01_4x.png",
+              "previewGitBlob": "dc16603f626b4960decf498e7a42d2f42880734a",
+              "previewSHA256": "2ee90209b7a626a9c7a3bfd7ba3af0db2c85c1dae8f353a2afb7f067f782199a",
+              "displayScale": 4,
+              "deltaParent": "docs/chapter-07/artwork/review/monorail-carriage/E05a_city_clean_v01_314x206.png",
+              "deltaMask": "docs/chapter-07/artwork/review/monorail-floor-panel/qa/E05o_panel_detached_v01_delta_mask_314x206.png",
+              "deltaPixels": 466,
+              "overlay": "docs/chapter-07/artwork/review/monorail-floor-panel/overlays/E05o_panel_detached_v01_overlay_314x206.png",
+              "overlayGitBlob": "59f71d260159c985346ddd121bfce4e417dafdb0",
+              "overlaySHA256": "bc737e6ae1b40717868dc2cb424733b62ab2fcd701f0a7f17c98005ae004d9e4",
+              "scope": "Review only. Local independent physical panel delta; all E05a/b media combinations validated offline. No early linkage reveal, runtime compositing, selector or canonical binding."
+            }
+          },
+          "previewTimingRuling": "Current ch7_mono_panel, normal pressure loose; increased pressure survived hanging; decreased survived detached on floor. Independent overlay on any correct display/destination base. Do not bind city proofs for other destinations. Later arrival persistence QA."
         },
         {
           "id": "arrival_platform",

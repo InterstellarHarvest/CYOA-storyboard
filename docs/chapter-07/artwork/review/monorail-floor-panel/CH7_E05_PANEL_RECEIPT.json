@@ -1,0 +1,160 @@
+{
+  "productionId": "E05",
+  "subBatch": "physical floor panel",
+  "status": "candidates-pending-owner-review",
+  "nativeSize": [
+    314,
+    206
+  ],
+  "exact4x": true,
+  "sourcePanelMask": {
+    "path": "monorail-floor-panel/qa/original_plate_source_mask_314x206.png",
+    "bytes": 249,
+    "sha256": "08f786661619f135d564bef9b272988269860414016c7fbc041e1cce55ccadbe",
+    "gitBlob": "a8dd6825852a1a18b2c41d767f92a355f185b661"
+  },
+  "allowedMask": {
+    "path": "monorail-floor-panel/qa/floor_panel_allowed_mask_314x206.png",
+    "bytes": 316,
+    "sha256": "f8fadb137d5ba5dc991b594de0d448a751ffe748c8614fe350895e2919b7ab85",
+    "gitBlob": "abff83e38a70c06739c54ecc36d9cf871c4199a8"
+  },
+  "allowedPixels": 1336,
+  "allColorsFromMaster": true,
+  "exactOutsideDelta": true,
+  "overlayAlpha": [
+    0,
+    255
+  ],
+  "hiddenRGBZero": true,
+  "validatedBaseFrames": 32,
+  "compositionProbes": 96,
+  "frames": [
+    {
+      "state": "loose",
+      "native": {
+        "path": "monorail-floor-panel/E05m_panel_loose_v01_314x206.png",
+        "bytes": 67154,
+        "sha256": "a13f731ab063dd47946fb684f6add9c73bb5e032284de8f545a23a376167a13c",
+        "gitBlob": "2ec7b0503dc80a4ebaffc344e847378d6e798068"
+      },
+      "preview": {
+        "path": "monorail-floor-panel/E05m_panel_loose_v01_4x.png",
+        "bytes": 99692,
+        "sha256": "9a08e5aa8d5ff438abcdd67084c82305e4f373d2f1b3a142d211fc2ba80dc06a",
+        "gitBlob": "31d3534d38c22393153448ff95fd076ea611971c"
+      },
+      "deltaMask": {
+        "path": "monorail-floor-panel/qa/E05m_panel_loose_v01_delta_mask_314x206.png",
+        "bytes": 303,
+        "sha256": "2d5459b49101a40bd2f68a13890b50125029cb15f8ed9b9a6cea3e6c0af4f897",
+        "gitBlob": "7c226ca3e46fbe9a29aaf1142ae1b9f1912b6a52"
+      },
+      "overlay": {
+        "path": "monorail-floor-panel/overlays/E05m_panel_loose_v01_overlay_314x206.png",
+        "bytes": 1101,
+        "sha256": "1ff579fa868e789f8a43ab49f3ec1c5d92c1fdb6a58a496221056d5e9fe9677f",
+        "gitBlob": "41c81227046621ffb35f612d21e89916e1b07bf0"
+      },
+      "deltaParent": {
+        "path": "monorail-carriage/E05a_city_clean_v01_314x206.png",
+        "bytes": 67140,
+        "sha256": "5dcb8c6ace6d7dbfc4c710e6b45c5bf1e30ac70389a759fb3203d8ab14dfc112",
+        "gitBlob": "7865d6e380041910ddd6349075765393f8029cf6"
+      },
+      "deltaPixels": 205,
+      "colors": 97
+    },
+    {
+      "state": "hanging",
+      "native": {
+        "path": "monorail-floor-panel/E05n_panel_hanging_v01_314x206.png",
+        "bytes": 67203,
+        "sha256": "ac7a0eb24986cbf45e30651bacacd93d0847373b165925d7aa6ab41aaae8b78e",
+        "gitBlob": "2701a1e1190f8535e853ff3f73b9f083aefc51ed"
+      },
+      "preview": {
+        "path": "monorail-floor-panel/E05n_panel_hanging_v01_4x.png",
+        "bytes": 99778,
+        "sha256": "b677f07ced05d982c7ccaef50676ac8383b3c3fa2b272452b832ce5ba4108570",
+        "gitBlob": "44ad360452b0ea43d29f6224d370e56c3e576957"
+      },
+      "deltaMask": {
+        "path": "monorail-floor-panel/qa/E05n_panel_hanging_v01_delta_mask_314x206.png",
+        "bytes": 303,
+        "sha256": "2cf53b1146b5e6adc14a37427cab53c67436cf36db72f546ea3a6815958cb0ec",
+        "gitBlob": "17004bc009f54c925f03e96a62e5a1e4cba82db7"
+      },
+      "overlay": {
+        "path": "monorail-floor-panel/overlays/E05n_panel_hanging_v01_overlay_314x206.png",
+        "bytes": 1142,
+        "sha256": "e12b6bec0090a7a6b500c6c83b191e4c96cfd98cc0bf5ed7a470a96f49b377fe",
+        "gitBlob": "bbd69e0822fd902073cee77ffa621ffadcdd3f98"
+      },
+      "deltaParent": {
+        "path": "monorail-carriage/E05a_city_clean_v01_314x206.png",
+        "bytes": 67140,
+        "sha256": "5dcb8c6ace6d7dbfc4c710e6b45c5bf1e30ac70389a759fb3203d8ab14dfc112",
+        "gitBlob": "7865d6e380041910ddd6349075765393f8029cf6"
+      },
+      "deltaPixels": 277,
+      "colors": 97
+    },
+    {
+      "state": "detached",
+      "native": {
+        "path": "monorail-floor-panel/E05o_panel_detached_v01_314x206.png",
+        "bytes": 66880,
+        "sha256": "6a27d5e273aeaa7e067cbce7b0869705424ca566e76192a91470ae76d8b5a3b3",
+        "gitBlob": "a63557a1e2b79448189c0fb5a01e397fa3773409"
+      },
+      "preview": {
+        "path": "monorail-floor-panel/E05o_panel_detached_v01_4x.png",
+        "bytes": 99227,
+        "sha256": "2ee90209b7a626a9c7a3bfd7ba3af0db2c85c1dae8f353a2afb7f067f782199a",
+        "gitBlob": "dc16603f626b4960decf498e7a42d2f42880734a"
+      },
+      "deltaMask": {
+        "path": "monorail-floor-panel/qa/E05o_panel_detached_v01_delta_mask_314x206.png",
+        "bytes": 368,
+        "sha256": "d3f895cf0daac2f7f992d6efd0d3933f2f549ebc927be014ebfa7f2d4c954588",
+        "gitBlob": "05d88e00aad59a879b9f23f03c9cc792dfc25440"
+      },
+      "overlay": {
+        "path": "monorail-floor-panel/overlays/E05o_panel_detached_v01_overlay_314x206.png",
+        "bytes": 930,
+        "sha256": "bc737e6ae1b40717868dc2cb424733b62ab2fcd701f0a7f17c98005ae004d9e4",
+        "gitBlob": "59f71d260159c985346ddd121bfce4e417dafdb0"
+      },
+      "deltaParent": {
+        "path": "monorail-carriage/E05a_city_clean_v01_314x206.png",
+        "bytes": 67140,
+        "sha256": "5dcb8c6ace6d7dbfc4c710e6b45c5bf1e30ac70389a759fb3203d8ab14dfc112",
+        "gitBlob": "7865d6e380041910ddd6349075765393f8029cf6"
+      },
+      "deltaPixels": 466,
+      "colors": 97
+    }
+  ],
+  "detail": {
+    "path": "monorail-floor-panel/E05_panel_states_detail_4x.png",
+    "bytes": 12427,
+    "sha256": "65d743e5feb4be1be99b4a0de7266d9cc5433bf46181692174df9afe0d12dfbd",
+    "gitBlob": "a4efc58d584f7c5e289b29e9e99c0b42c878e034"
+  },
+  "combinedProof": [
+    {
+      "path": "monorail-floor-panel/qa/E05_hanging_disabled_PROOF_314x206.png",
+      "bytes": 60607,
+      "sha256": "6ca479b4cfe440abb43ed6a0c098d5ddd98c562b3925525a126759915e120558",
+      "gitBlob": "e8bde921309b35cb15b1cc4ae07f14ecf811bebd"
+    },
+    {
+      "path": "monorail-floor-panel/qa/E05_hanging_disabled_PROOF_4x.png",
+      "bytes": 91175,
+      "sha256": "9d9e89c8afa813428c56f97f9db8c59affc38f9b637fe434bfbaf0432e0420c4",
+      "gitBlob": "b4297fd755e944adf3fbfe7ae912a8447ba3266e"
+    }
+  ],
+  "timing": "Only ch7_mono_panel: normal without surviving pressure incident rattled loose; increased survival hanging, decreased survival on floor. No early external view or linkage. Independent overlay source; renderer composition not integrated."
+}
