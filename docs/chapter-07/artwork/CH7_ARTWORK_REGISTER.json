@@ -5161,7 +5161,7 @@
       "format": "opaque PNG",
       "brief": "Industrial videotape playback cabinet with four destination sources and fifth universal arrival machine. Large readable key labels only.",
       "storyboardStatus": "not-started",
-      "status": "planned-unstarted",
+      "status": "one-five-deck-playback-cabinet-candidate-pending-owner-review",
       "nodes": [
         "ch7_mono_video"
       ],
@@ -5169,7 +5169,26 @@
         "07.147"
       ],
       "variants": [],
-      "selected": null
+      "selected": null,
+      "proposedCalibrated": {
+        "revision": "E11_video_cabinet_v01_314x206",
+        "label": "VIDEO PLAYBACK CABINET",
+        "status": "candidate-pending-owner-review",
+        "nativeSize": [
+          314,
+          206
+        ],
+        "format": "RGB PNG",
+        "repositoryPNG": "docs/chapter-07/artwork/review/monorail-video/E11_video_cabinet_v01_314x206.png",
+        "repositoryGitBlob": "839c2f6045f846a2171fe013da5d562f5de1c86d",
+        "nativeSHA256": "0673b70c8fae76b0523aa11d06538996f8841905180529eef1e7f6116a8c579f",
+        "preview": "docs/chapter-07/artwork/review/monorail-video/E11_video_cabinet_v01_4x.png",
+        "previewGitBlob": "82d2f58b2e749a39d49633b1bb4b902dd234d15c",
+        "previewSHA256": "1a1f5ae64624a25f6ebfed5ee176d3241d5a4d5c9fc7336db4a12b3bd1707ad2",
+        "displayScale": 4,
+        "scope": "Five distinct playback decks, one fixed camera; no additional variants or runtime binding."
+      },
+      "previewTimingRuling": "Dedicated ch7_mono_video node only; all four destination sources and universal arrival deck on same view. Incremental fifth label timing may be assessed in integration if needed. No new variant, runtime or canonical binding."
     },
     {
       "id": "transportation/monorail_receiving",
