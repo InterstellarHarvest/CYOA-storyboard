@@ -1,0 +1,5 @@
+# Ch7 H08 revision checkpoint
+
+InterstellarHarvest/CYOA-storyboard branch art/ch07-going-nowhere-review-20261216. H08 v02 industrial boarding and cabin candidates pending review, previous H08 v01 retained. H06–H07 and earlier art untouched; no inferred approvals. User wants less nostalgic 1950s and more dystopian bureaucratic industrial aesthetic. Retain human driver as existing narrative explicitly specifies unless owner requests narrative change; ordinary trip actually works, contrast with automated exhibit. Use revised driver reference sources/H08_boarding_industrial.png for upcoming layered ch7_bus_driver:default portrait. Plain slate-green utility uniform, clearly recognizable middle-aged face and natural silhouette; 564×278 opaque background and binary-alpha foreground. One portrait for ticket/deferred nodes.
+
+Then read current remaining register and continue in coherent multi-image batches, never duplicate existing I01 candidates. Preserve native signage, distinct colors, no tiny or dark-outlined in-scene NPCs, exact nearest previews. No narrative changes, gameplay activation, merge or deploy.
