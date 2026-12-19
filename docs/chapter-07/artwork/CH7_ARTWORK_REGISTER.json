@@ -211,10 +211,13 @@
     {
       "batch": "F",
       "title": "Pneumatic Express and its two actual delivery routes",
-      "status": "exterior-pilot-pending-owner-review",
+      "status": "F01-F04-main-scene-candidates-pending-owner-review",
       "exteriorReceipt": "docs/chapter-07/artwork/review/pneumatic-exterior/CH7_F01_EXTERIOR_RECEIPT.json",
       "exteriorReviewIndex": "docs/chapter-07/artwork/review/pneumatic-exterior/README.md",
-      "latestCheckpoint": "docs/chapter-07/artwork/review/pneumatic-exterior/CONTINUATION_CHECKPOINT.md"
+      "latestCheckpoint": "docs/chapter-07/artwork/review/pneumatic-dispatch-capsule/CONTINUATION_CHECKPOINT.md",
+      "dispatchCapsuleReceipt": "docs/chapter-07/artwork/review/pneumatic-dispatch-capsule/CH7_F02_F04_RECEIPT.json",
+      "dispatchCapsuleReviewIndex": "docs/chapter-07/artwork/review/pneumatic-dispatch-capsule/README.md",
+      "combinedReviewSheet": "docs/chapter-07/artwork/review/pneumatic-dispatch-capsule/CH7_F01_F04_REVIEW_2x.png"
     },
     {
       "batch": "G",
@@ -5380,7 +5383,7 @@
       "format": "opaque PNG",
       "brief": "Dispatch counter, weighing scale, attendant position, label selector, capsule cradle; return-to-sender view uses dispatch continuity.",
       "storyboardStatus": "not-started",
-      "status": "planned-unstarted",
+      "status": "dispatch-and-return-candidates-pending-owner-review",
       "nodes": [
         "ch7_pneumatic_dispatch",
         "ch7_pneumatic_weigh",
@@ -5402,12 +5405,58 @@
           "trigger": "Return-to-sender node",
           "brief": "Attendant peering down from dispatch side, open capsule, same dispatch geometry; not a new terminal.",
           "priority": "required",
-          "status": "planned-unstarted",
+          "status": "candidate-pending-owner-review",
           "selected": null,
-          "notes": "Anchor candidates, not final selector predicates; validate against full graph, compact results and actual viewer/game support before canonical binding."
+          "notes": "Anchor candidates, not final selector predicates; validate against full graph, compact results and actual viewer/game support before canonical binding.",
+          "proposedCalibrated": {
+            "returned": {
+              "revision": "F02b_returned_POV_v01_314x206",
+              "label": "RETURN TO SENDER",
+              "status": "candidate-pending-owner-review",
+              "nativeSize": [
+                314,
+                206
+              ],
+              "format": "RGB PNG",
+              "repositoryPNG": "docs/chapter-07/artwork/review/pneumatic-dispatch-capsule/F02b_returned_POV_v01_314x206.png",
+              "repositoryGitBlob": "69dfeae31cfe335b44762a9054b721fcc48089ff",
+              "nativeSHA256": "8cc498c2b26fef061b4dc9e2cfddbe2baabdc8b37632ebdeb72251a7d8b10d61",
+              "preview": "docs/chapter-07/artwork/review/pneumatic-dispatch-capsule/F02b_returned_POV_v01_4x.png",
+              "previewGitBlob": "8e17123edb429054b162530aab5f3a31c08aa746",
+              "previewSHA256": "a865dc45e942229c163c6c34258ac70b4e9b2831f747349ec1ee1d7d1f78a705",
+              "displayScale": 4,
+              "scope": "Same POV as F03b loaded, with local clerk appearing at rim; exact outside mask.",
+              "colors": 99,
+              "deltaParent": "docs/chapter-07/artwork/review/pneumatic-dispatch-capsule/F03b_capsule_loaded_POV_v01_314x206.png",
+              "deltaMask": "docs/chapter-07/artwork/review/pneumatic-dispatch-capsule/qa/F02b_returned_POV_v01_delta_mask.png",
+              "allowedMask": "docs/chapter-07/artwork/review/pneumatic-dispatch-capsule/qa/F02b_returned_POV_v01_allowed_mask.png",
+              "deltaPixels": 6315,
+              "exactOutsideMask": true
+            }
+          }
         }
       ],
-      "selected": null
+      "selected": null,
+      "proposedCalibrated": {
+        "revision": "F02a_dispatch_v01_314x206",
+        "label": "DISPATCH",
+        "status": "candidate-pending-owner-review",
+        "nativeSize": [
+          314,
+          206
+        ],
+        "format": "RGB PNG",
+        "repositoryPNG": "docs/chapter-07/artwork/review/pneumatic-dispatch-capsule/F02a_dispatch_v01_314x206.png",
+        "repositoryGitBlob": "b71dfdeae88e5eebb70856e7b36cd1e7cff4428b",
+        "nativeSHA256": "de9eef5c020f0f341afbd2c81e7b8e93f1036989e38ef21256823b5a51671822",
+        "preview": "docs/chapter-07/artwork/review/pneumatic-dispatch-capsule/F02a_dispatch_v01_4x.png",
+        "previewGitBlob": "f39399d2835ebd6c8beb537f6bfddbe9f422ac12",
+        "previewSHA256": "f097e96b5c21b54c1c945ee96f3531ddeb740e6e326e4f80d4fa52c87207b120",
+        "displayScale": 4,
+        "scope": "Dispatch counter, weighing/handling, open capsule and clerk. Portrait P07 still pending.",
+        "colors": 99
+      },
+      "previewTimingRuling": "Ordinary dispatch/weigh/handling uses F02a; return uses F02b first-person shared F03b camera, localized clerk beside rim. No player face."
     },
     {
       "id": "transportation/pneumatic_capsule",
@@ -5422,7 +5471,7 @@
       "format": "opaque PNG",
       "brief": "Aluminum capsule on horizontal cradle, rubber rings, hinged top, reclining padded seat, adjustable restraint, vents and acknowledgement button. Loading state consistent with dispatch.",
       "storyboardStatus": "not-started",
-      "status": "planned-unstarted",
+      "status": "inspection-and-loaded-candidates-pending-owner-review",
       "nodes": [
         "ch7_pneumatic_capsule",
         "ch7_pneumatic_loading"
@@ -5440,12 +5489,53 @@
           "trigger": "Loaded before dispatch, ch7_pneumatic_tight and secured flags as applicable",
           "brief": "Restraint lowered vs open inspection; no player face, POV or clothing fragments only. Inventory flavor not individually illustrated.",
           "priority": "required",
-          "status": "planned-unstarted",
+          "status": "candidate-pending-owner-review",
           "selected": null,
-          "notes": "Anchor candidates, not final selector predicates; validate against full graph, compact results and actual viewer/game support before canonical binding."
+          "notes": "Anchor candidates, not final selector predicates; validate against full graph, compact results and actual viewer/game support before canonical binding.",
+          "proposedCalibrated": {
+            "loaded": {
+              "revision": "F03b_capsule_loaded_POV_v01_314x206",
+              "label": "LOADED",
+              "status": "candidate-pending-owner-review",
+              "nativeSize": [
+                314,
+                206
+              ],
+              "format": "RGB PNG",
+              "repositoryPNG": "docs/chapter-07/artwork/review/pneumatic-dispatch-capsule/F03b_capsule_loaded_POV_v01_314x206.png",
+              "repositoryGitBlob": "b5bc013a67efa6021e5afca158de3191fc594ab6",
+              "nativeSHA256": "98e912216fe8cc86bb5f1060637f541ded7c9b6622a0c03e35c57b4f870d4643",
+              "preview": "docs/chapter-07/artwork/review/pneumatic-dispatch-capsule/F03b_capsule_loaded_POV_v01_4x.png",
+              "previewGitBlob": "00324fdab839738ae3a3fa7a9b97399e96dca27e",
+              "previewSHA256": "c1ba7b98d9b2fdf3a77f1846b821597df1fc83672c5dc6868352a9228b1a7d62",
+              "displayScale": 4,
+              "scope": "First-person lowered restraint, same capsule/hall; no protagonist face.",
+              "colors": 100
+            }
+          }
         }
       ],
-      "selected": null
+      "selected": null,
+      "proposedCalibrated": {
+        "revision": "F03a_capsule_inspection_v01_314x206",
+        "label": "PERSONAL DISPATCH CAPSULE",
+        "status": "candidate-pending-owner-review",
+        "nativeSize": [
+          314,
+          206
+        ],
+        "format": "RGB PNG",
+        "repositoryPNG": "docs/chapter-07/artwork/review/pneumatic-dispatch-capsule/F03a_capsule_inspection_v01_314x206.png",
+        "repositoryGitBlob": "b400f05f251faa13dd238d4997922038005950b1",
+        "nativeSHA256": "745123c6eb5db43178f59b1c99e6632dbeae59931b3f5918f12282b19ed864cb",
+        "preview": "docs/chapter-07/artwork/review/pneumatic-dispatch-capsule/F03a_capsule_inspection_v01_4x.png",
+        "previewGitBlob": "ae0b1e5ae92e5a8917a6635e5423da168e55f719",
+        "previewSHA256": "3af39e11912f7793545575d28689f48b2aff58df94373065bc11d02aaa52cb53",
+        "displayScale": 4,
+        "scope": "Open inspection of registered capsule. Six vents and amber acknowledgement.",
+        "colors": 98
+      },
+      "previewTimingRuling": "F03a inspection before boarding. F03b loading inside capsule uses intentional first-person view, restraint lowered, only trousers and shoes; no separate inventory flavor frames."
     },
     {
       "id": "transportation/pneumatic_receiving_demo",
@@ -5460,7 +5550,7 @@
       "format": "opaque PNG",
       "brief": "Descending receiving tube feeds padded cradle; demonstration capsule, collection button and indicator. Closed/open variants.",
       "storyboardStatus": "not-started",
-      "status": "planned-unstarted",
+      "status": "receiving-closed-open-and-status-proof-pending-owner-review",
       "nodes": [
         "ch7_pneumatic_demo_arrival"
       ],
@@ -5476,12 +5566,82 @@
           "trigger": "ch7_pneumatic_demo_open",
           "brief": "Same cradle and demo capsule: open/closed; indicator and label consistent.",
           "priority": "required",
-          "status": "planned-unstarted",
+          "status": "candidate-pending-owner-review",
           "selected": null,
-          "notes": "Anchor candidates, not final selector predicates; validate against full graph, compact results and actual viewer/game support before canonical binding."
+          "notes": "Anchor candidates, not final selector predicates; validate against full graph, compact results and actual viewer/game support before canonical binding.",
+          "proposedCalibrated": {
+            "open": {
+              "revision": "F04c_demo_capsule_open_v01_314x206",
+              "label": "DEMONSTRATION CAPSULE OPEN",
+              "status": "candidate-pending-owner-review",
+              "nativeSize": [
+                314,
+                206
+              ],
+              "format": "RGB PNG",
+              "repositoryPNG": "docs/chapter-07/artwork/review/pneumatic-dispatch-capsule/F04c_demo_capsule_open_v01_314x206.png",
+              "repositoryGitBlob": "d26b516c3ca9222c8fc43bb690344d8420a30315",
+              "nativeSHA256": "054d1d70c09737f7f0d1ac15424d033e82f2838e17287b113296d06570ff51f5",
+              "preview": "docs/chapter-07/artwork/review/pneumatic-dispatch-capsule/F04c_demo_capsule_open_v01_4x.png",
+              "previewGitBlob": "dc24f41c728c01ec186e280b97e2f33143a1ebfa",
+              "previewSHA256": "0fefbbe6601acee0dd19655ebc73db87c4b9e38b6ec81d42a7d7cf8a4f1516bd",
+              "displayScale": 4,
+              "scope": "Same receiving room and capsule, clearly artificial mannequin with detached head beside feet; local mechanical patch only.",
+              "colors": 110,
+              "deltaParent": "docs/chapter-07/artwork/review/pneumatic-dispatch-capsule/F04b_demo_delivered_closed_v01_314x206.png",
+              "deltaMask": "docs/chapter-07/artwork/review/pneumatic-dispatch-capsule/qa/F04c_demo_capsule_open_v01_delta_mask.png",
+              "allowedMask": "docs/chapter-07/artwork/review/pneumatic-dispatch-capsule/qa/F04c_demo_capsule_open_v01_allowed_mask.png",
+              "deltaPixels": 17920,
+              "exactOutsideMask": true
+            }
+          }
         }
       ],
-      "selected": null
+      "selected": null,
+      "proposedCalibrated": {
+        "revision": "F04b_demo_delivered_closed_v01_314x206",
+        "label": "DELIVERED",
+        "status": "candidate-pending-owner-review",
+        "nativeSize": [
+          314,
+          206
+        ],
+        "format": "RGB PNG",
+        "repositoryPNG": "docs/chapter-07/artwork/review/pneumatic-dispatch-capsule/F04b_demo_delivered_closed_v01_314x206.png",
+        "repositoryGitBlob": "70c719490b20adb03919cd4f01f6473e74e071c3",
+        "nativeSHA256": "3bb7b099f08f6d817f1d69bae59072d2c9e70c9e050a9327fa0ea576ff953b8a",
+        "preview": "docs/chapter-07/artwork/review/pneumatic-dispatch-capsule/F04b_demo_delivered_closed_v01_4x.png",
+        "previewGitBlob": "fb491ad07510a0668b29415ed5ea1b21843ae088",
+        "previewSHA256": "b6c9019a8cb41a77c9ec6ae0791d94ce6d65a5afe8054261b6f857e0600f8f49",
+        "displayScale": 4,
+        "scope": "Delivered closed master candidate, same receiving camera.",
+        "colors": 105,
+        "deltaParent": "docs/chapter-07/artwork/review/pneumatic-dispatch-capsule/F04a_demo_awaiting_delivery_v01_314x206.png",
+        "deltaMask": "docs/chapter-07/artwork/review/pneumatic-dispatch-capsule/qa/F04b_demo_delivered_closed_v01_delta_mask.png",
+        "allowedMask": "docs/chapter-07/artwork/review/pneumatic-dispatch-capsule/qa/F04b_demo_delivered_closed_v01_allowed_mask.png",
+        "deltaPixels": 239,
+        "exactOutsideMask": true
+      },
+      "preBellStatusProof": {
+        "revision": "F04a_demo_awaiting_delivery_v01_314x206",
+        "label": "AWAITING DELIVERY",
+        "status": "candidate-pending-owner-review",
+        "nativeSize": [
+          314,
+          206
+        ],
+        "format": "RGB PNG",
+        "repositoryPNG": "docs/chapter-07/artwork/review/pneumatic-dispatch-capsule/F04a_demo_awaiting_delivery_v01_314x206.png",
+        "repositoryGitBlob": "aea2d9bc18c48759e2594ecb3a3cde00fc5a04ba",
+        "nativeSHA256": "62d99a72d2856c0597bf2d41e5ddbd3828b292706636cc33a32b5d9b2fd59534",
+        "preview": "docs/chapter-07/artwork/review/pneumatic-dispatch-capsule/F04a_demo_awaiting_delivery_v01_4x.png",
+        "previewGitBlob": "0e158b21b50570bbb93c6988f87bf14d6c6b9044",
+        "previewSHA256": "4a1b314a20de2553420789198f64a05ba35859756d6e1d33216ca258de1f6b9e",
+        "displayScale": 4,
+        "scope": "Optional pre-bell proof only: status text change, not physical motion or binding.",
+        "colors": 105
+      },
+      "previewTimingRuling": "Awaiting status proof before bell (no independent travel animation or scene); delivered closed after bell; open after ch7_pneumatic_demo_open. Validate actual result timing and restoration later. Lid physically occludes status plaque in open state."
     },
     {
       "id": "transportation/pneumatic_map",
