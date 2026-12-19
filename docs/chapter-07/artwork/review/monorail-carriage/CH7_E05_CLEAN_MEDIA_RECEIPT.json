@@ -1,0 +1,235 @@
+{
+  "productionId": "E05",
+  "subBatch": "clean destination media",
+  "status": "candidates-pending-owner-review",
+  "nativeSize": [
+    314,
+    206
+  ],
+  "source": [
+    {
+      "path": "sources/carriage_matte_imagegen.png",
+      "bytes": 2098594,
+      "sha256": "f8f9edb8890350c77308c3d9e87a136d4ef334d54545e0295e58ad45a585d05c",
+      "gitBlob": "a6253260de67f420bef09fe8c3334f55eec4b731"
+    },
+    {
+      "path": "sources/destination_media_atlas_imagegen.png",
+      "bytes": 2383850,
+      "sha256": "1077dc41aa39eaba9b46cd7409f0295bbc454d3dd7fcab999ce424f005f313f3",
+      "gitBlob": "4ba7a0764ce45f5ae6049825ab5227fd03e21edc"
+    }
+  ],
+  "shellSourceOnly": {
+    "path": "qa/E05_fixed_shell_source_only_314x206.png",
+    "bytes": 52887,
+    "sha256": "fac5beda0f1fe0c3178123af105fe448df1df9e98809eb13f491447ae35e767e",
+    "gitBlob": "4f595215b07e399f7d37ab1a3f39ddd8be43150d"
+  },
+  "apertureBounds": [
+    [
+      6,
+      41,
+      93,
+      110
+    ],
+    [
+      226,
+      40,
+      307,
+      110
+    ]
+  ],
+  "aperturePixels": [
+    4652,
+    4499
+  ],
+  "sharedMediaPaletteColors": 34,
+  "exact4x": true,
+  "unchangedOutsideWindowMasks": true,
+  "frames": [
+    {
+      "state": "city",
+      "native": {
+        "path": "E05a_city_clean_v01_314x206.png",
+        "bytes": 67140,
+        "sha256": "5dcb8c6ace6d7dbfc4c710e6b45c5bf1e30ac70389a759fb3203d8ab14dfc112",
+        "gitBlob": "7865d6e380041910ddd6349075765393f8029cf6"
+      },
+      "preview": {
+        "path": "E05a_city_clean_v01_4x.png",
+        "bytes": 99643,
+        "sha256": "6a4f912c78876bea83daf618b620f1a021e9161c88d888fbde69ca4f585565fb",
+        "gitBlob": "eab15f84127f73db0098ccbc3fda4286d8b8019d"
+      },
+      "media": [
+        {
+          "path": "media/city_left_native_insert.png",
+          "bytes": 7977,
+          "sha256": "9172a9c49adbcc5b99e9baa57533929e925a5d4498d609ff42511d2822644336",
+          "gitBlob": "2e665c053f7fe24e47c005159efeda167f090113"
+        },
+        {
+          "path": "media/city_right_native_insert.png",
+          "bytes": 7353,
+          "sha256": "6d14610055b8b013104f88fc22de83e22205d9104bb551053e6bb9e55e44c0f3",
+          "gitBlob": "3effa32ed45eb26cd9dfb992b8254c4ad8db0e2c"
+        }
+      ],
+      "deltaMask": {
+        "path": "qa/E05a_city_clean_v01_delta_mask_314x206.png",
+        "bytes": 143,
+        "sha256": "5c5c113c0466478bf6989e1c506a0caa77d61917375aafb4f7c0d01c4b34264f",
+        "gitBlob": "86cb0d02768325e2adffc46628b616aa551f232c"
+      },
+      "deltaPixels": 0,
+      "colors": 97
+    },
+    {
+      "state": "residential",
+      "native": {
+        "path": "E05b_residential_clean_v01_314x206.png",
+        "bytes": 64497,
+        "sha256": "3ea6f6f9485f620ece5b6be2cf3c5bd9232dee810d6c35448b4d81961280bb34",
+        "gitBlob": "3d39c6cca481c97ea61a5c5f54b834743207c671"
+      },
+      "preview": {
+        "path": "E05b_residential_clean_v01_4x.png",
+        "bytes": 96747,
+        "sha256": "53e6d43999ab2371980551790955b2e69791a5ea41e4297abb1ab2794ea66387",
+        "gitBlob": "3be5d4b94ee7266cb7626dc396cb83b7ad16cf30"
+      },
+      "media": [
+        {
+          "path": "media/residential_left_native_insert.png",
+          "bytes": 6376,
+          "sha256": "f2200340d4cea267304cdbfb5b9b10bf2cd049e8dace60aafa68669420da2d13",
+          "gitBlob": "1f0b314a5f2d80a711c7a307a9bf7df8fa0471b2"
+        },
+        {
+          "path": "media/residential_right_native_insert.png",
+          "bytes": 5816,
+          "sha256": "e297219cb9d846b6d437245041e0f949ab8971792c2a8569791e0ed9170d985b",
+          "gitBlob": "171d4c536aea32c55b17a108b16a7013430788fb"
+        }
+      ],
+      "deltaMask": {
+        "path": "qa/E05b_residential_clean_v01_delta_mask_314x206.png",
+        "bytes": 1237,
+        "sha256": "8a3142a19f3c3fb849b55972c744f3df48f4c9272a5348e5cd3a6648aada875d",
+        "gitBlob": "644562a86655454cf02a958c4e207e2e32843b1e"
+      },
+      "deltaPixels": 8673,
+      "colors": 97
+    },
+    {
+      "state": "exchange",
+      "native": {
+        "path": "E05c_exchange_clean_v01_314x206.png",
+        "bytes": 64775,
+        "sha256": "703c40997d2e806a0b2936f0a8d707c547e2447d57e6501884a91a22be5d0647",
+        "gitBlob": "47ac91ac38fc881d292d684f9e275fa9d9c69edd"
+      },
+      "preview": {
+        "path": "E05c_exchange_clean_v01_4x.png",
+        "bytes": 97052,
+        "sha256": "05f8e5aa0f3d9d9faeff0d36c289996536a8df95b7dfa3da4be7c9a3bb8b930a",
+        "gitBlob": "a41c1d5c5bf14611511f5609f593fb99ff14a925"
+      },
+      "media": [
+        {
+          "path": "media/exchange_left_native_insert.png",
+          "bytes": 6719,
+          "sha256": "e00624ed5c4951d2d00b24dcb4eebc9e9a47468b85f3e6744e0e099273d04af3",
+          "gitBlob": "c0299ac71e00551ecef0dde09808d50fe50ec389"
+        },
+        {
+          "path": "media/exchange_right_native_insert.png",
+          "bytes": 7000,
+          "sha256": "b84658a0f586a78308bbf2c14fbf1866975c3bea5b7c9fef493942c6d5b027b5",
+          "gitBlob": "3b195e117243f0c3ae919b07ec9a956c8647011e"
+        }
+      ],
+      "deltaMask": {
+        "path": "qa/E05c_exchange_clean_v01_delta_mask_314x206.png",
+        "bytes": 1412,
+        "sha256": "63b0584d614573874723fe98462ffee32e9a9f3af66fdf538bd009d32df94a79",
+        "gitBlob": "9c28e5f2339099647511f1a2e1f88e6184adb9f4"
+      },
+      "deltaPixels": 8583,
+      "colors": 97
+    },
+    {
+      "state": "riverside",
+      "native": {
+        "path": "E05d_riverside_clean_v01_314x206.png",
+        "bytes": 64675,
+        "sha256": "0ebb34d33130d3213403e5985c57fc0b9ac49a6ee116702640cf9e4969136957",
+        "gitBlob": "37e1fc83a2a38a1c042919a8d9af180391557942"
+      },
+      "preview": {
+        "path": "E05d_riverside_clean_v01_4x.png",
+        "bytes": 97148,
+        "sha256": "787aed06c336502bab59aa642526e2e60503b3ca0714435cc7536b4abc2d65e1",
+        "gitBlob": "f0ead205979dd20910dc7c9c134bbad897d8a1d9"
+      },
+      "media": [
+        {
+          "path": "media/riverside_left_native_insert.png",
+          "bytes": 6312,
+          "sha256": "42075e9fa9d68d317ea743ff6982bce2c00a3ad8662f9cf12108c5082ca64c0c",
+          "gitBlob": "80a9216e60c24e7a3bd853e87e756dda5236d346"
+        },
+        {
+          "path": "media/riverside_right_native_insert.png",
+          "bytes": 6599,
+          "sha256": "352141f156a53dbe981873856a6770118723170261386e71a6ef1684ff443a76",
+          "gitBlob": "accfc2c7fd7d49a510c28f050048d24d6ed4f002"
+        }
+      ],
+      "deltaMask": {
+        "path": "qa/E05d_riverside_clean_v01_delta_mask_314x206.png",
+        "bytes": 1156,
+        "sha256": "468860e1a3a9fc84bbadb253fce9a057bca4b9749dffa28789e58cfee2c230f5",
+        "gitBlob": "76b301899f13acbbf3244aa9554f1c1e1e8e6ba5"
+      },
+      "deltaPixels": 8854,
+      "colors": 97
+    }
+  ],
+  "masks": {
+    "left": {
+      "path": "qa/left_window_allowed_mask_314x206.png",
+      "bytes": 435,
+      "sha256": "e0f790c3be4ea78fbe3796c0aa11a1d5c68de608e0b51329b30f4188e1d1ec35",
+      "gitBlob": "5e8fcf4cdf4337191eb21928166c903cb0a8e779"
+    },
+    "right": {
+      "path": "qa/right_window_allowed_mask_314x206.png",
+      "bytes": 427,
+      "sha256": "93bc6e9c7debe2c58b9effb83ca354162730eb93030e3eeb131de67f44e5a8ca",
+      "gitBlob": "12220799a36c795421780ca8b3ee1949050d27af"
+    },
+    "combined": {
+      "path": "qa/window_allowed_mask_314x206.png",
+      "bytes": 569,
+      "sha256": "29d22289aaaa5c5b8f7a2d23828d53dcb12170b175cf5ea1fe1660e7bdff43cd",
+      "gitBlob": "2c3876f90792f059cc2fdc8b05fe93555d298de5"
+    }
+  },
+  "sheets": [
+    {
+      "path": "E05_clean_destinations_review_1x.png",
+      "bytes": 172217,
+      "sha256": "13a80856e6f9866a5c7d092d8b87d9e8675bfd470d7d9f25fdcb419343f334ab",
+      "gitBlob": "2d7f3361ea7cace87105fb731e9c39e27dbf4594"
+    },
+    {
+      "path": "E05_clean_destinations_review_2x.png",
+      "bytes": 207476,
+      "sha256": "163de114a4d775d17ba09570c797ac3089d3e12201cb79e8b8402679f567352b",
+      "gitBlob": "e39b4e4fe2bc709605fec581d75d679b0c629f32"
+    }
+  ],
+  "routing": "Review clean journey state, destination city/residential/exchange/riverside. Boarding-to-departure staging, glitch progression, display faults, floor panel and arrival not yet covered; no canonical or runtime binding."
+}

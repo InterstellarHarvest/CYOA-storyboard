@@ -165,10 +165,10 @@
     {
       "batch": "E",
       "title": "Monorail of Tomorrow",
-      "status": "E04-approved-E01-E03-P06-pending-review-rest-planned",
+      "status": "E04-approved-E01-E03-P06-E05a-pending-review-rest-planned",
       "stationPilotReceipt": "docs/chapter-07/artwork/review/monorail-station-pilot/CH7_MONORAIL_STATION_RECEIPT.json",
       "stationPilotReviewIndex": "docs/chapter-07/artwork/review/monorail-station-pilot/README.md",
-      "latestCheckpoint": "docs/chapter-07/artwork/review/monorail-pressure/CONTINUATION_CHECKPOINT.md",
+      "latestCheckpoint": "docs/chapter-07/artwork/review/monorail-carriage/CONTINUATION_CHECKPOINT.md",
       "stationTitleRevisionReceipt": "docs/chapter-07/artwork/review/monorail-station-pilot/title-v02/CH7_E01_TITLE_REVISION_RECEIPT.json",
       "stationTitleRevisionReviewIndex": "docs/chapter-07/artwork/review/monorail-station-pilot/title-v02/README.md",
       "attendantPortraitReceipt": "docs/chapter-07/artwork/review/monorail-attendant-portrait/CH7_MONORAIL_ATTENDANT_PORTRAIT_RECEIPT.json",
@@ -177,7 +177,9 @@
       "routeMapReviewIndex": "docs/chapter-07/artwork/review/monorail-route-map/README.md",
       "pressureReceipt": "docs/chapter-07/artwork/review/monorail-pressure/CH7_E04_PRESSURE_RECEIPT.json",
       "pressureReviewIndex": "docs/chapter-07/artwork/review/monorail-pressure/README.md",
-      "pressureApproval": "docs/chapter-07/artwork/review/monorail-pressure/CH7_E04_PRESSURE_APPROVAL.json"
+      "pressureApproval": "docs/chapter-07/artwork/review/monorail-pressure/CH7_E04_PRESSURE_APPROVAL.json",
+      "cleanCarriageReceipt": "docs/chapter-07/artwork/review/monorail-carriage/CH7_E05_CLEAN_MEDIA_RECEIPT.json",
+      "cleanCarriageReviewIndex": "docs/chapter-07/artwork/review/monorail-carriage/README.md"
     },
     {
       "batch": "F",
@@ -3451,7 +3453,7 @@
       "format": "opaque PNG",
       "brief": "Solo empty carriage with one-seat passenger POV, TV-like windows concealed initially, luggage rack, announcements panel, floor trim, passenger door. Identical geometry for all destination media and later faults.",
       "storyboardStatus": "not-started",
-      "status": "planned-unstarted",
+      "status": "master-clean-media-candidates-pending-owner-review-other-variants-planned",
       "nodes": [
         "ch7_mono_depart",
         "ch7_mono_scenery",
@@ -3482,9 +3484,96 @@
           "trigger": "ch7_mono_destination city/residential/exchange/riverside; window insert only",
           "brief": "Four destination media window plates: clean -> subtle scanlines -> glitch progression; maintain identical seat/rack/camera. Don't use actual moving monorail stock footage.",
           "priority": "required",
-          "status": "planned-unstarted",
+          "status": "clean-candidates-pending-owner-review-glitch-progression-planned",
           "selected": null,
-          "notes": "Anchor candidates, not final selector predicates; validate against full graph, compact results and actual viewer/game support before canonical binding."
+          "notes": "Anchor candidates, not final selector predicates; validate against full graph, compact results and actual viewer/game support before canonical binding.",
+          "proposedCalibrated": {
+            "city": {
+              "revision": "E05a_city_clean_v01_314x206",
+              "label": "city clean media",
+              "status": "candidate-pending-owner-review",
+              "nativeSize": [
+                314,
+                206
+              ],
+              "format": "RGB PNG",
+              "repositoryPNG": "docs/chapter-07/artwork/review/monorail-carriage/E05a_city_clean_v01_314x206.png",
+              "repositoryGitBlob": "7865d6e380041910ddd6349075765393f8029cf6",
+              "nativeSHA256": "5dcb8c6ace6d7dbfc4c710e6b45c5bf1e30ac70389a759fb3203d8ab14dfc112",
+              "preview": "docs/chapter-07/artwork/review/monorail-carriage/E05a_city_clean_v01_4x.png",
+              "previewGitBlob": "eab15f84127f73db0098ccbc3fda4286d8b8019d",
+              "previewSHA256": "6a4f912c78876bea83daf618b620f1a021e9161c88d888fbde69ca4f585565fb",
+              "displayScale": 4,
+              "deltaParent": "docs/chapter-07/artwork/review/monorail-carriage/E05a_city_clean_v01_314x206.png",
+              "deltaMask": "docs/chapter-07/artwork/review/monorail-carriage/qa/E05a_city_clean_v01_delta_mask_314x206.png",
+              "deltaPixels": 0,
+              "scope": "Only clean visible destination media on fixed E05 cabin. No pre-departure, fault, floor or arrival timing claim. Review-only, no canonical/runtime binding."
+            },
+            "residential": {
+              "revision": "E05b_residential_clean_v01_314x206",
+              "label": "residential clean media",
+              "status": "candidate-pending-owner-review",
+              "nativeSize": [
+                314,
+                206
+              ],
+              "format": "RGB PNG",
+              "repositoryPNG": "docs/chapter-07/artwork/review/monorail-carriage/E05b_residential_clean_v01_314x206.png",
+              "repositoryGitBlob": "3d39c6cca481c97ea61a5c5f54b834743207c671",
+              "nativeSHA256": "3ea6f6f9485f620ece5b6be2cf3c5bd9232dee810d6c35448b4d81961280bb34",
+              "preview": "docs/chapter-07/artwork/review/monorail-carriage/E05b_residential_clean_v01_4x.png",
+              "previewGitBlob": "3be5d4b94ee7266cb7626dc396cb83b7ad16cf30",
+              "previewSHA256": "53e6d43999ab2371980551790955b2e69791a5ea41e4297abb1ab2794ea66387",
+              "displayScale": 4,
+              "deltaParent": "docs/chapter-07/artwork/review/monorail-carriage/E05a_city_clean_v01_314x206.png",
+              "deltaMask": "docs/chapter-07/artwork/review/monorail-carriage/qa/E05b_residential_clean_v01_delta_mask_314x206.png",
+              "deltaPixels": 8673,
+              "scope": "Only clean visible destination media on fixed E05 cabin. No pre-departure, fault, floor or arrival timing claim. Review-only, no canonical/runtime binding."
+            },
+            "exchange": {
+              "revision": "E05c_exchange_clean_v01_314x206",
+              "label": "exchange clean media",
+              "status": "candidate-pending-owner-review",
+              "nativeSize": [
+                314,
+                206
+              ],
+              "format": "RGB PNG",
+              "repositoryPNG": "docs/chapter-07/artwork/review/monorail-carriage/E05c_exchange_clean_v01_314x206.png",
+              "repositoryGitBlob": "47ac91ac38fc881d292d684f9e275fa9d9c69edd",
+              "nativeSHA256": "703c40997d2e806a0b2936f0a8d707c547e2447d57e6501884a91a22be5d0647",
+              "preview": "docs/chapter-07/artwork/review/monorail-carriage/E05c_exchange_clean_v01_4x.png",
+              "previewGitBlob": "a41c1d5c5bf14611511f5609f593fb99ff14a925",
+              "previewSHA256": "05f8e5aa0f3d9d9faeff0d36c289996536a8df95b7dfa3da4be7c9a3bb8b930a",
+              "displayScale": 4,
+              "deltaParent": "docs/chapter-07/artwork/review/monorail-carriage/E05a_city_clean_v01_314x206.png",
+              "deltaMask": "docs/chapter-07/artwork/review/monorail-carriage/qa/E05c_exchange_clean_v01_delta_mask_314x206.png",
+              "deltaPixels": 8583,
+              "scope": "Only clean visible destination media on fixed E05 cabin. No pre-departure, fault, floor or arrival timing claim. Review-only, no canonical/runtime binding."
+            },
+            "riverside": {
+              "revision": "E05d_riverside_clean_v01_314x206",
+              "label": "riverside clean media",
+              "status": "candidate-pending-owner-review",
+              "nativeSize": [
+                314,
+                206
+              ],
+              "format": "RGB PNG",
+              "repositoryPNG": "docs/chapter-07/artwork/review/monorail-carriage/E05d_riverside_clean_v01_314x206.png",
+              "repositoryGitBlob": "37e1fc83a2a38a1c042919a8d9af180391557942",
+              "nativeSHA256": "0ebb34d33130d3213403e5985c57fc0b9ac49a6ee116702640cf9e4969136957",
+              "preview": "docs/chapter-07/artwork/review/monorail-carriage/E05d_riverside_clean_v01_4x.png",
+              "previewGitBlob": "f0ead205979dd20910dc7c9c134bbad897d8a1d9",
+              "previewSHA256": "787aed06c336502bab59aa642526e2e60503b3ca0714435cc7536b4abc2d65e1",
+              "displayScale": 4,
+              "deltaParent": "docs/chapter-07/artwork/review/monorail-carriage/E05a_city_clean_v01_314x206.png",
+              "deltaMask": "docs/chapter-07/artwork/review/monorail-carriage/qa/E05d_riverside_clean_v01_delta_mask_314x206.png",
+              "deltaPixels": 8854,
+              "scope": "Only clean visible destination media on fixed E05 cabin. No pre-departure, fault, floor or arrival timing claim. Review-only, no canonical/runtime binding."
+            }
+          },
+          "previewTimingRuling": "Four clean views keyed to destination flag only during clean visible journey. City is representative review master, not a fallback. Initial platform before departure and later display faults/panel/arrival require validated staged presentation; no current activation."
         },
         {
           "id": "glitch_scanlines",
@@ -3539,7 +3628,28 @@
           "notes": "Anchor candidates, not final selector predicates; validate against full graph, compact results and actual viewer/game support before canonical binding."
         }
       ],
-      "selected": null
+      "selected": null,
+      "proposedCalibrated": {
+        "revision": "E05a_city_clean_v01_314x206",
+        "label": "city clean media",
+        "status": "candidate-pending-owner-review",
+        "nativeSize": [
+          314,
+          206
+        ],
+        "format": "RGB PNG",
+        "repositoryPNG": "docs/chapter-07/artwork/review/monorail-carriage/E05a_city_clean_v01_314x206.png",
+        "repositoryGitBlob": "7865d6e380041910ddd6349075765393f8029cf6",
+        "nativeSHA256": "5dcb8c6ace6d7dbfc4c710e6b45c5bf1e30ac70389a759fb3203d8ab14dfc112",
+        "preview": "docs/chapter-07/artwork/review/monorail-carriage/E05a_city_clean_v01_4x.png",
+        "previewGitBlob": "eab15f84127f73db0098ccbc3fda4286d8b8019d",
+        "previewSHA256": "6a4f912c78876bea83daf618b620f1a021e9161c88d888fbde69ca4f585565fb",
+        "displayScale": 4,
+        "deltaParent": "docs/chapter-07/artwork/review/monorail-carriage/E05a_city_clean_v01_314x206.png",
+        "deltaMask": "docs/chapter-07/artwork/review/monorail-carriage/qa/E05a_city_clean_v01_delta_mask_314x206.png",
+        "deltaPixels": 0,
+        "scope": "Only clean visible destination media on fixed E05 cabin. No pre-departure, fault, floor or arrival timing claim. Review-only, no canonical/runtime binding."
+      }
     },
     {
       "id": "transportation/monorail_window_controls",
