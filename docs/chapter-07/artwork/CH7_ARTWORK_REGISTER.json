@@ -211,7 +211,10 @@
     {
       "batch": "F",
       "title": "Pneumatic Express and its two actual delivery routes",
-      "status": "planned-unstarted"
+      "status": "exterior-pilot-pending-owner-review",
+      "exteriorReceipt": "docs/chapter-07/artwork/review/pneumatic-exterior/CH7_F01_EXTERIOR_RECEIPT.json",
+      "exteriorReviewIndex": "docs/chapter-07/artwork/review/pneumatic-exterior/README.md",
+      "latestCheckpoint": "docs/chapter-07/artwork/review/pneumatic-exterior/CONTINUATION_CHECKPOINT.md"
     },
     {
       "batch": "G",
@@ -5334,7 +5337,7 @@
       "format": "opaque PNG",
       "brief": "Enormous curved tubes rise above building then sink below pavement; PNEUMATIC EXPRESS sign. Real transportation, distinct from monorail simulator.",
       "storyboardStatus": "not-started",
-      "status": "planned-unstarted",
+      "status": "one-exterior-candidate-pending-owner-review",
       "nodes": [
         "ch7_pneumatic"
       ],
@@ -5342,7 +5345,27 @@
         "07.151"
       ],
       "variants": [],
-      "selected": null
+      "selected": null,
+      "proposedCalibrated": {
+        "revision": "F01_pneumatic_exterior_v01_314x206",
+        "label": "PNEUMATIC EXPRESS",
+        "status": "candidate-pending-owner-review",
+        "nativeSize": [
+          314,
+          206
+        ],
+        "format": "RGB PNG",
+        "repositoryPNG": "docs/chapter-07/artwork/review/pneumatic-exterior/F01_pneumatic_exterior_v01_314x206.png",
+        "repositoryGitBlob": "95cb4332f596508b01328738fc89e7e61fb7b152",
+        "nativeSHA256": "8ef98e88825310a13afb84bff5e1925ec7856ec6f7b60e693b23b6816e268036",
+        "preview": "docs/chapter-07/artwork/review/pneumatic-exterior/F01_pneumatic_exterior_v01_4x.png",
+        "previewGitBlob": "ab65b81a0d0936e64879576c93e79b2b0bacb1ea",
+        "previewSHA256": "0aba6cecfe04861f9022818f196ad1916ded02176dd5ed54715551c1bac7815b",
+        "displayScale": 4,
+        "scope": "One pneumatic pavilion exterior for ch7_pneumatic, all approach choices share it. Full secondary slogan remains readable in unchanged narrative; no fake microtext.",
+        "typographyRule": "Uniform bold main title; uniform single-pixel I/T stems in primary slogan. Secondary slogan stays in narrative."
+      },
+      "previewTimingRuling": "Single exterior shared by all five choices at ch7_pneumatic; no independent result scenes."
     },
     {
       "id": "transportation/pneumatic_dispatch",
