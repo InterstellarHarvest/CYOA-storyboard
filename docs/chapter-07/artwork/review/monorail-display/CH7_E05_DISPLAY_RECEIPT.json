@@ -1,0 +1,1049 @@
+{
+  "productionId": "E05",
+  "subBatch": "display progression",
+  "status": "candidates-pending-owner-review",
+  "nativeSize": [
+    314,
+    206
+  ],
+  "exact4x": true,
+  "affectedAperture": "left only",
+  "affectedPixels": 4652,
+  "untouchedPixels": 60032,
+  "sourceMask": {
+    "path": "monorail-carriage/qa/left_window_allowed_mask_314x206.png",
+    "bytes": 435,
+    "sha256": "e0f790c3be4ea78fbe3796c0aa11a1d5c68de608e0b51329b30f4188e1d1ec35",
+    "gitBlob": "5e8fcf4cdf4337191eb21928166c903cb0a8e779"
+  },
+  "unchangedOppositeWindow": true,
+  "frames": [
+    {
+      "destination": "city",
+      "state": "scanlines",
+      "native": {
+        "path": "monorail-display/E05e_city_scanlines_v01_314x206.png",
+        "bytes": 67267,
+        "sha256": "4593876aeb7c8d91890ac45c1a01d261ea3e286144fcd4691cccae76b14e460c",
+        "gitBlob": "4b1a0b39bc327e9a1e1abda86ba17ae3336048e5"
+      },
+      "preview": {
+        "path": "monorail-display/E05e_city_scanlines_v01_4x.png",
+        "bytes": 99798,
+        "sha256": "f41cb533741552b96d533b4e2d8338111c6b7bac7f35507f7294e327c2e46a82",
+        "gitBlob": "58d50b344f3456559368f1edee472fda928fda44"
+      },
+      "deltaMask": {
+        "path": "monorail-display/qa/E05e_city_scanlines_v01_delta_mask_314x206.png",
+        "bytes": 255,
+        "sha256": "ac0c189cf3074ef925eacd30be9842babc2e3dc3d6d202e39cc7ee6104593cb2",
+        "gitBlob": "d551e6f08d3d34f6b02d5dc703b56451cd7c17e9"
+      },
+      "deltaParent": {
+        "path": "monorail-carriage/E05a_city_clean_v01_314x206.png",
+        "bytes": 67140,
+        "sha256": "5dcb8c6ace6d7dbfc4c710e6b45c5bf1e30ac70389a759fb3203d8ab14dfc112",
+        "gitBlob": "7865d6e380041910ddd6349075765393f8029cf6"
+      },
+      "deltaPixels": 276,
+      "colors": 98,
+      "birds": {
+        "skyPixels": 20,
+        "birdPixels": 20,
+        "centers": [
+          [
+            19,
+            44
+          ],
+          [
+            25,
+            46
+          ],
+          [
+            31,
+            48
+          ],
+          [
+            37,
+            50
+          ],
+          [
+            43,
+            52
+          ],
+          [
+            30,
+            53
+          ],
+          [
+            37,
+            55
+          ]
+        ],
+        "repeat": "One static representative formation; repeat is narrative, not animation."
+      }
+    },
+    {
+      "destination": "city",
+      "state": "rolling",
+      "native": {
+        "path": "monorail-display/E05f_city_rolling_v01_314x206.png",
+        "bytes": 65966,
+        "sha256": "c539d3efc0b8c6f3b09bb0d619161ae8dfb9ade08a65e699b92c3d8cf874a660",
+        "gitBlob": "fea573d7c1cc68538bf790501a9e674316f03bba"
+      },
+      "preview": {
+        "path": "monorail-display/E05f_city_rolling_v01_4x.png",
+        "bytes": 98226,
+        "sha256": "64555f747f0ebf2a8391131ce816a1a7c1c36da52203848e4f320062e599d364",
+        "gitBlob": "fbcd796a5eda38109cff85b27a7bd68516806b3a"
+      },
+      "deltaMask": {
+        "path": "monorail-display/qa/E05f_city_rolling_v01_delta_mask_314x206.png",
+        "bytes": 693,
+        "sha256": "55113734c2f4ce86361de8d3791ce6dbab8d7b9a594404c7782eeeb54aed9ae8",
+        "gitBlob": "884473a667d14d2ed481d7db93ac085ad66d8bd4"
+      },
+      "deltaParent": {
+        "path": "monorail-carriage/E05a_city_clean_v01_314x206.png",
+        "bytes": 67140,
+        "sha256": "5dcb8c6ace6d7dbfc4c710e6b45c5bf1e30ac70389a759fb3203d8ab14dfc112",
+        "gitBlob": "7865d6e380041910ddd6349075765393f8029cf6"
+      },
+      "deltaPixels": 4532,
+      "colors": 98
+    },
+    {
+      "destination": "city",
+      "state": "dark",
+      "native": {
+        "path": "monorail-display/E05g_city_dark_v01_314x206.png",
+        "bytes": 60699,
+        "sha256": "ab27731c6bccb8d9cd1bddde810e4bf6b926b121c25b8209824b5f8d1e980cbf",
+        "gitBlob": "2ffb085f43d8ef06e67021e7f8c6fb5b341929d1"
+      },
+      "preview": {
+        "path": "monorail-display/E05g_city_dark_v01_4x.png",
+        "bytes": 91194,
+        "sha256": "44349049bf8bf87608ffacb79fe72aa8396761822b63c40e2b3ee01b0fdbb623",
+        "gitBlob": "2fab2efaa17d5212578413bf3f0fd451ec5e0f9b"
+      },
+      "deltaMask": {
+        "path": "monorail-display/qa/E05g_city_dark_v01_delta_mask_314x206.png",
+        "bytes": 435,
+        "sha256": "e0f790c3be4ea78fbe3796c0aa11a1d5c68de608e0b51329b30f4188e1d1ec35",
+        "gitBlob": "5e8fcf4cdf4337191eb21928166c903cb0a8e779"
+      },
+      "deltaParent": {
+        "path": "monorail-carriage/E05a_city_clean_v01_314x206.png",
+        "bytes": 67140,
+        "sha256": "5dcb8c6ace6d7dbfc4c710e6b45c5bf1e30ac70389a759fb3203d8ab14dfc112",
+        "gitBlob": "7865d6e380041910ddd6349075765393f8029cf6"
+      },
+      "deltaPixels": 4652,
+      "colors": 100
+    },
+    {
+      "destination": "city",
+      "state": "washed",
+      "native": {
+        "path": "monorail-display/E05h_city_washed_v01_314x206.png",
+        "bytes": 62280,
+        "sha256": "8cc0c4cfed70423b5f9296cf9f5c66b58d7fd30a81ef5ccb59738a32597edd08",
+        "gitBlob": "26f9d924c6b8c87e042b91ce07bd833e5858924c"
+      },
+      "preview": {
+        "path": "monorail-display/E05h_city_washed_v01_4x.png",
+        "bytes": 93407,
+        "sha256": "9116a4ca2ff09287d2d505542fdd7695b521289716c3ee7b5fd691ccd04f0c70",
+        "gitBlob": "fb27abfc8f484e677b11dbaa2d33f51913a56954"
+      },
+      "deltaMask": {
+        "path": "monorail-display/qa/E05h_city_washed_v01_delta_mask_314x206.png",
+        "bytes": 435,
+        "sha256": "e0f790c3be4ea78fbe3796c0aa11a1d5c68de608e0b51329b30f4188e1d1ec35",
+        "gitBlob": "5e8fcf4cdf4337191eb21928166c903cb0a8e779"
+      },
+      "deltaParent": {
+        "path": "monorail-carriage/E05a_city_clean_v01_314x206.png",
+        "bytes": 67140,
+        "sha256": "5dcb8c6ace6d7dbfc4c710e6b45c5bf1e30ac70389a759fb3203d8ab14dfc112",
+        "gitBlob": "7865d6e380041910ddd6349075765393f8029cf6"
+      },
+      "deltaPixels": 4652,
+      "colors": 103
+    },
+    {
+      "destination": "city",
+      "state": "stable",
+      "native": {
+        "path": "monorail-display/E05i_city_stable_v01_314x206.png",
+        "bytes": 67017,
+        "sha256": "e866a24853eb69eb0b34fd4e55fd78119f972f0a54a506e5a034de8761ad042b",
+        "gitBlob": "4dee89624b4f0da36f071dae10a82c86adc076e7"
+      },
+      "preview": {
+        "path": "monorail-display/E05i_city_stable_v01_4x.png",
+        "bytes": 99417,
+        "sha256": "04af67cb6cd807496f32de0abb628bc4d5a2a18576e2f2b9f12a1a1c34f04e22",
+        "gitBlob": "f0cd934541f7e36e39bdfd229780661e9b2728e2"
+      },
+      "deltaMask": {
+        "path": "monorail-display/qa/E05i_city_stable_v01_delta_mask_314x206.png",
+        "bytes": 287,
+        "sha256": "d5a5532cfb82732d1ad16f0564e746c87daee1fbdc20edbaddb7aed1f407970e",
+        "gitBlob": "d48974b385a8c55940f76708b88d3c4b89e56f2e"
+      },
+      "deltaParent": {
+        "path": "monorail-carriage/E05a_city_clean_v01_314x206.png",
+        "bytes": 67140,
+        "sha256": "5dcb8c6ace6d7dbfc4c710e6b45c5bf1e30ac70389a759fb3203d8ab14dfc112",
+        "gitBlob": "7865d6e380041910ddd6349075765393f8029cf6"
+      },
+      "deltaPixels": 641,
+      "colors": 99
+    },
+    {
+      "destination": "city",
+      "state": "stable_washed",
+      "native": {
+        "path": "monorail-display/E05j_city_stable_washed_v01_314x206.png",
+        "bytes": 62475,
+        "sha256": "ec256be96a5351f165c576547f899d620cff27db4a23194d73cbcc1081d462f7",
+        "gitBlob": "f02d8f0487a819bcd375f86bdd558159f9918510"
+      },
+      "preview": {
+        "path": "monorail-display/E05j_city_stable_washed_v01_4x.png",
+        "bytes": 93714,
+        "sha256": "1e16a6e7eff5cc2ac1c1afba7c5780701c92aa121b486185647137ff72ee54b8",
+        "gitBlob": "58caaae5e121c8a2a174efbf10f72f0258486b5c"
+      },
+      "deltaMask": {
+        "path": "monorail-display/qa/E05j_city_stable_washed_v01_delta_mask_314x206.png",
+        "bytes": 435,
+        "sha256": "e0f790c3be4ea78fbe3796c0aa11a1d5c68de608e0b51329b30f4188e1d1ec35",
+        "gitBlob": "5e8fcf4cdf4337191eb21928166c903cb0a8e779"
+      },
+      "deltaParent": {
+        "path": "monorail-carriage/E05a_city_clean_v01_314x206.png",
+        "bytes": 67140,
+        "sha256": "5dcb8c6ace6d7dbfc4c710e6b45c5bf1e30ac70389a759fb3203d8ab14dfc112",
+        "gitBlob": "7865d6e380041910ddd6349075765393f8029cf6"
+      },
+      "deltaPixels": 4652,
+      "colors": 105
+    },
+    {
+      "destination": "city",
+      "state": "disabled",
+      "native": {
+        "path": "monorail-display/E05k_city_disabled_v01_314x206.png",
+        "bytes": 60550,
+        "sha256": "9c20190eab9820796c3ec96f9326f74891553c2c198556ece4a6ad03464fa023",
+        "gitBlob": "68f6b1cf7d3f91969a9fbf5441eb4eeb2fb76a61"
+      },
+      "preview": {
+        "path": "monorail-display/E05k_city_disabled_v01_4x.png",
+        "bytes": 91042,
+        "sha256": "2da1af7cad639f1961de0aaf1b3bd1460c651d3db8909703e42ea5d220462cb0",
+        "gitBlob": "78bdc67e04c1434b5c5b08f51eacffdf205db831"
+      },
+      "deltaMask": {
+        "path": "monorail-display/qa/E05k_city_disabled_v01_delta_mask_314x206.png",
+        "bytes": 435,
+        "sha256": "e0f790c3be4ea78fbe3796c0aa11a1d5c68de608e0b51329b30f4188e1d1ec35",
+        "gitBlob": "5e8fcf4cdf4337191eb21928166c903cb0a8e779"
+      },
+      "deltaParent": {
+        "path": "monorail-carriage/E05a_city_clean_v01_314x206.png",
+        "bytes": 67140,
+        "sha256": "5dcb8c6ace6d7dbfc4c710e6b45c5bf1e30ac70389a759fb3203d8ab14dfc112",
+        "gitBlob": "7865d6e380041910ddd6349075765393f8029cf6"
+      },
+      "deltaPixels": 4652,
+      "colors": 98
+    },
+    {
+      "destination": "residential",
+      "state": "scanlines",
+      "native": {
+        "path": "monorail-display/E05e_residential_scanlines_v01_314x206.png",
+        "bytes": 64391,
+        "sha256": "2990c1f2295a972640fce2809e3c77c6b47fb284fcc0ed16e35602f20199d268",
+        "gitBlob": "baa8a9cb7d49fb25a30bf43cc9406897614b02bf"
+      },
+      "preview": {
+        "path": "monorail-display/E05e_residential_scanlines_v01_4x.png",
+        "bytes": 96640,
+        "sha256": "386e062b6a765a821aabb78ae6a7280d20314a6bdb925502b5f7f30b4ef27f13",
+        "gitBlob": "8f7c95af28f6199fa707d7da3abb180cd8cda970"
+      },
+      "deltaMask": {
+        "path": "monorail-display/qa/E05e_residential_scanlines_v01_delta_mask_314x206.png",
+        "bytes": 256,
+        "sha256": "999049ea40a1a6bb0e85a2b5bd6b5a184233e3d8d0f92fc07887d96bd12a2c14",
+        "gitBlob": "04b8f215b77bdf369927ccb66f4581436cf14dc4"
+      },
+      "deltaParent": {
+        "path": "monorail-carriage/E05b_residential_clean_v01_314x206.png",
+        "bytes": 64497,
+        "sha256": "3ea6f6f9485f620ece5b6be2cf3c5bd9232dee810d6c35448b4d81961280bb34",
+        "gitBlob": "3d39c6cca481c97ea61a5c5f54b834743207c671"
+      },
+      "deltaPixels": 223,
+      "colors": 98,
+      "birds": {
+        "skyPixels": 20,
+        "birdPixels": 20,
+        "centers": [
+          [
+            30,
+            51
+          ],
+          [
+            36,
+            53
+          ],
+          [
+            42,
+            55
+          ],
+          [
+            48,
+            57
+          ],
+          [
+            54,
+            59
+          ],
+          [
+            41,
+            60
+          ],
+          [
+            48,
+            62
+          ]
+        ],
+        "repeat": "One static representative formation; repeat is narrative, not animation."
+      }
+    },
+    {
+      "destination": "residential",
+      "state": "rolling",
+      "native": {
+        "path": "monorail-display/E05f_residential_rolling_v01_314x206.png",
+        "bytes": 63670,
+        "sha256": "08b8e19cfe43446b2b119f8142a8393060e14749adfd9bf41644b15960faa47b",
+        "gitBlob": "a2e3f8a034052602ac57eb11c64cdff67e6278ae"
+      },
+      "preview": {
+        "path": "monorail-display/E05f_residential_rolling_v01_4x.png",
+        "bytes": 95725,
+        "sha256": "e82dda210b44a4512d150995c2f1658ce2eefdeb27289162ac34b2d7aba33977",
+        "gitBlob": "29503e0b3531ff15e964ab8a3bcf5abd10854a3b"
+      },
+      "deltaMask": {
+        "path": "monorail-display/qa/E05f_residential_rolling_v01_delta_mask_314x206.png",
+        "bytes": 710,
+        "sha256": "1d82a77a55ded8840bd42521277897c6285659c28d2c308dccd5e43dbe058be7",
+        "gitBlob": "4f50960c374302cb8e5e03a064440948183db39f"
+      },
+      "deltaParent": {
+        "path": "monorail-carriage/E05b_residential_clean_v01_314x206.png",
+        "bytes": 64497,
+        "sha256": "3ea6f6f9485f620ece5b6be2cf3c5bd9232dee810d6c35448b4d81961280bb34",
+        "gitBlob": "3d39c6cca481c97ea61a5c5f54b834743207c671"
+      },
+      "deltaPixels": 4232,
+      "colors": 98
+    },
+    {
+      "destination": "residential",
+      "state": "dark",
+      "native": {
+        "path": "monorail-display/E05g_residential_dark_v01_314x206.png",
+        "bytes": 59242,
+        "sha256": "d8057b15099435d9160845211eee5c7ad279e7405ca3f8f3118a3c88c989e4a4",
+        "gitBlob": "c222e9423372ac60d449d7cb04d6d597450468e0"
+      },
+      "preview": {
+        "path": "monorail-display/E05g_residential_dark_v01_4x.png",
+        "bytes": 89697,
+        "sha256": "3ebf5e84b7be4b9ae37669ac70f76b404d5035c9021f9ead4d4da88353f79dea",
+        "gitBlob": "e5a20b9eea335c3d7832163ad2af8b9d25596a84"
+      },
+      "deltaMask": {
+        "path": "monorail-display/qa/E05g_residential_dark_v01_delta_mask_314x206.png",
+        "bytes": 435,
+        "sha256": "e0f790c3be4ea78fbe3796c0aa11a1d5c68de608e0b51329b30f4188e1d1ec35",
+        "gitBlob": "5e8fcf4cdf4337191eb21928166c903cb0a8e779"
+      },
+      "deltaParent": {
+        "path": "monorail-carriage/E05b_residential_clean_v01_314x206.png",
+        "bytes": 64497,
+        "sha256": "3ea6f6f9485f620ece5b6be2cf3c5bd9232dee810d6c35448b4d81961280bb34",
+        "gitBlob": "3d39c6cca481c97ea61a5c5f54b834743207c671"
+      },
+      "deltaPixels": 4652,
+      "colors": 100
+    },
+    {
+      "destination": "residential",
+      "state": "washed",
+      "native": {
+        "path": "monorail-display/E05h_residential_washed_v01_314x206.png",
+        "bytes": 60872,
+        "sha256": "31096cf145dbfc6f2439e4dc01dff95f802828a91c9a313d8f7d633da317169a",
+        "gitBlob": "b51ef6de74a1300cdb334dad77adeaacdab33f66"
+      },
+      "preview": {
+        "path": "monorail-display/E05h_residential_washed_v01_4x.png",
+        "bytes": 91997,
+        "sha256": "781297eb7b7c4545ff3e47e4e4b6b8e747144f3b196a6c38a50948086dd151b9",
+        "gitBlob": "99f4259abeffc2aee4f1a64176105b6a07fe6130"
+      },
+      "deltaMask": {
+        "path": "monorail-display/qa/E05h_residential_washed_v01_delta_mask_314x206.png",
+        "bytes": 435,
+        "sha256": "e0f790c3be4ea78fbe3796c0aa11a1d5c68de608e0b51329b30f4188e1d1ec35",
+        "gitBlob": "5e8fcf4cdf4337191eb21928166c903cb0a8e779"
+      },
+      "deltaParent": {
+        "path": "monorail-carriage/E05b_residential_clean_v01_314x206.png",
+        "bytes": 64497,
+        "sha256": "3ea6f6f9485f620ece5b6be2cf3c5bd9232dee810d6c35448b4d81961280bb34",
+        "gitBlob": "3d39c6cca481c97ea61a5c5f54b834743207c671"
+      },
+      "deltaPixels": 4652,
+      "colors": 103
+    },
+    {
+      "destination": "residential",
+      "state": "stable",
+      "native": {
+        "path": "monorail-display/E05i_residential_stable_v01_314x206.png",
+        "bytes": 64421,
+        "sha256": "fad09fb5b7a8bae2bc5d62eff624d1d21995cf4f39436757b93060aeee781828",
+        "gitBlob": "b1023dd721067ef75daa68c371cdafcedf505117"
+      },
+      "preview": {
+        "path": "monorail-display/E05i_residential_stable_v01_4x.png",
+        "bytes": 96579,
+        "sha256": "a0d8639fbc52ad7fa7ace5ffd12e9e667732f642d11eb1f7476614e94d2d65dc",
+        "gitBlob": "68e91f557c410fd8c42470064c60a2a881b7f208"
+      },
+      "deltaMask": {
+        "path": "monorail-display/qa/E05i_residential_stable_v01_delta_mask_314x206.png",
+        "bytes": 287,
+        "sha256": "d5a5532cfb82732d1ad16f0564e746c87daee1fbdc20edbaddb7aed1f407970e",
+        "gitBlob": "d48974b385a8c55940f76708b88d3c4b89e56f2e"
+      },
+      "deltaParent": {
+        "path": "monorail-carriage/E05b_residential_clean_v01_314x206.png",
+        "bytes": 64497,
+        "sha256": "3ea6f6f9485f620ece5b6be2cf3c5bd9232dee810d6c35448b4d81961280bb34",
+        "gitBlob": "3d39c6cca481c97ea61a5c5f54b834743207c671"
+      },
+      "deltaPixels": 641,
+      "colors": 99
+    },
+    {
+      "destination": "residential",
+      "state": "stable_washed",
+      "native": {
+        "path": "monorail-display/E05j_residential_stable_washed_v01_314x206.png",
+        "bytes": 61286,
+        "sha256": "a84b64d154282d728854e5353b6e98c0a7def8e0eca612e6b0e579958df85c21",
+        "gitBlob": "91d5b5b5a1e68c700f0bf41aa8d23b8fa1793b37"
+      },
+      "preview": {
+        "path": "monorail-display/E05j_residential_stable_washed_v01_4x.png",
+        "bytes": 92462,
+        "sha256": "8539ff210b3a5897fc5e8805b5f76d4b47651c496ada955915ae234f65cbd527",
+        "gitBlob": "eaad754b1204108c7dafe79a5a2c68204bdf113f"
+      },
+      "deltaMask": {
+        "path": "monorail-display/qa/E05j_residential_stable_washed_v01_delta_mask_314x206.png",
+        "bytes": 435,
+        "sha256": "e0f790c3be4ea78fbe3796c0aa11a1d5c68de608e0b51329b30f4188e1d1ec35",
+        "gitBlob": "5e8fcf4cdf4337191eb21928166c903cb0a8e779"
+      },
+      "deltaParent": {
+        "path": "monorail-carriage/E05b_residential_clean_v01_314x206.png",
+        "bytes": 64497,
+        "sha256": "3ea6f6f9485f620ece5b6be2cf3c5bd9232dee810d6c35448b4d81961280bb34",
+        "gitBlob": "3d39c6cca481c97ea61a5c5f54b834743207c671"
+      },
+      "deltaPixels": 4652,
+      "colors": 105
+    },
+    {
+      "destination": "residential",
+      "state": "disabled",
+      "native": {
+        "path": "monorail-display/E05k_residential_disabled_v01_314x206.png",
+        "bytes": 59096,
+        "sha256": "76a72895d2457513c6f6ce6b4c4e67fec9b2ece18d2960a8ed77ff65c885fa4c",
+        "gitBlob": "94d2db30276ad3e90a349d9a16b5aaf976720527"
+      },
+      "preview": {
+        "path": "monorail-display/E05k_residential_disabled_v01_4x.png",
+        "bytes": 89535,
+        "sha256": "0cb57a37b4ee5e0c4bbf7d3683f8f2ffc35d9df68c40659fbfa11a0977a17039",
+        "gitBlob": "9f713e9fc60b5b4998d248fd6dea161f70f37aff"
+      },
+      "deltaMask": {
+        "path": "monorail-display/qa/E05k_residential_disabled_v01_delta_mask_314x206.png",
+        "bytes": 435,
+        "sha256": "e0f790c3be4ea78fbe3796c0aa11a1d5c68de608e0b51329b30f4188e1d1ec35",
+        "gitBlob": "5e8fcf4cdf4337191eb21928166c903cb0a8e779"
+      },
+      "deltaParent": {
+        "path": "monorail-carriage/E05b_residential_clean_v01_314x206.png",
+        "bytes": 64497,
+        "sha256": "3ea6f6f9485f620ece5b6be2cf3c5bd9232dee810d6c35448b4d81961280bb34",
+        "gitBlob": "3d39c6cca481c97ea61a5c5f54b834743207c671"
+      },
+      "deltaPixels": 4652,
+      "colors": 98
+    },
+    {
+      "destination": "exchange",
+      "state": "scanlines",
+      "native": {
+        "path": "monorail-display/E05e_exchange_scanlines_v01_314x206.png",
+        "bytes": 65002,
+        "sha256": "8f807fcc2b8a1c8ee3bc6b6a7fbfc1d82e5450cfd76a224640bdbdbc576ee07b",
+        "gitBlob": "4476e5e0a4007caebef1d0575bde545f6da51ab9"
+      },
+      "preview": {
+        "path": "monorail-display/E05e_exchange_scanlines_v01_4x.png",
+        "bytes": 97316,
+        "sha256": "b78d994491ce451ca4e98c5a180a4cb8d9c0a6ff26910b5e2267d6b03cd97f08",
+        "gitBlob": "fe2fa36b94889bbff76e2e1ab35fbe4c10638b93"
+      },
+      "deltaMask": {
+        "path": "monorail-display/qa/E05e_exchange_scanlines_v01_delta_mask_314x206.png",
+        "bytes": 251,
+        "sha256": "bdf0ad9cdb0bbd8c62a22f93c6f10f41670be6f665ec40833cadd32e1ead5fe8",
+        "gitBlob": "8b1ae72573bf171568b7179d4fad909b87b156aa"
+      },
+      "deltaParent": {
+        "path": "monorail-carriage/E05c_exchange_clean_v01_314x206.png",
+        "bytes": 64775,
+        "sha256": "703c40997d2e806a0b2936f0a8d707c547e2447d57e6501884a91a22be5d0647",
+        "gitBlob": "47ac91ac38fc881d292d684f9e275fa9d9c69edd"
+      },
+      "deltaPixels": 268,
+      "colors": 98,
+      "birds": {
+        "skyPixels": 20,
+        "birdPixels": 20,
+        "centers": [
+          [
+            19,
+            47
+          ],
+          [
+            25,
+            49
+          ],
+          [
+            31,
+            51
+          ],
+          [
+            37,
+            53
+          ],
+          [
+            43,
+            55
+          ],
+          [
+            30,
+            56
+          ],
+          [
+            37,
+            58
+          ]
+        ],
+        "repeat": "One static representative formation; repeat is narrative, not animation."
+      }
+    },
+    {
+      "destination": "exchange",
+      "state": "rolling",
+      "native": {
+        "path": "monorail-display/E05f_exchange_rolling_v01_314x206.png",
+        "bytes": 63374,
+        "sha256": "53fcd7ad2cef5ecce50718079528b972c2eec321500556d4fa1f62f0326c237c",
+        "gitBlob": "3cbfdd9705acefa8cd1de99d60a3636443eb6105"
+      },
+      "preview": {
+        "path": "monorail-display/E05f_exchange_rolling_v01_4x.png",
+        "bytes": 95539,
+        "sha256": "e6834fd915c34ce4481e56f0a71edd506cba7ea87fe3ab05fdd6aca03a6b0522",
+        "gitBlob": "a00934771ecf438699ec5c684df2a6ccac9fed0e"
+      },
+      "deltaMask": {
+        "path": "monorail-display/qa/E05f_exchange_rolling_v01_delta_mask_314x206.png",
+        "bytes": 633,
+        "sha256": "bc3a2949e6a61936b9055a510354d3aaf772a2a806be38382bd11fd7f0c7a06c",
+        "gitBlob": "c91572796eaacdd8b780148199f72d0836fde507"
+      },
+      "deltaParent": {
+        "path": "monorail-carriage/E05c_exchange_clean_v01_314x206.png",
+        "bytes": 64775,
+        "sha256": "703c40997d2e806a0b2936f0a8d707c547e2447d57e6501884a91a22be5d0647",
+        "gitBlob": "47ac91ac38fc881d292d684f9e275fa9d9c69edd"
+      },
+      "deltaPixels": 4547,
+      "colors": 98
+    },
+    {
+      "destination": "exchange",
+      "state": "dark",
+      "native": {
+        "path": "monorail-display/E05g_exchange_dark_v01_314x206.png",
+        "bytes": 59444,
+        "sha256": "04aa4148fee4872eb36854a97957c3b38ff3041f5e61e7035b88364a9db172bc",
+        "gitBlob": "7d5c71ad7272a7078f83d6d2af9af0ae375dd756"
+      },
+      "preview": {
+        "path": "monorail-display/E05g_exchange_dark_v01_4x.png",
+        "bytes": 90003,
+        "sha256": "c29daac792b4d743a954cfea1acad79749ba8ab68b2d5f0385d3cc2330f237ff",
+        "gitBlob": "b0113cd94b8bcfd9353aaf73055806e7c2a7cdcb"
+      },
+      "deltaMask": {
+        "path": "monorail-display/qa/E05g_exchange_dark_v01_delta_mask_314x206.png",
+        "bytes": 435,
+        "sha256": "e0f790c3be4ea78fbe3796c0aa11a1d5c68de608e0b51329b30f4188e1d1ec35",
+        "gitBlob": "5e8fcf4cdf4337191eb21928166c903cb0a8e779"
+      },
+      "deltaParent": {
+        "path": "monorail-carriage/E05c_exchange_clean_v01_314x206.png",
+        "bytes": 64775,
+        "sha256": "703c40997d2e806a0b2936f0a8d707c547e2447d57e6501884a91a22be5d0647",
+        "gitBlob": "47ac91ac38fc881d292d684f9e275fa9d9c69edd"
+      },
+      "deltaPixels": 4652,
+      "colors": 100
+    },
+    {
+      "destination": "exchange",
+      "state": "washed",
+      "native": {
+        "path": "monorail-display/E05h_exchange_washed_v01_314x206.png",
+        "bytes": 60944,
+        "sha256": "31ade7471dde1162e839f4b72f37dee2e796db8cd8c9708f6783d5546c1a10b3",
+        "gitBlob": "7cdc7afa1d4e04fad821676886a42eb8181987a1"
+      },
+      "preview": {
+        "path": "monorail-display/E05h_exchange_washed_v01_4x.png",
+        "bytes": 92068,
+        "sha256": "6e78ee28ac452b107f47db85e9b223730ab4fb72eecb50a84d254874c7321a41",
+        "gitBlob": "ef2f7b37681aa64a5e2ac861881ee4cb638d698d"
+      },
+      "deltaMask": {
+        "path": "monorail-display/qa/E05h_exchange_washed_v01_delta_mask_314x206.png",
+        "bytes": 435,
+        "sha256": "e0f790c3be4ea78fbe3796c0aa11a1d5c68de608e0b51329b30f4188e1d1ec35",
+        "gitBlob": "5e8fcf4cdf4337191eb21928166c903cb0a8e779"
+      },
+      "deltaParent": {
+        "path": "monorail-carriage/E05c_exchange_clean_v01_314x206.png",
+        "bytes": 64775,
+        "sha256": "703c40997d2e806a0b2936f0a8d707c547e2447d57e6501884a91a22be5d0647",
+        "gitBlob": "47ac91ac38fc881d292d684f9e275fa9d9c69edd"
+      },
+      "deltaPixels": 4652,
+      "colors": 103
+    },
+    {
+      "destination": "exchange",
+      "state": "stable",
+      "native": {
+        "path": "monorail-display/E05i_exchange_stable_v01_314x206.png",
+        "bytes": 64579,
+        "sha256": "95f7ae77ad74f7d34810777937a4018e0ea0ed640be5f2e7db665ed9229d60c0",
+        "gitBlob": "3b34b672f4271f6e9c2e21d6660ea63dd44e8b2c"
+      },
+      "preview": {
+        "path": "monorail-display/E05i_exchange_stable_v01_4x.png",
+        "bytes": 96680,
+        "sha256": "94b28cb641f446abbfcdb575af9a96eaf91700d0e99186661f3133cb44d3797c",
+        "gitBlob": "6b8edf5ed25d70d0dc486d6ba36c2f48205730d2"
+      },
+      "deltaMask": {
+        "path": "monorail-display/qa/E05i_exchange_stable_v01_delta_mask_314x206.png",
+        "bytes": 287,
+        "sha256": "d5a5532cfb82732d1ad16f0564e746c87daee1fbdc20edbaddb7aed1f407970e",
+        "gitBlob": "d48974b385a8c55940f76708b88d3c4b89e56f2e"
+      },
+      "deltaParent": {
+        "path": "monorail-carriage/E05c_exchange_clean_v01_314x206.png",
+        "bytes": 64775,
+        "sha256": "703c40997d2e806a0b2936f0a8d707c547e2447d57e6501884a91a22be5d0647",
+        "gitBlob": "47ac91ac38fc881d292d684f9e275fa9d9c69edd"
+      },
+      "deltaPixels": 641,
+      "colors": 99
+    },
+    {
+      "destination": "exchange",
+      "state": "stable_washed",
+      "native": {
+        "path": "monorail-display/E05j_exchange_stable_washed_v01_314x206.png",
+        "bytes": 61374,
+        "sha256": "ecca5af12e37cf7935fa744a92e3663318dbddf52ee30c9679c8b5a57b974b4b",
+        "gitBlob": "0132f4f4aa42df5aea31097bde74e9c26b26a36a"
+      },
+      "preview": {
+        "path": "monorail-display/E05j_exchange_stable_washed_v01_4x.png",
+        "bytes": 92479,
+        "sha256": "22495ee720f3b436883564a34fdf48ff686ece213c13ce492dae58732bd37e04",
+        "gitBlob": "86f8a461eee4e18175adad36e9e26e2169a2ce4b"
+      },
+      "deltaMask": {
+        "path": "monorail-display/qa/E05j_exchange_stable_washed_v01_delta_mask_314x206.png",
+        "bytes": 435,
+        "sha256": "e0f790c3be4ea78fbe3796c0aa11a1d5c68de608e0b51329b30f4188e1d1ec35",
+        "gitBlob": "5e8fcf4cdf4337191eb21928166c903cb0a8e779"
+      },
+      "deltaParent": {
+        "path": "monorail-carriage/E05c_exchange_clean_v01_314x206.png",
+        "bytes": 64775,
+        "sha256": "703c40997d2e806a0b2936f0a8d707c547e2447d57e6501884a91a22be5d0647",
+        "gitBlob": "47ac91ac38fc881d292d684f9e275fa9d9c69edd"
+      },
+      "deltaPixels": 4652,
+      "colors": 105
+    },
+    {
+      "destination": "exchange",
+      "state": "disabled",
+      "native": {
+        "path": "monorail-display/E05k_exchange_disabled_v01_314x206.png",
+        "bytes": 59303,
+        "sha256": "e17ff7c836a831f29388618738523c00f0318561b5ee4a3a72b2904fbeefb915",
+        "gitBlob": "1bf6e13ce267a51fc2d9583fffc5be0646c81f62"
+      },
+      "preview": {
+        "path": "monorail-display/E05k_exchange_disabled_v01_4x.png",
+        "bytes": 89832,
+        "sha256": "da22a8c6c5b6d42e05f63a053e12e4126a18c0be1151999c3c46ab8d329fb666",
+        "gitBlob": "4423c074378c6c92fb302fee2157b2212a472115"
+      },
+      "deltaMask": {
+        "path": "monorail-display/qa/E05k_exchange_disabled_v01_delta_mask_314x206.png",
+        "bytes": 435,
+        "sha256": "e0f790c3be4ea78fbe3796c0aa11a1d5c68de608e0b51329b30f4188e1d1ec35",
+        "gitBlob": "5e8fcf4cdf4337191eb21928166c903cb0a8e779"
+      },
+      "deltaParent": {
+        "path": "monorail-carriage/E05c_exchange_clean_v01_314x206.png",
+        "bytes": 64775,
+        "sha256": "703c40997d2e806a0b2936f0a8d707c547e2447d57e6501884a91a22be5d0647",
+        "gitBlob": "47ac91ac38fc881d292d684f9e275fa9d9c69edd"
+      },
+      "deltaPixels": 4652,
+      "colors": 98
+    },
+    {
+      "destination": "riverside",
+      "state": "scanlines",
+      "native": {
+        "path": "monorail-display/E05e_riverside_scanlines_v01_314x206.png",
+        "bytes": 64738,
+        "sha256": "17ba7732c9dd198e9068dc854c36651492cbc6d64d9a53997355d06eddf7aa25",
+        "gitBlob": "3f9f8a98701e5553ec35ce8b1f11a59d4b954530"
+      },
+      "preview": {
+        "path": "monorail-display/E05e_riverside_scanlines_v01_4x.png",
+        "bytes": 97292,
+        "sha256": "45e37d17fd42c0772023f9cc8e2adaee9f993402e873d0cff1290b21e0f8c560",
+        "gitBlob": "39e145940a7676f4cf5b15932a9d20e37bba0093"
+      },
+      "deltaMask": {
+        "path": "monorail-display/qa/E05e_riverside_scanlines_v01_delta_mask_314x206.png",
+        "bytes": 263,
+        "sha256": "7c51dcf282935d805b947b1a1bc702f41503bd2797f41d3952f11df65c84dd3c",
+        "gitBlob": "e1f0cc486607484034ad8a03b57d2dbf00a7cebc"
+      },
+      "deltaParent": {
+        "path": "monorail-carriage/E05d_riverside_clean_v01_314x206.png",
+        "bytes": 64675,
+        "sha256": "0ebb34d33130d3213403e5985c57fc0b9ac49a6ee116702640cf9e4969136957",
+        "gitBlob": "37e1fc83a2a38a1c042919a8d9af180391557942"
+      },
+      "deltaPixels": 263,
+      "colors": 98,
+      "birds": {
+        "skyPixels": 20,
+        "birdPixels": 20,
+        "centers": [
+          [
+            9,
+            45
+          ],
+          [
+            15,
+            47
+          ],
+          [
+            21,
+            49
+          ],
+          [
+            27,
+            51
+          ],
+          [
+            33,
+            53
+          ],
+          [
+            20,
+            54
+          ],
+          [
+            27,
+            56
+          ]
+        ],
+        "repeat": "One static representative formation; repeat is narrative, not animation."
+      }
+    },
+    {
+      "destination": "riverside",
+      "state": "rolling",
+      "native": {
+        "path": "monorail-display/E05f_riverside_rolling_v01_314x206.png",
+        "bytes": 63492,
+        "sha256": "eee2ebdd48867fcf0305a0061cf7db3a5e1ff5a242a239b910f631ef12ea2934",
+        "gitBlob": "fd5640221769dffab04444021a6bad882c6aeaf3"
+      },
+      "preview": {
+        "path": "monorail-display/E05f_riverside_rolling_v01_4x.png",
+        "bytes": 95607,
+        "sha256": "1fde0f46748cb000d499c9a86bf815579a4d289da5d366c1fe5e1c284069df1e",
+        "gitBlob": "e67d755808de4494d26be72cf62897db3cacfc9c"
+      },
+      "deltaMask": {
+        "path": "monorail-display/qa/E05f_riverside_rolling_v01_delta_mask_314x206.png",
+        "bytes": 750,
+        "sha256": "7c36446ccb37bd26ca4e2c75b23c46909e49a4816665ffda872618c180b412f7",
+        "gitBlob": "f9cb4509424ccdd90740024c32bb9444b1139ef6"
+      },
+      "deltaParent": {
+        "path": "monorail-carriage/E05d_riverside_clean_v01_314x206.png",
+        "bytes": 64675,
+        "sha256": "0ebb34d33130d3213403e5985c57fc0b9ac49a6ee116702640cf9e4969136957",
+        "gitBlob": "37e1fc83a2a38a1c042919a8d9af180391557942"
+      },
+      "deltaPixels": 4447,
+      "colors": 98
+    },
+    {
+      "destination": "riverside",
+      "state": "dark",
+      "native": {
+        "path": "monorail-display/E05g_riverside_dark_v01_314x206.png",
+        "bytes": 59245,
+        "sha256": "a372daa60edc73c01b4dedac9e3dc8f31e1ec4b3e27bf401c208e66e1a38f15d",
+        "gitBlob": "8c148721a6ae3ec075fc138ba24d300ad2f0db85"
+      },
+      "preview": {
+        "path": "monorail-display/E05g_riverside_dark_v01_4x.png",
+        "bytes": 89870,
+        "sha256": "3fe262e0c523bae94d8feb65f70297819a02879df36e02111f57d214b35e312d",
+        "gitBlob": "423c0dcfa0cd760f6bc528f0b721197f75b05443"
+      },
+      "deltaMask": {
+        "path": "monorail-display/qa/E05g_riverside_dark_v01_delta_mask_314x206.png",
+        "bytes": 435,
+        "sha256": "e0f790c3be4ea78fbe3796c0aa11a1d5c68de608e0b51329b30f4188e1d1ec35",
+        "gitBlob": "5e8fcf4cdf4337191eb21928166c903cb0a8e779"
+      },
+      "deltaParent": {
+        "path": "monorail-carriage/E05d_riverside_clean_v01_314x206.png",
+        "bytes": 64675,
+        "sha256": "0ebb34d33130d3213403e5985c57fc0b9ac49a6ee116702640cf9e4969136957",
+        "gitBlob": "37e1fc83a2a38a1c042919a8d9af180391557942"
+      },
+      "deltaPixels": 4652,
+      "colors": 99
+    },
+    {
+      "destination": "riverside",
+      "state": "washed",
+      "native": {
+        "path": "monorail-display/E05h_riverside_washed_v01_314x206.png",
+        "bytes": 60631,
+        "sha256": "40eb7a20aacb7bb4a52e26701c98de1f4e8890811129c0c936ad0212ba807f70",
+        "gitBlob": "6a5afb2a4abd1e10b8540d42d11f6a7987067dae"
+      },
+      "preview": {
+        "path": "monorail-display/E05h_riverside_washed_v01_4x.png",
+        "bytes": 91753,
+        "sha256": "4f5eedd92cf86c667961e57602ac12ef03dfa2e7b3523837ee876c1b2137d4dc",
+        "gitBlob": "0b4686de6d6cb41df9281f2a8938e1ab5d25965c"
+      },
+      "deltaMask": {
+        "path": "monorail-display/qa/E05h_riverside_washed_v01_delta_mask_314x206.png",
+        "bytes": 435,
+        "sha256": "e0f790c3be4ea78fbe3796c0aa11a1d5c68de608e0b51329b30f4188e1d1ec35",
+        "gitBlob": "5e8fcf4cdf4337191eb21928166c903cb0a8e779"
+      },
+      "deltaParent": {
+        "path": "monorail-carriage/E05d_riverside_clean_v01_314x206.png",
+        "bytes": 64675,
+        "sha256": "0ebb34d33130d3213403e5985c57fc0b9ac49a6ee116702640cf9e4969136957",
+        "gitBlob": "37e1fc83a2a38a1c042919a8d9af180391557942"
+      },
+      "deltaPixels": 4652,
+      "colors": 102
+    },
+    {
+      "destination": "riverside",
+      "state": "stable",
+      "native": {
+        "path": "monorail-display/E05i_riverside_stable_v01_314x206.png",
+        "bytes": 64499,
+        "sha256": "bc84ecdcace087117e5e304390bd8a88689cf2f42e1e3abcb03e5f80ef491d77",
+        "gitBlob": "32e256de8ae11c4f053ce46d7ba809942ec627ae"
+      },
+      "preview": {
+        "path": "monorail-display/E05i_riverside_stable_v01_4x.png",
+        "bytes": 96774,
+        "sha256": "4fcc2c8a9d8803041d03952c32a3c724fe5f5b40344fa633a434ac2e2b605846",
+        "gitBlob": "79eb91d281af330a69905a1046ed852361edd6b4"
+      },
+      "deltaMask": {
+        "path": "monorail-display/qa/E05i_riverside_stable_v01_delta_mask_314x206.png",
+        "bytes": 287,
+        "sha256": "d5a5532cfb82732d1ad16f0564e746c87daee1fbdc20edbaddb7aed1f407970e",
+        "gitBlob": "d48974b385a8c55940f76708b88d3c4b89e56f2e"
+      },
+      "deltaParent": {
+        "path": "monorail-carriage/E05d_riverside_clean_v01_314x206.png",
+        "bytes": 64675,
+        "sha256": "0ebb34d33130d3213403e5985c57fc0b9ac49a6ee116702640cf9e4969136957",
+        "gitBlob": "37e1fc83a2a38a1c042919a8d9af180391557942"
+      },
+      "deltaPixels": 641,
+      "colors": 99
+    },
+    {
+      "destination": "riverside",
+      "state": "stable_washed",
+      "native": {
+        "path": "monorail-display/E05j_riverside_stable_washed_v01_314x206.png",
+        "bytes": 61018,
+        "sha256": "cbdff2ed44f0fad5a223eaa0f1c83c51b534bbbaa017edba29ec273bb395338b",
+        "gitBlob": "4b8debe5676ff2e9fe6cd67376018d6de12381bc"
+      },
+      "preview": {
+        "path": "monorail-display/E05j_riverside_stable_washed_v01_4x.png",
+        "bytes": 92164,
+        "sha256": "1598cc20d392bbc31a653ec617ba525d58ce5e0ecc11880c5c3e6a4f05314c90",
+        "gitBlob": "6080ad138b23c7a4f54df71dfb6f1034c1747f52"
+      },
+      "deltaMask": {
+        "path": "monorail-display/qa/E05j_riverside_stable_washed_v01_delta_mask_314x206.png",
+        "bytes": 435,
+        "sha256": "e0f790c3be4ea78fbe3796c0aa11a1d5c68de608e0b51329b30f4188e1d1ec35",
+        "gitBlob": "5e8fcf4cdf4337191eb21928166c903cb0a8e779"
+      },
+      "deltaParent": {
+        "path": "monorail-carriage/E05d_riverside_clean_v01_314x206.png",
+        "bytes": 64675,
+        "sha256": "0ebb34d33130d3213403e5985c57fc0b9ac49a6ee116702640cf9e4969136957",
+        "gitBlob": "37e1fc83a2a38a1c042919a8d9af180391557942"
+      },
+      "deltaPixels": 4652,
+      "colors": 104
+    },
+    {
+      "destination": "riverside",
+      "state": "disabled",
+      "native": {
+        "path": "monorail-display/E05k_riverside_disabled_v01_314x206.png",
+        "bytes": 59090,
+        "sha256": "9dfc88e89ce323387be36f0544145a86b37af715d6ecfcfbc62a4f2d82daea64",
+        "gitBlob": "9357ad182f83adc846287d318375a3af88d8b783"
+      },
+      "preview": {
+        "path": "monorail-display/E05k_riverside_disabled_v01_4x.png",
+        "bytes": 89709,
+        "sha256": "22d53132e209d16ea4120d262a4f735b179cfd77a351344f2f2dfb9a2160ae14",
+        "gitBlob": "e55c19da9094e51a049f753650385c540accff3f"
+      },
+      "deltaMask": {
+        "path": "monorail-display/qa/E05k_riverside_disabled_v01_delta_mask_314x206.png",
+        "bytes": 435,
+        "sha256": "e0f790c3be4ea78fbe3796c0aa11a1d5c68de608e0b51329b30f4188e1d1ec35",
+        "gitBlob": "5e8fcf4cdf4337191eb21928166c903cb0a8e779"
+      },
+      "deltaParent": {
+        "path": "monorail-carriage/E05d_riverside_clean_v01_314x206.png",
+        "bytes": 64675,
+        "sha256": "0ebb34d33130d3213403e5985c57fc0b9ac49a6ee116702640cf9e4969136957",
+        "gitBlob": "37e1fc83a2a38a1c042919a8d9af180391557942"
+      },
+      "deltaPixels": 4652,
+      "colors": 97
+    }
+  ],
+  "collapseLineProof": [
+    {
+      "path": "monorail-display/qa/E05l_city_collapse_line_PROOF_314x206.png",
+      "bytes": 60587,
+      "sha256": "00da42a797af3a8fccde6e4ebbcc5a0bdb36d8d0130074c8584b2add55a90968",
+      "gitBlob": "f18c42c4111b8f7c891cd47928d2ee5eebe81dd3"
+    },
+    {
+      "path": "monorail-display/qa/E05l_city_collapse_line_PROOF_4x.png",
+      "bytes": 91083,
+      "sha256": "9a7be3c0da34902e44d87e7434f40c6db7282d26450ffd1a5860af0663c8e914",
+      "gitBlob": "18c05e048ad9c98062d3157662a41166816bc2e8"
+    }
+  ],
+  "sheets": [
+    {
+      "path": "monorail-display/E05_city_display_states_review_1x.png",
+      "bytes": 175013,
+      "sha256": "0443c00bb2b94baad595f450fa5c9e1308a07bebbdd8d3d1e3e46236f9f81d3f",
+      "gitBlob": "63d0b03e710583a0e96423770bcc582f5dbef8de"
+    },
+    {
+      "path": "monorail-display/E05_residential_display_states_review_1x.png",
+      "bytes": 168527,
+      "sha256": "2cb5edd72d6633b70a9441b26a5a63e8303e98a02fa1179428fe179c43c8efef",
+      "gitBlob": "9765f198b0bade6c6eb3e2cd149fc971341a8bb2"
+    },
+    {
+      "path": "monorail-display/E05_exchange_display_states_review_1x.png",
+      "bytes": 168829,
+      "sha256": "3d3c28baf6dc143d808b1fc379fe506a6637824e2eb5c93847c84788f2322928",
+      "gitBlob": "06ca7c2b0eab1eda96240a2f513d8b8ce2f3f33d"
+    },
+    {
+      "path": "monorail-display/E05_riverside_display_states_review_1x.png",
+      "bytes": 168438,
+      "sha256": "a040ebadcc265fe63eddd46cb6b93fff72b1ec4abeda7382d2597a3f83205cf2",
+      "gitBlob": "4d62bf92c09c073d28e80f0d9e43976e9bdbb43a"
+    },
+    {
+      "path": "monorail-display/E05_display_apertures_review_2x.png",
+      "bytes": 117341,
+      "sha256": "e3b11974633075df3dbe7d6050d25ca066a158602ad25b67f1f29b09f16d9af5",
+      "gitBlob": "3d98a60807652c9cf35ab87038d91b792f8e3de1"
+    }
+  ],
+  "timing": "Visible scenery/rolling node-specific. Dark/washed/stable/disabled after physical display-state changes; stable_washed only stable plus contrast history because washed hold is a distinct route. OSD and collapse transient result timing remains unvalidated; proof not binding. No arrival/floor/tilt coverage."
+}

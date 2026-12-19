@@ -165,10 +165,10 @@
     {
       "batch": "E",
       "title": "Monorail of Tomorrow",
-      "status": "E04-approved-E01-E03-P06-E05a-pending-review-rest-planned",
+      "status": "E04-approved-E01-E03-P06-E05a-b-pending-review-rest-planned",
       "stationPilotReceipt": "docs/chapter-07/artwork/review/monorail-station-pilot/CH7_MONORAIL_STATION_RECEIPT.json",
       "stationPilotReviewIndex": "docs/chapter-07/artwork/review/monorail-station-pilot/README.md",
-      "latestCheckpoint": "docs/chapter-07/artwork/review/monorail-carriage/CONTINUATION_CHECKPOINT.md",
+      "latestCheckpoint": "docs/chapter-07/artwork/review/monorail-display/CONTINUATION_CHECKPOINT.md",
       "stationTitleRevisionReceipt": "docs/chapter-07/artwork/review/monorail-station-pilot/title-v02/CH7_E01_TITLE_REVISION_RECEIPT.json",
       "stationTitleRevisionReviewIndex": "docs/chapter-07/artwork/review/monorail-station-pilot/title-v02/README.md",
       "attendantPortraitReceipt": "docs/chapter-07/artwork/review/monorail-attendant-portrait/CH7_MONORAIL_ATTENDANT_PORTRAIT_RECEIPT.json",
@@ -179,7 +179,9 @@
       "pressureReviewIndex": "docs/chapter-07/artwork/review/monorail-pressure/README.md",
       "pressureApproval": "docs/chapter-07/artwork/review/monorail-pressure/CH7_E04_PRESSURE_APPROVAL.json",
       "cleanCarriageReceipt": "docs/chapter-07/artwork/review/monorail-carriage/CH7_E05_CLEAN_MEDIA_RECEIPT.json",
-      "cleanCarriageReviewIndex": "docs/chapter-07/artwork/review/monorail-carriage/README.md"
+      "cleanCarriageReviewIndex": "docs/chapter-07/artwork/review/monorail-carriage/README.md",
+      "displayCarriageReceipt": "docs/chapter-07/artwork/review/monorail-display/CH7_E05_DISPLAY_RECEIPT.json",
+      "displayCarriageReviewIndex": "docs/chapter-07/artwork/review/monorail-display/README.md"
     },
     {
       "batch": "F",
@@ -3453,7 +3455,7 @@
       "format": "opaque PNG",
       "brief": "Solo empty carriage with one-seat passenger POV, TV-like windows concealed initially, luggage rack, announcements panel, floor trim, passenger door. Identical geometry for all destination media and later faults.",
       "storyboardStatus": "not-started",
-      "status": "master-clean-media-candidates-pending-owner-review-other-variants-planned",
+      "status": "master-clean-media-display-candidates-pending-owner-review-panel-arrival-planned",
       "nodes": [
         "ch7_mono_depart",
         "ch7_mono_scenery",
@@ -3484,7 +3486,7 @@
           "trigger": "ch7_mono_destination city/residential/exchange/riverside; window insert only",
           "brief": "Four destination media window plates: clean -> subtle scanlines -> glitch progression; maintain identical seat/rack/camera. Don't use actual moving monorail stock footage.",
           "priority": "required",
-          "status": "clean-candidates-pending-owner-review-glitch-progression-planned",
+          "status": "clean-candidates-pending-owner-review-glitch-progression-covered-separately",
           "selected": null,
           "notes": "Anchor candidates, not final selector predicates; validate against full graph, compact results and actual viewer/game support before canonical binding.",
           "proposedCalibrated": {
@@ -3584,9 +3586,184 @@
           "trigger": "Node progression, ch7_mono_display visible or compatible state",
           "brief": "Light scanlines/birds repeat -> vertical roll/black band/inverted picture; opposite screen relatively better. Hard pixels, not blur.",
           "priority": "required",
-          "status": "planned-unstarted",
+          "status": "candidates-pending-owner-review",
           "selected": null,
-          "notes": "Anchor candidates, not final selector predicates; validate against full graph, compact results and actual viewer/game support before canonical binding."
+          "notes": "Anchor candidates, not final selector predicates; validate against full graph, compact results and actual viewer/game support before canonical binding.",
+          "proposedCalibrated": {
+            "scanlines": {
+              "city": {
+                "revision": "E05e_city_scanlines_v01_314x206",
+                "label": "city / scanlines",
+                "status": "candidate-pending-owner-review",
+                "nativeSize": [
+                  314,
+                  206
+                ],
+                "format": "RGB PNG",
+                "repositoryPNG": "docs/chapter-07/artwork/review/monorail-display/E05e_city_scanlines_v01_314x206.png",
+                "repositoryGitBlob": "4b1a0b39bc327e9a1e1abda86ba17ae3336048e5",
+                "nativeSHA256": "4593876aeb7c8d91890ac45c1a01d261ea3e286144fcd4691cccae76b14e460c",
+                "preview": "docs/chapter-07/artwork/review/monorail-display/E05e_city_scanlines_v01_4x.png",
+                "previewGitBlob": "58d50b344f3456559368f1edee472fda928fda44",
+                "previewSHA256": "f41cb533741552b96d533b4e2d8338111c6b7bac7f35507f7294e327c2e46a82",
+                "displayScale": 4,
+                "deltaParent": "docs/chapter-07/artwork/review/monorail-carriage/E05a_city_clean_v01_314x206.png",
+                "deltaMask": "docs/chapter-07/artwork/review/monorail-display/qa/E05e_city_scanlines_v01_delta_mask_314x206.png",
+                "deltaPixels": 276,
+                "scope": "Review only: left primary aperture local state; right and cabin exact corresponding clean destination. OSD reveal/pose not persistent; no canonical/runtime binding."
+              },
+              "residential": {
+                "revision": "E05e_residential_scanlines_v01_314x206",
+                "label": "residential / scanlines",
+                "status": "candidate-pending-owner-review",
+                "nativeSize": [
+                  314,
+                  206
+                ],
+                "format": "RGB PNG",
+                "repositoryPNG": "docs/chapter-07/artwork/review/monorail-display/E05e_residential_scanlines_v01_314x206.png",
+                "repositoryGitBlob": "baa8a9cb7d49fb25a30bf43cc9406897614b02bf",
+                "nativeSHA256": "2990c1f2295a972640fce2809e3c77c6b47fb284fcc0ed16e35602f20199d268",
+                "preview": "docs/chapter-07/artwork/review/monorail-display/E05e_residential_scanlines_v01_4x.png",
+                "previewGitBlob": "8f7c95af28f6199fa707d7da3abb180cd8cda970",
+                "previewSHA256": "386e062b6a765a821aabb78ae6a7280d20314a6bdb925502b5f7f30b4ef27f13",
+                "displayScale": 4,
+                "deltaParent": "docs/chapter-07/artwork/review/monorail-carriage/E05b_residential_clean_v01_314x206.png",
+                "deltaMask": "docs/chapter-07/artwork/review/monorail-display/qa/E05e_residential_scanlines_v01_delta_mask_314x206.png",
+                "deltaPixels": 223,
+                "scope": "Review only: left primary aperture local state; right and cabin exact corresponding clean destination. OSD reveal/pose not persistent; no canonical/runtime binding."
+              },
+              "exchange": {
+                "revision": "E05e_exchange_scanlines_v01_314x206",
+                "label": "exchange / scanlines",
+                "status": "candidate-pending-owner-review",
+                "nativeSize": [
+                  314,
+                  206
+                ],
+                "format": "RGB PNG",
+                "repositoryPNG": "docs/chapter-07/artwork/review/monorail-display/E05e_exchange_scanlines_v01_314x206.png",
+                "repositoryGitBlob": "4476e5e0a4007caebef1d0575bde545f6da51ab9",
+                "nativeSHA256": "8f807fcc2b8a1c8ee3bc6b6a7fbfc1d82e5450cfd76a224640bdbdbc576ee07b",
+                "preview": "docs/chapter-07/artwork/review/monorail-display/E05e_exchange_scanlines_v01_4x.png",
+                "previewGitBlob": "fe2fa36b94889bbff76e2e1ab35fbe4c10638b93",
+                "previewSHA256": "b78d994491ce451ca4e98c5a180a4cb8d9c0a6ff26910b5e2267d6b03cd97f08",
+                "displayScale": 4,
+                "deltaParent": "docs/chapter-07/artwork/review/monorail-carriage/E05c_exchange_clean_v01_314x206.png",
+                "deltaMask": "docs/chapter-07/artwork/review/monorail-display/qa/E05e_exchange_scanlines_v01_delta_mask_314x206.png",
+                "deltaPixels": 268,
+                "scope": "Review only: left primary aperture local state; right and cabin exact corresponding clean destination. OSD reveal/pose not persistent; no canonical/runtime binding."
+              },
+              "riverside": {
+                "revision": "E05e_riverside_scanlines_v01_314x206",
+                "label": "riverside / scanlines",
+                "status": "candidate-pending-owner-review",
+                "nativeSize": [
+                  314,
+                  206
+                ],
+                "format": "RGB PNG",
+                "repositoryPNG": "docs/chapter-07/artwork/review/monorail-display/E05e_riverside_scanlines_v01_314x206.png",
+                "repositoryGitBlob": "3f9f8a98701e5553ec35ce8b1f11a59d4b954530",
+                "nativeSHA256": "17ba7732c9dd198e9068dc854c36651492cbc6d64d9a53997355d06eddf7aa25",
+                "preview": "docs/chapter-07/artwork/review/monorail-display/E05e_riverside_scanlines_v01_4x.png",
+                "previewGitBlob": "39e145940a7676f4cf5b15932a9d20e37bba0093",
+                "previewSHA256": "45e37d17fd42c0772023f9cc8e2adaee9f993402e873d0cff1290b21e0f8c560",
+                "displayScale": 4,
+                "deltaParent": "docs/chapter-07/artwork/review/monorail-carriage/E05d_riverside_clean_v01_314x206.png",
+                "deltaMask": "docs/chapter-07/artwork/review/monorail-display/qa/E05e_riverside_scanlines_v01_delta_mask_314x206.png",
+                "deltaPixels": 263,
+                "scope": "Review only: left primary aperture local state; right and cabin exact corresponding clean destination. OSD reveal/pose not persistent; no canonical/runtime binding."
+              }
+            },
+            "rolling": {
+              "city": {
+                "revision": "E05f_city_rolling_v01_314x206",
+                "label": "city / rolling",
+                "status": "candidate-pending-owner-review",
+                "nativeSize": [
+                  314,
+                  206
+                ],
+                "format": "RGB PNG",
+                "repositoryPNG": "docs/chapter-07/artwork/review/monorail-display/E05f_city_rolling_v01_314x206.png",
+                "repositoryGitBlob": "fea573d7c1cc68538bf790501a9e674316f03bba",
+                "nativeSHA256": "c539d3efc0b8c6f3b09bb0d619161ae8dfb9ade08a65e699b92c3d8cf874a660",
+                "preview": "docs/chapter-07/artwork/review/monorail-display/E05f_city_rolling_v01_4x.png",
+                "previewGitBlob": "fbcd796a5eda38109cff85b27a7bd68516806b3a",
+                "previewSHA256": "64555f747f0ebf2a8391131ce816a1a7c1c36da52203848e4f320062e599d364",
+                "displayScale": 4,
+                "deltaParent": "docs/chapter-07/artwork/review/monorail-carriage/E05a_city_clean_v01_314x206.png",
+                "deltaMask": "docs/chapter-07/artwork/review/monorail-display/qa/E05f_city_rolling_v01_delta_mask_314x206.png",
+                "deltaPixels": 4532,
+                "scope": "Review only: left primary aperture local state; right and cabin exact corresponding clean destination. OSD reveal/pose not persistent; no canonical/runtime binding."
+              },
+              "residential": {
+                "revision": "E05f_residential_rolling_v01_314x206",
+                "label": "residential / rolling",
+                "status": "candidate-pending-owner-review",
+                "nativeSize": [
+                  314,
+                  206
+                ],
+                "format": "RGB PNG",
+                "repositoryPNG": "docs/chapter-07/artwork/review/monorail-display/E05f_residential_rolling_v01_314x206.png",
+                "repositoryGitBlob": "a2e3f8a034052602ac57eb11c64cdff67e6278ae",
+                "nativeSHA256": "08b8e19cfe43446b2b119f8142a8393060e14749adfd9bf41644b15960faa47b",
+                "preview": "docs/chapter-07/artwork/review/monorail-display/E05f_residential_rolling_v01_4x.png",
+                "previewGitBlob": "29503e0b3531ff15e964ab8a3bcf5abd10854a3b",
+                "previewSHA256": "e82dda210b44a4512d150995c2f1658ce2eefdeb27289162ac34b2d7aba33977",
+                "displayScale": 4,
+                "deltaParent": "docs/chapter-07/artwork/review/monorail-carriage/E05b_residential_clean_v01_314x206.png",
+                "deltaMask": "docs/chapter-07/artwork/review/monorail-display/qa/E05f_residential_rolling_v01_delta_mask_314x206.png",
+                "deltaPixels": 4232,
+                "scope": "Review only: left primary aperture local state; right and cabin exact corresponding clean destination. OSD reveal/pose not persistent; no canonical/runtime binding."
+              },
+              "exchange": {
+                "revision": "E05f_exchange_rolling_v01_314x206",
+                "label": "exchange / rolling",
+                "status": "candidate-pending-owner-review",
+                "nativeSize": [
+                  314,
+                  206
+                ],
+                "format": "RGB PNG",
+                "repositoryPNG": "docs/chapter-07/artwork/review/monorail-display/E05f_exchange_rolling_v01_314x206.png",
+                "repositoryGitBlob": "3cbfdd9705acefa8cd1de99d60a3636443eb6105",
+                "nativeSHA256": "53fcd7ad2cef5ecce50718079528b972c2eec321500556d4fa1f62f0326c237c",
+                "preview": "docs/chapter-07/artwork/review/monorail-display/E05f_exchange_rolling_v01_4x.png",
+                "previewGitBlob": "a00934771ecf438699ec5c684df2a6ccac9fed0e",
+                "previewSHA256": "e6834fd915c34ce4481e56f0a71edd506cba7ea87fe3ab05fdd6aca03a6b0522",
+                "displayScale": 4,
+                "deltaParent": "docs/chapter-07/artwork/review/monorail-carriage/E05c_exchange_clean_v01_314x206.png",
+                "deltaMask": "docs/chapter-07/artwork/review/monorail-display/qa/E05f_exchange_rolling_v01_delta_mask_314x206.png",
+                "deltaPixels": 4547,
+                "scope": "Review only: left primary aperture local state; right and cabin exact corresponding clean destination. OSD reveal/pose not persistent; no canonical/runtime binding."
+              },
+              "riverside": {
+                "revision": "E05f_riverside_rolling_v01_314x206",
+                "label": "riverside / rolling",
+                "status": "candidate-pending-owner-review",
+                "nativeSize": [
+                  314,
+                  206
+                ],
+                "format": "RGB PNG",
+                "repositoryPNG": "docs/chapter-07/artwork/review/monorail-display/E05f_riverside_rolling_v01_314x206.png",
+                "repositoryGitBlob": "fd5640221769dffab04444021a6bad882c6aeaf3",
+                "nativeSHA256": "eee2ebdd48867fcf0305a0061cf7db3a5e1ff5a242a239b910f631ef12ea2934",
+                "preview": "docs/chapter-07/artwork/review/monorail-display/E05f_riverside_rolling_v01_4x.png",
+                "previewGitBlob": "e67d755808de4494d26be72cf62897db3cacfc9c",
+                "previewSHA256": "1fde0f46748cb000d499c9a86bf815579a4d289da5d366c1fe5e1c284069df1e",
+                "displayScale": 4,
+                "deltaParent": "docs/chapter-07/artwork/review/monorail-carriage/E05d_riverside_clean_v01_314x206.png",
+                "deltaMask": "docs/chapter-07/artwork/review/monorail-display/qa/E05f_riverside_rolling_v01_delta_mask_314x206.png",
+                "deltaPixels": 4447,
+                "scope": "Review only: left primary aperture local state; right and cabin exact corresponding clean destination. OSD reveal/pose not persistent; no canonical/runtime binding."
+              }
+            }
+          },
+          "previewTimingRuling": "Node-specific ch7_mono_scenery / ch7_mono_glitch when display visible. Static representative phases and 7-bird formation; not actual animation/replay. Right pane unchanged. No early screen reveal."
         },
         {
           "id": "display_dark_washed_stable_disabled",
@@ -3599,9 +3776,442 @@
           "trigger": "ch7_mono_display dark/washed/stable/disabled; check per-node prose and arrival overrides",
           "brief": "Local window masks. Dark/disabled cannot show horizon or scanline scenery. Stable avoids rolling; washed is deliberate localized effect, not overall desaturation.",
           "priority": "required",
-          "status": "planned-unstarted",
+          "status": "candidates-pending-owner-review",
           "selected": null,
-          "notes": "Anchor candidates, not final selector predicates; validate against full graph, compact results and actual viewer/game support before canonical binding."
+          "notes": "Anchor candidates, not final selector predicates; validate against full graph, compact results and actual viewer/game support before canonical binding.",
+          "proposedCalibrated": {
+            "dark": {
+              "city": {
+                "revision": "E05g_city_dark_v01_314x206",
+                "label": "city / dark",
+                "status": "candidate-pending-owner-review",
+                "nativeSize": [
+                  314,
+                  206
+                ],
+                "format": "RGB PNG",
+                "repositoryPNG": "docs/chapter-07/artwork/review/monorail-display/E05g_city_dark_v01_314x206.png",
+                "repositoryGitBlob": "2ffb085f43d8ef06e67021e7f8c6fb5b341929d1",
+                "nativeSHA256": "ab27731c6bccb8d9cd1bddde810e4bf6b926b121c25b8209824b5f8d1e980cbf",
+                "preview": "docs/chapter-07/artwork/review/monorail-display/E05g_city_dark_v01_4x.png",
+                "previewGitBlob": "2fab2efaa17d5212578413bf3f0fd451ec5e0f9b",
+                "previewSHA256": "44349049bf8bf87608ffacb79fe72aa8396761822b63c40e2b3ee01b0fdbb623",
+                "displayScale": 4,
+                "deltaParent": "docs/chapter-07/artwork/review/monorail-carriage/E05a_city_clean_v01_314x206.png",
+                "deltaMask": "docs/chapter-07/artwork/review/monorail-display/qa/E05g_city_dark_v01_delta_mask_314x206.png",
+                "deltaPixels": 4652,
+                "scope": "Review only: left primary aperture local state; right and cabin exact corresponding clean destination. OSD reveal/pose not persistent; no canonical/runtime binding."
+              },
+              "residential": {
+                "revision": "E05g_residential_dark_v01_314x206",
+                "label": "residential / dark",
+                "status": "candidate-pending-owner-review",
+                "nativeSize": [
+                  314,
+                  206
+                ],
+                "format": "RGB PNG",
+                "repositoryPNG": "docs/chapter-07/artwork/review/monorail-display/E05g_residential_dark_v01_314x206.png",
+                "repositoryGitBlob": "c222e9423372ac60d449d7cb04d6d597450468e0",
+                "nativeSHA256": "d8057b15099435d9160845211eee5c7ad279e7405ca3f8f3118a3c88c989e4a4",
+                "preview": "docs/chapter-07/artwork/review/monorail-display/E05g_residential_dark_v01_4x.png",
+                "previewGitBlob": "e5a20b9eea335c3d7832163ad2af8b9d25596a84",
+                "previewSHA256": "3ebf5e84b7be4b9ae37669ac70f76b404d5035c9021f9ead4d4da88353f79dea",
+                "displayScale": 4,
+                "deltaParent": "docs/chapter-07/artwork/review/monorail-carriage/E05b_residential_clean_v01_314x206.png",
+                "deltaMask": "docs/chapter-07/artwork/review/monorail-display/qa/E05g_residential_dark_v01_delta_mask_314x206.png",
+                "deltaPixels": 4652,
+                "scope": "Review only: left primary aperture local state; right and cabin exact corresponding clean destination. OSD reveal/pose not persistent; no canonical/runtime binding."
+              },
+              "exchange": {
+                "revision": "E05g_exchange_dark_v01_314x206",
+                "label": "exchange / dark",
+                "status": "candidate-pending-owner-review",
+                "nativeSize": [
+                  314,
+                  206
+                ],
+                "format": "RGB PNG",
+                "repositoryPNG": "docs/chapter-07/artwork/review/monorail-display/E05g_exchange_dark_v01_314x206.png",
+                "repositoryGitBlob": "7d5c71ad7272a7078f83d6d2af9af0ae375dd756",
+                "nativeSHA256": "04aa4148fee4872eb36854a97957c3b38ff3041f5e61e7035b88364a9db172bc",
+                "preview": "docs/chapter-07/artwork/review/monorail-display/E05g_exchange_dark_v01_4x.png",
+                "previewGitBlob": "b0113cd94b8bcfd9353aaf73055806e7c2a7cdcb",
+                "previewSHA256": "c29daac792b4d743a954cfea1acad79749ba8ab68b2d5f0385d3cc2330f237ff",
+                "displayScale": 4,
+                "deltaParent": "docs/chapter-07/artwork/review/monorail-carriage/E05c_exchange_clean_v01_314x206.png",
+                "deltaMask": "docs/chapter-07/artwork/review/monorail-display/qa/E05g_exchange_dark_v01_delta_mask_314x206.png",
+                "deltaPixels": 4652,
+                "scope": "Review only: left primary aperture local state; right and cabin exact corresponding clean destination. OSD reveal/pose not persistent; no canonical/runtime binding."
+              },
+              "riverside": {
+                "revision": "E05g_riverside_dark_v01_314x206",
+                "label": "riverside / dark",
+                "status": "candidate-pending-owner-review",
+                "nativeSize": [
+                  314,
+                  206
+                ],
+                "format": "RGB PNG",
+                "repositoryPNG": "docs/chapter-07/artwork/review/monorail-display/E05g_riverside_dark_v01_314x206.png",
+                "repositoryGitBlob": "8c148721a6ae3ec075fc138ba24d300ad2f0db85",
+                "nativeSHA256": "a372daa60edc73c01b4dedac9e3dc8f31e1ec4b3e27bf401c208e66e1a38f15d",
+                "preview": "docs/chapter-07/artwork/review/monorail-display/E05g_riverside_dark_v01_4x.png",
+                "previewGitBlob": "423c0dcfa0cd760f6bc528f0b721197f75b05443",
+                "previewSHA256": "3fe262e0c523bae94d8feb65f70297819a02879df36e02111f57d214b35e312d",
+                "displayScale": 4,
+                "deltaParent": "docs/chapter-07/artwork/review/monorail-carriage/E05d_riverside_clean_v01_314x206.png",
+                "deltaMask": "docs/chapter-07/artwork/review/monorail-display/qa/E05g_riverside_dark_v01_delta_mask_314x206.png",
+                "deltaPixels": 4652,
+                "scope": "Review only: left primary aperture local state; right and cabin exact corresponding clean destination. OSD reveal/pose not persistent; no canonical/runtime binding."
+              }
+            },
+            "washed": {
+              "city": {
+                "revision": "E05h_city_washed_v01_314x206",
+                "label": "city / washed",
+                "status": "candidate-pending-owner-review",
+                "nativeSize": [
+                  314,
+                  206
+                ],
+                "format": "RGB PNG",
+                "repositoryPNG": "docs/chapter-07/artwork/review/monorail-display/E05h_city_washed_v01_314x206.png",
+                "repositoryGitBlob": "26f9d924c6b8c87e042b91ce07bd833e5858924c",
+                "nativeSHA256": "8cc0c4cfed70423b5f9296cf9f5c66b58d7fd30a81ef5ccb59738a32597edd08",
+                "preview": "docs/chapter-07/artwork/review/monorail-display/E05h_city_washed_v01_4x.png",
+                "previewGitBlob": "fb27abfc8f484e677b11dbaa2d33f51913a56954",
+                "previewSHA256": "9116a4ca2ff09287d2d505542fdd7695b521289716c3ee7b5fd691ccd04f0c70",
+                "displayScale": 4,
+                "deltaParent": "docs/chapter-07/artwork/review/monorail-carriage/E05a_city_clean_v01_314x206.png",
+                "deltaMask": "docs/chapter-07/artwork/review/monorail-display/qa/E05h_city_washed_v01_delta_mask_314x206.png",
+                "deltaPixels": 4652,
+                "scope": "Review only: left primary aperture local state; right and cabin exact corresponding clean destination. OSD reveal/pose not persistent; no canonical/runtime binding."
+              },
+              "residential": {
+                "revision": "E05h_residential_washed_v01_314x206",
+                "label": "residential / washed",
+                "status": "candidate-pending-owner-review",
+                "nativeSize": [
+                  314,
+                  206
+                ],
+                "format": "RGB PNG",
+                "repositoryPNG": "docs/chapter-07/artwork/review/monorail-display/E05h_residential_washed_v01_314x206.png",
+                "repositoryGitBlob": "b51ef6de74a1300cdb334dad77adeaacdab33f66",
+                "nativeSHA256": "31096cf145dbfc6f2439e4dc01dff95f802828a91c9a313d8f7d633da317169a",
+                "preview": "docs/chapter-07/artwork/review/monorail-display/E05h_residential_washed_v01_4x.png",
+                "previewGitBlob": "99f4259abeffc2aee4f1a64176105b6a07fe6130",
+                "previewSHA256": "781297eb7b7c4545ff3e47e4e4b6b8e747144f3b196a6c38a50948086dd151b9",
+                "displayScale": 4,
+                "deltaParent": "docs/chapter-07/artwork/review/monorail-carriage/E05b_residential_clean_v01_314x206.png",
+                "deltaMask": "docs/chapter-07/artwork/review/monorail-display/qa/E05h_residential_washed_v01_delta_mask_314x206.png",
+                "deltaPixels": 4652,
+                "scope": "Review only: left primary aperture local state; right and cabin exact corresponding clean destination. OSD reveal/pose not persistent; no canonical/runtime binding."
+              },
+              "exchange": {
+                "revision": "E05h_exchange_washed_v01_314x206",
+                "label": "exchange / washed",
+                "status": "candidate-pending-owner-review",
+                "nativeSize": [
+                  314,
+                  206
+                ],
+                "format": "RGB PNG",
+                "repositoryPNG": "docs/chapter-07/artwork/review/monorail-display/E05h_exchange_washed_v01_314x206.png",
+                "repositoryGitBlob": "7cdc7afa1d4e04fad821676886a42eb8181987a1",
+                "nativeSHA256": "31ade7471dde1162e839f4b72f37dee2e796db8cd8c9708f6783d5546c1a10b3",
+                "preview": "docs/chapter-07/artwork/review/monorail-display/E05h_exchange_washed_v01_4x.png",
+                "previewGitBlob": "ef2f7b37681aa64a5e2ac861881ee4cb638d698d",
+                "previewSHA256": "6e78ee28ac452b107f47db85e9b223730ab4fb72eecb50a84d254874c7321a41",
+                "displayScale": 4,
+                "deltaParent": "docs/chapter-07/artwork/review/monorail-carriage/E05c_exchange_clean_v01_314x206.png",
+                "deltaMask": "docs/chapter-07/artwork/review/monorail-display/qa/E05h_exchange_washed_v01_delta_mask_314x206.png",
+                "deltaPixels": 4652,
+                "scope": "Review only: left primary aperture local state; right and cabin exact corresponding clean destination. OSD reveal/pose not persistent; no canonical/runtime binding."
+              },
+              "riverside": {
+                "revision": "E05h_riverside_washed_v01_314x206",
+                "label": "riverside / washed",
+                "status": "candidate-pending-owner-review",
+                "nativeSize": [
+                  314,
+                  206
+                ],
+                "format": "RGB PNG",
+                "repositoryPNG": "docs/chapter-07/artwork/review/monorail-display/E05h_riverside_washed_v01_314x206.png",
+                "repositoryGitBlob": "6a5afb2a4abd1e10b8540d42d11f6a7987067dae",
+                "nativeSHA256": "40eb7a20aacb7bb4a52e26701c98de1f4e8890811129c0c936ad0212ba807f70",
+                "preview": "docs/chapter-07/artwork/review/monorail-display/E05h_riverside_washed_v01_4x.png",
+                "previewGitBlob": "0b4686de6d6cb41df9281f2a8938e1ab5d25965c",
+                "previewSHA256": "4f5eedd92cf86c667961e57602ac12ef03dfa2e7b3523837ee876c1b2137d4dc",
+                "displayScale": 4,
+                "deltaParent": "docs/chapter-07/artwork/review/monorail-carriage/E05d_riverside_clean_v01_314x206.png",
+                "deltaMask": "docs/chapter-07/artwork/review/monorail-display/qa/E05h_riverside_washed_v01_delta_mask_314x206.png",
+                "deltaPixels": 4652,
+                "scope": "Review only: left primary aperture local state; right and cabin exact corresponding clean destination. OSD reveal/pose not persistent; no canonical/runtime binding."
+              }
+            },
+            "stable": {
+              "city": {
+                "revision": "E05i_city_stable_v01_314x206",
+                "label": "city / stable",
+                "status": "candidate-pending-owner-review",
+                "nativeSize": [
+                  314,
+                  206
+                ],
+                "format": "RGB PNG",
+                "repositoryPNG": "docs/chapter-07/artwork/review/monorail-display/E05i_city_stable_v01_314x206.png",
+                "repositoryGitBlob": "4dee89624b4f0da36f071dae10a82c86adc076e7",
+                "nativeSHA256": "e866a24853eb69eb0b34fd4e55fd78119f972f0a54a506e5a034de8761ad042b",
+                "preview": "docs/chapter-07/artwork/review/monorail-display/E05i_city_stable_v01_4x.png",
+                "previewGitBlob": "f0cd934541f7e36e39bdfd229780661e9b2728e2",
+                "previewSHA256": "04af67cb6cd807496f32de0abb628bc4d5a2a18576e2f2b9f12a1a1c34f04e22",
+                "displayScale": 4,
+                "deltaParent": "docs/chapter-07/artwork/review/monorail-carriage/E05a_city_clean_v01_314x206.png",
+                "deltaMask": "docs/chapter-07/artwork/review/monorail-display/qa/E05i_city_stable_v01_delta_mask_314x206.png",
+                "deltaPixels": 641,
+                "scope": "Review only: left primary aperture local state; right and cabin exact corresponding clean destination. OSD reveal/pose not persistent; no canonical/runtime binding."
+              },
+              "residential": {
+                "revision": "E05i_residential_stable_v01_314x206",
+                "label": "residential / stable",
+                "status": "candidate-pending-owner-review",
+                "nativeSize": [
+                  314,
+                  206
+                ],
+                "format": "RGB PNG",
+                "repositoryPNG": "docs/chapter-07/artwork/review/monorail-display/E05i_residential_stable_v01_314x206.png",
+                "repositoryGitBlob": "b1023dd721067ef75daa68c371cdafcedf505117",
+                "nativeSHA256": "fad09fb5b7a8bae2bc5d62eff624d1d21995cf4f39436757b93060aeee781828",
+                "preview": "docs/chapter-07/artwork/review/monorail-display/E05i_residential_stable_v01_4x.png",
+                "previewGitBlob": "68e91f557c410fd8c42470064c60a2a881b7f208",
+                "previewSHA256": "a0d8639fbc52ad7fa7ace5ffd12e9e667732f642d11eb1f7476614e94d2d65dc",
+                "displayScale": 4,
+                "deltaParent": "docs/chapter-07/artwork/review/monorail-carriage/E05b_residential_clean_v01_314x206.png",
+                "deltaMask": "docs/chapter-07/artwork/review/monorail-display/qa/E05i_residential_stable_v01_delta_mask_314x206.png",
+                "deltaPixels": 641,
+                "scope": "Review only: left primary aperture local state; right and cabin exact corresponding clean destination. OSD reveal/pose not persistent; no canonical/runtime binding."
+              },
+              "exchange": {
+                "revision": "E05i_exchange_stable_v01_314x206",
+                "label": "exchange / stable",
+                "status": "candidate-pending-owner-review",
+                "nativeSize": [
+                  314,
+                  206
+                ],
+                "format": "RGB PNG",
+                "repositoryPNG": "docs/chapter-07/artwork/review/monorail-display/E05i_exchange_stable_v01_314x206.png",
+                "repositoryGitBlob": "3b34b672f4271f6e9c2e21d6660ea63dd44e8b2c",
+                "nativeSHA256": "95f7ae77ad74f7d34810777937a4018e0ea0ed640be5f2e7db665ed9229d60c0",
+                "preview": "docs/chapter-07/artwork/review/monorail-display/E05i_exchange_stable_v01_4x.png",
+                "previewGitBlob": "6b8edf5ed25d70d0dc486d6ba36c2f48205730d2",
+                "previewSHA256": "94b28cb641f446abbfcdb575af9a96eaf91700d0e99186661f3133cb44d3797c",
+                "displayScale": 4,
+                "deltaParent": "docs/chapter-07/artwork/review/monorail-carriage/E05c_exchange_clean_v01_314x206.png",
+                "deltaMask": "docs/chapter-07/artwork/review/monorail-display/qa/E05i_exchange_stable_v01_delta_mask_314x206.png",
+                "deltaPixels": 641,
+                "scope": "Review only: left primary aperture local state; right and cabin exact corresponding clean destination. OSD reveal/pose not persistent; no canonical/runtime binding."
+              },
+              "riverside": {
+                "revision": "E05i_riverside_stable_v01_314x206",
+                "label": "riverside / stable",
+                "status": "candidate-pending-owner-review",
+                "nativeSize": [
+                  314,
+                  206
+                ],
+                "format": "RGB PNG",
+                "repositoryPNG": "docs/chapter-07/artwork/review/monorail-display/E05i_riverside_stable_v01_314x206.png",
+                "repositoryGitBlob": "32e256de8ae11c4f053ce46d7ba809942ec627ae",
+                "nativeSHA256": "bc84ecdcace087117e5e304390bd8a88689cf2f42e1e3abcb03e5f80ef491d77",
+                "preview": "docs/chapter-07/artwork/review/monorail-display/E05i_riverside_stable_v01_4x.png",
+                "previewGitBlob": "79eb91d281af330a69905a1046ed852361edd6b4",
+                "previewSHA256": "4fcc2c8a9d8803041d03952c32a3c724fe5f5b40344fa633a434ac2e2b605846",
+                "displayScale": 4,
+                "deltaParent": "docs/chapter-07/artwork/review/monorail-carriage/E05d_riverside_clean_v01_314x206.png",
+                "deltaMask": "docs/chapter-07/artwork/review/monorail-display/qa/E05i_riverside_stable_v01_delta_mask_314x206.png",
+                "deltaPixels": 641,
+                "scope": "Review only: left primary aperture local state; right and cabin exact corresponding clean destination. OSD reveal/pose not persistent; no canonical/runtime binding."
+              }
+            },
+            "stable_washed": {
+              "city": {
+                "revision": "E05j_city_stable_washed_v01_314x206",
+                "label": "city / stable_washed",
+                "status": "candidate-pending-owner-review",
+                "nativeSize": [
+                  314,
+                  206
+                ],
+                "format": "RGB PNG",
+                "repositoryPNG": "docs/chapter-07/artwork/review/monorail-display/E05j_city_stable_washed_v01_314x206.png",
+                "repositoryGitBlob": "f02d8f0487a819bcd375f86bdd558159f9918510",
+                "nativeSHA256": "ec256be96a5351f165c576547f899d620cff27db4a23194d73cbcc1081d462f7",
+                "preview": "docs/chapter-07/artwork/review/monorail-display/E05j_city_stable_washed_v01_4x.png",
+                "previewGitBlob": "58caaae5e121c8a2a174efbf10f72f0258486b5c",
+                "previewSHA256": "1e16a6e7eff5cc2ac1c1afba7c5780701c92aa121b486185647137ff72ee54b8",
+                "displayScale": 4,
+                "deltaParent": "docs/chapter-07/artwork/review/monorail-carriage/E05a_city_clean_v01_314x206.png",
+                "deltaMask": "docs/chapter-07/artwork/review/monorail-display/qa/E05j_city_stable_washed_v01_delta_mask_314x206.png",
+                "deltaPixels": 4652,
+                "scope": "Review only: left primary aperture local state; right and cabin exact corresponding clean destination. OSD reveal/pose not persistent; no canonical/runtime binding."
+              },
+              "residential": {
+                "revision": "E05j_residential_stable_washed_v01_314x206",
+                "label": "residential / stable_washed",
+                "status": "candidate-pending-owner-review",
+                "nativeSize": [
+                  314,
+                  206
+                ],
+                "format": "RGB PNG",
+                "repositoryPNG": "docs/chapter-07/artwork/review/monorail-display/E05j_residential_stable_washed_v01_314x206.png",
+                "repositoryGitBlob": "91d5b5b5a1e68c700f0bf41aa8d23b8fa1793b37",
+                "nativeSHA256": "a84b64d154282d728854e5353b6e98c0a7def8e0eca612e6b0e579958df85c21",
+                "preview": "docs/chapter-07/artwork/review/monorail-display/E05j_residential_stable_washed_v01_4x.png",
+                "previewGitBlob": "eaad754b1204108c7dafe79a5a2c68204bdf113f",
+                "previewSHA256": "8539ff210b3a5897fc5e8805b5f76d4b47651c496ada955915ae234f65cbd527",
+                "displayScale": 4,
+                "deltaParent": "docs/chapter-07/artwork/review/monorail-carriage/E05b_residential_clean_v01_314x206.png",
+                "deltaMask": "docs/chapter-07/artwork/review/monorail-display/qa/E05j_residential_stable_washed_v01_delta_mask_314x206.png",
+                "deltaPixels": 4652,
+                "scope": "Review only: left primary aperture local state; right and cabin exact corresponding clean destination. OSD reveal/pose not persistent; no canonical/runtime binding."
+              },
+              "exchange": {
+                "revision": "E05j_exchange_stable_washed_v01_314x206",
+                "label": "exchange / stable_washed",
+                "status": "candidate-pending-owner-review",
+                "nativeSize": [
+                  314,
+                  206
+                ],
+                "format": "RGB PNG",
+                "repositoryPNG": "docs/chapter-07/artwork/review/monorail-display/E05j_exchange_stable_washed_v01_314x206.png",
+                "repositoryGitBlob": "0132f4f4aa42df5aea31097bde74e9c26b26a36a",
+                "nativeSHA256": "ecca5af12e37cf7935fa744a92e3663318dbddf52ee30c9679c8b5a57b974b4b",
+                "preview": "docs/chapter-07/artwork/review/monorail-display/E05j_exchange_stable_washed_v01_4x.png",
+                "previewGitBlob": "86f8a461eee4e18175adad36e9e26e2169a2ce4b",
+                "previewSHA256": "22495ee720f3b436883564a34fdf48ff686ece213c13ce492dae58732bd37e04",
+                "displayScale": 4,
+                "deltaParent": "docs/chapter-07/artwork/review/monorail-carriage/E05c_exchange_clean_v01_314x206.png",
+                "deltaMask": "docs/chapter-07/artwork/review/monorail-display/qa/E05j_exchange_stable_washed_v01_delta_mask_314x206.png",
+                "deltaPixels": 4652,
+                "scope": "Review only: left primary aperture local state; right and cabin exact corresponding clean destination. OSD reveal/pose not persistent; no canonical/runtime binding."
+              },
+              "riverside": {
+                "revision": "E05j_riverside_stable_washed_v01_314x206",
+                "label": "riverside / stable_washed",
+                "status": "candidate-pending-owner-review",
+                "nativeSize": [
+                  314,
+                  206
+                ],
+                "format": "RGB PNG",
+                "repositoryPNG": "docs/chapter-07/artwork/review/monorail-display/E05j_riverside_stable_washed_v01_314x206.png",
+                "repositoryGitBlob": "4b8debe5676ff2e9fe6cd67376018d6de12381bc",
+                "nativeSHA256": "cbdff2ed44f0fad5a223eaa0f1c83c51b534bbbaa017edba29ec273bb395338b",
+                "preview": "docs/chapter-07/artwork/review/monorail-display/E05j_riverside_stable_washed_v01_4x.png",
+                "previewGitBlob": "6080ad138b23c7a4f54df71dfb6f1034c1747f52",
+                "previewSHA256": "1598cc20d392bbc31a653ec617ba525d58ce5e0ecc11880c5c3e6a4f05314c90",
+                "displayScale": 4,
+                "deltaParent": "docs/chapter-07/artwork/review/monorail-carriage/E05d_riverside_clean_v01_314x206.png",
+                "deltaMask": "docs/chapter-07/artwork/review/monorail-display/qa/E05j_riverside_stable_washed_v01_delta_mask_314x206.png",
+                "deltaPixels": 4652,
+                "scope": "Review only: left primary aperture local state; right and cabin exact corresponding clean destination. OSD reveal/pose not persistent; no canonical/runtime binding."
+              }
+            },
+            "disabled": {
+              "city": {
+                "revision": "E05k_city_disabled_v01_314x206",
+                "label": "city / disabled",
+                "status": "candidate-pending-owner-review",
+                "nativeSize": [
+                  314,
+                  206
+                ],
+                "format": "RGB PNG",
+                "repositoryPNG": "docs/chapter-07/artwork/review/monorail-display/E05k_city_disabled_v01_314x206.png",
+                "repositoryGitBlob": "68f6b1cf7d3f91969a9fbf5441eb4eeb2fb76a61",
+                "nativeSHA256": "9c20190eab9820796c3ec96f9326f74891553c2c198556ece4a6ad03464fa023",
+                "preview": "docs/chapter-07/artwork/review/monorail-display/E05k_city_disabled_v01_4x.png",
+                "previewGitBlob": "78bdc67e04c1434b5c5b08f51eacffdf205db831",
+                "previewSHA256": "2da1af7cad639f1961de0aaf1b3bd1460c651d3db8909703e42ea5d220462cb0",
+                "displayScale": 4,
+                "deltaParent": "docs/chapter-07/artwork/review/monorail-carriage/E05a_city_clean_v01_314x206.png",
+                "deltaMask": "docs/chapter-07/artwork/review/monorail-display/qa/E05k_city_disabled_v01_delta_mask_314x206.png",
+                "deltaPixels": 4652,
+                "scope": "Review only: left primary aperture local state; right and cabin exact corresponding clean destination. OSD reveal/pose not persistent; no canonical/runtime binding."
+              },
+              "residential": {
+                "revision": "E05k_residential_disabled_v01_314x206",
+                "label": "residential / disabled",
+                "status": "candidate-pending-owner-review",
+                "nativeSize": [
+                  314,
+                  206
+                ],
+                "format": "RGB PNG",
+                "repositoryPNG": "docs/chapter-07/artwork/review/monorail-display/E05k_residential_disabled_v01_314x206.png",
+                "repositoryGitBlob": "94d2db30276ad3e90a349d9a16b5aaf976720527",
+                "nativeSHA256": "76a72895d2457513c6f6ce6b4c4e67fec9b2ece18d2960a8ed77ff65c885fa4c",
+                "preview": "docs/chapter-07/artwork/review/monorail-display/E05k_residential_disabled_v01_4x.png",
+                "previewGitBlob": "9f713e9fc60b5b4998d248fd6dea161f70f37aff",
+                "previewSHA256": "0cb57a37b4ee5e0c4bbf7d3683f8f2ffc35d9df68c40659fbfa11a0977a17039",
+                "displayScale": 4,
+                "deltaParent": "docs/chapter-07/artwork/review/monorail-carriage/E05b_residential_clean_v01_314x206.png",
+                "deltaMask": "docs/chapter-07/artwork/review/monorail-display/qa/E05k_residential_disabled_v01_delta_mask_314x206.png",
+                "deltaPixels": 4652,
+                "scope": "Review only: left primary aperture local state; right and cabin exact corresponding clean destination. OSD reveal/pose not persistent; no canonical/runtime binding."
+              },
+              "exchange": {
+                "revision": "E05k_exchange_disabled_v01_314x206",
+                "label": "exchange / disabled",
+                "status": "candidate-pending-owner-review",
+                "nativeSize": [
+                  314,
+                  206
+                ],
+                "format": "RGB PNG",
+                "repositoryPNG": "docs/chapter-07/artwork/review/monorail-display/E05k_exchange_disabled_v01_314x206.png",
+                "repositoryGitBlob": "1bf6e13ce267a51fc2d9583fffc5be0646c81f62",
+                "nativeSHA256": "e17ff7c836a831f29388618738523c00f0318561b5ee4a3a72b2904fbeefb915",
+                "preview": "docs/chapter-07/artwork/review/monorail-display/E05k_exchange_disabled_v01_4x.png",
+                "previewGitBlob": "4423c074378c6c92fb302fee2157b2212a472115",
+                "previewSHA256": "da22a8c6c5b6d42e05f63a053e12e4126a18c0be1151999c3c46ab8d329fb666",
+                "displayScale": 4,
+                "deltaParent": "docs/chapter-07/artwork/review/monorail-carriage/E05c_exchange_clean_v01_314x206.png",
+                "deltaMask": "docs/chapter-07/artwork/review/monorail-display/qa/E05k_exchange_disabled_v01_delta_mask_314x206.png",
+                "deltaPixels": 4652,
+                "scope": "Review only: left primary aperture local state; right and cabin exact corresponding clean destination. OSD reveal/pose not persistent; no canonical/runtime binding."
+              },
+              "riverside": {
+                "revision": "E05k_riverside_disabled_v01_314x206",
+                "label": "riverside / disabled",
+                "status": "candidate-pending-owner-review",
+                "nativeSize": [
+                  314,
+                  206
+                ],
+                "format": "RGB PNG",
+                "repositoryPNG": "docs/chapter-07/artwork/review/monorail-display/E05k_riverside_disabled_v01_314x206.png",
+                "repositoryGitBlob": "9357ad182f83adc846287d318375a3af88d8b783",
+                "nativeSHA256": "9dfc88e89ce323387be36f0544145a86b37af715d6ecfcfbc62a4f2d82daea64",
+                "preview": "docs/chapter-07/artwork/review/monorail-display/E05k_riverside_disabled_v01_4x.png",
+                "previewGitBlob": "e55c19da9094e51a049f753650385c540accff3f",
+                "previewSHA256": "22d53132e209d16ea4120d262a4f735b179cfd77a351344f2f2dfb9a2160ae14",
+                "displayScale": 4,
+                "deltaParent": "docs/chapter-07/artwork/review/monorail-carriage/E05d_riverside_clean_v01_314x206.png",
+                "deltaMask": "docs/chapter-07/artwork/review/monorail-display/qa/E05k_riverside_disabled_v01_delta_mask_314x206.png",
+                "deltaPixels": 4652,
+                "scope": "Review only: left primary aperture local state; right and cabin exact corresponding clean destination. OSD reveal/pose not persistent; no canonical/runtime binding."
+              }
+            }
+          },
+          "previewTimingRuling": "Physical flag dark/washed/disabled only affecting left; stable_washed when stable after contrast adjustment. PLAY / PROGRAM 04 overlay only at reveal cue if folded-result support validated; use exact clean or washed without OSD for continuing stable. Collapse-line city proof is QA only. No arrival override or result timing claimed."
         },
         {
           "id": "panel_loose_detached",
