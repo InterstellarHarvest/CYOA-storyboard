@@ -165,10 +165,10 @@
     {
       "batch": "E",
       "title": "Monorail of Tomorrow",
-      "status": "E04-approved-E01-E03-P06-E05a-c-pending-review-rest-planned",
+      "status": "E04-approved-E01-E03-P06-E05a-d-pending-review-rest-planned",
       "stationPilotReceipt": "docs/chapter-07/artwork/review/monorail-station-pilot/CH7_MONORAIL_STATION_RECEIPT.json",
       "stationPilotReviewIndex": "docs/chapter-07/artwork/review/monorail-station-pilot/README.md",
-      "latestCheckpoint": "docs/chapter-07/artwork/review/monorail-floor-panel/CONTINUATION_CHECKPOINT.md",
+      "latestCheckpoint": "docs/chapter-07/artwork/review/monorail-arrival/CONTINUATION_CHECKPOINT.md",
       "stationTitleRevisionReceipt": "docs/chapter-07/artwork/review/monorail-station-pilot/title-v02/CH7_E01_TITLE_REVISION_RECEIPT.json",
       "stationTitleRevisionReviewIndex": "docs/chapter-07/artwork/review/monorail-station-pilot/title-v02/README.md",
       "attendantPortraitReceipt": "docs/chapter-07/artwork/review/monorail-attendant-portrait/CH7_MONORAIL_ATTENDANT_PORTRAIT_RECEIPT.json",
@@ -183,7 +183,9 @@
       "displayCarriageReceipt": "docs/chapter-07/artwork/review/monorail-display/CH7_E05_DISPLAY_RECEIPT.json",
       "displayCarriageReviewIndex": "docs/chapter-07/artwork/review/monorail-display/README.md",
       "panelCarriageReceipt": "docs/chapter-07/artwork/review/monorail-floor-panel/CH7_E05_PANEL_RECEIPT.json",
-      "panelCarriageReviewIndex": "docs/chapter-07/artwork/review/monorail-floor-panel/README.md"
+      "panelCarriageReviewIndex": "docs/chapter-07/artwork/review/monorail-floor-panel/README.md",
+      "platformArrivalReceipt": "docs/chapter-07/artwork/review/monorail-arrival/CH7_E05_PLATFORM_ARRIVAL_RECEIPT.json",
+      "platformArrivalReviewIndex": "docs/chapter-07/artwork/review/monorail-arrival/README.md"
     },
     {
       "batch": "F",
@@ -3457,7 +3459,7 @@
       "format": "opaque PNG",
       "brief": "Solo empty carriage with one-seat passenger POV, TV-like windows concealed initially, luggage rack, announcements panel, floor trim, passenger door. Identical geometry for all destination media and later faults.",
       "storyboardStatus": "not-started",
-      "status": "master-clean-media-display-panel-candidates-pending-owner-review-arrival-planned",
+      "status": "master-clean-media-display-panel-platform-candidates-pending-owner-review",
       "nodes": [
         "ch7_mono_depart",
         "ch7_mono_scenery",
@@ -4305,14 +4307,186 @@
         {
           "id": "arrival_platform",
           "anchors": [
+            "ch7_mono_depart",
             "ch7_mono_arrival"
           ],
           "trigger": "Arrival node after playback; actual original station recognizable through opened passenger door",
           "brief": "Use original booth/stair/columns continuity; distinguish simulated arrival windows from actual doorway. Override destination-dependent windows only as prose supports.",
           "priority": "required",
-          "status": "planned-unstarted",
+          "status": "candidates-pending-owner-review",
           "selected": null,
-          "notes": "Anchor candidates, not final selector predicates; validate against full graph, compact results and actual viewer/game support before canonical binding."
+          "notes": "Anchor candidates, not final selector predicates; validate against full graph, compact results and actual viewer/game support before canonical binding.",
+          "proposedCalibrated": {
+            "predeparture_closed": {
+              "revision": "E05p_platform_predeparture_closed_v01_314x206",
+              "label": "predeparture_closed",
+              "status": "candidate-pending-owner-review",
+              "nativeSize": [
+                314,
+                206
+              ],
+              "format": "RGB PNG",
+              "repositoryPNG": "docs/chapter-07/artwork/review/monorail-arrival/E05p_platform_predeparture_closed_v01_314x206.png",
+              "repositoryGitBlob": "32bda5d5307f21801cef8bdf3f45e50fc6189850",
+              "nativeSHA256": "cd8a70778ba7f130c5014fc20ecaf73aba6214d8d1c8b9c008cc939fb42e9bfa",
+              "preview": "docs/chapter-07/artwork/review/monorail-arrival/E05p_platform_predeparture_closed_v01_4x.png",
+              "previewGitBlob": "d3092a74095eb828a1555c2e86e457e40f50ee09",
+              "previewSHA256": "592e42ad12ffe8ae87a03bbfa7d440de0f003d86c94638b344b0e60e0da5fa3d",
+              "displayScale": 4,
+              "deltaParent": "docs/chapter-07/artwork/review/monorail-carriage/E05a_city_clean_v01_314x206.png",
+              "deltaMask": "docs/chapter-07/artwork/review/monorail-arrival/qa/E05p_platform_predeparture_closed_v01_delta_mask_314x206.png",
+              "deltaPixels": 9151,
+              "panel": "intact",
+              "display": "visible",
+              "doorOpen": false,
+              "scope": "Review only. Exact independent windows, one passenger door and pressure panel masks; generic common arrival tape, actual original platform through open door. See receipt for persistent state composition tests. No runtime timing or binding."
+            },
+            "boarding_open": {
+              "revision": "E05q_platform_boarding_open_v01_314x206",
+              "label": "boarding_open",
+              "status": "candidate-pending-owner-review",
+              "nativeSize": [
+                314,
+                206
+              ],
+              "format": "RGB PNG",
+              "repositoryPNG": "docs/chapter-07/artwork/review/monorail-arrival/E05q_platform_boarding_open_v01_314x206.png",
+              "repositoryGitBlob": "140ae59ea6111a7e28cd92dbcf0ce1247f1c15e9",
+              "nativeSHA256": "802432fa4839a248f5809fb8c0fbf81c90fda14372f195b46a4fc4397edabbc9",
+              "preview": "docs/chapter-07/artwork/review/monorail-arrival/E05q_platform_boarding_open_v01_4x.png",
+              "previewGitBlob": "4bade6fa09a5b3723679618b4cc3d7fed6c20533",
+              "previewSHA256": "b4f69ee578b2515db7d56a3cd5836eb5a72a0f180b4def139966c22c3d7e5c7a",
+              "displayScale": 4,
+              "deltaParent": "docs/chapter-07/artwork/review/monorail-carriage/E05a_city_clean_v01_314x206.png",
+              "deltaMask": "docs/chapter-07/artwork/review/monorail-arrival/qa/E05q_platform_boarding_open_v01_delta_mask_314x206.png",
+              "deltaPixels": 11266,
+              "panel": "intact",
+              "display": "visible",
+              "doorOpen": true,
+              "scope": "Review only. Exact independent windows, one passenger door and pressure panel masks; generic common arrival tape, actual original platform through open door. See receipt for persistent state composition tests. No runtime timing or binding."
+            },
+            "arrival_playback_closed": {
+              "revision": "E05r_arrival_playback_closed_v01_314x206",
+              "label": "arrival_playback_closed",
+              "status": "candidate-pending-owner-review",
+              "nativeSize": [
+                314,
+                206
+              ],
+              "format": "RGB PNG",
+              "repositoryPNG": "docs/chapter-07/artwork/review/monorail-arrival/E05r_arrival_playback_closed_v01_314x206.png",
+              "repositoryGitBlob": "9e02f70645b91cebf82b5d858018b025b86b8434",
+              "nativeSHA256": "601fa73180b2600af5dfe7d9d77d9568fbe5323fa8255058b8eb6909ce4f9dfb",
+              "preview": "docs/chapter-07/artwork/review/monorail-arrival/E05r_arrival_playback_closed_v01_4x.png",
+              "previewGitBlob": "bad65e7a43b0139dbd62fdaf503965600d99dce7",
+              "previewSHA256": "d63302d41b3083fea2a860323caf5e7d34a2f151b6661dfd6569be96783e192f",
+              "displayScale": 4,
+              "deltaParent": "docs/chapter-07/artwork/review/monorail-carriage/E05a_city_clean_v01_314x206.png",
+              "deltaMask": "docs/chapter-07/artwork/review/monorail-arrival/qa/E05r_arrival_playback_closed_v01_delta_mask_314x206.png",
+              "deltaPixels": 9356,
+              "panel": "loose",
+              "display": "visible",
+              "doorOpen": false,
+              "scope": "Review only. Exact independent windows, one passenger door and pressure panel masks; generic common arrival tape, actual original platform through open door. See receipt for persistent state composition tests. No runtime timing or binding."
+            },
+            "arrival_open_visible": {
+              "revision": "E05s_arrival_open_visible_v01_314x206",
+              "label": "arrival_open_visible",
+              "status": "candidate-pending-owner-review",
+              "nativeSize": [
+                314,
+                206
+              ],
+              "format": "RGB PNG",
+              "repositoryPNG": "docs/chapter-07/artwork/review/monorail-arrival/E05s_arrival_open_visible_v01_314x206.png",
+              "repositoryGitBlob": "d9852a447a5a76c8b33189c37db3abc00df73cca",
+              "nativeSHA256": "5d3d41f2db05530b921ebf719bc227ac03d15db0533f3099b573f4113fbe017c",
+              "preview": "docs/chapter-07/artwork/review/monorail-arrival/E05s_arrival_open_visible_v01_4x.png",
+              "previewGitBlob": "0da806e7aaac824d278edbb06a7adf5700ce7f2d",
+              "previewSHA256": "b96571fe96b1ee32286caa56ef8054f1294b48aaab0b6a96b7dafaf0aea20b5f",
+              "displayScale": 4,
+              "deltaParent": "docs/chapter-07/artwork/review/monorail-carriage/E05a_city_clean_v01_314x206.png",
+              "deltaMask": "docs/chapter-07/artwork/review/monorail-arrival/qa/E05s_arrival_open_visible_v01_delta_mask_314x206.png",
+              "deltaPixels": 11471,
+              "panel": "loose",
+              "display": "visible",
+              "doorOpen": true,
+              "scope": "Review only. Exact independent windows, one passenger door and pressure panel masks; generic common arrival tape, actual original platform through open door. See receipt for persistent state composition tests. No runtime timing or binding."
+            },
+            "arrival_open_washed": {
+              "revision": "E05t_arrival_open_washed_v01_314x206",
+              "label": "arrival_open_washed",
+              "status": "candidate-pending-owner-review",
+              "nativeSize": [
+                314,
+                206
+              ],
+              "format": "RGB PNG",
+              "repositoryPNG": "docs/chapter-07/artwork/review/monorail-arrival/E05t_arrival_open_washed_v01_314x206.png",
+              "repositoryGitBlob": "f373dd95a0a7d073d93bafa46a180426234a3c2d",
+              "nativeSHA256": "0423bf6dba6a57c7cb3733c9b2d5d46e3999f9f3c98094b1ef66e90de86563fe",
+              "preview": "docs/chapter-07/artwork/review/monorail-arrival/E05t_arrival_open_washed_v01_4x.png",
+              "previewGitBlob": "05973098b3566e19b992d84aaf3c67466440eac6",
+              "previewSHA256": "088a8bb40955bae16bfa27e2e34e3eec15dec4df8ce31f7e80f3aaef4d3befa2",
+              "displayScale": 4,
+              "deltaParent": "docs/chapter-07/artwork/review/monorail-carriage/E05a_city_clean_v01_314x206.png",
+              "deltaMask": "docs/chapter-07/artwork/review/monorail-arrival/qa/E05t_arrival_open_washed_v01_delta_mask_314x206.png",
+              "deltaPixels": 11471,
+              "panel": "loose",
+              "display": "washed",
+              "doorOpen": true,
+              "scope": "Review only. Exact independent windows, one passenger door and pressure panel masks; generic common arrival tape, actual original platform through open door. See receipt for persistent state composition tests. No runtime timing or binding."
+            },
+            "arrival_open_dark": {
+              "revision": "E05u_arrival_open_dark_v01_314x206",
+              "label": "arrival_open_dark",
+              "status": "candidate-pending-owner-review",
+              "nativeSize": [
+                314,
+                206
+              ],
+              "format": "RGB PNG",
+              "repositoryPNG": "docs/chapter-07/artwork/review/monorail-arrival/E05u_arrival_open_dark_v01_314x206.png",
+              "repositoryGitBlob": "e4779a203fa0f60f9fba6e8ccdb6bb69bc5ce2c9",
+              "nativeSHA256": "751ac7d7d81b223db07dd8149086e703b617540678f3b584deada2587592ad61",
+              "preview": "docs/chapter-07/artwork/review/monorail-arrival/E05u_arrival_open_dark_v01_4x.png",
+              "previewGitBlob": "d0af04c5d320314882e2a2de137f2e0747e5a910",
+              "previewSHA256": "8db131d5d8c01c5cce93cd2be525531c8b3cdf944d8032db892289b330617d8f",
+              "displayScale": 4,
+              "deltaParent": "docs/chapter-07/artwork/review/monorail-carriage/E05a_city_clean_v01_314x206.png",
+              "deltaMask": "docs/chapter-07/artwork/review/monorail-arrival/qa/E05u_arrival_open_dark_v01_delta_mask_314x206.png",
+              "deltaPixels": 11471,
+              "panel": "loose",
+              "display": "dark",
+              "doorOpen": true,
+              "scope": "Review only. Exact independent windows, one passenger door and pressure panel masks; generic common arrival tape, actual original platform through open door. See receipt for persistent state composition tests. No runtime timing or binding."
+            },
+            "arrival_open_disabled": {
+              "revision": "E05v_arrival_open_disabled_v01_314x206",
+              "label": "arrival_open_disabled",
+              "status": "candidate-pending-owner-review",
+              "nativeSize": [
+                314,
+                206
+              ],
+              "format": "RGB PNG",
+              "repositoryPNG": "docs/chapter-07/artwork/review/monorail-arrival/E05v_arrival_open_disabled_v01_314x206.png",
+              "repositoryGitBlob": "9749334b1eca4dc88f674d0b958fac1d2d0f1d78",
+              "nativeSHA256": "56a002b15b2cd1581ec9bf83848cf32f82f62e7abb9690e418461b365249682f",
+              "preview": "docs/chapter-07/artwork/review/monorail-arrival/E05v_arrival_open_disabled_v01_4x.png",
+              "previewGitBlob": "bbf4bfd62c26c7b6132fad1b426feb6dbc8ce526",
+              "previewSHA256": "b32c15ef2110a9b6d8d6502e0cee11c1b51bd400c94e2507085f345a7f5f0383",
+              "displayScale": 4,
+              "deltaParent": "docs/chapter-07/artwork/review/monorail-carriage/E05a_city_clean_v01_314x206.png",
+              "deltaMask": "docs/chapter-07/artwork/review/monorail-arrival/qa/E05v_arrival_open_disabled_v01_delta_mask_314x206.png",
+              "deltaPixels": 11471,
+              "panel": "loose",
+              "display": "disabled",
+              "doorOpen": true,
+              "scope": "Review only. Exact independent windows, one passenger door and pressure panel masks; generic common arrival tape, actual original platform through open door. See receipt for persistent state composition tests. No runtime timing or binding."
+            }
+          },
+          "previewTimingRuling": "Predeparture original platform: closed after boarding. Generic common arrival tape shown before actual door opens. Actual door opens at arrival text[4]; no destination-specific playback thereafter. Dark/disabled left stays exactly dark/disabled; washed remains gray; stable uses visible or washed sans OSD. Loose normal panel proof; other pressure overlays retained. No binding or live cue support claimed."
         }
       ],
       "selected": null,
