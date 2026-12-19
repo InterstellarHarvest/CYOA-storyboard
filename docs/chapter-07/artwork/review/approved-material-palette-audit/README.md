@@ -2,6 +2,8 @@
 
 **Snapshot:** `20492bf1c59e395a24df925535a7ebc13cd2ba92`. Review branch only. No previous PNG, approval, register selection, narrative, gameplay artwork binding or deployment has been changed.
 
+**Subsequent owner authorization (2026-12-19):** the eight curtain corrections have been accepted into the review register, and the corrected fabric has been propagated to twelve dependent pending wide cabin states without promoting their approval status. See [implementation and acceptance](IMPLEMENTATION.md). The findings and original candidate status below describe the audit snapshot.
+
 Owner requested a retrospective check after the baggage material calibration exposed an important failure mode: one globally capped palette can sacrifice independent material hue ramps, converting gold, brown and red objects toward the neutral structural palette. The review criterion is **recognizable, coherent source-colored materials and preserved highlights/shadows at the native game resolution**, not a raw color-count target.
 
 ## Results
