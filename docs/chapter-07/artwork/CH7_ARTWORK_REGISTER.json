@@ -6883,7 +6883,7 @@
         "exactOutsideMaterialMask": true
       },
       "reviewReceipt": "docs/chapter-07/artwork/review/baggage-outbound/CH7_G05_G07_OUTBOUND_RECEIPT.json",
-      "reviewSheet": "docs/chapter-07/artwork/review/baggage-outbound/CH7_G05_G07_REVIEW_2x.png",
+      "reviewSheet": "docs/chapter-07/artwork/review/baggage-attendant-outline/CH7_G05_G07_NPC_REVISED_REVIEW_2x.png",
       "previewTimingRuling": "The visible rotating drums and escape platform serve the only wrapping node throughout the preparatory and active beats. Use the exact same native frame, not an artificial new action image. F08 death aftermath is separate. Confirm any future in-node transition support before binding."
     },
     {
@@ -6909,7 +6909,7 @@
       "variants": [],
       "selected": null,
       "proposedCalibrated": {
-        "revision": "G06_loading_platform_v01_314x206",
+        "revision": "G06_loading_platform_v02_natural_npc_edges_314x206",
         "label": "Outbound loading platform",
         "status": "candidate-pending-owner-review",
         "nativeSize": [
@@ -6917,15 +6917,15 @@
           206
         ],
         "format": "RGB PNG",
-        "repositoryPNG": "docs/chapter-07/artwork/review/baggage-outbound/G06_loading_platform_v01_314x206.png",
-        "repositoryGitBlob": "bc6d69fab801de6b56927b4ac8849bc5c3692f00",
-        "nativeSHA256": "5e4f4925983f9640fc97debb0b38b867f7d6fc8ae17cf53f602285df15762ba0",
-        "preview": "docs/chapter-07/artwork/review/baggage-outbound/G06_loading_platform_v01_4x.png",
-        "previewGitBlob": "54473a5530e37664ce31b89fc5268f2764c8111b",
-        "previewSHA256": "c0969f1655fe9ee324a1cb10684206f4f8cef076829e29a1fc94db300ce310b1",
+        "repositoryPNG": "docs/chapter-07/artwork/review/baggage-attendant-outline/G06_loading_platform_v02_natural_npc_edges_314x206.png",
+        "repositoryGitBlob": "da52f6bbaae07ea2347144d7bd1d691ef8e2cffa",
+        "nativeSHA256": "950e4fc64341ac915d482a0dca9a0db12de9c5f3dc2f3df62750eea7f2e35602",
+        "preview": "docs/chapter-07/artwork/review/baggage-attendant-outline/G06_loading_platform_v02_natural_npc_edges_4x.png",
+        "previewGitBlob": "87b66ff00a4e120405aba9de4dbfaddec175ee27",
+        "previewSHA256": "4cf754ff9653649f40fce6cb5f5ed50333070e700ed28b13189a2f2ca0698e88",
         "displayScale": 4,
-        "colors": 136,
-        "scope": "Small period motorized flatbed, loading arms, one reasonably sized manifest attendant and native PEDESTRIAN EXIT sign. Vehicle and baggage materials match G07.",
+        "colors": 172,
+        "scope": "Small period motorized flatbed, loading arms, one reasonably sized manifest attendant and native PEDESTRIAN EXIT sign. Vehicle and baggage materials match G07. Owner-directed removal of dark NPC contour; natural material-colored edges.",
         "materialCalibrationReceipt": "docs/chapter-07/artwork/review/baggage-outbound/CH7_G05_G07_OUTBOUND_RECEIPT.json",
         "materialChangedPixels": 2152,
         "materialAllowedMask": "docs/chapter-07/artwork/review/baggage-outbound/qa/loading_material_allowed.png",
@@ -6934,10 +6934,19 @@
         "letteringDeltaPixels": 452,
         "letteringAllowedMask": "docs/chapter-07/artwork/review/baggage-outbound/qa/loading_letter_allowed.png",
         "letteringDeltaMask": "docs/chapter-07/artwork/review/baggage-outbound/qa/loading_letter_delta.png",
-        "exactOutsideLetteringMask": true
+        "exactOutsideLetteringMask": true,
+        "previousNPCRevision": "G06_loading_platform_v01_314x206",
+        "previousNPCPNG": "docs/chapter-07/artwork/review/baggage-outbound/G06_loading_platform_v01_314x206.png",
+        "npcCorrectionReceipt": "docs/chapter-07/artwork/review/baggage-attendant-outline/CH7_G06_NPC_OUTLINE_RECEIPT.json",
+        "npcChangedPixels": 3443,
+        "npcAllowedMask": "docs/chapter-07/artwork/review/baggage-attendant-outline/qa/G06_npc_allowed_mask.png",
+        "npcDeltaMask": "docs/chapter-07/artwork/review/baggage-attendant-outline/qa/G06_npc_delta_mask.png",
+        "exactOutsideNPCMask": true
       },
-      "reviewReceipt": "docs/chapter-07/artwork/review/baggage-outbound/CH7_G05_G07_OUTBOUND_RECEIPT.json",
-      "reviewSheet": "docs/chapter-07/artwork/review/baggage-outbound/CH7_G05_G07_REVIEW_2x.png"
+      "reviewReceipt": "docs/chapter-07/artwork/review/baggage-attendant-outline/CH7_G06_NPC_OUTLINE_RECEIPT.json",
+      "reviewSheet": "docs/chapter-07/artwork/review/baggage-attendant-outline/CH7_G05_G07_NPC_REVISED_REVIEW_2x.png",
+      "previousReviewReceipt": "docs/chapter-07/artwork/review/baggage-outbound/CH7_G05_G07_OUTBOUND_RECEIPT.json",
+      "previousReviewSheet": "docs/chapter-07/artwork/review/baggage-outbound/CH7_G05_G07_REVIEW_2x.png"
     },
     {
       "id": "transportation/baggage_vehicle",
@@ -6986,7 +6995,7 @@
         "exactOutsideMaterialMask": true
       },
       "reviewReceipt": "docs/chapter-07/artwork/review/baggage-outbound/CH7_G05_G07_OUTBOUND_RECEIPT.json",
-      "reviewSheet": "docs/chapter-07/artwork/review/baggage-outbound/CH7_G05_G07_REVIEW_2x.png",
+      "reviewSheet": "docs/chapter-07/artwork/review/baggage-attendant-outline/CH7_G05_G07_NPC_REVISED_REVIEW_2x.png",
       "previewTimingRuling": "One departure/public-road transition POV at ch7_baggage_vehicle. Next node ch7_exchange_arrival uses I01 independent Exchange arrival image. No duplicate transit-state camera."
     },
     {
@@ -8934,7 +8943,8 @@
     "Owner B2 v03 feedback: cabinet lettering must be legible at game scale, not merely technically crisp. Enlarge physical label plates and use full uncondensed glyphs, consistent across action states; if an in-scene NPC appears coarse or fragmented, replace with a natural-proportioned figure with coherent shade clusters at appropriate environmental scale, not global quantization.",
     "Owner feedback 2026-12-17: Chapter 7 work is starting to look blurry from excessive detail and wide palettes. Hold C03/C04 v01 and C05 until balanced style calibration is accepted. Native unique RGB audit against approved Chapters 2,5,6 and Ch7 A/B/C is documented in docs/chapter-07/artwork/review/style-calibration-20261217/STYLE_CALIBRATION_RECEIPT.json. Prefer coherent connected clusters, discreet material ramps, direct native nearest-neighbor sampling; no interpolated redraws, noisy dithering or blanket forced 64-color quantization. Audit extreme palette counts, compare at native size. Do not replace approved B1/B2/C1/C2 or mix a redrawn master with earlier state variants without coordinated re-review.",
     "Nate approved balanced Chapter 7 style calibration 2026-12-17: retain meaningful detail, crisp native clusters and material ramps, shared calibrated palette; coordinate C02–C04 cabin remaster and defer C05 until corrected states are reviewed. Do not overwrite historical approved PNGs. See docs/chapter-07/artwork/review/style-calibration-20261217/STYLE_CALIBRATION_APPROVAL.json.",
-    "Owner material-palette gate 2026-12-19: compare source materials and native game pixels independently of global palette count. Preserve coherent source-derived hue/highlight/shadow ramps; use bounded local material fixes rather than blanket quantization. Carry accepted shared material changes to every compatible state, preserve occlusions and prior revisions, and keep unrelated pending approval status."
+    "Owner material-palette gate 2026-12-19: compare source materials and native game pixels independently of global palette count. Preserve coherent source-derived hue/highlight/shadow ramps; use bounded local material fixes rather than blanket quantization. Carry accepted shared material changes to every compatible state, preserve occlusions and prior revisions, and keep unrelated pending approval status.",
+    "Owner G06 feedback: main-scene NPCs must not have a continuous dark ink-like silhouette outline or outlined clothing shapes. Use material-colored edge shading and coherent natural clusters, matching approved B08 attendant; preserve readable proportion/pose and use a tight local correction when needed."
   ],
   "validation": {
     "registeredSceneRefs": 63,
