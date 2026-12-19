@@ -1,0 +1,757 @@
+{
+  "schema": "ch7-native-baggage-outbound-review-v1",
+  "status": "candidates-pending-owner-review",
+  "snapshot": "52b70d80abc9af93003a63e22ff1fc882eeac5ae",
+  "notForGameplay": true,
+  "scope": "G05-G07 independent main scene cameras. G05 active state uses same image because there is no separate node or persistent wrapping state. F08 aftermath separately planned; G07 uses transit view; I01 separate Exchange arrival.",
+  "method": "Nearest source sampling; no dither. Shared material-specific ramp across physical cases and a local attendant color ramp only when sampled fidelity improves. Exact native lettering. No scene reuse beyond G05 active/static cue.",
+  "materialRamps": {
+    "chestnut": [
+      [
+        60,
+        36,
+        28
+      ],
+      [
+        88,
+        45,
+        29
+      ],
+      [
+        92,
+        53,
+        38
+      ],
+      [
+        104,
+        50,
+        30
+      ],
+      [
+        106,
+        50,
+        29
+      ],
+      [
+        106,
+        52,
+        30
+      ],
+      [
+        111,
+        53,
+        29
+      ],
+      [
+        113,
+        68,
+        46
+      ],
+      [
+        120,
+        70,
+        46
+      ],
+      [
+        149,
+        73,
+        38
+      ],
+      [
+        161,
+        99,
+        61
+      ],
+      [
+        196,
+        108,
+        58
+      ],
+      [
+        201,
+        132,
+        82
+      ],
+      [
+        238,
+        161,
+        94
+      ]
+    ],
+    "caseTrim": [
+      [
+        174,
+        144,
+        133
+      ],
+      [
+        200,
+        155,
+        130
+      ],
+      [
+        202,
+        173,
+        138
+      ],
+      [
+        226,
+        173,
+        126
+      ],
+      [
+        236,
+        182,
+        132
+      ],
+      [
+        238,
+        201,
+        153
+      ],
+      [
+        253,
+        209,
+        146
+      ],
+      [
+        253,
+        224,
+        172
+      ],
+      [
+        253,
+        241,
+        203
+      ]
+    ],
+    "red": [
+      [
+        76,
+        36,
+        33
+      ],
+      [
+        96,
+        42,
+        39
+      ],
+      [
+        127,
+        56,
+        48
+      ],
+      [
+        131,
+        49,
+        40
+      ],
+      [
+        136,
+        48,
+        39
+      ],
+      [
+        136,
+        50,
+        41
+      ],
+      [
+        137,
+        56,
+        47
+      ],
+      [
+        157,
+        59,
+        47
+      ],
+      [
+        192,
+        80,
+        61
+      ],
+      [
+        195,
+        119,
+        85
+      ],
+      [
+        230,
+        144,
+        93
+      ]
+    ],
+    "teal": [
+      [
+        4,
+        94,
+        103
+      ],
+      [
+        5,
+        97,
+        105
+      ],
+      [
+        7,
+        97,
+        105
+      ],
+      [
+        9,
+        48,
+        56
+      ],
+      [
+        10,
+        94,
+        102
+      ],
+      [
+        12,
+        128,
+        132
+      ],
+      [
+        16,
+        97,
+        104
+      ],
+      [
+        19,
+        84,
+        90
+      ],
+      [
+        25,
+        155,
+        155
+      ],
+      [
+        49,
+        110,
+        110
+      ],
+      [
+        117,
+        195,
+        185
+      ]
+    ],
+    "gold": [
+      [
+        108,
+        63,
+        27
+      ],
+      [
+        146,
+        87,
+        31
+      ],
+      [
+        168,
+        101,
+        38
+      ],
+      [
+        174,
+        103,
+        35
+      ],
+      [
+        174,
+        105,
+        39
+      ],
+      [
+        194,
+        120,
+        42
+      ],
+      [
+        220,
+        127,
+        24
+      ],
+      [
+        228,
+        139,
+        33
+      ],
+      [
+        247,
+        167,
+        53
+      ],
+      [
+        249,
+        177,
+        73
+      ],
+      [
+        253,
+        200,
+        99
+      ]
+    ],
+    "skin": [
+      [
+        180,
+        114,
+        78
+      ],
+      [
+        211,
+        133,
+        87
+      ],
+      [
+        242,
+        155,
+        98
+      ],
+      [
+        250,
+        168,
+        109
+      ],
+      [
+        251,
+        163,
+        103
+      ],
+      [
+        251,
+        165,
+        106
+      ],
+      [
+        252,
+        168,
+        106
+      ],
+      [
+        252,
+        170,
+        111
+      ],
+      [
+        252,
+        176,
+        115
+      ],
+      [
+        253,
+        168,
+        109
+      ],
+      [
+        253,
+        173,
+        112
+      ]
+    ],
+    "khaki": [
+      [
+        178,
+        142,
+        118
+      ],
+      [
+        195,
+        158,
+        134
+      ],
+      [
+        222,
+        179,
+        141
+      ],
+      [
+        238,
+        197,
+        155
+      ],
+      [
+        244,
+        203,
+        158
+      ],
+      [
+        247,
+        205,
+        158
+      ],
+      [
+        248,
+        210,
+        166
+      ],
+      [
+        250,
+        218,
+        184
+      ],
+      [
+        251,
+        221,
+        185
+      ]
+    ],
+    "uniform": [
+      [
+        3,
+        45,
+        52
+      ],
+      [
+        6,
+        57,
+        64
+      ],
+      [
+        7,
+        108,
+        112
+      ],
+      [
+        8,
+        99,
+        105
+      ],
+      [
+        12,
+        102,
+        108
+      ],
+      [
+        13,
+        100,
+        105
+      ],
+      [
+        14,
+        105,
+        110
+      ],
+      [
+        15,
+        81,
+        86
+      ],
+      [
+        16,
+        33,
+        40
+      ],
+      [
+        18,
+        41,
+        47
+      ]
+    ]
+  },
+  "artwork": {
+    "wrapping": {
+      "native": {
+        "path": "G05_wrapping_drums_v01_314x206.png",
+        "bytes": 65581,
+        "sha256": "524d51c82094a8070b6a778da0c96d1e19ba14451c4d384587b55cea92a193f2",
+        "gitBlob": "2d8297bf3b4b6c77e7663f8a52a0ef8041bb752c"
+      },
+      "preview4x": {
+        "path": "G05_wrapping_drums_v01_4x.png",
+        "bytes": 96810,
+        "sha256": "b1a47d2bb48d45bf3f25d51b465964abf539f9712dec8052b8326020690f0529",
+        "gitBlob": "049db1eceffbb7579988d2f2682f4f9536e7b860"
+      },
+      "nativeDimensions": [
+        314,
+        206
+      ],
+      "format": "RGB",
+      "colors": 94,
+      "exactNearest": true,
+      "source": {
+        "path": "sources/G05_wrapping_imagegen.png",
+        "bytes": 1763425,
+        "sha256": "bc5a6d33fc1590a6e681a2300bfda946eb3b3187cf841c577eb44fa9f9f650d7",
+        "gitBlob": "b485a76d0c2df057c076aaa4e159bb43129c5346"
+      },
+      "materialProof": {
+        "baseColors": 90,
+        "changedPixels": 52,
+        "allowedMask": {
+          "path": "qa/wrapping_material_allowed.png",
+          "bytes": 186,
+          "sha256": "c406f6d8e5f2b082caad50d03454fbe3ce0a046abafc5db13cdd67ee13f52128",
+          "gitBlob": "08bd452c508534104569aa7ca21c175cd650fbe3"
+        },
+        "deltaMask": {
+          "path": "qa/wrapping_material_delta.png",
+          "bytes": 186,
+          "sha256": "c406f6d8e5f2b082caad50d03454fbe3ce0a046abafc5db13cdd67ee13f52128",
+          "gitBlob": "08bd452c508534104569aa7ca21c175cd650fbe3"
+        },
+        "exactOutsideMask": true,
+        "groups": {
+          "chestnut": {
+            "pixels": 52,
+            "sourceRGBMAEBefore": 15.526,
+            "sourceRGBMAEAfter": 11.628,
+            "adopted": true
+          },
+          "caseTrim": {
+            "pixels": 16,
+            "sourceRGBMAEBefore": 3.854,
+            "sourceRGBMAEAfter": 3.854,
+            "adopted": false
+          }
+        }
+      },
+      "labels": [],
+      "letterProof": null
+    },
+    "loading": {
+      "native": {
+        "path": "G06_loading_platform_v01_314x206.png",
+        "bytes": 76576,
+        "sha256": "5e4f4925983f9640fc97debb0b38b867f7d6fc8ae17cf53f602285df15762ba0",
+        "gitBlob": "bc6d69fab801de6b56927b4ac8849bc5c3692f00"
+      },
+      "preview4x": {
+        "path": "G06_loading_platform_v01_4x.png",
+        "bytes": 111991,
+        "sha256": "c0969f1655fe9ee324a1cb10684206f4f8cef076829e29a1fc94db300ce310b1",
+        "gitBlob": "54473a5530e37664ce31b89fc5268f2764c8111b"
+      },
+      "nativeDimensions": [
+        314,
+        206
+      ],
+      "format": "RGB",
+      "colors": 136,
+      "exactNearest": true,
+      "source": {
+        "path": "sources/G06_loading_imagegen.png",
+        "bytes": 1768134,
+        "sha256": "115aec0cc5d757068c6f6d4e08f9a6cd8bb1502dcfd2421fa8c9a7e1d133ce25",
+        "gitBlob": "38388a3cf61ac32152303253a0a17230f02f501b"
+      },
+      "materialProof": {
+        "baseColors": 90,
+        "changedPixels": 2152,
+        "allowedMask": {
+          "path": "qa/loading_material_allowed.png",
+          "bytes": 694,
+          "sha256": "edc1e9ad97924a0ccae277b6e34a43c083c1140395abcca0653125bfff53acef",
+          "gitBlob": "360430619e6a4093805fd5721cb8ecf74b8c3d8b"
+        },
+        "deltaMask": {
+          "path": "qa/loading_material_delta.png",
+          "bytes": 694,
+          "sha256": "edc1e9ad97924a0ccae277b6e34a43c083c1140395abcca0653125bfff53acef",
+          "gitBlob": "360430619e6a4093805fd5721cb8ecf74b8c3d8b"
+        },
+        "exactOutsideMask": true,
+        "groups": {
+          "chestnut": {
+            "pixels": 509,
+            "sourceRGBMAEBefore": 13.154,
+            "sourceRGBMAEAfter": 3.775,
+            "adopted": true
+          },
+          "red": {
+            "pixels": 478,
+            "sourceRGBMAEBefore": 15.049,
+            "sourceRGBMAEAfter": 5.559,
+            "adopted": true
+          },
+          "teal": {
+            "pixels": 514,
+            "sourceRGBMAEBefore": 8.158,
+            "sourceRGBMAEAfter": 7.643,
+            "adopted": true
+          },
+          "gold": {
+            "pixels": 355,
+            "sourceRGBMAEBefore": 19.148,
+            "sourceRGBMAEAfter": 5.536,
+            "adopted": true
+          },
+          "skin": {
+            "pixels": 296,
+            "sourceRGBMAEBefore": 14.783,
+            "sourceRGBMAEAfter": 4.114,
+            "adopted": true
+          },
+          "khaki": {
+            "pixels": 605,
+            "sourceRGBMAEBefore": 3.002,
+            "sourceRGBMAEAfter": 3.002,
+            "adopted": false
+          },
+          "uniform": {
+            "pixels": 1502,
+            "sourceRGBMAEBefore": 2.822,
+            "sourceRGBMAEAfter": 2.822,
+            "adopted": false
+          },
+          "caseTrim": {
+            "pixels": 401,
+            "sourceRGBMAEBefore": 5.2,
+            "sourceRGBMAEAfter": 5.2,
+            "adopted": false
+          }
+        }
+      },
+      "labels": [
+        {
+          "text": "PEDESTRIAN",
+          "allowedBox": [
+            201,
+            48,
+            292,
+            65
+          ],
+          "font": "display",
+          "drop": 0,
+          "scale": 1,
+          "glyphOrigin": [
+            214,
+            49
+          ],
+          "width": 65,
+          "height": 8
+        },
+        {
+          "text": "EXIT",
+          "allowedBox": [
+            201,
+            48,
+            292,
+            65
+          ],
+          "font": "display",
+          "drop": 0,
+          "scale": 1,
+          "glyphOrigin": [
+            235,
+            58
+          ],
+          "width": 23,
+          "height": 8
+        }
+      ],
+      "letterProof": {
+        "allowedMask": {
+          "path": "qa/loading_letter_allowed.png",
+          "bytes": 175,
+          "sha256": "8b20b818d82fa64acfb70cc6938e44bf2316947a6fc824a1b6022df351687574",
+          "gitBlob": "b998aab91602ae581cae29adf39ddf8ea6f63d14"
+        },
+        "deltaMask": {
+          "path": "qa/loading_letter_delta.png",
+          "bytes": 310,
+          "sha256": "e3c597e8a768ab4ab010dd5ebfff10ef4a408472a5ca224f89d3f0fdf8976468",
+          "gitBlob": "37a6614a0e38205a3dd96d5504f66a858ce68c0e"
+        },
+        "changedPixels": 452,
+        "exactOutsideMask": true
+      }
+    },
+    "vehicle": {
+      "native": {
+        "path": "G07_baggage_vehicle_POV_v01_314x206.png",
+        "bytes": 48419,
+        "sha256": "788b5b504e07a1938998ec56da21550662235033be3fe685595ec9748179c35f",
+        "gitBlob": "c17e79b536e83c7482a4bedc297da53e18f8bb1a"
+      },
+      "preview4x": {
+        "path": "G07_baggage_vehicle_POV_v01_4x.png",
+        "bytes": 73083,
+        "sha256": "beeeafa6d5a59decc055208966c863ee3626acde7dc920966c81a9349eae0025",
+        "gitBlob": "173540bc010c0b930b4295c756bf70cc8ac76411"
+      },
+      "nativeDimensions": [
+        314,
+        206
+      ],
+      "format": "RGB",
+      "colors": 126,
+      "exactNearest": true,
+      "source": {
+        "path": "sources/G07_vehicle_pov_imagegen.png",
+        "bytes": 1700045,
+        "sha256": "2e0c0ee4fd39da4ef9568d3b7e9c0ec1830ad4adc44a16c087ffdced30c6ed3c",
+        "gitBlob": "96112f35bda245f14d42dae5ce40d44c7f9841a6"
+      },
+      "materialProof": {
+        "baseColors": 90,
+        "changedPixels": 9149,
+        "allowedMask": {
+          "path": "qa/vehicle_material_allowed.png",
+          "bytes": 884,
+          "sha256": "c4cb1e06e0ed1d632dc91061e1751e6648a6d8078a60b9d3178b0658cd19ccc5",
+          "gitBlob": "e7094806c4324c9dd72289ecafe589e534003d8d"
+        },
+        "deltaMask": {
+          "path": "qa/vehicle_material_delta.png",
+          "bytes": 884,
+          "sha256": "c4cb1e06e0ed1d632dc91061e1751e6648a6d8078a60b9d3178b0658cd19ccc5",
+          "gitBlob": "e7094806c4324c9dd72289ecafe589e534003d8d"
+        },
+        "exactOutsideMask": true,
+        "groups": {
+          "chestnut": {
+            "pixels": 6082,
+            "sourceRGBMAEBefore": 4.307,
+            "sourceRGBMAEAfter": 3.58,
+            "adopted": true
+          },
+          "red": {
+            "pixels": 2996,
+            "sourceRGBMAEBefore": 5.354,
+            "sourceRGBMAEAfter": 5.354,
+            "adopted": false
+          },
+          "teal": {
+            "pixels": 2661,
+            "sourceRGBMAEBefore": 4.238,
+            "sourceRGBMAEAfter": 4.034,
+            "adopted": true
+          },
+          "gold": {
+            "pixels": 406,
+            "sourceRGBMAEBefore": 13.194,
+            "sourceRGBMAEAfter": 6.058,
+            "adopted": true
+          },
+          "caseTrim": {
+            "pixels": 1390,
+            "sourceRGBMAEBefore": 5.654,
+            "sourceRGBMAEAfter": 5.654,
+            "adopted": false
+          }
+        }
+      },
+      "labels": [],
+      "letterProof": null
+    }
+  },
+  "reviewSheet": {
+    "path": "CH7_G05_G07_REVIEW_2x.png",
+    "bytes": 358947,
+    "sha256": "ac79ce6102bddc91a5eace0cd2fee1fd13332045fdf1d6e7be82a47ef36b6ac9",
+    "gitBlob": "6517491eb05216294cdf41dd33546c688867d69e"
+  },
+  "sourceComparison": {
+    "path": "CH7_G05_G07_MATERIAL_SOURCE_COMPARISON_1x.png",
+    "bytes": 557615,
+    "sha256": "528b296fb01ca9ce851aedc49dc6299d6a009dccc282897d0b15855b2d923586",
+    "gitBlob": "98ee80aebc1aae0c9cfac244b11af9e80f0b3343"
+  },
+  "priorFoundation": "docs/chapter-07/artwork/review/baggage-material-calibration/G04_industrial_baggage_sorting_v02_material_ramps_314x206.png"
+}

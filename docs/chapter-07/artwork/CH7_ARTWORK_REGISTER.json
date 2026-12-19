@@ -6810,7 +6810,7 @@
       "format": "opaque PNG",
       "brief": "Huge rotating wrapping drums on outbound conveyor and visible maintenance escape platform/railing. No gore. F08 separately.",
       "storyboardStatus": "not-started",
-      "status": "planned-unstarted",
+      "status": "candidate-pending-owner-review",
       "nodes": [
         "ch7_baggage_wrap",
         "ch7_f08"
@@ -6827,12 +6827,64 @@
           "trigger": "Node/line sequence: preparing then drums start",
           "brief": "Local state of rotating wrapper and accessible maintenance platform. F08 separate aftermath.",
           "priority": "required",
-          "status": "planned-unstarted",
+          "status": "candidate-pending-owner-review",
           "selected": null,
-          "notes": "Anchor candidates, not final selector predicates; validate against full graph, compact results and actual viewer/game support before canonical binding."
+          "notes": "Anchor candidates, not final selector predicates; validate against full graph, compact results and actual viewer/game support before canonical binding.",
+          "proposedCalibrated": {
+            "revision": "G05_wrapping_drums_v01_314x206",
+            "label": "Wrapping drums / maintenance platform",
+            "status": "candidate-pending-owner-review",
+            "nativeSize": [
+              314,
+              206
+            ],
+            "format": "RGB PNG",
+            "repositoryPNG": "docs/chapter-07/artwork/review/baggage-outbound/G05_wrapping_drums_v01_314x206.png",
+            "repositoryGitBlob": "2d8297bf3b4b6c77e7663f8a52a0ef8041bb752c",
+            "nativeSHA256": "524d51c82094a8070b6a778da0c96d1e19ba14451c4d384587b55cea92a193f2",
+            "preview": "docs/chapter-07/artwork/review/baggage-outbound/G05_wrapping_drums_v01_4x.png",
+            "previewGitBlob": "049db1eceffbb7579988d2f2682f4f9536e7b860",
+            "previewSHA256": "b1a47d2bb48d45bf3f25d51b465964abf539f9712dec8052b8326020690f0529",
+            "displayScale": 4,
+            "colors": 94,
+            "scope": "Active approach on outbound conveyor, huge mechanically identifiable drums, right-side maintenance platform. No player face, no gore. F08 aftermath remains a separate planned death artwork.",
+            "materialCalibrationReceipt": "docs/chapter-07/artwork/review/baggage-outbound/CH7_G05_G07_OUTBOUND_RECEIPT.json",
+            "materialChangedPixels": 52,
+            "materialAllowedMask": "docs/chapter-07/artwork/review/baggage-outbound/qa/wrapping_material_allowed.png",
+            "materialDeltaMask": "docs/chapter-07/artwork/review/baggage-outbound/qa/wrapping_material_delta.png",
+            "exactOutsideMaterialMask": true
+          },
+          "previewTimingRuling": "Exact same active-machine camera/native bytes; no independent state image required for this folded line-level cue. No new runtime predicates."
         }
       ],
-      "selected": null
+      "selected": null,
+      "proposedCalibrated": {
+        "revision": "G05_wrapping_drums_v01_314x206",
+        "label": "Wrapping drums / maintenance platform",
+        "status": "candidate-pending-owner-review",
+        "nativeSize": [
+          314,
+          206
+        ],
+        "format": "RGB PNG",
+        "repositoryPNG": "docs/chapter-07/artwork/review/baggage-outbound/G05_wrapping_drums_v01_314x206.png",
+        "repositoryGitBlob": "2d8297bf3b4b6c77e7663f8a52a0ef8041bb752c",
+        "nativeSHA256": "524d51c82094a8070b6a778da0c96d1e19ba14451c4d384587b55cea92a193f2",
+        "preview": "docs/chapter-07/artwork/review/baggage-outbound/G05_wrapping_drums_v01_4x.png",
+        "previewGitBlob": "049db1eceffbb7579988d2f2682f4f9536e7b860",
+        "previewSHA256": "b1a47d2bb48d45bf3f25d51b465964abf539f9712dec8052b8326020690f0529",
+        "displayScale": 4,
+        "colors": 94,
+        "scope": "Active approach on outbound conveyor, huge mechanically identifiable drums, right-side maintenance platform. No player face, no gore. F08 aftermath remains a separate planned death artwork.",
+        "materialCalibrationReceipt": "docs/chapter-07/artwork/review/baggage-outbound/CH7_G05_G07_OUTBOUND_RECEIPT.json",
+        "materialChangedPixels": 52,
+        "materialAllowedMask": "docs/chapter-07/artwork/review/baggage-outbound/qa/wrapping_material_allowed.png",
+        "materialDeltaMask": "docs/chapter-07/artwork/review/baggage-outbound/qa/wrapping_material_delta.png",
+        "exactOutsideMaterialMask": true
+      },
+      "reviewReceipt": "docs/chapter-07/artwork/review/baggage-outbound/CH7_G05_G07_OUTBOUND_RECEIPT.json",
+      "reviewSheet": "docs/chapter-07/artwork/review/baggage-outbound/CH7_G05_G07_REVIEW_2x.png",
+      "previewTimingRuling": "The visible rotating drums and escape platform serve the only wrapping node throughout the preparatory and active beats. Use the exact same native frame, not an artificial new action image. F08 death aftermath is separate. Confirm any future in-node transition support before binding."
     },
     {
       "id": "transportation/baggage_loading",
@@ -6847,7 +6899,7 @@
       "format": "opaque PNG",
       "brief": "Small flat-bed motorized baggage vehicle beside dock, arms loading suitcases, attendant/manifest and pedestrian signs. Not public-road truck.",
       "storyboardStatus": "not-started",
-      "status": "planned-unstarted",
+      "status": "candidate-pending-owner-review",
       "nodes": [
         "ch7_baggage_loading"
       ],
@@ -6855,7 +6907,37 @@
         "07.175"
       ],
       "variants": [],
-      "selected": null
+      "selected": null,
+      "proposedCalibrated": {
+        "revision": "G06_loading_platform_v01_314x206",
+        "label": "Outbound loading platform",
+        "status": "candidate-pending-owner-review",
+        "nativeSize": [
+          314,
+          206
+        ],
+        "format": "RGB PNG",
+        "repositoryPNG": "docs/chapter-07/artwork/review/baggage-outbound/G06_loading_platform_v01_314x206.png",
+        "repositoryGitBlob": "bc6d69fab801de6b56927b4ac8849bc5c3692f00",
+        "nativeSHA256": "5e4f4925983f9640fc97debb0b38b867f7d6fc8ae17cf53f602285df15762ba0",
+        "preview": "docs/chapter-07/artwork/review/baggage-outbound/G06_loading_platform_v01_4x.png",
+        "previewGitBlob": "54473a5530e37664ce31b89fc5268f2764c8111b",
+        "previewSHA256": "c0969f1655fe9ee324a1cb10684206f4f8cef076829e29a1fc94db300ce310b1",
+        "displayScale": 4,
+        "colors": 136,
+        "scope": "Small period motorized flatbed, loading arms, one reasonably sized manifest attendant and native PEDESTRIAN EXIT sign. Vehicle and baggage materials match G07.",
+        "materialCalibrationReceipt": "docs/chapter-07/artwork/review/baggage-outbound/CH7_G05_G07_OUTBOUND_RECEIPT.json",
+        "materialChangedPixels": 2152,
+        "materialAllowedMask": "docs/chapter-07/artwork/review/baggage-outbound/qa/loading_material_allowed.png",
+        "materialDeltaMask": "docs/chapter-07/artwork/review/baggage-outbound/qa/loading_material_delta.png",
+        "exactOutsideMaterialMask": true,
+        "letteringDeltaPixels": 452,
+        "letteringAllowedMask": "docs/chapter-07/artwork/review/baggage-outbound/qa/loading_letter_allowed.png",
+        "letteringDeltaMask": "docs/chapter-07/artwork/review/baggage-outbound/qa/loading_letter_delta.png",
+        "exactOutsideLetteringMask": true
+      },
+      "reviewReceipt": "docs/chapter-07/artwork/review/baggage-outbound/CH7_G05_G07_OUTBOUND_RECEIPT.json",
+      "reviewSheet": "docs/chapter-07/artwork/review/baggage-outbound/CH7_G05_G07_REVIEW_2x.png"
     },
     {
       "id": "transportation/baggage_vehicle",
@@ -6870,7 +6952,7 @@
       "format": "opaque PNG",
       "brief": "Low cargo-bed POV among suitcases, real service gate/public road; arrives at Exchange. No additional passenger or invented delivery truck.",
       "storyboardStatus": "not-started",
-      "status": "planned-unstarted",
+      "status": "candidate-pending-owner-review",
       "nodes": [
         "ch7_baggage_vehicle"
       ],
@@ -6878,7 +6960,34 @@
         "07.176"
       ],
       "variants": [],
-      "selected": null
+      "selected": null,
+      "proposedCalibrated": {
+        "revision": "G07_baggage_vehicle_POV_v01_314x206",
+        "label": "Baggage vehicle / first-person gate departure",
+        "status": "candidate-pending-owner-review",
+        "nativeSize": [
+          314,
+          206
+        ],
+        "format": "RGB PNG",
+        "repositoryPNG": "docs/chapter-07/artwork/review/baggage-outbound/G07_baggage_vehicle_POV_v01_314x206.png",
+        "repositoryGitBlob": "c17e79b536e83c7482a4bedc297da53e18f8bb1a",
+        "nativeSHA256": "788b5b504e07a1938998ec56da21550662235033be3fe685595ec9748179c35f",
+        "preview": "docs/chapter-07/artwork/review/baggage-outbound/G07_baggage_vehicle_POV_v01_4x.png",
+        "previewGitBlob": "173540bc010c0b930b4295c756bf70cc8ac76411",
+        "previewSHA256": "beeeafa6d5a59decc055208966c863ee3626acde7dc920966c81a9349eae0025",
+        "displayScale": 4,
+        "colors": 126,
+        "scope": "Low open cargo-deck POV between matching cases, service gate and genuine public road visible. I01 is the independent Exchange arrival camera; no duplicate arrival image or invented truck.",
+        "materialCalibrationReceipt": "docs/chapter-07/artwork/review/baggage-outbound/CH7_G05_G07_OUTBOUND_RECEIPT.json",
+        "materialChangedPixels": 9149,
+        "materialAllowedMask": "docs/chapter-07/artwork/review/baggage-outbound/qa/vehicle_material_allowed.png",
+        "materialDeltaMask": "docs/chapter-07/artwork/review/baggage-outbound/qa/vehicle_material_delta.png",
+        "exactOutsideMaterialMask": true
+      },
+      "reviewReceipt": "docs/chapter-07/artwork/review/baggage-outbound/CH7_G05_G07_OUTBOUND_RECEIPT.json",
+      "reviewSheet": "docs/chapter-07/artwork/review/baggage-outbound/CH7_G05_G07_REVIEW_2x.png",
+      "previewTimingRuling": "One departure/public-road transition POV at ch7_baggage_vehicle. Next node ch7_exchange_arrival uses I01 independent Exchange arrival image. No duplicate transit-state camera."
     },
     {
       "id": "transportation/city_center_road",
