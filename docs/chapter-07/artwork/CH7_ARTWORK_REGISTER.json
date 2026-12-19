@@ -7309,7 +7309,7 @@
       "format": "opaque PNG",
       "brief": "Gleaming compact cubicle with COMING SOON; closed door vs open illuminated plumbing/mechanical cutaway; no toilet in cutaway.",
       "storyboardStatus": "not-started",
-      "status": "planned-unstarted",
+      "status": "candidate-pending-owner-review",
       "nodes": [
         "ch7_street_furniture_toilet",
         "ch7_street_toilet_cutaway"
@@ -7326,12 +7326,77 @@
           "trigger": "Opened-door scene, then closes in prose",
           "brief": "Reveal illuminated exposed mechanism, NO toilet; keep cubicle identical. Cue close later if runtime supports.",
           "priority": "required",
-          "status": "planned-unstarted",
+          "status": "candidate-pending-owner-review",
           "selected": null,
-          "notes": "Anchor candidates, not final selector predicates; validate against full graph, compact results and actual viewer/game support before canonical binding."
+          "notes": "Anchor candidates, not final selector predicates; validate against full graph, compact results and actual viewer/game support before canonical binding.",
+          "proposedCalibrated": {
+            "revision": "H06b_public_convenience_cutaway_v01_314x206",
+            "label": "Public convenience / cutaway",
+            "status": "candidate-pending-owner-review",
+            "nativeSize": [
+              314,
+              206
+            ],
+            "format": "RGB PNG",
+            "repositoryPNG": "docs/chapter-07/artwork/review/municipal-bus/H06b_public_convenience_cutaway_v01_314x206.png",
+            "repositoryGitBlob": "a44f57295780db7fe57e98b96de444ae566d6039",
+            "nativeSHA256": "5225f5f0d278d9f6aa67ab91e18023b818d34e191f8a6f56c7fbc86a27306016",
+            "preview": "docs/chapter-07/artwork/review/municipal-bus/H06b_public_convenience_cutaway_v01_4x.png",
+            "previewGitBlob": "b69f1a03b86d89ce92481b8926cea9de22b2ef46",
+            "previewSHA256": "fa457e4373a15e3a6baf7d0cd47115e528df5fba7c7bdf3ce4c2df43344eb3b5",
+            "displayScale": 4,
+            "colors": 248,
+            "scope": "Same background and sign, exact outside doorway mask. Illuminated brass plumbing, steel tank, valves and teal pump, no toilet. Door closes later in prose and closed base returns.",
+            "materialCalibrationReceipt": "docs/chapter-07/artwork/review/municipal-bus/CH7_H06_H08_RECEIPT.json",
+            "materialChangedPixels": 6955,
+            "materialAllowedMask": "docs/chapter-07/artwork/review/municipal-bus/qa/H06b_material_allowed.png",
+            "materialDeltaMask": "docs/chapter-07/artwork/review/municipal-bus/qa/H06b_material_delta.png",
+            "exactOutsideMaterialMask": true,
+            "letteringDeltaPixels": 0,
+            "letteringAllowedMask": "docs/chapter-07/artwork/review/municipal-bus/qa/H06b_letter_allowed.png",
+            "letteringDeltaMask": "docs/chapter-07/artwork/review/municipal-bus/qa/H06b_letter_delta.png",
+            "exactOutsideLetteringMask": true,
+            "exactOutsideDoorMask": true,
+            "doorChangedPixels": 6907,
+            "doorAllowedMask": "docs/chapter-07/artwork/review/municipal-bus/qa/H06_door_allowed.png",
+            "doorDeltaMask": "docs/chapter-07/artwork/review/municipal-bus/qa/H06_door_delta.png"
+          },
+          "reviewReceipt": "docs/chapter-07/artwork/review/municipal-bus/CH7_H06_H08_RECEIPT.json",
+          "reviewSheet": "docs/chapter-07/artwork/review/municipal-bus/CH7_H06_H08_REVIEW_2x.png"
         }
       ],
-      "selected": null
+      "selected": null,
+      "proposedCalibrated": {
+        "revision": "H06a_public_convenience_closed_v01_314x206",
+        "label": "Public convenience / closed",
+        "status": "candidate-pending-owner-review",
+        "nativeSize": [
+          314,
+          206
+        ],
+        "format": "RGB PNG",
+        "repositoryPNG": "docs/chapter-07/artwork/review/municipal-bus/H06a_public_convenience_closed_v01_314x206.png",
+        "repositoryGitBlob": "f1e8e339e2f5fb76ce1bc1f9873c04ae4c1e196d",
+        "nativeSHA256": "a700df514bf466c0b51b59c7f443049a56e9c22cf00de19856f9f5ca4286163b",
+        "preview": "docs/chapter-07/artwork/review/municipal-bus/H06a_public_convenience_closed_v01_4x.png",
+        "previewGitBlob": "b47c978a5551ebb9d301c2c8c10644502ca35cc9",
+        "previewSHA256": "5b05fdd3c877cba4ebc982c9cda9e137a5193769019feb4b9638944c806634f7",
+        "displayScale": 4,
+        "colors": 171,
+        "scope": "Cream and teal booth matching H05 v02; PUBLIC CONVENIENCE / COMING SOON plaque, closed door. Full title and promotional sentence remain in narrative.",
+        "materialCalibrationReceipt": "docs/chapter-07/artwork/review/municipal-bus/CH7_H06_H08_RECEIPT.json",
+        "materialChangedPixels": 14181,
+        "materialAllowedMask": "docs/chapter-07/artwork/review/municipal-bus/qa/H06a_material_allowed.png",
+        "materialDeltaMask": "docs/chapter-07/artwork/review/municipal-bus/qa/H06a_material_delta.png",
+        "exactOutsideMaterialMask": true,
+        "letteringDeltaPixels": 610,
+        "letteringAllowedMask": "docs/chapter-07/artwork/review/municipal-bus/qa/H06a_letter_allowed.png",
+        "letteringDeltaMask": "docs/chapter-07/artwork/review/municipal-bus/qa/H06a_letter_delta.png",
+        "exactOutsideLetteringMask": true
+      },
+      "reviewReceipt": "docs/chapter-07/artwork/review/municipal-bus/CH7_H06_H08_RECEIPT.json",
+      "reviewSheet": "docs/chapter-07/artwork/review/municipal-bus/CH7_H06_H08_REVIEW_2x.png",
+      "previewTimingRuling": "Use closed master for booth inspection and exact-aperture cutaway for ch7_street_toilet_cutaway. Door closes in prose; next node restores closed master. No new cue/predicate or duplicate closing frame."
     },
     {
       "id": "transportation/temporary_bus_stop",
@@ -7346,7 +7411,7 @@
       "format": "opaque PNG",
       "brief": "Roadside temporary Route 27 pole only, no shelter/bench/equipment; same city road.",
       "storyboardStatus": "not-started",
-      "status": "planned-unstarted",
+      "status": "candidate-pending-owner-review",
       "nodes": [
         "ch7_temporary_bus_stop"
       ],
@@ -7355,7 +7420,37 @@
         "07.183"
       ],
       "variants": [],
-      "selected": null
+      "selected": null,
+      "proposedCalibrated": {
+        "revision": "H07_temporary_bus_stop_v01_314x206",
+        "label": "Temporary Route 27 stop",
+        "status": "candidate-pending-owner-review",
+        "nativeSize": [
+          314,
+          206
+        ],
+        "format": "RGB PNG",
+        "repositoryPNG": "docs/chapter-07/artwork/review/municipal-bus/H07_temporary_bus_stop_v01_314x206.png",
+        "repositoryGitBlob": "7fc128a895292c03094658fd5b8ce06595ac6bb9",
+        "nativeSHA256": "967a3e517476ca4767a2b88ca6feb2224d0d286a8c72780dbd6a7bc6cb6ff6b6",
+        "preview": "docs/chapter-07/artwork/review/municipal-bus/H07_temporary_bus_stop_v01_4x.png",
+        "previewGitBlob": "341ee686a34b920b497debcfbff676bd3b442dba",
+        "previewSHA256": "8c4af40411ad6ffd727823a389dd365c557bc4a65e89d6e6445671cb6f9696ea",
+        "displayScale": 4,
+        "colors": 132,
+        "scope": "Simple pole and exact TEMPORARY ROUTE 27 STOP sign, no shelter, no bench, no experimental equipment or vehicles.",
+        "materialCalibrationReceipt": "docs/chapter-07/artwork/review/municipal-bus/CH7_H06_H08_RECEIPT.json",
+        "materialChangedPixels": 1994,
+        "materialAllowedMask": "docs/chapter-07/artwork/review/municipal-bus/qa/H07_material_allowed.png",
+        "materialDeltaMask": "docs/chapter-07/artwork/review/municipal-bus/qa/H07_material_delta.png",
+        "exactOutsideMaterialMask": true,
+        "letteringDeltaPixels": 433,
+        "letteringAllowedMask": "docs/chapter-07/artwork/review/municipal-bus/qa/H07_letter_allowed.png",
+        "letteringDeltaMask": "docs/chapter-07/artwork/review/municipal-bus/qa/H07_letter_delta.png",
+        "exactOutsideLetteringMask": true
+      },
+      "reviewReceipt": "docs/chapter-07/artwork/review/municipal-bus/CH7_H06_H08_RECEIPT.json",
+      "reviewSheet": "docs/chapter-07/artwork/review/municipal-bus/CH7_H06_H08_REVIEW_2x.png"
     },
     {
       "id": "transportation/municipal_bus",
@@ -7370,7 +7465,7 @@
       "format": "opaque PNG",
       "brief": "Normal human-driven Route 27 bus at temporary stop; door/boarding view and independent conventional cabin ride view. Real buildings pass windows, no onboard automation gimmick.",
       "storyboardStatus": "not-started",
-      "status": "planned-unstarted",
+      "status": "candidate-pending-owner-review",
       "nodes": [
         "ch7_bus_boarding",
         "ch7_bus_ticket",
@@ -7393,9 +7488,39 @@
           "trigger": "At-door/front boarding; base is actual Route 27 bus",
           "brief": "Door open; ordinary human driver is only visible where necessary. Match temporary stop location.",
           "priority": "required",
-          "status": "planned-unstarted",
+          "status": "candidate-pending-owner-review",
           "selected": null,
-          "notes": "Anchor candidates, not final selector predicates; validate against full graph, compact results and actual viewer/game support before canonical binding."
+          "notes": "Anchor candidates, not final selector predicates; validate against full graph, compact results and actual viewer/game support before canonical binding.",
+          "proposedCalibrated": {
+            "revision": "H08a_municipal_bus_boarding_v01_314x206",
+            "label": "Ordinary municipal bus / boarding",
+            "status": "candidate-pending-owner-review",
+            "nativeSize": [
+              314,
+              206
+            ],
+            "format": "RGB PNG",
+            "repositoryPNG": "docs/chapter-07/artwork/review/municipal-bus/H08a_municipal_bus_boarding_v01_314x206.png",
+            "repositoryGitBlob": "ac22ab8bff9aaf91beb6abac1123b23505f33e02",
+            "nativeSHA256": "50388166a9dd494f78b27c80f13301ffda3c29407a19c38f16b4fa897c327ee8",
+            "preview": "docs/chapter-07/artwork/review/municipal-bus/H08a_municipal_bus_boarding_v01_4x.png",
+            "previewGitBlob": "523b8c9dd035f78f9e9e34648be0a817837eba40",
+            "previewSHA256": "e56805750166de91b91f333aef27d8e18f4f7ad938f863f4bf4a0cd52e95f0dc",
+            "displayScale": 4,
+            "colors": 238,
+            "scope": "Bus close-up from curb at the open entry, one readable human driver in muted blue-gray uniform, ordinary steering wheel and fare box, no extra passengers.",
+            "materialCalibrationReceipt": "docs/chapter-07/artwork/review/municipal-bus/CH7_H06_H08_RECEIPT.json",
+            "materialChangedPixels": 13645,
+            "materialAllowedMask": "docs/chapter-07/artwork/review/municipal-bus/qa/H08a_material_allowed.png",
+            "materialDeltaMask": "docs/chapter-07/artwork/review/municipal-bus/qa/H08a_material_delta.png",
+            "exactOutsideMaterialMask": true,
+            "letteringDeltaPixels": 62,
+            "letteringAllowedMask": "docs/chapter-07/artwork/review/municipal-bus/qa/H08a_letter_allowed.png",
+            "letteringDeltaMask": "docs/chapter-07/artwork/review/municipal-bus/qa/H08a_letter_delta.png",
+            "exactOutsideLetteringMask": true
+          },
+          "reviewReceipt": "docs/chapter-07/artwork/review/municipal-bus/CH7_H06_H08_RECEIPT.json",
+          "reviewSheet": "docs/chapter-07/artwork/review/municipal-bus/CH7_H06_H08_REVIEW_2x.png"
         },
         {
           "id": "ride_interior",
@@ -7405,12 +7530,73 @@
           "trigger": "Starts after actual boarding",
           "brief": "New independent camera: seats and real city outside; no simulation; reaches Exchange. Native 314×206.",
           "priority": "required",
-          "status": "planned-unstarted",
+          "status": "candidate-pending-owner-review",
           "selected": null,
-          "notes": "Anchor candidates, not final selector predicates; validate against full graph, compact results and actual viewer/game support before canonical binding."
+          "notes": "Anchor candidates, not final selector predicates; validate against full graph, compact results and actual viewer/game support before canonical binding.",
+          "proposedCalibrated": {
+            "revision": "H08b_municipal_bus_ride_v01_314x206",
+            "label": "Ordinary municipal bus / ride interior",
+            "status": "candidate-pending-owner-review",
+            "nativeSize": [
+              314,
+              206
+            ],
+            "format": "RGB PNG",
+            "repositoryPNG": "docs/chapter-07/artwork/review/municipal-bus/H08b_municipal_bus_ride_v01_314x206.png",
+            "repositoryGitBlob": "94bd074c61105c72116d7f2f78b6aa84f5b2b12a",
+            "nativeSHA256": "503acbb30e5957fd9cf19d99588f68fe8aaa52f989b2acda14e39beb9bb11554",
+            "preview": "docs/chapter-07/artwork/review/municipal-bus/H08b_municipal_bus_ride_v01_4x.png",
+            "previewGitBlob": "81c89b2bf1a3c2a11937cd948607e3213380ae5a",
+            "previewSHA256": "2b3c0081587ee9c1f32e60a6da19e6bad9a015c977bd4e7f3bb13c0ab27c468e",
+            "displayScale": 4,
+            "colors": 180,
+            "scope": "Independent view from passenger position, conventional windows and real city buildings, ordinary brown seats, no onboard automation or fake scenery.",
+            "materialCalibrationReceipt": "docs/chapter-07/artwork/review/municipal-bus/CH7_H06_H08_RECEIPT.json",
+            "materialChangedPixels": 19174,
+            "materialAllowedMask": "docs/chapter-07/artwork/review/municipal-bus/qa/H08b_material_allowed.png",
+            "materialDeltaMask": "docs/chapter-07/artwork/review/municipal-bus/qa/H08b_material_delta.png",
+            "exactOutsideMaterialMask": true,
+            "letteringDeltaPixels": 0,
+            "letteringAllowedMask": "docs/chapter-07/artwork/review/municipal-bus/qa/H08b_letter_allowed.png",
+            "letteringDeltaMask": "docs/chapter-07/artwork/review/municipal-bus/qa/H08b_letter_delta.png",
+            "exactOutsideLetteringMask": true
+          },
+          "reviewReceipt": "docs/chapter-07/artwork/review/municipal-bus/CH7_H06_H08_RECEIPT.json",
+          "reviewSheet": "docs/chapter-07/artwork/review/municipal-bus/CH7_H06_H08_REVIEW_2x.png"
         }
       ],
-      "selected": null
+      "selected": null,
+      "proposedCalibrated": {
+        "revision": "H08a_municipal_bus_boarding_v01_314x206",
+        "label": "Ordinary municipal bus / boarding",
+        "status": "candidate-pending-owner-review",
+        "nativeSize": [
+          314,
+          206
+        ],
+        "format": "RGB PNG",
+        "repositoryPNG": "docs/chapter-07/artwork/review/municipal-bus/H08a_municipal_bus_boarding_v01_314x206.png",
+        "repositoryGitBlob": "ac22ab8bff9aaf91beb6abac1123b23505f33e02",
+        "nativeSHA256": "50388166a9dd494f78b27c80f13301ffda3c29407a19c38f16b4fa897c327ee8",
+        "preview": "docs/chapter-07/artwork/review/municipal-bus/H08a_municipal_bus_boarding_v01_4x.png",
+        "previewGitBlob": "523b8c9dd035f78f9e9e34648be0a817837eba40",
+        "previewSHA256": "e56805750166de91b91f333aef27d8e18f4f7ad938f863f4bf4a0cd52e95f0dc",
+        "displayScale": 4,
+        "colors": 238,
+        "scope": "Bus close-up from curb at the open entry, one readable human driver in muted blue-gray uniform, ordinary steering wheel and fare box, no extra passengers.",
+        "materialCalibrationReceipt": "docs/chapter-07/artwork/review/municipal-bus/CH7_H06_H08_RECEIPT.json",
+        "materialChangedPixels": 13645,
+        "materialAllowedMask": "docs/chapter-07/artwork/review/municipal-bus/qa/H08a_material_allowed.png",
+        "materialDeltaMask": "docs/chapter-07/artwork/review/municipal-bus/qa/H08a_material_delta.png",
+        "exactOutsideMaterialMask": true,
+        "letteringDeltaPixels": 62,
+        "letteringAllowedMask": "docs/chapter-07/artwork/review/municipal-bus/qa/H08a_letter_allowed.png",
+        "letteringDeltaMask": "docs/chapter-07/artwork/review/municipal-bus/qa/H08a_letter_delta.png",
+        "exactOutsideLetteringMask": true
+      },
+      "reviewReceipt": "docs/chapter-07/artwork/review/municipal-bus/CH7_H06_H08_RECEIPT.json",
+      "reviewSheet": "docs/chapter-07/artwork/review/municipal-bus/CH7_H06_H08_REVIEW_2x.png",
+      "previewTimingRuling": "Boarding variant aliases base native bytes. Ticket acceptance/deferred fare use same boarding master for underlying scene; dialogue requires the separately planned layered driver portrait. Ride interior candidate only for ch7_bus_journey; next scene is existing I01 Exchange arrival. No separate ticket, deferred or alighting main camera."
     },
     {
       "id": "transportation/transportation_exchange",
