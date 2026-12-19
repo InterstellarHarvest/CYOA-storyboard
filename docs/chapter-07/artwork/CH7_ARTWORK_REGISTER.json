@@ -7011,7 +7011,7 @@
       "format": "opaque PNG",
       "brief": "Road away from exhibition with city skyline and restricted private-auto access signage; pedestrian alternative.",
       "storyboardStatus": "not-started",
-      "status": "planned-unstarted",
+      "status": "candidate-pending-owner-review",
       "nodes": [
         "ch7_city_road"
       ],
@@ -7019,7 +7019,37 @@
         "07.177"
       ],
       "variants": [],
-      "selected": null
+      "selected": null,
+      "proposedCalibrated": {
+        "revision": "H01_city_center_road_v01_314x206",
+        "label": "City Center road",
+        "status": "candidate-pending-owner-review",
+        "nativeSize": [
+          314,
+          206
+        ],
+        "format": "RGB PNG",
+        "repositoryPNG": "docs/chapter-07/artwork/review/street-route/H01_city_center_road_v01_314x206.png",
+        "repositoryGitBlob": "d20e1355515e3a159ddf2fd7245969171a31673d",
+        "nativeSHA256": "9a8d06408154f014134c7b4dbc592286707e9dd75c688f13e1dea140e0214fe6",
+        "preview": "docs/chapter-07/artwork/review/street-route/H01_city_center_road_v01_4x.png",
+        "previewGitBlob": "2004907ba27059543b6f4e21d076f39d08e65099",
+        "previewSHA256": "f8e7e082b4c4f1b8267420991a3cf1c6b2f5b18fca6ac1d277f7228c3cf18366",
+        "displayScale": 4,
+        "colors": 115,
+        "scope": "No road traffic; city skyline and pedestrian approach. Main sign gives exact destination and access restriction. Longer narrative sentence remains in game text.",
+        "materialCalibrationReceipt": "docs/chapter-07/artwork/review/street-route/CH7_H01_H05_RECEIPT.json",
+        "materialChangedPixels": 6467,
+        "materialAllowedMask": "docs/chapter-07/artwork/review/street-route/qa/H01_material_allowed.png",
+        "materialDeltaMask": "docs/chapter-07/artwork/review/street-route/qa/H01_material_delta.png",
+        "exactOutsideMaterialMask": true,
+        "letteringDeltaPixels": 1122,
+        "letteringAllowedMask": "docs/chapter-07/artwork/review/street-route/qa/H01_letter_allowed.png",
+        "letteringDeltaMask": "docs/chapter-07/artwork/review/street-route/qa/H01_letter_delta.png",
+        "exactOutsideLetteringMask": true
+      },
+      "reviewReceipt": "docs/chapter-07/artwork/review/street-route/CH7_H01_H05_RECEIPT.json",
+      "reviewSheet": "docs/chapter-07/artwork/review/street-route/CH7_H01_H05_REVIEW_2x.png"
     },
     {
       "id": "transportation/traffic_control",
@@ -7034,7 +7064,7 @@
       "format": "opaque PNG",
       "brief": "Mundane automatic traffic barrier and speaker, adjacent practical pedestrian gate; keep road continuity.",
       "storyboardStatus": "not-started",
-      "status": "planned-unstarted",
+      "status": "candidate-pending-owner-review",
       "nodes": [
         "ch7_traffic_barrier"
       ],
@@ -7042,7 +7072,38 @@
         "07.178"
       ],
       "variants": [],
-      "selected": null
+      "selected": null,
+      "proposedCalibrated": {
+        "revision": "H02_traffic_control_v01_314x206",
+        "label": "Traffic control",
+        "status": "candidate-pending-owner-review",
+        "nativeSize": [
+          314,
+          206
+        ],
+        "format": "RGB PNG",
+        "repositoryPNG": "docs/chapter-07/artwork/review/street-route/H02_traffic_control_v01_314x206.png",
+        "repositoryGitBlob": "47cfe64b68dc9c1b3b05ed8f302a1054aebdbf58",
+        "nativeSHA256": "829d86377a61a75a62a7f3cb12eb6132fa97f26788773ad84e90996d57cb6f0b",
+        "preview": "docs/chapter-07/artwork/review/street-route/H02_traffic_control_v01_4x.png",
+        "previewGitBlob": "68c784a5f2c1d71b16ec51498b499e52b12a1ea9",
+        "previewSHA256": "d08a947355da049e4a718c44060b9a391fbf038ea0ef6c0cdeb808e584b250fd",
+        "displayScale": 4,
+        "colors": 123,
+        "scope": "Closed road boom and separate practical pedestrian gate; gate opening is a folded action preceding the independent H03 footpath.",
+        "materialCalibrationReceipt": "docs/chapter-07/artwork/review/street-route/CH7_H01_H05_RECEIPT.json",
+        "materialChangedPixels": 14002,
+        "materialAllowedMask": "docs/chapter-07/artwork/review/street-route/qa/H02_material_allowed.png",
+        "materialDeltaMask": "docs/chapter-07/artwork/review/street-route/qa/H02_material_delta.png",
+        "exactOutsideMaterialMask": true,
+        "letteringDeltaPixels": 0,
+        "letteringAllowedMask": "docs/chapter-07/artwork/review/street-route/qa/H02_letter_allowed.png",
+        "letteringDeltaMask": "docs/chapter-07/artwork/review/street-route/qa/H02_letter_delta.png",
+        "exactOutsideLetteringMask": true
+      },
+      "reviewReceipt": "docs/chapter-07/artwork/review/street-route/CH7_H01_H05_RECEIPT.json",
+      "reviewSheet": "docs/chapter-07/artwork/review/street-route/CH7_H01_H05_REVIEW_2x.png",
+      "previewTimingRuling": "Pedestrian gate opening is a folded action, and H03 serves the beyond-barrier node; no duplicate camera or new predicate."
     },
     {
       "id": "transportation/pedestrian_footpath",
@@ -7057,7 +7118,7 @@
       "format": "opaque PNG",
       "brief": "Narrow pavement toward city, signs to Exchange and Route 27. No futuristic gimmick, safe choice visually credible.",
       "storyboardStatus": "not-started",
-      "status": "planned-unstarted",
+      "status": "candidate-pending-owner-review",
       "nodes": [
         "ch7_pedestrian_footpath"
       ],
@@ -7066,7 +7127,37 @@
         "07.179, 07.180, 07.183, 07.184"
       ],
       "variants": [],
-      "selected": null
+      "selected": null,
+      "proposedCalibrated": {
+        "revision": "H03_pedestrian_footpath_v01_314x206",
+        "label": "Pedestrian footpath",
+        "status": "candidate-pending-owner-review",
+        "nativeSize": [
+          314,
+          206
+        ],
+        "format": "RGB PNG",
+        "repositoryPNG": "docs/chapter-07/artwork/review/street-route/H03_pedestrian_footpath_v01_314x206.png",
+        "repositoryGitBlob": "051718ed55f6e3e36b44f3a84f92cc8ba23d91f9",
+        "nativeSHA256": "f1d882750584f63619660b483fd660fe3762e78bb27e75c0a8a4eb1cf724d477",
+        "preview": "docs/chapter-07/artwork/review/street-route/H03_pedestrian_footpath_v01_4x.png",
+        "previewGitBlob": "063effdfcac8f8e636c79ca09e3fc0c1d26c9848",
+        "previewSHA256": "74ec668313149cd35adf4a20029631aa57736455bb1c18dfb8063defddf1e6b7",
+        "displayScale": 4,
+        "colors": 115,
+        "scope": "Beyond barrier, walking route, municipal exchange and Route 27 direction signboards.",
+        "materialCalibrationReceipt": "docs/chapter-07/artwork/review/street-route/CH7_H01_H05_RECEIPT.json",
+        "materialChangedPixels": 6006,
+        "materialAllowedMask": "docs/chapter-07/artwork/review/street-route/qa/H03_material_allowed.png",
+        "materialDeltaMask": "docs/chapter-07/artwork/review/street-route/qa/H03_material_delta.png",
+        "exactOutsideMaterialMask": true,
+        "letteringDeltaPixels": 1174,
+        "letteringAllowedMask": "docs/chapter-07/artwork/review/street-route/qa/H03_letter_allowed.png",
+        "letteringDeltaMask": "docs/chapter-07/artwork/review/street-route/qa/H03_letter_delta.png",
+        "exactOutsideLetteringMask": true
+      },
+      "reviewReceipt": "docs/chapter-07/artwork/review/street-route/CH7_H01_H05_RECEIPT.json",
+      "reviewSheet": "docs/chapter-07/artwork/review/street-route/CH7_H01_H05_REVIEW_2x.png"
     },
     {
       "id": "transportation/original_bus_stop",
@@ -7081,7 +7172,7 @@
       "format": "opaque PNG",
       "brief": "Ordinary Route 27 pole with relocation notice, no shelter; exact relationship to footpath and exhibit arrow.",
       "storyboardStatus": "not-started",
-      "status": "planned-unstarted",
+      "status": "candidate-pending-owner-review",
       "nodes": [
         "ch7_pedestrian_exit"
       ],
@@ -7090,7 +7181,37 @@
         "07.180"
       ],
       "variants": [],
-      "selected": null
+      "selected": null,
+      "proposedCalibrated": {
+        "revision": "H04_original_bus_stop_v01_314x206",
+        "label": "Original Route 27 stop",
+        "status": "candidate-pending-owner-review",
+        "nativeSize": [
+          314,
+          206
+        ],
+        "format": "RGB PNG",
+        "repositoryPNG": "docs/chapter-07/artwork/review/street-route/H04_original_bus_stop_v01_314x206.png",
+        "repositoryGitBlob": "e932e356fa9a27b011aba9e91e0024d4348c6aea",
+        "nativeSHA256": "6e8b028d7a5835eff6bff7ea17eb18efacbe00d79a1123d2f1603a40a58e98fe",
+        "preview": "docs/chapter-07/artwork/review/street-route/H04_original_bus_stop_v01_4x.png",
+        "previewGitBlob": "805e737aa754ec710515d69260c23ff85a2912ee",
+        "previewSHA256": "920049d863bed8ace5f3726cfd6db72bd1aa01a64593f9c522cb370d73042243",
+        "displayScale": 4,
+        "colors": 115,
+        "scope": "Only roadside pole and relocation notice; no shelter. Pavilion across road. Full notice copy remains in narrative.",
+        "materialCalibrationReceipt": "docs/chapter-07/artwork/review/street-route/CH7_H01_H05_RECEIPT.json",
+        "materialChangedPixels": 3430,
+        "materialAllowedMask": "docs/chapter-07/artwork/review/street-route/qa/H04_material_allowed.png",
+        "materialDeltaMask": "docs/chapter-07/artwork/review/street-route/qa/H04_material_delta.png",
+        "exactOutsideMaterialMask": true,
+        "letteringDeltaPixels": 609,
+        "letteringAllowedMask": "docs/chapter-07/artwork/review/street-route/qa/H04_letter_allowed.png",
+        "letteringDeltaMask": "docs/chapter-07/artwork/review/street-route/qa/H04_letter_delta.png",
+        "exactOutsideLetteringMask": true
+      },
+      "reviewReceipt": "docs/chapter-07/artwork/review/street-route/CH7_H01_H05_RECEIPT.json",
+      "reviewSheet": "docs/chapter-07/artwork/review/street-route/CH7_H01_H05_REVIEW_2x.png"
     },
     {
       "id": "transportation/street_furniture",
@@ -7105,7 +7226,7 @@
       "format": "opaque PNG",
       "brief": "Small outdoor display of bins, benches, streetlights and public conveniences. Original ordinary bus shelter under fancy canopy, Route 27 sign; does not serve buses.",
       "storyboardStatus": "not-started",
-      "status": "planned-unstarted",
+      "status": "candidate-pending-owner-review",
       "nodes": [
         "ch7_street_furniture"
       ],
@@ -7113,7 +7234,38 @@
         "07.181"
       ],
       "variants": [],
-      "selected": null
+      "selected": null,
+      "proposedCalibrated": {
+        "revision": "H05_street_furniture_v01_314x206",
+        "label": "Street Furniture of Tomorrow",
+        "status": "candidate-pending-owner-review",
+        "nativeSize": [
+          314,
+          206
+        ],
+        "format": "RGB PNG",
+        "repositoryPNG": "docs/chapter-07/artwork/review/street-route/H05_street_furniture_v01_314x206.png",
+        "repositoryGitBlob": "c02729f226fb9f2e1759aefb520a8e73e836e44a",
+        "nativeSHA256": "ef11cc5e1d5a146aabec6353cefe7cccdf0aa40bdade31ffda91835f03c6b3a2",
+        "preview": "docs/chapter-07/artwork/review/street-route/H05_street_furniture_v01_4x.png",
+        "previewGitBlob": "fe160ffdacb863e22c4a481f74df3f2d25bd1747",
+        "previewSHA256": "15c775a8127453950d8b3710d70023112fb50603b45ce15798febf6a435b6e7b",
+        "displayScale": 4,
+        "colors": 125,
+        "scope": "Ordinary bus shelter beneath grand exhibit canopy, one attendant, closed convenience booth. Passing bus occurs in folded action, no additional static scene.",
+        "materialCalibrationReceipt": "docs/chapter-07/artwork/review/street-route/CH7_H01_H05_RECEIPT.json",
+        "materialChangedPixels": 15454,
+        "materialAllowedMask": "docs/chapter-07/artwork/review/street-route/qa/H05_material_allowed.png",
+        "materialDeltaMask": "docs/chapter-07/artwork/review/street-route/qa/H05_material_delta.png",
+        "exactOutsideMaterialMask": true,
+        "letteringDeltaPixels": 234,
+        "letteringAllowedMask": "docs/chapter-07/artwork/review/street-route/qa/H05_letter_allowed.png",
+        "letteringDeltaMask": "docs/chapter-07/artwork/review/street-route/qa/H05_letter_delta.png",
+        "exactOutsideLetteringMask": true
+      },
+      "reviewReceipt": "docs/chapter-07/artwork/review/street-route/CH7_H01_H05_RECEIPT.json",
+      "reviewSheet": "docs/chapter-07/artwork/review/street-route/CH7_H01_H05_REVIEW_2x.png",
+      "previewTimingRuling": "Use same exhibit frame throughout folded sit/pass-by-bus beats. H06 is independent convenience inspection camera; no separate bus-passing state."
     },
     {
       "id": "transportation/public_convenience_display",

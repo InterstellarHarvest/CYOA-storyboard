@@ -1,0 +1,2276 @@
+{
+  "schema": "ch7-street-route-review-v1",
+  "status": "candidates-pending-owner-review",
+  "notForGameplay": true,
+  "sourceCommit": "e61985703a85aa32479edc21e8c749b955569b7e",
+  "artwork": {
+    "H01": {
+      "native": {
+        "path": "H01_city_center_road_v01_314x206.png",
+        "bytes": 58460,
+        "sha256": "9a8d06408154f014134c7b4dbc592286707e9dd75c688f13e1dea140e0214fe6",
+        "gitBlob": "d20e1355515e3a159ddf2fd7245969171a31673d"
+      },
+      "preview4x": {
+        "path": "H01_city_center_road_v01_4x.png",
+        "bytes": 88953,
+        "sha256": "f8e7e082b4c4f1b8267420991a3cf1c6b2f5b18fca6ac1d277f7228c3cf18366",
+        "gitBlob": "2004907ba27059543b6f4e21d076f39d08e65099"
+      },
+      "nativeDimensions": [
+        314,
+        206
+      ],
+      "format": "RGB",
+      "colors": 115,
+      "source": {
+        "path": "sources/H01.png",
+        "bytes": 1611278,
+        "sha256": "f98e49dce6c7650ca81d6597056a1f96b5f26e02d39eb325644e6f8363a46f7b",
+        "gitBlob": "5bd86dd0dfed317a64809fa46e576ab53e8b0828"
+      },
+      "labels": [
+        {
+          "text": "CITY CENTER",
+          "allowedBox": [
+            26,
+            105,
+            141,
+            149
+          ],
+          "font": "display",
+          "drop": 0,
+          "scale": 1,
+          "glyphOrigin": [
+            49,
+            110
+          ],
+          "width": 70,
+          "height": 8
+        },
+        {
+          "text": "PUBLIC TRANSPORT",
+          "allowedBox": [
+            26,
+            105,
+            141,
+            149
+          ],
+          "font": "display",
+          "drop": 0,
+          "scale": 1,
+          "glyphOrigin": [
+            31,
+            125
+          ],
+          "width": 105,
+          "height": 8
+        },
+        {
+          "text": "ACCESS ONLY",
+          "allowedBox": [
+            26,
+            105,
+            141,
+            149
+          ],
+          "font": "display",
+          "drop": 0,
+          "scale": 1,
+          "glyphOrigin": [
+            47,
+            138
+          ],
+          "width": 74,
+          "height": 8
+        }
+      ],
+      "exactNearest": true,
+      "materialProof": {
+        "changedPixels": 6467,
+        "groups": {
+          "sky_blue": {
+            "pixels": 14722,
+            "beforeMAE": 1.989,
+            "afterMAE": 1.989,
+            "adopted": false,
+            "ramp": [
+              [
+                74,
+                158,
+                244
+              ],
+              [
+                75,
+                157,
+                244
+              ],
+              [
+                75,
+                158,
+                244
+              ],
+              [
+                75,
+                159,
+                245
+              ],
+              [
+                76,
+                158,
+                244
+              ],
+              [
+                76,
+                159,
+                245
+              ],
+              [
+                76,
+                161,
+                244
+              ],
+              [
+                77,
+                159,
+                243
+              ],
+              [
+                77,
+                159,
+                244
+              ],
+              [
+                83,
+                162,
+                244
+              ],
+              [
+                85,
+                149,
+                213
+              ],
+              [
+                114,
+                181,
+                245
+              ]
+            ]
+          },
+          "foliage": {
+            "pixels": 12637,
+            "beforeMAE": 4.377,
+            "afterMAE": 4.377,
+            "adopted": false,
+            "ramp": [
+              [
+                36,
+                69,
+                31
+              ],
+              [
+                45,
+                79,
+                33
+              ],
+              [
+                48,
+                85,
+                41
+              ],
+              [
+                49,
+                90,
+                53
+              ],
+              [
+                77,
+                109,
+                45
+              ],
+              [
+                123,
+                152,
+                51
+              ],
+              [
+                142,
+                165,
+                45
+              ],
+              [
+                143,
+                166,
+                52
+              ],
+              [
+                145,
+                173,
+                59
+              ],
+              [
+                152,
+                175,
+                51
+              ],
+              [
+                156,
+                176,
+                48
+              ],
+              [
+                164,
+                184,
+                61
+              ]
+            ]
+          },
+          "teal_paint": {
+            "pixels": 6398,
+            "beforeMAE": 6.119,
+            "afterMAE": 5.652,
+            "adopted": true,
+            "ramp": [
+              [
+                13,
+                70,
+                72
+              ],
+              [
+                14,
+                57,
+                57
+              ],
+              [
+                27,
+                125,
+                117
+              ],
+              [
+                28,
+                128,
+                119
+              ],
+              [
+                29,
+                89,
+                96
+              ],
+              [
+                32,
+                129,
+                120
+              ],
+              [
+                33,
+                72,
+                85
+              ],
+              [
+                35,
+                125,
+                117
+              ],
+              [
+                36,
+                131,
+                123
+              ],
+              [
+                49,
+                89,
+                100
+              ],
+              [
+                62,
+                106,
+                116
+              ],
+              [
+                87,
+                171,
+                168
+              ]
+            ]
+          },
+          "warm_materials": {
+            "pixels": 22004,
+            "beforeMAE": 2.445,
+            "afterMAE": 2.445,
+            "adopted": false,
+            "ramp": [
+              [
+                121,
+                85,
+                59
+              ],
+              [
+                211,
+                184,
+                155
+              ],
+              [
+                234,
+                206,
+                179
+              ],
+              [
+                238,
+                210,
+                181
+              ],
+              [
+                240,
+                212,
+                185
+              ],
+              [
+                244,
+                217,
+                185
+              ],
+              [
+                248,
+                224,
+                194
+              ],
+              [
+                251,
+                232,
+                204
+              ],
+              [
+                252,
+                232,
+                201
+              ],
+              [
+                252,
+                233,
+                203
+              ],
+              [
+                252,
+                233,
+                205
+              ],
+              [
+                253,
+                236,
+                213
+              ]
+            ]
+          },
+          "red_paint": {
+            "pixels": 69,
+            "beforeMAE": 7.261,
+            "afterMAE": 3.222,
+            "adopted": true,
+            "ramp": [
+              [
+                48,
+                24,
+                15
+              ],
+              [
+                57,
+                35,
+                23
+              ],
+              [
+                57,
+                37,
+                24
+              ],
+              [
+                58,
+                38,
+                25
+              ],
+              [
+                59,
+                39,
+                25
+              ],
+              [
+                60,
+                40,
+                26
+              ],
+              [
+                61,
+                38,
+                24
+              ],
+              [
+                61,
+                39,
+                25
+              ],
+              [
+                61,
+                40,
+                26
+              ],
+              [
+                63,
+                40,
+                26
+              ],
+              [
+                68,
+                43,
+                31
+              ],
+              [
+                123,
+                100,
+                93
+              ]
+            ]
+          }
+        },
+        "exactOutsideMask": true,
+        "allowedMask": {
+          "path": "qa/H01_material_allowed.png",
+          "bytes": 1629,
+          "sha256": "cf06fccf2261115034cfb59012e20ea3c1de58bc192c918cc8180986fbb47a2e",
+          "gitBlob": "4ea5f656dcac5efc362e66908ef513b9bc06af50"
+        },
+        "deltaMask": {
+          "path": "qa/H01_material_delta.png",
+          "bytes": 1629,
+          "sha256": "cf06fccf2261115034cfb59012e20ea3c1de58bc192c918cc8180986fbb47a2e",
+          "gitBlob": "4ea5f656dcac5efc362e66908ef513b9bc06af50"
+        }
+      },
+      "letteringChangedPixels": 1122,
+      "letteringAllowedMask": {
+        "path": "qa/H01_letter_allowed.png",
+        "bytes": 201,
+        "sha256": "02c45b4a066dd516d1a57d5aa0a474165973fcdd0558341cd12f33cce785577f",
+        "gitBlob": "5720cbcbcc83fb77c4b26bfc4075f07c266fe808"
+      },
+      "letteringDeltaMask": {
+        "path": "qa/H01_letter_delta.png",
+        "bytes": 525,
+        "sha256": "2ec70c62daad6c5dd625333178c26ed0d1edfc188ddc771b74ba6c35388d9030",
+        "gitBlob": "d90ac5baf524ef6e1caef04f82d3c39cfb187b50"
+      },
+      "exactOutsideLetterMask": true
+    },
+    "H02": {
+      "native": {
+        "path": "H02_traffic_control_v01_314x206.png",
+        "bytes": 60160,
+        "sha256": "829d86377a61a75a62a7f3cb12eb6132fa97f26788773ad84e90996d57cb6f0b",
+        "gitBlob": "47cfe64b68dc9c1b3b05ed8f302a1054aebdbf58"
+      },
+      "preview4x": {
+        "path": "H02_traffic_control_v01_4x.png",
+        "bytes": 90668,
+        "sha256": "d08a947355da049e4a718c44060b9a391fbf038ea0ef6c0cdeb808e584b250fd",
+        "gitBlob": "68c784a5f2c1d71b16ec51498b499e52b12a1ea9"
+      },
+      "nativeDimensions": [
+        314,
+        206
+      ],
+      "format": "RGB",
+      "colors": 123,
+      "source": {
+        "path": "sources/H02.png",
+        "bytes": 1745291,
+        "sha256": "a69b9084c07f94166bc1dfd2dc75104c569be9eb5570b59966d417c04b04489b",
+        "gitBlob": "4de24e49e2fedd75c221db6be148d940f220a51b"
+      },
+      "labels": [],
+      "exactNearest": true,
+      "materialProof": {
+        "changedPixels": 14002,
+        "groups": {
+          "sky_blue": {
+            "pixels": 12357,
+            "beforeMAE": 2.168,
+            "afterMAE": 2.168,
+            "adopted": false,
+            "ramp": [
+              [
+                65,
+                155,
+                246
+              ],
+              [
+                66,
+                155,
+                246
+              ],
+              [
+                67,
+                156,
+                245
+              ],
+              [
+                69,
+                157,
+                245
+              ],
+              [
+                70,
+                158,
+                245
+              ],
+              [
+                72,
+                160,
+                246
+              ],
+              [
+                75,
+                161,
+                246
+              ],
+              [
+                76,
+                163,
+                246
+              ],
+              [
+                77,
+                156,
+                238
+              ],
+              [
+                79,
+                164,
+                245
+              ],
+              [
+                81,
+                148,
+                213
+              ],
+              [
+                104,
+                168,
+                228
+              ]
+            ]
+          },
+          "foliage": {
+            "pixels": 8258,
+            "beforeMAE": 8.699,
+            "afterMAE": 7.172,
+            "adopted": true,
+            "ramp": [
+              [
+                47,
+                74,
+                29
+              ],
+              [
+                51,
+                83,
+                34
+              ],
+              [
+                56,
+                85,
+                28
+              ],
+              [
+                56,
+                93,
+                46
+              ],
+              [
+                65,
+                96,
+                33
+              ],
+              [
+                77,
+                109,
+                45
+              ],
+              [
+                102,
+                130,
+                50
+              ],
+              [
+                126,
+                143,
+                33
+              ],
+              [
+                127,
+                144,
+                21
+              ],
+              [
+                137,
+                154,
+                40
+              ],
+              [
+                151,
+                166,
+                46
+              ],
+              [
+                168,
+                181,
+                49
+              ]
+            ]
+          },
+          "teal_paint": {
+            "pixels": 4931,
+            "beforeMAE": 8.113,
+            "afterMAE": 3.774,
+            "adopted": true,
+            "ramp": [
+              [
+                30,
+                72,
+                77
+              ],
+              [
+                36,
+                83,
+                87
+              ],
+              [
+                46,
+                102,
+                100
+              ],
+              [
+                54,
+                118,
+                116
+              ],
+              [
+                56,
+                115,
+                112
+              ],
+              [
+                57,
+                110,
+                107
+              ],
+              [
+                58,
+                118,
+                115
+              ],
+              [
+                63,
+                121,
+                118
+              ],
+              [
+                66,
+                132,
+                134
+              ],
+              [
+                82,
+                143,
+                141
+              ],
+              [
+                91,
+                156,
+                149
+              ],
+              [
+                120,
+                180,
+                176
+              ]
+            ]
+          },
+          "warm_materials": {
+            "pixels": 35434,
+            "beforeMAE": 1.902,
+            "afterMAE": 1.902,
+            "adopted": false,
+            "ramp": [
+              [
+                135,
+                105,
+                95
+              ],
+              [
+                137,
+                81,
+                59
+              ],
+              [
+                138,
+                105,
+                96
+              ],
+              [
+                139,
+                108,
+                97
+              ],
+              [
+                142,
+                111,
+                99
+              ],
+              [
+                161,
+                135,
+                109
+              ],
+              [
+                209,
+                175,
+                149
+              ],
+              [
+                219,
+                185,
+                160
+              ],
+              [
+                225,
+                193,
+                152
+              ],
+              [
+                238,
+                209,
+                168
+              ],
+              [
+                242,
+                213,
+                172
+              ],
+              [
+                247,
+                224,
+                189
+              ]
+            ]
+          },
+          "red_paint": {
+            "pixels": 813,
+            "beforeMAE": 5.421,
+            "afterMAE": 1.704,
+            "adopted": true,
+            "ramp": [
+              [
+                121,
+                97,
+                94
+              ],
+              [
+                123,
+                103,
+                102
+              ],
+              [
+                125,
+                104,
+                102
+              ],
+              [
+                126,
+                105,
+                102
+              ],
+              [
+                127,
+                103,
+                98
+              ],
+              [
+                136,
+                112,
+                108
+              ],
+              [
+                147,
+                120,
+                115
+              ],
+              [
+                149,
+                121,
+                117
+              ],
+              [
+                150,
+                123,
+                119
+              ],
+              [
+                151,
+                124,
+                122
+              ],
+              [
+                152,
+                126,
+                125
+              ],
+              [
+                158,
+                133,
+                131
+              ]
+            ]
+          }
+        },
+        "exactOutsideMask": true,
+        "allowedMask": {
+          "path": "qa/H02_material_allowed.png",
+          "bytes": 2143,
+          "sha256": "e594f081b14d19902c12a3a95465b1d15d9f977e5c465966fb0ec20163418d46",
+          "gitBlob": "0f120af2df13cab72955087a6cdb54f476a1591a"
+        },
+        "deltaMask": {
+          "path": "qa/H02_material_delta.png",
+          "bytes": 2143,
+          "sha256": "e594f081b14d19902c12a3a95465b1d15d9f977e5c465966fb0ec20163418d46",
+          "gitBlob": "0f120af2df13cab72955087a6cdb54f476a1591a"
+        }
+      },
+      "letteringChangedPixels": 0,
+      "letteringAllowedMask": {
+        "path": "qa/H02_letter_allowed.png",
+        "bytes": 143,
+        "sha256": "79fa1c74f7b8715ca4e5e9cc7b2c47eb7947eb6f05d6b91d7ca09ce5507db1f6",
+        "gitBlob": "cf8f3c17a2b2181c571e0d873add845776f3acdd"
+      },
+      "letteringDeltaMask": {
+        "path": "qa/H02_letter_delta.png",
+        "bytes": 143,
+        "sha256": "79fa1c74f7b8715ca4e5e9cc7b2c47eb7947eb6f05d6b91d7ca09ce5507db1f6",
+        "gitBlob": "cf8f3c17a2b2181c571e0d873add845776f3acdd"
+      },
+      "exactOutsideLetterMask": true
+    },
+    "H03": {
+      "native": {
+        "path": "H03_pedestrian_footpath_v01_314x206.png",
+        "bytes": 69114,
+        "sha256": "f1d882750584f63619660b483fd660fe3762e78bb27e75c0a8a4eb1cf724d477",
+        "gitBlob": "051718ed55f6e3e36b44f3a84f92cc8ba23d91f9"
+      },
+      "preview4x": {
+        "path": "H03_pedestrian_footpath_v01_4x.png",
+        "bytes": 102692,
+        "sha256": "74ec668313149cd35adf4a20029631aa57736455bb1c18dfb8063defddf1e6b7",
+        "gitBlob": "063effdfcac8f8e636c79ca09e3fc0c1d26c9848"
+      },
+      "nativeDimensions": [
+        314,
+        206
+      ],
+      "format": "RGB",
+      "colors": 115,
+      "source": {
+        "path": "sources/H03.png",
+        "bytes": 1799077,
+        "sha256": "3633f2a2e57e5bf79ff84bb3f344a6dffc5c99958a8b8d9cff63c0430403408b",
+        "gitBlob": "c1814db0d5e31c8260e55a6d80df22f0dd889988"
+      },
+      "labels": [
+        {
+          "text": "MUNICIPAL",
+          "allowedBox": [
+            212,
+            49,
+            302,
+            81
+          ],
+          "font": "display",
+          "drop": 0,
+          "scale": 1,
+          "glyphOrigin": [
+            230,
+            50
+          ],
+          "width": 54,
+          "height": 8
+        },
+        {
+          "text": "TRANSPORTATION",
+          "allowedBox": [
+            212,
+            49,
+            302,
+            81
+          ],
+          "font": "regular",
+          "drop": 0,
+          "scale": 1,
+          "glyphOrigin": [
+            216,
+            61
+          ],
+          "width": 83,
+          "height": 7
+        },
+        {
+          "text": "EXCHANGE",
+          "allowedBox": [
+            212,
+            49,
+            302,
+            81
+          ],
+          "font": "display",
+          "drop": 0,
+          "scale": 1,
+          "glyphOrigin": [
+            230,
+            71
+          ],
+          "width": 55,
+          "height": 8
+        },
+        {
+          "text": "MUNICIPAL BUS",
+          "allowedBox": [
+            212,
+            95,
+            302,
+            126
+          ],
+          "font": "regular",
+          "drop": 0,
+          "scale": 1,
+          "glyphOrigin": [
+            219,
+            98
+          ],
+          "width": 77,
+          "height": 7
+        },
+        {
+          "text": "STOP - ROUTE 27",
+          "allowedBox": [
+            212,
+            95,
+            302,
+            126
+          ],
+          "font": "regular",
+          "drop": 0,
+          "scale": 1,
+          "glyphOrigin": [
+            214,
+            110
+          ],
+          "width": 87,
+          "height": 7
+        },
+        {
+          "symbol": "direction arrow",
+          "direction": "up",
+          "x": 292,
+          "y": 73
+        },
+        {
+          "symbol": "direction arrow",
+          "direction": "right",
+          "x": 292,
+          "y": 122
+        }
+      ],
+      "exactNearest": true,
+      "materialProof": {
+        "changedPixels": 6006,
+        "groups": {
+          "sky_blue": {
+            "pixels": 10685,
+            "beforeMAE": 4.232,
+            "afterMAE": 4.232,
+            "adopted": false,
+            "ramp": [
+              [
+                64,
+                133,
+                158
+              ],
+              [
+                67,
+                160,
+                253
+              ],
+              [
+                67,
+                160,
+                254
+              ],
+              [
+                69,
+                160,
+                253
+              ],
+              [
+                70,
+                162,
+                253
+              ],
+              [
+                72,
+                161,
+                251
+              ],
+              [
+                73,
+                164,
+                253
+              ],
+              [
+                74,
+                166,
+                253
+              ],
+              [
+                81,
+                154,
+                219
+              ],
+              [
+                91,
+                170,
+                245
+              ],
+              [
+                102,
+                184,
+                251
+              ],
+              [
+                183,
+                215,
+                241
+              ]
+            ]
+          },
+          "foliage": {
+            "pixels": 13787,
+            "beforeMAE": 7.096,
+            "afterMAE": 7.096,
+            "adopted": false,
+            "ramp": [
+              [
+                37,
+                77,
+                27
+              ],
+              [
+                48,
+                88,
+                25
+              ],
+              [
+                53,
+                95,
+                25
+              ],
+              [
+                58,
+                105,
+                32
+              ],
+              [
+                74,
+                112,
+                24
+              ],
+              [
+                97,
+                135,
+                28
+              ],
+              [
+                107,
+                156,
+                51
+              ],
+              [
+                128,
+                160,
+                26
+              ],
+              [
+                137,
+                171,
+                25
+              ],
+              [
+                154,
+                182,
+                24
+              ],
+              [
+                170,
+                195,
+                16
+              ],
+              [
+                191,
+                211,
+                51
+              ]
+            ]
+          },
+          "teal_paint": {
+            "pixels": 4538,
+            "beforeMAE": 8.693,
+            "afterMAE": 6.605,
+            "adopted": true,
+            "ramp": [
+              [
+                7,
+                70,
+                70
+              ],
+              [
+                11,
+                83,
+                85
+              ],
+              [
+                12,
+                57,
+                45
+              ],
+              [
+                20,
+                91,
+                100
+              ],
+              [
+                21,
+                68,
+                42
+              ],
+              [
+                24,
+                138,
+                131
+              ],
+              [
+                28,
+                144,
+                136
+              ],
+              [
+                29,
+                149,
+                139
+              ],
+              [
+                44,
+                135,
+                130
+              ],
+              [
+                50,
+                98,
+                105
+              ],
+              [
+                74,
+                159,
+                157
+              ],
+              [
+                121,
+                190,
+                185
+              ]
+            ]
+          },
+          "warm_materials": {
+            "pixels": 22236,
+            "beforeMAE": 2.706,
+            "afterMAE": 2.706,
+            "adopted": false,
+            "ramp": [
+              [
+                155,
+                118,
+                94
+              ],
+              [
+                208,
+                182,
+                160
+              ],
+              [
+                223,
+                199,
+                185
+              ],
+              [
+                224,
+                199,
+                187
+              ],
+              [
+                226,
+                201,
+                187
+              ],
+              [
+                230,
+                201,
+                181
+              ],
+              [
+                246,
+                222,
+                191
+              ],
+              [
+                253,
+                234,
+                203
+              ],
+              [
+                253,
+                237,
+                208
+              ],
+              [
+                254,
+                237,
+                207
+              ],
+              [
+                254,
+                238,
+                208
+              ],
+              [
+                254,
+                239,
+                210
+              ]
+            ]
+          },
+          "red_paint": {
+            "pixels": 1468,
+            "beforeMAE": 14.492,
+            "afterMAE": 8.377,
+            "adopted": true,
+            "ramp": [
+              [
+                104,
+                52,
+                50
+              ],
+              [
+                167,
+                145,
+                142
+              ],
+              [
+                174,
+                152,
+                149
+              ],
+              [
+                181,
+                159,
+                156
+              ],
+              [
+                190,
+                155,
+                157
+              ],
+              [
+                218,
+                162,
+                175
+              ],
+              [
+                220,
+                182,
+                185
+              ],
+              [
+                223,
+                171,
+                180
+              ],
+              [
+                230,
+                80,
+                123
+              ],
+              [
+                235,
+                133,
+                157
+              ],
+              [
+                243,
+                102,
+                141
+              ],
+              [
+                253,
+                136,
+                171
+              ]
+            ]
+          }
+        },
+        "exactOutsideMask": true,
+        "allowedMask": {
+          "path": "qa/H03_material_allowed.png",
+          "bytes": 2813,
+          "sha256": "8482829847fb52799589efa4cfc96a1f7097458e478ecdc91d6ff396e9358741",
+          "gitBlob": "8a2cacb89575bb47ef74d21b1c0ce09d9465146d"
+        },
+        "deltaMask": {
+          "path": "qa/H03_material_delta.png",
+          "bytes": 2813,
+          "sha256": "8482829847fb52799589efa4cfc96a1f7097458e478ecdc91d6ff396e9358741",
+          "gitBlob": "8a2cacb89575bb47ef74d21b1c0ce09d9465146d"
+        }
+      },
+      "letteringChangedPixels": 1174,
+      "letteringAllowedMask": {
+        "path": "qa/H03_letter_allowed.png",
+        "bytes": 239,
+        "sha256": "5793fec745cd507b31575d088d3782bf97a2dd5a9237fffb4555c1f34b0c8246",
+        "gitBlob": "5e20c23987797d46eb510d39fda99136abc5b9e6"
+      },
+      "letteringDeltaMask": {
+        "path": "qa/H03_letter_delta.png",
+        "bytes": 706,
+        "sha256": "76fe235fd03f1b9a6aefc06522ad4bc5b7b6ac75123b0c845ac7d419471a6ebc",
+        "gitBlob": "31d03cc10b3a7e3a5bc02be33f2f839661429729"
+      },
+      "exactOutsideLetterMask": true
+    },
+    "H04": {
+      "native": {
+        "path": "H04_original_bus_stop_v01_314x206.png",
+        "bytes": 54003,
+        "sha256": "6e8b028d7a5835eff6bff7ea17eb18efacbe00d79a1123d2f1603a40a58e98fe",
+        "gitBlob": "e932e356fa9a27b011aba9e91e0024d4348c6aea"
+      },
+      "preview4x": {
+        "path": "H04_original_bus_stop_v01_4x.png",
+        "bytes": 82891,
+        "sha256": "920049d863bed8ace5f3726cfd6db72bd1aa01a64593f9c522cb370d73042243",
+        "gitBlob": "805e737aa754ec710515d69260c23ff85a2912ee"
+      },
+      "nativeDimensions": [
+        314,
+        206
+      ],
+      "format": "RGB",
+      "colors": 115,
+      "source": {
+        "path": "sources/H04.png",
+        "bytes": 1510150,
+        "sha256": "2175f7ef51457c87ec8d3eb6cb9ef631d8b66a2418ec94cac9c024c7f4f706eb",
+        "gitBlob": "7fcf36ab15f97d1fb790d8df5270bad77bffd93e"
+      },
+      "labels": [
+        {
+          "text": "ROUTE 27",
+          "allowedBox": [
+            54,
+            56,
+            121,
+            74
+          ],
+          "font": "display",
+          "drop": 0,
+          "scale": 1,
+          "glyphOrigin": [
+            61,
+            63
+          ],
+          "width": 53,
+          "height": 8
+        },
+        {
+          "text": "TEMPORARY",
+          "allowedBox": [
+            54,
+            89,
+            121,
+            117
+          ],
+          "font": "regular",
+          "drop": 0,
+          "scale": 1,
+          "glyphOrigin": [
+            61,
+            89
+          ],
+          "width": 53,
+          "height": 7
+        },
+        {
+          "text": "STOP",
+          "allowedBox": [
+            54,
+            89,
+            121,
+            117
+          ],
+          "font": "regular",
+          "drop": 0,
+          "scale": 1,
+          "glyphOrigin": [
+            76,
+            99
+          ],
+          "width": 23,
+          "height": 7
+        },
+        {
+          "text": "RELOCATION",
+          "allowedBox": [
+            54,
+            89,
+            121,
+            117
+          ],
+          "font": "regular",
+          "drop": 0,
+          "scale": 1,
+          "glyphOrigin": [
+            58,
+            108
+          ],
+          "width": 59,
+          "height": 7
+        },
+        {
+          "symbol": "direction arrow",
+          "direction": "right",
+          "x": 112,
+          "y": 102
+        }
+      ],
+      "exactNearest": true,
+      "materialProof": {
+        "changedPixels": 3430,
+        "groups": {
+          "sky_blue": {
+            "pixels": 16248,
+            "beforeMAE": 1.514,
+            "afterMAE": 1.514,
+            "adopted": false,
+            "ramp": [
+              [
+                79,
+                154,
+                216
+              ],
+              [
+                85,
+                167,
+                251
+              ],
+              [
+                86,
+                166,
+                250
+              ],
+              [
+                86,
+                167,
+                251
+              ],
+              [
+                86,
+                168,
+                251
+              ],
+              [
+                88,
+                167,
+                250
+              ],
+              [
+                89,
+                168,
+                250
+              ],
+              [
+                90,
+                170,
+                250
+              ],
+              [
+                94,
+                171,
+                249
+              ],
+              [
+                102,
+                178,
+                249
+              ],
+              [
+                119,
+                186,
+                243
+              ],
+              [
+                126,
+                194,
+                248
+              ]
+            ]
+          },
+          "foliage": {
+            "pixels": 9179,
+            "beforeMAE": 6.785,
+            "afterMAE": 6.785,
+            "adopted": false,
+            "ramp": [
+              [
+                30,
+                87,
+                56
+              ],
+              [
+                31,
+                91,
+                60
+              ],
+              [
+                33,
+                95,
+                63
+              ],
+              [
+                37,
+                106,
+                78
+              ],
+              [
+                55,
+                115,
+                73
+              ],
+              [
+                85,
+                134,
+                53
+              ],
+              [
+                104,
+                150,
+                51
+              ],
+              [
+                122,
+                164,
+                55
+              ],
+              [
+                138,
+                170,
+                64
+              ],
+              [
+                139,
+                177,
+                63
+              ],
+              [
+                146,
+                181,
+                61
+              ],
+              [
+                176,
+                198,
+                86
+              ]
+            ]
+          },
+          "teal_paint": {
+            "pixels": 3232,
+            "beforeMAE": 7.416,
+            "afterMAE": 4.932,
+            "adopted": true,
+            "ramp": [
+              [
+                7,
+                135,
+                131
+              ],
+              [
+                11,
+                137,
+                133
+              ],
+              [
+                11,
+                140,
+                136
+              ],
+              [
+                11,
+                141,
+                136
+              ],
+              [
+                12,
+                143,
+                138
+              ],
+              [
+                19,
+                120,
+                123
+              ],
+              [
+                20,
+                141,
+                139
+              ],
+              [
+                24,
+                90,
+                81
+              ],
+              [
+                26,
+                136,
+                135
+              ],
+              [
+                35,
+                148,
+                145
+              ],
+              [
+                70,
+                150,
+                148
+              ],
+              [
+                100,
+                172,
+                167
+              ]
+            ]
+          },
+          "warm_materials": {
+            "pixels": 19032,
+            "beforeMAE": 2.125,
+            "afterMAE": 2.125,
+            "adopted": false,
+            "ramp": [
+              [
+                181,
+                153,
+                120
+              ],
+              [
+                211,
+                184,
+                142
+              ],
+              [
+                227,
+                195,
+                164
+              ],
+              [
+                232,
+                201,
+                172
+              ],
+              [
+                236,
+                203,
+                174
+              ],
+              [
+                237,
+                205,
+                177
+              ],
+              [
+                242,
+                213,
+                179
+              ],
+              [
+                250,
+                226,
+                187
+              ],
+              [
+                251,
+                229,
+                189
+              ],
+              [
+                251,
+                230,
+                188
+              ],
+              [
+                251,
+                230,
+                190
+              ],
+              [
+                252,
+                234,
+                199
+              ]
+            ]
+          },
+          "red_paint": {
+            "pixels": 198,
+            "beforeMAE": 9.404,
+            "afterMAE": 0.848,
+            "adopted": true,
+            "ramp": [
+              [
+                137,
+                114,
+                113
+              ],
+              [
+                141,
+                120,
+                117
+              ],
+              [
+                143,
+                123,
+                121
+              ],
+              [
+                145,
+                125,
+                123
+              ],
+              [
+                146,
+                124,
+                122
+              ],
+              [
+                146,
+                126,
+                125
+              ],
+              [
+                147,
+                126,
+                122
+              ],
+              [
+                147,
+                126,
+                125
+              ],
+              [
+                148,
+                127,
+                125
+              ],
+              [
+                149,
+                128,
+                125
+              ],
+              [
+                151,
+                129,
+                125
+              ],
+              [
+                152,
+                132,
+                128
+              ]
+            ]
+          }
+        },
+        "exactOutsideMask": true,
+        "allowedMask": {
+          "path": "qa/H04_material_allowed.png",
+          "bytes": 1460,
+          "sha256": "aa3c2fbaf5bbb3413f6a711214e717a19aa1d826e20a2e59dc6be1a55c890613",
+          "gitBlob": "37842c6a9a0e3a0676c6b26f78cca0537c237ea6"
+        },
+        "deltaMask": {
+          "path": "qa/H04_material_delta.png",
+          "bytes": 1460,
+          "sha256": "aa3c2fbaf5bbb3413f6a711214e717a19aa1d826e20a2e59dc6be1a55c890613",
+          "gitBlob": "37842c6a9a0e3a0676c6b26f78cca0537c237ea6"
+        }
+      },
+      "letteringChangedPixels": 609,
+      "letteringAllowedMask": {
+        "path": "qa/H04_letter_allowed.png",
+        "bytes": 211,
+        "sha256": "76e445155df3d4dbd82bcc22fa3b21896f3174f2131bf41cca7c4f931265035f",
+        "gitBlob": "66b5e18242e0f23e86382e9fde0784f72b7e1fac"
+      },
+      "letteringDeltaMask": {
+        "path": "qa/H04_letter_delta.png",
+        "bytes": 487,
+        "sha256": "9379e1e5616b1e5e2cc6ddc6121ab7a4e8d9c723fd24bf3dd5686e136f9f8503",
+        "gitBlob": "33a2528b9c34ff0eb8ce1bc7d6dbc924277320c2"
+      },
+      "exactOutsideLetterMask": true
+    },
+    "H05": {
+      "native": {
+        "path": "H05_street_furniture_v01_314x206.png",
+        "bytes": 61858,
+        "sha256": "ef11cc5e1d5a146aabec6353cefe7cccdf0aa40bdade31ffda91835f03c6b3a2",
+        "gitBlob": "c02729f226fb9f2e1759aefb520a8e73e836e44a"
+      },
+      "preview4x": {
+        "path": "H05_street_furniture_v01_4x.png",
+        "bytes": 91953,
+        "sha256": "15c775a8127453950d8b3710d70023112fb50603b45ce15798febf6a435b6e7b",
+        "gitBlob": "fe160ffdacb863e22c4a481f74df3f2d25bd1747"
+      },
+      "nativeDimensions": [
+        314,
+        206
+      ],
+      "format": "RGB",
+      "colors": 125,
+      "source": {
+        "path": "sources/H05.png",
+        "bytes": 1758684,
+        "sha256": "b1ed8332530931535c7a7b387b3c17e194ab9af27c87057cbe03fd2e658b151b",
+        "gitBlob": "6f85a6a98f41d7c9df0df0d8c3ad000ffa4c56d3"
+      },
+      "labels": [
+        {
+          "text": "ROUTE 27",
+          "allowedBox": [
+            135,
+            101,
+            197,
+            109
+          ],
+          "font": "display",
+          "drop": 0,
+          "scale": 1,
+          "glyphOrigin": [
+            140,
+            101
+          ],
+          "width": 53,
+          "height": 8
+        }
+      ],
+      "exactNearest": true,
+      "materialProof": {
+        "changedPixels": 15454,
+        "groups": {
+          "sky_blue": {
+            "pixels": 15995,
+            "beforeMAE": 2.663,
+            "afterMAE": 2.663,
+            "adopted": false,
+            "ramp": [
+              [
+                71,
+                160,
+                249
+              ],
+              [
+                73,
+                162,
+                250
+              ],
+              [
+                75,
+                162,
+                250
+              ],
+              [
+                79,
+                163,
+                248
+              ],
+              [
+                81,
+                167,
+                252
+              ],
+              [
+                85,
+                139,
+                173
+              ],
+              [
+                85,
+                168,
+                252
+              ],
+              [
+                86,
+                168,
+                252
+              ],
+              [
+                87,
+                156,
+                206
+              ],
+              [
+                87,
+                169,
+                253
+              ],
+              [
+                88,
+                170,
+                252
+              ],
+              [
+                103,
+                174,
+                241
+              ]
+            ]
+          },
+          "foliage": {
+            "pixels": 7112,
+            "beforeMAE": 10.226,
+            "afterMAE": 8.915,
+            "adopted": true,
+            "ramp": [
+              [
+                48,
+                70,
+                45
+              ],
+              [
+                55,
+                81,
+                47
+              ],
+              [
+                60,
+                87,
+                49
+              ],
+              [
+                63,
+                96,
+                61
+              ],
+              [
+                77,
+                103,
+                56
+              ],
+              [
+                87,
+                117,
+                63
+              ],
+              [
+                101,
+                132,
+                77
+              ],
+              [
+                119,
+                143,
+                60
+              ],
+              [
+                125,
+                155,
+                90
+              ],
+              [
+                139,
+                160,
+                73
+              ],
+              [
+                154,
+                172,
+                66
+              ],
+              [
+                178,
+                190,
+                96
+              ]
+            ]
+          },
+          "teal_paint": {
+            "pixels": 7044,
+            "beforeMAE": 6.831,
+            "afterMAE": 5.006,
+            "adopted": true,
+            "ramp": [
+              [
+                38,
+                75,
+                78
+              ],
+              [
+                38,
+                86,
+                93
+              ],
+              [
+                50,
+                88,
+                89
+              ],
+              [
+                50,
+                99,
+                103
+              ],
+              [
+                72,
+                126,
+                129
+              ],
+              [
+                75,
+                106,
+                108
+              ],
+              [
+                76,
+                126,
+                128
+              ],
+              [
+                81,
+                133,
+                136
+              ],
+              [
+                85,
+                121,
+                122
+              ],
+              [
+                111,
+                143,
+                143
+              ],
+              [
+                129,
+                160,
+                161
+              ],
+              [
+                162,
+                187,
+                188
+              ]
+            ]
+          },
+          "warm_materials": {
+            "pixels": 22854,
+            "beforeMAE": 4.111,
+            "afterMAE": 4.111,
+            "adopted": false,
+            "ramp": [
+              [
+                166,
+                105,
+                73
+              ],
+              [
+                188,
+                153,
+                115
+              ],
+              [
+                195,
+                157,
+                117
+              ],
+              [
+                200,
+                164,
+                125
+              ],
+              [
+                205,
+                167,
+                126
+              ],
+              [
+                218,
+                182,
+                154
+              ],
+              [
+                230,
+                196,
+                164
+              ],
+              [
+                233,
+                198,
+                179
+              ],
+              [
+                238,
+                204,
+                183
+              ],
+              [
+                244,
+                217,
+                182
+              ],
+              [
+                248,
+                224,
+                189
+              ],
+              [
+                251,
+                231,
+                198
+              ]
+            ]
+          },
+          "red_paint": {
+            "pixels": 1298,
+            "beforeMAE": 8.317,
+            "afterMAE": 4.022,
+            "adopted": true,
+            "ramp": [
+              [
+                113,
+                88,
+                84
+              ],
+              [
+                145,
+                124,
+                123
+              ],
+              [
+                149,
+                125,
+                124
+              ],
+              [
+                150,
+                128,
+                126
+              ],
+              [
+                153,
+                128,
+                125
+              ],
+              [
+                154,
+                131,
+                127
+              ],
+              [
+                156,
+                132,
+                129
+              ],
+              [
+                159,
+                135,
+                131
+              ],
+              [
+                166,
+                143,
+                141
+              ],
+              [
+                180,
+                157,
+                157
+              ],
+              [
+                199,
+                172,
+                167
+              ],
+              [
+                217,
+                195,
+                192
+              ]
+            ]
+          }
+        },
+        "exactOutsideMask": true,
+        "allowedMask": {
+          "path": "qa/H05_material_allowed.png",
+          "bytes": 3311,
+          "sha256": "f0e3ab23d7aea662c344fa63ddfb9bbfadfc84a3f5e54a4f79292045a7a1a29b",
+          "gitBlob": "4af12e82961018c2a9c30485662dde22b11f469e"
+        },
+        "deltaMask": {
+          "path": "qa/H05_material_delta.png",
+          "bytes": 3311,
+          "sha256": "f0e3ab23d7aea662c344fa63ddfb9bbfadfc84a3f5e54a4f79292045a7a1a29b",
+          "gitBlob": "4af12e82961018c2a9c30485662dde22b11f469e"
+        }
+      },
+      "letteringChangedPixels": 234,
+      "letteringAllowedMask": {
+        "path": "qa/H05_letter_allowed.png",
+        "bytes": 164,
+        "sha256": "ef3a00b7c6b1b9af63ed441a1e28729c0a07aa0a38c25b9d83fa4ea4d4696e09",
+        "gitBlob": "bed96b7d7f8ed63b14cef544b7b55026b7dede15"
+      },
+      "letteringDeltaMask": {
+        "path": "qa/H05_letter_delta.png",
+        "bytes": 254,
+        "sha256": "705409cf88b99ea8f4fd74434506e4c6ef7710f523ac15fc8d60261943cbacf3",
+        "gitBlob": "e1bf7da5044255a40015f9b90066a5a6346766ed"
+      },
+      "exactOutsideLetterMask": true
+    }
+  },
+  "reviewSheet": {
+    "path": "CH7_H01_H05_REVIEW_2x.png",
+    "bytes": 406507,
+    "sha256": "6f3405bf6bd28789e291e78d5bc8ea935bd24ea325984a1ddf79dbcf1d9a0aa3",
+    "gitBlob": "07554a0ac027d149e1f9184aa1faada7a4a711f4"
+  },
+  "sourceComparison": {
+    "path": "CH7_H01_H05_MATERIAL_COMPARISON_1x.png",
+    "bytes": 914086,
+    "sha256": "f58565cc08352b9e19f65f6b1169e0620c5e0d389c90fea2f71f68ed5d3af83e",
+    "gitBlob": "a925053057d605adee80430b2815844c993829b9"
+  }
+}
