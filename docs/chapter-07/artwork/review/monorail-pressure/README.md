@@ -1,6 +1,6 @@
 # E04 — Underplatform pressure hardware
 
-Review only; three main scene candidates. No approval presumed.
+Three main scene artworks approved by Nate on 2026-12-18. [Approval record](CH7_E04_PRESSURE_APPROVAL.json). Binding remains pending.
 
 | State | Native | Exact game-scale preview |
 |---|---|---|

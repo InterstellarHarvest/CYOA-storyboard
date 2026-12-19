@@ -1,14 +1,14 @@
 # Chapter 7 artwork PMO — E04 pressure checkpoint
 
-Repository InterstellarHarvest/CYOA-storyboard; review branch art/ch07-going-nowhere-review-20261216. This checkpoint's containing remote commit is the new head; predecessor daa366b7e69e74fe8933f02c33f0180b6cb6f54c. Approved narrative authority dea106f26e3a43323376993105b88e48e8050a6d. Read current CH7_ARTWORK_REGISTER.json.
+Repository InterstellarHarvest/CYOA-storyboard; review branch art/ch07-going-nowhere-review-20261216. This checkpoint's containing remote commit is the new head; predecessor 35014a28550bef31016900c8ecbb8734a5c7fe04. Approved narrative authority dea106f26e3a43323376993105b88e48e8050a6d. Read current CH7_ARTWORK_REGISTER.json.
 
 ## E04 completed review batch
 
-Three review-only MAIN314×206 candidates: normal/increased/decreased, identical 81-color palette, exact NN4×1256×824, only 69 pixels differ per adjusted state. Gauge/dial pointer masks disjoint; fixed support, opaque skirt, three hoses, regulator face and bezels. No early tilt, leak, fatality or simulator reveal. Readable PASSENGER COMFORT SYSTEM / DO NOT ADJUST; longer regulation and engineering text remains in unchanged narrative. No numbered units. Normal is one representative gauge pose.
+Three owner-approved MAIN314×206 review assets: normal/increased/decreased, identical 81-color palette, exact NN4×1256×824, only 69 pixels differ per adjusted state. Gauge/dial pointer masks disjoint; fixed support, opaque skirt, three hoses, regulator face and bezels. No early tilt, leak, fatality or simulator reveal. Readable PASSENGER COMFORT SYSTEM / DO NOT ADJUST; longer regulation and engineering text remains in unchanged narrative. No numbered units. Normal is one representative gauge pose.
 
 Original ImageGen master recovered from saved Library source after scratch reset; native render rebuilt from retained parameters and reverified. Not a claim of byte-identical recovery of the uncommitted interim images. Source, prompt, rebuild script, fonts, masks, comparisons and CH7_E04_PRESSURE_RECEIPT.json committed.
 
-Register E04 normal and pressure_increased_decreased proposals only. Physical flag ch7_mono_pressure may represent changed state only while E04 actually displayed. Compact increase/decrease choices set flag and return to E01 ch7_monorail, with folded result narrative. Do not override E01 for result or claim immediate timed result support. Later integration validates scope before/after boarding/return. All selected values unchanged. No visual approval inferred from cont.
+Nate explicitly approved E04 on 2026-12-18; see CH7_E04_PRESSURE_APPROVAL.json. Registered normal and pressure_increased_decreased as approved selections for later binding only. Physical flag ch7_mono_pressure may represent changed state only while E04 actually displayed. Compact increase/decrease choices set flag and return to E01 ch7_monorail, with folded result narrative. Do not override E01 for result or claim immediate timed result support. Later integration validates scope before/after boarding/return. Only E04 selections changed from null to approved; all other selected values unchanged. No approval inferred from cont.
 
 ## Next: E05 solo-carriage master
 
@@ -24,7 +24,7 @@ P06 ../monorail-attendant-portrait: independent564×278 opaque BG/hard-alpha FG/
 
 ## Pending approvals and standing rulings
 
-Approved historical A/B1/B2/C1/C2 and recalibrated C02 cabin/C03 reveal. Pending C03 availability/water/selector5; C03e/C04 four; C05 four; convenience Focus; salesman portrait; integrated C chauffeur; ALL D candidates; E01v02/E02/P06 E03 five and NEW E04 three. cont never grants visual approval. Historical approved art/selected values preserved. C/D coverage audits mean sources covered, not accepted/activated.
+Approved historical A/B1/B2/C1/C2 and recalibrated C02 cabin/C03 reveal; E04 normal/increased/decreased explicitly approved. Pending C03 availability/water/selector5; C03e/C04 four; C05 four; convenience Focus; salesman portrait; integrated C chauffeur; ALL D candidates; E01v02/E02/P06 and E03 five. cont never grants visual approval. Historical approved art/selected values preserved. C/D coverage audits mean sources covered, not accepted/activated.
 
 C demo car driverless coral-red/cream opposed benches, integrated READY/HAPPY panel, no humanoid/wheel/pedals. Toilet control plate fixed wholly on chrome-bordered teal seat END FACE; curtain hides fixture/plate; C05 plate moves13px with bench/two cylinders each. D ordinary yellow/cream taxi has wheel and Model C ivory molded face/jaw seams/disc ears/glass eyes/painted brows/fixed CLOSED smile, teal cap/blank cream badge, rotating chrome neck, teal uniform/cream collar/dark tie/segmented hands. Body stays while head turns. Small MODEL C badge only, never oversized chest manufacturer plaque; full identification in narrative. D03 v02 lighter-detail family current, v01 preserved, never mix families.
 

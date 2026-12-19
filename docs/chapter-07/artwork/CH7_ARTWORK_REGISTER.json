@@ -165,7 +165,7 @@
     {
       "batch": "E",
       "title": "Monorail of Tomorrow",
-      "status": "E01-E04-P06-candidates-pending-review-rest-planned",
+      "status": "E04-approved-E01-E03-P06-pending-review-rest-planned",
       "stationPilotReceipt": "docs/chapter-07/artwork/review/monorail-station-pilot/CH7_MONORAIL_STATION_RECEIPT.json",
       "stationPilotReviewIndex": "docs/chapter-07/artwork/review/monorail-station-pilot/README.md",
       "latestCheckpoint": "docs/chapter-07/artwork/review/monorail-pressure/CONTINUATION_CHECKPOINT.md",
@@ -176,7 +176,8 @@
       "routeMapReceipt": "docs/chapter-07/artwork/review/monorail-route-map/CH7_E03_ROUTE_MAP_RECEIPT.json",
       "routeMapReviewIndex": "docs/chapter-07/artwork/review/monorail-route-map/README.md",
       "pressureReceipt": "docs/chapter-07/artwork/review/monorail-pressure/CH7_E04_PRESSURE_RECEIPT.json",
-      "pressureReviewIndex": "docs/chapter-07/artwork/review/monorail-pressure/README.md"
+      "pressureReviewIndex": "docs/chapter-07/artwork/review/monorail-pressure/README.md",
+      "pressureApproval": "docs/chapter-07/artwork/review/monorail-pressure/CH7_E04_PRESSURE_APPROVAL.json"
     },
     {
       "batch": "F",
@@ -3341,7 +3342,7 @@
       "format": "opaque PNG",
       "brief": "Polished panels conceal simulator underside; thick rubber hoses, pressure gauge and small dial. No early full reveal; normal/increased/decreased needle.",
       "storyboardStatus": "not-started",
-      "status": "candidates-pending-owner-review",
+      "status": "approved",
       "nodes": [
         "ch7_mono_structure",
         "ch7_mono_pressure_dial"
@@ -3358,14 +3359,12 @@
           "trigger": "ch7_mono_pressure = increased/decreased; default normal",
           "brief": "Gauge and dial positions only. No early hazard reveal.",
           "priority": "required",
-          "status": "candidates-pending-owner-review",
-          "selected": null,
-          "notes": "Anchor candidates, not final selector predicates; validate against full graph, compact results and actual viewer/game support before canonical binding.",
-          "proposedCalibrated": {
+          "status": "approved",
+          "selected": {
             "increased": {
               "revision": "E04b_pressure_increased_v01_314x206",
               "label": "increased",
-              "status": "candidate-pending-owner-review",
+              "status": "approved",
               "nativeSize": [
                 314,
                 206
@@ -3381,12 +3380,14 @@
               "deltaParent": "docs/chapter-07/artwork/review/monorail-pressure/E04a_underplatform_normal_v01_314x206.png",
               "deltaMask": "docs/chapter-07/artwork/review/monorail-pressure/qa/E04b_pressure_increased_v01_delta_mask_314x206.png",
               "deltaPixels": 69,
-              "scope": "Review only. Physical pressure flag while E04 displayed; no override of E01 folded choice result or canonical/runtime binding."
+              "scope": "Review only. Physical pressure flag while E04 displayed; no override of E01 folded choice result or canonical/runtime binding.",
+              "approval": "Nate, 2026-12-18: Approved (E04 normal, increased and decreased).",
+              "approvalReceipt": "docs/chapter-07/artwork/review/monorail-pressure/CH7_E04_PRESSURE_APPROVAL.json"
             },
             "decreased": {
               "revision": "E04c_pressure_decreased_v01_314x206",
               "label": "decreased",
-              "status": "candidate-pending-owner-review",
+              "status": "approved",
               "nativeSize": [
                 314,
                 206
@@ -3402,17 +3403,20 @@
               "deltaParent": "docs/chapter-07/artwork/review/monorail-pressure/E04a_underplatform_normal_v01_314x206.png",
               "deltaMask": "docs/chapter-07/artwork/review/monorail-pressure/qa/E04c_pressure_decreased_v01_delta_mask_314x206.png",
               "deltaPixels": 69,
-              "scope": "Review only. Physical pressure flag while E04 displayed; no override of E01 folded choice result or canonical/runtime binding."
+              "scope": "Review only. Physical pressure flag while E04 displayed; no override of E01 folded choice result or canonical/runtime binding.",
+              "approval": "Nate, 2026-12-18: Approved (E04 normal, increased and decreased).",
+              "approvalReceipt": "docs/chapter-07/artwork/review/monorail-pressure/CH7_E04_PRESSURE_APPROVAL.json"
             }
           },
-          "previewTimingRuling": "Physical pressure flag only while E04 is displayed. Both adjustment choices return to E01, with folded result prose; no immediate timed result override."
+          "notes": "Anchor candidates, not final selector predicates; validate against full graph, compact results and actual viewer/game support before canonical binding.",
+          "previewTimingRuling": "Physical pressure flag only while E04 is displayed. Both adjustment choices return to E01, with folded result prose; no immediate timed result override.",
+          "approval": "Nate, 2026-12-18: Approved (E04 normal, increased and decreased)."
         }
       ],
-      "selected": null,
-      "proposedCalibrated": {
+      "selected": {
         "revision": "E04a_underplatform_normal_v01_314x206",
         "label": "normal",
-        "status": "candidate-pending-owner-review",
+        "status": "approved",
         "nativeSize": [
           314,
           206
@@ -3428,8 +3432,11 @@
         "deltaParent": "docs/chapter-07/artwork/review/monorail-pressure/E04a_underplatform_normal_v01_314x206.png",
         "deltaMask": "docs/chapter-07/artwork/review/monorail-pressure/qa/E04a_underplatform_normal_v01_delta_mask_314x206.png",
         "deltaPixels": 0,
-        "scope": "Review only. Physical pressure flag while E04 displayed; no override of E01 folded choice result or canonical/runtime binding."
-      }
+        "scope": "Review only. Physical pressure flag while E04 displayed; no override of E01 folded choice result or canonical/runtime binding.",
+        "approval": "Nate, 2026-12-18: Approved (E04 normal, increased and decreased).",
+        "approvalReceipt": "docs/chapter-07/artwork/review/monorail-pressure/CH7_E04_PRESSURE_APPROVAL.json"
+      },
+      "approval": "Nate, 2026-12-18: Approved (E04 normal, increased and decreased)."
     },
     {
       "id": "transportation/monorail_interior",
