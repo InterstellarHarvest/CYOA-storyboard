@@ -1,0 +1,995 @@
+{
+  "schema": "ch7-g01-g04-p08-review-v1",
+  "sourceCommit": "c716bac7dfed6d13eaa26f51ba698292a30537e2",
+  "status": "candidates-pending-owner-review",
+  "notForGameplay": true,
+  "artwork": {
+    "exhibit": {
+      "native": {
+        "path": "G01_baggage_exhibit_v01_314x206.png",
+        "bytes": 72242,
+        "sha256": "1264291c3a361901105bc95bd0162128c495382f72b9a4447ab0d5621baa6679",
+        "gitBlob": "5574cace1903a621d153320260ed01e583b10aa5"
+      },
+      "nativeDimensions": [
+        314,
+        206
+      ],
+      "format": "RGB",
+      "colors": 90,
+      "exactNearest": true,
+      "preview4x": {
+        "path": "G01_baggage_exhibit_v01_4x.png",
+        "bytes": 105360,
+        "sha256": "4b251b08f1134867f2e004ec4329066b8ce47d54f0ff015d9e5de00751ec3cdb",
+        "gitBlob": "4ca2855f00989e800e755c0d287151781f93157d"
+      },
+      "labels": [
+        {
+          "text": "AUTOMATIC BAGGAGE",
+          "allowedBox": [
+            68,
+            17,
+            247,
+            43
+          ],
+          "font": "display",
+          "drop": 0,
+          "scale": 1,
+          "glyphOrigin": [
+            94,
+            19
+          ],
+          "width": 128,
+          "height": 8
+        },
+        {
+          "text": "TRANSPORTATION",
+          "allowedBox": [
+            68,
+            17,
+            247,
+            43
+          ],
+          "font": "display",
+          "drop": 0,
+          "scale": 1,
+          "glyphOrigin": [
+            105,
+            31
+          ],
+          "width": 106,
+          "height": 8
+        },
+        {
+          "text": "BAGGAGE INTAKE",
+          "allowedBox": [
+            88,
+            185,
+            227,
+            200
+          ],
+          "font": "display",
+          "drop": 0,
+          "scale": 1,
+          "glyphOrigin": [
+            112,
+            188
+          ],
+          "width": 91,
+          "height": 8
+        }
+      ],
+      "lettering": {
+        "deltaPixels": 1482,
+        "allowedMask": {
+          "path": "qa/G01_baggage_exhibit_v01_lettering_allowed_mask.png",
+          "bytes": 244,
+          "sha256": "6673e15279d0dc63d1c36d189a09b2b7bc9d2e783c893be3a4861bdc53bde63c",
+          "gitBlob": "e85ccf165b717374e3e9001ae24ecc824223e088"
+        },
+        "deltaMask": {
+          "path": "qa/G01_baggage_exhibit_v01_lettering_delta_mask.png",
+          "bytes": 573,
+          "sha256": "12f014f842843de1490fd64330c16756087cfd263a8c79ed8e87d7bd89f5953c",
+          "gitBlob": "84b6c7aa0bd4e1fdf1261effdf6f1e6a66b37cfc"
+        },
+        "exactOutsideMask": true
+      },
+      "source": {
+        "path": "sources/G01_baggage_exhibit_imagegen.png",
+        "bytes": 1957974,
+        "sha256": "a5330bdf56196a249d59cda0a9b0a51cfca8f0c89b3d1d5e2e40e721953ac653",
+        "gitBlob": "9b1c2e4738799531c3846d1712eb4a5548f23c7e"
+      }
+    },
+    "ready": {
+      "native": {
+        "path": "G02a_intake_demo_ready_v01_314x206.png",
+        "bytes": 68728,
+        "sha256": "d696ba0d31c6972e748fc56ebb1acfe50e504984e7756dd0f82f326050c71f9c",
+        "gitBlob": "e301c547c32a1210d2742665d8eb02c666ec1a37"
+      },
+      "nativeDimensions": [
+        314,
+        206
+      ],
+      "format": "RGB",
+      "colors": 91,
+      "exactNearest": true,
+      "preview4x": {
+        "path": "G02a_intake_demo_ready_v01_4x.png",
+        "bytes": 101903,
+        "sha256": "ca730c55afbbec51b7bcf4557597d0a47258e6f7dbc0da244c9d425a2387060d",
+        "gitBlob": "76879da1d0b378a717bd635e63fa487640997076"
+      },
+      "labels": [
+        {
+          "text": "IDENTIFY - CLASSIFY",
+          "allowedBox": [
+            102,
+            42,
+            233,
+            61
+          ],
+          "font": "display",
+          "drop": 0,
+          "scale": 1,
+          "glyphOrigin": [
+            110,
+            43
+          ],
+          "width": 115,
+          "height": 8
+        },
+        {
+          "text": "TRANSPORT",
+          "allowedBox": [
+            102,
+            42,
+            233,
+            61
+          ],
+          "font": "display",
+          "drop": 0,
+          "scale": 1,
+          "glyphOrigin": [
+            133,
+            53
+          ],
+          "width": 70,
+          "height": 8
+        },
+        {
+          "text": "OUTBOUND",
+          "allowedBox": [
+            240,
+            71,
+            276,
+            81
+          ],
+          "font": "tiny",
+          "drop": 0,
+          "scale": 1,
+          "glyphOrigin": [
+            242,
+            74
+          ],
+          "width": 32,
+          "height": 5
+        }
+      ],
+      "lettering": {
+        "deltaPixels": 857,
+        "allowedMask": {
+          "path": "qa/G02a_lettering_allowed_mask.png",
+          "bytes": 226,
+          "sha256": "c1a8b715e08256013633f4f97a3bbc52be062f231157d479651a3f57211ca601",
+          "gitBlob": "ea8edcb2fa42d49213f386726b6ade7bcdb9f26e"
+        },
+        "deltaMask": {
+          "path": "qa/G02a_lettering_delta_mask.png",
+          "bytes": 503,
+          "sha256": "89b15c8ff8509a1c9bd6e08ca19964f895313d581f088ee9272fab7aa68b671b",
+          "gitBlob": "f045792db1f10bdaf8291d578bb29677641f45d6"
+        },
+        "exactOutsideMask": true
+      },
+      "source": {
+        "path": "sources/G02_wide_status_imagegen.png",
+        "bytes": 1934269,
+        "sha256": "4246320a16309f865a4e7cae01a958a7ba75459e6b9f4fbfa62b31b1922f93de",
+        "gitBlob": "27a94989095c0fe7f3ce05c88e084ccbb75fc739"
+      }
+    },
+    "sent": {
+      "native": {
+        "path": "G02b_intake_demo_sent_v01_314x206.png",
+        "bytes": 68424,
+        "sha256": "592f0e15cb239a19db5e1b318f51e5ccb4e827548e7dc5ed8d8cb3b458bb9f5e",
+        "gitBlob": "4eb9ea8f81d1053412e217f3b58358882353a6c3"
+      },
+      "nativeDimensions": [
+        314,
+        206
+      ],
+      "format": "RGB",
+      "colors": 92,
+      "exactNearest": true,
+      "preview4x": {
+        "path": "G02b_intake_demo_sent_v01_4x.png",
+        "bytes": 101535,
+        "sha256": "e1d5fa0d80c4f20f6e6c42fbfe24d157dee743050b29279657ce4a95e8425c9c",
+        "gitBlob": "f314e2001c77228661b8b51dadea30d3888896e2"
+      },
+      "deltaPixels": 2642,
+      "allowedMask": {
+        "path": "qa/G02b_sent_allowed_mask.png",
+        "bytes": 325,
+        "sha256": "8649b8205369af2fc4af74c08de789e8dbb61f0c7b1a0bfd69bd606371706cb8",
+        "gitBlob": "853b6d835c9232b0f57ea6d43f115a261416cd43"
+      },
+      "deltaMask": {
+        "path": "qa/G02b_sent_delta_mask.png",
+        "bytes": 719,
+        "sha256": "f6585d3da738a425d406f203b1fe18854b3bbfbe9c0a0881516f1d2b70d976be",
+        "gitBlob": "dd8dbaa7474fd04231cd0effaf4942fecd14ec71"
+      },
+      "exactOutsideMask": true,
+      "caseRemoval": {
+        "deltaPixels": 2435,
+        "allowedMask": {
+          "path": "qa/G02b_case_removed_allowed_mask.png",
+          "bytes": 282,
+          "sha256": "11465b4f094d3ce5de1d0921720d041e4116ae2406b02a7b3608ae2e38b59010",
+          "gitBlob": "5f0e15e016d377e34156232109828d5ae2a424e9"
+        },
+        "deltaMask": {
+          "path": "qa/G02b_case_removed_delta_mask.png",
+          "bytes": 542,
+          "sha256": "01e6a42389a3f12cf5853e35bd3f8cd0950a126c82f7a362e62adb852823d8da",
+          "gitBlob": "b46d9c449dfa1ae9b91cfd14b3fcca5a7b3628a2"
+        },
+        "exactOutsideMask": true
+      },
+      "statusLettering": {
+        "labels": [
+          {
+            "text": "DELIVERY",
+            "allowedBox": [
+              55,
+              81,
+              115,
+              100
+            ],
+            "font": "regular",
+            "drop": 0,
+            "scale": 1,
+            "glyphOrigin": [
+              62,
+              82
+            ],
+            "width": 47,
+            "height": 7
+          },
+          {
+            "text": "IN PROGRESS",
+            "allowedBox": [
+              55,
+              81,
+              115,
+              100
+            ],
+            "font": "tiny",
+            "drop": 0,
+            "scale": 1,
+            "glyphOrigin": [
+              65,
+              93
+            ],
+            "width": 40,
+            "height": 5
+          }
+        ],
+        "lettering": {
+          "deltaPixels": 207,
+          "allowedMask": {
+            "path": "qa/G02b_status_lettering_allowed_mask.png",
+            "bytes": 193,
+            "sha256": "aae9d6525a4195e2c6fd7093276422a01915d69d8bec03867e13deee775074e0",
+            "gitBlob": "9aeda69aeb70f552564c9023351a84a1549a64d4"
+          },
+          "deltaMask": {
+            "path": "qa/G02b_status_lettering_delta_mask.png",
+            "bytes": 323,
+            "sha256": "28d5ea11282192ca3a1637f731ebb82f9efeb7317912dbacb49d9e4e8f2d5a23",
+            "gitBlob": "8c1b1150289ad2fac04ec39d14c6e5abb8cae476"
+          },
+          "exactOutsideMask": true
+        }
+      },
+      "source": {
+        "path": "sources/G02_suitcase_sent_imagegen.png",
+        "bytes": 1887933,
+        "sha256": "567d23a87b7661c3cf5d33c95405114491b5d05a31c081768a1e66394918d74e",
+        "gitBlob": "e20a131327c62719375ef85003417ba4e59b55dc"
+      }
+    },
+    "hatBefore": {
+      "native": {
+        "path": "G02c_fedora_test_demo_present_v01_314x206.png",
+        "bytes": 69330,
+        "sha256": "3552cb7363b05a2395d5a4fea29af4e7d8da781202dace3ade604049d09d37ac",
+        "gitBlob": "781e1e979d39d4fe7aa3cc2202b55e722da63197"
+      },
+      "nativeDimensions": [
+        314,
+        206
+      ],
+      "format": "RGB",
+      "colors": 91,
+      "exactNearest": true,
+      "preview4x": {
+        "path": "G02c_fedora_test_demo_present_v01_4x.png",
+        "bytes": 102633,
+        "sha256": "34e70cf2b518f9a33415823a1227a90522334a961e0503f8db4836e8783cdf8c",
+        "gitBlob": "b6d602e4e3c4291840e96842cba413e840fad028"
+      },
+      "deltaPixels": 1022,
+      "allowedMask": {
+        "path": "qa/G02c_fedora_before_demo_allowed_mask.png",
+        "bytes": 225,
+        "sha256": "53ea48cd51252eb6defb67b53cb89dc43df8dc8bda2c508970292e140833feee",
+        "gitBlob": "6727b31afd33cce928cc2ab63228dc76a58c742b"
+      },
+      "deltaMask": {
+        "path": "qa/G02c_fedora_before_demo_delta_mask.png",
+        "bytes": 478,
+        "sha256": "afe4254e2b66067002afbb84ab44c90628b10f789558a676f800264b0faa6da5",
+        "gitBlob": "3227014510f6a87c5fbfe79eb1649292ef2280a1"
+      },
+      "exactOutsideMask": true,
+      "source": {
+        "path": "sources/G02_fedora_test_imagegen.png",
+        "bytes": 1981795,
+        "sha256": "36feea64787223b441744fc57c4c9015fd5d562e750234d14d2822664d9a8813",
+        "gitBlob": "5771d3a9b830cbe552ded30ac5db0be1668b4299"
+      }
+    },
+    "hatAfter": {
+      "native": {
+        "path": "G02d_fedora_test_demo_sent_v01_314x206.png",
+        "bytes": 69027,
+        "sha256": "5432be6e89617653a6265e25b0e9f091a751755e8b33a8f07c8a09625416211d",
+        "gitBlob": "0b67fa0f10846a9d25dbe8b48c0893e11dae6e74"
+      },
+      "nativeDimensions": [
+        314,
+        206
+      ],
+      "format": "RGB",
+      "colors": 92,
+      "exactNearest": true,
+      "preview4x": {
+        "path": "G02d_fedora_test_demo_sent_v01_4x.png",
+        "bytes": 102318,
+        "sha256": "73facd82c0e912abf1a988b408943fab616f418e84c5d77b5344e0839478072e",
+        "gitBlob": "4ffad7f183323c1e2967568339e0732b4b880abd"
+      },
+      "deltaPixels": 1022,
+      "allowedMask": {
+        "path": "qa/G02d_fedora_after_demo_allowed_mask.png",
+        "bytes": 225,
+        "sha256": "53ea48cd51252eb6defb67b53cb89dc43df8dc8bda2c508970292e140833feee",
+        "gitBlob": "6727b31afd33cce928cc2ab63228dc76a58c742b"
+      },
+      "deltaMask": {
+        "path": "qa/G02d_fedora_after_demo_delta_mask.png",
+        "bytes": 478,
+        "sha256": "afe4254e2b66067002afbb84ab44c90628b10f789558a676f800264b0faa6da5",
+        "gitBlob": "3227014510f6a87c5fbfe79eb1649292ef2280a1"
+      },
+      "exactOutsideMask": true,
+      "source": {
+        "path": "sources/G02_fedora_test_imagegen.png",
+        "bytes": 1981795,
+        "sha256": "36feea64787223b441744fc57c4c9015fd5d562e750234d14d2822664d9a8813",
+        "gitBlob": "5771d3a9b830cbe552ded30ac5db0be1668b4299"
+      }
+    },
+    "carouselBase": {
+      "native": {
+        "path": "G03a_collection_carousel_v01_314x206.png",
+        "bytes": 75852,
+        "sha256": "b1d6fdbabfc80fb356a511bf0a8c16e83160ef0e5df8255ff1d99ef38f79bb4a",
+        "gitBlob": "cad46344b854a7dc64fe849153e08466cbafa4dc"
+      },
+      "nativeDimensions": [
+        314,
+        206
+      ],
+      "format": "RGB",
+      "colors": 90,
+      "exactNearest": true,
+      "preview4x": {
+        "path": "G03a_collection_carousel_v01_4x.png",
+        "bytes": 111093,
+        "sha256": "c4f61b5cf94a63f222464aafbc0018d0b249ac008018851ed981d51a02cce8e5",
+        "gitBlob": "3b23b39503ac59ccd1de85bbd3078c54dbebae96"
+      },
+      "labels": [
+        {
+          "text": "COLLECTION",
+          "allowedBox": [
+            98,
+            39,
+            217,
+            62
+          ],
+          "font": "display",
+          "drop": 0,
+          "scale": 1,
+          "glyphOrigin": [
+            121,
+            41
+          ],
+          "width": 74,
+          "height": 8
+        },
+        {
+          "text": "CAROUSEL",
+          "allowedBox": [
+            98,
+            39,
+            217,
+            62
+          ],
+          "font": "display",
+          "drop": 0,
+          "scale": 1,
+          "glyphOrigin": [
+            127,
+            51
+          ],
+          "width": 62,
+          "height": 8
+        },
+        {
+          "text": "BAGGAGE",
+          "allowedBox": [
+            237,
+            38,
+            281,
+            54
+          ],
+          "font": "tiny",
+          "drop": 0,
+          "scale": 1,
+          "glyphOrigin": [
+            246,
+            40
+          ],
+          "width": 27,
+          "height": 5
+        },
+        {
+          "text": "ENQUIRIES",
+          "allowedBox": [
+            237,
+            38,
+            281,
+            54
+          ],
+          "font": "tiny",
+          "drop": 0,
+          "scale": 1,
+          "glyphOrigin": [
+            243,
+            47
+          ],
+          "width": 32,
+          "height": 5
+        },
+        {
+          "text": "UNCLAIMED",
+          "allowedBox": [
+            260,
+            73,
+            303,
+            86
+          ],
+          "font": "tiny",
+          "drop": 0,
+          "scale": 1,
+          "glyphOrigin": [
+            264,
+            73
+          ],
+          "width": 35,
+          "height": 5
+        },
+        {
+          "text": "BAGGAGE",
+          "allowedBox": [
+            260,
+            73,
+            303,
+            86
+          ],
+          "font": "tiny",
+          "drop": 0,
+          "scale": 1,
+          "glyphOrigin": [
+            268,
+            80
+          ],
+          "width": 27,
+          "height": 5
+        }
+      ],
+      "lettering": {
+        "deltaPixels": 873,
+        "allowedMask": {
+          "path": "qa/G03a_lettering_allowed_mask.png",
+          "bytes": 260,
+          "sha256": "ac913927c8992098baa768ff1db1d6778e97796046e73b2c083b8d5d0f9aa00b",
+          "gitBlob": "dbb40014f98f6fc5c75d147e64794071d8950365"
+        },
+        "deltaMask": {
+          "path": "qa/G03a_lettering_delta_mask.png",
+          "bytes": 596,
+          "sha256": "fa57d4b7daa73d938fee8fd8b94d43ef24a8823458a545c18d62b8212094600b",
+          "gitBlob": "b8214bcbbd053a87beb04544996daa2502f0a6d7"
+        },
+        "exactOutsideMask": true
+      },
+      "source": {
+        "path": "sources/G03_wide_unclaimed_sign_imagegen.png",
+        "bytes": 2033898,
+        "sha256": "716fb1bedc67f0f6d5720b049d2d0072990f79d5a8d7992d2a40c335b2edeae8",
+        "gitBlob": "53983120f9185379464fa59aa7fc3bb0ad2850d6"
+      }
+    },
+    "carouselDemo": {
+      "native": {
+        "path": "G03b_carousel_demo_returned_v01_314x206.png",
+        "bytes": 75995,
+        "sha256": "7f32643bb5299bfbc5fbb073cdd0b57839e092aa603b140e929a35d378d2c542",
+        "gitBlob": "f28e9bd1ee9dc2b9f93fcf7317169be1bc2f1a0d"
+      },
+      "nativeDimensions": [
+        314,
+        206
+      ],
+      "format": "RGB",
+      "colors": 90,
+      "exactNearest": true,
+      "preview4x": {
+        "path": "G03b_carousel_demo_returned_v01_4x.png",
+        "bytes": 111253,
+        "sha256": "4e1dc6a615931d517ab25ae7afbf3306f2dee6b86e0be7432f548ab76caa28af",
+        "gitBlob": "9988a2774220126c372d8d104f0aa7fbcdd76cfd"
+      },
+      "deltaPixels": 994,
+      "allowedMask": {
+        "path": "qa/G03b_demo_case_allowed_mask.png",
+        "bytes": 233,
+        "sha256": "25917201f984b125c79f22737ab91da40c0e0005572fff36a3a4f450292c68c6",
+        "gitBlob": "cb75f1494e426cde4084e043677eb99610f002da"
+      },
+      "deltaMask": {
+        "path": "qa/G03b_demo_case_delta_mask.png",
+        "bytes": 470,
+        "sha256": "f6f0455e2b59d7e7e9d305a5d6e6367025a2b595187f8792cfae04a05448b854",
+        "gitBlob": "ce69cc27ed6a8edecbb4651c8b001fcca655cfc7"
+      },
+      "exactOutsideMask": true,
+      "source": {
+        "path": "sources/G03_demo_returned_imagegen.png",
+        "bytes": 2017069,
+        "sha256": "e8435e34ce35834c2728c377a0697c52658575394f14228fd3fe27fe5dae241e",
+        "gitBlob": "3920efdae1682d1d6b241e5c760faa6c5b1532c6"
+      }
+    },
+    "sorting": {
+      "native": {
+        "path": "G04_industrial_baggage_sorting_v01_314x206.png",
+        "bytes": 86253,
+        "sha256": "2f25bfe2611fae8c5eade3ba0a74bd421821e739140a2ffc36f73416aa9a0fb9",
+        "gitBlob": "4ab42d05e9f2d8e8707ad2195b71eb5f2a9fb9c3"
+      },
+      "nativeDimensions": [
+        314,
+        206
+      ],
+      "format": "RGB",
+      "colors": 90,
+      "exactNearest": true,
+      "preview4x": {
+        "path": "G04_industrial_baggage_sorting_v01_4x.png",
+        "bytes": 124336,
+        "sha256": "8240bd04d1d8715e2c76498c270e334ed630a620ba324dc0466939d78dc5ea3f",
+        "gitBlob": "c152d5272d5bfc137cacee3a4d85f52305ec6668"
+      },
+      "labels": [
+        {
+          "text": "NEXT OUTBOUND BAGGAGE DELIVERY",
+          "allowedBox": [
+            92,
+            22,
+            223,
+            51
+          ],
+          "font": "tiny",
+          "drop": 0,
+          "scale": 1,
+          "glyphOrigin": [
+            101,
+            24
+          ],
+          "width": 113,
+          "height": 5
+        },
+        {
+          "text": "MUNICIPAL TRANSPORTATION",
+          "allowedBox": [
+            92,
+            22,
+            223,
+            51
+          ],
+          "font": "tiny",
+          "drop": 0,
+          "scale": 1,
+          "glyphOrigin": [
+            112,
+            33
+          ],
+          "width": 91,
+          "height": 5
+        },
+        {
+          "text": "EXCHANGE",
+          "allowedBox": [
+            92,
+            22,
+            223,
+            51
+          ],
+          "font": "display",
+          "drop": 0,
+          "scale": 1,
+          "glyphOrigin": [
+            127,
+            41
+          ],
+          "width": 62,
+          "height": 8
+        },
+        {
+          "text": "CAROUSEL",
+          "allowedBox": [
+            52,
+            61,
+            110,
+            74
+          ],
+          "font": "display",
+          "drop": 0,
+          "scale": 1,
+          "glyphOrigin": [
+            54,
+            63
+          ],
+          "width": 55,
+          "height": 8
+        },
+        {
+          "text": "OUTBOUND",
+          "allowedBox": [
+            197,
+            61,
+            254,
+            74
+          ],
+          "font": "display",
+          "drop": 0,
+          "scale": 1,
+          "glyphOrigin": [
+            198,
+            63
+          ],
+          "width": 55,
+          "height": 8
+        }
+      ],
+      "lettering": {
+        "deltaPixels": 1302,
+        "allowedMask": {
+          "path": "qa/G04_industrial_baggage_sorting_v01_lettering_allowed_mask.png",
+          "bytes": 250,
+          "sha256": "92fdb1610be3482f3aa00137632d6461a2b20f7dbcd89e105342ef6cc4577608",
+          "gitBlob": "0902bb63750b00916f5b5133145a121f1dfca219"
+        },
+        "deltaMask": {
+          "path": "qa/G04_industrial_baggage_sorting_v01_lettering_delta_mask.png",
+          "bytes": 714,
+          "sha256": "f385ea453c4ae638d7596139f3ffd5ff7380716c2fbbf158554c5ac332a1c044",
+          "gitBlob": "f0e4fafd69e679bc759e85f579a134f6ffffa564"
+        },
+        "exactOutsideMask": true
+      },
+      "source": {
+        "path": "sources/G04_sorting_imagegen.png",
+        "bytes": 2187342,
+        "sha256": "ebb0253b61549598b15e9fc0c9ec57ab9a35d868c0672afc7887d59e50c079c5",
+        "gitBlob": "707d7725f05dbf30a11c02a667caf000d356342e"
+      }
+    }
+  },
+  "portrait": {
+    "background": {
+      "native": {
+        "path": "P08a_baggage_attendant_bg_v01_564x278.png",
+        "bytes": 143678,
+        "sha256": "b835a79173b4b4a5d3ae70a61342341e56adeb2612b0529e7cce28c0dc69ea87",
+        "gitBlob": "043efc30a495b436ca8a694d76c61c7cc8d44954"
+      },
+      "nativeDimensions": [
+        564,
+        278
+      ],
+      "format": "RGB",
+      "colors": 103,
+      "exactNearest": true,
+      "preview2x": {
+        "path": "P08a_baggage_attendant_bg_v01_2x.png",
+        "bytes": 174926,
+        "sha256": "3816d11ba8a19dcc79de5315da965d4568cc15673ce82e7cfe247860393ffd1c",
+        "gitBlob": "37aeaf76dd5beff30eaeb00c8fca0c99ca0a3d2e"
+      },
+      "preview4x": {
+        "path": "P08a_baggage_attendant_bg_v01_4x.png",
+        "bytes": 216732,
+        "sha256": "4d9111d112e396a10466f6cd413160ba262c003fbdee2cfe877ba773cd9a2727",
+        "gitBlob": "ca31d87936530aa73809291d9e0b04029afa4803"
+      },
+      "labels": [
+        {
+          "text": "AUTOMATIC BAGGAGE",
+          "allowedBox": [
+            118,
+            24,
+            446,
+            62
+          ],
+          "font": "display",
+          "drop": 0,
+          "scale": 2,
+          "glyphOrigin": [
+            154,
+            25
+          ],
+          "width": 256,
+          "height": 16
+        },
+        {
+          "text": "TRANSPORTATION",
+          "allowedBox": [
+            118,
+            24,
+            446,
+            62
+          ],
+          "font": "display",
+          "drop": 0,
+          "scale": 2,
+          "glyphOrigin": [
+            176,
+            43
+          ],
+          "width": 212,
+          "height": 16
+        }
+      ],
+      "lettering": {
+        "deltaPixels": 4064,
+        "allowedMask": {
+          "path": "qa/P08_bg_lettering_allowed_mask.png",
+          "bytes": 322,
+          "sha256": "5e686f7f7fc63fc7c5bc29ce73ddcc3190d60603df1ab78aed925a18cbd0d293",
+          "gitBlob": "fb16eb61f4d79f10742dbc0b7ed0bddb9d76b8bf"
+        },
+        "deltaMask": {
+          "path": "qa/P08_bg_lettering_delta_mask.png",
+          "bytes": 623,
+          "sha256": "529a9d7c88d427397dadcb77df020df8b3714d48bd8fcd2825169432355997b5",
+          "gitBlob": "1f97eb3a483635ce613cc2a2f497ac61273575cf"
+        },
+        "exactOutsideMask": true
+      }
+    },
+    "foreground": {
+      "native": {
+        "path": "P08b_baggage_attendant_fg_v01_564x278.png",
+        "bytes": 38155,
+        "sha256": "faa20eb8f1501098a8ee2a11528d514dbbc325bc8d8d40e3619066fd05cbeefe",
+        "gitBlob": "949442bce05b45a401b4dc7ac4e9e4018ed2a7a9"
+      },
+      "nativeDimensions": [
+        564,
+        278
+      ],
+      "format": "RGBA",
+      "colors": 92,
+      "exactNearest": true,
+      "preview2x": {
+        "path": "P08b_baggage_attendant_fg_v01_2x.png",
+        "bytes": 51421,
+        "sha256": "bea84ea917458c34a7344edab90afd08f80bc84c9c690559df65d284d682d96e",
+        "gitBlob": "ccc30dbf3cc2216e875364b5db6f270fcefffad6"
+      },
+      "preview4x": {
+        "path": "P08b_baggage_attendant_fg_v01_4x.png",
+        "bytes": 67714,
+        "sha256": "ac8909537cb1a2918d8c5684ac5de622def4c398dcbe2b31c28ff1aec8b23415",
+        "gitBlob": "adeb2af0f42fba57ee8af51b458388d0349cc0cc"
+      }
+    },
+    "composite": {
+      "native": {
+        "path": "P08_baggage_attendant_composite_v01_564x278.png",
+        "bytes": 158999,
+        "sha256": "aab56d89060ce4da4e9709d7cdf77cd85d452d198cd9dc35cac65edb2977e070",
+        "gitBlob": "ce020882fb6f52333822aa87a5770ed5be0d34f8"
+      },
+      "nativeDimensions": [
+        564,
+        278
+      ],
+      "format": "RGB",
+      "colors": 194,
+      "exactNearest": true,
+      "preview2x": {
+        "path": "P08_baggage_attendant_composite_v01_2x.png",
+        "bytes": 194534,
+        "sha256": "76e1c8bb8fdb681ec6c3994c73c6efce3540038b64de383331bb950d6f7f3302",
+        "gitBlob": "8e5b439d3b5c242e519b1d63a9f5275a2860dd8f"
+      },
+      "preview4x": {
+        "path": "P08_baggage_attendant_composite_v01_4x.png",
+        "bytes": 238707,
+        "sha256": "e2df7a323f424043d3547d88d331ecd701fa07fbae5fa2ed3b294e81ea9a99c9",
+        "gitBlob": "951f5604717c4c7e00b3d937297cd30e84030a04"
+      }
+    },
+    "sourceAlphaBounds": [
+      587,
+      22,
+      1182,
+      840
+    ],
+    "foregroundOffset": [
+      384,
+      29
+    ],
+    "foregroundDimensions": [
+      151,
+      208
+    ],
+    "exactComposite": true,
+    "alphaValues": [
+      0,
+      255
+    ],
+    "hiddenRGBZero": true
+  },
+  "reviewSheets": {
+    "exhibitIntake": {
+      "path": "CH7_G01_G02_REVIEW_2x.png",
+      "bytes": 372155,
+      "sha256": "024cc2610e2db93f0ee17406a15fbc22186b6937bb587d654a9cda1ff4f98af2",
+      "gitBlob": "17fc06ac129b067f418d8391c7bc2686a85fdc9e"
+    },
+    "carouselSorting": {
+      "path": "CH7_G03_G04_REVIEW_2x.png",
+      "bytes": 219897,
+      "sha256": "cdd6e213e03023a59208b1beefaae85400416927f910d447f44fba5fc0e7c648",
+      "gitBlob": "f044e974ec1d693020558af86171ae53015da167"
+    }
+  },
+  "sources": [
+    {
+      "path": "sources/G01_baggage_exhibit_imagegen.png",
+      "bytes": 1957974,
+      "sha256": "a5330bdf56196a249d59cda0a9b0a51cfca8f0c89b3d1d5e2e40e721953ac653",
+      "gitBlob": "9b1c2e4738799531c3846d1712eb4a5548f23c7e"
+    },
+    {
+      "path": "sources/G02_enlarged_status_imagegen.png",
+      "bytes": 1936494,
+      "sha256": "bccdf2fc0627a1efaf8bfc6f74da1ef94eac7a24d65c7ccf2ac56b6f713240ac",
+      "gitBlob": "277cbed894ee834cf965eddd22901249d358c975"
+    },
+    {
+      "path": "sources/G02_fedora_test_imagegen.png",
+      "bytes": 1981795,
+      "sha256": "36feea64787223b441744fc57c4c9015fd5d562e750234d14d2822664d9a8813",
+      "gitBlob": "5771d3a9b830cbe552ded30ac5db0be1668b4299"
+    },
+    {
+      "path": "sources/G02_intake_imagegen.png",
+      "bytes": 1944873,
+      "sha256": "c9f21714a753563794ddfee9c3953f665dcbcd1a5a1a033dba88c22bbb55d090",
+      "gitBlob": "29c2e9b9f5113f60ebadf098f4155f0f5b644b15"
+    },
+    {
+      "path": "sources/G02_suitcase_sent_imagegen.png",
+      "bytes": 1887933,
+      "sha256": "567d23a87b7661c3cf5d33c95405114491b5d05a31c081768a1e66394918d74e",
+      "gitBlob": "e20a131327c62719375ef85003417ba4e59b55dc"
+    },
+    {
+      "path": "sources/G02_wide_status_imagegen.png",
+      "bytes": 1934269,
+      "sha256": "4246320a16309f865a4e7cae01a958a7ba75459e6b9f4fbfa62b31b1922f93de",
+      "gitBlob": "27a94989095c0fe7f3ce05c88e084ccbb75fc739"
+    },
+    {
+      "path": "sources/G03_carousel_imagegen.png",
+      "bytes": 2051096,
+      "sha256": "500b5af3b5e155063ee61d49c5bd12c255315a237768dfc73330ca7b7f9d08e1",
+      "gitBlob": "783a8fd8f4c31ad2b1ecbdf4ec8f606918ad5325"
+    },
+    {
+      "path": "sources/G03_demo_returned_imagegen.png",
+      "bytes": 2017069,
+      "sha256": "e8435e34ce35834c2728c377a0697c52658575394f14228fd3fe27fe5dae241e",
+      "gitBlob": "3920efdae1682d1d6b241e5c760faa6c5b1532c6"
+    },
+    {
+      "path": "sources/G03_wide_unclaimed_sign_imagegen.png",
+      "bytes": 2033898,
+      "sha256": "716fb1bedc67f0f6d5720b049d2d0072990f79d5a8d7992d2a40c335b2edeae8",
+      "gitBlob": "53983120f9185379464fa59aa7fc3bb0ad2850d6"
+    },
+    {
+      "path": "sources/G04_sorting_imagegen.png",
+      "bytes": 2187342,
+      "sha256": "ebb0253b61549598b15e9fc0c9ec57ab9a35d868c0672afc7887d59e50c079c5",
+      "gitBlob": "707d7725f05dbf30a11c02a667caf000d356342e"
+    },
+    {
+      "path": "sources/P08_background_imagegen.png",
+      "bytes": 1861039,
+      "sha256": "2f23d13f65ffb7d2deead521c81f71aee8d2eb494e3b5f9a82542a6c40289703",
+      "gitBlob": "678d6ed1447e619717cb42f8e4f746798bf2eab5"
+    },
+    {
+      "path": "sources/P08_foreground_imagegen.png",
+      "bytes": 634316,
+      "sha256": "0f7ed8873a1db837777acc5ce12aea80524e22f8b4fc9d7aec8b8038bf781365",
+      "gitBlob": "a8156069735826cb31627aea195a5cbe3cf985c6"
+    }
+  ],
+  "checks": {
+    "native314x206": true,
+    "exactNN4x": true,
+    "portraitBinaryAlpha": true,
+    "portraitExactComposite": true,
+    "sourceLocalStatePatches": true,
+    "caseAndHatIndependent": true,
+    "matchingDemoCase": true,
+    "approvedFedoraReference": true,
+    "clearSignage": true,
+    "readableNPC": true,
+    "narrativeUnmodified": true
+  },
+  "timingNotes": [
+    "G02a before demo, G02b after ch7_baggage_demo_sent; no permanent inventory item. Fedora is local folded USE result only, never persistent via tested history flag; select hatBefore or hatAfter according to already-sent flag; restore exact underlying native frame.",
+    "G03a before sending; G03b after sending. Claim result returns suitcase to carousel, so exact G03b reused when claimed; no third persistent frame, no new inventory item or full extra close-up shot for nested-suitcase prose.",
+    "G04 common industrial sorting room for public and monorail receiving routes, clear walkway and outbound wrapping drums, next room art to follow.",
+    "P08 independent opaque 564x278 background / hard-alpha character; one default dialogue pose. Preserve G01 single foreground character identity.",
+    "Larger physical signs and uniform bold titles; G02 status screen widened and G03 unclaimed plaque widened before native lettering. No fake text/extra NPC/dates. All candidate selectors require later actual runtime/compacted-result-timing QA."
+  ]
+}

@@ -6345,7 +6345,7 @@
       "format": "opaque PNG",
       "brief": "Public polished display: colorful luggage, rollers, mechanical arms, rotating platforms. One attendant when supported; public-side continuity with receiving department.",
       "storyboardStatus": "not-started",
-      "status": "planned-unstarted",
+      "status": "candidate-pending-owner-review",
       "nodes": [
         "ch7_baggage",
         "ch7_baggage_attendant"
@@ -6355,7 +6355,32 @@
         "07.170"
       ],
       "variants": [],
-      "selected": null
+      "selected": null,
+      "proposedCalibrated": {
+        "revision": "G01_baggage_exhibit_v01_314x206",
+        "label": "Automatic baggage transportation",
+        "status": "candidate-pending-owner-review",
+        "nativeSize": [
+          314,
+          206
+        ],
+        "format": "RGB PNG",
+        "repositoryPNG": "docs/chapter-07/artwork/review/baggage-public-sorting/G01_baggage_exhibit_v01_314x206.png",
+        "repositoryGitBlob": "5574cace1903a621d153320260ed01e583b10aa5",
+        "nativeSHA256": "1264291c3a361901105bc95bd0162128c495382f72b9a4447ab0d5621baa6679",
+        "preview": "docs/chapter-07/artwork/review/baggage-public-sorting/G01_baggage_exhibit_v01_4x.png",
+        "previewGitBlob": "4ca2855f00989e800e755c0d287151781f93157d",
+        "previewSHA256": "4b251b08f1134867f2e004ec4329066b8ce47d54f0ff015d9e5de00751ec3cdb",
+        "displayScale": 4,
+        "colors": 90,
+        "scope": "Public showroom with readable mustard-uniform attendant, intake and ambiguous two chestnut bags.",
+        "letteringDeltaPixels": 1482,
+        "letteringAllowedMask": "docs/chapter-07/artwork/review/baggage-public-sorting/qa/G01_baggage_exhibit_v01_lettering_allowed_mask.png",
+        "letteringDeltaMask": "docs/chapter-07/artwork/review/baggage-public-sorting/qa/G01_baggage_exhibit_v01_lettering_delta_mask.png",
+        "exactOutsideLetteringMask": true
+      },
+      "reviewReceipt": "docs/chapter-07/artwork/review/baggage-public-sorting/CH7_G01_G04_P08_RECEIPT.json",
+      "reviewSheet": "docs/chapter-07/artwork/review/baggage-public-sorting/CH7_G01_G02_REVIEW_2x.png"
     },
     {
       "id": "transportation/baggage_intake",
@@ -6370,7 +6395,7 @@
       "format": "opaque PNG",
       "brief": "Waist-high conveyor, chrome sorter and brown demo suitcase; fedora test, demo suitcase sent and returned/claim states only if graph supports them. Suitcase never inventory.",
       "storyboardStatus": "not-started",
-      "status": "planned-unstarted",
+      "status": "intake-and-local-states-candidates-pending-owner-review",
       "nodes": [
         "ch7_baggage_intake"
       ],
@@ -6386,9 +6411,35 @@
           "trigger": "ch7_baggage_demo_sent; distinguish demo on belt from absent after sending",
           "brief": "Same intake and case color; no extra suitcase collectible.",
           "priority": "required",
-          "status": "planned-unstarted",
+          "status": "candidate-pending-owner-review",
           "selected": null,
-          "notes": "Anchor candidates, not final selector predicates; validate against full graph, compact results and actual viewer/game support before canonical binding."
+          "notes": "Anchor candidates, not final selector predicates; validate against full graph, compact results and actual viewer/game support before canonical binding.",
+          "proposedCalibrated": {
+            "sent": {
+              "revision": "G02b_intake_demo_sent_v01_314x206",
+              "label": "Demo in progress",
+              "status": "candidate-pending-owner-review",
+              "nativeSize": [
+                314,
+                206
+              ],
+              "format": "RGB PNG",
+              "repositoryPNG": "docs/chapter-07/artwork/review/baggage-public-sorting/G02b_intake_demo_sent_v01_314x206.png",
+              "repositoryGitBlob": "4eb9ea8f81d1053412e217f3b58358882353a6c3",
+              "nativeSHA256": "592f0e15cb239a19db5e1b318f51e5ccb4e827548e7dc5ed8d8cb3b458bb9f5e",
+              "preview": "docs/chapter-07/artwork/review/baggage-public-sorting/G02b_intake_demo_sent_v01_4x.png",
+              "previewGitBlob": "f314e2001c77228661b8b51dadea30d3888896e2",
+              "previewSHA256": "e1d5fa0d80c4f20f6e6c42fbfe24d157dee743050b29279657ce4a95e8425c9c",
+              "displayScale": 4,
+              "colors": 92,
+              "scope": "Case absent and local delivery-in-progress screen; exact outside union mask.",
+              "deltaPixels": 2642,
+              "allowedMask": "docs/chapter-07/artwork/review/baggage-public-sorting/qa/G02b_sent_allowed_mask.png",
+              "deltaMask": "docs/chapter-07/artwork/review/baggage-public-sorting/qa/G02b_sent_delta_mask.png",
+              "exactOutsideMask": true,
+              "deltaParent": "docs/chapter-07/artwork/review/baggage-public-sorting/G02a_intake_demo_ready_v01_314x206.png"
+            }
+          }
         },
         {
           "id": "fedora_test",
@@ -6398,12 +6449,89 @@
           "trigger": "Folded USE/card result; flag ch7_baggage_hat_tested is only history",
           "brief": "Momentary fedora on conveyor/return if supported; don't leave it in scene after returned.",
           "priority": "cue-review",
-          "status": "planned-unstarted",
+          "status": "cue-candidates-pending-owner-review",
           "selected": null,
-          "notes": "Anchor candidates, not final selector predicates; validate against full graph, compact results and actual viewer/game support before canonical binding."
+          "notes": "Anchor candidates, not final selector predicates; validate against full graph, compact results and actual viewer/game support before canonical binding.",
+          "proposedCalibrated": {
+            "hatBefore": {
+              "revision": "G02c_fedora_test_demo_present_v01_314x206",
+              "label": "Fedora test before sending",
+              "status": "candidate-pending-owner-review",
+              "nativeSize": [
+                314,
+                206
+              ],
+              "format": "RGB PNG",
+              "repositoryPNG": "docs/chapter-07/artwork/review/baggage-public-sorting/G02c_fedora_test_demo_present_v01_314x206.png",
+              "repositoryGitBlob": "781e1e979d39d4fe7aa3cc2202b55e722da63197",
+              "nativeSHA256": "3552cb7363b05a2395d5a4fea29af4e7d8da781202dace3ade604049d09d37ac",
+              "preview": "docs/chapter-07/artwork/review/baggage-public-sorting/G02c_fedora_test_demo_present_v01_4x.png",
+              "previewGitBlob": "b6d602e4e3c4291840e96842cba413e840fad028",
+              "previewSHA256": "34e70cf2b518f9a33415823a1227a90522334a961e0503f8db4836e8783cdf8c",
+              "displayScale": 4,
+              "colors": 91,
+              "scope": "Local same approved brown fedora cue, demo case present.",
+              "deltaPixels": 1022,
+              "allowedMask": "docs/chapter-07/artwork/review/baggage-public-sorting/qa/G02c_fedora_before_demo_allowed_mask.png",
+              "deltaMask": "docs/chapter-07/artwork/review/baggage-public-sorting/qa/G02c_fedora_before_demo_delta_mask.png",
+              "exactOutsideMask": true,
+              "deltaParent": "docs/chapter-07/artwork/review/baggage-public-sorting/G02a_intake_demo_ready_v01_314x206.png"
+            },
+            "hatAfter": {
+              "revision": "G02d_fedora_test_demo_sent_v01_314x206",
+              "label": "Fedora test after sending",
+              "status": "candidate-pending-owner-review",
+              "nativeSize": [
+                314,
+                206
+              ],
+              "format": "RGB PNG",
+              "repositoryPNG": "docs/chapter-07/artwork/review/baggage-public-sorting/G02d_fedora_test_demo_sent_v01_314x206.png",
+              "repositoryGitBlob": "0b67fa0f10846a9d25dbe8b48c0893e11dae6e74",
+              "nativeSHA256": "5432be6e89617653a6265e25b0e9f091a751755e8b33a8f07c8a09625416211d",
+              "preview": "docs/chapter-07/artwork/review/baggage-public-sorting/G02d_fedora_test_demo_sent_v01_4x.png",
+              "previewGitBlob": "4ffad7f183323c1e2967568339e0732b4b880abd",
+              "previewSHA256": "73facd82c0e912abf1a988b408943fab616f418e84c5d77b5344e0839478072e",
+              "displayScale": 4,
+              "colors": 92,
+              "scope": "Identical hat patch, demo case absent/status progress.",
+              "deltaPixels": 1022,
+              "allowedMask": "docs/chapter-07/artwork/review/baggage-public-sorting/qa/G02d_fedora_after_demo_allowed_mask.png",
+              "deltaMask": "docs/chapter-07/artwork/review/baggage-public-sorting/qa/G02d_fedora_after_demo_delta_mask.png",
+              "exactOutsideMask": true,
+              "deltaParent": "docs/chapter-07/artwork/review/baggage-public-sorting/G02b_intake_demo_sent_v01_314x206.png"
+            }
+          },
+          "previewTimingRuling": "Momentary result cue only; never use hat_tested as persistent state. Restore correct native base after return."
         }
       ],
-      "selected": null
+      "selected": null,
+      "proposedCalibrated": {
+        "revision": "G02a_intake_demo_ready_v01_314x206",
+        "label": "Demonstration suitcase ready",
+        "status": "candidate-pending-owner-review",
+        "nativeSize": [
+          314,
+          206
+        ],
+        "format": "RGB PNG",
+        "repositoryPNG": "docs/chapter-07/artwork/review/baggage-public-sorting/G02a_intake_demo_ready_v01_314x206.png",
+        "repositoryGitBlob": "e301c547c32a1210d2742665d8eb02c666ec1a37",
+        "nativeSHA256": "d696ba0d31c6972e748fc56ebb1acfe50e504984e7756dd0f82f326050c71f9c",
+        "preview": "docs/chapter-07/artwork/review/baggage-public-sorting/G02a_intake_demo_ready_v01_4x.png",
+        "previewGitBlob": "76879da1d0b378a717bd635e63fa487640997076",
+        "previewSHA256": "ca730c55afbbec51b7bcf4557597d0a47258e6f7dbc0da244c9d425a2387060d",
+        "displayScale": 4,
+        "colors": 91,
+        "scope": "Demo bag on side ledge; base status unlit. Same physical conveyor.",
+        "letteringDeltaPixels": 857,
+        "letteringAllowedMask": "docs/chapter-07/artwork/review/baggage-public-sorting/qa/G02a_lettering_allowed_mask.png",
+        "letteringDeltaMask": "docs/chapter-07/artwork/review/baggage-public-sorting/qa/G02a_lettering_delta_mask.png",
+        "exactOutsideLetteringMask": true
+      },
+      "reviewReceipt": "docs/chapter-07/artwork/review/baggage-public-sorting/CH7_G01_G04_P08_RECEIPT.json",
+      "reviewSheet": "docs/chapter-07/artwork/review/baggage-public-sorting/CH7_G01_G02_REVIEW_2x.png",
+      "previewTimingRuling": "Persistent demo_sent selects ready or sent. Hat before/after only transient folded USE result, not tested history flag; restore exact underlying state. No new inventory item."
     },
     {
       "id": "transportation/baggage_carousel",
@@ -6418,7 +6546,7 @@
       "format": "opaque PNG",
       "brief": "Circular collection belt with nearly identical cases; accessible enquiries route. Same type/color of demo suitcase and fedora as intake.",
       "storyboardStatus": "not-started",
-      "status": "planned-unstarted",
+      "status": "carousel-and-demo-return-candidates-pending-owner-review",
       "nodes": [
         "ch7_baggage_carousel"
       ],
@@ -6434,12 +6562,64 @@
           "trigger": "ch7_baggage_demo_sent and ch7_baggage_demo_claimed; before sending no demo case identified",
           "brief": "Same carousel, show matching demo suitcase only where relevant.",
           "priority": "required",
-          "status": "planned-unstarted",
+          "status": "candidate-pending-owner-review",
           "selected": null,
-          "notes": "Anchor candidates, not final selector predicates; validate against full graph, compact results and actual viewer/game support before canonical binding."
+          "notes": "Anchor candidates, not final selector predicates; validate against full graph, compact results and actual viewer/game support before canonical binding.",
+          "proposedCalibrated": {
+            "returnedDemo": {
+              "revision": "G03b_carousel_demo_returned_v01_314x206",
+              "label": "Matching demo suitcase returned",
+              "status": "candidate-pending-owner-review",
+              "nativeSize": [
+                314,
+                206
+              ],
+              "format": "RGB PNG",
+              "repositoryPNG": "docs/chapter-07/artwork/review/baggage-public-sorting/G03b_carousel_demo_returned_v01_314x206.png",
+              "repositoryGitBlob": "f28e9bd1ee9dc2b9f93fcf7317169be1bc2f1a0d",
+              "nativeSHA256": "7f32643bb5299bfbc5fbb073cdd0b57839e092aa603b140e929a35d378d2c542",
+              "preview": "docs/chapter-07/artwork/review/baggage-public-sorting/G03b_carousel_demo_returned_v01_4x.png",
+              "previewGitBlob": "9988a2774220126c372d8d104f0aa7fbcdd76cfd",
+              "previewSHA256": "4e1dc6a615931d517ab25ae7afbf3306f2dee6b86e0be7432f548ab76caa28af",
+              "displayScale": 4,
+              "colors": 90,
+              "scope": "Local case patch only; exact reuse after claim and returned suitcase.",
+              "deltaPixels": 994,
+              "allowedMask": "docs/chapter-07/artwork/review/baggage-public-sorting/qa/G03b_demo_case_allowed_mask.png",
+              "deltaMask": "docs/chapter-07/artwork/review/baggage-public-sorting/qa/G03b_demo_case_delta_mask.png",
+              "exactOutsideMask": true,
+              "deltaParent": "docs/chapter-07/artwork/review/baggage-public-sorting/G03a_collection_carousel_v01_314x206.png"
+            }
+          }
         }
       ],
-      "selected": null
+      "selected": null,
+      "proposedCalibrated": {
+        "revision": "G03a_collection_carousel_v01_314x206",
+        "label": "Collection carousel",
+        "status": "candidate-pending-owner-review",
+        "nativeSize": [
+          314,
+          206
+        ],
+        "format": "RGB PNG",
+        "repositoryPNG": "docs/chapter-07/artwork/review/baggage-public-sorting/G03a_collection_carousel_v01_314x206.png",
+        "repositoryGitBlob": "cad46344b854a7dc64fe849153e08466cbafa4dc",
+        "nativeSHA256": "b1d6fdbabfc80fb356a511bf0a8c16e83160ef0e5df8255ff1d99ef38f79bb4a",
+        "preview": "docs/chapter-07/artwork/review/baggage-public-sorting/G03a_collection_carousel_v01_4x.png",
+        "previewGitBlob": "3b23b39503ac59ccd1de85bbd3078c54dbebae96",
+        "previewSHA256": "c4f61b5cf94a63f222464aafbc0018d0b249ac008018851ed981d51a02cce8e5",
+        "displayScale": 4,
+        "colors": 90,
+        "scope": "Generic luggage and unclaimed pile; identifiable demo case not yet present.",
+        "letteringDeltaPixels": 873,
+        "letteringAllowedMask": "docs/chapter-07/artwork/review/baggage-public-sorting/qa/G03a_lettering_allowed_mask.png",
+        "letteringDeltaMask": "docs/chapter-07/artwork/review/baggage-public-sorting/qa/G03a_lettering_delta_mask.png",
+        "exactOutsideLetteringMask": true
+      },
+      "reviewReceipt": "docs/chapter-07/artwork/review/baggage-public-sorting/CH7_G01_G04_P08_RECEIPT.json",
+      "reviewSheet": "docs/chapter-07/artwork/review/baggage-public-sorting/CH7_G03_G04_REVIEW_2x.png",
+      "previewTimingRuling": "Preview G03a before demo sent; G03b after demo sent, including after completion of claim result because case is returned to carousel. No separate persistent claimed frame or inventory item."
     },
     {
       "id": "transportation/baggage_sorting",
@@ -6454,7 +6634,7 @@
       "format": "opaque PNG",
       "brief": "Industrial intersection of conveyors to carousel and protective wrapper/outbound platform; pedestrian walkway maintained; connecting receiving entry from E.",
       "storyboardStatus": "not-started",
-      "status": "planned-unstarted",
+      "status": "candidate-pending-owner-review",
       "nodes": [
         "ch7_baggage_sorting"
       ],
@@ -6462,7 +6642,32 @@
         "07.173"
       ],
       "variants": [],
-      "selected": null
+      "selected": null,
+      "proposedCalibrated": {
+        "revision": "G04_industrial_baggage_sorting_v01_314x206",
+        "label": "Industrial baggage sorting",
+        "status": "candidate-pending-owner-review",
+        "nativeSize": [
+          314,
+          206
+        ],
+        "format": "RGB PNG",
+        "repositoryPNG": "docs/chapter-07/artwork/review/baggage-public-sorting/G04_industrial_baggage_sorting_v01_314x206.png",
+        "repositoryGitBlob": "4ab42d05e9f2d8e8707ad2195b71eb5f2a9fb9c3",
+        "nativeSHA256": "2f25bfe2611fae8c5eade3ba0a74bd421821e739140a2ffc36f73416aa9a0fb9",
+        "preview": "docs/chapter-07/artwork/review/baggage-public-sorting/G04_industrial_baggage_sorting_v01_4x.png",
+        "previewGitBlob": "c152d5272d5bfc137cacee3a4d85f52305ec6668",
+        "previewSHA256": "8240bd04d1d8715e2c76498c270e334ed630a620ba324dc0466939d78dc5ea3f",
+        "displayScale": 4,
+        "colors": 90,
+        "scope": "Common actual sorting floor, carousel feeder and outbound wrapper, destination indicator, protected pedestrian walkway.",
+        "letteringDeltaPixels": 1302,
+        "letteringAllowedMask": "docs/chapter-07/artwork/review/baggage-public-sorting/qa/G04_industrial_baggage_sorting_v01_lettering_allowed_mask.png",
+        "letteringDeltaMask": "docs/chapter-07/artwork/review/baggage-public-sorting/qa/G04_industrial_baggage_sorting_v01_lettering_delta_mask.png",
+        "exactOutsideLetteringMask": true
+      },
+      "reviewReceipt": "docs/chapter-07/artwork/review/baggage-public-sorting/CH7_G01_G04_P08_RECEIPT.json",
+      "reviewSheet": "docs/chapter-07/artwork/review/baggage-public-sorting/CH7_G03_G04_REVIEW_2x.png"
     },
     {
       "id": "transportation/baggage_wrapping",
@@ -7545,9 +7750,82 @@
       "dialogueNodes": [
         "ch7_baggage_attendant"
       ],
-      "status": "planned-unstarted",
+      "status": "candidate-pending-owner-review",
       "selected": null,
-      "notes": "One default pose initially; no redundant expressive poses unless needed."
+      "notes": "One default pose initially; no redundant expressive poses unless needed.",
+      "proposedCalibrated": {
+        "background": {
+          "revision": "P08a_baggage_attendant_bg_v01_564x278",
+          "label": "background",
+          "status": "candidate-pending-owner-review",
+          "nativeSize": [
+            564,
+            278
+          ],
+          "format": "RGB PNG",
+          "repositoryPNG": "docs/chapter-07/artwork/review/baggage-public-sorting/P08a_baggage_attendant_bg_v01_564x278.png",
+          "repositoryGitBlob": "043efc30a495b436ca8a694d76c61c7cc8d44954",
+          "nativeSHA256": "b835a79173b4b4a5d3ae70a61342341e56adeb2612b0529e7cce28c0dc69ea87",
+          "preview": "docs/chapter-07/artwork/review/baggage-public-sorting/P08a_baggage_attendant_bg_v01_4x.png",
+          "previewGitBlob": "ca31d87936530aa73809291d9e0b04029afa4803",
+          "previewSHA256": "4d9111d112e396a10466f6cd413160ba262c003fbdee2cfe877ba773cd9a2727",
+          "displayScale": 4,
+          "colors": 103,
+          "scope": "Independent portrait layers; composite review proof only, same G01 identity.",
+          "preview2x": "docs/chapter-07/artwork/review/baggage-public-sorting/P08a_baggage_attendant_bg_v01_2x.png",
+          "letteringDeltaPixels": 4064,
+          "letteringAllowedMask": "docs/chapter-07/artwork/review/baggage-public-sorting/qa/P08_bg_lettering_allowed_mask.png",
+          "letteringDeltaMask": "docs/chapter-07/artwork/review/baggage-public-sorting/qa/P08_bg_lettering_delta_mask.png",
+          "exactOutsideLetteringMask": true
+        },
+        "foreground": {
+          "revision": "P08b_baggage_attendant_fg_v01_564x278",
+          "label": "foreground",
+          "status": "candidate-pending-owner-review",
+          "nativeSize": [
+            564,
+            278
+          ],
+          "format": "RGBA PNG hard 0/255 alpha",
+          "repositoryPNG": "docs/chapter-07/artwork/review/baggage-public-sorting/P08b_baggage_attendant_fg_v01_564x278.png",
+          "repositoryGitBlob": "949442bce05b45a401b4dc7ac4e9e4018ed2a7a9",
+          "nativeSHA256": "faa20eb8f1501098a8ee2a11528d514dbbc325bc8d8d40e3619066fd05cbeefe",
+          "preview": "docs/chapter-07/artwork/review/baggage-public-sorting/P08b_baggage_attendant_fg_v01_4x.png",
+          "previewGitBlob": "adeb2af0f42fba57ee8af51b458388d0349cc0cc",
+          "previewSHA256": "ac8909537cb1a2918d8c5684ac5de622def4c398dcbe2b31c28ff1aec8b23415",
+          "displayScale": 4,
+          "colors": 92,
+          "scope": "Independent portrait layers; composite review proof only, same G01 identity.",
+          "preview2x": "docs/chapter-07/artwork/review/baggage-public-sorting/P08b_baggage_attendant_fg_v01_2x.png"
+        },
+        "composite": {
+          "revision": "P08_baggage_attendant_composite_v01_564x278",
+          "label": "composite",
+          "status": "candidate-pending-owner-review",
+          "nativeSize": [
+            564,
+            278
+          ],
+          "format": "RGB PNG",
+          "repositoryPNG": "docs/chapter-07/artwork/review/baggage-public-sorting/P08_baggage_attendant_composite_v01_564x278.png",
+          "repositoryGitBlob": "ce020882fb6f52333822aa87a5770ed5be0d34f8",
+          "nativeSHA256": "aab56d89060ce4da4e9709d7cdf77cd85d452d198cd9dc35cac65edb2977e070",
+          "preview": "docs/chapter-07/artwork/review/baggage-public-sorting/P08_baggage_attendant_composite_v01_4x.png",
+          "previewGitBlob": "951f5604717c4c7e00b3d937297cd30e84030a04",
+          "previewSHA256": "e2df7a323f424043d3547d88d331ecd701fa07fbae5fa2ed3b294e81ea9a99c9",
+          "displayScale": 4,
+          "colors": 194,
+          "scope": "Independent portrait layers; composite review proof only, same G01 identity.",
+          "preview2x": "docs/chapter-07/artwork/review/baggage-public-sorting/P08_baggage_attendant_composite_v01_2x.png"
+        }
+      },
+      "sameBeforeAfterLayers": {
+        "ch7_baggage_attendant": {
+          "background": "b835a79173b4b4a5d3ae70a61342341e56adeb2612b0529e7cce28c0dc69ea87",
+          "foreground": "faa20eb8f1501098a8ee2a11528d514dbbc325bc8d8d40e3619066fd05cbeefe"
+        }
+      },
+      "portraitReviewReceipt": "docs/chapter-07/artwork/review/baggage-public-sorting/CH7_G01_G04_P08_RECEIPT.json"
     },
     {
       "id": "ch7_bus_driver:default",
