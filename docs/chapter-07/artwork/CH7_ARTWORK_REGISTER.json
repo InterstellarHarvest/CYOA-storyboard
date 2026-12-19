@@ -4525,15 +4525,217 @@
       "format": "opaque PNG",
       "brief": "Close window rubber trim and recessed brightness/contrast/vertical hold. Clearly physical CRT screen mechanism, not a true window. Use faithful inset for variants.",
       "storyboardStatus": "not-started",
-      "status": "planned-unstarted",
+      "status": "trim-control-display-candidates-pending-owner-review",
       "nodes": [
         "ch7_mono_controls"
       ],
       "checkpoints": [
         "07.140"
       ],
-      "variants": [],
-      "selected": null
+      "variants": [
+        {
+          "id": "trim_display",
+          "anchors": [
+            "ch7_mono_controls"
+          ],
+          "trigger": "ch7_mono_destination + ch7_mono_display (visible, washed, dark); only actual E06 visits",
+          "brief": "Same close camera: rolling visible entry; washed contrast return; dark brightness return. Stable/disabled exit to hazard, proof-only folded result.",
+          "priority": "required",
+          "status": "candidates-pending-owner-review",
+          "selected": null,
+          "notes": "No invented default or canonical binding. Folded hold result artwork in E06 QA only.",
+          "proposedCalibrated": {
+            "rolling": {
+              "city": {
+                "revision": "E06a_city_rolling_v01_314x206",
+                "label": "city / rolling",
+                "status": "candidate-pending-owner-review",
+                "nativeSize": [
+                  314,
+                  206
+                ],
+                "format": "RGB PNG",
+                "repositoryPNG": "docs/chapter-07/artwork/review/monorail-controls/E06a_city_rolling_v01_314x206.png",
+                "repositoryGitBlob": "f4207860cec8f723c74c63d65e5ff3bb40ef30c6",
+                "nativeSHA256": "c812b4f98fb07833dc93d9d442d9a4bd70e27017384fdc8c33526f0febc07bdb",
+                "preview": "docs/chapter-07/artwork/review/monorail-controls/E06a_city_rolling_v01_4x.png",
+                "previewGitBlob": "b742b3e096c3a6e44d614a790b971817954fef3e",
+                "previewSHA256": "b7ac6ed7ce9e3f35196bc5cba2c8eb1381269c06c3ace9252469444475ba90af",
+                "displayScale": 4,
+                "scope": "Review-only E06 physical CRT close-up. Screen aperture only changes; no folded-result cue or canonical/runtime binding."
+              },
+              "residential": {
+                "revision": "E06a_residential_rolling_v01_314x206",
+                "label": "residential / rolling",
+                "status": "candidate-pending-owner-review",
+                "nativeSize": [
+                  314,
+                  206
+                ],
+                "format": "RGB PNG",
+                "repositoryPNG": "docs/chapter-07/artwork/review/monorail-controls/E06a_residential_rolling_v01_314x206.png",
+                "repositoryGitBlob": "f943acc26eb467026e10d651d0bdbace16813d24",
+                "nativeSHA256": "98728d2abfd9fddcae0183966b4667011df755e39f19c3b386095ba72dfeb854",
+                "preview": "docs/chapter-07/artwork/review/monorail-controls/E06a_residential_rolling_v01_4x.png",
+                "previewGitBlob": "7ecbd0be43ba5c6350a58f3a64221217b6b7b909",
+                "previewSHA256": "d2c7bd43b62bee1335baf354dcdd8c0e49957b539b5644eedcf34474403921d3",
+                "displayScale": 4,
+                "scope": "Review-only E06 physical CRT close-up. Screen aperture only changes; no folded-result cue or canonical/runtime binding."
+              },
+              "exchange": {
+                "revision": "E06a_exchange_rolling_v01_314x206",
+                "label": "exchange / rolling",
+                "status": "candidate-pending-owner-review",
+                "nativeSize": [
+                  314,
+                  206
+                ],
+                "format": "RGB PNG",
+                "repositoryPNG": "docs/chapter-07/artwork/review/monorail-controls/E06a_exchange_rolling_v01_314x206.png",
+                "repositoryGitBlob": "dd44ee63c0eebe9096d0017854d17f4500d7ec44",
+                "nativeSHA256": "e67e84ce1f3d27496a34b8af3959fabf35f398f130ffe852fdaec017b4f855fd",
+                "preview": "docs/chapter-07/artwork/review/monorail-controls/E06a_exchange_rolling_v01_4x.png",
+                "previewGitBlob": "ad28d7e1a4c568647efbc2364e3f3b6b8c6b8a6d",
+                "previewSHA256": "75e2edd1976faedce57569f7dc79034353b9e6ea9e519dfe100e7f39becf430f",
+                "displayScale": 4,
+                "scope": "Review-only E06 physical CRT close-up. Screen aperture only changes; no folded-result cue or canonical/runtime binding."
+              },
+              "riverside": {
+                "revision": "E06a_riverside_rolling_v01_314x206",
+                "label": "riverside / rolling",
+                "status": "candidate-pending-owner-review",
+                "nativeSize": [
+                  314,
+                  206
+                ],
+                "format": "RGB PNG",
+                "repositoryPNG": "docs/chapter-07/artwork/review/monorail-controls/E06a_riverside_rolling_v01_314x206.png",
+                "repositoryGitBlob": "cad7007b93ba80c45774900f9ec700915e9010f5",
+                "nativeSHA256": "464d0f7022a0cae9243397a0339d9b7de5d4068be233f776543e9e612a0294f0",
+                "preview": "docs/chapter-07/artwork/review/monorail-controls/E06a_riverside_rolling_v01_4x.png",
+                "previewGitBlob": "7c0dd4907788460f18edae66af276fee7ed37417",
+                "previewSHA256": "2230eb03f6704d931d3ca86a0f7692ffc5edbfa7f2c3e45b7684acda0949cabd",
+                "displayScale": 4,
+                "scope": "Review-only E06 physical CRT close-up. Screen aperture only changes; no folded-result cue or canonical/runtime binding."
+              }
+            },
+            "washed": {
+              "city": {
+                "revision": "E06b_city_washed_v01_314x206",
+                "label": "city / washed",
+                "status": "candidate-pending-owner-review",
+                "nativeSize": [
+                  314,
+                  206
+                ],
+                "format": "RGB PNG",
+                "repositoryPNG": "docs/chapter-07/artwork/review/monorail-controls/E06b_city_washed_v01_314x206.png",
+                "repositoryGitBlob": "bdac1098473796dc071b89e5a2442ca56535d076",
+                "nativeSHA256": "a8a789ac42246b3c55d32005b91f0a276c717dfe6c85e0740b2218b85706b707",
+                "preview": "docs/chapter-07/artwork/review/monorail-controls/E06b_city_washed_v01_4x.png",
+                "previewGitBlob": "9d59515af03741b87796bad2cd7dfffdc4007155",
+                "previewSHA256": "7d58c29322df61e9d8f30e3e6a37d92082a192b517da25c4f6f3b7e469a6ce45",
+                "displayScale": 4,
+                "scope": "Review-only E06 physical CRT close-up. Screen aperture only changes; no folded-result cue or canonical/runtime binding."
+              },
+              "residential": {
+                "revision": "E06b_residential_washed_v01_314x206",
+                "label": "residential / washed",
+                "status": "candidate-pending-owner-review",
+                "nativeSize": [
+                  314,
+                  206
+                ],
+                "format": "RGB PNG",
+                "repositoryPNG": "docs/chapter-07/artwork/review/monorail-controls/E06b_residential_washed_v01_314x206.png",
+                "repositoryGitBlob": "aae9e2947869df4e8ad51b817914a9108491eb91",
+                "nativeSHA256": "59da3e5ccb9850d3e87bd0cc8cab205aa561ded3059e2039cff02684d3dc713f",
+                "preview": "docs/chapter-07/artwork/review/monorail-controls/E06b_residential_washed_v01_4x.png",
+                "previewGitBlob": "ef8246de789a4c78f2af98b3ec2fa77c9266d815",
+                "previewSHA256": "6f1642283819de7dfeb94771f7c35ff6388079eed110ae1524015033f34d40b8",
+                "displayScale": 4,
+                "scope": "Review-only E06 physical CRT close-up. Screen aperture only changes; no folded-result cue or canonical/runtime binding."
+              },
+              "exchange": {
+                "revision": "E06b_exchange_washed_v01_314x206",
+                "label": "exchange / washed",
+                "status": "candidate-pending-owner-review",
+                "nativeSize": [
+                  314,
+                  206
+                ],
+                "format": "RGB PNG",
+                "repositoryPNG": "docs/chapter-07/artwork/review/monorail-controls/E06b_exchange_washed_v01_314x206.png",
+                "repositoryGitBlob": "f12c513af730370d548b9a1eeb8d65850dd1e02a",
+                "nativeSHA256": "b59c7e8f63e00afea12751dafc11068f63f3ecf4680a52b99c73890ede171616",
+                "preview": "docs/chapter-07/artwork/review/monorail-controls/E06b_exchange_washed_v01_4x.png",
+                "previewGitBlob": "1065885cc2f42340006c8a9a5cc444b32035daec",
+                "previewSHA256": "140ebefb235d03fd0b67c5938d6f3746f252eb8220483f941cea4ed2d0f8331e",
+                "displayScale": 4,
+                "scope": "Review-only E06 physical CRT close-up. Screen aperture only changes; no folded-result cue or canonical/runtime binding."
+              },
+              "riverside": {
+                "revision": "E06b_riverside_washed_v01_314x206",
+                "label": "riverside / washed",
+                "status": "candidate-pending-owner-review",
+                "nativeSize": [
+                  314,
+                  206
+                ],
+                "format": "RGB PNG",
+                "repositoryPNG": "docs/chapter-07/artwork/review/monorail-controls/E06b_riverside_washed_v01_314x206.png",
+                "repositoryGitBlob": "06ec64e186bdeccb03228fe54eec8a36f99c8302",
+                "nativeSHA256": "5b2814860fadb41bfb1a2698cc3bc94b3be0d809e1b205721a9baa6269a529a5",
+                "preview": "docs/chapter-07/artwork/review/monorail-controls/E06b_riverside_washed_v01_4x.png",
+                "previewGitBlob": "eb2d9cf339b2df701145a2293b20e7481d1422da",
+                "previewSHA256": "4802324a2dd4955fda2576169fc5cd0db5d3dfcc1b278405c8d46462f3a2b090",
+                "displayScale": 4,
+                "scope": "Review-only E06 physical CRT close-up. Screen aperture only changes; no folded-result cue or canonical/runtime binding."
+              }
+            },
+            "dark": {
+              "all": {
+                "revision": "E06c_all_dark_v01_314x206",
+                "label": "all / dark",
+                "status": "candidate-pending-owner-review",
+                "nativeSize": [
+                  314,
+                  206
+                ],
+                "format": "RGB PNG",
+                "repositoryPNG": "docs/chapter-07/artwork/review/monorail-controls/E06c_all_dark_v01_314x206.png",
+                "repositoryGitBlob": "1ee08226bbde951a43785fa7e17d1ea2ab3b27fe",
+                "nativeSHA256": "29b44d09219b3703a543b2fe5d846c6c4f618ebaa081ce42420e7dbfd6fddf36",
+                "preview": "docs/chapter-07/artwork/review/monorail-controls/E06c_all_dark_v01_4x.png",
+                "previewGitBlob": "25ec8b148ca39e1317a78e4252f45b4b76c4d2f8",
+                "previewSHA256": "e904c10d08322696d147f85fb9f0fdf7b0279ca01f9e676445f0ace4b0f7918f",
+                "displayScale": 4,
+                "scope": "Review-only E06 physical CRT close-up. Screen aperture only changes; no folded-result cue or canonical/runtime binding."
+              }
+            }
+          }
+        }
+      ],
+      "selected": null,
+      "proposedCalibrated": {
+        "revision": "E06a_city_rolling_v01_314x206",
+        "label": "city / rolling",
+        "status": "candidate-pending-owner-review",
+        "nativeSize": [
+          314,
+          206
+        ],
+        "format": "RGB PNG",
+        "repositoryPNG": "docs/chapter-07/artwork/review/monorail-controls/E06a_city_rolling_v01_314x206.png",
+        "repositoryGitBlob": "f4207860cec8f723c74c63d65e5ff3bb40ef30c6",
+        "nativeSHA256": "c812b4f98fb07833dc93d9d442d9a4bd70e27017384fdc8c33526f0febc07bdb",
+        "preview": "docs/chapter-07/artwork/review/monorail-controls/E06a_city_rolling_v01_4x.png",
+        "previewGitBlob": "b742b3e096c3a6e44d614a790b971817954fef3e",
+        "previewSHA256": "b7ac6ed7ce9e3f35196bc5cba2c8eb1381269c06c3ace9252469444475ba90af",
+        "displayScale": 4,
+        "scope": "Review-only E06 physical CRT close-up. Screen aperture only changes; no folded-result cue or canonical/runtime binding."
+      },
+      "previewTimingRuling": "Rolling entry, washed and dark revisits only. Four destinations for visible/washed. Dark shared with no destination media. Folded hold pass/fail leaves E06 for hazard; OSD/collapse/disabled close-up are proof-only; no validated result cue or runtime binding."
     },
     {
       "id": "transportation/monorail_pressure_hazard",
@@ -4548,7 +4750,7 @@
       "format": "opaque PNG",
       "brief": "Same cabin, raised/tilted or dropped side depending on pressure, loose possessions and distorted CRTs; no genuine external motion.",
       "storyboardStatus": "not-started",
-      "status": "planned-unstarted",
+      "status": "hazard-pose-and-leadin-candidates-pending-owner-review",
       "nodes": [
         "ch7_mono_increased",
         "ch7_mono_decreased",
@@ -4569,9 +4771,47 @@
           "trigger": "ch7_mono_pressure=increased",
           "brief": "Tilt cabin markedly; overhead rack and screen position physically coherent.",
           "priority": "required",
-          "status": "planned-unstarted",
+          "status": "pose-and-failure-leadin-candidates-pending-owner-review",
           "selected": null,
-          "notes": "Anchor candidates, not final selector predicates; validate against full graph, compact results and actual viewer/game support before canonical binding."
+          "notes": "Anchor candidates, not final selector predicates; validate against full graph, compact results and actual viewer/game support before canonical binding. Offline matrix proves persistence; representative files use city rolling and are not defaults. No activation.",
+          "proposedCalibrated": {
+            "increased": {
+              "revision": "E07a_increased_city_rolling_v01_314x206",
+              "label": "increased",
+              "status": "candidate-pending-owner-review",
+              "nativeSize": [
+                314,
+                206
+              ],
+              "format": "RGB PNG",
+              "repositoryPNG": "docs/chapter-07/artwork/review/monorail-hazard/E07a_increased_city_rolling_v01_314x206.png",
+              "repositoryGitBlob": "51416395917074f03b5356d6642c52b77a98be64",
+              "nativeSHA256": "a095d1e0439882b18d9cc0507d4e97df4a0a095e7c77b1eb711a58ae3e713336",
+              "preview": "docs/chapter-07/artwork/review/monorail-hazard/E07a_increased_city_rolling_v01_4x.png",
+              "previewGitBlob": "54d7840cf606eec5805bd00ecf915ca078faa446",
+              "previewSHA256": "adcd8dcfbb6b582e5e8594ef021684dda7b9496d9be9558e1bf79b7999cccd03",
+              "displayScale": 4,
+              "scope": "Representative city rolling display. Other destinations/display conditions in offline state matrix; derive individual final exports later. Review-only, no canonical/runtime binding."
+            },
+            "increased_rack_leadin": {
+              "revision": "E07c_increased_rack_leadin_city_rolling_v01_314x206",
+              "label": "increased_rack_leadin",
+              "status": "candidate-pending-owner-review",
+              "nativeSize": [
+                314,
+                206
+              ],
+              "format": "RGB PNG",
+              "repositoryPNG": "docs/chapter-07/artwork/review/monorail-hazard/E07c_increased_rack_leadin_city_rolling_v01_314x206.png",
+              "repositoryGitBlob": "928bffe6e80f03be768b63f235119e85056f7658",
+              "nativeSHA256": "e67f2d5725cb266bed8f374fb355ecedf68a7c5ba9f2c5979f1cf30f678611ab",
+              "preview": "docs/chapter-07/artwork/review/monorail-hazard/E07c_increased_rack_leadin_city_rolling_v01_4x.png",
+              "previewGitBlob": "49f1219cb85d2326943d349f681d8b2318b7de10",
+              "previewSHA256": "9d7030e838840f74ea857c83cc37b65f2f7a94cb70a1ddd04b7f299b3fcb57d5",
+              "displayScale": 4,
+              "scope": "Representative city rolling display. Other destinations/display conditions in offline state matrix; derive individual final exports later. Review-only, no canonical/runtime binding."
+            }
+          }
         },
         {
           "id": "decreased",
@@ -4582,12 +4822,69 @@
           "trigger": "ch7_mono_pressure=decreased",
           "brief": "Dropped side, wedging geometry, distinct from raised tilt; F06 still shared.",
           "priority": "required",
-          "status": "planned-unstarted",
+          "status": "pose-and-failure-leadin-candidates-pending-owner-review",
           "selected": null,
-          "notes": "Anchor candidates, not final selector predicates; validate against full graph, compact results and actual viewer/game support before canonical binding."
+          "notes": "Anchor candidates, not final selector predicates; validate against full graph, compact results and actual viewer/game support before canonical binding. Offline matrix proves persistence; representative files use city rolling and are not defaults. No activation.",
+          "proposedCalibrated": {
+            "decreased": {
+              "revision": "E07b_decreased_city_rolling_v01_314x206",
+              "label": "decreased",
+              "status": "candidate-pending-owner-review",
+              "nativeSize": [
+                314,
+                206
+              ],
+              "format": "RGB PNG",
+              "repositoryPNG": "docs/chapter-07/artwork/review/monorail-hazard/E07b_decreased_city_rolling_v01_314x206.png",
+              "repositoryGitBlob": "3a372eded649e3a59eed713148b50c4a2ff37255",
+              "nativeSHA256": "848590e9ea5027afd0745ee00d6e4748cb7fc1ac37e4da69685747ae51ab0244",
+              "preview": "docs/chapter-07/artwork/review/monorail-hazard/E07b_decreased_city_rolling_v01_4x.png",
+              "previewGitBlob": "613f969c15ae94ed07499f86b36a59e932109f89",
+              "previewSHA256": "b17fe920f51690377991467ebdb12f100ad3263be369584bf3cbdcd29a6cd693",
+              "displayScale": 4,
+              "scope": "Representative city rolling display. Other destinations/display conditions in offline state matrix; derive individual final exports later. Review-only, no canonical/runtime binding."
+            },
+            "decreased_drop_leadin": {
+              "revision": "E07d_decreased_drop_leadin_city_rolling_v01_314x206",
+              "label": "decreased_drop_leadin",
+              "status": "candidate-pending-owner-review",
+              "nativeSize": [
+                314,
+                206
+              ],
+              "format": "RGB PNG",
+              "repositoryPNG": "docs/chapter-07/artwork/review/monorail-hazard/E07d_decreased_drop_leadin_city_rolling_v01_314x206.png",
+              "repositoryGitBlob": "4dc07ac5b9591663ee21cc12fb92446f052a1cb6",
+              "nativeSHA256": "b8e864832fb0cddae9365d9f849514910553b8582ceb93f9a31700fff5cad39c",
+              "preview": "docs/chapter-07/artwork/review/monorail-hazard/E07d_decreased_drop_leadin_city_rolling_v01_4x.png",
+              "previewGitBlob": "74bdf5e1a34c4872057618e33d7ebc81ffdd5ed2",
+              "previewSHA256": "d5f35fe0e4a53d1a634bc0b0ebf5f54d3674083342badfb665f4fad3e2a96a23",
+              "displayScale": 4,
+              "scope": "Representative city rolling display. Other destinations/display conditions in offline state matrix; derive individual final exports later. Review-only, no canonical/runtime binding."
+            }
+          }
         }
       ],
-      "selected": null
+      "selected": null,
+      "proposedCalibrated": {
+        "revision": "E07a_increased_city_rolling_v01_314x206",
+        "label": "increased",
+        "status": "candidate-pending-owner-review",
+        "nativeSize": [
+          314,
+          206
+        ],
+        "format": "RGB PNG",
+        "repositoryPNG": "docs/chapter-07/artwork/review/monorail-hazard/E07a_increased_city_rolling_v01_314x206.png",
+        "repositoryGitBlob": "51416395917074f03b5356d6642c52b77a98be64",
+        "nativeSHA256": "a095d1e0439882b18d9cc0507d4e97df4a0a095e7c77b1eb711a58ae3e713336",
+        "preview": "docs/chapter-07/artwork/review/monorail-hazard/E07a_increased_city_rolling_v01_4x.png",
+        "previewGitBlob": "54d7840cf606eec5805bd00ecf915ca078faa446",
+        "previewSHA256": "adcd8dcfbb6b582e5e8594ef021684dda7b9496d9be9558e1bf79b7999cccd03",
+        "displayScale": 4,
+        "scope": "Representative city rolling display. Other destinations/display conditions in offline state matrix; derive individual final exports later. Review-only, no canonical/runtime binding."
+      },
+      "previewTimingRuling": "E07 increased/decreased and distinct failure lead-ins, after pressure hazard; normal gentle bank proof only. No detached panel, machinery or concrete floor reveal yet. Surviving returns E05 panel state; no state reset. Stable continuing picture no OSD, washed history retained. Shared F06 fatality not produced. No runtime or canonical binding."
     },
     {
       "id": "transportation/monorail_motion_assembly",

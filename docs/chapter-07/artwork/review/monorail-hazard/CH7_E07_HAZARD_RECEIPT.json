@@ -1,0 +1,460 @@
+{
+  "productionId": "E07",
+  "status": "candidates-pending-owner-review",
+  "nativeSize": [
+    314,
+    206
+  ],
+  "exact4x": true,
+  "source": [
+    {
+      "path": "monorail-carriage/sources/carriage_matte_imagegen.png",
+      "bytes": 2098594,
+      "sha256": "f8f9edb8890350c77308c3d9e87a136d4ef334d54545e0295e58ad45a585d05c",
+      "gitBlob": "a6253260de67f420bef09fe8c3334f55eec4b731"
+    },
+    {
+      "path": "monorail-carriage/sources/destination_media_atlas_imagegen.png",
+      "bytes": 2383850,
+      "sha256": "1077dc41aa39eaba9b46cd7409f0295bbc454d3dd7fcab999ce424f005f313f3",
+      "gitBlob": "4ba7a0764ce45f5ae6049825ab5227fd03e21edc"
+    }
+  ],
+  "sourcePolicy": "E05 original 2x area-prefiltered source and 34 existing media colors; no rotation/enlargement of finished native RGB or generated new room.",
+  "frames": [
+    {
+      "native": {
+        "path": "monorail-hazard/E07a_increased_city_rolling_v01_314x206.png",
+        "bytes": 64539,
+        "sha256": "a095d1e0439882b18d9cc0507d4e97df4a0a095e7c77b1eb711a58ae3e713336",
+        "gitBlob": "51416395917074f03b5356d6642c52b77a98be64"
+      },
+      "preview": {
+        "path": "monorail-hazard/E07a_increased_city_rolling_v01_4x.png",
+        "bytes": 95261,
+        "sha256": "adcd8dcfbb6b582e5e8594ef021684dda7b9496d9be9558e1bf79b7999cccd03",
+        "gitBlob": "54d7840cf606eec5805bd00ecf915ca078faa446"
+      },
+      "colors": 98,
+      "pose": "increased",
+      "destination": "city",
+      "state": "visible_rolling"
+    },
+    {
+      "native": {
+        "path": "monorail-hazard/E07b_decreased_city_rolling_v01_314x206.png",
+        "bytes": 62338,
+        "sha256": "848590e9ea5027afd0745ee00d6e4748cb7fc1ac37e4da69685747ae51ab0244",
+        "gitBlob": "3a372eded649e3a59eed713148b50c4a2ff37255"
+      },
+      "preview": {
+        "path": "monorail-hazard/E07b_decreased_city_rolling_v01_4x.png",
+        "bytes": 93826,
+        "sha256": "b17fe920f51690377991467ebdb12f100ad3263be369584bf3cbdcd29a6cd693",
+        "gitBlob": "613f969c15ae94ed07499f86b36a59e932109f89"
+      },
+      "colors": 98,
+      "pose": "decreased",
+      "destination": "city",
+      "state": "visible_rolling"
+    },
+    {
+      "native": {
+        "path": "monorail-hazard/E07c_increased_rack_leadin_city_rolling_v01_314x206.png",
+        "bytes": 58390,
+        "sha256": "e67f2d5725cb266bed8f374fb355ecedf68a7c5ba9f2c5979f1cf30f678611ab",
+        "gitBlob": "928bffe6e80f03be768b63f235119e85056f7658"
+      },
+      "preview": {
+        "path": "monorail-hazard/E07c_increased_rack_leadin_city_rolling_v01_4x.png",
+        "bytes": 87421,
+        "sha256": "9d7030e838840f74ea857c83cc37b65f2f7a94cb70a1ddd04b7f299b3fcb57d5",
+        "gitBlob": "49f1219cb85d2326943d349f681d8b2318b7de10"
+      },
+      "colors": 91,
+      "pose": "increased_rack_leadin",
+      "destination": "city",
+      "state": "visible_rolling"
+    },
+    {
+      "native": {
+        "path": "monorail-hazard/E07d_decreased_drop_leadin_city_rolling_v01_314x206.png",
+        "bytes": 57810,
+        "sha256": "b8e864832fb0cddae9365d9f849514910553b8582ceb93f9a31700fff5cad39c",
+        "gitBlob": "4dc07ac5b9591663ee21cc12fb92446f052a1cb6"
+      },
+      "preview": {
+        "path": "monorail-hazard/E07d_decreased_drop_leadin_city_rolling_v01_4x.png",
+        "bytes": 87608,
+        "sha256": "d5f35fe0e4a53d1a634bc0b0ebf5f54d3674083342badfb665f4fad3e2a96a23",
+        "gitBlob": "74bdf5e1a34c4872057618e33d7ebc81ffdd5ed2"
+      },
+      "colors": 95,
+      "pose": "decreased_drop_leadin",
+      "destination": "city",
+      "state": "visible_rolling"
+    }
+  ],
+  "proofs": [
+    {
+      "native": {
+        "path": "monorail-hazard/qa/E07n_normal_bank_PROOF_city_rolling_v01_314x206.png",
+        "bytes": 69730,
+        "sha256": "cca10f24b83a8287fa8f108cc6d83c0056887b631e8b7487009c72ea8ca7b921",
+        "gitBlob": "f492a136bc3dec517cb38addcca5181c5aabced0"
+      },
+      "preview": {
+        "path": "monorail-hazard/qa/E07n_normal_bank_PROOF_city_rolling_v01_4x.png",
+        "bytes": 103483,
+        "sha256": "1510559d60b2a0b56f401c0712b8f9755247a68746802f976fc1e81c59879773",
+        "gitBlob": "3f561a339f8dcf196e25adcbcb9f721af950e784"
+      },
+      "colors": 98,
+      "pose": "normal_bank_PROOF",
+      "destination": "city",
+      "state": "visible_rolling"
+    },
+    {
+      "native": {
+        "path": "monorail-hazard/qa/E07a_increased_riverside_disabled_PROOF_314x206.png",
+        "bytes": 59010,
+        "sha256": "bab463c91726befde38568dc4d3012d9e9db23097785e0a6df63ee8cb554c81b",
+        "gitBlob": "272449d5238ce5d7112a53ef80c63a4a2ff5c449"
+      },
+      "preview": {
+        "path": "monorail-hazard/qa/E07a_increased_riverside_disabled_PROOF_4x.png",
+        "bytes": 88205,
+        "sha256": "a44aa05f398657f6feb19bdaceedb69bebe035e06ea72567220e75211f6b6ac1",
+        "gitBlob": "c930b7e794b9d9861f790e74184e79c1956501a5"
+      },
+      "colors": 89,
+      "pose": "increased",
+      "destination": "riverside",
+      "state": "disabled"
+    },
+    {
+      "native": {
+        "path": "monorail-hazard/qa/E07b_decreased_residential_washed_or_stable_washed_PROOF_314x206.png",
+        "bytes": 59172,
+        "sha256": "3a9803498b42f4335f56c634687a46b978acbe7dc16f807d87a1ac060f630d06",
+        "gitBlob": "ab6c07be70b05f6c108426d39806454da6f0c51e"
+      },
+      "preview": {
+        "path": "monorail-hazard/qa/E07b_decreased_residential_washed_or_stable_washed_PROOF_4x.png",
+        "bytes": 89476,
+        "sha256": "f87a0e37298d9c2437080c638ceddbfda11e7012cc109650555da977ffae7869",
+        "gitBlob": "f27fdf7293b0913e929de7f6091d7f300691227b"
+      },
+      "colors": 101,
+      "pose": "decreased",
+      "destination": "residential",
+      "state": "washed_or_stable_washed"
+    }
+  ],
+  "matrixProofs": [
+    {
+      "path": "monorail-hazard/qa/E07_normal_bank_PROOF_state_matrix_1x.png",
+      "bytes": 383938,
+      "sha256": "2a66340dc5b7794aa07733c973112ee02da8a27aa4911340a686a9c04369056c",
+      "gitBlob": "d7df63ac0a978f1233cb714f05bcd5d44df97719"
+    },
+    {
+      "path": "monorail-hazard/qa/E07_increased_state_matrix_1x.png",
+      "bytes": 364415,
+      "sha256": "3931dafb1fca66153734988d248d168546e12546ea0f37e3051d6f276dd9918b",
+      "gitBlob": "f2123357cdd8b0e371f368b56c51506433230378"
+    },
+    {
+      "path": "monorail-hazard/qa/E07_decreased_state_matrix_1x.png",
+      "bytes": 351741,
+      "sha256": "ce571badc7234b79207fedde211dc660a6de697693cef78aed3a79ebded9913b",
+      "gitBlob": "e8c10a78eb1c62c7608bc0f33a7906259a6a45e8"
+    },
+    {
+      "path": "monorail-hazard/qa/E07_increased_rack_leadin_state_matrix_1x.png",
+      "bytes": 323226,
+      "sha256": "d4b3aa6bf6ea196396121c88cd5e768be6ac990110b142532df54de478f3554e",
+      "gitBlob": "0892af74a6f32c5962ae3558aa79a8f2dd7103fa"
+    },
+    {
+      "path": "monorail-hazard/qa/E07_decreased_drop_leadin_state_matrix_1x.png",
+      "bytes": 316677,
+      "sha256": "220b5c8f4bab3bef48a1f6c20b24a78d87808c969071f76f5ed0c2bd18826759",
+      "gitBlob": "18d81addd1562e3ed480a42d8665e57470a4cc17"
+    }
+  ],
+  "poseChecks": [
+    {
+      "pose": "normal_bank_PROOF",
+      "angle": 6,
+      "zoom": 1.1888516888927547,
+      "verticalFrameOffset": 0,
+      "affine": [
+        1.6730798377290075,
+        -0.1758477768829294,
+        69.43878649548755,
+        0.1758477768829294,
+        1.6730798377290075,
+        6.064675743292327
+      ],
+      "leftPixels": 4634,
+      "rightPixels": 4960,
+      "masks": [
+        {
+          "path": "monorail-hazard/qa/normal_bank_PROOF_left_mask_314x206.png",
+          "bytes": 460,
+          "sha256": "e8304ffc7138542be841c1f44e239e93fc8f2aa7185b452316aa157217f5369d",
+          "gitBlob": "2a26b684736be18e50e6e7030eac64b9a4c523ee"
+        },
+        {
+          "path": "monorail-hazard/qa/normal_bank_PROOF_right_mask_314x206.png",
+          "bytes": 466,
+          "sha256": "17ecb039818ca5c5ca026b0fe83869337245a86c26fcedeec2b6c42a8aa04dfc",
+          "gitBlob": "0f85924eb1923c462a614ac956741e4f953a6d4e"
+        }
+      ],
+      "rawRGBSHA256": {
+        "city/visible_rolling": "13ed16cbd1217a7d49a5a2826f2590f6fc42110e089c013ddf4efcb4553c0d4a",
+        "city/stable_visible": "25a98f35bd48eecd0a731922b252da46366049b4da3216dd96822c3295c0b414",
+        "city/washed_or_stable_washed": "ae27a7e3e32985de0960c05e3f9092c1f6226bbe9ad9226213fd8dc7a83e3356",
+        "city/dark": "de5d74e5ab69a7a2902ccb9463f7914ed02c6ae6e071f92b9c6dd641a6daa050",
+        "city/disabled": "9572b0cc663ff27484e8f1a460a91ab6523a883c39b50a578f47b5e4af8bed41",
+        "residential/visible_rolling": "7b335be5d909d7bfdda360b8087885cf79e95c82d0fbf48fdc22c8623ff7fc54",
+        "residential/stable_visible": "725a6c8ed66ee772501b73b9e768e35a9addeae35505ee922573c28175f3cc74",
+        "residential/washed_or_stable_washed": "4da035e46458eec73ace8b351bba70168787869c552f6c3e95eff83e8b7a7d09",
+        "residential/dark": "4f0173762ec6bcdf54bcd8ec2b0cf3a6b37ce4d618db518c8f78d785ffcabf9a",
+        "residential/disabled": "48070a3205cfcc810a972603a507491de3ad9910a3e539c9781240ddff87a44b",
+        "exchange/visible_rolling": "56d186c3fa1a5ceebcdb39392619af6df587bd5524291a9a148878c4876ccffd",
+        "exchange/stable_visible": "b852f67fc44ae4d07e059c8e3331c7f84f2c39c8353a128462dcf33de3b3b7fb",
+        "exchange/washed_or_stable_washed": "38608ded533bbb4e010a08e1a781e9f444f97b54e6d20c28c88e65c87e0c1211",
+        "exchange/dark": "a01ee540d47106a6560cf15799d4414ebbf9ff99810d53c402052515c6953613",
+        "exchange/disabled": "2b2922a2d18a905d44439bb111faf47b226b7c2be293517085622cf3cf6474c7",
+        "riverside/visible_rolling": "4b9d7b04e52a8a5218257d4531cccf30ad51507f58b42da0832db22393c963c6",
+        "riverside/stable_visible": "b5885028473e14fbba5bd8d642330339c5a0aa8bd78e8134fb19f081a4f2501a",
+        "riverside/washed_or_stable_washed": "683dca2637f6479511c380df7ec8ab8b46aba8e7490b04eedd68e31aae307a8b",
+        "riverside/dark": "906896140c5dc11d9d508b4fe912451b0e8cb2202211b68e611359af9aa49d32",
+        "riverside/disabled": "90b86bce2c5f628b042f96a683f2bda20624fb42934940d2e1957bd7fa654517"
+      },
+      "compositions": 20,
+      "outsideWindowInvariant": true
+    },
+    {
+      "pose": "increased",
+      "angle": 34,
+      "zoom": 1.7363995710492868,
+      "verticalFrameOffset": 0,
+      "affine": [
+        0.9548926253812232,
+        -0.6440832084896599,
+        230.4224282895829,
+        0.6440832084896599,
+        0.9548926253812232,
+        6.524995852857401
+      ],
+      "leftPixels": 3828,
+      "rightPixels": 1469,
+      "masks": [
+        {
+          "path": "monorail-hazard/qa/increased_left_mask_314x206.png",
+          "bytes": 527,
+          "sha256": "5b796db9f2d627a7c0def30ad8f72d078762aff039a1e654421e9776488cc4e3",
+          "gitBlob": "e7aa76986f5df08829e08530c36bae32e7ff5c33"
+        },
+        {
+          "path": "monorail-hazard/qa/increased_right_mask_314x206.png",
+          "bytes": 351,
+          "sha256": "80a1cd98db4323674d26bfb46fc59a1457a0356d21b5e2c28f4b3c7674f9684a",
+          "gitBlob": "d1cd68bd3c648e4109b8fe144ac8bb740d0bc5af"
+        }
+      ],
+      "rawRGBSHA256": {
+        "city/visible_rolling": "60283dc43db3fc0bab546217b45f9166af3f5f64b18f71b249012a5e78b8586d",
+        "city/stable_visible": "ad7c37fef2c6ddabc640002ed90cfe3f069abaa060287068e59c387547ea519e",
+        "city/washed_or_stable_washed": "853688b7095be79a7383ed3aa1e6b2c02bbf0d96ffb26ce16b3b7f9a8fb201ff",
+        "city/dark": "9f19ebf666c3ca6561f96a4e65903aa6cb89856e247cd4e3aa13b8d038b7f629",
+        "city/disabled": "5520aea28d1d3b9fe3526269cd9d3c85a81cd6dd8e00fa351a18dc7e6bf55534",
+        "residential/visible_rolling": "a502206819ad0840c37f290e766815decc6f0b94a55f80111918ba3d3f68c57c",
+        "residential/stable_visible": "bcbb9f4f2d1cc4eb1b88f63df10d034987a2be785caf6417e2af19be9f5b2e67",
+        "residential/washed_or_stable_washed": "aae2e47cdc71e5a1f680d7f91a29cd3f7cf201a2974f30090efa7dfb6f91adb6",
+        "residential/dark": "e7a31c781e859cab388489159594cc9ef5e7319c1fad2e92ad4ad316a867c30b",
+        "residential/disabled": "cbe04474a57e3742849b88a0d5d3d3d405927fb146de2c6a7ef335b9617a8218",
+        "exchange/visible_rolling": "40d65c0b2b5142aebdbe25ddd6196455696d2f713a9fa511221f1e8d012cdb0e",
+        "exchange/stable_visible": "a7003cb5686dbea3b7115ecaf388803782a2b8bfaef02bd21f28fce4828933cb",
+        "exchange/washed_or_stable_washed": "4482bbba422b99e5a396e2bd88c980f7f684108eceb1c3916907becaef0f06d1",
+        "exchange/dark": "d4cdd03c110cb4dfb840945038813a5882ee044bdcba1200eb895f6d73d36d10",
+        "exchange/disabled": "acbe922ff42c9f9bfdef896917b2bfc23929a9c0b3617d61ffec63ba981814df",
+        "riverside/visible_rolling": "032dfb777bec934833e988a7a10ae0180c281dd0f2dea0962646063117c5a387",
+        "riverside/stable_visible": "3458e712f69d9982aa54cde38adad29d26d2e28525a6386ffd728b40b4d2258d",
+        "riverside/washed_or_stable_washed": "17b48db404feff2c4a88388fcf31b66686a86c017295132d935661142144c780",
+        "riverside/dark": "6e3eabce88227d7f8f7eb1ce92db26f5aa42b69aa907c52d2393155dc3df47f4",
+        "riverside/disabled": "51acf79ba590e736a0d40161e629102e870708cc84ef1698b48d7e269b093978"
+      },
+      "compositions": 20,
+      "outsideWindowInvariant": true
+    },
+    {
+      "pose": "decreased",
+      "angle": -16,
+      "zoom": 1.6214079567467545,
+      "verticalFrameOffset": 10,
+      "affine": [
+        1.1857123211200042,
+        0.33999753691852713,
+        92.82341928155103,
+        -0.33999753691852713,
+        1.1857123211200042,
+        157.2512442208483
+      ],
+      "leftPixels": 3609,
+      "rightPixels": 2503,
+      "masks": [
+        {
+          "path": "monorail-hazard/qa/decreased_left_mask_314x206.png",
+          "bytes": 349,
+          "sha256": "9cdd6769145cd727a4f0c90fc7d492376f732d5a16860ffd021b3131afdded83",
+          "gitBlob": "06144a12f007e165c52189c9cc89dc6f9ffc1c14"
+        },
+        {
+          "path": "monorail-hazard/qa/decreased_right_mask_314x206.png",
+          "bytes": 420,
+          "sha256": "b912c676d82a48b917c644da24d07b44b596d09d8bd1b5190b04c796ce474813",
+          "gitBlob": "35bbd18ba870a1aec8c9a44dff71ad21540e7d10"
+        }
+      ],
+      "rawRGBSHA256": {
+        "city/visible_rolling": "26be28ada7114448a2b1c3e69ea3eb148d5dfd8da087e5cb3b365eb162039b16",
+        "city/stable_visible": "dc7f1030d828672eee86abbd903d99bf8483fafcc2033cae4ff6ab9cfbbd04da",
+        "city/washed_or_stable_washed": "80e3825fae41e4cf1848ee6bcbbea89cb617ddced3e22d05f90986ff487e023e",
+        "city/dark": "e590107dd03e0ccd8e9639e616de9041436697ef2b385a6218763b236bfc25c5",
+        "city/disabled": "4bff3738f488a05628ceddac6d98133521fba4a01446816b07f61c4048747ec4",
+        "residential/visible_rolling": "fad1de43af53261aa1088324bf80fb3df0d3200708a8175ce94c7bfb1c36a559",
+        "residential/stable_visible": "bc7a6b4e2b3a1c33d83db2a1277143efb0e5e2795191a2056462803769812cac",
+        "residential/washed_or_stable_washed": "bda4c6696c1747b2f8756c5f6438ef4654755a7c2bfc0ad614658d1f5f388638",
+        "residential/dark": "971df35d27502c6214a782232b3b040a068e8da7d6f96a2aa9e81486ad8f5f53",
+        "residential/disabled": "61762748e3e4fb38b21bbd63941c215f2629ee0d923bec667e046fb703b38903",
+        "exchange/visible_rolling": "f7c2ceecb2e92efe29983bfee347ef0808c0fe66bd4ffb08ceb4c4171540a8ca",
+        "exchange/stable_visible": "dda7e4ad926b6da6f5a51dbd0a7b8d77082dd043d94d45642dac6f442c364f86",
+        "exchange/washed_or_stable_washed": "a0481eb80a0848a9aebf48e5827e656569cfd251b913e50d8ceab186dae61dda",
+        "exchange/dark": "41eb0c564ae5cbe616665e9284cfc00e131200a7b5bfb226722f6fcf76700880",
+        "exchange/disabled": "88a803db8bbd20ef83ec18784bb2844fa15bff2de9e0f37c048900676133184b",
+        "riverside/visible_rolling": "c173534f8c0a817fd7bad3620a762ae2a0a8e04828015340d376bf726b81dcfb",
+        "riverside/stable_visible": "32681358b42c4d832cef2fe8ddf45ceaf39fd25582ea41b7ab2e11cd3256e2d5",
+        "riverside/washed_or_stable_washed": "3068abad130b2029e90df21d1e3f498a18b1d273692b3cc93aa53ef0467f6c08",
+        "riverside/dark": "201e886e29a045df5d830ccab6fa958d5ad767c3e0444ec91c0204e5729eef4e",
+        "riverside/disabled": "58252cb5ee387d74867ab1864322564bc2c21dedd53a860d252ae17af3fc3d94"
+      },
+      "compositions": 20,
+      "outsideWindowInvariant": true
+    },
+    {
+      "pose": "increased_rack_leadin",
+      "angle": 58,
+      "zoom": 1.897575100122126,
+      "verticalFrameOffset": 0,
+      "affine": [
+        0.5585225735720287,
+        -0.893822959736188,
+        318.37572080201886,
+        0.893822959736188,
+        0.5585225735720287,
+        8.141970243499529
+      ],
+      "leftPixels": 1823,
+      "rightPixels": 0,
+      "masks": [
+        {
+          "path": "monorail-hazard/qa/increased_rack_leadin_left_mask_314x206.png",
+          "bytes": 365,
+          "sha256": "88ca6b29e15670208efc0a796da06f0c87f797e310db970b2c31b282508d4d7e",
+          "gitBlob": "3538c8078edae1137ab6126cf501364b229685e4"
+        },
+        {
+          "path": "monorail-hazard/qa/increased_rack_leadin_right_mask_314x206.png",
+          "bytes": 143,
+          "sha256": "5c5c113c0466478bf6989e1c506a0caa77d61917375aafb4f7c0d01c4b34264f",
+          "gitBlob": "86cb0d02768325e2adffc46628b616aa551f232c"
+        }
+      ],
+      "rawRGBSHA256": {
+        "city/visible_rolling": "79775f7071392e02f171ae0366c611f3b2b0d271c9976bd1e85dd95c01f83d03",
+        "city/stable_visible": "a3a3f2cb11f9b485115f4029a73fec629c9b72917e96eaa6d53e84f04b154285",
+        "city/washed_or_stable_washed": "56e5379af6d5e0ebc0f6676dd39b4c31456307b8407cedc57f59e4679befbae9",
+        "city/dark": "34a3304730780da8007a101602bf23ee33d8cba6b5c334a501fc5e95a8fc2c67",
+        "city/disabled": "3cab3e5e1a69bdd1dbb9a249f820523a9767e6c6a26a65c735c51c2ecc27bb85",
+        "residential/visible_rolling": "d8931bf9e692321d366d3998e4ebb0af6f8fb31303fee9ae65467afb6c17af8a",
+        "residential/stable_visible": "33a5a8bc85e939f0e1a682c42b109c8ab5cb7a7c7938940d582d4c85716aded2",
+        "residential/washed_or_stable_washed": "004e7b91978e5c214e5a247cc477b36cd2dfe791e7d95d75bfbc2df1988a359d",
+        "residential/dark": "34a3304730780da8007a101602bf23ee33d8cba6b5c334a501fc5e95a8fc2c67",
+        "residential/disabled": "3cab3e5e1a69bdd1dbb9a249f820523a9767e6c6a26a65c735c51c2ecc27bb85",
+        "exchange/visible_rolling": "636935511d317b1616d33a5b328a0ce3d57abd4051ddc6f8acb7ab61fcef2ec2",
+        "exchange/stable_visible": "30951b0a3a033fe60945b8a9e8ebb489a2fdb76904d9b1b5ecab75643de24490",
+        "exchange/washed_or_stable_washed": "66e405433a4a211926fad7029fb11701f6142e1aea2aead3352904d25157f8e6",
+        "exchange/dark": "34a3304730780da8007a101602bf23ee33d8cba6b5c334a501fc5e95a8fc2c67",
+        "exchange/disabled": "3cab3e5e1a69bdd1dbb9a249f820523a9767e6c6a26a65c735c51c2ecc27bb85",
+        "riverside/visible_rolling": "3554d6a132b2974597367e66d8c322b4e1aa524ec720ef580d2a850898feb34e",
+        "riverside/stable_visible": "fd4f9d5e713cbad05cc6634b879777ca135635554ca1502e58d69b5e3b3a7b2a",
+        "riverside/washed_or_stable_washed": "d8e33ef714fb35fdf100ae61390ff0ae0db25cc3845a56c1693758d4f6ba600e",
+        "riverside/dark": "34a3304730780da8007a101602bf23ee33d8cba6b5c334a501fc5e95a8fc2c67",
+        "riverside/disabled": "3cab3e5e1a69bdd1dbb9a249f820523a9767e6c6a26a65c735c51c2ecc27bb85"
+      },
+      "compositions": 20,
+      "outsideWindowInvariant": true
+    },
+    {
+      "pose": "decreased_drop_leadin",
+      "angle": -28,
+      "zoom": 1.828549877882081,
+      "verticalFrameOffset": 11,
+      "affine": [
+        0.965735311395062,
+        0.5134905735572896,
+        109.49002703457444,
+        -0.5134905735572896,
+        0.965735311395062,
+        209.1472829748031
+      ],
+      "leftPixels": 1143,
+      "rightPixels": 1513,
+      "masks": [
+        {
+          "path": "monorail-hazard/qa/decreased_drop_leadin_left_mask_314x206.png",
+          "bytes": 311,
+          "sha256": "2525ae17aa16ca7d3585489be98f732007c76e622ee0bfb5a3c9e7a7cc8d3a07",
+          "gitBlob": "f2681923a9ec522c73c81b72dc18bfa875296778"
+        },
+        {
+          "path": "monorail-hazard/qa/decreased_drop_leadin_right_mask_314x206.png",
+          "bytes": 431,
+          "sha256": "fc9efa7f4e92d963f95bf37f924dc20ec317da26a9d3b4b03660410b0bddf0e2",
+          "gitBlob": "dde56c9f1ccc3b1c6ba411f819bffa63612bbf6a"
+        }
+      ],
+      "rawRGBSHA256": {
+        "city/visible_rolling": "72e12093a0d17a2ec49db313621c818443f38267addb5df3f02ee996063373a0",
+        "city/stable_visible": "ec46fe087c97d518663dbed5aea3a0de6147e6082141e6d593ccbba26289f533",
+        "city/washed_or_stable_washed": "ae11bde451cfa63317997a34cb423a20204546e9c781d97d2c3e83be110b3162",
+        "city/dark": "a8c3b8d7a3f71507367013af52a920eccb16277bbbb2b5412ebdb4e17133f031",
+        "city/disabled": "3cc338ccaf5980d13c5eee9a878b8d033ac9b2b0af473173bac7e468162bc796",
+        "residential/visible_rolling": "b067cffad778e7519f29b8a9cda5987fa355af1c531ce12b326c008c7d4faf4f",
+        "residential/stable_visible": "3bc60081a53369b870ac7b249b322c87b826fa71f28c952916baa287bf72adc5",
+        "residential/washed_or_stable_washed": "121b9019c73ff6ec576d50029ccf5f4be5b1de46eeae694cf6155c3e18bce4ef",
+        "residential/dark": "d6d713221644763c5e756b4a057f19141a29cc28875da48e1a5565db54b14631",
+        "residential/disabled": "59cb3561e609aa63e692d2ac7887d86e5f75bf2bd45fdf2fd7b1a2d49e608434",
+        "exchange/visible_rolling": "ecffd897082d2f5a80828f78ec4135e8fb2d776f4f0e1eef8588557cb6563d66",
+        "exchange/stable_visible": "d2a5fb0104c63ecc1389192a8f47921a696caa9bf99817e97365ce3ba28cf55a",
+        "exchange/washed_or_stable_washed": "c465e55ca99686aa6893dd658a7c1f8136647509cee0b12759bfea0511c21973",
+        "exchange/dark": "a6edaa58bd38a8db277846fa42a97ec14a583a9f2368fd2f2902d9c949af3713",
+        "exchange/disabled": "5ee804092d30cbffcbed0ae1a6867fab7000b220f37f3b4aa9e4d5101d8403c9",
+        "riverside/visible_rolling": "91818bc1659e88ee451ff708f325cf0c8343f2927b423c893480ad93d411492d",
+        "riverside/stable_visible": "6843ec573df0467f50909153b410d5e9afcb16f6a7433d0fd2167901ab16f55b",
+        "riverside/washed_or_stable_washed": "51d922db069ed000081bae65a340d807ed27e8f2a7e01ca83334b8f5d8e0b31c",
+        "riverside/dark": "070851a8aa4ddb3525236bf993cfcb9aa2a469b99fe359e090c5e8b94e6ee13b",
+        "riverside/disabled": "5ee9994804c73e75de6914ae39f4a07c80baff3128568df70920d7191fdb0d8a"
+      },
+      "compositions": 20,
+      "outsideWindowInvariant": true
+    }
+  ],
+  "offlineCompositions": 100,
+  "timing": "E07 increased/decreased and distinct failure lead-ins, after pressure hazard; normal gentle bank proof only. No detached panel, machinery or concrete floor reveal yet. Surviving returns E05 panel state; no state reset. Stable continuing picture no OSD, washed history retained. Shared F06 fatality not produced. No runtime or canonical binding."
+}
