@@ -5068,7 +5068,7 @@
       "format": "opaque PNG",
       "brief": "From narrow walkway, reveal stationary carriage on hydraulic platform inside industrial room: no wheels or rails, attached equipment cabinets and stairs. Still or tipping per motion state.",
       "storyboardStatus": "not-started",
-      "status": "planned-unstarted",
+      "status": "one-chamber-camera-two-motion-states-pending-owner-review",
       "nodes": [
         "ch7_mono_chamber"
       ],
@@ -5081,15 +5081,72 @@
           "anchors": [
             "ch7_mono_chamber"
           ],
-          "trigger": "ch7_mono_motion_stopped or ch7_mono_motion_active=false, otherwise leaning",
+          "trigger": "ch7_mono_motion_stopped true: level; otherwise leaning, matching compact chamber text",
           "brief": "Same room, hydraulic platform stopped or tilted; no real track.",
           "priority": "required",
-          "status": "planned-unstarted",
+          "status": "local-motion-state-candidates-pending-owner-review",
           "selected": null,
-          "notes": "Anchor candidates, not final selector predicates; validate against full graph, compact results and actual viewer/game support before canonical binding."
+          "notes": "Anchor candidates, not final selector predicates; validate against full graph, compact results and actual viewer/game support before canonical binding. No independent pressure damage/inspection art; folded results reuse the same chamber.",
+          "proposedCalibrated": {
+            "level": {
+              "revision": "E10a_chamber_level_v01_314x206",
+              "label": "LEVEL",
+              "status": "candidate-pending-owner-review",
+              "nativeSize": [
+                314,
+                206
+              ],
+              "format": "RGB PNG",
+              "repositoryPNG": "docs/chapter-07/artwork/review/monorail-chamber/E10a_chamber_level_v01_314x206.png",
+              "repositoryGitBlob": "eadd3d0ad8ac81c4791684b239b42d38ae093f1b",
+              "nativeSHA256": "c200deaa4d696be3fc3d5a78073fb578f1ed86d1939859212df2a3a152011a9b",
+              "preview": "docs/chapter-07/artwork/review/monorail-chamber/E10a_chamber_level_v01_4x.png",
+              "previewGitBlob": "d8349cd34fae6d0c566d1a34c0b7193b89697c0d",
+              "previewSHA256": "75f800f4487bb80d8d8d57e8afb050954b0ff7f8201aa7f169a9e14ab5e43e4f",
+              "displayScale": 4,
+              "scope": "One chamber camera; motion state only; no runtime or canonical binding."
+            },
+            "leaning": {
+              "revision": "E10b_chamber_leaning_v01_314x206",
+              "label": "LEANING",
+              "status": "candidate-pending-owner-review",
+              "nativeSize": [
+                314,
+                206
+              ],
+              "format": "RGB PNG",
+              "repositoryPNG": "docs/chapter-07/artwork/review/monorail-chamber/E10b_chamber_leaning_v01_314x206.png",
+              "repositoryGitBlob": "700589fce0977381e2291ac74dc86219c72078f2",
+              "nativeSHA256": "4e3e2a430666ebc310c1029f551da6b03f56f82fb97d65e720f47c5396b4193a",
+              "preview": "docs/chapter-07/artwork/review/monorail-chamber/E10b_chamber_leaning_v01_4x.png",
+              "previewGitBlob": "a7755e68eb24003d99311368aa749bd9a9248c7f",
+              "previewSHA256": "7ac5c3aa6cff7bede310b8bc89b9e44dc3c01993370850262195c7e97fed61cf",
+              "displayScale": 4,
+              "scope": "One chamber camera; motion state only; no runtime or canonical binding."
+            }
+          }
         }
       ],
-      "selected": null
+      "selected": null,
+      "proposedCalibrated": {
+        "revision": "E10b_chamber_leaning_v01_314x206",
+        "label": "LEANING",
+        "status": "candidate-pending-owner-review",
+        "nativeSize": [
+          314,
+          206
+        ],
+        "format": "RGB PNG",
+        "repositoryPNG": "docs/chapter-07/artwork/review/monorail-chamber/E10b_chamber_leaning_v01_314x206.png",
+        "repositoryGitBlob": "700589fce0977381e2291ac74dc86219c72078f2",
+        "nativeSHA256": "4e3e2a430666ebc310c1029f551da6b03f56f82fb97d65e720f47c5396b4193a",
+        "preview": "docs/chapter-07/artwork/review/monorail-chamber/E10b_chamber_leaning_v01_4x.png",
+        "previewGitBlob": "a7755e68eb24003d99311368aa749bd9a9248c7f",
+        "previewSHA256": "7ac5c3aa6cff7bede310b8bc89b9e44dc3c01993370850262195c7e97fed61cf",
+        "displayScale": 4,
+        "scope": "One chamber camera; motion state only; no runtime or canonical binding."
+      },
+      "previewTimingRuling": "Level iff ch7_mono_motion_stopped; otherwise leaning. Same camera, fixed room. No distinct platform inspection or pressure result scene."
     },
     {
       "id": "transportation/monorail_video",
