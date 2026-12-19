@@ -214,10 +214,14 @@
       "status": "F01-F04-main-scene-candidates-pending-owner-review",
       "exteriorReceipt": "docs/chapter-07/artwork/review/pneumatic-exterior/CH7_F01_EXTERIOR_RECEIPT.json",
       "exteriorReviewIndex": "docs/chapter-07/artwork/review/pneumatic-exterior/README.md",
-      "latestCheckpoint": "docs/chapter-07/artwork/review/pneumatic-dispatch-capsule/CONTINUATION_CHECKPOINT.md",
+      "latestCheckpoint": "docs/chapter-07/artwork/review/pneumatic-perspective-calibration/CONTINUATION_CHECKPOINT.md",
       "dispatchCapsuleReceipt": "docs/chapter-07/artwork/review/pneumatic-dispatch-capsule/CH7_F02_F04_RECEIPT.json",
       "dispatchCapsuleReviewIndex": "docs/chapter-07/artwork/review/pneumatic-dispatch-capsule/README.md",
-      "combinedReviewSheet": "docs/chapter-07/artwork/review/pneumatic-dispatch-capsule/CH7_F01_F04_REVIEW_2x.png"
+      "combinedReviewSheet": "docs/chapter-07/artwork/review/pneumatic-perspective-calibration/CH7_F01_F04_REVIEW_ALIGNED_2x.png",
+      "plaqueAlignmentReceipt": "docs/chapter-07/artwork/review/pneumatic-perspective-calibration/CH7_PLAQUE_ALIGNMENT_RECEIPT.json",
+      "plaqueAlignmentComparison": "docs/chapter-07/artwork/review/pneumatic-perspective-calibration/CH7_PNEUMATIC_PLAQUE_ALIGNMENT_COMPARISON_4x.png",
+      "priorCombinedReviewSheet": "docs/chapter-07/artwork/review/pneumatic-dispatch-capsule/CH7_F01_F04_REVIEW_2x.png",
+      "plaqueAlignmentReviewIndex": "docs/chapter-07/artwork/review/pneumatic-perspective-calibration/README.md"
     },
     {
       "batch": "G",
@@ -5350,7 +5354,7 @@
       "variants": [],
       "selected": null,
       "proposedCalibrated": {
-        "revision": "F01_pneumatic_exterior_v01_314x206",
+        "revision": "F01_pneumatic_exterior_v02_plaque_alignment_314x206",
         "label": "PNEUMATIC EXPRESS",
         "status": "candidate-pending-owner-review",
         "nativeSize": [
@@ -5358,15 +5362,21 @@
           206
         ],
         "format": "RGB PNG",
-        "repositoryPNG": "docs/chapter-07/artwork/review/pneumatic-exterior/F01_pneumatic_exterior_v01_314x206.png",
-        "repositoryGitBlob": "95cb4332f596508b01328738fc89e7e61fb7b152",
-        "nativeSHA256": "8ef98e88825310a13afb84bff5e1925ec7856ec6f7b60e693b23b6816e268036",
-        "preview": "docs/chapter-07/artwork/review/pneumatic-exterior/F01_pneumatic_exterior_v01_4x.png",
-        "previewGitBlob": "ab65b81a0d0936e64879576c93e79b2b0bacb1ea",
-        "previewSHA256": "0aba6cecfe04861f9022818f196ad1916ded02176dd5ed54715551c1bac7815b",
+        "repositoryPNG": "docs/chapter-07/artwork/review/pneumatic-perspective-calibration/F01_pneumatic_exterior_v02_plaque_alignment_314x206.png",
+        "repositoryGitBlob": "59d4ec44589a267b5bb94cc9086bbe70cc9e6df0",
+        "nativeSHA256": "1412423f40f472393ae760cbea47baa1c58491bfbe507b249340570e3f6bc76a",
+        "preview": "docs/chapter-07/artwork/review/pneumatic-perspective-calibration/F01_pneumatic_exterior_v02_plaque_alignment_4x.png",
+        "previewGitBlob": "467dc13b13e3e8b096971fcf58aa0cf14b8af966",
+        "previewSHA256": "05fb3e25ba2e034fb7870ec2e58365ab9ec4765478c64c997f86d11a87cc891b",
         "displayScale": 4,
         "scope": "One pneumatic pavilion exterior for ch7_pneumatic, all approach choices share it. Full secondary slogan remains readable in unchanged narrative; no fake microtext.",
-        "typographyRule": "Uniform bold main title; uniform single-pixel I/T stems in primary slogan. Secondary slogan stays in narrative."
+        "typographyRule": "Uniform bold main title; uniform single-pixel I/T stems in primary slogan. Secondary slogan stays in narrative.",
+        "colors": 90,
+        "previousPlaqueAlignmentRevision": "F01_pneumatic_exterior_v01_314x206",
+        "previousPlaqueAlignmentPNG": "docs/chapter-07/artwork/review/pneumatic-exterior/F01_pneumatic_exterior_v01_314x206.png",
+        "plaqueAlignmentDeltaMask": "docs/chapter-07/artwork/review/pneumatic-perspective-calibration/qa/F01_pneumatic_exterior_v02_plaque_alignment_delta_mask.png",
+        "plaqueAlignmentDeltaPixels": 526,
+        "plaqueAlignmentRule": "Measured plaque-edge baseline, native intact pixel glyphs, exact preservation outside old/new ink. No interpolated rotation."
       },
       "previewTimingRuling": "Single exterior shared by all five choices at ch7_pneumatic; no independent result scenes."
     },
@@ -5410,7 +5420,7 @@
           "notes": "Anchor candidates, not final selector predicates; validate against full graph, compact results and actual viewer/game support before canonical binding.",
           "proposedCalibrated": {
             "returned": {
-              "revision": "F02b_returned_POV_v01_314x206",
+              "revision": "F02b_returned_POV_v02_plaque_alignment_314x206",
               "label": "RETURN TO SENDER",
               "status": "candidate-pending-owner-review",
               "nativeSize": [
@@ -5418,27 +5428,32 @@
                 206
               ],
               "format": "RGB PNG",
-              "repositoryPNG": "docs/chapter-07/artwork/review/pneumatic-dispatch-capsule/F02b_returned_POV_v01_314x206.png",
-              "repositoryGitBlob": "69dfeae31cfe335b44762a9054b721fcc48089ff",
-              "nativeSHA256": "8cc498c2b26fef061b4dc9e2cfddbe2baabdc8b37632ebdeb72251a7d8b10d61",
-              "preview": "docs/chapter-07/artwork/review/pneumatic-dispatch-capsule/F02b_returned_POV_v01_4x.png",
-              "previewGitBlob": "8e17123edb429054b162530aab5f3a31c08aa746",
-              "previewSHA256": "a865dc45e942229c163c6c34258ac70b4e9b2831f747349ec1ee1d7d1f78a705",
+              "repositoryPNG": "docs/chapter-07/artwork/review/pneumatic-perspective-calibration/F02b_returned_POV_v02_plaque_alignment_314x206.png",
+              "repositoryGitBlob": "d59c6b9c38b0cb9edf700c68bc1ae9e967abacda",
+              "nativeSHA256": "4629d45a582e9805de88e6188529829bff33bf61deb7af9fbc6d4b44780e6f9b",
+              "preview": "docs/chapter-07/artwork/review/pneumatic-perspective-calibration/F02b_returned_POV_v02_plaque_alignment_4x.png",
+              "previewGitBlob": "b5dfb4e16db09516dcb12635f2d570adc5712b92",
+              "previewSHA256": "b0daa25ac0adb4b9eccf53b49f5689c117936bde29fb390c8aad98067a994d8b",
               "displayScale": 4,
               "scope": "Same POV as F03b loaded, with local clerk appearing at rim; exact outside mask.",
               "colors": 99,
-              "deltaParent": "docs/chapter-07/artwork/review/pneumatic-dispatch-capsule/F03b_capsule_loaded_POV_v01_314x206.png",
+              "deltaParent": "docs/chapter-07/artwork/review/pneumatic-perspective-calibration/F03b_capsule_loaded_POV_v02_plaque_alignment_314x206.png",
               "deltaMask": "docs/chapter-07/artwork/review/pneumatic-dispatch-capsule/qa/F02b_returned_POV_v01_delta_mask.png",
               "allowedMask": "docs/chapter-07/artwork/review/pneumatic-dispatch-capsule/qa/F02b_returned_POV_v01_allowed_mask.png",
               "deltaPixels": 6315,
-              "exactOutsideMask": true
+              "exactOutsideMask": true,
+              "previousPlaqueAlignmentRevision": "F02b_returned_POV_v01_314x206",
+              "previousPlaqueAlignmentPNG": "docs/chapter-07/artwork/review/pneumatic-dispatch-capsule/F02b_returned_POV_v01_314x206.png",
+              "plaqueAlignmentDeltaMask": "docs/chapter-07/artwork/review/pneumatic-perspective-calibration/qa/F02b_returned_POV_v02_plaque_alignment_delta_mask.png",
+              "plaqueAlignmentDeltaPixels": 52,
+              "plaqueAlignmentRule": "Measured plaque-edge baseline, native intact pixel glyphs, exact preservation outside old/new ink. No interpolated rotation."
             }
           }
         }
       ],
       "selected": null,
       "proposedCalibrated": {
-        "revision": "F02a_dispatch_v01_314x206",
+        "revision": "F02a_dispatch_v02_plaque_alignment_314x206",
         "label": "DISPATCH",
         "status": "candidate-pending-owner-review",
         "nativeSize": [
@@ -5446,15 +5461,20 @@
           206
         ],
         "format": "RGB PNG",
-        "repositoryPNG": "docs/chapter-07/artwork/review/pneumatic-dispatch-capsule/F02a_dispatch_v01_314x206.png",
-        "repositoryGitBlob": "b71dfdeae88e5eebb70856e7b36cd1e7cff4428b",
-        "nativeSHA256": "de9eef5c020f0f341afbd2c81e7b8e93f1036989e38ef21256823b5a51671822",
-        "preview": "docs/chapter-07/artwork/review/pneumatic-dispatch-capsule/F02a_dispatch_v01_4x.png",
-        "previewGitBlob": "f39399d2835ebd6c8beb537f6bfddbe9f422ac12",
-        "previewSHA256": "f097e96b5c21b54c1c945ee96f3531ddeb740e6e326e4f80d4fa52c87207b120",
+        "repositoryPNG": "docs/chapter-07/artwork/review/pneumatic-perspective-calibration/F02a_dispatch_v02_plaque_alignment_314x206.png",
+        "repositoryGitBlob": "f86f4d8bbfbee225e650adcf1761dea3eae7a004",
+        "nativeSHA256": "fc6f83ec3d21b1855a3da7066ed86577273910ff1b5102f4978611d149b0e87b",
+        "preview": "docs/chapter-07/artwork/review/pneumatic-perspective-calibration/F02a_dispatch_v02_plaque_alignment_4x.png",
+        "previewGitBlob": "992fee81a6a81d6890dab6fbb0c1ecb057e75284",
+        "previewSHA256": "03135714849714bfd0804f5ee986823f4a4f363b6df6d529167426a98b9f1e92",
         "displayScale": 4,
         "scope": "Dispatch counter, weighing/handling, open capsule and clerk. Portrait P07 still pending.",
-        "colors": 99
+        "colors": 99,
+        "previousPlaqueAlignmentRevision": "F02a_dispatch_v01_314x206",
+        "previousPlaqueAlignmentPNG": "docs/chapter-07/artwork/review/pneumatic-dispatch-capsule/F02a_dispatch_v01_314x206.png",
+        "plaqueAlignmentDeltaMask": "docs/chapter-07/artwork/review/pneumatic-perspective-calibration/qa/F02a_dispatch_v02_plaque_alignment_delta_mask.png",
+        "plaqueAlignmentDeltaPixels": 192,
+        "plaqueAlignmentRule": "Measured plaque-edge baseline, native intact pixel glyphs, exact preservation outside old/new ink. No interpolated rotation."
       },
       "previewTimingRuling": "Ordinary dispatch/weigh/handling uses F02a; return uses F02b first-person shared F03b camera, localized clerk beside rim. No player face."
     },
@@ -5494,7 +5514,7 @@
           "notes": "Anchor candidates, not final selector predicates; validate against full graph, compact results and actual viewer/game support before canonical binding.",
           "proposedCalibrated": {
             "loaded": {
-              "revision": "F03b_capsule_loaded_POV_v01_314x206",
+              "revision": "F03b_capsule_loaded_POV_v02_plaque_alignment_314x206",
               "label": "LOADED",
               "status": "candidate-pending-owner-review",
               "nativeSize": [
@@ -5502,22 +5522,27 @@
                 206
               ],
               "format": "RGB PNG",
-              "repositoryPNG": "docs/chapter-07/artwork/review/pneumatic-dispatch-capsule/F03b_capsule_loaded_POV_v01_314x206.png",
-              "repositoryGitBlob": "b5bc013a67efa6021e5afca158de3191fc594ab6",
-              "nativeSHA256": "98e912216fe8cc86bb5f1060637f541ded7c9b6622a0c03e35c57b4f870d4643",
-              "preview": "docs/chapter-07/artwork/review/pneumatic-dispatch-capsule/F03b_capsule_loaded_POV_v01_4x.png",
-              "previewGitBlob": "00324fdab839738ae3a3fa7a9b97399e96dca27e",
-              "previewSHA256": "c1ba7b98d9b2fdf3a77f1846b821597df1fc83672c5dc6868352a9228b1a7d62",
+              "repositoryPNG": "docs/chapter-07/artwork/review/pneumatic-perspective-calibration/F03b_capsule_loaded_POV_v02_plaque_alignment_314x206.png",
+              "repositoryGitBlob": "df3814a540e890e35bf1d62a7f2cd78d4d8368e0",
+              "nativeSHA256": "1731ef6671840e8ec9150bd843e36531ba3f9034c545e580417d4e3f65eef7d0",
+              "preview": "docs/chapter-07/artwork/review/pneumatic-perspective-calibration/F03b_capsule_loaded_POV_v02_plaque_alignment_4x.png",
+              "previewGitBlob": "c88a330f964c25a252a7382be4b3a48cb70869b7",
+              "previewSHA256": "573c6e3cb3807377083a990239f3f22ada8471eaac31c53e78d1681eae11b51d",
               "displayScale": 4,
               "scope": "First-person lowered restraint, same capsule/hall; no protagonist face.",
-              "colors": 100
+              "colors": 100,
+              "previousPlaqueAlignmentRevision": "F03b_capsule_loaded_POV_v01_314x206",
+              "previousPlaqueAlignmentPNG": "docs/chapter-07/artwork/review/pneumatic-dispatch-capsule/F03b_capsule_loaded_POV_v01_314x206.png",
+              "plaqueAlignmentDeltaMask": "docs/chapter-07/artwork/review/pneumatic-perspective-calibration/qa/F03b_capsule_loaded_POV_v02_plaque_alignment_delta_mask.png",
+              "plaqueAlignmentDeltaPixels": 52,
+              "plaqueAlignmentRule": "Measured plaque-edge baseline, native intact pixel glyphs, exact preservation outside old/new ink. No interpolated rotation."
             }
           }
         }
       ],
       "selected": null,
       "proposedCalibrated": {
-        "revision": "F03a_capsule_inspection_v01_314x206",
+        "revision": "F03a_capsule_inspection_v02_plaque_alignment_314x206",
         "label": "PERSONAL DISPATCH CAPSULE",
         "status": "candidate-pending-owner-review",
         "nativeSize": [
@@ -5525,15 +5550,20 @@
           206
         ],
         "format": "RGB PNG",
-        "repositoryPNG": "docs/chapter-07/artwork/review/pneumatic-dispatch-capsule/F03a_capsule_inspection_v01_314x206.png",
-        "repositoryGitBlob": "b400f05f251faa13dd238d4997922038005950b1",
-        "nativeSHA256": "745123c6eb5db43178f59b1c99e6632dbeae59931b3f5918f12282b19ed864cb",
-        "preview": "docs/chapter-07/artwork/review/pneumatic-dispatch-capsule/F03a_capsule_inspection_v01_4x.png",
-        "previewGitBlob": "ae0b1e5ae92e5a8917a6635e5423da168e55f719",
-        "previewSHA256": "3af39e11912f7793545575d28689f48b2aff58df94373065bc11d02aaa52cb53",
+        "repositoryPNG": "docs/chapter-07/artwork/review/pneumatic-perspective-calibration/F03a_capsule_inspection_v02_plaque_alignment_314x206.png",
+        "repositoryGitBlob": "1767a317c0a4053332ff3eb66cd7307b73e5c582",
+        "nativeSHA256": "5339018ee4db6b22f827b1a7e2728ad7ee8f3fa2cf224b50403ebef80766b020",
+        "preview": "docs/chapter-07/artwork/review/pneumatic-perspective-calibration/F03a_capsule_inspection_v02_plaque_alignment_4x.png",
+        "previewGitBlob": "6b5662588c29380a6b33820b806a1c98b7cbdf2d",
+        "previewSHA256": "96793a8e7c9100d2081ff3d4919aadc9e8d672560872150a60865212f1213d21",
         "displayScale": 4,
         "scope": "Open inspection of registered capsule. Six vents and amber acknowledgement.",
-        "colors": 98
+        "colors": 98,
+        "previousPlaqueAlignmentRevision": "F03a_capsule_inspection_v01_314x206",
+        "previousPlaqueAlignmentPNG": "docs/chapter-07/artwork/review/pneumatic-dispatch-capsule/F03a_capsule_inspection_v01_314x206.png",
+        "plaqueAlignmentDeltaMask": "docs/chapter-07/artwork/review/pneumatic-perspective-calibration/qa/F03a_capsule_inspection_v02_plaque_alignment_delta_mask.png",
+        "plaqueAlignmentDeltaPixels": 192,
+        "plaqueAlignmentRule": "Measured plaque-edge baseline, native intact pixel glyphs, exact preservation outside old/new ink. No interpolated rotation."
       },
       "previewTimingRuling": "F03a inspection before boarding. F03b loading inside capsule uses intentional first-person view, restraint lowered, only trousers and shoes; no separate inventory flavor frames."
     },
