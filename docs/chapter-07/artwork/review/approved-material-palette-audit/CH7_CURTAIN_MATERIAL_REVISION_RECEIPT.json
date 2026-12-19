@@ -1,0 +1,356 @@
+{
+  "scope": "Review candidates only; selections and original approved files unchanged.",
+  "localRamp": [
+    [
+      87,
+      122,
+      86
+    ],
+    [
+      103,
+      138,
+      98
+    ],
+    [
+      107,
+      142,
+      101
+    ],
+    [
+      135,
+      168,
+      121
+    ],
+    [
+      153,
+      187,
+      135
+    ],
+    [
+      156,
+      188,
+      137
+    ],
+    [
+      157,
+      191,
+      138
+    ],
+    [
+      160,
+      192,
+      140
+    ],
+    [
+      165,
+      193,
+      143
+    ],
+    [
+      177,
+      204,
+      154
+    ],
+    [
+      195,
+      215,
+      167
+    ],
+    [
+      196,
+      216,
+      168
+    ]
+  ],
+  "proof": {
+    "open": {
+      "mask": {
+        "path": "qa/open_fabric_allowed_mask.png",
+        "bytes": 532,
+        "sha256": "a2f167a7c963426b0c7b4b9e272608bb763d07a288c6f30f7ed2091d742df88c",
+        "gitBlob": "6205a427097d44d17f2b37db68c13ed2cd793350"
+      },
+      "delta": {
+        "path": "qa/open_fabric_delta_mask.png",
+        "bytes": 532,
+        "sha256": "a2f167a7c963426b0c7b4b9e272608bb763d07a288c6f30f7ed2091d742df88c",
+        "gitBlob": "6205a427097d44d17f2b37db68c13ed2cd793350"
+      },
+      "overlay": {
+        "path": "qa/open_fabric_overlay.png",
+        "bytes": 3659,
+        "sha256": "7cd56a2c86223080446d407d6d09dfe02f458fb4afe944cf2d57ab00ffc09d2a",
+        "gitBlob": "6f757e30c9e032329f30d7e2bc1a16622ef62389"
+      },
+      "pixels": 2367,
+      "changedPixels": 2367,
+      "sourceRGBMAEBefore": 8.775,
+      "sourceRGBMAEAfter": 3.06
+    },
+    "closed": {
+      "mask": {
+        "path": "qa/closed_fabric_allowed_mask.png",
+        "bytes": 624,
+        "sha256": "3c9612fca2e56bc9b48efea354db13b3cda99f3a286c0bc7eb48313ad8aa73b3",
+        "gitBlob": "a7787d9d0d35ffd2fb2d22812fde69aa7d176c93"
+      },
+      "delta": {
+        "path": "qa/closed_fabric_delta_mask.png",
+        "bytes": 624,
+        "sha256": "3c9612fca2e56bc9b48efea354db13b3cda99f3a286c0bc7eb48313ad8aa73b3",
+        "gitBlob": "a7787d9d0d35ffd2fb2d22812fde69aa7d176c93"
+      },
+      "overlay": {
+        "path": "qa/closed_fabric_overlay.png",
+        "bytes": 6793,
+        "sha256": "0b72fdc8ae4cda30bf08a5a6ebbbecc4a2072c443c7fc8511341f3b57159291b",
+        "gitBlob": "e8ea9a649610c5d761f2e342e3cb9547cffd05fb"
+      },
+      "pixels": 17386,
+      "changedPixels": 17386,
+      "sourceRGBMAEBefore": 12.099,
+      "sourceRGBMAEAfter": 1.488
+    }
+  },
+  "frames": [
+    {
+      "state": "C02_car_interior_v05",
+      "previous": {
+        "path": "docs/chapter-07/artwork/review/cabin-control-fix/C02_car_interior_v05_end_panel_314x206.png",
+        "bytes": 75974,
+        "sha256": "0b916bbe60c36cb2d5ef3dfc34aeab6fe16a559529ea5ccf7e8592c1345b583a",
+        "gitBlob": "fbfa547c67f445367076891c696a26930990c49c"
+      },
+      "candidate": {
+        "path": "revisions/C02_car_interior_v05_end_panel_sage_candidate_314x206.png",
+        "bytes": 75235,
+        "sha256": "9039d089fc246ee708d5828a439f0e22c5dbe49f7db18b0ca9802e6f8f6236a9",
+        "gitBlob": "8ab77890539df9a62688af09c555d34a6b72bc69"
+      },
+      "preview": {
+        "path": "revisions/C02_car_interior_v05_end_panel_sage_candidate_4x.png",
+        "bytes": 110780,
+        "sha256": "6f71da1b46e2e09a1c3efcc0e08e5bf2a611ced85bdf04967748cc34dfb3f2d8",
+        "gitBlob": "96d43a6d677787059a71e2bcf994d2f6292398a1"
+      },
+      "material": "open",
+      "changedPixels": 2367,
+      "paletteBefore": 96,
+      "paletteAfter": 106,
+      "exactOutsideMaterial": true,
+      "exactNearestNeighbor": true,
+      "status": "candidate-pending-owner-review"
+    },
+    {
+      "state": "C02a_curtain_closed_v03",
+      "previous": {
+        "path": "docs/chapter-07/artwork/review/cabin-control-fix/C02a_curtain_closed_v03_end_panel_314x206.png",
+        "bytes": 60465,
+        "sha256": "25633158ddd147daa9ffd46461078a3f99b1adf3ca29ea9e7675c6f1cd50f839",
+        "gitBlob": "28999eb847b720fecee96c4bf7cbcd06f265305e"
+      },
+      "candidate": {
+        "path": "revisions/C02a_curtain_closed_v03_end_panel_sage_candidate_314x206.png",
+        "bytes": 61696,
+        "sha256": "3fbedf0f84416e36097f7f7c004aac1a7e049e6d61e182395d86e1080fa42cf5",
+        "gitBlob": "87d3477e9612e0507c53bc1c55288c8ee35cc7b3"
+      },
+      "preview": {
+        "path": "revisions/C02a_curtain_closed_v03_end_panel_sage_candidate_4x.png",
+        "bytes": 92076,
+        "sha256": "5185ecf38158aebc9b9dc55b9517a349d671df8cf33fdfb29b19da60454ea16c",
+        "gitBlob": "d090a5e0de99cd5b42f0aa1829b24d50fe2b8cc7"
+      },
+      "material": "closed",
+      "changedPixels": 17386,
+      "paletteBefore": 96,
+      "paletteAfter": 108,
+      "exactOutsideMaterial": true,
+      "exactNearestNeighbor": true,
+      "status": "candidate-pending-owner-review"
+    },
+    {
+      "state": "C02b_ideal_road_v03",
+      "previous": {
+        "path": "docs/chapter-07/artwork/review/cabin-control-fix/C02b_ideal_road_v03_end_panel_314x206.png",
+        "bytes": 71549,
+        "sha256": "860366b99bfa11da730ef3aaf6c3f85cce3ff4b6f51d1798c0e7ccd913b71afa",
+        "gitBlob": "d703d813019b0a9f483dd108090be7de00a7cfe3"
+      },
+      "candidate": {
+        "path": "revisions/C02b_ideal_road_v03_end_panel_sage_candidate_314x206.png",
+        "bytes": 71224,
+        "sha256": "56c07096252f2ee9d429ba723884405eeddacecc0562100e51612fa03591afe1",
+        "gitBlob": "0b493ae5a3eac0997870eb7f4bfc54f01955d99f"
+      },
+      "preview": {
+        "path": "revisions/C02b_ideal_road_v03_end_panel_sage_candidate_4x.png",
+        "bytes": 105581,
+        "sha256": "20cb3474003a4333fd9d3d5590d9addd1a33b7b77e7efe9db48eb9ee72ce9105",
+        "gitBlob": "f13eeda9a7c2c0dd1ef2d1d9972a9270c443f344"
+      },
+      "material": "open",
+      "changedPixels": 2367,
+      "paletteBefore": 103,
+      "paletteAfter": 113,
+      "exactOutsideMaterial": true,
+      "exactNearestNeighbor": true,
+      "status": "candidate-pending-owner-review"
+    },
+    {
+      "state": "C02c_cobbled_road_v03",
+      "previous": {
+        "path": "docs/chapter-07/artwork/review/cabin-control-fix/C02c_cobbled_road_v03_end_panel_314x206.png",
+        "bytes": 74352,
+        "sha256": "6171b0f4399d4ab13f14463e2145257caf8d9d71f77f8159154697273c75b978",
+        "gitBlob": "5443f11cbb6c2babee6f0135ed7381ede16a9d11"
+      },
+      "candidate": {
+        "path": "revisions/C02c_cobbled_road_v03_end_panel_sage_candidate_314x206.png",
+        "bytes": 73954,
+        "sha256": "bf17f59466a2e1f9a3dde6d5465e270d56f1047d1e9602648741bac4f6798c91",
+        "gitBlob": "c497f2165dab0c7f7e28b5bf4ff0cf42720156b0"
+      },
+      "preview": {
+        "path": "revisions/C02c_cobbled_road_v03_end_panel_sage_candidate_4x.png",
+        "bytes": 108859,
+        "sha256": "e062738a0a153b2f2ae0c706e309797537ccda00d7a0137f48ddbb9d0225c860",
+        "gitBlob": "13607c4be213406498c18c25981b1a01c72d1af6"
+      },
+      "material": "open",
+      "changedPixels": 2367,
+      "paletteBefore": 103,
+      "paletteAfter": 113,
+      "exactOutsideMaterial": true,
+      "exactNearestNeighbor": true,
+      "status": "candidate-pending-owner-review"
+    },
+    {
+      "state": "C02d_cup_present_v03",
+      "previous": {
+        "path": "docs/chapter-07/artwork/review/cabin-control-fix/C02d_cup_present_v03_end_panel_314x206.png",
+        "bytes": 76121,
+        "sha256": "0f0c0ae368db9948061d4f8fa14656ea14862cd184ac0ea4c7138da65c796c83",
+        "gitBlob": "71407ef9f6a47e093a6dd26e90f0e5edf0c5e08f"
+      },
+      "candidate": {
+        "path": "revisions/C02d_cup_present_v03_end_panel_sage_candidate_314x206.png",
+        "bytes": 75386,
+        "sha256": "2129cc9d6c7bde6bd95e7c858d83ab381d0da5ffb912afb4e697ac9d2e88d4c6",
+        "gitBlob": "c664e637373a6139583dc729a9d5182099a495d5"
+      },
+      "preview": {
+        "path": "revisions/C02d_cup_present_v03_end_panel_sage_candidate_4x.png",
+        "bytes": 111029,
+        "sha256": "9d885bf1fb876b5a8200964ce8d506e4143e70a720dd5702fd2dff13f2c2ea79",
+        "gitBlob": "91a31b91a03c89e0247d2877644140ddf8a14be4"
+      },
+      "material": "open",
+      "changedPixels": 2367,
+      "paletteBefore": 96,
+      "paletteAfter": 106,
+      "exactOutsideMaterial": true,
+      "exactNearestNeighbor": true,
+      "status": "candidate-pending-owner-review"
+    },
+    {
+      "state": "C02e_cup_covered_v03",
+      "previous": {
+        "path": "docs/chapter-07/artwork/review/cabin-control-fix/C02e_cup_covered_v03_end_panel_314x206.png",
+        "bytes": 76196,
+        "sha256": "44036eaef4a671e3edad4420c0f0eb0b4fb03361e58060d9914273a4dde05a6c",
+        "gitBlob": "cac0067e0ddcaa2e38c65b1da97748cb110882b5"
+      },
+      "candidate": {
+        "path": "revisions/C02e_cup_covered_v03_end_panel_sage_candidate_314x206.png",
+        "bytes": 75489,
+        "sha256": "3d2fb633acca75950cada1e1b2686439b04be2917680586c165e59ce769c00a2",
+        "gitBlob": "3dec8d4ff8aee5e2dd1e5e64dfec188fadd0935f"
+      },
+      "preview": {
+        "path": "revisions/C02e_cup_covered_v03_end_panel_sage_candidate_4x.png",
+        "bytes": 111112,
+        "sha256": "57b236576f5863a1063226f792681574702e799295ccf2fd6adbd5d7b272c150",
+        "gitBlob": "e8c50113da253ad894d041d2a6737200ac2d515e"
+      },
+      "material": "open",
+      "changedPixels": 2367,
+      "paletteBefore": 96,
+      "paletteAfter": 106,
+      "exactOutsideMaterial": true,
+      "exactNearestNeighbor": true,
+      "status": "candidate-pending-owner-review"
+    },
+    {
+      "state": "C02f_coffee_spilled_v03",
+      "previous": {
+        "path": "docs/chapter-07/artwork/review/cabin-control-fix/C02f_coffee_spilled_v03_end_panel_314x206.png",
+        "bytes": 76296,
+        "sha256": "237c352e39f0c223972c62ead910079e167a61fed912c67a9f76ece8a27af20e",
+        "gitBlob": "a954b7fe9521af2ad11e0bcafc6f9d6889d907f4"
+      },
+      "candidate": {
+        "path": "revisions/C02f_coffee_spilled_v03_end_panel_sage_candidate_314x206.png",
+        "bytes": 75545,
+        "sha256": "6cdd2396785f02bb90fe1d768a3fc40e088a7b0e0fac183ebd4686ce07e8984f",
+        "gitBlob": "619fb16bea43d191cc69f9622e3c75460ec8e560"
+      },
+      "preview": {
+        "path": "revisions/C02f_coffee_spilled_v03_end_panel_sage_candidate_4x.png",
+        "bytes": 111166,
+        "sha256": "86dc9fc9a8fe81bbd6cdc0789a7ebe76495bcb5ac637ed43f34181698d832820",
+        "gitBlob": "409938d05167089084798e2dd0952ca4b7855867"
+      },
+      "material": "open",
+      "changedPixels": 2367,
+      "paletteBefore": 96,
+      "paletteAfter": 106,
+      "exactOutsideMaterial": true,
+      "exactNearestNeighbor": true,
+      "status": "candidate-pending-owner-review"
+    },
+    {
+      "state": "C03_toilet_reveal_v02",
+      "previous": {
+        "path": "docs/chapter-07/artwork/review/cabin-control-fix/C03_toilet_reveal_v02_end_panel_314x206.png",
+        "bytes": 77519,
+        "sha256": "318a8b02126903842a5236e2f2462314347282e466140a48160659723740a460",
+        "gitBlob": "71e6eb883bbdc0bd690b2d03021fbb6830f34bd8"
+      },
+      "candidate": {
+        "path": "revisions/C03_toilet_reveal_v02_end_panel_sage_candidate_314x206.png",
+        "bytes": 76744,
+        "sha256": "15f27674d9e8e5a6a3b150f8b93550b3e8b5861808cb62495fff4fbf16f68440",
+        "gitBlob": "561e6746ccba51b188113f08fd49290e5e2d5154"
+      },
+      "preview": {
+        "path": "revisions/C03_toilet_reveal_v02_end_panel_sage_candidate_4x.png",
+        "bytes": 112511,
+        "sha256": "aff0990625329c5a0f57cceddf10aaa2c82fad1d00fc37e762287a5d405355fb",
+        "gitBlob": "17503c77dc7ef232f58ed1aa5e2eded265ebe688"
+      },
+      "material": "open",
+      "changedPixels": 2367,
+      "paletteBefore": 96,
+      "paletteAfter": 106,
+      "exactOutsideMaterial": true,
+      "exactNearestNeighbor": true,
+      "status": "candidate-pending-owner-review"
+    }
+  ],
+  "openStatePairwiseDeltaMasksUnchanged": true,
+  "sourceSamples": {
+    "open": {
+      "path": "source-samples/open_curtain_source_native.png",
+      "bytes": 120261,
+      "sha256": "d0b73cc5ea9ca760ac485b13ea5964b1329fb2eb2e6674b47ba4533495d6f0cf",
+      "gitBlob": "3941c0bb287aaf7622eb753c03ecc0667865579c"
+    },
+    "closed": {
+      "path": "source-samples/closed_curtain_source_native.png",
+      "bytes": 104736,
+      "sha256": "bf06f1451490081c3cb7f7c08ad7a1f7b3996df05a090c6a8f2aa671d38254ed",
+      "gitBlob": "deac0ac7a697c5f364fde766032dbd881bd1ccc8"
+    }
+  }
+}
