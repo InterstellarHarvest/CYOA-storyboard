@@ -1,0 +1,7 @@
+# Chapter 7 Artwork PMO — parcel visual calibration checkpoint
+
+Repository InterstellarHarvest/CYOA-storyboard; branch art/ch07-going-nowhere-review-20261216. Parent 5347b24dcf07e4623ada49c426266d49203a0fcc. F09/I03 v02 revised in response to owner feedback about tiny pixelated NPC, bad signage and noisy vehicles. Read [review](README.md), [receipt](CH7_F09_I03_CALIBRATION_RECEIPT.json), previous [destination checkpoint](../pneumatic-destinations/CONTINUATION_CHECKPOINT.md) and actual compact chapter/production register. Two revised candidates pending owner review; preserve previous pending and approved files.
+
+Standing new QA: meaningful in-scene NPC readability at 314×206; bring into foreground if required instead of noisy miniature person, limited material shades; omit incidental vehicles if not narrative-required, use clean broad shapes if required; bold clear title signs with intentional consistent strokes, adequate margins/tracking, and physical sign-plane alignment. Prior typography/palette, no dates/no protagonist face, exact NN preview and state mask rulings remain.
+
+Next G baggage exhibit/intake/carousel/sorting/wrapping/loading and baggage vehicle, dialogue portrait if supported by actual mode. Proceed in coherent larger batches, no unnecessary approval interruption, no narrative/canonical selected values/runtime/activation/merge/deploy. Exact numeric context capacity unavailable; use conservative checkpoints.

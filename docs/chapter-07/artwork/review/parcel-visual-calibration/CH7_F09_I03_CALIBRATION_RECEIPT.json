@@ -1,0 +1,320 @@
+{
+  "schema": "ch7-parcel-visual-calibration-v2",
+  "sourceCommit": "5347b24dcf07e4623ada49c426266d49203a0fcc",
+  "status": "candidates-pending-owner-review",
+  "notForGameplay": true,
+  "ownerFeedback": "NPC too small and pixelated; signs text looks bad; cars too pixelated, remove if not required by narrative.",
+  "art": {
+    "centralOffice": {
+      "native": {
+        "path": "F09_central_parcel_office_v02_clerk_signs_314x206.png",
+        "bytes": 76307,
+        "sha256": "f68c2a9f53eefa9fef6d5b2d61d3c8c9d2aae4f05df2550c4c1204cad473672a",
+        "gitBlob": "8a44910a99a8dd43ad6a065fba0ea0e4e54ef0f0"
+      },
+      "preview4x": {
+        "path": "F09_central_parcel_office_v02_clerk_signs_4x.png",
+        "bytes": 111260,
+        "sha256": "5507a018381a9c884cdfb60f1fc987ef45748499747dc12035ed45c9cafa7a0e",
+        "gitBlob": "9d69f99a4fe37939a3414069dfbb701dc2cc01df"
+      },
+      "nativeDimensions": [
+        314,
+        206
+      ],
+      "format": "RGB",
+      "colors": 91,
+      "source": {
+        "path": "sources/F09_clerk_foreground_imagegen.png",
+        "bytes": 2003669,
+        "sha256": "d5ce593f95aac2ae60560aa90aa5a8dcde0532f6956e15508a133eff4289264c",
+        "gitBlob": "825ad3786905a73ec428616c87da2a1e87c2c39b"
+      },
+      "labels": [
+        {
+          "text": "CENTRAL PARCEL",
+          "allowedBox": [
+            141,
+            43,
+            257,
+            60
+          ],
+          "font": "display",
+          "drop": 0,
+          "scale": 1,
+          "glyphOrigin": [
+            145,
+            44
+          ],
+          "width": 108,
+          "height": 8
+        },
+        {
+          "text": "OFFICE",
+          "allowedBox": [
+            141,
+            43,
+            257,
+            60
+          ],
+          "font": "display",
+          "drop": 0,
+          "scale": 1,
+          "glyphOrigin": [
+            178,
+            53
+          ],
+          "width": 42,
+          "height": 8
+        },
+        {
+          "text": "EXIT",
+          "allowedBox": [
+            275,
+            58,
+            297,
+            66
+          ],
+          "font": "tiny",
+          "drop": 0,
+          "scale": 1,
+          "glyphOrigin": [
+            280,
+            60
+          ],
+          "width": 13,
+          "height": 5
+        },
+        {
+          "text": "NOTICE",
+          "allowedBox": [
+            107,
+            109,
+            129,
+            121
+          ],
+          "font": "tiny",
+          "drop": 1,
+          "scale": 1,
+          "glyphOrigin": [
+            107,
+            112
+          ],
+          "width": 22,
+          "height": 5
+        },
+        {
+          "text": "CAPSULE",
+          "allowedBox": [
+            60,
+            161,
+            99,
+            174
+          ],
+          "font": "tiny",
+          "drop": 1,
+          "scale": 1,
+          "glyphOrigin": [
+            66,
+            164
+          ],
+          "width": 27,
+          "height": 5
+        }
+      ],
+      "exactNearest": true,
+      "greenMaterialAllowedMask": {
+        "path": "qa/F09_central_parcel_office_v02_clerk_signs_material_allowed.png",
+        "bytes": 193,
+        "sha256": "c180af16499ccc96a8f99151d9a3996507d08317a4cb326e331a5c4f504398b5",
+        "gitBlob": "b4a67d4d565c745e5c92a07f5fafe575dfb2e95e"
+      },
+      "greenMaterialDeltaMask": {
+        "path": "qa/F09_central_parcel_office_v02_clerk_signs_material_delta.png",
+        "bytes": 193,
+        "sha256": "c180af16499ccc96a8f99151d9a3996507d08317a4cb326e331a5c4f504398b5",
+        "gitBlob": "b4a67d4d565c745e5c92a07f5fafe575dfb2e95e"
+      },
+      "greenMaterialDeltaPixels": 46,
+      "exactOutsideMaterialMask": true,
+      "letteringAllowedMask": {
+        "path": "qa/F09_central_parcel_office_v02_clerk_signs_lettering_allowed.png",
+        "bytes": 287,
+        "sha256": "64fe22da5a33be253758b27f07190db6e09cf170e3dff064653ad0a90881ee1d",
+        "gitBlob": "8dcd1bed5d362d78b2352c62f15fb0f27c042b7b"
+      },
+      "letteringDeltaMask": {
+        "path": "qa/F09_central_parcel_office_v02_clerk_signs_lettering_delta.png",
+        "bytes": 534,
+        "sha256": "d4ab2275d386421801139abfebae9aaa6029afa8ce866324ec874d424ef55c04",
+        "gitBlob": "6c777c8eec943a85fab8ce77a94d7e99fa8b7bc9"
+      },
+      "letteringDeltaPixels": 754,
+      "exactOutsideLetteringMask": true
+    },
+    "parcelStreet": {
+      "native": {
+        "path": "I03_central_parcel_street_v02_vehicles_signs_314x206.png",
+        "bytes": 54510,
+        "sha256": "081eed7f42c6f04813052d36c7b63c6a147710c92fef3d35c946367e55ad36f9",
+        "gitBlob": "a9aeb5ad9d1cdc1e483009c84786b61eefdfbfe9"
+      },
+      "preview4x": {
+        "path": "I03_central_parcel_street_v02_vehicles_signs_4x.png",
+        "bytes": 81911,
+        "sha256": "39cf7bcc9a355eff55389cf6e8265b97c7e423489ead8b5384a95f1efd6b2a1b",
+        "gitBlob": "3b8b6a71e5e27c4beebbd9ff84c7868712d10367"
+      },
+      "nativeDimensions": [
+        314,
+        206
+      ],
+      "format": "RGB",
+      "colors": 86,
+      "source": {
+        "path": "sources/I03_simplified_delivery_yard_imagegen.png",
+        "bytes": 1583430,
+        "sha256": "04033d19854aecbf5727f2c2a18316e8366cbbab04d15e36a5630821e6accd6c",
+        "gitBlob": "0ed28b9fedd71fcfc78b64b62309fd739b8c70e8"
+      },
+      "labels": [
+        {
+          "text": "CENTRAL PARCEL",
+          "allowedBox": [
+            98,
+            47,
+            211,
+            73
+          ],
+          "font": "display",
+          "drop": 3,
+          "scale": 1,
+          "glyphOrigin": [
+            101,
+            49
+          ],
+          "width": 108,
+          "height": 8
+        },
+        {
+          "text": "OFFICE",
+          "allowedBox": [
+            98,
+            47,
+            211,
+            73
+          ],
+          "font": "display",
+          "drop": 1,
+          "scale": 1,
+          "glyphOrigin": [
+            134,
+            61
+          ],
+          "width": 42,
+          "height": 8
+        },
+        {
+          "text": "RESIDENTIAL",
+          "allowedBox": [
+            229,
+            138,
+            277,
+            154
+          ],
+          "font": "tiny",
+          "drop": 0,
+          "scale": 1,
+          "glyphOrigin": [
+            233,
+            140
+          ],
+          "width": 40,
+          "height": 5
+        },
+        {
+          "text": "DISTRICT",
+          "allowedBox": [
+            229,
+            138,
+            277,
+            154
+          ],
+          "font": "tiny",
+          "drop": 0,
+          "scale": 1,
+          "glyphOrigin": [
+            240,
+            147
+          ],
+          "width": 27,
+          "height": 5
+        }
+      ],
+      "exactNearest": true,
+      "letteringAllowedMask": {
+        "path": "qa/I03_central_parcel_street_v02_vehicles_signs_lettering_allowed.png",
+        "bytes": 251,
+        "sha256": "0a99d08d5da21f092b5b5d01dd4651f4f312734107bd1dce81b976f9b391652f",
+        "gitBlob": "45140384bc781f1422d2be32fb67680e430cae8f"
+      },
+      "letteringDeltaMask": {
+        "path": "qa/I03_central_parcel_street_v02_vehicles_signs_lettering_delta.png",
+        "bytes": 556,
+        "sha256": "3ee73ef196b635c07fa944c0caed1cf0adcee64b89a1302ee895653207ea07a2",
+        "gitBlob": "6441a012c2670a4dc9c408034aec69dafc70e05f"
+      },
+      "letteringDeltaPixels": 765,
+      "exactOutsideLetteringMask": true
+    }
+  },
+  "reviewSheets": {
+    "comparison": {
+      "path": "CH7_F09_I03_BEFORE_AFTER_2x.png",
+      "bytes": 357652,
+      "sha256": "e506908bbc1a5b38592246ef8e4b0f876e5e005d7cfdfafe1385ce9848eda179",
+      "gitBlob": "10dce3238c57cb3d972ef68313613cd9c8d99146"
+    },
+    "revised": {
+      "path": "CH7_F09_I03_REVISED_2x.png",
+      "bytes": 170399,
+      "sha256": "aeed18a86f8749844a2a925aee9891d464cd869ea85000befaba3a8026d3a66b",
+      "gitBlob": "961f724786d018c30905aa71188fb8addbc18d5f"
+    },
+    "group": {
+      "path": "CH7_F08_F09_I03_REVIEW_REVISED_2x.png",
+      "bytes": 332135,
+      "sha256": "f3166527b12ae10de88d673b7ef68f15f69342253bd1189274a1fa292b3785ce",
+      "gitBlob": "31eb646277ab029de1b45bf17c745c1de9be94ab"
+    }
+  },
+  "sources": [
+    {
+      "path": "sources/F09_clerk_foreground_imagegen.png",
+      "bytes": 2003669,
+      "sha256": "d5ce593f95aac2ae60560aa90aa5a8dcde0532f6956e15508a133eff4289264c",
+      "gitBlob": "825ad3786905a73ec428616c87da2a1e87c2c39b"
+    },
+    {
+      "path": "sources/I03_simplified_delivery_yard_imagegen.png",
+      "bytes": 1583430,
+      "sha256": "04033d19854aecbf5727f2c2a18316e8366cbbab04d15e36a5630821e6accd6c",
+      "gitBlob": "0ed28b9fedd71fcfc78b64b62309fd739b8c70e8"
+    }
+  ],
+  "notes": [
+    "F09 clerk now occupies near right foreground, waist-up, with materially simpler face and uniform clusters; narrative mode preserved; no separate portrait. Unneeded receiver PRESS pedestal removed for space.",
+    "The narrative explicitly states delivery vehicles pass through loading yard, so I03 retains exactly one large simple panel van and one simple delivery truck, no additional cars. Larger coherent side-profile shapes, restrained body-panel ramps.",
+    "Title lettering replaced with native uniform 2-pixel stroke display capitals, narrow I and consistent T stroke, spaced glyphs and physical sign-plane stepped baseline on I03. Lower plaque labels use regular single-pixel strokes only. No interpolated text.",
+    "Green acknowledgement retained in F09 via bounded source-derived material mask. No gameplay activation, canonical selection, narrative, approved artwork or other candidate changes."
+  ],
+  "checks": {
+    "native314x206": true,
+    "nearest4x": true,
+    "consistentTitleStemWeight": true,
+    "signPlaneAligned": true,
+    "requiredVehiclesRetained": true,
+    "narrativeOnlyClerk": true,
+    "priorCandidatesUnchanged": true
+  }
+}
