@@ -1,0 +1,93 @@
+{
+  "productionId": "E09",
+  "status": "candidates-pending-owner-review",
+  "nativeSize": [
+    314,
+    206
+  ],
+  "exact4x": true,
+  "sources": [
+    {
+      "path": "monorail-door/sources/E09_closed_imagegen.png",
+      "bytes": 1534177,
+      "sha256": "f1df8f63b6cdda9dc6320f60467c1a86b506ef3d9a41d65ed245e00de5549274",
+      "gitBlob": "4bc24c65ba3f90c44003b858076394e49cbc719c"
+    },
+    {
+      "path": "monorail-door/sources/E09_ajar_imagegen.png",
+      "bytes": 1660898,
+      "sha256": "b3b1e7b9b8d4f0488b7d937348e947c71f05e4d393100eb6cfdc94da2d32c150",
+      "gitBlob": "1172119a61f8f1cb1a4f538f85cc5a6d2c9d710e"
+    }
+  ],
+  "frames": [
+    {
+      "state": "closed",
+      "native": {
+        "path": "monorail-door/E09a_door_closed_v01_314x206.png",
+        "bytes": 38262,
+        "sha256": "a8e2242604527f3ae55799c1aea0fc2bfa26a70b0bb10fb7565685017c608671",
+        "gitBlob": "c38276dca67f522b06a889a66ef0c95142eb27d9"
+      },
+      "preview": {
+        "path": "monorail-door/E09a_door_closed_v01_4x.png",
+        "bytes": 59891,
+        "sha256": "d908396672a2ae131c14f94c25ea9564d41b3cd3246a498da7ea41ecf6f011bc",
+        "gitBlob": "fe67b1ba5d8e3f7008a161994d58154ad4883803"
+      },
+      "colors": 68
+    },
+    {
+      "state": "ajar",
+      "native": {
+        "path": "monorail-door/E09b_door_ajar_v01_314x206.png",
+        "bytes": 40834,
+        "sha256": "984db549cff8519fcfb2a9a3f9fdab4c808f6d95c426b9a5a32b4ae9a9edb54a",
+        "gitBlob": "dcd3bce614a18eab96073e76474075fbe6a17af3"
+      },
+      "preview": {
+        "path": "monorail-door/E09b_door_ajar_v01_4x.png",
+        "bytes": 63305,
+        "sha256": "48bee4013fded25dc389bf215c57d0abe6d7a584802dfe04e32efc96af20530e",
+        "gitBlob": "8011bb116a5651f3a0973d444498d855fa3e07de"
+      },
+      "colors": 82
+    }
+  ],
+  "masks": [
+    {
+      "path": "monorail-door/qa/E09_door_allowed_mask_314x206.png",
+      "bytes": 528,
+      "sha256": "03b6fae964c72456439f3aa599e04e304b75c6cd448e2fd2c16dbfe189ae6375",
+      "gitBlob": "b4c6c2a69f97de573a28ed04d48b09a4966ea2bc"
+    },
+    {
+      "path": "monorail-door/qa/E09_release_allowed_mask_314x206.png",
+      "bytes": 363,
+      "sha256": "5b8b4a6cee087e91649f3fc574d3b388839eb2a3cfb1ee7a9206cedac621c7ca",
+      "gitBlob": "8f8c87a175486361657056228d81c906ba14f801"
+    },
+    {
+      "path": "monorail-door/qa/E09_delta_mask_314x206.png",
+      "bytes": 2313,
+      "sha256": "0ea8d5ec345999af509e88f5557d9130d97af32947d62fe3627a7567fba2dd06",
+      "gitBlob": "5b498582d90dfd69b8b46cf16fea3b2a0a700bb2"
+    }
+  ],
+  "overlay": {
+    "path": "monorail-door/E09_ajar_overlay_314x206.png",
+    "bytes": 18328,
+    "sha256": "3c84350631f114c93d2b0c420abec75dbc32ccac6d7055e426ec7efd9858ba7a",
+    "gitBlob": "c81bc93785252e1ea2a8d51bc42faf57f5975e3e"
+  },
+  "sheet": {
+    "path": "monorail-door/E09_door_review_1x.png",
+    "bytes": 60437,
+    "sha256": "067cfffbf684e96bb1dcde38ce6753f18f6613feb0a834d83bd79d1307f0064e",
+    "gitBlob": "d11d87efbe6a213861d9d851d34798e860fafd5f"
+  },
+  "allowedPixels": 21740,
+  "deltaPixels": 20387,
+  "unchangedOutsideMasks": 42944,
+  "timing": "Closed/covered at emergency; ajar/released at door node. No extra boathook, escape pass/fail or walkway-known artwork. Return to E05 arrival on close/fail. No CRT reset; no runtime binding."
+}

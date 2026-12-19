@@ -4991,7 +4991,7 @@
       "format": "opaque PNG",
       "brief": "Passenger door and covered emergency release, then door ajar revealing narrow maintenance walkway/concrete wall. Not a separate service door.",
       "storyboardStatus": "not-started",
-      "status": "planned-unstarted",
+      "status": "one-door-camera-two-states-pending-owner-review",
       "nodes": [
         "ch7_mono_emergency",
         "ch7_mono_door"
@@ -5009,12 +5009,51 @@
           "trigger": "Door release after covered emergency handle",
           "brief": "Narrow gap to walkway and concrete wall; no external service door; no rails or outside sky.",
           "priority": "required",
-          "status": "planned-unstarted",
+          "status": "local-door-release-state-candidate-pending-owner-review",
           "selected": null,
-          "notes": "Anchor candidates, not final selector predicates; validate against full graph, compact results and actual viewer/game support before canonical binding."
+          "notes": "Anchor candidates, not final selector predicates; validate against full graph, compact results and actual viewer/game support before canonical binding. Same E09 camera. No distinct boathook, escape pass/fail or walkway-known artwork.",
+          "proposedCalibrated": {
+            "ajar": {
+              "revision": "E09b_door_ajar_v01_314x206",
+              "label": "AJAR",
+              "status": "candidate-pending-owner-review",
+              "nativeSize": [
+                314,
+                206
+              ],
+              "format": "RGB PNG",
+              "repositoryPNG": "docs/chapter-07/artwork/review/monorail-door/E09b_door_ajar_v01_314x206.png",
+              "repositoryGitBlob": "dcd3bce614a18eab96073e76474075fbe6a17af3",
+              "nativeSHA256": "984db549cff8519fcfb2a9a3f9fdab4c808f6d95c426b9a5a32b4ae9a9edb54a",
+              "preview": "docs/chapter-07/artwork/review/monorail-door/E09b_door_ajar_v01_4x.png",
+              "previewGitBlob": "8011bb116a5651f3a0973d444498d855fa3e07de",
+              "previewSHA256": "48bee4013fded25dc389bf215c57d0abe6d7a584802dfe04e32efc96af20530e",
+              "displayScale": 4,
+              "scope": "One E09 passenger doorway camera; localized door/release states; no runtime or canonical binding."
+            }
+          }
         }
       ],
-      "selected": null
+      "selected": null,
+      "proposedCalibrated": {
+        "revision": "E09a_door_closed_v01_314x206",
+        "label": "CLOSED",
+        "status": "candidate-pending-owner-review",
+        "nativeSize": [
+          314,
+          206
+        ],
+        "format": "RGB PNG",
+        "repositoryPNG": "docs/chapter-07/artwork/review/monorail-door/E09a_door_closed_v01_314x206.png",
+        "repositoryGitBlob": "c38276dca67f522b06a889a66ef0c95142eb27d9",
+        "nativeSHA256": "a8e2242604527f3ae55799c1aea0fc2bfa26a70b0bb10fb7565685017c608671",
+        "preview": "docs/chapter-07/artwork/review/monorail-door/E09a_door_closed_v01_4x.png",
+        "previewGitBlob": "fe67b1ba5d8e3f7008a161994d58154ad4883803",
+        "previewSHA256": "d908396672a2ae131c14f94c25ea9564d41b3cd3246a498da7ea41ecf6f011bc",
+        "displayScale": 4,
+        "scope": "One E09 passenger doorway camera; localized door/release states; no runtime or canonical binding."
+      },
+      "previewTimingRuling": "Closed/covered at emergency; ajar/released at door node. No extra boathook, escape pass/fail or walkway-known artwork. Return to E05 arrival on close/fail. No CRT reset; no runtime binding."
     },
     {
       "id": "transportation/monorail_chamber",
