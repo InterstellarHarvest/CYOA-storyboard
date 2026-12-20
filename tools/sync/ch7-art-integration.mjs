@@ -290,6 +290,10 @@ function buildProposal(B, M, chapter, records, refs, problems) {
         if (!outRefs.has(refId)) { const f = recordFile(st.ref.slice(7)); outRefs.set(refId, { id: refId, surface: 'scene', base: scene, path: recordPath(st.ref.slice(7)), sha256: f ? source(M, f, problems, refId).sha256 : null, record: st.ref.slice(7) }); }
       } else if (!refById.has(st.ref)) { problems.push(sk + ' ' + st.id + ': unknown reference ' + st.ref); continue; }
       else if (refById.get(st.ref).unbound) { problems.push(sk + ' ' + st.id + ': reference ' + st.ref + ' is declared unbound'); continue; }
+      else if (refById.get(st.ref).base !== scene) { // the same approved file drawn on another scene of the same camera: an alias reference (same path and bytes)
+        refId = st.ref + '_on_' + leaf(scene);
+        if (!outRefs.has(refId)) { const o = outRefs.get(st.ref); outRefs.set(refId, { ...o, id: refId, base: scene, alias: st.ref }); }
+      }
       const base = { id: st.id, ref: refId, at: st.at.map((a) => CHAPTER + ':' + a) };
       for (const k of ['if', 'beat', 'until', 'after']) if (st[k] !== undefined) base[k] = st[k];
       if (!st.layer) { out.push(base); continue; }

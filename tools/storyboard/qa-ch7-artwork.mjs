@@ -143,7 +143,7 @@ for (const [sk, list] of Object.entries(P.states)) for (const s of list) {
 // Region composites: for every scene node, every frame that can be under it, and every subset of the layers holding there
 // (minus declared exclusive pairs), the composite equals the frame except on layer-own pixels, where it is the topmost layer.
 const img = new Map(), ld = (p) => { if (!img.has(p)) img.set(p, rgba(fs.readFileSync(R(p)))); return img.get(p); };
-const fileOfRef = (id) => { const r = refById.get(id); if (r.record) return entries.find((x) => x.key === r.record).s.rel; return refs.find((x) => x.id === id).s.rel; };
+const fileOfRef = (id) => { const r = refById.get(id); if (r.record) return entries.find((x) => x.key === r.record).s.rel; return refs.find((x) => x.id === (r.alias || id)).s.rel; };
 let composites = 0;
 for (const [sk, list] of Object.entries(P.states)) {
   const scene = sk.replace('scene:', ''), planScene = B.scenes.find((s) => s.id === scene), planList = B.conditional.states[sk];

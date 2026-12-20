@@ -433,6 +433,33 @@
       "unbound": "As intake_hat_test_demo_present, for the test after the demonstration case was sent. Installed, verified, unbound; result-cue support is an owner decision."
     },
     {
+      "id": "cabin_window_ideal_road_on_car_toilet",
+      "surface": "scene",
+      "base": "transportation/car_toilet",
+      "path": "art/scenes/transportation/conditional/cabin_window_ideal_road.png",
+      "sha256": "56c07096252f2ee9d429ba723884405eeddacecc0562100e51612fa03591afe1",
+      "source": "tools/prologue-art-lab/assets/approved/conditional-production-references/chapter-07/car_interior/cabin_window_ideal_road.png",
+      "alias": "cabin_window_ideal_road"
+    },
+    {
+      "id": "cabin_window_cobbles_on_car_toilet",
+      "surface": "scene",
+      "base": "transportation/car_toilet",
+      "path": "art/scenes/transportation/conditional/cabin_window_cobbles.png",
+      "sha256": "bf17f59466a2e1f9a3dde6d5465e270d56f1047d1e9602648741bac4f6798c91",
+      "source": "tools/prologue-art-lab/assets/approved/conditional-production-references/chapter-07/car_interior/cabin_window_cobbles.png",
+      "alias": "cabin_window_cobbles"
+    },
+    {
+      "id": "cabin_window_cobbles_on_car_toilet_hazard",
+      "surface": "scene",
+      "base": "transportation/car_toilet_hazard",
+      "path": "art/scenes/transportation/conditional/cabin_window_cobbles.png",
+      "sha256": "bf17f59466a2e1f9a3dde6d5465e270d56f1047d1e9602648741bac4f6798c91",
+      "source": "tools/prologue-art-lab/assets/approved/conditional-production-references/chapter-07/car_interior/cabin_window_cobbles.png",
+      "alias": "cabin_window_cobbles"
+    },
+    {
       "id": "rec_car_suspension",
       "surface": "scene",
       "base": "transportation/car_suspension",
@@ -455,6 +482,42 @@
       "path": "art/scenes/transportation/states/car_suspension_left_raised.png",
       "sha256": "cc4f27fa3ff6c914ed4e44f7b7cc6f475564e35e5c212c5875d75f8fb06245e1",
       "record": "scenes:transportation/car_suspension#states:left_raised"
+    },
+    {
+      "id": "cabin_cup_on_car_suspension",
+      "surface": "scene",
+      "base": "transportation/car_suspension",
+      "path": "art/scenes/transportation/conditional/cabin_cup.png",
+      "sha256": "2129cc9d6c7bde6bd95e7c858d83ab381d0da5ffb912afb4e697ac9d2e88d4c6",
+      "source": "tools/prologue-art-lab/assets/approved/conditional-production-references/chapter-07/car_interior/cabin_cup.png",
+      "alias": "cabin_cup"
+    },
+    {
+      "id": "cabin_cup_covered_on_car_suspension",
+      "surface": "scene",
+      "base": "transportation/car_suspension",
+      "path": "art/scenes/transportation/conditional/cabin_cup_covered.png",
+      "sha256": "3d2fb633acca75950cada1e1b2686439b04be2917680586c165e59ce769c00a2",
+      "source": "tools/prologue-art-lab/assets/approved/conditional-production-references/chapter-07/car_interior/cabin_cup_covered.png",
+      "alias": "cabin_cup_covered"
+    },
+    {
+      "id": "cabin_coffee_spilled_on_car_suspension",
+      "surface": "scene",
+      "base": "transportation/car_suspension",
+      "path": "art/scenes/transportation/conditional/cabin_coffee_spilled.png",
+      "sha256": "6cdd2396785f02bb90fe1d768a3fc40e088a7b0e0fac183ebd4686ce07e8984f",
+      "source": "tools/prologue-art-lab/assets/approved/conditional-production-references/chapter-07/car_interior/cabin_coffee_spilled.png",
+      "alias": "cabin_coffee_spilled"
+    },
+    {
+      "id": "cabin_curtain_closed_on_car_suspension",
+      "surface": "scene",
+      "base": "transportation/car_suspension",
+      "path": "art/scenes/transportation/conditional/cabin_curtain_closed.png",
+      "sha256": "3fbedf0f84416e36097f7f7c004aac1a7e049e6d61e182395d86e1080fa42cf5",
+      "source": "tools/prologue-art-lab/assets/approved/conditional-production-references/chapter-07/car_interior/cabin_curtain_closed.png",
+      "alias": "cabin_curtain_closed"
     },
     {
       "id": "rec_taxi_interior",
@@ -754,7 +817,7 @@
       },
       {
         "id": "cup_after_sip",
-        "ref": "cabin_cup",
+        "ref": "cabin_cup_on_car_suspension",
         "at": [
           "chapter-07:ch7_car_suspension",
           "chapter-07:ch7_car_suspension_inspect",
@@ -773,7 +836,7 @@
       },
       {
         "id": "cup_covered",
-        "ref": "cabin_cup_covered",
+        "ref": "cabin_cup_covered_on_car_suspension",
         "at": [
           "chapter-07:ch7_car_suspension",
           "chapter-07:ch7_car_suspension_inspect",
@@ -792,7 +855,7 @@
       },
       {
         "id": "coffee_spilled",
-        "ref": "cabin_coffee_spilled",
+        "ref": "cabin_coffee_spilled_on_car_suspension",
         "at": [
           "chapter-07:ch7_car_suspension",
           "chapter-07:ch7_car_suspension_inspect",
@@ -811,7 +874,7 @@
       },
       {
         "id": "curtain_closed_r1",
-        "ref": "cabin_curtain_closed",
+        "ref": "cabin_curtain_closed_on_car_suspension",
         "at": [
           "chapter-07:ch7_car_suspension",
           "chapter-07:ch7_car_suspension_inspect",
@@ -830,7 +893,7 @@
       },
       {
         "id": "curtain_closed_r2",
-        "ref": "cabin_curtain_closed",
+        "ref": "cabin_curtain_closed_on_car_suspension",
         "at": [
           "chapter-07:ch7_car_suspension",
           "chapter-07:ch7_car_suspension_inspect",
@@ -849,7 +912,7 @@
       },
       {
         "id": "curtain_closed_r3",
-        "ref": "cabin_curtain_closed",
+        "ref": "cabin_curtain_closed_on_car_suspension",
         "at": [
           "chapter-07:ch7_car_suspension",
           "chapter-07:ch7_car_suspension_inspect",
@@ -868,7 +931,7 @@
       },
       {
         "id": "curtain_closed_r4",
-        "ref": "cabin_curtain_closed",
+        "ref": "cabin_curtain_closed_on_car_suspension",
         "at": [
           "chapter-07:ch7_car_suspension",
           "chapter-07:ch7_car_suspension_inspect",
@@ -887,7 +950,7 @@
       },
       {
         "id": "curtain_closed_r5",
-        "ref": "cabin_curtain_closed",
+        "ref": "cabin_curtain_closed_on_car_suspension",
         "at": [
           "chapter-07:ch7_car_suspension",
           "chapter-07:ch7_car_suspension_inspect",
@@ -906,7 +969,7 @@
       },
       {
         "id": "curtain_closed_r6",
-        "ref": "cabin_curtain_closed",
+        "ref": "cabin_curtain_closed_on_car_suspension",
         "at": [
           "chapter-07:ch7_car_suspension",
           "chapter-07:ch7_car_suspension_inspect",
@@ -925,7 +988,7 @@
       },
       {
         "id": "curtain_closed_r7",
-        "ref": "cabin_curtain_closed",
+        "ref": "cabin_curtain_closed_on_car_suspension",
         "at": [
           "chapter-07:ch7_car_suspension",
           "chapter-07:ch7_car_suspension_inspect",
@@ -944,7 +1007,7 @@
       },
       {
         "id": "curtain_closed_r8",
-        "ref": "cabin_curtain_closed",
+        "ref": "cabin_curtain_closed_on_car_suspension",
         "at": [
           "chapter-07:ch7_car_suspension",
           "chapter-07:ch7_car_suspension_inspect",
@@ -963,7 +1026,7 @@
       },
       {
         "id": "curtain_closed_r9",
-        "ref": "cabin_curtain_closed",
+        "ref": "cabin_curtain_closed_on_car_suspension",
         "at": [
           "chapter-07:ch7_car_suspension",
           "chapter-07:ch7_car_suspension_inspect",
@@ -982,7 +1045,7 @@
       },
       {
         "id": "curtain_closed_r10",
-        "ref": "cabin_curtain_closed",
+        "ref": "cabin_curtain_closed_on_car_suspension",
         "at": [
           "chapter-07:ch7_car_suspension",
           "chapter-07:ch7_car_suspension_inspect",
@@ -1001,7 +1064,7 @@
       },
       {
         "id": "curtain_closed_r11",
-        "ref": "cabin_curtain_closed",
+        "ref": "cabin_curtain_closed_on_car_suspension",
         "at": [
           "chapter-07:ch7_car_suspension",
           "chapter-07:ch7_car_suspension_inspect",
@@ -1020,7 +1083,7 @@
       },
       {
         "id": "curtain_closed_r12",
-        "ref": "cabin_curtain_closed",
+        "ref": "cabin_curtain_closed_on_car_suspension",
         "at": [
           "chapter-07:ch7_car_suspension",
           "chapter-07:ch7_car_suspension_inspect",
@@ -1039,7 +1102,7 @@
       },
       {
         "id": "curtain_closed_r13",
-        "ref": "cabin_curtain_closed",
+        "ref": "cabin_curtain_closed_on_car_suspension",
         "at": [
           "chapter-07:ch7_car_suspension",
           "chapter-07:ch7_car_suspension_inspect",
@@ -1058,7 +1121,7 @@
       },
       {
         "id": "curtain_closed_r14",
-        "ref": "cabin_curtain_closed",
+        "ref": "cabin_curtain_closed_on_car_suspension",
         "at": [
           "chapter-07:ch7_car_suspension",
           "chapter-07:ch7_car_suspension_inspect",
@@ -1077,7 +1140,7 @@
       },
       {
         "id": "curtain_closed_r15",
-        "ref": "cabin_curtain_closed",
+        "ref": "cabin_curtain_closed_on_car_suspension",
         "at": [
           "chapter-07:ch7_car_suspension",
           "chapter-07:ch7_car_suspension_inspect",
@@ -1096,7 +1159,7 @@
       },
       {
         "id": "curtain_closed_r16",
-        "ref": "cabin_curtain_closed",
+        "ref": "cabin_curtain_closed_on_car_suspension",
         "at": [
           "chapter-07:ch7_car_suspension",
           "chapter-07:ch7_car_suspension_inspect",
@@ -1115,7 +1178,7 @@
       },
       {
         "id": "curtain_closed_r17",
-        "ref": "cabin_curtain_closed",
+        "ref": "cabin_curtain_closed_on_car_suspension",
         "at": [
           "chapter-07:ch7_car_suspension",
           "chapter-07:ch7_car_suspension_inspect",
@@ -1134,7 +1197,7 @@
       },
       {
         "id": "curtain_closed_r18",
-        "ref": "cabin_curtain_closed",
+        "ref": "cabin_curtain_closed_on_car_suspension",
         "at": [
           "chapter-07:ch7_car_suspension",
           "chapter-07:ch7_car_suspension_inspect",
@@ -1153,7 +1216,7 @@
       },
       {
         "id": "curtain_closed_r19",
-        "ref": "cabin_curtain_closed",
+        "ref": "cabin_curtain_closed_on_car_suspension",
         "at": [
           "chapter-07:ch7_car_suspension",
           "chapter-07:ch7_car_suspension_inspect",
@@ -1172,7 +1235,7 @@
       },
       {
         "id": "curtain_closed_r20",
-        "ref": "cabin_curtain_closed",
+        "ref": "cabin_curtain_closed_on_car_suspension",
         "at": [
           "chapter-07:ch7_car_suspension",
           "chapter-07:ch7_car_suspension_inspect",
@@ -1191,7 +1254,7 @@
       },
       {
         "id": "curtain_closed_r21",
-        "ref": "cabin_curtain_closed",
+        "ref": "cabin_curtain_closed_on_car_suspension",
         "at": [
           "chapter-07:ch7_car_suspension",
           "chapter-07:ch7_car_suspension_inspect",
@@ -1210,7 +1273,7 @@
       },
       {
         "id": "curtain_closed_r22",
-        "ref": "cabin_curtain_closed",
+        "ref": "cabin_curtain_closed_on_car_suspension",
         "at": [
           "chapter-07:ch7_car_suspension",
           "chapter-07:ch7_car_suspension_inspect",
@@ -1229,7 +1292,7 @@
       },
       {
         "id": "curtain_closed_r23",
-        "ref": "cabin_curtain_closed",
+        "ref": "cabin_curtain_closed_on_car_suspension",
         "at": [
           "chapter-07:ch7_car_suspension",
           "chapter-07:ch7_car_suspension_inspect",
@@ -1250,7 +1313,7 @@
     "scene:transportation/car_toilet": [
       {
         "id": "window_ideal_road",
-        "ref": "cabin_window_ideal_road",
+        "ref": "cabin_window_ideal_road_on_car_toilet",
         "at": [
           "chapter-07:ch7_car_toilet_motion",
           "chapter-07:ch7_car_delayed_toilet"
@@ -1264,7 +1327,7 @@
       },
       {
         "id": "window_cobbles",
-        "ref": "cabin_window_cobbles",
+        "ref": "cabin_window_cobbles_on_car_toilet",
         "at": [
           "chapter-07:ch7_car_manual",
           "chapter-07:ch7_car_manual_empty",
@@ -1362,7 +1425,7 @@
     "scene:transportation/car_toilet_hazard": [
       {
         "id": "window_cobbles",
-        "ref": "cabin_window_cobbles",
+        "ref": "cabin_window_cobbles_on_car_toilet_hazard",
         "at": [
           "chapter-07:ch7_car_automatic",
           "chapter-07:ch7_car_still_here",
