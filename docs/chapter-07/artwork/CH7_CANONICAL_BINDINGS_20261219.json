@@ -2824,22 +2824,7 @@
             "flag": "ch7_pneumatic_priority",
             "notFlag": "ch7_pneumatic_upright"
           },
-          "decision": "Priority consignment “immediately accelerates”, upside down."
-        },
-        {
-          "id": "verify_priority_upright",
-          "ref": "record:scenes:transportation/pneumatic_interior#states:travelling",
-          "at": [
-            "ch7_pneumatic_verify"
-          ],
-          "if": {
-            "flag": "ch7_pneumatic_priority",
-            "flagIs": [
-              "ch7_pneumatic_upright",
-              true
-            ]
-          },
-          "decision": "Priority, THIS WAY UP."
+          "decision": "Priority consignment “immediately accelerates”, upside down. A priority consignment is never upright: URGENT and THIS WAY UP are one label."
         },
         {
           "id": "obstruction_clear",
