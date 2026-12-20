@@ -52,7 +52,7 @@ for (const e of entries) {
   ok(!!live, e.key + ' missing from artwork.draft.json');
   if (!live) continue;
   const st = live.record.status;
-  ok(st === 'approved' ? live.record.assetPath === null : st === 'integrated' && integ.byKey.get(e.key)?.path === live.record.assetPath, e.key + ' status ' + st + ' / path ' + live.record.assetPath);
+  ok(st === 'approved' || st === 'reused' ? live.record.assetPath === null : st === 'integrated' && integ.byKey.get(e.key)?.path === live.record.assetPath, e.key + ' status ' + st + ' / path ' + live.record.assetPath);
   const pv = preview[e.key];
   ok(pv && pv.sha256 === e.s.sha256 && fs.existsSync(R(pv.file)) && sha256(fs.readFileSync(R(pv.file))) === e.s.sha256, e.key + ' preview not byte-exact');
   const c = checkContract(live, e.s.buf);
