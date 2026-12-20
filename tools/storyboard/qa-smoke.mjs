@@ -171,7 +171,14 @@ assert.ok(artwork.scenes['biology_park/conveniences_bureau'].notes.includes('SHA
 assert.equal(artwork.scenes['pavilion/human_behavior_workshop']?.assetPath,null,'workshop art pending');
 // Public storyboard intentionally mirrors metadata, not private generated images.
 
-for(const portrait of Object.values(artwork.portraits)){
+for(const [portraitId,portrait] of Object.entries(artwork.portraits)){
+  if(portrait.format==='opaque-complete'&&portraitId.startsWith('ch7_')){
+    // Chapter 7 machine voice (storyboard docs/158): one complete opaque view per conversation location; approved with no
+    // production path until the gameplay reconciliation, then integrated at exactly its suggested file.
+    assert.ok(Object.values(portrait.views||{}).length>=1,'Chapter 7 machine voice uses complete opaque views');
+    assert.ok(Object.values(portrait.views).every((view)=>(view.status==='approved'&&view.assetPath===null)||(view.status==='integrated'&&view.assetPath===view.suggestedFilename)),'Chapter 7 opaque views approved or integrated');
+    continue;
+  }
   if(portrait.format==='opaque-complete'){
     assert.ok(Object.values(portrait.views||{}).length>=1,'House intercom uses complete scene-specific opaque views');
     assert.ok(Object.entries(portrait.views).every(([k,view])=>houseBriefViews.includes(k)||(view.status==='integrated'&&view.assetPath)),'all selected House portrait views integrated');

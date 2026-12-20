@@ -195,6 +195,33 @@ export function ch6UndoInventoryEnhancement(root, raw) {
   return { raw: before, problems, summary: { nodes: (rec.addedNodes || []).map((a) => a.id), items: rec.items || [], flags: rec.flags || [] } };
 }
 
+// Chapter 7 gameplay activation (storyboard docs/158): the chapter file with the recorded activation corrections undone
+// (docs/chapter-07/integration/CH7_ACTIVATION_158.json), in place. The Chapter 7 artwork was bound for that narrative
+// (CH7_CANONICAL_BINDINGS_20261219.json narrativeBlob). Every recorded field must hold exactly its recorded value now, the
+// record's after-blob must be the current file, and undoing must give exactly its before-blob. Without the record: the file.
+export const CH7_ACTIVATION_RECORD = 'docs/chapter-07/integration/CH7_ACTIVATION_158.json';
+export function ch7NarrativeAsBound(root) {
+  const gitBlobOf = (b) => crypto.createHash('sha1').update('blob ' + b.length + '\0').update(b).digest('hex');
+  const current = fs.readFileSync(path.join(root, 'story/chapters/chapter-07.draft.json'));
+  const act = path.join(root, CH7_ACTIVATION_RECORD);
+  if (!fs.existsSync(act)) return { blob: gitBlobOf(current), currentBlob: gitBlobOf(current), problems: [], corrections: 0, popupCorrections: 0 };
+  const rec = readJson(act), ch = JSON.parse(current.toString('utf8')), problems = [];
+  if (rec.chapter07?.narrativeAfter?.gitBlob !== gitBlobOf(current)) problems.push('chapter-07 is ' + gitBlobOf(current) + ', not the activated narrative ' + rec.chapter07?.narrativeAfter?.gitBlob + ' the activation record names');
+  for (const c of rec.chapter07?.chapterCorrections || []) {
+    const keys = c.field.split('.'), last = keys.pop(), host = keys.reduce((x, k) => x && x[k], ch);
+    if (!host || JSON.stringify(host[last]) !== JSON.stringify(c.after)) problems.push('chapter-07 ' + c.field + ' is not its recorded activated value');
+    if (host) host[last] = c.before;
+  }
+  for (const c of rec.chapter07?.popupCorrections || []) {
+    const p = ch.nodes?.[c.node]?.deathPopup;
+    if (c.field !== 'deathPopup.status' || !p || p.status !== c.after) problems.push('chapter-07 ' + c.node + ' deathPopup.status is not its recorded value');
+    if (p) p.status = c.before;
+  }
+  const blob = gitBlobOf(Buffer.from(JSON.stringify(ch, null, 2) + '\n'));
+  if (blob !== rec.chapter07?.narrativeBefore?.gitBlob) problems.push('undoing the Chapter 7 activation gives ' + blob + ', not the recorded narrative ' + rec.chapter07?.narrativeBefore?.gitBlob);
+  return { blob, currentBlob: gitBlobOf(current), problems, corrections: (rec.chapter07?.chapterCorrections || []).length, popupCorrections: (rec.chapter07?.popupCorrections || []).length };
+}
+
 // The game build integration report (story/game-integration.json, written by the game's sync.js publish): key -> { path,
 // sha256 } of every image that build uses, plus its game provenance. An `integrated` record is proved by appearing here once,
 // at its assetPath, with the SHA-256 its approval notes name first (docs/105 step 4; Chapter 6 reconciliation, docs/156).
