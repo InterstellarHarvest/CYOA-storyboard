@@ -1,0 +1,182 @@
+node	mode	scene	portraitKey	focusKey	endingArt	sceneStateFamilyIDs (not selectors)
+ch7_arrival	narrative	transportation/exterior				
+ch7_exterior	narrative	transportation/exterior				
+ch7_concourse	narrative	transportation/concourse				
+ch7_information	dialogue	transportation/information_desk	ch7_information_attendant:default			
+ch7_info_home	dialogue	transportation/information_desk	ch7_information_attendant:default			
+ch7_info_bus	dialogue	transportation/information_desk	ch7_information_attendant:default			
+ch7_departures	narrative	transportation/departures_board				actual
+ch7_departures_panel	narrative	transportation/departures_panel				screwdriver_removed;selector_actual
+ch7_board_selector	narrative	transportation/departures_panel				screwdriver_removed;selector_actual
+ch7_promenade	narrative	transportation/promenade				economy_marker
+ch7_sidewalks	narrative	transportation/sidewalks				
+ch7_leisurely	narrative	transportation/leisurely_sidewalk				
+ch7_leisurely_transfer	narrative	transportation/leisurely_sidewalk				
+ch7_leisurely_gentleman	dialogue	transportation/leisurely_sidewalk	ch7_elderly_gentleman:default			
+ch7_business	narrative	transportation/business_sidewalk				fedora_absent
+ch7_business_exec_transfer	narrative	transportation/business_sidewalk				fedora_absent
+ch7_business_hat	narrative	transportation/business_sidewalk				fedora_absent
+ch7_executive	narrative	transportation/executive_entrance				
+ch7_exec_preparation	narrative	transportation/executive_entrance				
+ch7_executive_ride	narrative	transportation/executive_sidewalk				stopped
+ch7_f01	narrative	transportation/executive_sidewalk			transportation/ch7_executive_speed	stopped
+ch7_f02	narrative	transportation/executive_sidewalk			transportation/ch7_return_service	stopped
+ch7_f03	narrative	transportation/executive_sidewalk			transportation/ch7_display_model_only	stopped
+ch7_exec_stop	narrative	transportation/executive_sidewalk				stopped
+ch7_sidewalk_cabinet	narrative	transportation/sidewalk_controls				locked;economy_equalized
+ch7_cabinet_equal	narrative	transportation/sidewalk_controls				locked;economy_equalized
+ch7_cabinet_locked_view	narrative	transportation/sidewalk_controls				locked;economy_equalized
+ch7_manual_walk	narrative	transportation/manual_walkway				
+ch7_manual_ready	narrative	transportation/manual_walkway				
+ch7_manual_reverse	narrative	transportation/manual_walkway				
+ch7_manual_time	narrative	transportation/manual_walkway				
+ch7_auto_approach	narrative	transportation/auto_approach				
+ch7_lost_property	narrative	transportation/lost_property				recoverable_wood;periscope_absent;fedora_surrendered
+ch7_lost_hat	narrative	transportation/lost_property				recoverable_wood;periscope_absent;fedora_surrendered
+ch7_unclaimed	narrative	transportation/lost_property				recoverable_wood;periscope_absent;fedora_surrendered
+ch7_automobile	narrative	transportation/automobile				door_open
+ch7_car_salesman	dialogue	transportation/automobile	ch7_car_salesman:default			door_open
+ch7_car_exterior_inspect	narrative	transportation/automobile				door_open
+ch7_car_door	narrative	transportation/automobile				door_open
+ch7_car_interior	narrative	transportation/car_interior				curtain_closed;stationary_vs_moving;refreshment;underside_view
+ch7_car_chauffeur	dialogue	transportation/car_interior	ch7_automatic_chauffeur:default			curtain_closed;stationary_vs_moving;refreshment;underside_view
+ch7_car_chauffeur_inner	dialogue	transportation/car_interior	ch7_automatic_chauffeur:default			curtain_closed;stationary_vs_moving;refreshment;underside_view
+ch7_car_toilet	focus	transportation/car_toilet		transportation/car_toilet/convenience		selector_modes;available;overflow
+ch7_car_selector	narrative	transportation/car_toilet				selector_modes;available;overflow
+ch7_car_mode	narrative	transportation/car_toilet				selector_modes;available;overflow
+ch7_car_underseat	narrative	transportation/car_toilet				selector_modes;available;overflow
+ch7_car_table	narrative	transportation/car_interior				curtain_closed;stationary_vs_moving;refreshment;underside_view
+ch7_car_stationary_entertainment	narrative	transportation/car_interior				curtain_closed;stationary_vs_moving;refreshment;underside_view
+ch7_car_privacy	narrative	transportation/car_interior				curtain_closed;stationary_vs_moving;refreshment;underside_view
+ch7_car_board_toilet	narrative	transportation/car_interior				curtain_closed;stationary_vs_moving;refreshment;underside_view
+ch7_car_board_opposite	narrative	transportation/car_interior				curtain_closed;stationary_vs_moving;refreshment;underside_view
+ch7_car_first_road	narrative	transportation/car_interior				curtain_closed;stationary_vs_moving;refreshment;underside_view
+ch7_car_toilet_motion	narrative	transportation/car_toilet				selector_modes;available;overflow
+ch7_car_automatic	narrative	transportation/car_toilet_hazard				auto_sanitation;purge_warning;purge_obstruction
+ch7_car_still_here	narrative	transportation/car_toilet_hazard				auto_sanitation;purge_warning;purge_obstruction
+ch7_car_f04	narrative	transportation/car_toilet_hazard			transportation/ch7_personal_convenience	auto_sanitation;purge_warning;purge_obstruction
+ch7_car_manual	narrative	transportation/car_toilet				selector_modes;available;overflow
+ch7_car_manual_empty	narrative	transportation/car_toilet				selector_modes;available;overflow
+ch7_car_manual_flush	narrative	transportation/car_toilet				selector_modes;available;overflow
+ch7_car_purge	narrative	transportation/car_toilet_hazard				auto_sanitation;purge_warning;purge_obstruction
+ch7_car_purge_obstruction	narrative	transportation/car_toilet_hazard				auto_sanitation;purge_warning;purge_obstruction
+ch7_car_f05	narrative	transportation/car_toilet_hazard			transportation/ch7_flushed_with_success	auto_sanitation;purge_warning;purge_obstruction
+ch7_car_delayed	narrative	transportation/car_interior				curtain_closed;stationary_vs_moving;refreshment;underside_view
+ch7_car_delayed_toilet	narrative	transportation/car_toilet				selector_modes;available;overflow
+ch7_car_refreshments	narrative	transportation/car_interior				curtain_closed;stationary_vs_moving;refreshment;underside_view
+ch7_car_voucher	narrative	transportation/car_interior				curtain_closed;stationary_vs_moving;refreshment;underside_view
+ch7_car_entertainment	narrative	transportation/car_interior				curtain_closed;stationary_vs_moving;refreshment;underside_view
+ch7_car_stop	narrative	transportation/car_interior				curtain_closed;stationary_vs_moving;refreshment;underside_view
+ch7_car_emergency	narrative	transportation/car_interior				curtain_closed;stationary_vs_moving;refreshment;underside_view
+ch7_car_suspension	narrative	transportation/car_suspension				suspended;lowered
+ch7_car_suspension_inspect	narrative	transportation/car_suspension				suspended;lowered
+ch7_car_decline_suspension	narrative	transportation/car_suspension				suspended;lowered
+ch7_car_feet	narrative	transportation/car_suspension				suspended;lowered
+ch7_car_finish	narrative	transportation/car_interior				curtain_closed;stationary_vs_moving;refreshment;underside_view
+ch7_car_feedback	dialogue	transportation/automobile	ch7_car_salesman:default			door_open
+ch7_taxi	narrative	transportation/taxi_stand				expanded_service_area
+ch7_taxi_driver	dialogue	transportation/taxi_driver	ch7_taxi_driver:default			head_rotated
+ch7_taxi_home	dialogue	transportation/taxi_driver	ch7_taxi_driver:default			head_rotated
+ch7_taxi_exception	dialogue	transportation/taxi_driver	ch7_taxi_driver:default			head_rotated
+ch7_taxi_city	dialogue	transportation/taxi_driver	ch7_taxi_driver:default			head_rotated
+ch7_taxi_fares	dialogue	transportation/taxi_driver	ch7_taxi_driver:default			head_rotated
+ch7_taxi_deferred	dialogue	transportation/taxi_driver	ch7_taxi_driver:default			head_rotated
+ch7_taxi_pay	dialogue	transportation/taxi_driver	ch7_taxi_driver:default			head_rotated
+ch7_taxi_fare_sign	narrative	transportation/taxi_stand				expanded_service_area
+ch7_taxi_ticket	dialogue	transportation/taxi_driver	ch7_taxi_driver:default			head_rotated
+ch7_taxi_save_ticket	dialogue	transportation/taxi_driver	ch7_taxi_driver:default			head_rotated
+ch7_taxi_map	focus	transportation/taxi_stand		transportation/taxi_map		expanded_service_area
+ch7_taxi_inspect	focus	transportation/taxi_driver		transportation/taxi_driver		head_rotated
+ch7_taxi_neck	narrative	transportation/taxi_driver				head_rotated
+ch7_taxi_other	dialogue	transportation/taxi_driver	ch7_taxi_driver:default			head_rotated
+ch7_taxi_local	dialogue	transportation/taxi_driver	ch7_taxi_driver:default			head_rotated
+ch7_taxi_destination_confirm	narrative	transportation/taxi_driver				head_rotated
+ch7_taxi_ready	dialogue	transportation/taxi_driver	ch7_taxi_driver:default			head_rotated
+ch7_taxi_underway	narrative	transportation/taxi_interior				head_rearward;loop_landmarks;stopped_door_open
+ch7_taxi_anomaly	narrative	transportation/taxi_interior				head_rearward;loop_landmarks;stopped_door_open
+ch7_taxi_arrival	narrative	transportation/taxi_interior				head_rearward;loop_landmarks;stopped_door_open
+ch7_taxi_feedback_yes	dialogue	transportation/taxi_interior	ch7_taxi_driver:default			head_rearward;loop_landmarks;stopped_door_open
+ch7_taxi_feedback_eventual	dialogue	transportation/taxi_interior	ch7_taxi_driver:default			head_rearward;loop_landmarks;stopped_door_open
+ch7_taxi_feedback_home	dialogue	transportation/taxi_interior	ch7_taxi_driver:default			head_rearward;loop_landmarks;stopped_door_open
+ch7_taxi_feedback_silent	dialogue	transportation/taxi_interior	ch7_taxi_driver:default			head_rearward;loop_landmarks;stopped_door_open
+ch7_monorail	narrative	transportation/monorail_exterior				
+ch7_mono_booth	dialogue	transportation/monorail_booth	ch7_monorail_attendant:default			
+ch7_mono_map	narrative	transportation/monorail_map				destination_highlights
+ch7_mono_map_city	narrative	transportation/monorail_map				destination_highlights
+ch7_mono_map_residential	narrative	transportation/monorail_map				destination_highlights
+ch7_mono_map_exchange	narrative	transportation/monorail_map				destination_highlights
+ch7_mono_map_riverside	narrative	transportation/monorail_map				destination_highlights
+ch7_mono_structure	narrative	transportation/monorail_underplatform				pressure_increased_decreased
+ch7_mono_pressure_dial	narrative	transportation/monorail_underplatform				pressure_increased_decreased
+ch7_mono_select	dialogue	transportation/monorail_booth	ch7_monorail_attendant:default			
+ch7_mono_board	dialogue	transportation/monorail_booth	ch7_monorail_attendant:default			
+ch7_mono_depart	narrative	transportation/monorail_interior				destination_media;glitch_scanlines;display_dark_washed_stable_disabled;panel_loose_detached;arrival_platform
+ch7_mono_scenery	narrative	transportation/monorail_interior				destination_media;glitch_scanlines;display_dark_washed_stable_disabled;panel_loose_detached;arrival_platform
+ch7_mono_glitch	narrative	transportation/monorail_interior				destination_media;glitch_scanlines;display_dark_washed_stable_disabled;panel_loose_detached;arrival_platform
+ch7_mono_controls	narrative	transportation/monorail_window_controls				trim_display
+ch7_mono_hazard	narrative	transportation/monorail_interior				destination_media;glitch_scanlines;display_dark_washed_stable_disabled;panel_loose_detached;arrival_platform
+ch7_mono_increased	narrative	transportation/monorail_pressure_hazard				increased;decreased
+ch7_mono_decreased	narrative	transportation/monorail_pressure_hazard				increased;decreased
+ch7_mono_rack_death	narrative	transportation/monorail_pressure_hazard				increased;decreased
+ch7_mono_wedge_death	narrative	transportation/monorail_pressure_hazard				increased;decreased
+ch7_f06	narrative	transportation/monorail_pressure_hazard			transportation/ch7_simulated_accident	increased;decreased
+ch7_mono_panel	narrative	transportation/monorail_interior				destination_media;glitch_scanlines;display_dark_washed_stable_disabled;panel_loose_detached;arrival_platform
+ch7_mono_assembly	narrative	transportation/monorail_motion_assembly				motion_stopped
+ch7_mono_connections	narrative	transportation/monorail_motion_assembly				motion_stopped
+ch7_mono_emergency	narrative	transportation/monorail_door				ajar
+ch7_mono_door	narrative	transportation/monorail_door				ajar
+ch7_mono_chamber	narrative	transportation/monorail_chamber				stationary
+ch7_mono_video	narrative	transportation/monorail_video				
+ch7_mono_receiving	narrative	transportation/monorail_receiving				
+ch7_mono_arrival	narrative	transportation/monorail_interior				destination_media;glitch_scanlines;display_dark_washed_stable_disabled;panel_loose_detached;arrival_platform
+ch7_mono_post	dialogue	transportation/monorail_booth	ch7_monorail_attendant:default			
+ch7_pneumatic	narrative	transportation/pneumatic_exterior				
+ch7_pneumatic_dispatch	dialogue	transportation/pneumatic_dispatch	ch7_pneumatic_attendant:default			return_capsule_open
+ch7_pneumatic_capsule	narrative	transportation/pneumatic_capsule				loaded
+ch7_pneumatic_demo_arrival	narrative	transportation/pneumatic_receiving_demo				open
+ch7_pneumatic_map	narrative	transportation/pneumatic_map				destination_highlights
+ch7_pneumatic_map_residential	narrative	transportation/pneumatic_map				destination_highlights
+ch7_pneumatic_map_exchange	narrative	transportation/pneumatic_map				destination_highlights
+ch7_pneumatic_weigh	dialogue	transportation/pneumatic_dispatch	ch7_pneumatic_attendant:default			return_capsule_open
+ch7_pneumatic_handling	dialogue	transportation/pneumatic_dispatch	ch7_pneumatic_attendant:default			return_capsule_open
+ch7_pneumatic_loading	narrative	transportation/pneumatic_capsule				loaded
+ch7_pneumatic_await	narrative	transportation/pneumatic_interior				loose_contents;upright_vs_inverted;acknowledged_open
+ch7_f07	narrative	transportation/pneumatic_interior			transportation/damaged_in_transit	loose_contents;upright_vs_inverted;acknowledged_open
+ch7_pneumatic_impact_survive	narrative	transportation/pneumatic_interior				loose_contents;upright_vs_inverted;acknowledged_open
+ch7_pneumatic_obstruction	narrative	transportation/pneumatic_interior				loose_contents;upright_vs_inverted;acknowledged_open
+ch7_pneumatic_sort	narrative	transportation/pneumatic_interior				loose_contents;upright_vs_inverted;acknowledged_open
+ch7_pneumatic_verify	narrative	transportation/pneumatic_interior				loose_contents;upright_vs_inverted;acknowledged_open
+ch7_pneumatic_arrival	narrative	transportation/pneumatic_interior				loose_contents;upright_vs_inverted;acknowledged_open
+ch7_pneumatic_collected	narrative	transportation/pneumatic_interior				loose_contents;upright_vs_inverted;acknowledged_open
+ch7_pneumatic_destination_dispatch	narrative	transportation/pneumatic_receiving				destination
+ch7_pneumatic_returned	narrative	transportation/pneumatic_dispatch				return_capsule_open
+ch7_residential_collection	narrative	transportation/residential_collection_point				outside
+ch7_pneumatic_exchange	narrative	transportation/transportation_exchange				pneumatic_receiving;deferred_fare
+ch7_central_parcel	narrative	transportation/central_parcel_office				
+ch7_baggage	narrative	transportation/baggage_exhibit				
+ch7_baggage_attendant	dialogue	transportation/baggage_exhibit	ch7_baggage_attendant:default			
+ch7_baggage_intake	narrative	transportation/baggage_intake				demo_sent;fedora_test
+ch7_baggage_carousel	narrative	transportation/baggage_carousel				claim_status
+ch7_baggage_sorting	narrative	transportation/baggage_sorting				
+ch7_baggage_wrap	narrative	transportation/baggage_wrapping				drums_active
+ch7_f08	narrative	transportation/baggage_wrapping			transportation/sealed_for_your_protection	drums_active
+ch7_baggage_loading	narrative	transportation/baggage_loading				
+ch7_baggage_vehicle	narrative	transportation/baggage_vehicle				
+ch7_city_road	narrative	transportation/city_center_road				
+ch7_traffic_barrier	narrative	transportation/traffic_control				
+ch7_pedestrian_footpath	narrative	transportation/pedestrian_footpath				
+ch7_pedestrian_exit	narrative	transportation/original_bus_stop				
+ch7_street_furniture	narrative	transportation/street_furniture				
+ch7_street_furniture_toilet	narrative	transportation/public_convenience_display				cutaway
+ch7_street_toilet_cutaway	narrative	transportation/public_convenience_display				cutaway
+ch7_temporary_bus_stop	narrative	transportation/temporary_bus_stop				
+ch7_bus_boarding	narrative	transportation/municipal_bus				boarding;ride_interior
+ch7_bus_ticket	dialogue	transportation/municipal_bus	ch7_bus_driver:default			boarding;ride_interior
+ch7_bus_deferred	dialogue	transportation/municipal_bus	ch7_bus_driver:default			boarding;ride_interior
+ch7_bus_journey	narrative	transportation/municipal_bus				boarding;ride_interior
+ch7_exchange_arrival	narrative	transportation/transportation_exchange				pneumatic_receiving;deferred_fare
+ch7_exchange_restroom	narrative	transportation/exchange_restroom				
+ch7_exchange_depart	narrative	transportation/transportation_exchange				pneumatic_receiving;deferred_fare
+ch7_residential_exit	narrative	transportation/residential_collection_point				outside
+ch7_parcel_exit	narrative	transportation/central_parcel_street				
+ch7_final_exit	narrative	transportation/residential_street				
