@@ -215,7 +215,8 @@ export function ch7NarrativeAsBound(root) {
   for (const c of rec.chapterCorrections || []) if (JSON.stringify(at(ch, c.field)) !== JSON.stringify(c.after)) problems.push('chapter-07 ' + c.field + ' is not its recorded activated value');
   for (const c of rec.popupCorrections || []) if (c.field !== 'deathPopup.status' || ch.nodes?.[c.node]?.deathPopup?.status !== c.after) problems.push('chapter-07 ' + c.node + ' deathPopup.status is not its recorded value');
   let text = current.toString('utf8');
-  for (const c of [...(rec.chapterCorrections || []), ...(rec.popupCorrections || [])]) {
+  for (const c of rec.entryCorrections || []) if (JSON.stringify(c.field.split('.').reduce((x, k) => x && x[k], ch.nodes?.[c.node])) !== JSON.stringify(c.after)) problems.push('chapter-07 ' + c.node + ' ' + c.field + ' is not its recorded value');
+  for (const c of [...(rec.chapterCorrections || []), ...(rec.popupCorrections || []), ...(rec.entryCorrections || [])]) {
     const i = text.indexOf(c.text?.after);
     if (!c.text || i === -1 || text.indexOf(c.text.after, i + 1) !== -1) { problems.push('chapter-07 correction ' + (c.field || c.node) + ': its activated text is not present exactly once'); continue; }
     text = text.slice(0, i) + c.text.before + text.slice(i + c.text.after.length);

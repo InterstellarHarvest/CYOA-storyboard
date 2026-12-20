@@ -9,8 +9,8 @@
       "sha256": "f811c57ca69ef9ac36e95aac72ed1096a7ddd9358b4087870c03289fd2335b29"
     },
     "narrativeAfter": {
-      "gitBlob": "4f8956d5f4377d2e32cf5ba4a58d2a8b1c786500",
-      "sha256": "f569ea004cb7cb4e89acef81a4a05a6f2f19156fc08b6ca849d348a3acf5450a"
+      "gitBlob": "d6e21e25e77e7889778224397152aec9854a09ec",
+      "sha256": "8c18479267cbe94dad8bf7c1e185d1b3a2dc3fc5b42eea6fa4fc5dccd33bda34"
     },
     "chapterCorrections": [
       {
@@ -114,6 +114,86 @@
         "text": {
           "before": "\"deathPopup\":{\"id\":\"ch7_sealed_for_your_protection\",\"title\":\"SEALED FOR YOUR PROTECTION\",\"description\":\"Baggage prepared for convenient transportation and storage.\",\"button\":\"BEGIN AGAIN\",\"status\":\"draft\",\"artRef\":\"transportation/sealed_for_your_protection\"}",
           "after": "\"deathPopup\":{\"id\":\"ch7_sealed_for_your_protection\",\"title\":\"SEALED FOR YOUR PROTECTION\",\"description\":\"Baggage prepared for convenient transportation and storage.\",\"button\":\"BEGIN AGAIN\",\"status\":\"owner-approved\",\"artRef\":\"transportation/sealed_for_your_protection\"}"
+        }
+      }
+    ],
+    "entryRuling": "Owner ruling 2026-12-19 (Chapter 7 gameplay integration, storyboard docs/158 ruling 2; game docs/116): the seven SHOW SINGLE-JOURNEY TICKET item gestures on dialogue nodes have no spoken line and no kind; four exactly duplicate the kind: action card SHOW SINGLE-JOURNEY TICKET. on their own node (same if, to, effects, result: ch7_taxi_driver, ch7_taxi_fares, ch7_taxi_pay, ch7_mono_booth); the other three (ch7_taxi_home, ch7_taxi_city, ch7_taxi_other) have no card on their node and exactly the form of the taxi action cards (show the held ticket, go to ch7_taxi_ticket, record the node as the origin). They become explicitly kind: action, the silent-gesture form the engine accepts (Chapter 6 ruling 2, game docs/114); the engine guard that refuses an implicit-kind line-less SHOW is unchanged. No text, condition, destination or effect changes.",
+    "entryCorrections": [
+      {
+        "node": "ch7_taxi_driver",
+        "field": "show.ch7_single_journey_ticket.kind",
+        "before": null,
+        "after": "action",
+        "why": "duplicates its own action card",
+        "text": {
+          "before": "\"show\":{\"ch7_single_journey_ticket\":{\"if\":{\"has\":\"ch7_single_journey_ticket\"},\"to\":\"ch7_taxi_ticket\",\"effects\":{\"set\":{\"ch7_taxi_ticket_origin\":\"ch7_taxi_driver\"}}}}",
+          "after": "\"show\":{\"ch7_single_journey_ticket\":{\"kind\":\"action\",\"if\":{\"has\":\"ch7_single_journey_ticket\"},\"to\":\"ch7_taxi_ticket\",\"effects\":{\"set\":{\"ch7_taxi_ticket_origin\":\"ch7_taxi_driver\"}}}}"
+        }
+      },
+      {
+        "node": "ch7_taxi_home",
+        "field": "show.ch7_single_journey_ticket.kind",
+        "before": null,
+        "after": "action",
+        "why": "no card on this node; same form as the taxi action cards (to ch7_taxi_ticket, origin ch7_taxi_home)",
+        "text": {
+          "before": "\"show\":{\"ch7_single_journey_ticket\":{\"if\":{\"has\":\"ch7_single_journey_ticket\"},\"to\":\"ch7_taxi_ticket\",\"effects\":{\"set\":{\"ch7_taxi_ticket_origin\":\"ch7_taxi_home\"}}}}",
+          "after": "\"show\":{\"ch7_single_journey_ticket\":{\"kind\":\"action\",\"if\":{\"has\":\"ch7_single_journey_ticket\"},\"to\":\"ch7_taxi_ticket\",\"effects\":{\"set\":{\"ch7_taxi_ticket_origin\":\"ch7_taxi_home\"}}}}"
+        }
+      },
+      {
+        "node": "ch7_taxi_city",
+        "field": "show.ch7_single_journey_ticket.kind",
+        "before": null,
+        "after": "action",
+        "why": "no card on this node; same form as the taxi action cards (to ch7_taxi_ticket, origin ch7_taxi_city)",
+        "text": {
+          "before": "\"show\":{\"ch7_single_journey_ticket\":{\"if\":{\"has\":\"ch7_single_journey_ticket\"},\"to\":\"ch7_taxi_ticket\",\"effects\":{\"set\":{\"ch7_taxi_ticket_origin\":\"ch7_taxi_city\"}}}}",
+          "after": "\"show\":{\"ch7_single_journey_ticket\":{\"kind\":\"action\",\"if\":{\"has\":\"ch7_single_journey_ticket\"},\"to\":\"ch7_taxi_ticket\",\"effects\":{\"set\":{\"ch7_taxi_ticket_origin\":\"ch7_taxi_city\"}}}}"
+        }
+      },
+      {
+        "node": "ch7_taxi_fares",
+        "field": "show.ch7_single_journey_ticket.kind",
+        "before": null,
+        "after": "action",
+        "why": "duplicates its own action card",
+        "text": {
+          "before": "\"show\":{\"ch7_single_journey_ticket\":{\"if\":{\"has\":\"ch7_single_journey_ticket\"},\"to\":\"ch7_taxi_ticket\",\"effects\":{\"set\":{\"ch7_taxi_ticket_origin\":\"ch7_taxi_fares\"}}}}",
+          "after": "\"show\":{\"ch7_single_journey_ticket\":{\"kind\":\"action\",\"if\":{\"has\":\"ch7_single_journey_ticket\"},\"to\":\"ch7_taxi_ticket\",\"effects\":{\"set\":{\"ch7_taxi_ticket_origin\":\"ch7_taxi_fares\"}}}}"
+        }
+      },
+      {
+        "node": "ch7_taxi_pay",
+        "field": "show.ch7_single_journey_ticket.kind",
+        "before": null,
+        "after": "action",
+        "why": "duplicates its own action card",
+        "text": {
+          "before": "\"show\":{\"ch7_single_journey_ticket\":{\"if\":{\"has\":\"ch7_single_journey_ticket\"},\"to\":\"ch7_taxi_ticket\",\"effects\":{\"set\":{\"ch7_taxi_ticket_origin\":\"ch7_taxi_pay\"}}}}",
+          "after": "\"show\":{\"ch7_single_journey_ticket\":{\"kind\":\"action\",\"if\":{\"has\":\"ch7_single_journey_ticket\"},\"to\":\"ch7_taxi_ticket\",\"effects\":{\"set\":{\"ch7_taxi_ticket_origin\":\"ch7_taxi_pay\"}}}}"
+        }
+      },
+      {
+        "node": "ch7_taxi_other",
+        "field": "show.ch7_single_journey_ticket.kind",
+        "before": null,
+        "after": "action",
+        "why": "no card on this node; same form as the taxi action cards (to ch7_taxi_ticket, origin ch7_taxi_other)",
+        "text": {
+          "before": "\"show\":{\"ch7_single_journey_ticket\":{\"if\":{\"has\":\"ch7_single_journey_ticket\"},\"to\":\"ch7_taxi_ticket\",\"effects\":{\"set\":{\"ch7_taxi_ticket_origin\":\"ch7_taxi_other\"}}}}",
+          "after": "\"show\":{\"ch7_single_journey_ticket\":{\"kind\":\"action\",\"if\":{\"has\":\"ch7_single_journey_ticket\"},\"to\":\"ch7_taxi_ticket\",\"effects\":{\"set\":{\"ch7_taxi_ticket_origin\":\"ch7_taxi_other\"}}}}"
+        }
+      },
+      {
+        "node": "ch7_mono_booth",
+        "field": "show.ch7_single_journey_ticket.kind",
+        "before": null,
+        "after": "action",
+        "why": "duplicates its own action card",
+        "text": {
+          "before": "\"show\":{\"ch7_single_journey_ticket\":{\"if\":{\"has\":\"ch7_single_journey_ticket\",\"notFlag\":\"ch7_mono_ticket_shown\"},\"effects\":{\"set\":{\"ch7_mono_ticket_shown\":true}},\"to\":\"ch7_mono_booth\",\"result\":[{\"who\":\"ch7_monorail_attendant\",\"say\":\"Oh, you won't need that here!\"},{\"act\":\"She hands the ticket back to you.\"},{\"who\":\"ch7_monorail_attendant\",\"say\":\"Your first journey is already complimentary. You can save that for another form of transportation.\"}]}}",
+          "after": "\"show\":{\"ch7_single_journey_ticket\":{\"kind\":\"action\",\"if\":{\"has\":\"ch7_single_journey_ticket\",\"notFlag\":\"ch7_mono_ticket_shown\"},\"effects\":{\"set\":{\"ch7_mono_ticket_shown\":true}},\"to\":\"ch7_mono_booth\",\"result\":[{\"who\":\"ch7_monorail_attendant\",\"say\":\"Oh, you won't need that here!\"},{\"act\":\"She hands the ticket back to you.\"},{\"who\":\"ch7_monorail_attendant\",\"say\":\"Your first journey is already complimentary. You can save that for another form of transportation.\"}]}}"
         }
       }
     ]
