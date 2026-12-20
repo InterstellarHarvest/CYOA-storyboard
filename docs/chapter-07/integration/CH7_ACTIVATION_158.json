@@ -9,8 +9,8 @@
       "sha256": "f811c57ca69ef9ac36e95aac72ed1096a7ddd9358b4087870c03289fd2335b29"
     },
     "narrativeAfter": {
-      "gitBlob": "d6e21e25e77e7889778224397152aec9854a09ec",
-      "sha256": "8c18479267cbe94dad8bf7c1e185d1b3a2dc3fc5b42eea6fa4fc5dccd33bda34"
+      "gitBlob": "ede3b942deedbd6c85c45c15769af17e5d9a6c53",
+      "sha256": "5414bdb14fc4427f4ab29bdb61734f43f2fa139c95651363b077acc50557bed4"
     },
     "chapterCorrections": [
       {
@@ -194,6 +194,25 @@
         "text": {
           "before": "\"show\":{\"ch7_single_journey_ticket\":{\"if\":{\"has\":\"ch7_single_journey_ticket\",\"notFlag\":\"ch7_mono_ticket_shown\"},\"effects\":{\"set\":{\"ch7_mono_ticket_shown\":true}},\"to\":\"ch7_mono_booth\",\"result\":[{\"who\":\"ch7_monorail_attendant\",\"say\":\"Oh, you won't need that here!\"},{\"act\":\"She hands the ticket back to you.\"},{\"who\":\"ch7_monorail_attendant\",\"say\":\"Your first journey is already complimentary. You can save that for another form of transportation.\"}]}}",
           "after": "\"show\":{\"ch7_single_journey_ticket\":{\"kind\":\"action\",\"if\":{\"has\":\"ch7_single_journey_ticket\",\"notFlag\":\"ch7_mono_ticket_shown\"},\"effects\":{\"set\":{\"ch7_mono_ticket_shown\":true}},\"to\":\"ch7_mono_booth\",\"result\":[{\"who\":\"ch7_monorail_attendant\",\"say\":\"Oh, you won't need that here!\"},{\"act\":\"She hands the ticket back to you.\"},{\"who\":\"ch7_monorail_attendant\",\"say\":\"Your first journey is already complimentary. You can save that for another form of transportation.\"}]}}"
+        }
+      }
+    ],
+    "runRemovalRuling": "Owner ruling 2026-12-20 (Chapter 7 gameplay integration, storyboard docs/158 ruling 5; game docs/116; Chapter 5 unreachable-content precedent, docs/155): the three ways onto the monorail maintenance walkway (step, the boathook card, USE boathook) share one success text whose first run, \"You extend the boathook and catch the railing.\", shows only when ch7_mono_escape_hook is set. That flag is set only by the two boathook inputs (hook, entry), which also set ch7_mono_escape_attempted and so close the step card (notFlag ch7_mono_escape_attempted): the step card's copy can never show. It is removed from the step card only; the boathook card and USE boathook keep it.",
+    "runRemovals": [
+      {
+        "node": "ch7_mono_door",
+        "choice": "step",
+        "outcome": "pass",
+        "index": 0,
+        "removed": {
+          "desc": "You extend the boathook and catch the railing.",
+          "if": {
+            "flag": "ch7_mono_escape_hook"
+          }
+        },
+        "text": {
+          "before": "{\"id\":\"step\",\"kind\":\"action\",\"text\":\"STEP ONTO MAINTENANCE WALKWAY.\",\"if\":{\"notFlag\":\"ch7_mono_escape_attempted\",\"flag\":\"ch7_mono_motion_active\"},\"effects\":[{\"set\":{\"ch7_mono_escape_attempted\":true}}],\"check\":{\"id\":\"ch7_monorail_escape_step\",\"sides\":6,\"need\":4,\"mods\":[{\"if\":{\"flag\":\"ch7_monorail_walkway_known\"},\"add\":1}]},\"pass\":{\"to\":\"ch7_mono_chamber\",\"result\":[{\"desc\":\"You extend the boathook and catch the railing.\",\"if\":{\"flag\":\"ch7_mono_escape_hook\"}},\"You step onto the walkway just as the carriage begins tilting in the opposite direction. You steady yourself against the railing. For the first time since boarding, you have actually traveled somewhere. Approximately eighteen inches.\"]},\"fail\":{\"to\":\"ch7_mono_arrival\",\"effects\":[{\"set\":{\"ch7_mono_escape_failed\":true}}],\"result\":[\"The carriage moves unexpectedly. You fall backward into the passenger compartment and the door closes.\",{\"who\":\"ch7_monorail_announcement\",\"say\":\"Passenger departure unsuccessful. Your journey will now resume.\"},\"You decide against another attempt.\"]}}",
+          "after": "{\"id\":\"step\",\"kind\":\"action\",\"text\":\"STEP ONTO MAINTENANCE WALKWAY.\",\"if\":{\"notFlag\":\"ch7_mono_escape_attempted\",\"flag\":\"ch7_mono_motion_active\"},\"effects\":[{\"set\":{\"ch7_mono_escape_attempted\":true}}],\"check\":{\"id\":\"ch7_monorail_escape_step\",\"sides\":6,\"need\":4,\"mods\":[{\"if\":{\"flag\":\"ch7_monorail_walkway_known\"},\"add\":1}]},\"pass\":{\"to\":\"ch7_mono_chamber\",\"result\":[\"You step onto the walkway just as the carriage begins tilting in the opposite direction. You steady yourself against the railing. For the first time since boarding, you have actually traveled somewhere. Approximately eighteen inches.\"]},\"fail\":{\"to\":\"ch7_mono_arrival\",\"effects\":[{\"set\":{\"ch7_mono_escape_failed\":true}}],\"result\":[\"The carriage moves unexpectedly. You fall backward into the passenger compartment and the door closes.\",{\"who\":\"ch7_monorail_announcement\",\"say\":\"Passenger departure unsuccessful. Your journey will now resume.\"},\"You decide against another attempt.\"]}}"
         }
       }
     ]
