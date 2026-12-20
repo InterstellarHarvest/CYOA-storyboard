@@ -6,6 +6,7 @@ import json,hashlib,subprocess,csv
 O=Path(__file__).resolve().parent;ROOT=O.parents[3];ART=O.parent
 REG=ART/'CH7_ARTWORK_REGISTER.json';CH=ROOT/'story/chapters/chapter-07.draft.json'
 j=json.loads(REG.read_text());chapter=json.loads(CH.read_text());nodes=chapter['nodes'];canon=json.loads((ROOT/'story/artwork.draft.json').read_text())
+assert not j.get('finalOwnerSelection'), 'Historical preflight builder: run only against the pre-approval register at dca8b26; do not overwrite the locked selection.'
 sourceCommit='4e3f2c4f8aedb608ff5e972efdec9ab61d2c8329'
 def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 def blob(p):return subprocess.check_output(['git','hash-object',str(p)],cwd=ROOT,text=True).strip()

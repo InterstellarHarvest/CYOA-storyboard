@@ -1,21 +1,19 @@
-# Chapter 7 — Going Nowhere: gameplay integration preflight
+# Chapter 7 — Going Nowhere: approved gameplay integration handoff
 
-**Status: preflight only; not authorized for gameplay.** Artwork review source `InterstellarHarvest/CYOA-storyboard@4e3f2c4f8aedb608ff5e972efdec9ab61d2c8329`, branch `art/ch07-going-nowhere-review-20261216`. As of this preflight, remote main refs reported storyboard `dea106f26e3a43323376993105b88e48e8050a6d`, game `86870011cfd5a1f547cc30e49b53a5a81ff3f89f`; re-verify both before creating review branches.
+**Status: final artwork and popup copy approved; isolated gameplay integration authorized. No merge, publish or deployment authorized.** Artwork review source `InterstellarHarvest/CYOA-storyboard@4e3f2c4f8aedb608ff5e972efdec9ab61d2c8329`, branch `art/ch07-going-nowhere-review-20261216`. As of this preflight, remote main refs reported storyboard `dea106f26e3a43323376993105b88e48e8050a6d`, game `86870011cfd5a1f547cc30e49b53a5a81ff3f89f`; re-verify both before creating review branches.
 
-## Owner gates
+## Owner approval and package
 
-1. Explicitly select for use the latest proposed candidate set (the 156-frame consolidated review at c445244, with 13 replacements from 4e3f2c4; no superseded revisions). The review index presents composites; selected portrait use is the actual layer pair. Historical approved and approved-to-proceed register entries retain their recorded status. A continuation request alone does not select every pending file.
-2. Confirm the eight fatality popup lines verbatim, or specify edits. All still have status draft in the chapter. See [popup copy](POPUP_COPY_REVIEW.md). Artwork approval alone does not change popup-copy status.
-3. Once those gates are documented, authorize the Gameplay PMO to implement on isolated review branches. No canonical artwork, narrative status, chapter handoff, merge, Pages publication, or public deployment has been changed in this preflight.
+Nate explicitly approved the complete latest artwork selection (including all 13 final revisions), all eight fatality popup messages, and gameplay integration on review branches on 2026-12-19. See the [verbatim owner approval receipt](OWNER_APPROVAL_RECEIPT.json). No additional artistic approval gate remains.
 
-## Package
-
-- [Proposed artwork bindings and immutable source catalog](CH7_PROPOSED_ART_BINDINGS.json): 63 scene refs, 60 variant families, 9 portrait records, 3 Focus refs, 5 items/10 views, 8 ending artworks, 223 distinct current native paths (48 approved, 6 approved-to-proceed, 168 pending, 1 proof-only). Includes portrait layer/composite proofs and alternatives, not the count to install. Only latest calibrated assets overlay old selected alternatives, while preserving selected-only state keys within mixed maps.
+- [Locked approved artwork bindings and immutable source catalog](CH7_APPROVED_ART_BINDINGS.json): 63 scene refs, 60 variant families, 9 portrait records, 3 Focus refs, 5 items/10 views, 8 ending artworks, **214 approved native source paths plus 9 approved review proofs**, 223 total. Source paths, hashes, dimensions, preview metadata, and approved state maps are fixed; this is not executable selector code. The eight portrait composite proofs and optional pre-bell proof are not persistent gameplay assets.
+- [Final artwork register](../CH7_ARTWORK_REGISTER.json): current selections are in selected, selectedTravelState and approvedPreBellStatusProof; historical proposals remain for provenance. The locked manifest resolves path choices and takes precedence over historical alternatives.
 - [Node-to-art demand map](CH7_NODE_ART_MAP.tsv): all 181 actual graph nodes, including 34 dialogue nodes, 3 Focus nodes and 8 fatal ending refs; state families listed as candidates, never predicates.
-- [Current revised review IDs](../review/final-consistency-revisions/REVISED_REVIEW_INDEX.md), [historical consolidated review](../review/final-owner-review/README.md), [latest coverage audit](../review/final-consistency-revisions/CH7_COVERAGE_AUDIT.json).
-- [Gameplay PMO prompt](GAMEPLAY_PMO_PROMPT.md). This is a prepared handoff, not permission to begin activation. Refer also to earlier art policy docs/102 and integrated Chapter 6 precedent docs/156.
+- [Approved popup copy](POPUP_COPY_REVIEW.md): all eight lines accepted verbatim; canonical draft status is intentionally left for Gameplay PMO to update during isolated activation.
+- [Current revised review IDs](../review/final-consistency-revisions/REVISED_REVIEW_INDEX.md), [historical consolidated review](../review/final-owner-review/README.md), [coverage audit](../review/final-consistency-revisions/CH7_COVERAGE_AUDIT.json) and [historical preflight](CH7_PROPOSED_ART_BINDINGS.json).
+- [Gameplay PMO prompt](GAMEPLAY_PMO_PROMPT.md). Refer also to art policy docs/102 and integrated Chapter 6 precedent docs/156.
 
-All source files in the proposed catalog were checked against recorded SHA-256, Git blob, native dimensions and exact nearest-neighbor preview where specified. No new art is required unless binding QA exposes an actual unsupported state. The source register and canonical story files remain byte-identical to the source commit.
+All 223 source files were rechecked against recorded SHA-256, Git blob, native dimensions, binary alpha where applicable, and exact nearest-neighbor preview where specified. No images were changed during approval finalization. Canonical story and artwork registry are unchanged. No new art is required unless binding QA exposes an actual unsupported state.
 
 ## Binding-specific integration cases
 
@@ -31,6 +29,6 @@ All source files in the proposed catalog were checked against recorded SHA-256, 
 
 ## QA and eventual activation
 
-After owner authorization, create independent storyboard/game review branches from verified main refs. Pin source art SHA exactly and follow docs/156: activate Chapter 7 only with minimal separately recorded chapter metadata, four Chapter 6 surviving CONTINUE handoffs (preserve existing `ch6_exit_route` effects), and approved fatality copy status. Keep Chapter 6 deaths BEGIN AGAIN, all Chapter 7 deaths BEGIN AGAIN, and Chapter 7 surviving `ch7_final_exit` BEGIN AGAIN until Chapter 8 exists. Do not touch earlier content otherwise. Run story graph/path/flag/item/dice (one attempt per implemented item), deterministic selector, actual browser gameplay, artwork SHA/dimension/alpha/preview, fatality export, chapter transition, Focus cue, portrait layer and sync/reconciliation QA. Cover representative witness paths for each variant family; report unsupported selectors, unreachable states, test counts, PR links and exact commit pins.
+Create independent storyboard/game review branches from verified main refs. Pin source art SHA exactly and follow docs/156: activate Chapter 7 only with minimal separately recorded chapter metadata, four Chapter 6 surviving CONTINUE handoffs (preserve existing `ch6_exit_route` effects), and approved fatality copy status. Keep Chapter 6 deaths BEGIN AGAIN, all Chapter 7 deaths BEGIN AGAIN, and Chapter 7 surviving `ch7_final_exit` BEGIN AGAIN until Chapter 8 exists. Do not touch earlier content otherwise. Run story graph/path/flag/item/dice (one attempt per implemented item), deterministic selector, actual browser gameplay, artwork SHA/dimension/alpha/preview, fatality export, chapter transition, Focus cue, portrait layer and sync/reconciliation QA. Cover representative witness paths for each variant family; report unsupported selectors, unreachable states, test counts, PR links and exact commit pins.
 
-No merging, Pages publish or public game deploy without a separate owner decision. The existing public storyboard is narrative-only for Chapter 7; this preflight is not a live artwork publication.
+No merging, Pages publish or public game deploy without a separate owner decision. The existing public storyboard is narrative-only for Chapter 7; this approval handoff is not a live artwork publication.

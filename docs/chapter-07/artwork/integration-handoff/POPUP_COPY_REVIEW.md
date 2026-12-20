@@ -1,6 +1,6 @@
 # Chapter 7 — fatality popup copy approval
 
-All eight are currently draft. No copy changes proposed. Every button: BEGIN AGAIN. The owner may approve these together with the corrected artwork; do not change status until explicit approval.
+**Owner approved all eight verbatim on 2026-12-19.** See [approval receipt](OWNER_APPROVAL_RECEIPT.json). Every button: BEGIN AGAIN. Canonical chapter still records draft status; Gameplay PMO is authorized to update status during review-branch integration, with no wording changes.
 
 | Title | Description |
 |---|---|
