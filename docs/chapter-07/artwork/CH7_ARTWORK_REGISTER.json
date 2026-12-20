@@ -8645,9 +8645,76 @@
         "ch7_bus_ticket",
         "ch7_bus_deferred"
       ],
-      "status": "planned-unstarted",
+      "status": "candidate-pending-owner-review",
       "selected": null,
-      "notes": "One default pose initially; no redundant expressive poses unless needed."
+      "notes": "One default pose initially; no redundant expressive poses unless needed.",
+      "proposedCalibrated": {
+        "background": {
+          "revision": "P08a_bus_driver_bg_v01_564x278",
+          "status": "candidate-pending-owner-review",
+          "nativeSize": [
+            564,
+            278
+          ],
+          "format": "RGB PNG",
+          "repositoryPNG": "docs/chapter-07/artwork/review/municipal-bus-driver-portrait/P08a_bus_driver_bg_v01_564x278.png",
+          "repositoryGitBlob": "acd3bad7de2d346ed33a0b4161ec7f194811a21d",
+          "nativeSHA256": "bea6fc268171ce18fcc63f51a51331a3064bac76ee809070d80da768ed3ef2cf",
+          "preview": "docs/chapter-07/artwork/review/municipal-bus-driver-portrait/P08a_bus_driver_bg_v01_4x.png",
+          "previewGitBlob": "3c31224ac55c037f8496c094b4512586ccbc42c7",
+          "previewSHA256": "f2d7209e2dd2eb536b361254ee4f21b95adb2e94b6ff6f7ab5c521ffd0b7c406",
+          "displayScale": 4,
+          "scope": "One exact opaque background and transparent foreground pair for the ticket and deferred fare dialogue; composite is review proof only.",
+          "preview2x": "docs/chapter-07/artwork/review/municipal-bus-driver-portrait/P08a_bus_driver_bg_v01_2x.png"
+        },
+        "foreground": {
+          "revision": "P08b_bus_driver_fg_v01_564x278",
+          "status": "candidate-pending-owner-review",
+          "nativeSize": [
+            564,
+            278
+          ],
+          "format": "RGBA PNG hard0/255 alpha",
+          "repositoryPNG": "docs/chapter-07/artwork/review/municipal-bus-driver-portrait/P08b_bus_driver_fg_v01_564x278.png",
+          "repositoryGitBlob": "ccd803e68335bddd308378ee067ef60b27aff03c",
+          "nativeSHA256": "2b902bb641452059114b9a10399fe4d8b63d9710911d736ecd66a8d5cd13caaa",
+          "preview": "docs/chapter-07/artwork/review/municipal-bus-driver-portrait/P08b_bus_driver_fg_v01_4x.png",
+          "previewGitBlob": "d39cc2b87990de40170d1b1a4b84bd73d8b84304",
+          "previewSHA256": "a0edbc93784917547353afac8d15425399c8f28ecee8f5b5caf093efe8e9a6f2",
+          "displayScale": 4,
+          "scope": "One exact opaque background and transparent foreground pair for the ticket and deferred fare dialogue; composite is review proof only.",
+          "preview2x": "docs/chapter-07/artwork/review/municipal-bus-driver-portrait/P08b_bus_driver_fg_v01_2x.png"
+        },
+        "composite": {
+          "revision": "P08_bus_driver_composite_v01_564x278",
+          "status": "candidate-pending-owner-review",
+          "nativeSize": [
+            564,
+            278
+          ],
+          "format": "RGB PNG",
+          "repositoryPNG": "docs/chapter-07/artwork/review/municipal-bus-driver-portrait/P08_bus_driver_composite_v01_564x278.png",
+          "repositoryGitBlob": "db6eb90c58c09463cc607ecf7213f66dde2a82e3",
+          "nativeSHA256": "fdef983eed88a1c894caf18e2134c14481c30d07ec3755948a37cf12ef4aee03",
+          "preview": "docs/chapter-07/artwork/review/municipal-bus-driver-portrait/P08_bus_driver_composite_v01_4x.png",
+          "previewGitBlob": "d2249abe14a31ff9619fe265aa18fc98250014ab",
+          "previewSHA256": "99bb9a2eb9179e390ad87591d38ff64abbe016e0f7e2d2782502494337a202b1",
+          "displayScale": 4,
+          "scope": "One exact opaque background and transparent foreground pair for the ticket and deferred fare dialogue; composite is review proof only.",
+          "preview2x": "docs/chapter-07/artwork/review/municipal-bus-driver-portrait/P08_bus_driver_composite_v01_2x.png"
+        }
+      },
+      "sameBeforeAfterLayers": {
+        "ch7_bus_ticket": {
+          "background": "bea6fc268171ce18fcc63f51a51331a3064bac76ee809070d80da768ed3ef2cf",
+          "foreground": "2b902bb641452059114b9a10399fe4d8b63d9710911d736ecd66a8d5cd13caaa"
+        },
+        "ch7_bus_deferred": {
+          "background": "bea6fc268171ce18fcc63f51a51331a3064bac76ee809070d80da768ed3ef2cf",
+          "foreground": "2b902bb641452059114b9a10399fe4d8b63d9710911d736ecd66a8d5cd13caaa"
+        }
+      },
+      "portraitReviewReceipt": "docs/chapter-07/artwork/review/municipal-bus-driver-portrait/CH7_BUS_DRIVER_PORTRAIT_RECEIPT.json"
     },
     {
       "id": "ch7_automatic_chauffeur:default",
@@ -9292,8 +9359,37 @@
         412
       ],
       "format": "opaque PNG; no face, gore or baked popup UI",
-      "status": "planned-unstarted",
-      "selected": null
+      "status": "candidate-pending-owner-review",
+      "selected": null,
+      "proposedCalibrated": {
+        "revision": "J01_executive_speed_v01_314x206",
+        "status": "candidate-pending-owner-review",
+        "nativeSize": [
+          314,
+          206
+        ],
+        "format": "RGB PNG",
+        "repositoryPNG": "docs/chapter-07/artwork/review/fatalities-j1/J01_executive_speed_v01_314x206.png",
+        "repositoryGitBlob": "fa5b406fb4cc7a10791a7ae733de90ec5e654dae",
+        "nativeSHA256": "f2f08940b188f695a081af675415aea3563721a81280526199493e4de77fc216",
+        "preview": "docs/chapter-07/artwork/review/fatalities-j1/J01_executive_speed_v01_628x412.png",
+        "previewGitBlob": "1e6a25fc75f4965a41c5301251cf320afcd0ba64",
+        "previewSHA256": "34baf670580586866756140708dbf73a3cef55c84fedf13f8e776af2c05cfb2a",
+        "displayScale": 2,
+        "scope": "Empty shoes at the Executive arrival platform; no visible body/face or gore.",
+        "materialCalibrationReceipt": "docs/chapter-07/artwork/review/fatalities-j1/CH7_J01_J03_RECEIPT.json",
+        "colors": 156,
+        "materialChangedPixels": 9923,
+        "materialAllowedMask": "docs/chapter-07/artwork/review/fatalities-j1/qa/F01_material_allowed.png",
+        "materialDeltaMask": "docs/chapter-07/artwork/review/fatalities-j1/qa/F01_material_delta.png",
+        "exactOutsideMaterialMask": true,
+        "letteringDeltaPixels": 0,
+        "letteringAllowedMask": "docs/chapter-07/artwork/review/fatalities-j1/qa/F01_letter_allowed.png",
+        "letteringDeltaMask": "docs/chapter-07/artwork/review/fatalities-j1/qa/F01_letter_delta.png",
+        "exactOutsideLetteringMask": true
+      },
+      "reviewReceipt": "docs/chapter-07/artwork/review/fatalities-j1/CH7_J01_J03_RECEIPT.json",
+      "reviewSheet": "docs/chapter-07/artwork/review/fatalities-j1/CH7_J01_J03_REVIEW_2x.png"
     },
     {
       "id": "transportation/ch7_return_service",
@@ -9311,8 +9407,37 @@
         412
       ],
       "format": "opaque PNG; no face, gore or baked popup UI",
-      "status": "planned-unstarted",
-      "selected": null
+      "status": "candidate-pending-owner-review",
+      "selected": null,
+      "proposedCalibrated": {
+        "revision": "J02_return_service_v01_314x206",
+        "status": "candidate-pending-owner-review",
+        "nativeSize": [
+          314,
+          206
+        ],
+        "format": "RGB PNG",
+        "repositoryPNG": "docs/chapter-07/artwork/review/fatalities-j1/J02_return_service_v01_314x206.png",
+        "repositoryGitBlob": "79136f2e993aeac8039f4b2e755b19e7e997dbfd",
+        "nativeSHA256": "81c5fc4157eb36d145e22c683c94a77c74faf4b3da32a9430d5eda4b74a92be9",
+        "preview": "docs/chapter-07/artwork/review/fatalities-j1/J02_return_service_v01_628x412.png",
+        "previewGitBlob": "41c93964774a685a3b12701b58bc3d837532d7f2",
+        "previewSHA256": "dc3305772affe945e2f6e5cd071f56f0baeee2737b51be8a7aac4409f5d50f5b",
+        "displayScale": 2,
+        "scope": "Underside return loop of the moving sidewalk, single empty cloth fragment only.",
+        "materialCalibrationReceipt": "docs/chapter-07/artwork/review/fatalities-j1/CH7_J01_J03_RECEIPT.json",
+        "colors": 125,
+        "materialChangedPixels": 6589,
+        "materialAllowedMask": "docs/chapter-07/artwork/review/fatalities-j1/qa/F02_material_allowed.png",
+        "materialDeltaMask": "docs/chapter-07/artwork/review/fatalities-j1/qa/F02_material_delta.png",
+        "exactOutsideMaterialMask": true,
+        "letteringDeltaPixels": 0,
+        "letteringAllowedMask": "docs/chapter-07/artwork/review/fatalities-j1/qa/F02_letter_allowed.png",
+        "letteringDeltaMask": "docs/chapter-07/artwork/review/fatalities-j1/qa/F02_letter_delta.png",
+        "exactOutsideLetteringMask": true
+      },
+      "reviewReceipt": "docs/chapter-07/artwork/review/fatalities-j1/CH7_J01_J03_RECEIPT.json",
+      "reviewSheet": "docs/chapter-07/artwork/review/fatalities-j1/CH7_J01_J03_REVIEW_2x.png"
     },
     {
       "id": "transportation/ch7_display_model_only",
@@ -9330,8 +9455,37 @@
         412
       ],
       "format": "opaque PNG; no face, gore or baked popup UI",
-      "status": "planned-unstarted",
-      "selected": null
+      "status": "candidate-pending-owner-review",
+      "selected": null,
+      "proposedCalibrated": {
+        "revision": "J03_display_model_only_v01_314x206",
+        "status": "candidate-pending-owner-review",
+        "nativeSize": [
+          314,
+          206
+        ],
+        "format": "RGB PNG",
+        "repositoryPNG": "docs/chapter-07/artwork/review/fatalities-j1/J03_display_model_only_v01_314x206.png",
+        "repositoryGitBlob": "dc7637c6eb4d75e8278bc6b7b750e9c0303ee10a",
+        "nativeSHA256": "585a883461b87ceac150156a6fb5436e211c44c7d8d224b0412f5f322fa948b6",
+        "preview": "docs/chapter-07/artwork/review/fatalities-j1/J03_display_model_only_v01_628x412.png",
+        "previewGitBlob": "67f91c50e61b23c26c231e3765bf972fb795636e",
+        "previewSHA256": "3e3a8489e0aa97436e45bf4aba55029a2228e9207cbd40bf7692cdf290e853e1",
+        "displayScale": 2,
+        "scope": "Intact solid concrete tire display with fallen placard, no body/face/gore.",
+        "materialCalibrationReceipt": "docs/chapter-07/artwork/review/fatalities-j1/CH7_J01_J03_RECEIPT.json",
+        "colors": 111,
+        "materialChangedPixels": 3958,
+        "materialAllowedMask": "docs/chapter-07/artwork/review/fatalities-j1/qa/F03_material_allowed.png",
+        "materialDeltaMask": "docs/chapter-07/artwork/review/fatalities-j1/qa/F03_material_delta.png",
+        "exactOutsideMaterialMask": true,
+        "letteringDeltaPixels": 177,
+        "letteringAllowedMask": "docs/chapter-07/artwork/review/fatalities-j1/qa/F03_letter_allowed.png",
+        "letteringDeltaMask": "docs/chapter-07/artwork/review/fatalities-j1/qa/F03_letter_delta.png",
+        "exactOutsideLetteringMask": true
+      },
+      "reviewReceipt": "docs/chapter-07/artwork/review/fatalities-j1/CH7_J01_J03_RECEIPT.json",
+      "reviewSheet": "docs/chapter-07/artwork/review/fatalities-j1/CH7_J01_J03_REVIEW_2x.png"
     },
     {
       "id": "transportation/ch7_personal_convenience",
