@@ -1,0 +1,4 @@
+# H08 v03 checkpoint
+InterstellarHarvest/CYOA-storyboard branch art/ch07-going-nowhere-review-20261216. H08 v03 boarding and cabin await owner review. Preserve earlier pending and approved records; do not infer approval.
+
+Owner corrections in force: industrial dystopian civic style rather than nostalgic 1950s, restrained visual density, broad intentional native pixel clusters rather than tiny rivets/rust/noise, complete NPC anatomy (including feet when visible), naturally colored edges rather than dark ink contours, distinct materials and exact native signage. Human driver remains per narrative. Next layered bus driver portrait ch7_bus_driver:default — use revised source sources/H08_boarding_simplified.png as identity/cab reference, one shared default pose for ticket and deferred-fare dialogue. 564×278 opaque background + binary-alpha foreground; no redundant poses. Then inspect register for remaining artwork. No narrative edits, activation, merge or deploy.
