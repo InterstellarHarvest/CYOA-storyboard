@@ -97,7 +97,9 @@ for(const record of productionRecords.filter(r=>r.status==='generated')){
 // Chapter 5 B30 intentionally aliases seventeen already-approved park scenes.
 // Keep the original nine reused records intact while admitting those aliases;
 // check-canon and the B31/B32 art audits pin their exact selected sources.
-assert.equal(productionRecords.filter(r=>r.status==='reused').length,9+17,'nine pre-Chapter 5 reuses plus seventeen intentional Chapter 5 scene aliases');
+// Chapter 7 reuses three approved scenes under other scene ids (information desk, sidewalks, pneumatic receiving).
+assert.equal(productionRecords.filter(r=>r.status==='reused').length,9+17+3,'nine pre-Chapter 5 reuses, seventeen intentional Chapter 5 scene aliases and three Chapter 7 scene reuses');
+assert.deepEqual(Object.entries(artwork.scenes).filter(([id,r])=>id.startsWith('transportation/')&&r.status==='reused').map(([id])=>id).sort(),['transportation/information_desk','transportation/pneumatic_receiving','transportation/sidewalks'],'Chapter 7 has exactly three scene reuses');
 assert.equal(Object.entries(artwork.scenes).filter(([id,r])=>id.startsWith('security_park/')&&r.status==='reused').length,17,'Chapter 5 has exactly seventeen intentional scene aliases');
 assert.deepEqual(['wedding_entry','refreshment_table','bridal_corridor','freight_lift'].map(k=>artwork.scenes['grand_bellevue/'+k]?.status),['reused','reused','reused','reused'],'Chapter 4 C3 reuse keys are registered reused');
 assert.equal(artwork.deathScreens['house_of_tomorrow/rest_assured_voluntary'],undefined,'one shared Rest Assured death record (owner ruling docs/104), no per-cause duplicate');
