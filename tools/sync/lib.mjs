@@ -136,8 +136,10 @@ export function ch6NarrativeAsBound(root) {
   const current = fs.readFileSync(path.join(root, 'story/chapters/chapter-06.draft.json'));
   const act = path.join(root, 'docs/chapter-06/integration/CH6_ACTIVATION_156.json');
   const problems = [];
-  // The inventory enhancement (docs/157) sits on top of the activation: undo it first, exactly.
-  const enh = ch6UndoInventoryEnhancement(root, current);
+  // The Chapter 6 -> 7 hand-off (docs/158) sits on top of everything: undo it first, then the inventory enhancement (docs/157).
+  const h7 = ch6UndoCh7Handoff(root, current);
+  problems.push(...h7.problems);
+  const enh = ch6UndoInventoryEnhancement(root, h7.raw);
   problems.push(...enh.problems);
   const raw = enh.raw;
   if (!fs.existsSync(act)) return { blob: gitBlobOf(raw), currentBlob: gitBlobOf(current), problems, corrections: 0, enhancement: enh.summary };
@@ -204,22 +206,48 @@ export function ch7NarrativeAsBound(root) {
   const gitBlobOf = (b) => crypto.createHash('sha1').update('blob ' + b.length + '\0').update(b).digest('hex');
   const current = fs.readFileSync(path.join(root, 'story/chapters/chapter-07.draft.json'));
   const act = path.join(root, CH7_ACTIVATION_RECORD);
-  if (!fs.existsSync(act)) return { blob: gitBlobOf(current), currentBlob: gitBlobOf(current), problems: [], corrections: 0, popupCorrections: 0 };
-  const rec = readJson(act), ch = JSON.parse(current.toString('utf8')), problems = [];
-  if (rec.chapter07?.narrativeAfter?.gitBlob !== gitBlobOf(current)) problems.push('chapter-07 is ' + gitBlobOf(current) + ', not the activated narrative ' + rec.chapter07?.narrativeAfter?.gitBlob + ' the activation record names');
-  for (const c of rec.chapter07?.chapterCorrections || []) {
+  if (!fs.existsSync(act)) return { blob: gitBlobOf(current), currentBlob: gitBlobOf(current), problems: [], corrections: 0, popupCorrections: 0, text: current.toString('utf8') };
+  const rec = readJson(act).chapter07 || {}, problems = [], ch = JSON.parse(current.toString('utf8'));
+  if (rec.narrativeAfter?.gitBlob !== gitBlobOf(current)) problems.push('chapter-07 is ' + gitBlobOf(current) + ', not the activated narrative ' + rec.narrativeAfter?.gitBlob + ' the activation record names');
+  // The compact authored layout is kept: every correction is one exact, unique text replacement, and its field must hold
+  // exactly its recorded value. Undoing replaces each `after` text (found exactly once) by its `before` text.
+  const at = (o, field) => field.split('.').reduce((x, k) => x && x[k], o);
+  for (const c of rec.chapterCorrections || []) if (JSON.stringify(at(ch, c.field)) !== JSON.stringify(c.after)) problems.push('chapter-07 ' + c.field + ' is not its recorded activated value');
+  for (const c of rec.popupCorrections || []) if (c.field !== 'deathPopup.status' || ch.nodes?.[c.node]?.deathPopup?.status !== c.after) problems.push('chapter-07 ' + c.node + ' deathPopup.status is not its recorded value');
+  let text = current.toString('utf8');
+  for (const c of [...(rec.chapterCorrections || []), ...(rec.popupCorrections || [])]) {
+    const i = text.indexOf(c.text?.after);
+    if (!c.text || i === -1 || text.indexOf(c.text.after, i + 1) !== -1) { problems.push('chapter-07 correction ' + (c.field || c.node) + ': its activated text is not present exactly once'); continue; }
+    text = text.slice(0, i) + c.text.before + text.slice(i + c.text.after.length);
+  }
+  const blob = gitBlobOf(Buffer.from(text, 'utf8'));
+  if (blob !== rec.narrativeBefore?.gitBlob) problems.push('undoing the Chapter 7 activation gives ' + blob + ', not the recorded narrative ' + rec.narrativeBefore?.gitBlob);
+  return { blob, currentBlob: gitBlobOf(current), problems, corrections: (rec.chapterCorrections || []).length, popupCorrections: (rec.popupCorrections || []).length, text };
+}
+
+// The Chapter 6 -> 7 hand-off (storyboard docs/158): CH7_ACTIVATION_158.json chapter06 undone in place (JSON level; the
+// Chapter 6 file is canonically serialized). The current file must be its narrativeAfter, the undone file its
+// narrativeBefore. Without the record: the file unchanged.
+export function ch6UndoCh7Handoff(root, raw) {
+  const gitBlobOf = (b) => crypto.createHash('sha1').update('blob ' + b.length + '\0').update(b).digest('hex');
+  const file = path.join(root, CH7_ACTIVATION_RECORD);
+  if (!fs.existsSync(file)) return { raw, problems: [] };
+  const rec = readJson(file).chapter06 || {}, problems = [];
+  if (rec.narrativeAfter?.gitBlob !== gitBlobOf(raw)) problems.push('chapter-06 is ' + gitBlobOf(raw) + ', not the hand-off narrative ' + rec.narrativeAfter?.gitBlob + ' the Chapter 7 activation record names');
+  const ch = JSON.parse(raw.toString('utf8'));
+  for (const h of rec.handoffCorrections || []) {
+    const n = ch.nodes?.[h.node];
+    if (!n || JSON.stringify(n.choices) !== JSON.stringify(h.after)) problems.push('chapter-06 ' + h.node + ' is not its recorded hand-off');
+    if (n) n.choices = h.before;
+  }
+  for (const c of rec.chapterCorrections || []) {
     const keys = c.field.split('.'), last = keys.pop(), host = keys.reduce((x, k) => x && x[k], ch);
-    if (!host || JSON.stringify(host[last]) !== JSON.stringify(c.after)) problems.push('chapter-07 ' + c.field + ' is not its recorded activated value');
+    if (!host || JSON.stringify(host[last]) !== JSON.stringify(c.after)) problems.push('chapter-06 ' + c.field + ' is not its recorded hand-off value');
     if (host) host[last] = c.before;
   }
-  for (const c of rec.chapter07?.popupCorrections || []) {
-    const p = ch.nodes?.[c.node]?.deathPopup;
-    if (c.field !== 'deathPopup.status' || !p || p.status !== c.after) problems.push('chapter-07 ' + c.node + ' deathPopup.status is not its recorded value');
-    if (p) p.status = c.before;
-  }
-  const blob = gitBlobOf(Buffer.from(JSON.stringify(ch, null, 2) + '\n'));
-  if (blob !== rec.chapter07?.narrativeBefore?.gitBlob) problems.push('undoing the Chapter 7 activation gives ' + blob + ', not the recorded narrative ' + rec.chapter07?.narrativeBefore?.gitBlob);
-  return { blob, currentBlob: gitBlobOf(current), problems, corrections: (rec.chapter07?.chapterCorrections || []).length, popupCorrections: (rec.chapter07?.popupCorrections || []).length };
+  const before = Buffer.from(JSON.stringify(ch, null, 2) + '\n');
+  if (gitBlobOf(before) !== rec.narrativeBefore?.gitBlob) problems.push('undoing the Chapter 6 -> 7 hand-off gives ' + gitBlobOf(before) + ', not the recorded narrative ' + rec.narrativeBefore?.gitBlob);
+  return { raw: before, problems };
 }
 
 // The game build integration report (story/game-integration.json, written by the game's sync.js publish): key -> { path,

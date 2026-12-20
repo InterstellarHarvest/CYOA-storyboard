@@ -1,0 +1,251 @@
+{
+  "schema": "ch7-activation-corrections-v1",
+  "about": "Chapter 7 gameplay activation (storyboard docs/158; game docs/116). No narrative, choice, check, item or art binding changes. Undoing exactly the chapter07 corrections, in place, rebuilds the narrative the Chapter 7 artwork was bound for (CH7_CANONICAL_BINDINGS_20261219.json narrativeBlob) byte for byte (tools/sync/lib.mjs ch7NarrativeAsBound). Undoing exactly the chapter06 corrections rebuilds the Chapter 6 file of storyboard main (the narrativeAfter of CH6_INVENTORY_ENHANCEMENT_157.json), so the Chapter 6 art pin and inventory proofs keep holding (lib.mjs ch6NarrativeAsBound undoes this layer first).",
+  "ownerApprovalReceipt": "docs/chapter-07/artwork/integration-handoff/OWNER_APPROVAL_RECEIPT.json",
+  "chapter07": {
+    "chapter": "story/chapters/chapter-07.draft.json",
+    "narrativeBefore": {
+      "gitBlob": "72384b41865e10fee48f03e711eafe73fe9c10ce",
+      "sha256": "f811c57ca69ef9ac36e95aac72ed1096a7ddd9358b4087870c03289fd2335b29"
+    },
+    "narrativeAfter": {
+      "gitBlob": "4f8956d5f4377d2e32cf5ba4a58d2a8b1c786500",
+      "sha256": "f569ea004cb7cb4e89acef81a4a05a6f2f19156fc08b6ca849d348a3acf5450a"
+    },
+    "chapterCorrections": [
+      {
+        "ruling": "Owner authorization 2026-12-19 (Chapter 7 gameplay integration, storyboard docs/158; game docs/116): the gameplay integration consumes Chapter 7, as Chapters 4-6 (docs/154, docs/155, docs/156).",
+        "field": "development.notForGameplay",
+        "before": true,
+        "after": false,
+        "text": {
+          "before": "    \"notForGameplay\": true,\n",
+          "after": "    \"notForGameplay\": false,\n"
+        }
+      },
+      {
+        "ruling": "The review checkpoint records the activation. Chapter metadata only.",
+        "field": "development.reviewCheckpoint",
+        "before": "All 189 narrative checkpoints preserved in compact graph; response-only beats folded into choice results. Storyboard review only; no artwork production or gameplay activation.",
+        "after": "All 189 narrative checkpoints preserved in compact graph; response-only beats folded into choice results. Storyboard review only; no artwork production or gameplay activation. 2026-12-19: notForGameplay lifted on the gameplay integration branch integration/ch07-gameplay-20261219 (docs/158; game docs/116), as for Chapters 4-6 (docs/154-156). No narrative, choice, check or image change.",
+        "text": {
+          "before": "    \"reviewCheckpoint\": \"All 189 narrative checkpoints preserved in compact graph; response-only beats folded into choice results. Storyboard review only; no artwork production or gameplay activation.\",\n",
+          "after": "    \"reviewCheckpoint\": \"All 189 narrative checkpoints preserved in compact graph; response-only beats folded into choice results. Storyboard review only; no artwork production or gameplay activation. 2026-12-19: notForGameplay lifted on the gameplay integration branch integration/ch07-gameplay-20261219 (docs/158; game docs/116), as for Chapters 4-6 (docs/154-156). No narrative, choice, check or image change.\",\n"
+        }
+      }
+    ],
+    "popupRuling": "Owner approval 2026-12-19 (OWNER_APPROVAL_RECEIPT.json popupCopy: all eight verbatim): only each deathPopup.status changes (draft -> owner-approved, the Chapters 1-6 value that marks a popup readyForGameplay); title, description, button, artRef and every other field are unchanged.",
+    "popupCorrections": [
+      {
+        "node": "ch7_f01",
+        "field": "deathPopup.status",
+        "before": "draft",
+        "after": "owner-approved",
+        "text": {
+          "before": "\"deathPopup\":{\"id\":\"ch7_executive_speed\",\"title\":\"EXECUTIVE SPEED\",\"description\":\"Thank you for choosing our fastest service.\",\"button\":\"BEGIN AGAIN\",\"status\":\"draft\",\"artRef\":\"transportation/ch7_executive_speed\"}",
+          "after": "\"deathPopup\":{\"id\":\"ch7_executive_speed\",\"title\":\"EXECUTIVE SPEED\",\"description\":\"Thank you for choosing our fastest service.\",\"button\":\"BEGIN AGAIN\",\"status\":\"owner-approved\",\"artRef\":\"transportation/ch7_executive_speed\"}"
+        }
+      },
+      {
+        "node": "ch7_f02",
+        "field": "deathPopup.status",
+        "before": "draft",
+        "after": "owner-approved",
+        "text": {
+          "before": "\"deathPopup\":{\"id\":\"ch7_return_service\",\"title\":\"RETURN SERVICE\",\"description\":\"Continuous service for your convenience.\",\"button\":\"BEGIN AGAIN\",\"status\":\"draft\",\"artRef\":\"transportation/ch7_return_service\"}",
+          "after": "\"deathPopup\":{\"id\":\"ch7_return_service\",\"title\":\"RETURN SERVICE\",\"description\":\"Continuous service for your convenience.\",\"button\":\"BEGIN AGAIN\",\"status\":\"owner-approved\",\"artRef\":\"transportation/ch7_return_service\"}"
+        }
+      },
+      {
+        "node": "ch7_f03",
+        "field": "deathPopup.status",
+        "before": "draft",
+        "after": "owner-approved",
+        "text": {
+          "before": "\"deathPopup\":{\"id\":\"ch7_display_model_only\",\"title\":\"DISPLAY MODEL ONLY\",\"description\":\"Actual product may differ from illustration.\",\"button\":\"BEGIN AGAIN\",\"status\":\"draft\",\"artRef\":\"transportation/ch7_display_model_only\"}",
+          "after": "\"deathPopup\":{\"id\":\"ch7_display_model_only\",\"title\":\"DISPLAY MODEL ONLY\",\"description\":\"Actual product may differ from illustration.\",\"button\":\"BEGIN AGAIN\",\"status\":\"owner-approved\",\"artRef\":\"transportation/ch7_display_model_only\"}"
+        }
+      },
+      {
+        "node": "ch7_car_f04",
+        "field": "deathPopup.status",
+        "before": "draft",
+        "after": "owner-approved",
+        "text": {
+          "before": "\"deathPopup\":{\"id\":\"ch7_personal_convenience\",\"title\":\"PERSONAL CONVENIENCE\",\"description\":\"Passenger compartment successfully sanitized.\",\"button\":\"BEGIN AGAIN\",\"status\":\"draft\",\"artRef\":\"transportation/ch7_personal_convenience\"}",
+          "after": "\"deathPopup\":{\"id\":\"ch7_personal_convenience\",\"title\":\"PERSONAL CONVENIENCE\",\"description\":\"Passenger compartment successfully sanitized.\",\"button\":\"BEGIN AGAIN\",\"status\":\"owner-approved\",\"artRef\":\"transportation/ch7_personal_convenience\"}"
+        }
+      },
+      {
+        "node": "ch7_car_f05",
+        "field": "deathPopup.status",
+        "before": "draft",
+        "after": "owner-approved",
+        "text": {
+          "before": "\"deathPopup\":{\"id\":\"ch7_flushed_with_success\",\"title\":\"FLUSHED WITH SUCCESS\",\"description\":\"Obstruction removed. Ready for next passenger.\",\"button\":\"BEGIN AGAIN\",\"status\":\"draft\",\"artRef\":\"transportation/ch7_flushed_with_success\"}",
+          "after": "\"deathPopup\":{\"id\":\"ch7_flushed_with_success\",\"title\":\"FLUSHED WITH SUCCESS\",\"description\":\"Obstruction removed. Ready for next passenger.\",\"button\":\"BEGIN AGAIN\",\"status\":\"owner-approved\",\"artRef\":\"transportation/ch7_flushed_with_success\"}"
+        }
+      },
+      {
+        "node": "ch7_f06",
+        "field": "deathPopup.status",
+        "before": "draft",
+        "after": "owner-approved",
+        "text": {
+          "before": "\"deathPopup\":{\"id\":\"ch7_simulated_accident\",\"title\":\"SIMULATED ACCIDENT\",\"description\":\"No actual derailment has occurred.\",\"button\":\"BEGIN AGAIN\",\"status\":\"draft\",\"artRef\":\"transportation/ch7_simulated_accident\"}",
+          "after": "\"deathPopup\":{\"id\":\"ch7_simulated_accident\",\"title\":\"SIMULATED ACCIDENT\",\"description\":\"No actual derailment has occurred.\",\"button\":\"BEGIN AGAIN\",\"status\":\"owner-approved\",\"artRef\":\"transportation/ch7_simulated_accident\"}"
+        }
+      },
+      {
+        "node": "ch7_f07",
+        "field": "deathPopup.status",
+        "before": "draft",
+        "after": "owner-approved",
+        "text": {
+          "before": "\"deathPopup\":{\"id\":\"ch7_damaged_in_transit\",\"title\":\"DAMAGED IN TRANSIT\",\"description\":\"Some contents may have shifted during transportation.\",\"button\":\"BEGIN AGAIN\",\"status\":\"draft\",\"artRef\":\"transportation/damaged_in_transit\"}",
+          "after": "\"deathPopup\":{\"id\":\"ch7_damaged_in_transit\",\"title\":\"DAMAGED IN TRANSIT\",\"description\":\"Some contents may have shifted during transportation.\",\"button\":\"BEGIN AGAIN\",\"status\":\"owner-approved\",\"artRef\":\"transportation/damaged_in_transit\"}"
+        }
+      },
+      {
+        "node": "ch7_f08",
+        "field": "deathPopup.status",
+        "before": "draft",
+        "after": "owner-approved",
+        "text": {
+          "before": "\"deathPopup\":{\"id\":\"ch7_sealed_for_your_protection\",\"title\":\"SEALED FOR YOUR PROTECTION\",\"description\":\"Baggage prepared for convenient transportation and storage.\",\"button\":\"BEGIN AGAIN\",\"status\":\"draft\",\"artRef\":\"transportation/sealed_for_your_protection\"}",
+          "after": "\"deathPopup\":{\"id\":\"ch7_sealed_for_your_protection\",\"title\":\"SEALED FOR YOUR PROTECTION\",\"description\":\"Baggage prepared for convenient transportation and storage.\",\"button\":\"BEGIN AGAIN\",\"status\":\"owner-approved\",\"artRef\":\"transportation/sealed_for_your_protection\"}"
+        }
+      }
+    ]
+  },
+  "chapter06": {
+    "chapter": "story/chapters/chapter-06.draft.json",
+    "narrativeBefore": {
+      "gitBlob": "b6cb36a63698478e3b5afbcaa7d410906979edf4",
+      "sha256": "2689459d2f4e70521a4364421521f88b23e786681cb98a726fcb1c9392e351c0"
+    },
+    "narrativeAfter": {
+      "gitBlob": "46c138f9b91aa8c0d5a3f2aba17d757112a2362f",
+      "sha256": "ea080072e16c41625e050175828e4c2c1ee393d77c49d16932a47a533565ee3b"
+    },
+    "handoffCorrections": [
+      {
+        "ruling": "Owner authorization 2026-12-19 (Chapter 7 gameplay integration, storyboard docs/158; game docs/116): the Chapter 6 -> 7 hand-off. The surviving departure's BEGIN AGAIN card becomes one CONTINUE into chapter-07 (Chapter 5 -> 6 precedent, docs/156). Narration and the node's own ch6_exit_route effect are unchanged.",
+        "node": "ch6_exit_public_walkway",
+        "route": "public_walkway",
+        "before": [
+          {
+            "id": "restart_after_public_walkway",
+            "kind": "system",
+            "text": "BEGIN AGAIN",
+            "restart": true
+          }
+        ],
+        "after": [
+          {
+            "id": "continue_to_chapter_07_ch6_exit_public_walkway",
+            "kind": "continue",
+            "text": "CONTINUE",
+            "chapter": "chapter-07"
+          }
+        ]
+      },
+      {
+        "ruling": "Owner authorization 2026-12-19 (Chapter 7 gameplay integration, storyboard docs/158; game docs/116): the Chapter 6 -> 7 hand-off. The surviving departure's BEGIN AGAIN card becomes one CONTINUE into chapter-07 (Chapter 5 -> 6 precedent, docs/156). Narration and the node's own ch6_exit_route effect are unchanged.",
+        "node": "ch6_exit_exhibition_side",
+        "route": "exhibition_side",
+        "before": [
+          {
+            "id": "restart_after_exhibition_side",
+            "kind": "system",
+            "text": "BEGIN AGAIN",
+            "restart": true
+          }
+        ],
+        "after": [
+          {
+            "id": "continue_to_chapter_07_ch6_exit_exhibition_side",
+            "kind": "continue",
+            "text": "CONTINUE",
+            "chapter": "chapter-07"
+          }
+        ]
+      },
+      {
+        "ruling": "Owner authorization 2026-12-19 (Chapter 7 gameplay integration, storyboard docs/158; game docs/116): the Chapter 6 -> 7 hand-off. The surviving departure's BEGIN AGAIN card becomes one CONTINUE into chapter-07 (Chapter 5 -> 6 precedent, docs/156). Narration and the node's own ch6_exit_route effect are unchanged.",
+        "node": "ch6_exit_staff_passage",
+        "route": "staff_passage",
+        "before": [
+          {
+            "id": "restart_after_staff_passage",
+            "kind": "system",
+            "text": "BEGIN AGAIN",
+            "restart": true
+          }
+        ],
+        "after": [
+          {
+            "id": "continue_to_chapter_07_ch6_exit_staff_passage",
+            "kind": "continue",
+            "text": "CONTINUE",
+            "chapter": "chapter-07"
+          }
+        ]
+      },
+      {
+        "ruling": "Owner authorization 2026-12-19 (Chapter 7 gameplay integration, storyboard docs/158; game docs/116): the Chapter 6 -> 7 hand-off. The surviving departure's BEGIN AGAIN card becomes one CONTINUE into chapter-07 (Chapter 5 -> 6 precedent, docs/156). Narration and the node's own ch6_exit_route effect are unchanged.",
+        "node": "ch6_exit_dispatch_road",
+        "route": "dispatch_road",
+        "before": [
+          {
+            "id": "restart_after_dispatch_road",
+            "kind": "system",
+            "text": "BEGIN AGAIN",
+            "restart": true
+          }
+        ],
+        "after": [
+          {
+            "id": "continue_to_chapter_07_ch6_exit_dispatch_road",
+            "kind": "continue",
+            "text": "CONTINUE",
+            "chapter": "chapter-07"
+          }
+        ]
+      }
+    ],
+    "chapterCorrections": [
+      {
+        "ruling": "Owner authorization 2026-12-19 (Chapter 7 gameplay integration, storyboard docs/158; game docs/116): the development note on Chapter 7 records the integrated hand-off. Chapter metadata only.",
+        "field": "development.chapter7.destination",
+        "before": "Unspecified; preserve all prior state.",
+        "after": "chapter-07 (Going Nowhere): the four surviving departures hand off with one CONTINUE card (docs/158; Chapter 5 -> 6 precedent, docs/156). Each keeps its approved narration and records ch6_exit_route; ch7_arrival recognises it in its opening variants. All prior state is preserved."
+      }
+    ]
+  },
+  "keptBeginAgain": {
+    "chapter06Fatal": [
+      "ch6_beverage_institutional_fatal",
+      "ch6_food_dinner_fatal",
+      "ch6_pudding_fatal",
+      "ch6_digestive_toilet_fatal",
+      "ch6_scullery_tray_fatal",
+      "ch6_banquet_cross_fatal",
+      "ch6_dispatch_self_fatal"
+    ],
+    "chapter07Fatal": [
+      "ch7_f01",
+      "ch7_f02",
+      "ch7_f03",
+      "ch7_car_f04",
+      "ch7_car_f05",
+      "ch7_f06",
+      "ch7_f07",
+      "ch7_f08"
+    ],
+    "chapter07Surviving": [
+      "ch7_final_exit"
+    ],
+    "why": "Fatal endings restart; Chapter 7's sole surviving exit keeps BEGIN AGAIN until Chapter 8 exists (no destination invented)."
+  }
+}

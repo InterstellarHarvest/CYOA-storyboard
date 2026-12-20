@@ -25,7 +25,7 @@
         "staff_passage",
         "dispatch_road"
       ],
-      "destination": "Unspecified; preserve all prior state."
+      "destination": "chapter-07 (Going Nowhere): the four surviving departures hand off with one CONTINUE card (docs/158; Chapter 5 -> 6 precedent, docs/156). Each keeps its approved narration and records ch6_exit_route; ch7_arrival recognises it in its opening variants. All prior state is preserved."
     }
   },
   "nodes": {
@@ -8324,10 +8324,10 @@
       ],
       "choices": [
         {
-          "id": "restart_after_public_walkway",
-          "kind": "system",
-          "text": "BEGIN AGAIN",
-          "restart": true
+          "id": "continue_to_chapter_07_ch6_exit_public_walkway",
+          "kind": "continue",
+          "text": "CONTINUE",
+          "chapter": "chapter-07"
         }
       ],
       "end": true,
@@ -8368,10 +8368,10 @@
       ],
       "choices": [
         {
-          "id": "restart_after_exhibition_side",
-          "kind": "system",
-          "text": "BEGIN AGAIN",
-          "restart": true
+          "id": "continue_to_chapter_07_ch6_exit_exhibition_side",
+          "kind": "continue",
+          "text": "CONTINUE",
+          "chapter": "chapter-07"
         }
       ],
       "end": true,
@@ -8402,10 +8402,10 @@
       ],
       "choices": [
         {
-          "id": "restart_after_staff_passage",
-          "kind": "system",
-          "text": "BEGIN AGAIN",
-          "restart": true
+          "id": "continue_to_chapter_07_ch6_exit_staff_passage",
+          "kind": "continue",
+          "text": "CONTINUE",
+          "chapter": "chapter-07"
         }
       ],
       "end": true,
@@ -8438,10 +8438,10 @@
       ],
       "choices": [
         {
-          "id": "restart_after_dispatch_road",
-          "kind": "system",
-          "text": "BEGIN AGAIN",
-          "restart": true
+          "id": "continue_to_chapter_07_ch6_exit_dispatch_road",
+          "kind": "continue",
+          "text": "CONTINUE",
+          "chapter": "chapter-07"
         }
       ],
       "end": true,
