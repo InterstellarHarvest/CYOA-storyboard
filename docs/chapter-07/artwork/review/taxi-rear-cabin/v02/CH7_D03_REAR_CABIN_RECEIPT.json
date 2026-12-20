@@ -1,0 +1,301 @@
+{
+  "schema": "ch7-D03-rear-cabin-review-v2",
+  "date": "2026-12-18",
+  "sourceCommit": "3f9efc06fbe7875a6a98c1075b10e9ae7069f3e6",
+  "status": "candidates-pending-owner-review",
+  "notForGameplay": true,
+  "method": "Owner-requested lighter detail cleanup. Built-in ImageGen edited master and localized state sources. One fixed rear-seat master plus local head/window/arrival edits. Native NN sampling,112-color master palette; all variants mapped to same palette with preserved green foliage material ramps and composited through four pairwise-disjoint explicit masks. Cream rear-door interior extracted only from far-right door region; front-right closed door retained. Texture consolidated in ImageGen master and state edits before native sampling. No post-sampling median filter. No dithering or new colors.",
+  "nativeDimensions": [
+    314,
+    206
+  ],
+  "previewDimensions": [
+    1256,
+    824
+  ],
+  "artwork": [
+    {
+      "label": "Road, head forward",
+      "role": "candidate-pending-owner-review",
+      "native": {
+        "path": "D03a_taxi_head_forward_v02_314x206.png",
+        "bytes": 76243,
+        "sha256": "e6e9ed1ffa5b22ae2030e9e23d7471d06e2ffe75fb96a831153917b155a24c88",
+        "gitBlob": "4c7809a97a11c1023178a1507598cc0f78d6ed3b"
+      },
+      "preview": {
+        "path": "D03a_taxi_head_forward_v02_4x.png",
+        "bytes": 111753,
+        "sha256": "6487b813d5d59ee712564192026c950795a72c824280b4d1cd4d35b54856c319",
+        "gitBlob": "3445c778fa126f08e1d9e75b77393a8b0355e5de"
+      },
+      "deltaMask": {
+        "path": "qa/D03a_taxi_head_forward_v02_delta_mask_314x206.png",
+        "bytes": 143,
+        "sha256": "5c5c113c0466478bf6989e1c506a0caa77d61917375aafb4f7c0d01c4b34264f",
+        "gitBlob": "86cb0d02768325e2adffc46628b616aa551f232c"
+      },
+      "allowedMask": {
+        "path": "qa/D03a_taxi_head_forward_v02_allowed_mask_314x206.png",
+        "bytes": 143,
+        "sha256": "5c5c113c0466478bf6989e1c506a0caa77d61917375aafb4f7c0d01c4b34264f",
+        "gitBlob": "86cb0d02768325e2adffc46628b616aa551f232c"
+      },
+      "deltaParent": "D03a_taxi_head_forward_v02_314x206.png",
+      "deltaPixels": 0,
+      "stateMasks": [],
+      "paletteColors": 112,
+      "unchangedOutsideStateMasks": true,
+      "exactNN4x": true
+    },
+    {
+      "label": "Road, head rearward",
+      "role": "candidate-pending-owner-review",
+      "native": {
+        "path": "D03b_taxi_head_rearward_v02_314x206.png",
+        "bytes": 77502,
+        "sha256": "d74f16c794e1fee65e9acc2bdfec564828d0e0d3c5cb12b830f065c332528db6",
+        "gitBlob": "2f42f8b7251dcbf79b2d79a693b09b7140d6a5f6"
+      },
+      "preview": {
+        "path": "D03b_taxi_head_rearward_v02_4x.png",
+        "bytes": 113318,
+        "sha256": "d27a6f0e6c48ebb51cc080f24a80c2916e9df034ef7a6eff13b1e9a514bdba5b",
+        "gitBlob": "de4636d3fda52303b6f06f6546774ab5da849091"
+      },
+      "deltaMask": {
+        "path": "qa/D03b_taxi_head_rearward_v02_delta_mask_314x206.png",
+        "bytes": 917,
+        "sha256": "d9a96753182fdd275fe9aa7276d9ebd0cb78856de388520a9be7aeb7d648894a",
+        "gitBlob": "375f20593983795f39f391dcfdede26d86475c8a"
+      },
+      "allowedMask": {
+        "path": "qa/D03b_taxi_head_rearward_v02_allowed_mask_314x206.png",
+        "bytes": 497,
+        "sha256": "03245781a3806ee07e407aa9ea3d329755d9f16547a15d9194dd08129ce16fc8",
+        "gitBlob": "4ae63a22b7e944feb31b7c16f2a84c4eec2f2d50"
+      },
+      "deltaParent": "D03a_taxi_head_forward_v02_314x206.png",
+      "deltaPixels": 3624,
+      "stateMasks": [
+        "head"
+      ],
+      "paletteColors": 112,
+      "unchangedOutsideStateMasks": true,
+      "exactNN4x": true
+    },
+    {
+      "label": "Repeating landmarks, head forward",
+      "role": "candidate-pending-owner-review",
+      "native": {
+        "path": "D03c_loop_landmarks_forward_v02_314x206.png",
+        "bytes": 76790,
+        "sha256": "e4ea5c9feaa0aee67f13ec450c5aea4d43defa670fc2c61dab6816609c889b72",
+        "gitBlob": "ff14df11077284e29419ab7f66b087005494f3d2"
+      },
+      "preview": {
+        "path": "D03c_loop_landmarks_forward_v02_4x.png",
+        "bytes": 112456,
+        "sha256": "1c1218cdb5c8d7d914f8fb24a010b99a75d1656a635a14049e6c0ff2187e08f1",
+        "gitBlob": "af0c1dabb9aa56a8041a7f0e2401fc7a96d3f010"
+      },
+      "deltaMask": {
+        "path": "qa/D03c_loop_landmarks_forward_v02_delta_mask_314x206.png",
+        "bytes": 1385,
+        "sha256": "e33482bb84d37e853e7ad346a3b982f4805e89509846a9350f30847fd231376b",
+        "gitBlob": "46c3ff82e9eaa9fd750207a6dd18b5dd9f6bb8a4"
+      },
+      "allowedMask": {
+        "path": "qa/D03c_loop_landmarks_forward_v02_allowed_mask_314x206.png",
+        "bytes": 408,
+        "sha256": "b66a1da204a06062cdc7ba01f6c84212ed09105c872dddd2d3294a7f6eee1771",
+        "gitBlob": "2d7c7b8676562e98efbd01e9ff63cae2c2dc3ad4"
+      },
+      "deltaParent": "D03a_taxi_head_forward_v02_314x206.png",
+      "deltaPixels": 6495,
+      "stateMasks": [
+        "windshield"
+      ],
+      "paletteColors": 112,
+      "unchangedOutsideStateMasks": true,
+      "exactNN4x": true
+    },
+    {
+      "label": "QA: landmarks + head rearward",
+      "role": "composition-QA-only",
+      "native": {
+        "path": "D03d_loop_landmarks_rearward_QA_v02_314x206.png",
+        "bytes": 77984,
+        "sha256": "51a360b82c44a422382e54dd5b03cbee47c9d0bcd93025063649d67fda36d7df",
+        "gitBlob": "5d115a86051e9e866c9ba4ddb7ce5ac221aed520"
+      },
+      "preview": {
+        "path": "D03d_loop_landmarks_rearward_QA_v02_4x.png",
+        "bytes": 114006,
+        "sha256": "e4de801b89d8a4f1db42902ac7d96ed379408b907d2db6ecf993f21edfb42b49",
+        "gitBlob": "449ce9c8128d5e9d39bcbea058ffffcf06a3ca82"
+      },
+      "deltaMask": {
+        "path": "qa/D03d_loop_landmarks_rearward_QA_v02_delta_mask_314x206.png",
+        "bytes": 1847,
+        "sha256": "41182d7e7b7087fed4af8321ffcdc16d44d51cecf59df7a2a693596f710b7368",
+        "gitBlob": "6a041df89759fee573c8cce952a0508014acf115"
+      },
+      "allowedMask": {
+        "path": "qa/D03d_loop_landmarks_rearward_QA_v02_allowed_mask_314x206.png",
+        "bytes": 611,
+        "sha256": "f165117fdce9b7cd1a7a9fad6ab3fee22c7ae3d916c7fdd2adca16664936b14e",
+        "gitBlob": "0d7cfc1b5739285b144badb4092ab2b4eb10416a"
+      },
+      "deltaParent": "D03a_taxi_head_forward_v02_314x206.png",
+      "deltaPixels": 10119,
+      "stateMasks": [
+        "head",
+        "windshield"
+      ],
+      "paletteColors": 112,
+      "unchangedOutsideStateMasks": true,
+      "exactNN4x": true
+    },
+    {
+      "label": "Stopped, door open, head forward",
+      "role": "candidate-pending-owner-review",
+      "native": {
+        "path": "D03e_arrival_door_open_forward_v02_314x206.png",
+        "bytes": 74729,
+        "sha256": "375df09e300734a2c1cca83fbba80935046b38e0d7f33da3e47aff3d52db9e33",
+        "gitBlob": "c9b643d250419284b01989c80729501d29553b37"
+      },
+      "preview": {
+        "path": "D03e_arrival_door_open_forward_v02_4x.png",
+        "bytes": 110033,
+        "sha256": "5e196086547573ebcda9c8cf4bf55fb33dc528082783cb0c69597ec8b24d08c7",
+        "gitBlob": "9788b5ad822bffcad27b33c72522a80afb937484"
+      },
+      "deltaMask": {
+        "path": "qa/D03e_arrival_door_open_forward_v02_delta_mask_314x206.png",
+        "bytes": 1488,
+        "sha256": "0390605ad425a39883eb9ca453c3876eb9b046a5d258257edf4f6205ca518f06",
+        "gitBlob": "27ce93b778f1ef92ed5527e9d3a9b1ee944f01b2"
+      },
+      "allowedMask": {
+        "path": "qa/D03e_arrival_door_open_forward_v02_allowed_mask_314x206.png",
+        "bytes": 691,
+        "sha256": "39b9a0797337d8e8ed7ab910de4172273a2526d76eba79da5d6026b1995994b9",
+        "gitBlob": "28e15add1aef892396d15b27ce90d7b97ac0095d"
+      },
+      "deltaParent": "D03a_taxi_head_forward_v02_314x206.png",
+      "deltaPixels": 11405,
+      "stateMasks": [
+        "windshield",
+        "meterLever",
+        "rearRightDoor"
+      ],
+      "paletteColors": 112,
+      "unchangedOutsideStateMasks": true,
+      "exactNN4x": true
+    },
+    {
+      "label": "Stopped, door open, head rearward",
+      "role": "candidate-pending-owner-review",
+      "native": {
+        "path": "D03f_arrival_door_open_rearward_v02_314x206.png",
+        "bytes": 76068,
+        "sha256": "c11bb28343d9b9233be87fbaae3459c195cdded21141defe8e42ad438fefe921",
+        "gitBlob": "bc1bffa63ac3be3acb8b4cbe61e400a8ccac8c8f"
+      },
+      "preview": {
+        "path": "D03f_arrival_door_open_rearward_v02_4x.png",
+        "bytes": 111718,
+        "sha256": "c5880765d799240c4f5349da74d977e8830499a593d400499e89e326b211bbf1",
+        "gitBlob": "f73be45b33e5caa77b6fda3e70faf1cffe5995cc"
+      },
+      "deltaMask": {
+        "path": "qa/D03f_arrival_door_open_rearward_v02_delta_mask_314x206.png",
+        "bytes": 1945,
+        "sha256": "6ec42cef87f0796631015bc20abc03d0dbf0fa7c20f452460f7ddea46d40c96e",
+        "gitBlob": "90305c68d4802b1ebff8f37dc117dba52f2a9526"
+      },
+      "allowedMask": {
+        "path": "qa/D03f_arrival_door_open_rearward_v02_allowed_mask_314x206.png",
+        "bytes": 873,
+        "sha256": "375d0152f2f99756cb75d46280aeb9a532cc3516a8c7152b21dd64187eda8c8e",
+        "gitBlob": "97ebd18814f705b5f6af140c51bd0dd2473cf647"
+      },
+      "deltaParent": "D03a_taxi_head_forward_v02_314x206.png",
+      "deltaPixels": 15029,
+      "stateMasks": [
+        "head",
+        "windshield",
+        "meterLever",
+        "rearRightDoor"
+      ],
+      "paletteColors": 112,
+      "unchangedOutsideStateMasks": true,
+      "exactNN4x": true
+    }
+  ],
+  "independentMasks": {
+    "head": {
+      "path": "qa/head_allowed_mask_314x206.png",
+      "bytes": 497,
+      "sha256": "03245781a3806ee07e407aa9ea3d329755d9f16547a15d9194dd08129ce16fc8",
+      "gitBlob": "4ae63a22b7e944feb31b7c16f2a84c4eec2f2d50"
+    },
+    "windshield": {
+      "path": "qa/windshield_allowed_mask_314x206.png",
+      "bytes": 408,
+      "sha256": "b66a1da204a06062cdc7ba01f6c84212ed09105c872dddd2d3294a7f6eee1771",
+      "gitBlob": "2d7c7b8676562e98efbd01e9ff63cae2c2dc3ad4"
+    },
+    "meterLever": {
+      "path": "qa/meterLever_allowed_mask_314x206.png",
+      "bytes": 283,
+      "sha256": "76a08f12dffa8062e37fd68f521390c6e57b1d9c8d9195f8e3b76923cd2fb320",
+      "gitBlob": "7401d774da34ae4951d39726a9d23c89e2b4c157"
+    },
+    "rearRightDoor": {
+      "path": "qa/rearRightDoor_allowed_mask_314x206.png",
+      "bytes": 435,
+      "sha256": "68b78d82270dc1412b07f5049bf84fccecea9fc6536541673e84adbe21a21a14",
+      "gitBlob": "5faba1b14455536578a36c04bedb7d1557692f8d"
+    }
+  },
+  "masterMaterialCleanup": {
+    "deltaMask": {
+      "path": "qa/master_material_cleanup_delta_mask_314x206.png",
+      "bytes": 143,
+      "sha256": "5c5c113c0466478bf6989e1c506a0caa77d61917375aafb4f7c0d01c4b34264f",
+      "gitBlob": "86cb0d02768325e2adffc46628b616aa551f232c"
+    },
+    "allowedMask": {
+      "path": "qa/master_material_cleanup_allowed_mask_314x206.png",
+      "bytes": 143,
+      "sha256": "5c5c113c0466478bf6989e1c506a0caa77d61917375aafb4f7c0d01c4b34264f",
+      "gitBlob": "86cb0d02768325e2adffc46628b616aa551f232c"
+    },
+    "deltaPixels": 0,
+    "method": "No post-sampling cleanup: texture reduction is part of ImageGen edits."
+  },
+  "checks": {
+    "pairwiseDisjointStateMasks": true,
+    "commutingHeadAndWindowPatches": true,
+    "sameMasterPalette": true,
+    "exactNN4x": true,
+    "frontRightDoorClosedAndUnchanged": true,
+    "frontSeatBacksAndDashboardFixed": true,
+    "handsUnchangedAcrossEveryFrame": true,
+    "sameMoldedClosedSmile": true,
+    "noVisibleChestBadge": true,
+    "landmarkFrameReusedForEachCircuit": true,
+    "rearDoorCreamMaterialContinuity": true
+  },
+  "timingNotes": [
+    "D03a/b for departure speech then head toward windshield per narrative cue; no new flags.",
+    "D03c is exactly the same fountain/flowerbed/courtesy-sign frame on repeated passes, not multiple fountain copies.",
+    "D03d is composition QA only, not a new narrative or runtime state.",
+    "D03e/f are stopped arrival only: meter lever down and rear-right door open. Never show open door while underway.",
+    "Arrival frontage is generic; Exchange/local route-specific background validation remains later binding reconciliation.",
+    "No scene, narrative, canonical artwork, runtime, merge or deployment change."
+  ]
+}

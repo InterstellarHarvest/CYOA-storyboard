@@ -1,0 +1,1982 @@
+{
+  "schema": "ch7-E-demand-reconciliation-v1",
+  "date": "2026-12-18",
+  "registerSHA256": "0261dbfead7c55a571f97a166904c2736f9f081adc2ba8cecf2eb4f3b1a03571",
+  "scope": "Source coverage only, selected/proposed native and preview asset hashes plus compact scene anchors; no new approvals or runtime binding.",
+  "sceneCount": 12,
+  "portraitCount": 1,
+  "demandCount": 26,
+  "demandsWithRegisteredSources": 26,
+  "approvedDemandCount": 2,
+  "pendingDemandCount": 24,
+  "uniqueRegisteredNatives": 74,
+  "roleCounts": {
+    "selected-approved": 3,
+    "production-candidate": 70,
+    "composite-proof-only": 1
+  },
+  "sceneNodeCount": 31,
+  "sceneNodesByProduction": {
+    "E01": [
+      "ch7_monorail"
+    ],
+    "E02": [
+      "ch7_mono_board",
+      "ch7_mono_booth",
+      "ch7_mono_post",
+      "ch7_mono_select"
+    ],
+    "E03": [
+      "ch7_mono_map",
+      "ch7_mono_map_city",
+      "ch7_mono_map_exchange",
+      "ch7_mono_map_residential",
+      "ch7_mono_map_riverside"
+    ],
+    "E04": [
+      "ch7_mono_pressure_dial",
+      "ch7_mono_structure"
+    ],
+    "E05": [
+      "ch7_mono_arrival",
+      "ch7_mono_depart",
+      "ch7_mono_glitch",
+      "ch7_mono_hazard",
+      "ch7_mono_panel",
+      "ch7_mono_scenery"
+    ],
+    "E06": [
+      "ch7_mono_controls"
+    ],
+    "E07": [
+      "ch7_f06",
+      "ch7_mono_decreased",
+      "ch7_mono_increased",
+      "ch7_mono_rack_death",
+      "ch7_mono_wedge_death"
+    ],
+    "E08": [
+      "ch7_mono_assembly",
+      "ch7_mono_connections"
+    ],
+    "E09": [
+      "ch7_mono_door",
+      "ch7_mono_emergency"
+    ],
+    "E10": [
+      "ch7_mono_chamber"
+    ],
+    "E11": [
+      "ch7_mono_video"
+    ],
+    "E12": [
+      "ch7_mono_receiving"
+    ]
+  },
+  "demands": [
+    {
+      "id": "E01",
+      "status": "candidate-pending-owner-review",
+      "coverage": "registered-source-present",
+      "approved": false,
+      "files": [
+        {
+          "path": "docs/chapter-07/artwork/review/monorail-station-pilot/title-v02/E01_monorail_station_v02_larger_title_314x206.png",
+          "tier": "proposedCalibrated",
+          "role": "",
+          "approved": false
+        }
+      ]
+    },
+    {
+      "id": "E02",
+      "status": "candidate-pending-owner-review",
+      "coverage": "registered-source-present",
+      "approved": false,
+      "files": [
+        {
+          "path": "docs/chapter-07/artwork/review/monorail-station-pilot/E02_monorail_booth_v01_314x206.png",
+          "tier": "proposedCalibrated",
+          "role": "",
+          "approved": false
+        }
+      ]
+    },
+    {
+      "id": "E03",
+      "status": "candidates-pending-owner-review",
+      "coverage": "registered-source-present",
+      "approved": false,
+      "files": [
+        {
+          "path": "docs/chapter-07/artwork/review/monorail-route-map/E03a_monorail_map_v01_314x206.png",
+          "tier": "proposedCalibrated",
+          "role": "",
+          "approved": false
+        }
+      ]
+    },
+    {
+      "id": "E03/destination_highlights",
+      "status": "candidates-pending-owner-review",
+      "coverage": "registered-source-present",
+      "approved": false,
+      "files": [
+        {
+          "path": "docs/chapter-07/artwork/review/monorail-route-map/E03b_city_preview_v01_314x206.png",
+          "tier": "proposedCalibrated",
+          "role": "/city",
+          "approved": false
+        },
+        {
+          "path": "docs/chapter-07/artwork/review/monorail-route-map/E03c_residential_preview_v01_314x206.png",
+          "tier": "proposedCalibrated",
+          "role": "/residential",
+          "approved": false
+        },
+        {
+          "path": "docs/chapter-07/artwork/review/monorail-route-map/E03d_exchange_preview_v01_314x206.png",
+          "tier": "proposedCalibrated",
+          "role": "/exchange",
+          "approved": false
+        },
+        {
+          "path": "docs/chapter-07/artwork/review/monorail-route-map/E03e_riverside_preview_v01_314x206.png",
+          "tier": "proposedCalibrated",
+          "role": "/riverside",
+          "approved": false
+        }
+      ]
+    },
+    {
+      "id": "E04",
+      "status": "approved",
+      "coverage": "registered-source-present",
+      "approved": true,
+      "files": [
+        {
+          "path": "docs/chapter-07/artwork/review/monorail-pressure/E04a_underplatform_normal_v01_314x206.png",
+          "tier": "selected",
+          "role": "",
+          "approved": true
+        }
+      ]
+    },
+    {
+      "id": "E04/pressure_increased_decreased",
+      "status": "approved",
+      "coverage": "registered-source-present",
+      "approved": true,
+      "files": [
+        {
+          "path": "docs/chapter-07/artwork/review/monorail-pressure/E04b_pressure_increased_v01_314x206.png",
+          "tier": "selected",
+          "role": "/increased",
+          "approved": true
+        },
+        {
+          "path": "docs/chapter-07/artwork/review/monorail-pressure/E04c_pressure_decreased_v01_314x206.png",
+          "tier": "selected",
+          "role": "/decreased",
+          "approved": true
+        }
+      ]
+    },
+    {
+      "id": "E05",
+      "status": "master-clean-media-display-panel-platform-candidates-pending-owner-review",
+      "coverage": "registered-source-present",
+      "approved": false,
+      "files": [
+        {
+          "path": "docs/chapter-07/artwork/review/monorail-carriage/E05a_city_clean_v01_314x206.png",
+          "tier": "proposedCalibrated",
+          "role": "",
+          "approved": false
+        }
+      ]
+    },
+    {
+      "id": "E05/destination_media",
+      "status": "clean-candidates-pending-owner-review-glitch-progression-covered-separately",
+      "coverage": "registered-source-present",
+      "approved": false,
+      "files": [
+        {
+          "path": "docs/chapter-07/artwork/review/monorail-carriage/E05a_city_clean_v01_314x206.png",
+          "tier": "proposedCalibrated",
+          "role": "/city",
+          "approved": false
+        },
+        {
+          "path": "docs/chapter-07/artwork/review/monorail-carriage/E05b_residential_clean_v01_314x206.png",
+          "tier": "proposedCalibrated",
+          "role": "/residential",
+          "approved": false
+        },
+        {
+          "path": "docs/chapter-07/artwork/review/monorail-carriage/E05c_exchange_clean_v01_314x206.png",
+          "tier": "proposedCalibrated",
+          "role": "/exchange",
+          "approved": false
+        },
+        {
+          "path": "docs/chapter-07/artwork/review/monorail-carriage/E05d_riverside_clean_v01_314x206.png",
+          "tier": "proposedCalibrated",
+          "role": "/riverside",
+          "approved": false
+        }
+      ]
+    },
+    {
+      "id": "E05/glitch_scanlines",
+      "status": "candidates-pending-owner-review",
+      "coverage": "registered-source-present",
+      "approved": false,
+      "files": [
+        {
+          "path": "docs/chapter-07/artwork/review/monorail-display/E05e_city_scanlines_v01_314x206.png",
+          "tier": "proposedCalibrated",
+          "role": "/scanlines/city",
+          "approved": false
+        },
+        {
+          "path": "docs/chapter-07/artwork/review/monorail-display/E05e_residential_scanlines_v01_314x206.png",
+          "tier": "proposedCalibrated",
+          "role": "/scanlines/residential",
+          "approved": false
+        },
+        {
+          "path": "docs/chapter-07/artwork/review/monorail-display/E05e_exchange_scanlines_v01_314x206.png",
+          "tier": "proposedCalibrated",
+          "role": "/scanlines/exchange",
+          "approved": false
+        },
+        {
+          "path": "docs/chapter-07/artwork/review/monorail-display/E05e_riverside_scanlines_v01_314x206.png",
+          "tier": "proposedCalibrated",
+          "role": "/scanlines/riverside",
+          "approved": false
+        },
+        {
+          "path": "docs/chapter-07/artwork/review/monorail-display/E05f_city_rolling_v01_314x206.png",
+          "tier": "proposedCalibrated",
+          "role": "/rolling/city",
+          "approved": false
+        },
+        {
+          "path": "docs/chapter-07/artwork/review/monorail-display/E05f_residential_rolling_v01_314x206.png",
+          "tier": "proposedCalibrated",
+          "role": "/rolling/residential",
+          "approved": false
+        },
+        {
+          "path": "docs/chapter-07/artwork/review/monorail-display/E05f_exchange_rolling_v01_314x206.png",
+          "tier": "proposedCalibrated",
+          "role": "/rolling/exchange",
+          "approved": false
+        },
+        {
+          "path": "docs/chapter-07/artwork/review/monorail-display/E05f_riverside_rolling_v01_314x206.png",
+          "tier": "proposedCalibrated",
+          "role": "/rolling/riverside",
+          "approved": false
+        }
+      ]
+    },
+    {
+      "id": "E05/display_dark_washed_stable_disabled",
+      "status": "candidates-pending-owner-review",
+      "coverage": "registered-source-present",
+      "approved": false,
+      "files": [
+        {
+          "path": "docs/chapter-07/artwork/review/monorail-display/E05g_city_dark_v01_314x206.png",
+          "tier": "proposedCalibrated",
+          "role": "/dark/city",
+          "approved": false
+        },
+        {
+          "path": "docs/chapter-07/artwork/review/monorail-display/E05g_residential_dark_v01_314x206.png",
+          "tier": "proposedCalibrated",
+          "role": "/dark/residential",
+          "approved": false
+        },
+        {
+          "path": "docs/chapter-07/artwork/review/monorail-display/E05g_exchange_dark_v01_314x206.png",
+          "tier": "proposedCalibrated",
+          "role": "/dark/exchange",
+          "approved": false
+        },
+        {
+          "path": "docs/chapter-07/artwork/review/monorail-display/E05g_riverside_dark_v01_314x206.png",
+          "tier": "proposedCalibrated",
+          "role": "/dark/riverside",
+          "approved": false
+        },
+        {
+          "path": "docs/chapter-07/artwork/review/monorail-display/E05h_city_washed_v01_314x206.png",
+          "tier": "proposedCalibrated",
+          "role": "/washed/city",
+          "approved": false
+        },
+        {
+          "path": "docs/chapter-07/artwork/review/monorail-display/E05h_residential_washed_v01_314x206.png",
+          "tier": "proposedCalibrated",
+          "role": "/washed/residential",
+          "approved": false
+        },
+        {
+          "path": "docs/chapter-07/artwork/review/monorail-display/E05h_exchange_washed_v01_314x206.png",
+          "tier": "proposedCalibrated",
+          "role": "/washed/exchange",
+          "approved": false
+        },
+        {
+          "path": "docs/chapter-07/artwork/review/monorail-display/E05h_riverside_washed_v01_314x206.png",
+          "tier": "proposedCalibrated",
+          "role": "/washed/riverside",
+          "approved": false
+        },
+        {
+          "path": "docs/chapter-07/artwork/review/monorail-display/E05i_city_stable_v01_314x206.png",
+          "tier": "proposedCalibrated",
+          "role": "/stable/city",
+          "approved": false
+        },
+        {
+          "path": "docs/chapter-07/artwork/review/monorail-display/E05i_residential_stable_v01_314x206.png",
+          "tier": "proposedCalibrated",
+          "role": "/stable/residential",
+          "approved": false
+        },
+        {
+          "path": "docs/chapter-07/artwork/review/monorail-display/E05i_exchange_stable_v01_314x206.png",
+          "tier": "proposedCalibrated",
+          "role": "/stable/exchange",
+          "approved": false
+        },
+        {
+          "path": "docs/chapter-07/artwork/review/monorail-display/E05i_riverside_stable_v01_314x206.png",
+          "tier": "proposedCalibrated",
+          "role": "/stable/riverside",
+          "approved": false
+        },
+        {
+          "path": "docs/chapter-07/artwork/review/monorail-display/E05j_city_stable_washed_v01_314x206.png",
+          "tier": "proposedCalibrated",
+          "role": "/stable_washed/city",
+          "approved": false
+        },
+        {
+          "path": "docs/chapter-07/artwork/review/monorail-display/E05j_residential_stable_washed_v01_314x206.png",
+          "tier": "proposedCalibrated",
+          "role": "/stable_washed/residential",
+          "approved": false
+        },
+        {
+          "path": "docs/chapter-07/artwork/review/monorail-display/E05j_exchange_stable_washed_v01_314x206.png",
+          "tier": "proposedCalibrated",
+          "role": "/stable_washed/exchange",
+          "approved": false
+        },
+        {
+          "path": "docs/chapter-07/artwork/review/monorail-display/E05j_riverside_stable_washed_v01_314x206.png",
+          "tier": "proposedCalibrated",
+          "role": "/stable_washed/riverside",
+          "approved": false
+        },
+        {
+          "path": "docs/chapter-07/artwork/review/monorail-display/E05k_city_disabled_v01_314x206.png",
+          "tier": "proposedCalibrated",
+          "role": "/disabled/city",
+          "approved": false
+        },
+        {
+          "path": "docs/chapter-07/artwork/review/monorail-display/E05k_residential_disabled_v01_314x206.png",
+          "tier": "proposedCalibrated",
+          "role": "/disabled/residential",
+          "approved": false
+        },
+        {
+          "path": "docs/chapter-07/artwork/review/monorail-display/E05k_exchange_disabled_v01_314x206.png",
+          "tier": "proposedCalibrated",
+          "role": "/disabled/exchange",
+          "approved": false
+        },
+        {
+          "path": "docs/chapter-07/artwork/review/monorail-display/E05k_riverside_disabled_v01_314x206.png",
+          "tier": "proposedCalibrated",
+          "role": "/disabled/riverside",
+          "approved": false
+        }
+      ]
+    },
+    {
+      "id": "E05/panel_loose_detached",
+      "status": "candidates-pending-owner-review",
+      "coverage": "registered-source-present",
+      "approved": false,
+      "files": [
+        {
+          "path": "docs/chapter-07/artwork/review/monorail-floor-panel/E05m_panel_loose_v01_314x206.png",
+          "tier": "proposedCalibrated",
+          "role": "/loose",
+          "approved": false
+        },
+        {
+          "path": "docs/chapter-07/artwork/review/monorail-floor-panel/E05n_panel_hanging_v01_314x206.png",
+          "tier": "proposedCalibrated",
+          "role": "/hanging",
+          "approved": false
+        },
+        {
+          "path": "docs/chapter-07/artwork/review/monorail-floor-panel/E05o_panel_detached_v01_314x206.png",
+          "tier": "proposedCalibrated",
+          "role": "/detached",
+          "approved": false
+        }
+      ]
+    },
+    {
+      "id": "E05/arrival_platform",
+      "status": "candidates-pending-owner-review",
+      "coverage": "registered-source-present",
+      "approved": false,
+      "files": [
+        {
+          "path": "docs/chapter-07/artwork/review/monorail-arrival/E05p_platform_predeparture_closed_v01_314x206.png",
+          "tier": "proposedCalibrated",
+          "role": "/predeparture_closed",
+          "approved": false
+        },
+        {
+          "path": "docs/chapter-07/artwork/review/monorail-arrival/E05q_platform_boarding_open_v01_314x206.png",
+          "tier": "proposedCalibrated",
+          "role": "/boarding_open",
+          "approved": false
+        },
+        {
+          "path": "docs/chapter-07/artwork/review/monorail-arrival/E05r_arrival_playback_closed_v01_314x206.png",
+          "tier": "proposedCalibrated",
+          "role": "/arrival_playback_closed",
+          "approved": false
+        },
+        {
+          "path": "docs/chapter-07/artwork/review/monorail-arrival/E05s_arrival_open_visible_v01_314x206.png",
+          "tier": "proposedCalibrated",
+          "role": "/arrival_open_visible",
+          "approved": false
+        },
+        {
+          "path": "docs/chapter-07/artwork/review/monorail-arrival/E05t_arrival_open_washed_v01_314x206.png",
+          "tier": "proposedCalibrated",
+          "role": "/arrival_open_washed",
+          "approved": false
+        },
+        {
+          "path": "docs/chapter-07/artwork/review/monorail-arrival/E05u_arrival_open_dark_v01_314x206.png",
+          "tier": "proposedCalibrated",
+          "role": "/arrival_open_dark",
+          "approved": false
+        },
+        {
+          "path": "docs/chapter-07/artwork/review/monorail-arrival/E05v_arrival_open_disabled_v01_314x206.png",
+          "tier": "proposedCalibrated",
+          "role": "/arrival_open_disabled",
+          "approved": false
+        }
+      ]
+    },
+    {
+      "id": "E06",
+      "status": "trim-control-display-candidates-pending-owner-review",
+      "coverage": "registered-source-present",
+      "approved": false,
+      "files": [
+        {
+          "path": "docs/chapter-07/artwork/review/monorail-controls/E06a_city_rolling_v01_314x206.png",
+          "tier": "proposedCalibrated",
+          "role": "",
+          "approved": false
+        }
+      ]
+    },
+    {
+      "id": "E06/trim_display",
+      "status": "candidates-pending-owner-review",
+      "coverage": "registered-source-present",
+      "approved": false,
+      "files": [
+        {
+          "path": "docs/chapter-07/artwork/review/monorail-controls/E06a_city_rolling_v01_314x206.png",
+          "tier": "proposedCalibrated",
+          "role": "/rolling/city",
+          "approved": false
+        },
+        {
+          "path": "docs/chapter-07/artwork/review/monorail-controls/E06a_residential_rolling_v01_314x206.png",
+          "tier": "proposedCalibrated",
+          "role": "/rolling/residential",
+          "approved": false
+        },
+        {
+          "path": "docs/chapter-07/artwork/review/monorail-controls/E06a_exchange_rolling_v01_314x206.png",
+          "tier": "proposedCalibrated",
+          "role": "/rolling/exchange",
+          "approved": false
+        },
+        {
+          "path": "docs/chapter-07/artwork/review/monorail-controls/E06a_riverside_rolling_v01_314x206.png",
+          "tier": "proposedCalibrated",
+          "role": "/rolling/riverside",
+          "approved": false
+        },
+        {
+          "path": "docs/chapter-07/artwork/review/monorail-controls/E06b_city_washed_v01_314x206.png",
+          "tier": "proposedCalibrated",
+          "role": "/washed/city",
+          "approved": false
+        },
+        {
+          "path": "docs/chapter-07/artwork/review/monorail-controls/E06b_residential_washed_v01_314x206.png",
+          "tier": "proposedCalibrated",
+          "role": "/washed/residential",
+          "approved": false
+        },
+        {
+          "path": "docs/chapter-07/artwork/review/monorail-controls/E06b_exchange_washed_v01_314x206.png",
+          "tier": "proposedCalibrated",
+          "role": "/washed/exchange",
+          "approved": false
+        },
+        {
+          "path": "docs/chapter-07/artwork/review/monorail-controls/E06b_riverside_washed_v01_314x206.png",
+          "tier": "proposedCalibrated",
+          "role": "/washed/riverside",
+          "approved": false
+        },
+        {
+          "path": "docs/chapter-07/artwork/review/monorail-controls/E06c_all_dark_v01_314x206.png",
+          "tier": "proposedCalibrated",
+          "role": "/dark/all",
+          "approved": false
+        }
+      ]
+    },
+    {
+      "id": "E07",
+      "status": "two-hazard-variants-pending-owner-visual-review",
+      "coverage": "registered-source-present",
+      "approved": false,
+      "files": [
+        {
+          "path": "docs/chapter-07/artwork/review/monorail-hazard/E07a_increased_city_rolling_v01_314x206.png",
+          "tier": "proposedCalibrated",
+          "role": "",
+          "approved": false
+        }
+      ]
+    },
+    {
+      "id": "E07/increased",
+      "status": "single-hazard-variant-pending-owner-review",
+      "coverage": "registered-source-present",
+      "approved": false,
+      "files": [
+        {
+          "path": "docs/chapter-07/artwork/review/monorail-hazard/E07a_increased_city_rolling_v01_314x206.png",
+          "tier": "proposedCalibrated",
+          "role": "/increased",
+          "approved": false
+        }
+      ]
+    },
+    {
+      "id": "E07/decreased",
+      "status": "single-hazard-variant-pending-owner-review",
+      "coverage": "registered-source-present",
+      "approved": false,
+      "files": [
+        {
+          "path": "docs/chapter-07/artwork/review/monorail-hazard/E07b_decreased_city_rolling_v01_314x206.png",
+          "tier": "proposedCalibrated",
+          "role": "/decreased",
+          "approved": false
+        }
+      ]
+    },
+    {
+      "id": "E08",
+      "status": "one-assembly-camera-two-switch-states-pending-owner-review",
+      "coverage": "registered-source-present",
+      "approved": false,
+      "files": [
+        {
+          "path": "docs/chapter-07/artwork/review/monorail-motion/E08a_motion_run_v01_314x206.png",
+          "tier": "proposedCalibrated",
+          "role": "",
+          "approved": false
+        }
+      ]
+    },
+    {
+      "id": "E08/motion_stopped",
+      "status": "local-switch-state-candidate-pending-owner-review",
+      "coverage": "registered-source-present",
+      "approved": false,
+      "files": [
+        {
+          "path": "docs/chapter-07/artwork/review/monorail-motion/E08b_motion_stop_v01_314x206.png",
+          "tier": "proposedCalibrated",
+          "role": "/stop",
+          "approved": false
+        }
+      ]
+    },
+    {
+      "id": "E09",
+      "status": "one-door-camera-two-states-pending-owner-review",
+      "coverage": "registered-source-present",
+      "approved": false,
+      "files": [
+        {
+          "path": "docs/chapter-07/artwork/review/monorail-door/E09a_door_closed_v01_314x206.png",
+          "tier": "proposedCalibrated",
+          "role": "",
+          "approved": false
+        }
+      ]
+    },
+    {
+      "id": "E09/ajar",
+      "status": "local-door-release-state-candidate-pending-owner-review",
+      "coverage": "registered-source-present",
+      "approved": false,
+      "files": [
+        {
+          "path": "docs/chapter-07/artwork/review/monorail-door/E09b_door_ajar_v01_314x206.png",
+          "tier": "proposedCalibrated",
+          "role": "/ajar",
+          "approved": false
+        }
+      ]
+    },
+    {
+      "id": "E10",
+      "status": "one-chamber-camera-two-motion-states-pending-owner-review",
+      "coverage": "registered-source-present",
+      "approved": false,
+      "files": [
+        {
+          "path": "docs/chapter-07/artwork/review/monorail-chamber/E10b_chamber_leaning_v01_314x206.png",
+          "tier": "proposedCalibrated",
+          "role": "",
+          "approved": false
+        }
+      ]
+    },
+    {
+      "id": "E10/stationary",
+      "status": "local-motion-state-candidates-pending-owner-review",
+      "coverage": "registered-source-present",
+      "approved": false,
+      "files": [
+        {
+          "path": "docs/chapter-07/artwork/review/monorail-chamber/E10a_chamber_level_v01_314x206.png",
+          "tier": "proposedCalibrated",
+          "role": "/level",
+          "approved": false
+        },
+        {
+          "path": "docs/chapter-07/artwork/review/monorail-chamber/E10b_chamber_leaning_v01_314x206.png",
+          "tier": "proposedCalibrated",
+          "role": "/leaning",
+          "approved": false
+        }
+      ]
+    },
+    {
+      "id": "E11",
+      "status": "one-five-deck-playback-cabinet-candidate-pending-owner-review",
+      "coverage": "registered-source-present",
+      "approved": false,
+      "files": [
+        {
+          "path": "docs/chapter-07/artwork/review/monorail-video/E11_video_cabinet_v01_314x206.png",
+          "tier": "proposedCalibrated",
+          "role": "",
+          "approved": false
+        }
+      ]
+    },
+    {
+      "id": "E12",
+      "status": "one-receiving-approach-candidate-pending-owner-review",
+      "coverage": "registered-source-present",
+      "approved": false,
+      "files": [
+        {
+          "path": "docs/chapter-07/artwork/review/monorail-receiving/E12_receiving_v01_314x206.png",
+          "tier": "proposedCalibrated",
+          "role": "",
+          "approved": false
+        }
+      ]
+    },
+    {
+      "id": "P06/ch7_monorail_attendant:default",
+      "status": "candidate-pending-owner-review",
+      "coverage": "registered-source-present",
+      "approved": false,
+      "files": [
+        {
+          "path": "docs/chapter-07/artwork/review/monorail-attendant-portrait/P06a_monorail_attendant_bg_v01_564x278.png",
+          "tier": "proposedCalibrated",
+          "role": "/background",
+          "approved": false
+        },
+        {
+          "path": "docs/chapter-07/artwork/review/monorail-attendant-portrait/P06b_monorail_attendant_fg_v01_564x278.png",
+          "tier": "proposedCalibrated",
+          "role": "/foreground",
+          "approved": false
+        },
+        {
+          "path": "docs/chapter-07/artwork/review/monorail-attendant-portrait/P06_monorail_attendant_composite_v01_564x278.png",
+          "tier": "proposedCalibrated",
+          "role": "/composite",
+          "approved": false
+        }
+      ]
+    }
+  ],
+  "verifiedAssets": [
+    {
+      "path": "docs/chapter-07/artwork/review/monorail-station-pilot/title-v02/E01_monorail_station_v02_larger_title_314x206.png",
+      "dimensions": [
+        314,
+        206
+      ],
+      "mode": "RGB",
+      "sha256": "cd551bde695be267d509d0eb568de3d6911deadff725218b47273f8867634797",
+      "gitBlob": "37ad42857c8f216d430fccf32bdd1b4b79bae162",
+      "preview": "docs/chapter-07/artwork/review/monorail-station-pilot/title-v02/E01_monorail_station_v02_larger_title_4x.png",
+      "exactNN4x": true,
+      "previewSHA256": "b3c7267947f8669f8712782b8bc2695b859509b7074ffd9cdc85d750b9ba3c9a",
+      "previewGitBlob": "cfa291c83cd2cc651af534323f2396f462f33f41",
+      "deltaMaskVerified": true,
+      "role": "production-candidate"
+    },
+    {
+      "path": "docs/chapter-07/artwork/review/monorail-station-pilot/E02_monorail_booth_v01_314x206.png",
+      "dimensions": [
+        314,
+        206
+      ],
+      "mode": "RGB",
+      "sha256": "01ecaf86107de26d42c2ca337158bebd7aa40833415541156bc9ea1f382cdce3",
+      "gitBlob": "0c7319c97b51e9903cf7cca83ca8299fd64f5b43",
+      "preview": "docs/chapter-07/artwork/review/monorail-station-pilot/E02_monorail_booth_v01_4x.png",
+      "exactNN4x": true,
+      "previewSHA256": "aed596356f9df42c3f75b0288c29743c18fa6a9c596884f65e8250ec473091fa",
+      "previewGitBlob": "459240323b0663903499702c48f2e8c68895db7d",
+      "deltaMaskVerified": null,
+      "role": "production-candidate"
+    },
+    {
+      "path": "docs/chapter-07/artwork/review/monorail-route-map/E03a_monorail_map_v01_314x206.png",
+      "dimensions": [
+        314,
+        206
+      ],
+      "mode": "RGB",
+      "sha256": "aa7891fd748b482f8872622e95c9982b94465da68c5ff1081d718ffd8413e78c",
+      "gitBlob": "906e248a3968b9530914ee59e60412f1c10a44a5",
+      "preview": "docs/chapter-07/artwork/review/monorail-route-map/E03a_monorail_map_v01_4x.png",
+      "exactNN4x": true,
+      "previewSHA256": "886bcc1aed431530239b129d9e19be97e2f738343efa32ef1bd764d136349abc",
+      "previewGitBlob": "8060972b764e7af475ecb9133e43f732c0aaa122",
+      "deltaMaskVerified": true,
+      "role": "production-candidate"
+    },
+    {
+      "path": "docs/chapter-07/artwork/review/monorail-route-map/E03b_city_preview_v01_314x206.png",
+      "dimensions": [
+        314,
+        206
+      ],
+      "mode": "RGB",
+      "sha256": "923b5e4abd3fdc2602ed35d8f46877fda4b3006c7e9ca3fa0e5a9835a55e6ad9",
+      "gitBlob": "3882ccef238155474cde1398f33012618b6954aa",
+      "preview": "docs/chapter-07/artwork/review/monorail-route-map/E03b_city_preview_v01_4x.png",
+      "exactNN4x": true,
+      "previewSHA256": "a3ecfaade9d8515c8b8f0c43db1b6306587e0f327503a634e91f8fa6e743db65",
+      "previewGitBlob": "d7ba41f37ab6df362da6a1545a58f88276946acf",
+      "deltaMaskVerified": true,
+      "role": "production-candidate"
+    },
+    {
+      "path": "docs/chapter-07/artwork/review/monorail-route-map/E03c_residential_preview_v01_314x206.png",
+      "dimensions": [
+        314,
+        206
+      ],
+      "mode": "RGB",
+      "sha256": "90be164d64511e28ac92965c06601b37fb6de0c77b6d679b6b90d28ce8cdbb00",
+      "gitBlob": "83f49903a51c43bb649ef1035f23a50bf0d10dfe",
+      "preview": "docs/chapter-07/artwork/review/monorail-route-map/E03c_residential_preview_v01_4x.png",
+      "exactNN4x": true,
+      "previewSHA256": "b0b2352be5b7e087cdbaaa7bce36625f1c6799cc3422abfbd913357cf8f39d94",
+      "previewGitBlob": "a9088fff30462f33a3374d8fc903dba69233b756",
+      "deltaMaskVerified": true,
+      "role": "production-candidate"
+    },
+    {
+      "path": "docs/chapter-07/artwork/review/monorail-route-map/E03d_exchange_preview_v01_314x206.png",
+      "dimensions": [
+        314,
+        206
+      ],
+      "mode": "RGB",
+      "sha256": "a2bdf06e2945c64c4faa7f637cb673faff19eecb0838cccdba1cdb5c9ca545b0",
+      "gitBlob": "f19c31533eeb70f1f0fb0d3ba2bff8cc92431a8f",
+      "preview": "docs/chapter-07/artwork/review/monorail-route-map/E03d_exchange_preview_v01_4x.png",
+      "exactNN4x": true,
+      "previewSHA256": "4db644f268ab588adbf40fa2424d34828f306f0383556df339096cdb1cb01383",
+      "previewGitBlob": "7309138a86fbe87fac44bc7e4ab7232536c7979d",
+      "deltaMaskVerified": true,
+      "role": "production-candidate"
+    },
+    {
+      "path": "docs/chapter-07/artwork/review/monorail-route-map/E03e_riverside_preview_v01_314x206.png",
+      "dimensions": [
+        314,
+        206
+      ],
+      "mode": "RGB",
+      "sha256": "6e8bbe6d8e25f0b3c500741d1f903e47fafecec3521fb60f2c6e9a2b3fe55255",
+      "gitBlob": "04ef9b9cf9991e9ce8d9d348a7d8eaf9e486d395",
+      "preview": "docs/chapter-07/artwork/review/monorail-route-map/E03e_riverside_preview_v01_4x.png",
+      "exactNN4x": true,
+      "previewSHA256": "ee4d812d312cb7f815132f2713d2e1f92f1e5b1ff4236ff266bf673d1321d711",
+      "previewGitBlob": "ad0af32cd10588db2fa10e45572b906d1e4fcad1",
+      "deltaMaskVerified": true,
+      "role": "production-candidate"
+    },
+    {
+      "path": "docs/chapter-07/artwork/review/monorail-pressure/E04a_underplatform_normal_v01_314x206.png",
+      "dimensions": [
+        314,
+        206
+      ],
+      "mode": "RGB",
+      "sha256": "87bef03dec3a9c50301993f72161105f17abf05bd25a33d717eafd6a240ac6bb",
+      "gitBlob": "26d0308b2d7e989b7a58ca80f2c9cb302f3525b6",
+      "preview": "docs/chapter-07/artwork/review/monorail-pressure/E04a_underplatform_normal_v01_4x.png",
+      "exactNN4x": true,
+      "previewSHA256": "48851efbeda18d81fafa4ae08395f463a25e76586486bdeee3c31b80798774be",
+      "previewGitBlob": "9d315011940949f71635acae5ba5790b81297ac8",
+      "deltaMaskVerified": true,
+      "role": "selected-approved"
+    },
+    {
+      "path": "docs/chapter-07/artwork/review/monorail-pressure/E04b_pressure_increased_v01_314x206.png",
+      "dimensions": [
+        314,
+        206
+      ],
+      "mode": "RGB",
+      "sha256": "d6fe8f2a72ad95e9f940f0ae90e6c7bc94f1006343e0402dc65ccd7991f44172",
+      "gitBlob": "5e8f18541aca52933504f6ae7d97bf0f1863e9f2",
+      "preview": "docs/chapter-07/artwork/review/monorail-pressure/E04b_pressure_increased_v01_4x.png",
+      "exactNN4x": true,
+      "previewSHA256": "c741234a98af4c3cfc77f4c0204c846ee38ce9aed6cbd32e5c280f5eb2fe04d6",
+      "previewGitBlob": "b1100bf4abeb437a02a64002ce5a0f099f9ca711",
+      "deltaMaskVerified": true,
+      "role": "selected-approved"
+    },
+    {
+      "path": "docs/chapter-07/artwork/review/monorail-pressure/E04c_pressure_decreased_v01_314x206.png",
+      "dimensions": [
+        314,
+        206
+      ],
+      "mode": "RGB",
+      "sha256": "b5e7bac7a16932ada1c8ffbedeaafa476320e6b3dcf7e8ce1df179abc7fe773e",
+      "gitBlob": "7e6cdaea3f66e349aae57a570bb8ac479b75ef5f",
+      "preview": "docs/chapter-07/artwork/review/monorail-pressure/E04c_pressure_decreased_v01_4x.png",
+      "exactNN4x": true,
+      "previewSHA256": "502716d01361d3881c5dce62a4f93e1df70c9a40d2cc6b4ecc7f45c83257644d",
+      "previewGitBlob": "6fbdc62815d1d1584c5918974e90d4b52bca2965",
+      "deltaMaskVerified": true,
+      "role": "selected-approved"
+    },
+    {
+      "path": "docs/chapter-07/artwork/review/monorail-carriage/E05a_city_clean_v01_314x206.png",
+      "dimensions": [
+        314,
+        206
+      ],
+      "mode": "RGB",
+      "sha256": "5dcb8c6ace6d7dbfc4c710e6b45c5bf1e30ac70389a759fb3203d8ab14dfc112",
+      "gitBlob": "7865d6e380041910ddd6349075765393f8029cf6",
+      "preview": "docs/chapter-07/artwork/review/monorail-carriage/E05a_city_clean_v01_4x.png",
+      "exactNN4x": true,
+      "previewSHA256": "6a4f912c78876bea83daf618b620f1a021e9161c88d888fbde69ca4f585565fb",
+      "previewGitBlob": "eab15f84127f73db0098ccbc3fda4286d8b8019d",
+      "deltaMaskVerified": true,
+      "role": "production-candidate"
+    },
+    {
+      "path": "docs/chapter-07/artwork/review/monorail-carriage/E05b_residential_clean_v01_314x206.png",
+      "dimensions": [
+        314,
+        206
+      ],
+      "mode": "RGB",
+      "sha256": "3ea6f6f9485f620ece5b6be2cf3c5bd9232dee810d6c35448b4d81961280bb34",
+      "gitBlob": "3d39c6cca481c97ea61a5c5f54b834743207c671",
+      "preview": "docs/chapter-07/artwork/review/monorail-carriage/E05b_residential_clean_v01_4x.png",
+      "exactNN4x": true,
+      "previewSHA256": "53e6d43999ab2371980551790955b2e69791a5ea41e4297abb1ab2794ea66387",
+      "previewGitBlob": "3be5d4b94ee7266cb7626dc396cb83b7ad16cf30",
+      "deltaMaskVerified": true,
+      "role": "production-candidate"
+    },
+    {
+      "path": "docs/chapter-07/artwork/review/monorail-carriage/E05c_exchange_clean_v01_314x206.png",
+      "dimensions": [
+        314,
+        206
+      ],
+      "mode": "RGB",
+      "sha256": "703c40997d2e806a0b2936f0a8d707c547e2447d57e6501884a91a22be5d0647",
+      "gitBlob": "47ac91ac38fc881d292d684f9e275fa9d9c69edd",
+      "preview": "docs/chapter-07/artwork/review/monorail-carriage/E05c_exchange_clean_v01_4x.png",
+      "exactNN4x": true,
+      "previewSHA256": "05f8e5aa0f3d9d9faeff0d36c289996536a8df95b7dfa3da4be7c9a3bb8b930a",
+      "previewGitBlob": "a41c1d5c5bf14611511f5609f593fb99ff14a925",
+      "deltaMaskVerified": true,
+      "role": "production-candidate"
+    },
+    {
+      "path": "docs/chapter-07/artwork/review/monorail-carriage/E05d_riverside_clean_v01_314x206.png",
+      "dimensions": [
+        314,
+        206
+      ],
+      "mode": "RGB",
+      "sha256": "0ebb34d33130d3213403e5985c57fc0b9ac49a6ee116702640cf9e4969136957",
+      "gitBlob": "37e1fc83a2a38a1c042919a8d9af180391557942",
+      "preview": "docs/chapter-07/artwork/review/monorail-carriage/E05d_riverside_clean_v01_4x.png",
+      "exactNN4x": true,
+      "previewSHA256": "787aed06c336502bab59aa642526e2e60503b3ca0714435cc7536b4abc2d65e1",
+      "previewGitBlob": "f0ead205979dd20910dc7c9c134bbad897d8a1d9",
+      "deltaMaskVerified": true,
+      "role": "production-candidate"
+    },
+    {
+      "path": "docs/chapter-07/artwork/review/monorail-display/E05e_city_scanlines_v01_314x206.png",
+      "dimensions": [
+        314,
+        206
+      ],
+      "mode": "RGB",
+      "sha256": "4593876aeb7c8d91890ac45c1a01d261ea3e286144fcd4691cccae76b14e460c",
+      "gitBlob": "4b1a0b39bc327e9a1e1abda86ba17ae3336048e5",
+      "preview": "docs/chapter-07/artwork/review/monorail-display/E05e_city_scanlines_v01_4x.png",
+      "exactNN4x": true,
+      "previewSHA256": "f41cb533741552b96d533b4e2d8338111c6b7bac7f35507f7294e327c2e46a82",
+      "previewGitBlob": "58d50b344f3456559368f1edee472fda928fda44",
+      "deltaMaskVerified": true,
+      "role": "production-candidate"
+    },
+    {
+      "path": "docs/chapter-07/artwork/review/monorail-display/E05e_residential_scanlines_v01_314x206.png",
+      "dimensions": [
+        314,
+        206
+      ],
+      "mode": "RGB",
+      "sha256": "2990c1f2295a972640fce2809e3c77c6b47fb284fcc0ed16e35602f20199d268",
+      "gitBlob": "baa8a9cb7d49fb25a30bf43cc9406897614b02bf",
+      "preview": "docs/chapter-07/artwork/review/monorail-display/E05e_residential_scanlines_v01_4x.png",
+      "exactNN4x": true,
+      "previewSHA256": "386e062b6a765a821aabb78ae6a7280d20314a6bdb925502b5f7f30b4ef27f13",
+      "previewGitBlob": "8f7c95af28f6199fa707d7da3abb180cd8cda970",
+      "deltaMaskVerified": true,
+      "role": "production-candidate"
+    },
+    {
+      "path": "docs/chapter-07/artwork/review/monorail-display/E05e_exchange_scanlines_v01_314x206.png",
+      "dimensions": [
+        314,
+        206
+      ],
+      "mode": "RGB",
+      "sha256": "8f807fcc2b8a1c8ee3bc6b6a7fbfc1d82e5450cfd76a224640bdbdbc576ee07b",
+      "gitBlob": "4476e5e0a4007caebef1d0575bde545f6da51ab9",
+      "preview": "docs/chapter-07/artwork/review/monorail-display/E05e_exchange_scanlines_v01_4x.png",
+      "exactNN4x": true,
+      "previewSHA256": "b78d994491ce451ca4e98c5a180a4cb8d9c0a6ff26910b5e2267d6b03cd97f08",
+      "previewGitBlob": "fe2fa36b94889bbff76e2e1ab35fbe4c10638b93",
+      "deltaMaskVerified": true,
+      "role": "production-candidate"
+    },
+    {
+      "path": "docs/chapter-07/artwork/review/monorail-display/E05e_riverside_scanlines_v01_314x206.png",
+      "dimensions": [
+        314,
+        206
+      ],
+      "mode": "RGB",
+      "sha256": "17ba7732c9dd198e9068dc854c36651492cbc6d64d9a53997355d06eddf7aa25",
+      "gitBlob": "3f9f8a98701e5553ec35ce8b1f11a59d4b954530",
+      "preview": "docs/chapter-07/artwork/review/monorail-display/E05e_riverside_scanlines_v01_4x.png",
+      "exactNN4x": true,
+      "previewSHA256": "45e37d17fd42c0772023f9cc8e2adaee9f993402e873d0cff1290b21e0f8c560",
+      "previewGitBlob": "39e145940a7676f4cf5b15932a9d20e37bba0093",
+      "deltaMaskVerified": true,
+      "role": "production-candidate"
+    },
+    {
+      "path": "docs/chapter-07/artwork/review/monorail-display/E05f_city_rolling_v01_314x206.png",
+      "dimensions": [
+        314,
+        206
+      ],
+      "mode": "RGB",
+      "sha256": "c539d3efc0b8c6f3b09bb0d619161ae8dfb9ade08a65e699b92c3d8cf874a660",
+      "gitBlob": "fea573d7c1cc68538bf790501a9e674316f03bba",
+      "preview": "docs/chapter-07/artwork/review/monorail-display/E05f_city_rolling_v01_4x.png",
+      "exactNN4x": true,
+      "previewSHA256": "64555f747f0ebf2a8391131ce816a1a7c1c36da52203848e4f320062e599d364",
+      "previewGitBlob": "fbcd796a5eda38109cff85b27a7bd68516806b3a",
+      "deltaMaskVerified": true,
+      "role": "production-candidate"
+    },
+    {
+      "path": "docs/chapter-07/artwork/review/monorail-display/E05f_residential_rolling_v01_314x206.png",
+      "dimensions": [
+        314,
+        206
+      ],
+      "mode": "RGB",
+      "sha256": "08b8e19cfe43446b2b119f8142a8393060e14749adfd9bf41644b15960faa47b",
+      "gitBlob": "a2e3f8a034052602ac57eb11c64cdff67e6278ae",
+      "preview": "docs/chapter-07/artwork/review/monorail-display/E05f_residential_rolling_v01_4x.png",
+      "exactNN4x": true,
+      "previewSHA256": "e82dda210b44a4512d150995c2f1658ce2eefdeb27289162ac34b2d7aba33977",
+      "previewGitBlob": "29503e0b3531ff15e964ab8a3bcf5abd10854a3b",
+      "deltaMaskVerified": true,
+      "role": "production-candidate"
+    },
+    {
+      "path": "docs/chapter-07/artwork/review/monorail-display/E05f_exchange_rolling_v01_314x206.png",
+      "dimensions": [
+        314,
+        206
+      ],
+      "mode": "RGB",
+      "sha256": "53fcd7ad2cef5ecce50718079528b972c2eec321500556d4fa1f62f0326c237c",
+      "gitBlob": "3cbfdd9705acefa8cd1de99d60a3636443eb6105",
+      "preview": "docs/chapter-07/artwork/review/monorail-display/E05f_exchange_rolling_v01_4x.png",
+      "exactNN4x": true,
+      "previewSHA256": "e6834fd915c34ce4481e56f0a71edd506cba7ea87fe3ab05fdd6aca03a6b0522",
+      "previewGitBlob": "a00934771ecf438699ec5c684df2a6ccac9fed0e",
+      "deltaMaskVerified": true,
+      "role": "production-candidate"
+    },
+    {
+      "path": "docs/chapter-07/artwork/review/monorail-display/E05f_riverside_rolling_v01_314x206.png",
+      "dimensions": [
+        314,
+        206
+      ],
+      "mode": "RGB",
+      "sha256": "eee2ebdd48867fcf0305a0061cf7db3a5e1ff5a242a239b910f631ef12ea2934",
+      "gitBlob": "fd5640221769dffab04444021a6bad882c6aeaf3",
+      "preview": "docs/chapter-07/artwork/review/monorail-display/E05f_riverside_rolling_v01_4x.png",
+      "exactNN4x": true,
+      "previewSHA256": "1fde0f46748cb000d499c9a86bf815579a4d289da5d366c1fe5e1c284069df1e",
+      "previewGitBlob": "e67d755808de4494d26be72cf62897db3cacfc9c",
+      "deltaMaskVerified": true,
+      "role": "production-candidate"
+    },
+    {
+      "path": "docs/chapter-07/artwork/review/monorail-display/E05g_city_dark_v01_314x206.png",
+      "dimensions": [
+        314,
+        206
+      ],
+      "mode": "RGB",
+      "sha256": "ab27731c6bccb8d9cd1bddde810e4bf6b926b121c25b8209824b5f8d1e980cbf",
+      "gitBlob": "2ffb085f43d8ef06e67021e7f8c6fb5b341929d1",
+      "preview": "docs/chapter-07/artwork/review/monorail-display/E05g_city_dark_v01_4x.png",
+      "exactNN4x": true,
+      "previewSHA256": "44349049bf8bf87608ffacb79fe72aa8396761822b63c40e2b3ee01b0fdbb623",
+      "previewGitBlob": "2fab2efaa17d5212578413bf3f0fd451ec5e0f9b",
+      "deltaMaskVerified": true,
+      "role": "production-candidate"
+    },
+    {
+      "path": "docs/chapter-07/artwork/review/monorail-display/E05g_residential_dark_v01_314x206.png",
+      "dimensions": [
+        314,
+        206
+      ],
+      "mode": "RGB",
+      "sha256": "d8057b15099435d9160845211eee5c7ad279e7405ca3f8f3118a3c88c989e4a4",
+      "gitBlob": "c222e9423372ac60d449d7cb04d6d597450468e0",
+      "preview": "docs/chapter-07/artwork/review/monorail-display/E05g_residential_dark_v01_4x.png",
+      "exactNN4x": true,
+      "previewSHA256": "3ebf5e84b7be4b9ae37669ac70f76b404d5035c9021f9ead4d4da88353f79dea",
+      "previewGitBlob": "e5a20b9eea335c3d7832163ad2af8b9d25596a84",
+      "deltaMaskVerified": true,
+      "role": "production-candidate"
+    },
+    {
+      "path": "docs/chapter-07/artwork/review/monorail-display/E05g_exchange_dark_v01_314x206.png",
+      "dimensions": [
+        314,
+        206
+      ],
+      "mode": "RGB",
+      "sha256": "04aa4148fee4872eb36854a97957c3b38ff3041f5e61e7035b88364a9db172bc",
+      "gitBlob": "7d5c71ad7272a7078f83d6d2af9af0ae375dd756",
+      "preview": "docs/chapter-07/artwork/review/monorail-display/E05g_exchange_dark_v01_4x.png",
+      "exactNN4x": true,
+      "previewSHA256": "c29daac792b4d743a954cfea1acad79749ba8ab68b2d5f0385d3cc2330f237ff",
+      "previewGitBlob": "b0113cd94b8bcfd9353aaf73055806e7c2a7cdcb",
+      "deltaMaskVerified": true,
+      "role": "production-candidate"
+    },
+    {
+      "path": "docs/chapter-07/artwork/review/monorail-display/E05g_riverside_dark_v01_314x206.png",
+      "dimensions": [
+        314,
+        206
+      ],
+      "mode": "RGB",
+      "sha256": "a372daa60edc73c01b4dedac9e3dc8f31e1ec4b3e27bf401c208e66e1a38f15d",
+      "gitBlob": "8c148721a6ae3ec075fc138ba24d300ad2f0db85",
+      "preview": "docs/chapter-07/artwork/review/monorail-display/E05g_riverside_dark_v01_4x.png",
+      "exactNN4x": true,
+      "previewSHA256": "3fe262e0c523bae94d8feb65f70297819a02879df36e02111f57d214b35e312d",
+      "previewGitBlob": "423c0dcfa0cd760f6bc528f0b721197f75b05443",
+      "deltaMaskVerified": true,
+      "role": "production-candidate"
+    },
+    {
+      "path": "docs/chapter-07/artwork/review/monorail-display/E05h_city_washed_v01_314x206.png",
+      "dimensions": [
+        314,
+        206
+      ],
+      "mode": "RGB",
+      "sha256": "8cc0c4cfed70423b5f9296cf9f5c66b58d7fd30a81ef5ccb59738a32597edd08",
+      "gitBlob": "26f9d924c6b8c87e042b91ce07bd833e5858924c",
+      "preview": "docs/chapter-07/artwork/review/monorail-display/E05h_city_washed_v01_4x.png",
+      "exactNN4x": true,
+      "previewSHA256": "9116a4ca2ff09287d2d505542fdd7695b521289716c3ee7b5fd691ccd04f0c70",
+      "previewGitBlob": "fb27abfc8f484e677b11dbaa2d33f51913a56954",
+      "deltaMaskVerified": true,
+      "role": "production-candidate"
+    },
+    {
+      "path": "docs/chapter-07/artwork/review/monorail-display/E05h_residential_washed_v01_314x206.png",
+      "dimensions": [
+        314,
+        206
+      ],
+      "mode": "RGB",
+      "sha256": "31096cf145dbfc6f2439e4dc01dff95f802828a91c9a313d8f7d633da317169a",
+      "gitBlob": "b51ef6de74a1300cdb334dad77adeaacdab33f66",
+      "preview": "docs/chapter-07/artwork/review/monorail-display/E05h_residential_washed_v01_4x.png",
+      "exactNN4x": true,
+      "previewSHA256": "781297eb7b7c4545ff3e47e4e4b6b8e747144f3b196a6c38a50948086dd151b9",
+      "previewGitBlob": "99f4259abeffc2aee4f1a64176105b6a07fe6130",
+      "deltaMaskVerified": true,
+      "role": "production-candidate"
+    },
+    {
+      "path": "docs/chapter-07/artwork/review/monorail-display/E05h_exchange_washed_v01_314x206.png",
+      "dimensions": [
+        314,
+        206
+      ],
+      "mode": "RGB",
+      "sha256": "31ade7471dde1162e839f4b72f37dee2e796db8cd8c9708f6783d5546c1a10b3",
+      "gitBlob": "7cdc7afa1d4e04fad821676886a42eb8181987a1",
+      "preview": "docs/chapter-07/artwork/review/monorail-display/E05h_exchange_washed_v01_4x.png",
+      "exactNN4x": true,
+      "previewSHA256": "6e78ee28ac452b107f47db85e9b223730ab4fb72eecb50a84d254874c7321a41",
+      "previewGitBlob": "ef2f7b37681aa64a5e2ac861881ee4cb638d698d",
+      "deltaMaskVerified": true,
+      "role": "production-candidate"
+    },
+    {
+      "path": "docs/chapter-07/artwork/review/monorail-display/E05h_riverside_washed_v01_314x206.png",
+      "dimensions": [
+        314,
+        206
+      ],
+      "mode": "RGB",
+      "sha256": "40eb7a20aacb7bb4a52e26701c98de1f4e8890811129c0c936ad0212ba807f70",
+      "gitBlob": "6a5afb2a4abd1e10b8540d42d11f6a7987067dae",
+      "preview": "docs/chapter-07/artwork/review/monorail-display/E05h_riverside_washed_v01_4x.png",
+      "exactNN4x": true,
+      "previewSHA256": "4f5eedd92cf86c667961e57602ac12ef03dfa2e7b3523837ee876c1b2137d4dc",
+      "previewGitBlob": "0b4686de6d6cb41df9281f2a8938e1ab5d25965c",
+      "deltaMaskVerified": true,
+      "role": "production-candidate"
+    },
+    {
+      "path": "docs/chapter-07/artwork/review/monorail-display/E05i_city_stable_v01_314x206.png",
+      "dimensions": [
+        314,
+        206
+      ],
+      "mode": "RGB",
+      "sha256": "e866a24853eb69eb0b34fd4e55fd78119f972f0a54a506e5a034de8761ad042b",
+      "gitBlob": "4dee89624b4f0da36f071dae10a82c86adc076e7",
+      "preview": "docs/chapter-07/artwork/review/monorail-display/E05i_city_stable_v01_4x.png",
+      "exactNN4x": true,
+      "previewSHA256": "04af67cb6cd807496f32de0abb628bc4d5a2a18576e2f2b9f12a1a1c34f04e22",
+      "previewGitBlob": "f0cd934541f7e36e39bdfd229780661e9b2728e2",
+      "deltaMaskVerified": true,
+      "role": "production-candidate"
+    },
+    {
+      "path": "docs/chapter-07/artwork/review/monorail-display/E05i_residential_stable_v01_314x206.png",
+      "dimensions": [
+        314,
+        206
+      ],
+      "mode": "RGB",
+      "sha256": "fad09fb5b7a8bae2bc5d62eff624d1d21995cf4f39436757b93060aeee781828",
+      "gitBlob": "b1023dd721067ef75daa68c371cdafcedf505117",
+      "preview": "docs/chapter-07/artwork/review/monorail-display/E05i_residential_stable_v01_4x.png",
+      "exactNN4x": true,
+      "previewSHA256": "a0d8639fbc52ad7fa7ace5ffd12e9e667732f642d11eb1f7476614e94d2d65dc",
+      "previewGitBlob": "68e91f557c410fd8c42470064c60a2a881b7f208",
+      "deltaMaskVerified": true,
+      "role": "production-candidate"
+    },
+    {
+      "path": "docs/chapter-07/artwork/review/monorail-display/E05i_exchange_stable_v01_314x206.png",
+      "dimensions": [
+        314,
+        206
+      ],
+      "mode": "RGB",
+      "sha256": "95f7ae77ad74f7d34810777937a4018e0ea0ed640be5f2e7db665ed9229d60c0",
+      "gitBlob": "3b34b672f4271f6e9c2e21d6660ea63dd44e8b2c",
+      "preview": "docs/chapter-07/artwork/review/monorail-display/E05i_exchange_stable_v01_4x.png",
+      "exactNN4x": true,
+      "previewSHA256": "94b28cb641f446abbfcdb575af9a96eaf91700d0e99186661f3133cb44d3797c",
+      "previewGitBlob": "6b8edf5ed25d70d0dc486d6ba36c2f48205730d2",
+      "deltaMaskVerified": true,
+      "role": "production-candidate"
+    },
+    {
+      "path": "docs/chapter-07/artwork/review/monorail-display/E05i_riverside_stable_v01_314x206.png",
+      "dimensions": [
+        314,
+        206
+      ],
+      "mode": "RGB",
+      "sha256": "bc84ecdcace087117e5e304390bd8a88689cf2f42e1e3abcb03e5f80ef491d77",
+      "gitBlob": "32e256de8ae11c4f053ce46d7ba809942ec627ae",
+      "preview": "docs/chapter-07/artwork/review/monorail-display/E05i_riverside_stable_v01_4x.png",
+      "exactNN4x": true,
+      "previewSHA256": "4fcc2c8a9d8803041d03952c32a3c724fe5f5b40344fa633a434ac2e2b605846",
+      "previewGitBlob": "79eb91d281af330a69905a1046ed852361edd6b4",
+      "deltaMaskVerified": true,
+      "role": "production-candidate"
+    },
+    {
+      "path": "docs/chapter-07/artwork/review/monorail-display/E05j_city_stable_washed_v01_314x206.png",
+      "dimensions": [
+        314,
+        206
+      ],
+      "mode": "RGB",
+      "sha256": "ec256be96a5351f165c576547f899d620cff27db4a23194d73cbcc1081d462f7",
+      "gitBlob": "f02d8f0487a819bcd375f86bdd558159f9918510",
+      "preview": "docs/chapter-07/artwork/review/monorail-display/E05j_city_stable_washed_v01_4x.png",
+      "exactNN4x": true,
+      "previewSHA256": "1e16a6e7eff5cc2ac1c1afba7c5780701c92aa121b486185647137ff72ee54b8",
+      "previewGitBlob": "58caaae5e121c8a2a174efbf10f72f0258486b5c",
+      "deltaMaskVerified": true,
+      "role": "production-candidate"
+    },
+    {
+      "path": "docs/chapter-07/artwork/review/monorail-display/E05j_residential_stable_washed_v01_314x206.png",
+      "dimensions": [
+        314,
+        206
+      ],
+      "mode": "RGB",
+      "sha256": "a84b64d154282d728854e5353b6e98c0a7def8e0eca612e6b0e579958df85c21",
+      "gitBlob": "91d5b5b5a1e68c700f0bf41aa8d23b8fa1793b37",
+      "preview": "docs/chapter-07/artwork/review/monorail-display/E05j_residential_stable_washed_v01_4x.png",
+      "exactNN4x": true,
+      "previewSHA256": "8539ff210b3a5897fc5e8805b5f76d4b47651c496ada955915ae234f65cbd527",
+      "previewGitBlob": "eaad754b1204108c7dafe79a5a2c68204bdf113f",
+      "deltaMaskVerified": true,
+      "role": "production-candidate"
+    },
+    {
+      "path": "docs/chapter-07/artwork/review/monorail-display/E05j_exchange_stable_washed_v01_314x206.png",
+      "dimensions": [
+        314,
+        206
+      ],
+      "mode": "RGB",
+      "sha256": "ecca5af12e37cf7935fa744a92e3663318dbddf52ee30c9679c8b5a57b974b4b",
+      "gitBlob": "0132f4f4aa42df5aea31097bde74e9c26b26a36a",
+      "preview": "docs/chapter-07/artwork/review/monorail-display/E05j_exchange_stable_washed_v01_4x.png",
+      "exactNN4x": true,
+      "previewSHA256": "22495ee720f3b436883564a34fdf48ff686ece213c13ce492dae58732bd37e04",
+      "previewGitBlob": "86f8a461eee4e18175adad36e9e26e2169a2ce4b",
+      "deltaMaskVerified": true,
+      "role": "production-candidate"
+    },
+    {
+      "path": "docs/chapter-07/artwork/review/monorail-display/E05j_riverside_stable_washed_v01_314x206.png",
+      "dimensions": [
+        314,
+        206
+      ],
+      "mode": "RGB",
+      "sha256": "cbdff2ed44f0fad5a223eaa0f1c83c51b534bbbaa017edba29ec273bb395338b",
+      "gitBlob": "4b8debe5676ff2e9fe6cd67376018d6de12381bc",
+      "preview": "docs/chapter-07/artwork/review/monorail-display/E05j_riverside_stable_washed_v01_4x.png",
+      "exactNN4x": true,
+      "previewSHA256": "1598cc20d392bbc31a653ec617ba525d58ce5e0ecc11880c5c3e6a4f05314c90",
+      "previewGitBlob": "6080ad138b23c7a4f54df71dfb6f1034c1747f52",
+      "deltaMaskVerified": true,
+      "role": "production-candidate"
+    },
+    {
+      "path": "docs/chapter-07/artwork/review/monorail-display/E05k_city_disabled_v01_314x206.png",
+      "dimensions": [
+        314,
+        206
+      ],
+      "mode": "RGB",
+      "sha256": "9c20190eab9820796c3ec96f9326f74891553c2c198556ece4a6ad03464fa023",
+      "gitBlob": "68f6b1cf7d3f91969a9fbf5441eb4eeb2fb76a61",
+      "preview": "docs/chapter-07/artwork/review/monorail-display/E05k_city_disabled_v01_4x.png",
+      "exactNN4x": true,
+      "previewSHA256": "2da1af7cad639f1961de0aaf1b3bd1460c651d3db8909703e42ea5d220462cb0",
+      "previewGitBlob": "78bdc67e04c1434b5c5b08f51eacffdf205db831",
+      "deltaMaskVerified": true,
+      "role": "production-candidate"
+    },
+    {
+      "path": "docs/chapter-07/artwork/review/monorail-display/E05k_residential_disabled_v01_314x206.png",
+      "dimensions": [
+        314,
+        206
+      ],
+      "mode": "RGB",
+      "sha256": "76a72895d2457513c6f6ce6b4c4e67fec9b2ece18d2960a8ed77ff65c885fa4c",
+      "gitBlob": "94d2db30276ad3e90a349d9a16b5aaf976720527",
+      "preview": "docs/chapter-07/artwork/review/monorail-display/E05k_residential_disabled_v01_4x.png",
+      "exactNN4x": true,
+      "previewSHA256": "0cb57a37b4ee5e0c4bbf7d3683f8f2ffc35d9df68c40659fbfa11a0977a17039",
+      "previewGitBlob": "9f713e9fc60b5b4998d248fd6dea161f70f37aff",
+      "deltaMaskVerified": true,
+      "role": "production-candidate"
+    },
+    {
+      "path": "docs/chapter-07/artwork/review/monorail-display/E05k_exchange_disabled_v01_314x206.png",
+      "dimensions": [
+        314,
+        206
+      ],
+      "mode": "RGB",
+      "sha256": "e17ff7c836a831f29388618738523c00f0318561b5ee4a3a72b2904fbeefb915",
+      "gitBlob": "1bf6e13ce267a51fc2d9583fffc5be0646c81f62",
+      "preview": "docs/chapter-07/artwork/review/monorail-display/E05k_exchange_disabled_v01_4x.png",
+      "exactNN4x": true,
+      "previewSHA256": "da22a8c6c5b6d42e05f63a053e12e4126a18c0be1151999c3c46ab8d329fb666",
+      "previewGitBlob": "4423c074378c6c92fb302fee2157b2212a472115",
+      "deltaMaskVerified": true,
+      "role": "production-candidate"
+    },
+    {
+      "path": "docs/chapter-07/artwork/review/monorail-display/E05k_riverside_disabled_v01_314x206.png",
+      "dimensions": [
+        314,
+        206
+      ],
+      "mode": "RGB",
+      "sha256": "9dfc88e89ce323387be36f0544145a86b37af715d6ecfcfbc62a4f2d82daea64",
+      "gitBlob": "9357ad182f83adc846287d318375a3af88d8b783",
+      "preview": "docs/chapter-07/artwork/review/monorail-display/E05k_riverside_disabled_v01_4x.png",
+      "exactNN4x": true,
+      "previewSHA256": "22d53132e209d16ea4120d262a4f735b179cfd77a351344f2f2dfb9a2160ae14",
+      "previewGitBlob": "e55c19da9094e51a049f753650385c540accff3f",
+      "deltaMaskVerified": true,
+      "role": "production-candidate"
+    },
+    {
+      "path": "docs/chapter-07/artwork/review/monorail-floor-panel/E05m_panel_loose_v01_314x206.png",
+      "dimensions": [
+        314,
+        206
+      ],
+      "mode": "RGB",
+      "sha256": "a13f731ab063dd47946fb684f6add9c73bb5e032284de8f545a23a376167a13c",
+      "gitBlob": "2ec7b0503dc80a4ebaffc344e847378d6e798068",
+      "preview": "docs/chapter-07/artwork/review/monorail-floor-panel/E05m_panel_loose_v01_4x.png",
+      "exactNN4x": true,
+      "previewSHA256": "9a08e5aa8d5ff438abcdd67084c82305e4f373d2f1b3a142d211fc2ba80dc06a",
+      "previewGitBlob": "31d3534d38c22393153448ff95fd076ea611971c",
+      "deltaMaskVerified": true,
+      "role": "production-candidate"
+    },
+    {
+      "path": "docs/chapter-07/artwork/review/monorail-floor-panel/E05n_panel_hanging_v01_314x206.png",
+      "dimensions": [
+        314,
+        206
+      ],
+      "mode": "RGB",
+      "sha256": "ac7a0eb24986cbf45e30651bacacd93d0847373b165925d7aa6ab41aaae8b78e",
+      "gitBlob": "2701a1e1190f8535e853ff3f73b9f083aefc51ed",
+      "preview": "docs/chapter-07/artwork/review/monorail-floor-panel/E05n_panel_hanging_v01_4x.png",
+      "exactNN4x": true,
+      "previewSHA256": "b677f07ced05d982c7ccaef50676ac8383b3c3fa2b272452b832ce5ba4108570",
+      "previewGitBlob": "44ad360452b0ea43d29f6224d370e56c3e576957",
+      "deltaMaskVerified": true,
+      "role": "production-candidate"
+    },
+    {
+      "path": "docs/chapter-07/artwork/review/monorail-floor-panel/E05o_panel_detached_v01_314x206.png",
+      "dimensions": [
+        314,
+        206
+      ],
+      "mode": "RGB",
+      "sha256": "6a27d5e273aeaa7e067cbce7b0869705424ca566e76192a91470ae76d8b5a3b3",
+      "gitBlob": "a63557a1e2b79448189c0fb5a01e397fa3773409",
+      "preview": "docs/chapter-07/artwork/review/monorail-floor-panel/E05o_panel_detached_v01_4x.png",
+      "exactNN4x": true,
+      "previewSHA256": "2ee90209b7a626a9c7a3bfd7ba3af0db2c85c1dae8f353a2afb7f067f782199a",
+      "previewGitBlob": "dc16603f626b4960decf498e7a42d2f42880734a",
+      "deltaMaskVerified": true,
+      "role": "production-candidate"
+    },
+    {
+      "path": "docs/chapter-07/artwork/review/monorail-arrival/E05p_platform_predeparture_closed_v01_314x206.png",
+      "dimensions": [
+        314,
+        206
+      ],
+      "mode": "RGB",
+      "sha256": "cd8a70778ba7f130c5014fc20ecaf73aba6214d8d1c8b9c008cc939fb42e9bfa",
+      "gitBlob": "32bda5d5307f21801cef8bdf3f45e50fc6189850",
+      "preview": "docs/chapter-07/artwork/review/monorail-arrival/E05p_platform_predeparture_closed_v01_4x.png",
+      "exactNN4x": true,
+      "previewSHA256": "592e42ad12ffe8ae87a03bbfa7d440de0f003d86c94638b344b0e60e0da5fa3d",
+      "previewGitBlob": "d3092a74095eb828a1555c2e86e457e40f50ee09",
+      "deltaMaskVerified": true,
+      "role": "production-candidate"
+    },
+    {
+      "path": "docs/chapter-07/artwork/review/monorail-arrival/E05q_platform_boarding_open_v01_314x206.png",
+      "dimensions": [
+        314,
+        206
+      ],
+      "mode": "RGB",
+      "sha256": "802432fa4839a248f5809fb8c0fbf81c90fda14372f195b46a4fc4397edabbc9",
+      "gitBlob": "140ae59ea6111a7e28cd92dbcf0ce1247f1c15e9",
+      "preview": "docs/chapter-07/artwork/review/monorail-arrival/E05q_platform_boarding_open_v01_4x.png",
+      "exactNN4x": true,
+      "previewSHA256": "b4f69ee578b2515db7d56a3cd5836eb5a72a0f180b4def139966c22c3d7e5c7a",
+      "previewGitBlob": "4bade6fa09a5b3723679618b4cc3d7fed6c20533",
+      "deltaMaskVerified": true,
+      "role": "production-candidate"
+    },
+    {
+      "path": "docs/chapter-07/artwork/review/monorail-arrival/E05r_arrival_playback_closed_v01_314x206.png",
+      "dimensions": [
+        314,
+        206
+      ],
+      "mode": "RGB",
+      "sha256": "601fa73180b2600af5dfe7d9d77d9568fbe5323fa8255058b8eb6909ce4f9dfb",
+      "gitBlob": "9e02f70645b91cebf82b5d858018b025b86b8434",
+      "preview": "docs/chapter-07/artwork/review/monorail-arrival/E05r_arrival_playback_closed_v01_4x.png",
+      "exactNN4x": true,
+      "previewSHA256": "d63302d41b3083fea2a860323caf5e7d34a2f151b6661dfd6569be96783e192f",
+      "previewGitBlob": "bad65e7a43b0139dbd62fdaf503965600d99dce7",
+      "deltaMaskVerified": true,
+      "role": "production-candidate"
+    },
+    {
+      "path": "docs/chapter-07/artwork/review/monorail-arrival/E05s_arrival_open_visible_v01_314x206.png",
+      "dimensions": [
+        314,
+        206
+      ],
+      "mode": "RGB",
+      "sha256": "5d3d41f2db05530b921ebf719bc227ac03d15db0533f3099b573f4113fbe017c",
+      "gitBlob": "d9852a447a5a76c8b33189c37db3abc00df73cca",
+      "preview": "docs/chapter-07/artwork/review/monorail-arrival/E05s_arrival_open_visible_v01_4x.png",
+      "exactNN4x": true,
+      "previewSHA256": "b96571fe96b1ee32286caa56ef8054f1294b48aaab0b6a96b7dafaf0aea20b5f",
+      "previewGitBlob": "0da806e7aaac824d278edbb06a7adf5700ce7f2d",
+      "deltaMaskVerified": true,
+      "role": "production-candidate"
+    },
+    {
+      "path": "docs/chapter-07/artwork/review/monorail-arrival/E05t_arrival_open_washed_v01_314x206.png",
+      "dimensions": [
+        314,
+        206
+      ],
+      "mode": "RGB",
+      "sha256": "0423bf6dba6a57c7cb3733c9b2d5d46e3999f9f3c98094b1ef66e90de86563fe",
+      "gitBlob": "f373dd95a0a7d073d93bafa46a180426234a3c2d",
+      "preview": "docs/chapter-07/artwork/review/monorail-arrival/E05t_arrival_open_washed_v01_4x.png",
+      "exactNN4x": true,
+      "previewSHA256": "088a8bb40955bae16bfa27e2e34e3eec15dec4df8ce31f7e80f3aaef4d3befa2",
+      "previewGitBlob": "05973098b3566e19b992d84aaf3c67466440eac6",
+      "deltaMaskVerified": true,
+      "role": "production-candidate"
+    },
+    {
+      "path": "docs/chapter-07/artwork/review/monorail-arrival/E05u_arrival_open_dark_v01_314x206.png",
+      "dimensions": [
+        314,
+        206
+      ],
+      "mode": "RGB",
+      "sha256": "751ac7d7d81b223db07dd8149086e703b617540678f3b584deada2587592ad61",
+      "gitBlob": "e4779a203fa0f60f9fba6e8ccdb6bb69bc5ce2c9",
+      "preview": "docs/chapter-07/artwork/review/monorail-arrival/E05u_arrival_open_dark_v01_4x.png",
+      "exactNN4x": true,
+      "previewSHA256": "8db131d5d8c01c5cce93cd2be525531c8b3cdf944d8032db892289b330617d8f",
+      "previewGitBlob": "d0af04c5d320314882e2a2de137f2e0747e5a910",
+      "deltaMaskVerified": true,
+      "role": "production-candidate"
+    },
+    {
+      "path": "docs/chapter-07/artwork/review/monorail-arrival/E05v_arrival_open_disabled_v01_314x206.png",
+      "dimensions": [
+        314,
+        206
+      ],
+      "mode": "RGB",
+      "sha256": "56a002b15b2cd1581ec9bf83848cf32f82f62e7abb9690e418461b365249682f",
+      "gitBlob": "9749334b1eca4dc88f674d0b958fac1d2d0f1d78",
+      "preview": "docs/chapter-07/artwork/review/monorail-arrival/E05v_arrival_open_disabled_v01_4x.png",
+      "exactNN4x": true,
+      "previewSHA256": "b32c15ef2110a9b6d8d6502e0cee11c1b51bd400c94e2507085f345a7f5f0383",
+      "previewGitBlob": "bbf4bfd62c26c7b6132fad1b426feb6dbc8ce526",
+      "deltaMaskVerified": true,
+      "role": "production-candidate"
+    },
+    {
+      "path": "docs/chapter-07/artwork/review/monorail-controls/E06a_city_rolling_v01_314x206.png",
+      "dimensions": [
+        314,
+        206
+      ],
+      "mode": "RGB",
+      "sha256": "c812b4f98fb07833dc93d9d442d9a4bd70e27017384fdc8c33526f0febc07bdb",
+      "gitBlob": "f4207860cec8f723c74c63d65e5ff3bb40ef30c6",
+      "preview": "docs/chapter-07/artwork/review/monorail-controls/E06a_city_rolling_v01_4x.png",
+      "exactNN4x": true,
+      "previewSHA256": "b7ac6ed7ce9e3f35196bc5cba2c8eb1381269c06c3ace9252469444475ba90af",
+      "previewGitBlob": "b742b3e096c3a6e44d614a790b971817954fef3e",
+      "deltaMaskVerified": null,
+      "role": "production-candidate"
+    },
+    {
+      "path": "docs/chapter-07/artwork/review/monorail-controls/E06a_residential_rolling_v01_314x206.png",
+      "dimensions": [
+        314,
+        206
+      ],
+      "mode": "RGB",
+      "sha256": "98728d2abfd9fddcae0183966b4667011df755e39f19c3b386095ba72dfeb854",
+      "gitBlob": "f943acc26eb467026e10d651d0bdbace16813d24",
+      "preview": "docs/chapter-07/artwork/review/monorail-controls/E06a_residential_rolling_v01_4x.png",
+      "exactNN4x": true,
+      "previewSHA256": "d2c7bd43b62bee1335baf354dcdd8c0e49957b539b5644eedcf34474403921d3",
+      "previewGitBlob": "7ecbd0be43ba5c6350a58f3a64221217b6b7b909",
+      "deltaMaskVerified": null,
+      "role": "production-candidate"
+    },
+    {
+      "path": "docs/chapter-07/artwork/review/monorail-controls/E06a_exchange_rolling_v01_314x206.png",
+      "dimensions": [
+        314,
+        206
+      ],
+      "mode": "RGB",
+      "sha256": "e67e84ce1f3d27496a34b8af3959fabf35f398f130ffe852fdaec017b4f855fd",
+      "gitBlob": "dd44ee63c0eebe9096d0017854d17f4500d7ec44",
+      "preview": "docs/chapter-07/artwork/review/monorail-controls/E06a_exchange_rolling_v01_4x.png",
+      "exactNN4x": true,
+      "previewSHA256": "75e2edd1976faedce57569f7dc79034353b9e6ea9e519dfe100e7f39becf430f",
+      "previewGitBlob": "ad28d7e1a4c568647efbc2364e3f3b6b8c6b8a6d",
+      "deltaMaskVerified": null,
+      "role": "production-candidate"
+    },
+    {
+      "path": "docs/chapter-07/artwork/review/monorail-controls/E06a_riverside_rolling_v01_314x206.png",
+      "dimensions": [
+        314,
+        206
+      ],
+      "mode": "RGB",
+      "sha256": "464d0f7022a0cae9243397a0339d9b7de5d4068be233f776543e9e612a0294f0",
+      "gitBlob": "cad7007b93ba80c45774900f9ec700915e9010f5",
+      "preview": "docs/chapter-07/artwork/review/monorail-controls/E06a_riverside_rolling_v01_4x.png",
+      "exactNN4x": true,
+      "previewSHA256": "2230eb03f6704d931d3ca86a0f7692ffc5edbfa7f2c3e45b7684acda0949cabd",
+      "previewGitBlob": "7c0dd4907788460f18edae66af276fee7ed37417",
+      "deltaMaskVerified": null,
+      "role": "production-candidate"
+    },
+    {
+      "path": "docs/chapter-07/artwork/review/monorail-controls/E06b_city_washed_v01_314x206.png",
+      "dimensions": [
+        314,
+        206
+      ],
+      "mode": "RGB",
+      "sha256": "a8a789ac42246b3c55d32005b91f0a276c717dfe6c85e0740b2218b85706b707",
+      "gitBlob": "bdac1098473796dc071b89e5a2442ca56535d076",
+      "preview": "docs/chapter-07/artwork/review/monorail-controls/E06b_city_washed_v01_4x.png",
+      "exactNN4x": true,
+      "previewSHA256": "7d58c29322df61e9d8f30e3e6a37d92082a192b517da25c4f6f3b7e469a6ce45",
+      "previewGitBlob": "9d59515af03741b87796bad2cd7dfffdc4007155",
+      "deltaMaskVerified": null,
+      "role": "production-candidate"
+    },
+    {
+      "path": "docs/chapter-07/artwork/review/monorail-controls/E06b_residential_washed_v01_314x206.png",
+      "dimensions": [
+        314,
+        206
+      ],
+      "mode": "RGB",
+      "sha256": "59da3e5ccb9850d3e87bd0cc8cab205aa561ded3059e2039cff02684d3dc713f",
+      "gitBlob": "aae9e2947869df4e8ad51b817914a9108491eb91",
+      "preview": "docs/chapter-07/artwork/review/monorail-controls/E06b_residential_washed_v01_4x.png",
+      "exactNN4x": true,
+      "previewSHA256": "6f1642283819de7dfeb94771f7c35ff6388079eed110ae1524015033f34d40b8",
+      "previewGitBlob": "ef8246de789a4c78f2af98b3ec2fa77c9266d815",
+      "deltaMaskVerified": null,
+      "role": "production-candidate"
+    },
+    {
+      "path": "docs/chapter-07/artwork/review/monorail-controls/E06b_exchange_washed_v01_314x206.png",
+      "dimensions": [
+        314,
+        206
+      ],
+      "mode": "RGB",
+      "sha256": "b59c7e8f63e00afea12751dafc11068f63f3ecf4680a52b99c73890ede171616",
+      "gitBlob": "f12c513af730370d548b9a1eeb8d65850dd1e02a",
+      "preview": "docs/chapter-07/artwork/review/monorail-controls/E06b_exchange_washed_v01_4x.png",
+      "exactNN4x": true,
+      "previewSHA256": "140ebefb235d03fd0b67c5938d6f3746f252eb8220483f941cea4ed2d0f8331e",
+      "previewGitBlob": "1065885cc2f42340006c8a9a5cc444b32035daec",
+      "deltaMaskVerified": null,
+      "role": "production-candidate"
+    },
+    {
+      "path": "docs/chapter-07/artwork/review/monorail-controls/E06b_riverside_washed_v01_314x206.png",
+      "dimensions": [
+        314,
+        206
+      ],
+      "mode": "RGB",
+      "sha256": "5b2814860fadb41bfb1a2698cc3bc94b3be0d809e1b205721a9baa6269a529a5",
+      "gitBlob": "06ec64e186bdeccb03228fe54eec8a36f99c8302",
+      "preview": "docs/chapter-07/artwork/review/monorail-controls/E06b_riverside_washed_v01_4x.png",
+      "exactNN4x": true,
+      "previewSHA256": "4802324a2dd4955fda2576169fc5cd0db5d3dfcc1b278405c8d46462f3a2b090",
+      "previewGitBlob": "eb2d9cf339b2df701145a2293b20e7481d1422da",
+      "deltaMaskVerified": null,
+      "role": "production-candidate"
+    },
+    {
+      "path": "docs/chapter-07/artwork/review/monorail-controls/E06c_all_dark_v01_314x206.png",
+      "dimensions": [
+        314,
+        206
+      ],
+      "mode": "RGB",
+      "sha256": "29b44d09219b3703a543b2fe5d846c6c4f618ebaa081ce42420e7dbfd6fddf36",
+      "gitBlob": "1ee08226bbde951a43785fa7e17d1ea2ab3b27fe",
+      "preview": "docs/chapter-07/artwork/review/monorail-controls/E06c_all_dark_v01_4x.png",
+      "exactNN4x": true,
+      "previewSHA256": "e904c10d08322696d147f85fb9f0fdf7b0279ca01f9e676445f0ace4b0f7918f",
+      "previewGitBlob": "25ec8b148ca39e1317a78e4252f45b4b76c4d2f8",
+      "deltaMaskVerified": null,
+      "role": "production-candidate"
+    },
+    {
+      "path": "docs/chapter-07/artwork/review/monorail-hazard/E07a_increased_city_rolling_v01_314x206.png",
+      "dimensions": [
+        314,
+        206
+      ],
+      "mode": "RGB",
+      "sha256": "a095d1e0439882b18d9cc0507d4e97df4a0a095e7c77b1eb711a58ae3e713336",
+      "gitBlob": "51416395917074f03b5356d6642c52b77a98be64",
+      "preview": "docs/chapter-07/artwork/review/monorail-hazard/E07a_increased_city_rolling_v01_4x.png",
+      "exactNN4x": true,
+      "previewSHA256": "adcd8dcfbb6b582e5e8594ef021684dda7b9496d9be9558e1bf79b7999cccd03",
+      "previewGitBlob": "54d7840cf606eec5805bd00ecf915ca078faa446",
+      "deltaMaskVerified": null,
+      "role": "production-candidate"
+    },
+    {
+      "path": "docs/chapter-07/artwork/review/monorail-hazard/E07b_decreased_city_rolling_v01_314x206.png",
+      "dimensions": [
+        314,
+        206
+      ],
+      "mode": "RGB",
+      "sha256": "848590e9ea5027afd0745ee00d6e4748cb7fc1ac37e4da69685747ae51ab0244",
+      "gitBlob": "3a372eded649e3a59eed713148b50c4a2ff37255",
+      "preview": "docs/chapter-07/artwork/review/monorail-hazard/E07b_decreased_city_rolling_v01_4x.png",
+      "exactNN4x": true,
+      "previewSHA256": "b17fe920f51690377991467ebdb12f100ad3263be369584bf3cbdcd29a6cd693",
+      "previewGitBlob": "613f969c15ae94ed07499f86b36a59e932109f89",
+      "deltaMaskVerified": null,
+      "role": "production-candidate"
+    },
+    {
+      "path": "docs/chapter-07/artwork/review/monorail-motion/E08a_motion_run_v01_314x206.png",
+      "dimensions": [
+        314,
+        206
+      ],
+      "mode": "RGB",
+      "sha256": "c5e3642454c5b4bd19ec763c9b295b6fc7328368acad9721dd5f3be42a7265d4",
+      "gitBlob": "9ec7f6ca6231895c0de0f1de64ab8608f3d66fa0",
+      "preview": "docs/chapter-07/artwork/review/monorail-motion/E08a_motion_run_v01_4x.png",
+      "exactNN4x": true,
+      "previewSHA256": "ac7c2036443c448ff6d7a8950215392da6a2d5bd36c08aa5f54c9d48433f4226",
+      "previewGitBlob": "e1236679221d055023751cc7fe1f628add6b4ba3",
+      "deltaMaskVerified": null,
+      "role": "production-candidate"
+    },
+    {
+      "path": "docs/chapter-07/artwork/review/monorail-motion/E08b_motion_stop_v01_314x206.png",
+      "dimensions": [
+        314,
+        206
+      ],
+      "mode": "RGB",
+      "sha256": "1b6cc689887078cfd403b5ba0c7e8c015d3e1fcd8328031d238a01261b5c21bf",
+      "gitBlob": "2cb7546fbdd4c650446988f5106406d3e6b65161",
+      "preview": "docs/chapter-07/artwork/review/monorail-motion/E08b_motion_stop_v01_4x.png",
+      "exactNN4x": true,
+      "previewSHA256": "1cc67711a8e75c8ba820f568239234ed360a1782ff95971243f3223325d82dae",
+      "previewGitBlob": "5a70c72ffb5325626d17b45495cf9aa93a554a3d",
+      "deltaMaskVerified": null,
+      "role": "production-candidate"
+    },
+    {
+      "path": "docs/chapter-07/artwork/review/monorail-door/E09a_door_closed_v01_314x206.png",
+      "dimensions": [
+        314,
+        206
+      ],
+      "mode": "RGB",
+      "sha256": "a8e2242604527f3ae55799c1aea0fc2bfa26a70b0bb10fb7565685017c608671",
+      "gitBlob": "c38276dca67f522b06a889a66ef0c95142eb27d9",
+      "preview": "docs/chapter-07/artwork/review/monorail-door/E09a_door_closed_v01_4x.png",
+      "exactNN4x": true,
+      "previewSHA256": "d908396672a2ae131c14f94c25ea9564d41b3cd3246a498da7ea41ecf6f011bc",
+      "previewGitBlob": "fe67b1ba5d8e3f7008a161994d58154ad4883803",
+      "deltaMaskVerified": null,
+      "role": "production-candidate"
+    },
+    {
+      "path": "docs/chapter-07/artwork/review/monorail-door/E09b_door_ajar_v01_314x206.png",
+      "dimensions": [
+        314,
+        206
+      ],
+      "mode": "RGB",
+      "sha256": "984db549cff8519fcfb2a9a3f9fdab4c808f6d95c426b9a5a32b4ae9a9edb54a",
+      "gitBlob": "dcd3bce614a18eab96073e76474075fbe6a17af3",
+      "preview": "docs/chapter-07/artwork/review/monorail-door/E09b_door_ajar_v01_4x.png",
+      "exactNN4x": true,
+      "previewSHA256": "48bee4013fded25dc389bf215c57d0abe6d7a584802dfe04e32efc96af20530e",
+      "previewGitBlob": "8011bb116a5651f3a0973d444498d855fa3e07de",
+      "deltaMaskVerified": null,
+      "role": "production-candidate"
+    },
+    {
+      "path": "docs/chapter-07/artwork/review/monorail-chamber/E10b_chamber_leaning_v01_314x206.png",
+      "dimensions": [
+        314,
+        206
+      ],
+      "mode": "RGB",
+      "sha256": "4e3e2a430666ebc310c1029f551da6b03f56f82fb97d65e720f47c5396b4193a",
+      "gitBlob": "700589fce0977381e2291ac74dc86219c72078f2",
+      "preview": "docs/chapter-07/artwork/review/monorail-chamber/E10b_chamber_leaning_v01_4x.png",
+      "exactNN4x": true,
+      "previewSHA256": "7ac5c3aa6cff7bede310b8bc89b9e44dc3c01993370850262195c7e97fed61cf",
+      "previewGitBlob": "a7755e68eb24003d99311368aa749bd9a9248c7f",
+      "deltaMaskVerified": null,
+      "role": "production-candidate"
+    },
+    {
+      "path": "docs/chapter-07/artwork/review/monorail-chamber/E10a_chamber_level_v01_314x206.png",
+      "dimensions": [
+        314,
+        206
+      ],
+      "mode": "RGB",
+      "sha256": "c200deaa4d696be3fc3d5a78073fb578f1ed86d1939859212df2a3a152011a9b",
+      "gitBlob": "eadd3d0ad8ac81c4791684b239b42d38ae093f1b",
+      "preview": "docs/chapter-07/artwork/review/monorail-chamber/E10a_chamber_level_v01_4x.png",
+      "exactNN4x": true,
+      "previewSHA256": "75f800f4487bb80d8d8d57e8afb050954b0ff7f8201aa7f169a9e14ab5e43e4f",
+      "previewGitBlob": "d8349cd34fae6d0c566d1a34c0b7193b89697c0d",
+      "deltaMaskVerified": null,
+      "role": "production-candidate"
+    },
+    {
+      "path": "docs/chapter-07/artwork/review/monorail-video/E11_video_cabinet_v01_314x206.png",
+      "dimensions": [
+        314,
+        206
+      ],
+      "mode": "RGB",
+      "sha256": "0673b70c8fae76b0523aa11d06538996f8841905180529eef1e7f6116a8c579f",
+      "gitBlob": "839c2f6045f846a2171fe013da5d562f5de1c86d",
+      "preview": "docs/chapter-07/artwork/review/monorail-video/E11_video_cabinet_v01_4x.png",
+      "exactNN4x": true,
+      "previewSHA256": "1a1f5ae64624a25f6ebfed5ee176d3241d5a4d5c9fc7336db4a12b3bd1707ad2",
+      "previewGitBlob": "82d2f58b2e749a39d49633b1bb4b902dd234d15c",
+      "deltaMaskVerified": null,
+      "role": "production-candidate"
+    },
+    {
+      "path": "docs/chapter-07/artwork/review/monorail-receiving/E12_receiving_v01_314x206.png",
+      "dimensions": [
+        314,
+        206
+      ],
+      "mode": "RGB",
+      "sha256": "6f976c95a57b26b5917e562788331b72a99c1fdc8b15bee1e3b3d829038e836c",
+      "gitBlob": "31ff42685c1415cf43e9ac64046db99f2b5d40d1",
+      "preview": "docs/chapter-07/artwork/review/monorail-receiving/E12_receiving_v01_4x.png",
+      "exactNN4x": true,
+      "previewSHA256": "f4c3b22a9571c71a59d2d87d1323927519ea4c2b06e9de4b7740ed8e340fc039",
+      "previewGitBlob": "aa6364202db1d4485dfe795baa7f6c34812ac5c0",
+      "deltaMaskVerified": null,
+      "role": "production-candidate"
+    },
+    {
+      "path": "docs/chapter-07/artwork/review/monorail-attendant-portrait/P06a_monorail_attendant_bg_v01_564x278.png",
+      "dimensions": [
+        564,
+        278
+      ],
+      "mode": "RGB",
+      "sha256": "a8319690a434914e9f0e7059cb84ebc9433fb5879f72d89e6efcaddb04842e92",
+      "gitBlob": "3ccb5f597ee28ec2d3732619ce718454c87120e7",
+      "preview": "docs/chapter-07/artwork/review/monorail-attendant-portrait/P06a_monorail_attendant_bg_v01_4x.png",
+      "exactNN4x": true,
+      "previewSHA256": "fc51048d66060e10425610793211965ae7399ad7c6b2518bb957e43d927d6113",
+      "previewGitBlob": "1e8f18d6f3a685d9a0540285a1232adfb324d720",
+      "deltaMaskVerified": null,
+      "role": "production-candidate"
+    },
+    {
+      "path": "docs/chapter-07/artwork/review/monorail-attendant-portrait/P06b_monorail_attendant_fg_v01_564x278.png",
+      "dimensions": [
+        564,
+        278
+      ],
+      "mode": "RGBA",
+      "sha256": "6ab7db51f4b374cd047a5f498a209ee37a769158a2a12f8c1c3b196296da36a1",
+      "gitBlob": "6e4822403b8f694fb9f1d037f3b3c4cd05a8b479",
+      "preview": "docs/chapter-07/artwork/review/monorail-attendant-portrait/P06b_monorail_attendant_fg_v01_4x.png",
+      "exactNN4x": true,
+      "previewSHA256": "d1e62e14195bd635b2b43af62c39a9b62ff79ca405da3a08f9145ef6a837f434",
+      "previewGitBlob": "c21bfc4d947072fae039cfb5bb10e79bc1d9d8db",
+      "deltaMaskVerified": null,
+      "role": "production-candidate"
+    },
+    {
+      "path": "docs/chapter-07/artwork/review/monorail-attendant-portrait/P06_monorail_attendant_composite_v01_564x278.png",
+      "dimensions": [
+        564,
+        278
+      ],
+      "mode": "RGB",
+      "sha256": "514e568f99d79707cb1c389628607e3cdc1c21dd7639ff2315c17c77d6d1d650",
+      "gitBlob": "39cea3bed3b1cb1a1c24dcbbe576c0a5f8eccf5b",
+      "preview": "docs/chapter-07/artwork/review/monorail-attendant-portrait/P06_monorail_attendant_composite_v01_4x.png",
+      "exactNN4x": true,
+      "previewSHA256": "483af5bafca4045f5915a92d91d4110a0a02df4d6041a1b3c50747a99a8bfc6f",
+      "previewGitBlob": "b1bce7eb29dc9487206f84135f20345d2528624b",
+      "deltaMaskVerified": null,
+      "role": "composite-proof-only"
+    }
+  ],
+  "checks": {
+    "allRegisteredEDemandsSourceCovered": true,
+    "nativeSizeFormatHashes": true,
+    "exact4xPreviews": true,
+    "registeredDeltaMasksVerified": true,
+    "portraitBinaryAlphaAndExactComposite": true,
+    "compactSceneAnchorsCovered": true,
+    "approvedNarrativeAndCanonicalCatalogUntouched": true
+  },
+  "remainingGates": [
+    {
+      "id": "E-G01",
+      "kind": "owner-review",
+      "finding": "E04 normal/increased/decreased alone approved; all other E candidates still pending owner visual review. No approval inferred from continue."
+    },
+    {
+      "id": "E-G02",
+      "kind": "runtime-composition",
+      "finding": "E05 windows, panel and passenger door independently composed offline; E06 physical CRT controls and E07 hazard media follow persistent state. Verify actual implementation, text/result-scoped cues, skip, restore and reset semantics; never reset CRT because camera changes."
+    },
+    {
+      "id": "E-G03",
+      "kind": "timing",
+      "finding": "E05 stable PLAY overlay and collapse happen in folded choice results, not guaranteed supported by pinned validator; preserve accurate timing and persistent display and panel states. Arrival common playback before recognition, actual station through opening on cue. E11 dedicated node only; assess optional label timing."
+    },
+    {
+      "id": "E-G04",
+      "kind": "hazard-and-fatality",
+      "finding": "E07 increased/decreased represent both normal hazard and failure lead-in; historical extra lead-in proofs preserved but not required. F06 death presentation is a separate later death artwork demand."
+    },
+    {
+      "id": "E-G05",
+      "kind": "continuity",
+      "finding": "E12 scene leads to G04 sorting; preserve teal rails, yellow line, cream/teal conveyor, concrete room. Separate G04 source and return path validation in G."
+    },
+    {
+      "id": "E-G06",
+      "kind": "binding-validation",
+      "finding": "No actual browser typewriter, save/restore, replay or combination implementation test performed in this audit. No canonical catalog or gameplay activation."
+    }
+  ],
+  "nextProduction": "F01 pneumatic exhibition; read compact nodes and register."
+}

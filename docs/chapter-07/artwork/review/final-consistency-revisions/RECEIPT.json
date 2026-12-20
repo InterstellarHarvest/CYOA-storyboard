@@ -1,0 +1,908 @@
+{
+  "sourceCommit": "c445244a2abafc525840f86c98bed60cb21c5e81",
+  "status": "candidate-pending-owner-review",
+  "portraits": {
+    "ch7_monorail_attendant:default": {
+      "background": {
+        "revision": "P06a_monorail_attendant_bg_v01_564x278",
+        "status": "candidate-pending-owner-review",
+        "nativeSize": [
+          564,
+          278
+        ],
+        "format": "RGB PNG",
+        "repositoryPNG": "docs/chapter-07/artwork/review/monorail-attendant-portrait/P06a_monorail_attendant_bg_v01_564x278.png",
+        "repositoryGitBlob": "3ccb5f597ee28ec2d3732619ce718454c87120e7",
+        "nativeSHA256": "a8319690a434914e9f0e7059cb84ebc9433fb5879f72d89e6efcaddb04842e92",
+        "preview": "docs/chapter-07/artwork/review/monorail-attendant-portrait/P06a_monorail_attendant_bg_v01_4x.png",
+        "previewGitBlob": "1e8f18d6f3a685d9a0540285a1232adfb324d720",
+        "previewSHA256": "fc51048d66060e10425610793211965ae7399ad7c6b2518bb957e43d927d6113",
+        "preview2x": "docs/chapter-07/artwork/review/monorail-attendant-portrait/P06a_monorail_attendant_bg_v01_2x.png",
+        "displayScale": 4,
+        "scope": "Review-only layered attendant portrait; one exact BG/FG pair before/after ride. Composite is proof only, no canonical/runtime binding."
+      },
+      "foreground": {
+        "revision": "P06_foreground_natural_edges_v02_564x278",
+        "status": "candidate-pending-owner-review",
+        "nativeSize": [
+          564,
+          278
+        ],
+        "format": "RGBA PNG hard0/255 alpha",
+        "repositoryPNG": "docs/chapter-07/artwork/review/final-consistency-revisions/P06_foreground_natural_edges_v02_564x278.png",
+        "repositoryGitBlob": "3fbb664a6d6697bb03d9f762cc8165b4f73fa2d1",
+        "nativeSHA256": "2a39b003f0013bc0c4cc6134d92844d20fb94ecc3c0eefc2577d1acc7d184cfc",
+        "preview": "docs/chapter-07/artwork/review/final-consistency-revisions/P06_foreground_natural_edges_v02_4x.png",
+        "previewGitBlob": "1855ab3129d6abc2cf075c1b601950559aeb9fd2",
+        "previewSHA256": "6a0aeaaf3658cef7ab2fb6e046c82e5f7a76c1c5814c64bb0d32bd3041033df4",
+        "displayScale": 4,
+        "scope": "Natural material edges; revised foreground only. Existing background, identity, dialogue placement and same-layer reuse retained.",
+        "preview2x": "docs/chapter-07/artwork/review/final-consistency-revisions/P06_foreground_natural_edges_v02_2x.png"
+      },
+      "composite": {
+        "revision": "P06_composite_natural_edges_v02_564x278",
+        "status": "candidate-pending-owner-review",
+        "nativeSize": [
+          564,
+          278
+        ],
+        "format": "RGB PNG",
+        "repositoryPNG": "docs/chapter-07/artwork/review/final-consistency-revisions/P06_composite_natural_edges_v02_564x278.png",
+        "repositoryGitBlob": "58f3f984df83889f2a2f87d8e89acccf0895df56",
+        "nativeSHA256": "e2e8cfb06a5d0f0df2c89fce7d1346d862e0e8e6fdb308c1ea6a3c5ead9f0196",
+        "preview": "docs/chapter-07/artwork/review/final-consistency-revisions/P06_composite_natural_edges_v02_4x.png",
+        "previewGitBlob": "5f6c9ef9c85bda7ce9f0157abd54785ac7049973",
+        "previewSHA256": "2154236c0f9fe73325c294e84b66ca40b530d50ceab82c9079c02853db662f0d",
+        "displayScale": 4,
+        "scope": "Review proof of exact existing opaque background plus revised hard-alpha foreground.",
+        "preview2x": "docs/chapter-07/artwork/review/final-consistency-revisions/P06_composite_natural_edges_v02_2x.png"
+      },
+      "source": {
+        "path": "docs/chapter-07/artwork/review/final-consistency-revisions/sources/P06.png",
+        "sha256": "e63bca7c9ee7560ec8ca45503f8e3626060d4ebd1a9d4f3e80f0e3db2cff2b6a",
+        "gitBlob": "948427cc36555e5501771d008fc050214ae9a96d"
+      },
+      "oldBounds": [
+        178,
+        25,
+        368,
+        255
+      ],
+      "newBounds": [
+        178,
+        28,
+        368,
+        255
+      ]
+    },
+    "ch7_pneumatic_attendant:default": {
+      "background": {
+        "revision": "P07a_dispatch_attendant_bg_v01_564x278",
+        "label": "background",
+        "status": "candidate-pending-owner-review",
+        "nativeSize": [
+          564,
+          278
+        ],
+        "format": "RGB PNG",
+        "repositoryPNG": "docs/chapter-07/artwork/review/pneumatic-dispatch-map-journey/P07a_dispatch_attendant_bg_v01_564x278.png",
+        "repositoryGitBlob": "f8d022ee7be55c418d842877a984d5e68185926e",
+        "nativeSHA256": "a98b478e8de0d96d12658ce2d7e9a5441874a216db617059bd2633b0c89a164b",
+        "preview": "docs/chapter-07/artwork/review/pneumatic-dispatch-map-journey/P07a_dispatch_attendant_bg_v01_4x.png",
+        "previewGitBlob": "fb84e581507f3784a68cad2f20d00ea050141e3a",
+        "previewSHA256": "e9c06f3a6d84e435dc20aa8b47494ea011b5cf89e695986af24953d9bf39f1f7",
+        "displayScale": 4,
+        "colors": 114,
+        "scope": "Independent dialog portrait layers; composite for review only.",
+        "preview2x": "docs/chapter-07/artwork/review/pneumatic-dispatch-map-journey/P07a_dispatch_attendant_bg_v01_2x.png"
+      },
+      "foreground": {
+        "revision": "P07_foreground_natural_edges_v02_564x278",
+        "status": "candidate-pending-owner-review",
+        "nativeSize": [
+          564,
+          278
+        ],
+        "format": "RGBA PNG hard0/255 alpha",
+        "repositoryPNG": "docs/chapter-07/artwork/review/final-consistency-revisions/P07_foreground_natural_edges_v02_564x278.png",
+        "repositoryGitBlob": "54639f23a9f2ea36305e322b392d394f609d678b",
+        "nativeSHA256": "72926b482ed0a761069d0b8f41c8e9702c83c7d8549fa750c939c479adbd2a16",
+        "preview": "docs/chapter-07/artwork/review/final-consistency-revisions/P07_foreground_natural_edges_v02_4x.png",
+        "previewGitBlob": "2c74b54616574a8bf0ba273120965739ecd6c79d",
+        "previewSHA256": "cec0ab39e9c4dceba73ff7dcbb8e21d4363a219835a0a8e6d635025f1db5d204",
+        "displayScale": 4,
+        "scope": "Natural material edges; revised foreground only. Existing background, identity, dialogue placement and same-layer reuse retained.",
+        "preview2x": "docs/chapter-07/artwork/review/final-consistency-revisions/P07_foreground_natural_edges_v02_2x.png"
+      },
+      "composite": {
+        "revision": "P07_composite_natural_edges_v02_564x278",
+        "status": "candidate-pending-owner-review",
+        "nativeSize": [
+          564,
+          278
+        ],
+        "format": "RGB PNG",
+        "repositoryPNG": "docs/chapter-07/artwork/review/final-consistency-revisions/P07_composite_natural_edges_v02_564x278.png",
+        "repositoryGitBlob": "9a8bf4da1dbb5af50eb6fee346397724349f6451",
+        "nativeSHA256": "0343b7dfdf2cb1014991791c21ccb6ce45ea0cdba66e2b4b88167aa6d273ed82",
+        "preview": "docs/chapter-07/artwork/review/final-consistency-revisions/P07_composite_natural_edges_v02_4x.png",
+        "previewGitBlob": "ee28abac2484385207c0b4a3cb477c236760085c",
+        "previewSHA256": "7ddba26e3fe6ce894e7b1b9481db3fdc9f6675ef6ac6b1b2b6a619a658968941",
+        "displayScale": 4,
+        "scope": "Review proof of exact existing opaque background plus revised hard-alpha foreground.",
+        "preview2x": "docs/chapter-07/artwork/review/final-consistency-revisions/P07_composite_natural_edges_v02_2x.png"
+      },
+      "source": {
+        "path": "docs/chapter-07/artwork/review/final-consistency-revisions/sources/P07.png",
+        "sha256": "f66425bceeb9fab41ae5374eece4f83072570b2a54cf862dce226c8129c92406",
+        "gitBlob": "062522750c921e998ec0b082c4beaffc6f684b66"
+      },
+      "oldBounds": [
+        145,
+        15,
+        321,
+        222
+      ],
+      "newBounds": [
+        145,
+        18,
+        321,
+        222
+      ]
+    },
+    "ch7_baggage_attendant:default": {
+      "background": {
+        "revision": "P08a_baggage_attendant_bg_v02_material_ramps_564x278",
+        "label": "background",
+        "status": "candidate-pending-owner-review",
+        "nativeSize": [
+          564,
+          278
+        ],
+        "format": "RGB PNG",
+        "repositoryPNG": "docs/chapter-07/artwork/review/baggage-material-calibration/P08a_baggage_attendant_bg_v02_material_ramps_564x278.png",
+        "repositoryGitBlob": "91a6b5ce3d8eff934c57d18919e8c25779711dae",
+        "nativeSHA256": "5de0dbaade2c883f0b1d11e7779930b900462c0baf71a67ea9da87e199cfa169",
+        "preview": "docs/chapter-07/artwork/review/baggage-material-calibration/P08a_baggage_attendant_bg_v02_material_ramps_4x.png",
+        "previewGitBlob": "fb22ae5f92d3b8cd2d1b2dd4c4e38593b9489f66",
+        "previewSHA256": "5d05fb6ed47f226adb505e6551ff2a4e0567521f80476d22d2cc91f8c0c1e485",
+        "displayScale": 4,
+        "colors": 136,
+        "scope": "Independent portrait layers; composite review proof only, same G01 identity.",
+        "preview2x": "docs/chapter-07/artwork/review/baggage-material-calibration/P08a_baggage_attendant_bg_v02_material_ramps_2x.png",
+        "letteringDeltaPixels": 4064,
+        "letteringAllowedMask": "docs/chapter-07/artwork/review/baggage-public-sorting/qa/P08_bg_lettering_allowed_mask.png",
+        "letteringDeltaMask": "docs/chapter-07/artwork/review/baggage-public-sorting/qa/P08_bg_lettering_delta_mask.png",
+        "exactOutsideLetteringMask": true,
+        "previousMaterialRevision": "P08a_baggage_attendant_bg_v01_564x278",
+        "previousMaterialPNG": "docs/chapter-07/artwork/review/baggage-public-sorting/P08a_baggage_attendant_bg_v01_564x278.png",
+        "materialCalibrationReceipt": "docs/chapter-07/artwork/review/baggage-material-calibration/CH7_BAGGAGE_MATERIAL_CALIBRATION_RECEIPT.json",
+        "materialChangedPixels": 4683,
+        "materialAllowedMask": "docs/chapter-07/artwork/review/baggage-material-calibration/qa/portrait_bg_material_allowed.png",
+        "materialDeltaMask": "docs/chapter-07/artwork/review/baggage-material-calibration/qa/portrait_bg_material_delta.png",
+        "exactOutsideMaterialMask": true
+      },
+      "foreground": {
+        "revision": "P08_foreground_natural_edges_v02_564x278",
+        "status": "candidate-pending-owner-review",
+        "nativeSize": [
+          564,
+          278
+        ],
+        "format": "RGBA PNG hard0/255 alpha",
+        "repositoryPNG": "docs/chapter-07/artwork/review/final-consistency-revisions/P08_foreground_natural_edges_v02_564x278.png",
+        "repositoryGitBlob": "22d35584be0b6f27e0c86aa07dcb0fea9e37b7ea",
+        "nativeSHA256": "58b7aa2a6db7d74b8f8e3daabc7ac76230b9620d7afec0f6e4897ef920a596e9",
+        "preview": "docs/chapter-07/artwork/review/final-consistency-revisions/P08_foreground_natural_edges_v02_4x.png",
+        "previewGitBlob": "8d256df2aea0e6c2d54ea2705b57a8260408c90d",
+        "previewSHA256": "572295094717b7a1ba091a27570358a9e012c5eee8f4dafeb2cad6b2465d8fad",
+        "displayScale": 4,
+        "scope": "Natural material edges; revised foreground only. Existing background, identity, dialogue placement and same-layer reuse retained.",
+        "preview2x": "docs/chapter-07/artwork/review/final-consistency-revisions/P08_foreground_natural_edges_v02_2x.png"
+      },
+      "composite": {
+        "revision": "P08_composite_natural_edges_v02_564x278",
+        "status": "candidate-pending-owner-review",
+        "nativeSize": [
+          564,
+          278
+        ],
+        "format": "RGB PNG",
+        "repositoryPNG": "docs/chapter-07/artwork/review/final-consistency-revisions/P08_composite_natural_edges_v02_564x278.png",
+        "repositoryGitBlob": "1de24eccf8e16283ee0c749e841b31d2db0fa6fe",
+        "nativeSHA256": "6f69302ca30a03b9233ba660688df15150ec4079e2efef94deadd7da4a2e043c",
+        "preview": "docs/chapter-07/artwork/review/final-consistency-revisions/P08_composite_natural_edges_v02_4x.png",
+        "previewGitBlob": "c847e32d419cba4395906c7f4afc7d0ee9470439",
+        "previewSHA256": "54417533d2656fb3b26fbd7b317c493e76bacc238833550895737272518521bd",
+        "displayScale": 4,
+        "scope": "Review proof of exact existing opaque background plus revised hard-alpha foreground.",
+        "preview2x": "docs/chapter-07/artwork/review/final-consistency-revisions/P08_composite_natural_edges_v02_2x.png"
+      },
+      "source": {
+        "path": "docs/chapter-07/artwork/review/final-consistency-revisions/sources/P08.png",
+        "sha256": "5e44140ce7fedb7e10bb6776ba6df58a1fb41413eba34d27288c07c008a7f9b4",
+        "gitBlob": "a4349c076380896b85e831dd8a36a0d23b65362c"
+      },
+      "oldBounds": [
+        384,
+        29,
+        535,
+        237
+      ],
+      "newBounds": [
+        384,
+        37,
+        535,
+        237
+      ]
+    }
+  },
+  "replacements": {
+    "docs/chapter-07/artwork/review/fatalities-j2/J04_personal_convenience_v01_314x206.png": {
+      "revision": "J04_afterstate_fixed_cabin_v02_314x206",
+      "status": "candidate-pending-owner-review",
+      "nativeSize": [
+        314,
+        206
+      ],
+      "format": "RGB PNG",
+      "repositoryPNG": "docs/chapter-07/artwork/review/final-consistency-revisions/J04_afterstate_fixed_cabin_v02_314x206.png",
+      "repositoryGitBlob": "87057b566cd47b1c2c462f99b3f9f21315339a38",
+      "nativeSHA256": "6322bbcf3cd4375791752054ab050746972633d4d7ccff3b3c09c51992ee693c",
+      "preview": "docs/chapter-07/artwork/review/final-consistency-revisions/J04_afterstate_fixed_cabin_v02_2x.png",
+      "previewGitBlob": "50f7ed2685fa7d3792ddab0ef2814b60ea101a87",
+      "previewSHA256": "136f398e9565112a9eab5bed9693792b15e1194293b511a88d5b1e08bd88badd",
+      "displayScale": 2,
+      "scope": "Same established camera and fixed end panel; generated environmental aftermath locally composited.",
+      "continuityProof": {
+        "base": "docs/chapter-07/artwork/review/approved-material-palette-audit/dependent-revisions/C04a_automatic_sanitation_v02_end_panel_sage_calibrated_314x206.png",
+        "source": {
+          "path": "docs/chapter-07/artwork/review/final-consistency-revisions/sources/J04.png",
+          "sha256": "e2dcf012f5b0ec0b90de15750a4b56438e5a0df2003c44bcd9fbbd8fff172c76",
+          "gitBlob": "37dbbcbaf07b2794456a8c755f4a755d9698a5e0"
+        },
+        "allowedMask": {
+          "path": "docs/chapter-07/artwork/review/final-consistency-revisions/qa/J04_allowed.png",
+          "sha256": "955228229268e115621cb7fed88bfc8468734ef5fee763a3e48a61c9ef20b470",
+          "gitBlob": "9a81312e8e2cbc529591ed98efbb1a2d13ed018c"
+        },
+        "deltaMask": {
+          "path": "docs/chapter-07/artwork/review/final-consistency-revisions/qa/J04_delta.png",
+          "sha256": "955228229268e115621cb7fed88bfc8468734ef5fee763a3e48a61c9ef20b470",
+          "gitBlob": "9a81312e8e2cbc529591ed98efbb1a2d13ed018c"
+        },
+        "exactOutsideMask": true,
+        "controlPlateIdentical": true
+      }
+    },
+    "docs/chapter-07/artwork/review/fatalities-j2/J05_flushed_with_success_v01_314x206.png": {
+      "revision": "J05_afterstate_fixed_cabin_v02_314x206",
+      "status": "candidate-pending-owner-review",
+      "nativeSize": [
+        314,
+        206
+      ],
+      "format": "RGB PNG",
+      "repositoryPNG": "docs/chapter-07/artwork/review/final-consistency-revisions/J05_afterstate_fixed_cabin_v02_314x206.png",
+      "repositoryGitBlob": "ae82351f20cccb0d345577c1cacc43704f79ec3f",
+      "nativeSHA256": "723cd6839c973d8d7cae4183ba4403becfd7d44438b5801d03e439f73714a9f1",
+      "preview": "docs/chapter-07/artwork/review/final-consistency-revisions/J05_afterstate_fixed_cabin_v02_2x.png",
+      "previewGitBlob": "c8425652339218019161f2d4b2c2e72586ab8bb3",
+      "previewSHA256": "efc829ca5fd4ce60b9c9af7710571bd17a6547691096206aa01f94f85ecbed4d",
+      "displayScale": 2,
+      "scope": "Same established camera and fixed end panel; generated environmental aftermath locally composited.",
+      "continuityProof": {
+        "base": "docs/chapter-07/artwork/review/approved-material-palette-audit/dependent-revisions/C04c_purge_obstruction_v02_end_panel_sage_calibrated_314x206.png",
+        "source": {
+          "path": "docs/chapter-07/artwork/review/final-consistency-revisions/sources/J05.png",
+          "sha256": "29abf3c6d97406b934aedb3f0e72a6bade2cf3119d904a53ea05259a5e612799",
+          "gitBlob": "25464cdaddfbc239e00832bf84838c3b6a4009f6"
+        },
+        "allowedMask": {
+          "path": "docs/chapter-07/artwork/review/final-consistency-revisions/qa/J05_allowed.png",
+          "sha256": "5a2e8237da33dca2b86f6f7f30cfa2f1c96a48a83acda38d37c333f88b2b5ac0",
+          "gitBlob": "fe9c71b59d811c6826511de72fdc5b097d822adf"
+        },
+        "deltaMask": {
+          "path": "docs/chapter-07/artwork/review/final-consistency-revisions/qa/J05_delta.png",
+          "sha256": "5a2e8237da33dca2b86f6f7f30cfa2f1c96a48a83acda38d37c333f88b2b5ac0",
+          "gitBlob": "fe9c71b59d811c6826511de72fdc5b097d822adf"
+        },
+        "exactOutsideMask": true,
+        "controlPlateIdentical": true
+      }
+    },
+    "docs/chapter-07/artwork/review/monorail-motion/E08a_motion_run_v01_314x206.png": {
+      "revision": "E08a_motion_run_v02_plaque_spacing_314x206",
+      "status": "candidate-pending-owner-review",
+      "nativeSize": [
+        314,
+        206
+      ],
+      "format": "RGB PNG",
+      "repositoryPNG": "docs/chapter-07/artwork/review/final-consistency-revisions/E08a_motion_run_v02_plaque_spacing_314x206.png",
+      "repositoryGitBlob": "d608b0e7b51ca13cb5d4e20d9ded8d74a1707931",
+      "nativeSHA256": "1ee5597d1b3e11cc9dfb5809bbab980cc0d75c85a58c11e193f25299577cdb2d",
+      "preview": "docs/chapter-07/artwork/review/final-consistency-revisions/E08a_motion_run_v02_plaque_spacing_4x.png",
+      "previewGitBlob": "35e0899ab0e5e57be15d4b3956e6d2dc8e0f53d6",
+      "previewSHA256": "74bfab317297bba294ac081ea734fea74ff4c9093fed7245a81bb011b283d38c",
+      "displayScale": 4,
+      "scope": "Motion assembly wording unchanged; last line raised clear of lower frame.",
+      "letteringProof": {
+        "previous": "docs/chapter-07/artwork/review/monorail-motion/E08a_motion_run_v01_314x206.png",
+        "labels": [
+          {
+            "text": "PASSENGER",
+            "allowedBox": [
+              38,
+              47,
+              129,
+              92
+            ],
+            "font": "regular",
+            "drop": 0,
+            "scale": 1,
+            "glyphOrigin": [
+              57,
+              49
+            ],
+            "width": 53,
+            "height": 7
+          },
+          {
+            "text": "MOTION ASSEMBLY",
+            "allowedBox": [
+              38,
+              47,
+              129,
+              92
+            ],
+            "font": "tiny",
+            "drop": 0,
+            "scale": 1,
+            "glyphOrigin": [
+              55,
+              57
+            ],
+            "width": 58,
+            "height": 5
+          },
+          {
+            "text": "SIMULATED ACCELERATION",
+            "allowedBox": [
+              38,
+              47,
+              129,
+              92
+            ],
+            "font": "tiny",
+            "drop": 0,
+            "scale": 1,
+            "glyphOrigin": [
+              42,
+              63
+            ],
+            "width": 83,
+            "height": 5
+          },
+          {
+            "text": "SIMULATED BRAKING",
+            "allowedBox": [
+              38,
+              47,
+              129,
+              92
+            ],
+            "font": "tiny",
+            "drop": 0,
+            "scale": 1,
+            "glyphOrigin": [
+              52,
+              69
+            ],
+            "width": 63,
+            "height": 5
+          },
+          {
+            "text": "SIMULATED CORNERING",
+            "allowedBox": [
+              38,
+              47,
+              129,
+              92
+            ],
+            "font": "tiny",
+            "drop": 0,
+            "scale": 1,
+            "glyphOrigin": [
+              48,
+              75
+            ],
+            "width": 72,
+            "height": 5
+          },
+          {
+            "text": "KEEP CLEAR DURING",
+            "allowedBox": [
+              38,
+              47,
+              129,
+              92
+            ],
+            "font": "tiny",
+            "drop": 0,
+            "scale": 1,
+            "glyphOrigin": [
+              53,
+              81
+            ],
+            "width": 62,
+            "height": 5
+          },
+          {
+            "text": "TRANSPORTATION.",
+            "allowedBox": [
+              38,
+              47,
+              129,
+              92
+            ],
+            "font": "tiny",
+            "drop": 0,
+            "scale": 1,
+            "glyphOrigin": [
+              54,
+              87
+            ],
+            "width": 59,
+            "height": 5
+          }
+        ],
+        "allowedMask": {
+          "path": "docs/chapter-07/artwork/review/final-consistency-revisions/qa/E08a_motion_run_v02_plaque_spacing_allowed.png",
+          "sha256": "cd357e9230faaaeb5643c62ed768d2ff33335af8113bcc981d1ef568f5405d68",
+          "gitBlob": "cae2039154b032ad095ab6b7afc016a0b5859e04"
+        },
+        "deltaMask": {
+          "path": "docs/chapter-07/artwork/review/final-consistency-revisions/qa/E08a_motion_run_v02_plaque_spacing_delta.png",
+          "sha256": "5b82809c9c5ce2a02610c7a69d4241b1c7536167af4813c4f9d0a7de506d31ee",
+          "gitBlob": "488725963c9b83b2dc660d7caea60a38e7f46600"
+        },
+        "exactOutsideMask": true
+      }
+    },
+    "docs/chapter-07/artwork/review/monorail-motion/E08b_motion_stop_v01_314x206.png": {
+      "revision": "E08b_motion_stop_v02_plaque_spacing_314x206",
+      "status": "candidate-pending-owner-review",
+      "nativeSize": [
+        314,
+        206
+      ],
+      "format": "RGB PNG",
+      "repositoryPNG": "docs/chapter-07/artwork/review/final-consistency-revisions/E08b_motion_stop_v02_plaque_spacing_314x206.png",
+      "repositoryGitBlob": "a9c5851394218108ca95f9c983e7bb1849af0e96",
+      "nativeSHA256": "02e1e292c41826ce49c1a4de16f22fc502fd03fd8bbde866276b592cda17bf47",
+      "preview": "docs/chapter-07/artwork/review/final-consistency-revisions/E08b_motion_stop_v02_plaque_spacing_4x.png",
+      "previewGitBlob": "4ced545d49a26ebd7738cd6d80b009441ef28b26",
+      "previewSHA256": "2bc645c0af722e975d5e5a0a4dee8c2bd2f71e618af92a9191e9ac0c74e6d11b",
+      "displayScale": 4,
+      "scope": "Motion assembly wording unchanged; last line raised clear of lower frame.",
+      "letteringProof": {
+        "previous": "docs/chapter-07/artwork/review/monorail-motion/E08b_motion_stop_v01_314x206.png",
+        "labels": [
+          {
+            "text": "PASSENGER",
+            "allowedBox": [
+              38,
+              47,
+              129,
+              92
+            ],
+            "font": "regular",
+            "drop": 0,
+            "scale": 1,
+            "glyphOrigin": [
+              57,
+              49
+            ],
+            "width": 53,
+            "height": 7
+          },
+          {
+            "text": "MOTION ASSEMBLY",
+            "allowedBox": [
+              38,
+              47,
+              129,
+              92
+            ],
+            "font": "tiny",
+            "drop": 0,
+            "scale": 1,
+            "glyphOrigin": [
+              55,
+              57
+            ],
+            "width": 58,
+            "height": 5
+          },
+          {
+            "text": "SIMULATED ACCELERATION",
+            "allowedBox": [
+              38,
+              47,
+              129,
+              92
+            ],
+            "font": "tiny",
+            "drop": 0,
+            "scale": 1,
+            "glyphOrigin": [
+              42,
+              63
+            ],
+            "width": 83,
+            "height": 5
+          },
+          {
+            "text": "SIMULATED BRAKING",
+            "allowedBox": [
+              38,
+              47,
+              129,
+              92
+            ],
+            "font": "tiny",
+            "drop": 0,
+            "scale": 1,
+            "glyphOrigin": [
+              52,
+              69
+            ],
+            "width": 63,
+            "height": 5
+          },
+          {
+            "text": "SIMULATED CORNERING",
+            "allowedBox": [
+              38,
+              47,
+              129,
+              92
+            ],
+            "font": "tiny",
+            "drop": 0,
+            "scale": 1,
+            "glyphOrigin": [
+              48,
+              75
+            ],
+            "width": 72,
+            "height": 5
+          },
+          {
+            "text": "KEEP CLEAR DURING",
+            "allowedBox": [
+              38,
+              47,
+              129,
+              92
+            ],
+            "font": "tiny",
+            "drop": 0,
+            "scale": 1,
+            "glyphOrigin": [
+              53,
+              81
+            ],
+            "width": 62,
+            "height": 5
+          },
+          {
+            "text": "TRANSPORTATION.",
+            "allowedBox": [
+              38,
+              47,
+              129,
+              92
+            ],
+            "font": "tiny",
+            "drop": 0,
+            "scale": 1,
+            "glyphOrigin": [
+              54,
+              87
+            ],
+            "width": 59,
+            "height": 5
+          }
+        ],
+        "allowedMask": {
+          "path": "docs/chapter-07/artwork/review/final-consistency-revisions/qa/E08b_motion_stop_v02_plaque_spacing_allowed.png",
+          "sha256": "cd357e9230faaaeb5643c62ed768d2ff33335af8113bcc981d1ef568f5405d68",
+          "gitBlob": "cae2039154b032ad095ab6b7afc016a0b5859e04"
+        },
+        "deltaMask": {
+          "path": "docs/chapter-07/artwork/review/final-consistency-revisions/qa/E08b_motion_stop_v02_plaque_spacing_delta.png",
+          "sha256": "5b82809c9c5ce2a02610c7a69d4241b1c7536167af4813c4f9d0a7de506d31ee",
+          "gitBlob": "488725963c9b83b2dc660d7caea60a38e7f46600"
+        },
+        "exactOutsideMask": true
+      }
+    },
+    "docs/chapter-07/artwork/review/baggage-material-calibration/G02a_intake_demo_ready_v02_material_ramps_314x206.png": {
+      "revision": "G02a_intake_demo_ready_v02_material_ramps_spacing_314x206",
+      "status": "candidate-pending-owner-review",
+      "nativeSize": [
+        314,
+        206
+      ],
+      "format": "RGB PNG",
+      "repositoryPNG": "docs/chapter-07/artwork/review/final-consistency-revisions/G02a_intake_demo_ready_v02_material_ramps_spacing_314x206.png",
+      "repositoryGitBlob": "bd1b07e429fd88adb77800b6add3c34890bb0b69",
+      "nativeSHA256": "9bb54ab62aa2c3da9fe1a6869b6231f6c11fa6b8e5a12fa6f7ea53e0904ca00d",
+      "preview": "docs/chapter-07/artwork/review/final-consistency-revisions/G02a_intake_demo_ready_v02_material_ramps_spacing_4x.png",
+      "previewGitBlob": "e7902662a91202227d7fea3956e6d62b309cec85",
+      "previewSHA256": "a30b103e356f68c52bd9376af6374b7edb17a39f76a14eb7562890c54cf81fcd",
+      "displayScale": 4,
+      "scope": "Lift lower TRANSPORT line by one native pixel; identical lettering across all intake states.",
+      "letteringProof": {
+        "previous": "docs/chapter-07/artwork/review/baggage-material-calibration/G02a_intake_demo_ready_v02_material_ramps_314x206.png",
+        "labels": [
+          {
+            "operation": "existing glyphs shifted",
+            "dy": -1,
+            "oldBox": [
+              132,
+              53,
+              203,
+              60
+            ]
+          }
+        ],
+        "allowedMask": {
+          "path": "docs/chapter-07/artwork/review/final-consistency-revisions/qa/G02a_intake_demo_ready_v02_material_ramps_spacing_allowed.png",
+          "sha256": "1ad49c04070c21f16005e8ebb033c52a6659bf681b45940fe022e323b73ed2a3",
+          "gitBlob": "fc4b900a17adb9b0d3abd1360200d944e42b0fb8"
+        },
+        "deltaMask": {
+          "path": "docs/chapter-07/artwork/review/final-consistency-revisions/qa/G02a_intake_demo_ready_v02_material_ramps_spacing_delta.png",
+          "sha256": "4de2e5cfc8566e5b445cfea3f531032476aa9a27c72240776e61742ca0e26df8",
+          "gitBlob": "ac0d4472638e5c8eb160db5a078038298d67d44c"
+        },
+        "exactOutsideMask": true
+      }
+    },
+    "docs/chapter-07/artwork/review/baggage-material-calibration/G02b_intake_demo_sent_v02_reuse_314x206.png": {
+      "revision": "G02b_intake_demo_sent_v02_reuse_spacing_314x206",
+      "status": "candidate-pending-owner-review",
+      "nativeSize": [
+        314,
+        206
+      ],
+      "format": "RGB PNG",
+      "repositoryPNG": "docs/chapter-07/artwork/review/final-consistency-revisions/G02b_intake_demo_sent_v02_reuse_spacing_314x206.png",
+      "repositoryGitBlob": "3107860b9949b368487eda49f20e2baac809d7fc",
+      "nativeSHA256": "abccd6f64a23ab01c138047214e790d42e60e8db8732eddd36801b0647f7e9b9",
+      "preview": "docs/chapter-07/artwork/review/final-consistency-revisions/G02b_intake_demo_sent_v02_reuse_spacing_4x.png",
+      "previewGitBlob": "d51d73d00ec164d6f98ede8d0dfa3ed0cd20b218",
+      "previewSHA256": "540463a5ea529a42030871b6e1dac60aecb6ac5c66907f00f980a2ab06025eae",
+      "displayScale": 4,
+      "scope": "Lift lower TRANSPORT line by one native pixel; identical lettering across all intake states.",
+      "letteringProof": {
+        "previous": "docs/chapter-07/artwork/review/baggage-material-calibration/G02b_intake_demo_sent_v02_reuse_314x206.png",
+        "labels": [
+          {
+            "operation": "existing glyphs shifted",
+            "dy": -1,
+            "oldBox": [
+              132,
+              53,
+              203,
+              60
+            ]
+          }
+        ],
+        "allowedMask": {
+          "path": "docs/chapter-07/artwork/review/final-consistency-revisions/qa/G02b_intake_demo_sent_v02_reuse_spacing_allowed.png",
+          "sha256": "1ad49c04070c21f16005e8ebb033c52a6659bf681b45940fe022e323b73ed2a3",
+          "gitBlob": "fc4b900a17adb9b0d3abd1360200d944e42b0fb8"
+        },
+        "deltaMask": {
+          "path": "docs/chapter-07/artwork/review/final-consistency-revisions/qa/G02b_intake_demo_sent_v02_reuse_spacing_delta.png",
+          "sha256": "4de2e5cfc8566e5b445cfea3f531032476aa9a27c72240776e61742ca0e26df8",
+          "gitBlob": "ac0d4472638e5c8eb160db5a078038298d67d44c"
+        },
+        "exactOutsideMask": true
+      }
+    },
+    "docs/chapter-07/artwork/review/baggage-material-calibration/G02c_fedora_test_demo_present_v02_material_ramps_314x206.png": {
+      "revision": "G02c_fedora_test_demo_present_v02_material_ramps_spacing_314x206",
+      "status": "candidate-pending-owner-review",
+      "nativeSize": [
+        314,
+        206
+      ],
+      "format": "RGB PNG",
+      "repositoryPNG": "docs/chapter-07/artwork/review/final-consistency-revisions/G02c_fedora_test_demo_present_v02_material_ramps_spacing_314x206.png",
+      "repositoryGitBlob": "8bfc76dc144a0800b931db7f9c0bfc80445f842a",
+      "nativeSHA256": "6464492acbd519654be94ac81c072a57db72a98da397e90e39309dbad792d486",
+      "preview": "docs/chapter-07/artwork/review/final-consistency-revisions/G02c_fedora_test_demo_present_v02_material_ramps_spacing_4x.png",
+      "previewGitBlob": "240b58c03d2fb998be006b200dd08cbc2f27bea4",
+      "previewSHA256": "f110b73531d7519d465f0d0b932df90f363d42268a0f26a905545865c8e4573d",
+      "displayScale": 4,
+      "scope": "Lift lower TRANSPORT line by one native pixel; identical lettering across all intake states.",
+      "letteringProof": {
+        "previous": "docs/chapter-07/artwork/review/baggage-material-calibration/G02c_fedora_test_demo_present_v02_material_ramps_314x206.png",
+        "labels": [
+          {
+            "operation": "existing glyphs shifted",
+            "dy": -1,
+            "oldBox": [
+              132,
+              53,
+              203,
+              60
+            ]
+          }
+        ],
+        "allowedMask": {
+          "path": "docs/chapter-07/artwork/review/final-consistency-revisions/qa/G02c_fedora_test_demo_present_v02_material_ramps_spacing_allowed.png",
+          "sha256": "1ad49c04070c21f16005e8ebb033c52a6659bf681b45940fe022e323b73ed2a3",
+          "gitBlob": "fc4b900a17adb9b0d3abd1360200d944e42b0fb8"
+        },
+        "deltaMask": {
+          "path": "docs/chapter-07/artwork/review/final-consistency-revisions/qa/G02c_fedora_test_demo_present_v02_material_ramps_spacing_delta.png",
+          "sha256": "4de2e5cfc8566e5b445cfea3f531032476aa9a27c72240776e61742ca0e26df8",
+          "gitBlob": "ac0d4472638e5c8eb160db5a078038298d67d44c"
+        },
+        "exactOutsideMask": true
+      }
+    },
+    "docs/chapter-07/artwork/review/baggage-material-calibration/G02d_fedora_test_demo_sent_v02_material_ramps_314x206.png": {
+      "revision": "G02d_fedora_test_demo_sent_v02_material_ramps_spacing_314x206",
+      "status": "candidate-pending-owner-review",
+      "nativeSize": [
+        314,
+        206
+      ],
+      "format": "RGB PNG",
+      "repositoryPNG": "docs/chapter-07/artwork/review/final-consistency-revisions/G02d_fedora_test_demo_sent_v02_material_ramps_spacing_314x206.png",
+      "repositoryGitBlob": "4d7ef2d5466c6b773d65328ac7de547188867398",
+      "nativeSHA256": "4546674b0f8f53a0bf7780e65a807cc656f5cb68a4cde4b77f42033836bdf170",
+      "preview": "docs/chapter-07/artwork/review/final-consistency-revisions/G02d_fedora_test_demo_sent_v02_material_ramps_spacing_4x.png",
+      "previewGitBlob": "24a53a28597dbb600ac3c9c58148e085e6b0896a",
+      "previewSHA256": "b9da110f7a4a9b001ac579999eb15bc942e193d623f2c8a6d3bf02c3e2cddd9d",
+      "displayScale": 4,
+      "scope": "Lift lower TRANSPORT line by one native pixel; identical lettering across all intake states.",
+      "letteringProof": {
+        "previous": "docs/chapter-07/artwork/review/baggage-material-calibration/G02d_fedora_test_demo_sent_v02_material_ramps_314x206.png",
+        "labels": [
+          {
+            "operation": "existing glyphs shifted",
+            "dy": -1,
+            "oldBox": [
+              132,
+              53,
+              203,
+              60
+            ]
+          }
+        ],
+        "allowedMask": {
+          "path": "docs/chapter-07/artwork/review/final-consistency-revisions/qa/G02d_fedora_test_demo_sent_v02_material_ramps_spacing_allowed.png",
+          "sha256": "1ad49c04070c21f16005e8ebb033c52a6659bf681b45940fe022e323b73ed2a3",
+          "gitBlob": "fc4b900a17adb9b0d3abd1360200d944e42b0fb8"
+        },
+        "deltaMask": {
+          "path": "docs/chapter-07/artwork/review/final-consistency-revisions/qa/G02d_fedora_test_demo_sent_v02_material_ramps_spacing_delta.png",
+          "sha256": "4de2e5cfc8566e5b445cfea3f531032476aa9a27c72240776e61742ca0e26df8",
+          "gitBlob": "ac0d4472638e5c8eb160db5a078038298d67d44c"
+        },
+        "exactOutsideMask": true
+      }
+    },
+    "docs/chapter-07/artwork/review/parcel-visual-calibration/F09_central_parcel_office_v02_clerk_signs_314x206.png": {
+      "revision": "F09_central_parcel_office_v03_title_spacing_314x206",
+      "status": "candidate-pending-owner-review",
+      "nativeSize": [
+        314,
+        206
+      ],
+      "format": "RGB PNG",
+      "repositoryPNG": "docs/chapter-07/artwork/review/final-consistency-revisions/F09_central_parcel_office_v03_title_spacing_314x206.png",
+      "repositoryGitBlob": "893dd72fdf0665837385fcbb921722beaafc4d11",
+      "nativeSHA256": "0d4532da1bbc0118d01c585f9f3af989871d2785dc18601809b15d82702688a4",
+      "preview": "docs/chapter-07/artwork/review/final-consistency-revisions/F09_central_parcel_office_v03_title_spacing_4x.png",
+      "previewGitBlob": "e9a310df503e4bf0941dfe161bb92ecaebe19417",
+      "previewSHA256": "2f0d78c4d05c089a3fd5e68f499479f10d4f0a69a0d765e072bcb61bc0e885c0",
+      "displayScale": 4,
+      "scope": "Six-pixel secondary OFFICE line with consistent weight, clear of title and lower frame.",
+      "letteringProof": {
+        "previous": "docs/chapter-07/artwork/review/parcel-visual-calibration/F09_central_parcel_office_v02_clerk_signs_314x206.png",
+        "labels": [
+          {
+            "text": "OFFICE",
+            "allowedBox": [
+              177,
+              53,
+              221,
+              60
+            ],
+            "font": "compactBold",
+            "drop": 0,
+            "scale": 1,
+            "glyphOrigin": [
+              181,
+              53
+            ],
+            "width": 37,
+            "height": 6
+          }
+        ],
+        "allowedMask": {
+          "path": "docs/chapter-07/artwork/review/final-consistency-revisions/qa/F09_central_parcel_office_v03_title_spacing_allowed.png",
+          "sha256": "399f77b80833596d22cd6693b2ff547f8e8b0811bcd443290eee2542e369b970",
+          "gitBlob": "7e389171d02b590880ef52e433c6ff5112ea2e70"
+        },
+        "deltaMask": {
+          "path": "docs/chapter-07/artwork/review/final-consistency-revisions/qa/F09_central_parcel_office_v03_title_spacing_delta.png",
+          "sha256": "7e2dbe2fce04eec81f0b6a885b398975dbb5c83f00c18877ecac9bb97dee4122",
+          "gitBlob": "df544b9455cb3d7bd9fc59c13fd637a11a1f58f7"
+        },
+        "exactOutsideMask": true
+      }
+    },
+    "docs/chapter-07/artwork/review/fatalities-j1/J03_display_model_only_v01_314x206.png": {
+      "revision": "J03_display_model_only_v02_plaque_spacing_314x206",
+      "status": "candidate-pending-owner-review",
+      "nativeSize": [
+        314,
+        206
+      ],
+      "format": "RGB PNG",
+      "repositoryPNG": "docs/chapter-07/artwork/review/final-consistency-revisions/J03_display_model_only_v02_plaque_spacing_314x206.png",
+      "repositoryGitBlob": "2b019bae510c0a2046cc78bfc1a1616db9681c77",
+      "nativeSHA256": "ba07a939baee313d51382a8569c7e4f2c47b4ea9f5a6e2a561d4934d69a73160",
+      "preview": "docs/chapter-07/artwork/review/final-consistency-revisions/J03_display_model_only_v02_plaque_spacing_2x.png",
+      "previewGitBlob": "fdb743ff9cf47acd6de78c8c5194bacf85615e3b",
+      "previewSHA256": "898b5eaf62955e59bf50f9aa79bb35a6b4da3d45237a88b9004fdb670f22b281",
+      "displayScale": 2,
+      "scope": "Center small SOLID label with one-pixel breathing room; preserve angled DISPLAY placard.",
+      "letteringProof": {
+        "previous": "docs/chapter-07/artwork/review/fatalities-j1/J03_display_model_only_v01_314x206.png",
+        "labels": [
+          {
+            "text": "SOLID",
+            "allowedBox": [
+              139,
+              145,
+              179,
+              151
+            ],
+            "font": "tiny",
+            "drop": 0,
+            "scale": 1,
+            "glyphOrigin": [
+              151,
+              146
+            ],
+            "width": 17,
+            "height": 5
+          }
+        ],
+        "allowedMask": {
+          "path": "docs/chapter-07/artwork/review/final-consistency-revisions/qa/J03_display_model_only_v02_plaque_spacing_allowed.png",
+          "sha256": "d0bf451f2625b0f426dea5cf92f62d6bd513a3aae6282afd2e7bc1af397e3937",
+          "gitBlob": "09243b317d497b8c2660383cc19fd09fc9ef43ef"
+        },
+        "deltaMask": {
+          "path": "docs/chapter-07/artwork/review/final-consistency-revisions/qa/J03_display_model_only_v02_plaque_spacing_delta.png",
+          "sha256": "56cc7394f2d3fe499e5df23b3969cb11ea741f6ec99743c6102973985b0e981b",
+          "gitBlob": "aa59b425184702208c3956c900ba7dad9a78d8c1"
+        },
+        "exactOutsideMask": true
+      }
+    }
+  }
+}

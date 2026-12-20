@@ -1,0 +1,7 @@
+# Chapter 7 Artwork PMO — baggage material palette checkpoint
+
+Repository InterstellarHarvest/CYOA-storyboard; branch art/ch07-going-nowhere-review-20261216. Parent f3d75a8ef1735107d04abdaf53b66f33abc41d45. Owner noted prop colors too flat under a limited global palette. Current G01–G04/P08 family re-exported with source-derived individual material ramps; all existing backgrounds, state masks, labels, FG and narrative unchanged. Read [review](README.md), [receipt](CH7_BAGGAGE_MATERIAL_CALIBRATION_RECEIPT.json), prior [baggage checkpoint](../baggage-public-sorting/CONTINUATION_CHECKPOINT.md), actual compact chapter and production register. No approval inferred. Original v01 files/receipts remain untouched.
+
+Standing new palette QA: allow each important object enough deliberate material hues/shades even when global median-cut would collapse its color. Reserve source-derived material ramps; preserve exact background and controlled cluster density, no broad indiscriminate palette growth, dither or texture noise. Prior typography, NPC/vehicle readability, and native/4× owner rulings remain.
+
+Next G05 wrapping drums, G06 loading platform, G07 baggage vehicle POV; retain G04 equipment/rail geometry, matching luggage/vehicle identity and exact local state masks. Continue coherent larger batches unless design decision required. Exact numeric context capacity unavailable; conservative checkpoints. No narrative/canonical selected values/runtime/activation/merge/deploy change.

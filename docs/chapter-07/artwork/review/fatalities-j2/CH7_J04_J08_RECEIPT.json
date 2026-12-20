@@ -1,0 +1,2425 @@
+{
+  "schema": "ch7-fatalities-j2-review-v1",
+  "status": "candidate-pending-owner-review",
+  "notForGameplay": true,
+  "sourceCommit": "5c1cace87ea7198e332ad8816e326eed9db798ea",
+  "artwork": {
+    "F04": {
+      "native": {
+        "path": "docs/chapter-07/artwork/review/fatalities-j2/J04_personal_convenience_v01_314x206.png",
+        "bytes": 80867,
+        "sha256": "9adeabac55c5986a7412739cbb2d3dacde5d8295adfa5ea14592564ada492c2b",
+        "gitBlob": "45c4aac3db7d191f7542318966ebd5ce70bc12ca"
+      },
+      "preview2x": {
+        "path": "docs/chapter-07/artwork/review/fatalities-j2/J04_personal_convenience_v01_628x412.png",
+        "bytes": 94293,
+        "sha256": "ca0928510b6dc087d89ae9054be36ac3338f180fdb6068df98ce57dc6a572bec",
+        "gitBlob": "0839b7ea0871f7a77c6bf449b12e3da6d5ad09f6"
+      },
+      "nativeDimensions": [
+        314,
+        206
+      ],
+      "format": "RGB",
+      "colors": 125,
+      "source": {
+        "path": "docs/chapter-07/artwork/review/fatalities-j2/sources/F04_sanitation.png",
+        "bytes": 2143079,
+        "sha256": "70e643cfcb2c5e88cbf1a9c092cac480303b20b67bebca9d3db07c418802f3f2",
+        "gitBlob": "a52bf100b83e7b9a92f0e90d5d39e069b4403b8d"
+      },
+      "labels": [],
+      "exactNearest2x": true,
+      "materialProof": {
+        "changedPixels": 7651,
+        "groups": {
+          "foam": {
+            "pixels": 4855,
+            "beforeMAE": 4.832,
+            "afterMAE": 4.696,
+            "adopted": true,
+            "ramp": [
+              [
+                85,
+                79,
+                74
+              ],
+              [
+                113,
+                103,
+                95
+              ],
+              [
+                134,
+                125,
+                119
+              ],
+              [
+                155,
+                145,
+                142
+              ],
+              [
+                177,
+                169,
+                168
+              ],
+              [
+                198,
+                189,
+                188
+              ],
+              [
+                210,
+                202,
+                207
+              ],
+              [
+                219,
+                214,
+                221
+              ],
+              [
+                227,
+                222,
+                230
+              ],
+              [
+                234,
+                230,
+                239
+              ],
+              [
+                242,
+                239,
+                246
+              ],
+              [
+                244,
+                234,
+                231
+              ],
+              [
+                245,
+                240,
+                244
+              ],
+              [
+                248,
+                245,
+                247
+              ],
+              [
+                254,
+                254,
+                253
+              ]
+            ]
+          },
+          "shoe": {
+            "pixels": 2646,
+            "beforeMAE": 6.315,
+            "afterMAE": 4.721,
+            "adopted": true,
+            "ramp": [
+              [
+                21,
+                13,
+                12
+              ],
+              [
+                40,
+                43,
+                47
+              ],
+              [
+                42,
+                27,
+                22
+              ],
+              [
+                42,
+                36,
+                35
+              ],
+              [
+                59,
+                35,
+                28
+              ],
+              [
+                60,
+                49,
+                46
+              ],
+              [
+                63,
+                64,
+                67
+              ],
+              [
+                68,
+                68,
+                71
+              ],
+              [
+                75,
+                73,
+                75
+              ],
+              [
+                79,
+                46,
+                38
+              ],
+              [
+                79,
+                77,
+                78
+              ],
+              [
+                84,
+                67,
+                63
+              ],
+              [
+                85,
+                51,
+                42
+              ],
+              [
+                115,
+                106,
+                95
+              ]
+            ]
+          },
+          "indicator": {
+            "pixels": 220,
+            "beforeMAE": 15.523,
+            "afterMAE": 11.844,
+            "adopted": true,
+            "ramp": [
+              [
+                133,
+                39,
+                39
+              ],
+              [
+                176,
+                98,
+                91
+              ],
+              [
+                185,
+                161,
+                149
+              ],
+              [
+                200,
+                152,
+                140
+              ],
+              [
+                201,
+                135,
+                124
+              ],
+              [
+                233,
+                122,
+                95
+              ],
+              [
+                235,
+                45,
+                40
+              ],
+              [
+                238,
+                204,
+                149
+              ],
+              [
+                244,
+                92,
+                74
+              ]
+            ]
+          },
+          "teal": {
+            "pixels": 10651,
+            "beforeMAE": 2.476,
+            "afterMAE": 2.476,
+            "adopted": false,
+            "ramp": [
+              [
+                23,
+                47,
+                45
+              ],
+              [
+                33,
+                75,
+                69
+              ],
+              [
+                38,
+                90,
+                83
+              ],
+              [
+                42,
+                93,
+                86
+              ],
+              [
+                42,
+                95,
+                88
+              ],
+              [
+                44,
+                99,
+                91
+              ],
+              [
+                47,
+                101,
+                94
+              ],
+              [
+                48,
+                103,
+                95
+              ],
+              [
+                48,
+                104,
+                96
+              ],
+              [
+                49,
+                103,
+                95
+              ],
+              [
+                49,
+                105,
+                97
+              ],
+              [
+                50,
+                101,
+                94
+              ],
+              [
+                50,
+                104,
+                96
+              ],
+              [
+                51,
+                105,
+                97
+              ],
+              [
+                63,
+                123,
+                113
+              ],
+              [
+                117,
+                179,
+                174
+              ]
+            ]
+          },
+          "cream upholstery": {
+            "pixels": 13318,
+            "beforeMAE": 1.941,
+            "afterMAE": 1.941,
+            "adopted": false,
+            "ramp": [
+              [
+                132,
+                114,
+                97
+              ],
+              [
+                164,
+                142,
+                122
+              ],
+              [
+                168,
+                139,
+                116
+              ],
+              [
+                173,
+                143,
+                118
+              ],
+              [
+                189,
+                163,
+                139
+              ],
+              [
+                202,
+                174,
+                146
+              ],
+              [
+                217,
+                181,
+                145
+              ],
+              [
+                225,
+                191,
+                156
+              ],
+              [
+                233,
+                200,
+                165
+              ],
+              [
+                237,
+                201,
+                163
+              ],
+              [
+                246,
+                212,
+                175
+              ],
+              [
+                249,
+                217,
+                182
+              ],
+              [
+                251,
+                218,
+                181
+              ],
+              [
+                251,
+                220,
+                185
+              ],
+              [
+                253,
+                236,
+                210
+              ]
+            ]
+          }
+        },
+        "exactOutsideMask": true,
+        "allowedMask": {
+          "path": "docs/chapter-07/artwork/review/fatalities-j2/qa/F04_material_allowed.png",
+          "bytes": 933,
+          "sha256": "9e43acb2c182eaf6bd13943370a232889ebfd39597ab0ba50950cd6bab5a8b0d",
+          "gitBlob": "7e3944f5131c19879893a80034533bb32b11c90b"
+        },
+        "deltaMask": {
+          "path": "docs/chapter-07/artwork/review/fatalities-j2/qa/F04_material_delta.png",
+          "bytes": 1129,
+          "sha256": "769d2beebd0a4af156e875d7f52333c4dfbce8b7bc416fcd263158818c14c547",
+          "gitBlob": "ac6f35a8660c6716b64ec647300e8221de676f2f"
+        }
+      },
+      "letteringChangedPixels": 0,
+      "letteringAllowedMask": {
+        "path": "docs/chapter-07/artwork/review/fatalities-j2/qa/F04_letter_allowed.png",
+        "bytes": 143,
+        "sha256": "79fa1c74f7b8715ca4e5e9cc7b2c47eb7947eb6f05d6b91d7ca09ce5507db1f6",
+        "gitBlob": "cf8f3c17a2b2181c571e0d873add845776f3acdd"
+      },
+      "letteringDeltaMask": {
+        "path": "docs/chapter-07/artwork/review/fatalities-j2/qa/F04_letter_delta.png",
+        "bytes": 143,
+        "sha256": "79fa1c74f7b8715ca4e5e9cc7b2c47eb7947eb6f05d6b91d7ca09ce5507db1f6",
+        "gitBlob": "cf8f3c17a2b2181c571e0d873add845776f3acdd"
+      },
+      "exactOutsideLetterMask": true
+    },
+    "F05": {
+      "native": {
+        "path": "docs/chapter-07/artwork/review/fatalities-j2/J05_flushed_with_success_v01_314x206.png",
+        "bytes": 72438,
+        "sha256": "7d10d77e54ccdceeaed496dcf744b6769a174baebda0b102744605c897b068f9",
+        "gitBlob": "c75e6343661e12b9868288dfb43fc180bc9c8495"
+      },
+      "preview2x": {
+        "path": "docs/chapter-07/artwork/review/fatalities-j2/J05_flushed_with_success_v01_628x412.png",
+        "bytes": 85948,
+        "sha256": "4eaf7e0b51a4f76fb8bdc89c1ae8721afa6ef8ad5a8e6840fd46b650cd6bee0f",
+        "gitBlob": "5468a5a73f07a33989b99061a746437e3239ec91"
+      },
+      "nativeDimensions": [
+        314,
+        206
+      ],
+      "format": "RGB",
+      "colors": 114,
+      "source": {
+        "path": "docs/chapter-07/artwork/review/fatalities-j2/sources/F05_purged.png",
+        "bytes": 1961916,
+        "sha256": "72072007bcd6a4b0174d3e1ead0b4180f828a24e49642625db86efd512c50c05",
+        "gitBlob": "d4398742ebde4a9a69cff4faae50a9ee72682dda"
+      },
+      "labels": [],
+      "exactNearest2x": true,
+      "materialProof": {
+        "changedPixels": 3818,
+        "groups": {
+          "porcelain": {
+            "pixels": 3399,
+            "beforeMAE": 4.102,
+            "afterMAE": 3.976,
+            "adopted": true,
+            "ramp": [
+              [
+                133,
+                115,
+                102
+              ],
+              [
+                152,
+                139,
+                124
+              ],
+              [
+                164,
+                148,
+                131
+              ],
+              [
+                171,
+                155,
+                139
+              ],
+              [
+                179,
+                164,
+                147
+              ],
+              [
+                187,
+                169,
+                151
+              ],
+              [
+                197,
+                177,
+                157
+              ],
+              [
+                211,
+                191,
+                171
+              ],
+              [
+                223,
+                197,
+                173
+              ],
+              [
+                228,
+                209,
+                190
+              ],
+              [
+                243,
+                215,
+                187
+              ],
+              [
+                247,
+                228,
+                208
+              ],
+              [
+                252,
+                233,
+                212
+              ],
+              [
+                253,
+                238,
+                221
+              ],
+              [
+                253,
+                242,
+                228
+              ]
+            ]
+          },
+          "cloth": {
+            "pixels": 419,
+            "beforeMAE": 4.285,
+            "afterMAE": 3.617,
+            "adopted": true,
+            "ramp": [
+              [
+                147,
+                129,
+                110
+              ],
+              [
+                176,
+                154,
+                133
+              ],
+              [
+                189,
+                163,
+                139
+              ],
+              [
+                204,
+                179,
+                156
+              ],
+              [
+                218,
+                194,
+                171
+              ],
+              [
+                226,
+                199,
+                176
+              ],
+              [
+                235,
+                210,
+                187
+              ],
+              [
+                243,
+                216,
+                193
+              ],
+              [
+                246,
+                222,
+                200
+              ],
+              [
+                249,
+                226,
+                205
+              ],
+              [
+                252,
+                236,
+                219
+              ]
+            ]
+          },
+          "controls": {
+            "pixels": 1443,
+            "beforeMAE": 4.574,
+            "afterMAE": 4.574,
+            "adopted": false,
+            "ramp": [
+              [
+                29,
+                39,
+                34
+              ],
+              [
+                43,
+                93,
+                88
+              ],
+              [
+                45,
+                96,
+                92
+              ],
+              [
+                49,
+                104,
+                90
+              ],
+              [
+                68,
+                54,
+                49
+              ],
+              [
+                73,
+                87,
+                81
+              ],
+              [
+                96,
+                113,
+                99
+              ],
+              [
+                152,
+                141,
+                129
+              ],
+              [
+                156,
+                152,
+                134
+              ],
+              [
+                165,
+                153,
+                139
+              ],
+              [
+                170,
+                158,
+                144
+              ],
+              [
+                177,
+                164,
+                149
+              ],
+              [
+                179,
+                168,
+                150
+              ],
+              [
+                184,
+                169,
+                154
+              ],
+              [
+                185,
+                171,
+                155
+              ],
+              [
+                204,
+                184,
+                163
+              ]
+            ]
+          },
+          "teal": {
+            "pixels": 17673,
+            "beforeMAE": 1.864,
+            "afterMAE": 1.864,
+            "adopted": false,
+            "ramp": [
+              [
+                30,
+                67,
+                64
+              ],
+              [
+                34,
+                83,
+                79
+              ],
+              [
+                36,
+                87,
+                84
+              ],
+              [
+                37,
+                84,
+                81
+              ],
+              [
+                37,
+                89,
+                85
+              ],
+              [
+                39,
+                90,
+                86
+              ],
+              [
+                43,
+                92,
+                88
+              ],
+              [
+                44,
+                95,
+                91
+              ],
+              [
+                44,
+                97,
+                93
+              ],
+              [
+                46,
+                98,
+                94
+              ],
+              [
+                48,
+                101,
+                97
+              ],
+              [
+                49,
+                99,
+                94
+              ],
+              [
+                53,
+                103,
+                97
+              ],
+              [
+                66,
+                115,
+                108
+              ],
+              [
+                100,
+                150,
+                141
+              ]
+            ]
+          },
+          "cream upholstery": {
+            "pixels": 16747,
+            "beforeMAE": 2.271,
+            "afterMAE": 2.271,
+            "adopted": false,
+            "ramp": [
+              [
+                152,
+                128,
+                104
+              ],
+              [
+                207,
+                169,
+                134
+              ],
+              [
+                214,
+                179,
+                146
+              ],
+              [
+                220,
+                179,
+                141
+              ],
+              [
+                228,
+                188,
+                149
+              ],
+              [
+                235,
+                196,
+                159
+              ],
+              [
+                239,
+                201,
+                165
+              ],
+              [
+                241,
+                208,
+                175
+              ],
+              [
+                244,
+                209,
+                176
+              ],
+              [
+                244,
+                211,
+                179
+              ],
+              [
+                245,
+                211,
+                176
+              ],
+              [
+                245,
+                212,
+                179
+              ],
+              [
+                247,
+                216,
+                183
+              ],
+              [
+                252,
+                232,
+                208
+              ]
+            ]
+          },
+          "chrome": {
+            "pixels": 3953,
+            "beforeMAE": 4.03,
+            "afterMAE": 4.03,
+            "adopted": false,
+            "ramp": [
+              [
+                67,
+                66,
+                68
+              ],
+              [
+                70,
+                70,
+                73
+              ],
+              [
+                77,
+                75,
+                74
+              ],
+              [
+                94,
+                88,
+                81
+              ],
+              [
+                109,
+                102,
+                94
+              ],
+              [
+                118,
+                114,
+                106
+              ],
+              [
+                128,
+                120,
+                110
+              ],
+              [
+                141,
+                134,
+                125
+              ],
+              [
+                161,
+                151,
+                140
+              ],
+              [
+                188,
+                177,
+                165
+              ],
+              [
+                233,
+                227,
+                219
+              ],
+              [
+                252,
+                252,
+                250
+              ]
+            ]
+          }
+        },
+        "exactOutsideMask": true,
+        "allowedMask": {
+          "path": "docs/chapter-07/artwork/review/fatalities-j2/qa/F05_material_allowed.png",
+          "bytes": 887,
+          "sha256": "7e9e01fa9e7f68bf8ce804d654df1f3f114974424b88a83a1261b331af03bab5",
+          "gitBlob": "8859de5672e3a038c3c8e0bc796a35fd021d2949"
+        },
+        "deltaMask": {
+          "path": "docs/chapter-07/artwork/review/fatalities-j2/qa/F05_material_delta.png",
+          "bytes": 887,
+          "sha256": "7e9e01fa9e7f68bf8ce804d654df1f3f114974424b88a83a1261b331af03bab5",
+          "gitBlob": "8859de5672e3a038c3c8e0bc796a35fd021d2949"
+        }
+      },
+      "letteringChangedPixels": 0,
+      "letteringAllowedMask": {
+        "path": "docs/chapter-07/artwork/review/fatalities-j2/qa/F05_letter_allowed.png",
+        "bytes": 143,
+        "sha256": "79fa1c74f7b8715ca4e5e9cc7b2c47eb7947eb6f05d6b91d7ca09ce5507db1f6",
+        "gitBlob": "cf8f3c17a2b2181c571e0d873add845776f3acdd"
+      },
+      "letteringDeltaMask": {
+        "path": "docs/chapter-07/artwork/review/fatalities-j2/qa/F05_letter_delta.png",
+        "bytes": 143,
+        "sha256": "79fa1c74f7b8715ca4e5e9cc7b2c47eb7947eb6f05d6b91d7ca09ce5507db1f6",
+        "gitBlob": "cf8f3c17a2b2181c571e0d873add845776f3acdd"
+      },
+      "exactOutsideLetterMask": true
+    },
+    "F06": {
+      "native": {
+        "path": "docs/chapter-07/artwork/review/fatalities-j2/J06_simulated_accident_v01_314x206.png",
+        "bytes": 96881,
+        "sha256": "3f61dbae6e00454c4209cfe17a94f9b744bed04d12f2a739a4b40b664c44c34e",
+        "gitBlob": "ab659a3153aab8a6842908f20c8e4d00e6306fdb"
+      },
+      "preview2x": {
+        "path": "docs/chapter-07/artwork/review/fatalities-j2/J06_simulated_accident_v01_628x412.png",
+        "bytes": 108480,
+        "sha256": "107842793f6f8af8255cb2717034e52d79da4c7755c7e468a94ff03f7499d9e1",
+        "gitBlob": "32b59fa27e6470abd1016cb4ea647ff2ec5d472d"
+      },
+      "nativeDimensions": [
+        314,
+        206
+      ],
+      "format": "RGB",
+      "colors": 112,
+      "source": {
+        "path": "docs/chapter-07/artwork/review/fatalities-j2/sources/F06_simulated.png",
+        "bytes": 2451504,
+        "sha256": "bee5bb0ed9e796cb12ccc6ec590e9d5d73835af4c9b1b1d81db3913cf1688952",
+        "gitBlob": "adc00b86cad9685b8ba4a46f7cbb6a0f335e4581"
+      },
+      "labels": [],
+      "exactNearest2x": true,
+      "materialProof": {
+        "changedPixels": 5696,
+        "groups": {
+          "windows": {
+            "pixels": 12504,
+            "beforeMAE": 4.795,
+            "afterMAE": 4.795,
+            "adopted": false,
+            "ramp": [
+              [
+                15,
+                80,
+                89
+              ],
+              [
+                15,
+                128,
+                193
+              ],
+              [
+                19,
+                38,
+                51
+              ],
+              [
+                19,
+                88,
+                96
+              ],
+              [
+                20,
+                82,
+                92
+              ],
+              [
+                21,
+                92,
+                101
+              ],
+              [
+                23,
+                93,
+                102
+              ],
+              [
+                24,
+                94,
+                103
+              ],
+              [
+                24,
+                99,
+                106
+              ],
+              [
+                24,
+                101,
+                111
+              ],
+              [
+                26,
+                63,
+                75
+              ],
+              [
+                28,
+                95,
+                105
+              ],
+              [
+                28,
+                101,
+                109
+              ],
+              [
+                28,
+                158,
+                229
+              ],
+              [
+                32,
+                103,
+                111
+              ],
+              [
+                51,
+                116,
+                132
+              ],
+              [
+                87,
+                181,
+                231
+              ]
+            ]
+          },
+          "bag": {
+            "pixels": 2759,
+            "beforeMAE": 2.717,
+            "afterMAE": 2.717,
+            "adopted": false,
+            "ramp": [
+              [
+                26,
+                35,
+                46
+              ],
+              [
+                51,
+                58,
+                70
+              ],
+              [
+                74,
+                80,
+                90
+              ],
+              [
+                91,
+                91,
+                99
+              ],
+              [
+                121,
+                117,
+                118
+              ],
+              [
+                145,
+                135,
+                133
+              ],
+              [
+                159,
+                145,
+                141
+              ],
+              [
+                170,
+                150,
+                143
+              ],
+              [
+                178,
+                158,
+                149
+              ],
+              [
+                188,
+                163,
+                152
+              ],
+              [
+                193,
+                167,
+                155
+              ],
+              [
+                198,
+                171,
+                158
+              ],
+              [
+                210,
+                180,
+                161
+              ]
+            ]
+          },
+          "seat enamel": {
+            "pixels": 5635,
+            "beforeMAE": 6.818,
+            "afterMAE": 6.627,
+            "adopted": true,
+            "ramp": [
+              [
+                20,
+                32,
+                42
+              ],
+              [
+                25,
+                100,
+                104
+              ],
+              [
+                25,
+                107,
+                103
+              ],
+              [
+                35,
+                108,
+                112
+              ],
+              [
+                39,
+                123,
+                111
+              ],
+              [
+                41,
+                54,
+                63
+              ],
+              [
+                42,
+                76,
+                83
+              ],
+              [
+                51,
+                127,
+                129
+              ],
+              [
+                52,
+                109,
+                111
+              ],
+              [
+                56,
+                130,
+                132
+              ],
+              [
+                66,
+                134,
+                131
+              ],
+              [
+                66,
+                143,
+                138
+              ],
+              [
+                71,
+                81,
+                90
+              ],
+              [
+                78,
+                164,
+                156
+              ],
+              [
+                81,
+                147,
+                148
+              ],
+              [
+                155,
+                189,
+                180
+              ]
+            ]
+          },
+          "cream interior": {
+            "pixels": 36205,
+            "beforeMAE": 1.699,
+            "afterMAE": 1.699,
+            "adopted": false,
+            "ramp": [
+              [
+                176,
+                149,
+                138
+              ],
+              [
+                194,
+                168,
+                155
+              ],
+              [
+                205,
+                172,
+                152
+              ],
+              [
+                214,
+                181,
+                155
+              ],
+              [
+                224,
+                185,
+                152
+              ],
+              [
+                231,
+                190,
+                154
+              ],
+              [
+                237,
+                196,
+                158
+              ],
+              [
+                242,
+                202,
+                163
+              ],
+              [
+                247,
+                204,
+                163
+              ],
+              [
+                248,
+                207,
+                165
+              ],
+              [
+                248,
+                209,
+                168
+              ],
+              [
+                250,
+                209,
+                167
+              ],
+              [
+                250,
+                211,
+                169
+              ],
+              [
+                251,
+                220,
+                184
+              ]
+            ]
+          },
+          "red lamp": {
+            "pixels": 61,
+            "beforeMAE": 33.967,
+            "afterMAE": 4.792,
+            "adopted": true,
+            "ramp": [
+              [
+                60,
+                21,
+                23
+              ],
+              [
+                106,
+                25,
+                24
+              ],
+              [
+                112,
+                31,
+                28
+              ],
+              [
+                121,
+                88,
+                85
+              ],
+              [
+                125,
+                23,
+                22
+              ],
+              [
+                149,
+                26,
+                22
+              ],
+              [
+                153,
+                31,
+                26
+              ],
+              [
+                174,
+                153,
+                148
+              ]
+            ]
+          }
+        },
+        "exactOutsideMask": true,
+        "allowedMask": {
+          "path": "docs/chapter-07/artwork/review/fatalities-j2/qa/F06_material_allowed.png",
+          "bytes": 3869,
+          "sha256": "655cad89e4b628713269426c5800dc6ee8d0fc9583dc4905bec45c3f767003e6",
+          "gitBlob": "133cf0a3ae797a0fc367aff0f26a033b648854b2"
+        },
+        "deltaMask": {
+          "path": "docs/chapter-07/artwork/review/fatalities-j2/qa/F06_material_delta.png",
+          "bytes": 3869,
+          "sha256": "655cad89e4b628713269426c5800dc6ee8d0fc9583dc4905bec45c3f767003e6",
+          "gitBlob": "133cf0a3ae797a0fc367aff0f26a033b648854b2"
+        }
+      },
+      "letteringChangedPixels": 0,
+      "letteringAllowedMask": {
+        "path": "docs/chapter-07/artwork/review/fatalities-j2/qa/F06_letter_allowed.png",
+        "bytes": 143,
+        "sha256": "79fa1c74f7b8715ca4e5e9cc7b2c47eb7947eb6f05d6b91d7ca09ce5507db1f6",
+        "gitBlob": "cf8f3c17a2b2181c571e0d873add845776f3acdd"
+      },
+      "letteringDeltaMask": {
+        "path": "docs/chapter-07/artwork/review/fatalities-j2/qa/F06_letter_delta.png",
+        "bytes": 143,
+        "sha256": "79fa1c74f7b8715ca4e5e9cc7b2c47eb7947eb6f05d6b91d7ca09ce5507db1f6",
+        "gitBlob": "cf8f3c17a2b2181c571e0d873add845776f3acdd"
+      },
+      "exactOutsideLetterMask": true
+    },
+    "F07": {
+      "native": {
+        "path": "docs/chapter-07/artwork/review/fatalities-j2/J07_damaged_in_transit_v01_314x206.png",
+        "bytes": 65495,
+        "sha256": "7be8201a0d758ca70f21defe13f6ec27fd4ed034460c096a73d99dd990bf5451",
+        "gitBlob": "fb4d18ea05e04af83e4405fedd95e07b34270779"
+      },
+      "preview2x": {
+        "path": "docs/chapter-07/artwork/review/fatalities-j2/J07_damaged_in_transit_v01_628x412.png",
+        "bytes": 78852,
+        "sha256": "b539ca1c805d281e96bbddf29a3f0fb776637c1b2984bd6bec399ee1a29bdc39",
+        "gitBlob": "316d38bd6c3677096475345ee45bc963485ba3c3"
+      },
+      "nativeDimensions": [
+        314,
+        206
+      ],
+      "format": "RGB",
+      "colors": 116,
+      "source": {
+        "path": "docs/chapter-07/artwork/review/fatalities-j2/sources/F07_damaged.png",
+        "bytes": 1759249,
+        "sha256": "bea8cd38d5a6e02ae80a7b57ec02b5e60666136b301fd67903b37ced52b27ecc",
+        "gitBlob": "83ee06bf13778f52cb34a1b096b4c5c32d2053ff"
+      },
+      "labels": [
+        {
+          "text": "PASSENGER",
+          "allowedBox": [
+            108,
+            30,
+            235,
+            39
+          ],
+          "font": "regular",
+          "drop": 0,
+          "scale": 1,
+          "glyphOrigin": [
+            145,
+            31
+          ],
+          "width": 53,
+          "height": 7
+        },
+        {
+          "text": "COLLECTION POINT",
+          "allowedBox": [
+            105,
+            40,
+            237,
+            49
+          ],
+          "font": "regular",
+          "drop": 0,
+          "scale": 1,
+          "glyphOrigin": [
+            124,
+            41
+          ],
+          "width": 95,
+          "height": 7
+        },
+        {
+          "text": "DAMAGED GOODS",
+          "allowedBox": [
+            117,
+            70,
+            227,
+            84
+          ],
+          "font": "regular",
+          "drop": 0,
+          "scale": 1,
+          "glyphOrigin": [
+            134,
+            73
+          ],
+          "width": 77,
+          "height": 7
+        }
+      ],
+      "exactNearest2x": true,
+      "materialProof": {
+        "changedPixels": 6742,
+        "groups": {
+          "capsule steel": {
+            "pixels": 6269,
+            "beforeMAE": 2.872,
+            "afterMAE": 2.003,
+            "adopted": true,
+            "ramp": [
+              [
+                77,
+                75,
+                72
+              ],
+              [
+                98,
+                92,
+                88
+              ],
+              [
+                106,
+                100,
+                95
+              ],
+              [
+                112,
+                103,
+                99
+              ],
+              [
+                120,
+                110,
+                104
+              ],
+              [
+                127,
+                116,
+                110
+              ],
+              [
+                136,
+                122,
+                116
+              ],
+              [
+                140,
+                126,
+                120
+              ],
+              [
+                148,
+                134,
+                126
+              ],
+              [
+                162,
+                145,
+                136
+              ],
+              [
+                169,
+                151,
+                142
+              ],
+              [
+                170,
+                152,
+                143
+              ],
+              [
+                172,
+                154,
+                145
+              ],
+              [
+                175,
+                158,
+                149
+              ],
+              [
+                180,
+                161,
+                151
+              ],
+              [
+                243,
+                228,
+                209
+              ],
+              [
+                254,
+                241,
+                223
+              ],
+              [
+                254,
+                244,
+                227
+              ]
+            ]
+          },
+          "red lamp": {
+            "pixels": 473,
+            "beforeMAE": 14.999,
+            "afterMAE": 11.468,
+            "adopted": true,
+            "ramp": [
+              [
+                133,
+                93,
+                84
+              ],
+              [
+                147,
+                12,
+                11
+              ],
+              [
+                210,
+                146,
+                122
+              ],
+              [
+                214,
+                93,
+                81
+              ],
+              [
+                214,
+                171,
+                143
+              ],
+              [
+                238,
+                21,
+                21
+              ],
+              [
+                244,
+                203,
+                168
+              ],
+              [
+                249,
+                208,
+                171
+              ],
+              [
+                253,
+                221,
+                183
+              ]
+            ]
+          },
+          "teal cradle": {
+            "pixels": 7278,
+            "beforeMAE": 3.517,
+            "afterMAE": 3.517,
+            "adopted": false,
+            "ramp": [
+              [
+                0,
+                78,
+                78
+              ],
+              [
+                1,
+                51,
+                52
+              ],
+              [
+                1,
+                81,
+                80
+              ],
+              [
+                1,
+                99,
+                97
+              ],
+              [
+                2,
+                82,
+                81
+              ],
+              [
+                2,
+                100,
+                97
+              ],
+              [
+                3,
+                104,
+                100
+              ],
+              [
+                5,
+                32,
+                33
+              ],
+              [
+                6,
+                115,
+                109
+              ],
+              [
+                7,
+                120,
+                114
+              ],
+              [
+                11,
+                106,
+                102
+              ],
+              [
+                12,
+                48,
+                49
+              ],
+              [
+                17,
+                77,
+                76
+              ],
+              [
+                38,
+                145,
+                134
+              ]
+            ]
+          },
+          "blue ceiling": {
+            "pixels": 5198,
+            "beforeMAE": 4.473,
+            "afterMAE": 4.473,
+            "adopted": false,
+            "ramp": [
+              [
+                19,
+                99,
+                119
+              ],
+              [
+                38,
+                184,
+                253
+              ],
+              [
+                41,
+                184,
+                253
+              ],
+              [
+                43,
+                179,
+                244
+              ],
+              [
+                44,
+                188,
+                252
+              ],
+              [
+                46,
+                185,
+                252
+              ],
+              [
+                46,
+                192,
+                252
+              ],
+              [
+                47,
+                189,
+                253
+              ],
+              [
+                51,
+                189,
+                253
+              ],
+              [
+                55,
+                195,
+                252
+              ],
+              [
+                65,
+                200,
+                252
+              ],
+              [
+                84,
+                204,
+                248
+              ]
+            ]
+          },
+          "cream facility": {
+            "pixels": 35872,
+            "beforeMAE": 1.864,
+            "afterMAE": 1.864,
+            "adopted": false,
+            "ramp": [
+              [
+                133,
+                111,
+                101
+              ],
+              [
+                151,
+                128,
+                118
+              ],
+              [
+                160,
+                136,
+                124
+              ],
+              [
+                176,
+                143,
+                127
+              ],
+              [
+                187,
+                156,
+                139
+              ],
+              [
+                197,
+                169,
+                152
+              ],
+              [
+                214,
+                172,
+                146
+              ],
+              [
+                225,
+                182,
+                154
+              ],
+              [
+                227,
+                191,
+                168
+              ],
+              [
+                244,
+                197,
+                162
+              ],
+              [
+                249,
+                205,
+                168
+              ],
+              [
+                251,
+                217,
+                181
+              ],
+              [
+                253,
+                222,
+                185
+              ],
+              [
+                253,
+                229,
+                198
+              ]
+            ]
+          }
+        },
+        "exactOutsideMask": true,
+        "allowedMask": {
+          "path": "docs/chapter-07/artwork/review/fatalities-j2/qa/F07_material_allowed.png",
+          "bytes": 1688,
+          "sha256": "405fa4d6d34a67d013d6b47c8dec99562202d4c976ca64a7ce89b53378d3bee4",
+          "gitBlob": "14b7ecaf17e54c208cd0cd338aebdb51e1fa8603"
+        },
+        "deltaMask": {
+          "path": "docs/chapter-07/artwork/review/fatalities-j2/qa/F07_material_delta.png",
+          "bytes": 1688,
+          "sha256": "405fa4d6d34a67d013d6b47c8dec99562202d4c976ca64a7ce89b53378d3bee4",
+          "gitBlob": "14b7ecaf17e54c208cd0cd338aebdb51e1fa8603"
+        }
+      },
+      "letteringChangedPixels": 576,
+      "letteringAllowedMask": {
+        "path": "docs/chapter-07/artwork/review/fatalities-j2/qa/F07_letter_allowed.png",
+        "bytes": 205,
+        "sha256": "7061fd8bdaa6071f770a7c2190384b594ad117a71eedb18e353eeccd01652bd0",
+        "gitBlob": "89482030619c3fec99dcd739a76c71bf02a8ed90"
+      },
+      "letteringDeltaMask": {
+        "path": "docs/chapter-07/artwork/review/fatalities-j2/qa/F07_letter_delta.png",
+        "bytes": 454,
+        "sha256": "23023490331179fb37f5c0877f43243073a89ac231f9dab25a4f3c68020b5c01",
+        "gitBlob": "9c1456376a0a90b3b4327871a19c6f447c638d1f"
+      },
+      "exactOutsideLetterMask": true
+    },
+    "F08": {
+      "native": {
+        "path": "docs/chapter-07/artwork/review/fatalities-j2/J08_sealed_for_your_protection_v01_314x206.png",
+        "bytes": 60966,
+        "sha256": "1375eb14fa90724a266a13eb4fe482d208b1e51158df67753a5fdd7295c5d8f2",
+        "gitBlob": "ee8ce00e35c5649056351bbf6f52fbdc96be2e0a"
+      },
+      "preview2x": {
+        "path": "docs/chapter-07/artwork/review/fatalities-j2/J08_sealed_for_your_protection_v01_628x412.png",
+        "bytes": 72497,
+        "sha256": "1602d7c47fcfa65b29e6db9c5b5b2a9a00ef8438c9f912617a7252c3f2f55e8e",
+        "gitBlob": "06b82faaf553634b7f4b0d1e039bb43a24c518d0"
+      },
+      "nativeDimensions": [
+        314,
+        206
+      ],
+      "format": "RGB",
+      "colors": 136,
+      "source": {
+        "path": "docs/chapter-07/artwork/review/fatalities-j2/sources/F08_wrapped.png",
+        "bytes": 1854476,
+        "sha256": "82d90ef1cd8769f77016ba1f2a5b8a408997e6fd51e0919e93b7d07f88b577a7",
+        "gitBlob": "63830bc99d6e322644769a65e587d9441a6c0539"
+      },
+      "labels": [],
+      "exactNearest2x": true,
+      "materialProof": {
+        "changedPixels": 13175,
+        "groups": {
+          "brown parcel": {
+            "pixels": 6867,
+            "beforeMAE": 5.784,
+            "afterMAE": 4.103,
+            "adopted": true,
+            "ramp": [
+              [
+                94,
+                52,
+                30
+              ],
+              [
+                111,
+                61,
+                34
+              ],
+              [
+                131,
+                72,
+                39
+              ],
+              [
+                161,
+                86,
+                44
+              ],
+              [
+                165,
+                93,
+                50
+              ],
+              [
+                179,
+                98,
+                50
+              ],
+              [
+                190,
+                105,
+                53
+              ],
+              [
+                197,
+                112,
+                57
+              ],
+              [
+                204,
+                115,
+                59
+              ],
+              [
+                204,
+                124,
+                71
+              ],
+              [
+                215,
+                157,
+                108
+              ],
+              [
+                221,
+                129,
+                68
+              ],
+              [
+                229,
+                137,
+                74
+              ],
+              [
+                236,
+                193,
+                147
+              ],
+              [
+                245,
+                205,
+                158
+              ],
+              [
+                248,
+                161,
+                93
+              ],
+              [
+                250,
+                208,
+                156
+              ],
+              [
+                253,
+                215,
+                164
+              ],
+              [
+                253,
+                230,
+                189
+              ]
+            ]
+          },
+          "paper straps": {
+            "pixels": 324,
+            "beforeMAE": 4.176,
+            "afterMAE": 2.944,
+            "adopted": true,
+            "ramp": [
+              [
+                128,
+                107,
+                97
+              ],
+              [
+                144,
+                125,
+                115
+              ],
+              [
+                179,
+                158,
+                151
+              ],
+              [
+                185,
+                163,
+                154
+              ],
+              [
+                188,
+                167,
+                158
+              ],
+              [
+                192,
+                166,
+                157
+              ],
+              [
+                193,
+                170,
+                160
+              ],
+              [
+                199,
+                175,
+                164
+              ],
+              [
+                203,
+                175,
+                163
+              ],
+              [
+                204,
+                182,
+                171
+              ],
+              [
+                205,
+                178,
+                165
+              ],
+              [
+                210,
+                183,
+                169
+              ],
+              [
+                216,
+                188,
+                174
+              ],
+              [
+                239,
+                227,
+                209
+              ]
+            ]
+          },
+          "steel roller": {
+            "pixels": 6414,
+            "beforeMAE": 3.769,
+            "afterMAE": 3.322,
+            "adopted": true,
+            "ramp": [
+              [
+                81,
+                84,
+                89
+              ],
+              [
+                93,
+                96,
+                101
+              ],
+              [
+                100,
+                104,
+                112
+              ],
+              [
+                112,
+                107,
+                108
+              ],
+              [
+                113,
+                112,
+                117
+              ],
+              [
+                119,
+                119,
+                125
+              ],
+              [
+                130,
+                119,
+                117
+              ],
+              [
+                131,
+                130,
+                135
+              ],
+              [
+                133,
+                132,
+                137
+              ],
+              [
+                134,
+                127,
+                128
+              ],
+              [
+                137,
+                135,
+                139
+              ],
+              [
+                148,
+                135,
+                133
+              ],
+              [
+                156,
+                146,
+                146
+              ],
+              [
+                168,
+                155,
+                154
+              ],
+              [
+                177,
+                161,
+                158
+              ],
+              [
+                217,
+                203,
+                190
+              ],
+              [
+                253,
+                249,
+                230
+              ]
+            ]
+          },
+          "teal machine": {
+            "pixels": 21517,
+            "beforeMAE": 3.544,
+            "afterMAE": 3.544,
+            "adopted": false,
+            "ramp": [
+              [
+                0,
+                111,
+                114
+              ],
+              [
+                0,
+                127,
+                127
+              ],
+              [
+                1,
+                81,
+                89
+              ],
+              [
+                1,
+                105,
+                109
+              ],
+              [
+                1,
+                120,
+                121
+              ],
+              [
+                1,
+                126,
+                126
+              ],
+              [
+                2,
+                60,
+                70
+              ],
+              [
+                3,
+                45,
+                57
+              ],
+              [
+                9,
+                37,
+                48
+              ],
+              [
+                10,
+                126,
+                126
+              ],
+              [
+                11,
+                30,
+                42
+              ],
+              [
+                19,
+                108,
+                112
+              ],
+              [
+                23,
+                44,
+                55
+              ],
+              [
+                36,
+                56,
+                66
+              ],
+              [
+                51,
+                70,
+                78
+              ],
+              [
+                55,
+                173,
+                164
+              ],
+              [
+                159,
+                236,
+                243
+              ]
+            ]
+          },
+          "cream housing": {
+            "pixels": 23490,
+            "beforeMAE": 2.483,
+            "afterMAE": 2.483,
+            "adopted": false,
+            "ramp": [
+              [
+                150,
+                122,
+                107
+              ],
+              [
+                165,
+                137,
+                127
+              ],
+              [
+                174,
+                137,
+                115
+              ],
+              [
+                178,
+                146,
+                128
+              ],
+              [
+                201,
+                158,
+                125
+              ],
+              [
+                219,
+                176,
+                137
+              ],
+              [
+                228,
+                191,
+                158
+              ],
+              [
+                244,
+                201,
+                155
+              ],
+              [
+                247,
+                191,
+                107
+              ],
+              [
+                247,
+                210,
+                169
+              ],
+              [
+                249,
+                207,
+                158
+              ],
+              [
+                253,
+                220,
+                185
+              ],
+              [
+                253,
+                237,
+                207
+              ]
+            ]
+          }
+        },
+        "exactOutsideMask": true,
+        "allowedMask": {
+          "path": "docs/chapter-07/artwork/review/fatalities-j2/qa/F08_material_allowed.png",
+          "bytes": 2028,
+          "sha256": "c190f268ad458dcd50eea41659d26601bd01f0040bcc05616adacf77907f9566",
+          "gitBlob": "ba06c59facbd19fb6693936821873c3fe3076ace"
+        },
+        "deltaMask": {
+          "path": "docs/chapter-07/artwork/review/fatalities-j2/qa/F08_material_delta.png",
+          "bytes": 2255,
+          "sha256": "96b9c558b6836384b07c1dcf58c618bcaeb89adfbc0aeb27aad9657ddc88d53a",
+          "gitBlob": "906934b8acd2b96486f44e7f9fc0bf6ace69016e"
+        }
+      },
+      "letteringChangedPixels": 0,
+      "letteringAllowedMask": {
+        "path": "docs/chapter-07/artwork/review/fatalities-j2/qa/F08_letter_allowed.png",
+        "bytes": 143,
+        "sha256": "79fa1c74f7b8715ca4e5e9cc7b2c47eb7947eb6f05d6b91d7ca09ce5507db1f6",
+        "gitBlob": "cf8f3c17a2b2181c571e0d873add845776f3acdd"
+      },
+      "letteringDeltaMask": {
+        "path": "docs/chapter-07/artwork/review/fatalities-j2/qa/F08_letter_delta.png",
+        "bytes": 143,
+        "sha256": "79fa1c74f7b8715ca4e5e9cc7b2c47eb7947eb6f05d6b91d7ca09ce5507db1f6",
+        "gitBlob": "cf8f3c17a2b2181c571e0d873add845776f3acdd"
+      },
+      "exactOutsideLetterMask": true
+    }
+  },
+  "reviewSheet": {
+    "path": "docs/chapter-07/artwork/review/fatalities-j2/CH7_J04_J08_REVIEW_2x.png",
+    "bytes": 494034,
+    "sha256": "236a46e381c097646826cd2e94d17456708d15f39f053d836e848079dd40a390",
+    "gitBlob": "bba784ec07d2d84ea02b6121c3ce5d56300543e8"
+  },
+  "sourceComparison": {
+    "path": "docs/chapter-07/artwork/review/fatalities-j2/CH7_J04_J08_MATERIAL_COMPARISON_1x.png",
+    "bytes": 1085725,
+    "sha256": "a632a78e11e6cd69f487c3be8dea95952a85496e91dc51d0d9fcd80f62ae4182",
+    "gitBlob": "bdf90717284ca41dc113614b8e43835bf26f02dd"
+  },
+  "checks": {
+    "noPlayerFace": true,
+    "noBody": true,
+    "noGore": true,
+    "noBakedPopup": true,
+    "exactNativeAnd2x": true
+  }
+}

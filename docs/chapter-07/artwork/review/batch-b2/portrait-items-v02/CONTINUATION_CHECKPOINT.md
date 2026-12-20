@@ -1,0 +1,7 @@
+# Chapter 7 artwork PMO — B2 artwork approval checkpoint
+
+Branch: `art/ch07-going-nowhere-review-20261216`. Narrative main frozen at `dea106f26e3a43323376993105b88e48e8050a6d` (PR #96). Nate approved B2 portrait and inventory after the periscope v03 review, candidate head `2339458d591e56c12148ee5ff56e176c6d4edf42`. Batch A, B1, and B2 environments remain approved. No prior art bytes changed.
+
+B2 artwork complete for review: P02 elderly hatless gentleman (opaque RGB background, hard-alpha RGBA foreground, 564×278), I04 fedora v01 slot plus v02 inspection, I05 pocket periscope v01 slot plus v03 elevated inspection. See [gallery](README.md) and [approval receipt](CH7_BATCH_B2_PORTRAIT_ITEMS_APPROVAL.json). Selection stamps recorded in register. No canonical binding, narrative change, gameplay activation, main merge or deployment.
+
+Next Batch C demonstration automobile. Use locked B1 coral-red paint, cream roof, chrome, blue/ochre flanking cars and B09/B10 spatial context. No driver/humanoid, pedals or steering wheel inside demonstration car; integrated automatic chauffeur. Automatic taxis differ and have humanoid mechanical drivers/conventional steering wheels. No dates, COMING SOON; no bathroom relief; fatal aftermaths no face. Preserve native dimensions, restrained clusters and independent palette ramps; no arbitrary palette cap. Use coherent shared backplates and local state deltas. Review in logical sub-batches; exact context capacity unavailable, checkpoint conservatively. Keep notForGameplay=true.

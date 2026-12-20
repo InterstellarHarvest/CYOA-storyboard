@@ -1,0 +1,83 @@
+{
+  "schema": "ch7-ModelC-layered-portrait-review-v1",
+  "date": "2026-12-18",
+  "sourceCommit": "811fffb76bfbf2f5f72016e9fe94c883f2d2e145",
+  "status": "candidate-pending-owner-review",
+  "notForGameplay": true,
+  "background": {
+    "path": "P05a_ModelC_bg_v01_564x278.png",
+    "bytes": 151614,
+    "sha256": "baf7a3d463a4e1e98fa63a199a706e24cae6a4be26bf5c354442a405b50df652",
+    "gitBlob": "8eef9a004f4b81f40a7acd183c491bdfd6eaeda0"
+  },
+  "foreground": {
+    "path": "P05b_ModelC_fg_v01_564x278.png",
+    "bytes": 55152,
+    "sha256": "8b9c9918936ae43eb9d6075dac0155c6ed1ee471ca604acd387fbe866f99a361",
+    "gitBlob": "36be9fa614adaf512a67ceb0618f3ae0546df693"
+  },
+  "composite": {
+    "path": "P05_ModelC_composite_v01_564x278.png",
+    "bytes": 176566,
+    "sha256": "38dd14c903d82e8b4a35c29c18b06bbcf09d31a477dc22c479e03ddb08a8a91e",
+    "gitBlob": "06512d4fbce153d9b7af0552f2cb3d6599a33c7d"
+  },
+  "windowOcclusionMask": {
+    "path": "qa/cab_window_occlusion_mask_564x278.png",
+    "bytes": 1074,
+    "sha256": "1df845a3d8c942bb892bbf880159f212b3c365937c6bfe1406f571f8c88a5fa8",
+    "gitBlob": "ea7274c6abda9bf3a2bda44a14f65c0b0a7ca674"
+  },
+  "columnCleanupDeltaMask": {
+    "path": "qa/column_cleanup_delta_mask_564x278.png",
+    "bytes": 517,
+    "sha256": "36aebd41788223b48b5fa3b7ffc39f7d74fe3aaa95cf33393f1611ed68f41727",
+    "gitBlob": "2780f5b7a246367144423ceb9d672068c3da07a3"
+  },
+  "columnCleanupAllowedMask": {
+    "path": "qa/column_cleanup_allowed_mask_564x278.png",
+    "bytes": 444,
+    "sha256": "a6888f425536bfdd04ba74b9eaf6afc087ac0c209aced134de4ad13b70a33761",
+    "gitBlob": "9379791d02a20ed5fdff2b6e4688a3ed1e3b9b16"
+  },
+  "columnCleanupDeltaPixels": 999,
+  "nativeDimensions": [
+    564,
+    278
+  ],
+  "paletteColors": {
+    "background": 128,
+    "foregroundVisible": 117
+  },
+  "alphaValues": [
+    0,
+    255
+  ],
+  "foregroundTransform": {
+    "sampledSize": [
+      496,
+      245
+    ],
+    "offset": [
+      60,
+      28
+    ],
+    "method": "nearest-neighbor"
+  },
+  "method": "Built-in ImageGen independent cab background and transparent ModelC/steering-wheel assembly. Independent adaptive128-color material palettes, no dithering; nearest-neighbor placement, alpha threshold128, window occlusion and zero hiddenRGB. Background column remnant removed by ImageGen local correction mapped to the same background palette and explicit mask. Exact native composite and NN2x/4x.",
+  "checks": {
+    "exactNativeComposite": true,
+    "exactNN2x": true,
+    "exactNN4x": true,
+    "binaryAlpha": true,
+    "windowSillAndDoorUnchanged": true,
+    "sameModelCIdentity": true,
+    "oneFixedClosedSmile": true,
+    "oneSteeringWheel": true,
+    "noOtherOccupants": true
+  },
+  "notes": [
+    "Review-only; initial/arrival reuse remains a later portrait-background resolution check.",
+    "Driver, wheel and hands stay together as one foreground assembly; no opaque-complete substitution."
+  ]
+}

@@ -1,0 +1,158 @@
+{
+  "schema": "ch7-native-review-recovered-v1",
+  "date": "2026-12-17",
+  "sourceCommit": "ea664b23aa879be4ecc095e515050c182f55da6d",
+  "status": "candidate-pending-owner-review",
+  "notForGameplay": true,
+  "method": "Built-in ImageGen saved sources; exact original native sampling, source-palette mapping and explicit local masks. Recovered after workspace scratch reset. No master bytes altered.",
+  "artwork": [
+    {
+      "label": "C05a: lowered, pothole road",
+      "native": {
+        "path": "C05a_suspension_lowered_v01_314x206.png",
+        "bytes": 74506,
+        "sha256": "4f2cb6e647626a4021b0ae717d7b7ea806a20062ff46ecd298a47e79727face9",
+        "gitBlob": "f958ef7ed46629933a8a5ed88edc71a62637c495"
+      },
+      "preview": {
+        "path": "C05a_suspension_lowered_v01_4x.png",
+        "bytes": 108878,
+        "sha256": "f490e41de97745e03cddd2724490b3c803ced04f774bc98b879f015e2af6e663",
+        "gitBlob": "1c44977796f50694e7123de42066ceff03a093c5"
+      },
+      "deltaMask": {
+        "path": "qa/C05a_suspension_lowered_v01_delta_mask_314x206.png",
+        "bytes": 275,
+        "sha256": "e4471d8bd40befdddd52d548e4648569e5380177f1a65ac39dfabdb8e3526b8b",
+        "gitBlob": "a32b8bb506ab201a283c8adeaf57e6ed8a21c8f2"
+      },
+      "allowedMask": {
+        "path": "qa/C05a_suspension_lowered_v01_allowed_mask_314x206.png",
+        "bytes": 245,
+        "sha256": "bcf13ff2504b40a79cd15daa090ab98d26481e73d011a807289dd75a476d67ec",
+        "gitBlob": "28314c97a96294af89b093bd46fe7cc546b370f7"
+      },
+      "deltaParent": "docs/chapter-07/artwork/review/cabin-control-fix/C02c_cobbled_road_v03_end_panel_314x206.png",
+      "deltaPixels": 486,
+      "paletteColors": 103,
+      "unchangedOutsideMask": true,
+      "nearestNeighbor4xExact": true
+    },
+    {
+      "label": "C05b: left bench raised",
+      "native": {
+        "path": "C05b_suspension_left_raised_v01_314x206.png",
+        "bytes": 73340,
+        "sha256": "bfddbb4d8d7ccdff383b0138b363e82560bc982bee1ce755586e7c2359e10008",
+        "gitBlob": "c96be5a853374196859e57e2051925f1bf6c100a"
+      },
+      "preview": {
+        "path": "C05b_suspension_left_raised_v01_4x.png",
+        "bytes": 106806,
+        "sha256": "014ee0c88cf5f5e99e2fdc750ffeb2e225886fc53e12d52f7ecb53d7876a6b6e",
+        "gitBlob": "7fb1b6134c3676e60232a8e00ae1d3584d9323b2"
+      },
+      "deltaMask": {
+        "path": "qa/C05b_suspension_left_raised_v01_delta_mask_314x206.png",
+        "bytes": 1356,
+        "sha256": "a74cb3845f2f32c00f6b7d88e64823784bc9d25cc2bc9b6110e66be2e1623035",
+        "gitBlob": "0e3c39744bf01f54c08da0f0f7fea70eb3bb4a42"
+      },
+      "allowedMask": {
+        "path": "qa/C05b_suspension_left_raised_v01_allowed_mask_314x206.png",
+        "bytes": 655,
+        "sha256": "d816375c39c09846371232cca9bb31aafbc6178c05f91101a03401bcc958bae8",
+        "gitBlob": "017aa31fee3213eabecd9c061d8d3131ec36ba39"
+      },
+      "deltaParent": "docs/chapter-07/artwork/review/cabin-control-fix/C02c_cobbled_road_v03_end_panel_314x206.png",
+      "deltaPixels": 9928,
+      "paletteColors": 103,
+      "unchangedOutsideMask": true,
+      "nearestNeighbor4xExact": true
+    },
+    {
+      "label": "C05c: right bench raised",
+      "native": {
+        "path": "C05c_suspension_right_raised_v01_314x206.png",
+        "bytes": 74601,
+        "sha256": "bda5319d747fe42b6ded17fb5fdd83f8d3313cf55af453e92f2c838cc3e4083a",
+        "gitBlob": "2259c07cb4007ea0400ff5ecc1a92ea238d399ec"
+      },
+      "preview": {
+        "path": "C05c_suspension_right_raised_v01_4x.png",
+        "bytes": 108419,
+        "sha256": "8d7148ef49bf6485eda2757ec04c9b4cd9288c394a80e0a7404628a021e833f8",
+        "gitBlob": "6f8369a95560dd8d50509972a8b776a826625288"
+      },
+      "deltaMask": {
+        "path": "qa/C05c_suspension_right_raised_v01_delta_mask_314x206.png",
+        "bytes": 1414,
+        "sha256": "919aaa4655efff7c3e08ff8fc48ca9ad332c4e46b8acc56cada587d91cba3aa2",
+        "gitBlob": "03fb88e7c5a0d421c9bb0c636255bcddc3498678"
+      },
+      "allowedMask": {
+        "path": "qa/C05c_suspension_right_raised_v01_allowed_mask_314x206.png",
+        "bytes": 695,
+        "sha256": "9d60058cf91cd664ae66dbd2a7621feb54d5f064d9c90a052f71a6715a728af9",
+        "gitBlob": "6b506d456344c16243556ab48099865969209821"
+      },
+      "deltaParent": "docs/chapter-07/artwork/review/cabin-control-fix/C02c_cobbled_road_v03_end_panel_314x206.png",
+      "deltaPixels": 7938,
+      "paletteColors": 103,
+      "unchangedOutsideMask": true,
+      "nearestNeighbor4xExact": true
+    },
+    {
+      "label": "C05d: both benches raised",
+      "native": {
+        "path": "C05d_suspension_both_raised_v01_314x206.png",
+        "bytes": 72659,
+        "sha256": "4815ca488d920f6b9f1366e416e2aad5d95616de950a1efaa78e5b9670bd9b24",
+        "gitBlob": "8fe193f30cfed66e68a5c72e32fa11f92db0ddaa"
+      },
+      "preview": {
+        "path": "C05d_suspension_both_raised_v01_4x.png",
+        "bytes": 105637,
+        "sha256": "8dcf7b7feaca2b591ba8f115ddd35fed7b9ce9c1328a63214868659c35f76ebd",
+        "gitBlob": "4a0dde4235c7e1811db6e4d2702917f97088657c"
+      },
+      "deltaMask": {
+        "path": "qa/C05d_suspension_both_raised_v01_delta_mask_314x206.png",
+        "bytes": 2209,
+        "sha256": "a9877a720458d0c34644c5ee446f464ddc5c7ccf281af019ec9714719f33fbce",
+        "gitBlob": "330ab506d98cd48811591fb105afb374b77addcc"
+      },
+      "allowedMask": {
+        "path": "qa/C05d_suspension_both_raised_v01_allowed_mask_314x206.png",
+        "bytes": 865,
+        "sha256": "c23937727d75c9462329d3b3828c20eab64d8e90e7e83e60a12c9165be1cf542",
+        "gitBlob": "6f1a3da6496cbb6242d0f24246776c6f5c20b1a0"
+      },
+      "deltaParent": "docs/chapter-07/artwork/review/cabin-control-fix/C02c_cobbled_road_v03_end_panel_314x206.png",
+      "deltaPixels": 17380,
+      "paletteColors": 103,
+      "unchangedOutsideMask": true,
+      "nearestNeighbor4xExact": true
+    }
+  ],
+  "checks": {
+    "nativeDimensions": [
+      314,
+      206
+    ],
+    "previewDimensions": [
+      1256,
+      824
+    ],
+    "independentBenchMasks": true,
+    "windowMaskDisjointFromBenchMasks": true,
+    "rightControlPlateExactApprovedPixels": true,
+    "controlPlateTranslationNativePixels": [
+      0,
+      -13
+    ],
+    "cylindersPerRaisedBench": 2,
+    "cushionClosed": true,
+    "noProtagonistOrDriver": true
+  }
+}

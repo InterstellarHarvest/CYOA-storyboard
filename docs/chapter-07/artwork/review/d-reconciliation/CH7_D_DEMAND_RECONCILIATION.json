@@ -1,0 +1,410 @@
+{
+  "schema": "ch7-D-demand-reconciliation-v1",
+  "date": "2026-12-18",
+  "registerSnapshotCommit": "950829154661ed47e8fa0b0f97bc3144c4667084",
+  "registerSHA256": "29a9062aca5cde6df0c87ed8c7edd144060144c8777f73e1a124846324e78675",
+  "scope": "Review source and pinned-renderer audit only; no approval or canonical/runtime binding.",
+  "demandCount": 11,
+  "requiredDemandCount": 10,
+  "requiredDemandsWithCandidates": 10,
+  "conditionalMainVariantDeferred": 1,
+  "allRequiredDemandsHaveCandidates": true,
+  "allRegisteredDemandsHaveArt": false,
+  "uniqueProposedNativeCount": 15,
+  "productionCandidateNativeCount": 14,
+  "compositeProofCount": 1,
+  "additionalCompositionQACount": 1,
+  "receiptReferencedFilesVerified": 71,
+  "demands": [
+    {
+      "id": "D01",
+      "status": "candidate-pending-owner-review",
+      "coverage": "candidate-files-present-pending-approval",
+      "required": true,
+      "files": [
+        "docs/chapter-07/artwork/review/taxi-stand-pilot/D01_taxi_stand_v01_314x206.png"
+      ],
+      "approved": false
+    },
+    {
+      "id": "D01/expanded_service_area",
+      "status": "planned-unstarted",
+      "coverage": "deferred-until-validated-result-cue-binding",
+      "required": false,
+      "files": [],
+      "approved": false
+    },
+    {
+      "id": "D02",
+      "status": "candidates-pending-owner-review",
+      "coverage": "candidate-files-present-pending-approval",
+      "required": true,
+      "files": [
+        "docs/chapter-07/artwork/review/taxi-driver-pilot/D02a_driver_greeting_v01_314x206.png"
+      ],
+      "approved": false
+    },
+    {
+      "id": "D02/head_rotated",
+      "status": "candidate-pending-owner-review",
+      "coverage": "candidate-files-present-pending-approval",
+      "required": true,
+      "files": [
+        "docs/chapter-07/artwork/review/taxi-driver-pilot/D02b_driver_head_turned_v01_314x206.png"
+      ],
+      "approved": false
+    },
+    {
+      "id": "D03",
+      "status": "candidates-pending-owner-review",
+      "coverage": "candidate-files-present-pending-approval",
+      "required": true,
+      "files": [
+        "docs/chapter-07/artwork/review/taxi-rear-cabin/v02/D03a_taxi_head_forward_v02_314x206.png"
+      ],
+      "approved": false
+    },
+    {
+      "id": "D03/head_rearward",
+      "status": "candidate-pending-owner-review",
+      "coverage": "candidate-files-present-pending-approval",
+      "required": true,
+      "files": [
+        "docs/chapter-07/artwork/review/taxi-rear-cabin/v02/D03b_taxi_head_rearward_v02_314x206.png",
+        "docs/chapter-07/artwork/review/taxi-rear-cabin/v02/D03f_arrival_door_open_rearward_v02_314x206.png"
+      ],
+      "approved": false
+    },
+    {
+      "id": "D03/loop_landmarks",
+      "status": "candidate-pending-owner-review",
+      "coverage": "candidate-files-present-pending-approval",
+      "required": true,
+      "files": [
+        "docs/chapter-07/artwork/review/taxi-rear-cabin/v02/D03c_loop_landmarks_forward_v02_314x206.png"
+      ],
+      "approved": false
+    },
+    {
+      "id": "D03/stopped_door_open",
+      "status": "candidate-pending-owner-review",
+      "coverage": "candidate-files-present-pending-approval",
+      "required": true,
+      "files": [
+        "docs/chapter-07/artwork/review/taxi-rear-cabin/v02/D03e_arrival_door_open_forward_v02_314x206.png",
+        "docs/chapter-07/artwork/review/taxi-rear-cabin/v02/D03f_arrival_door_open_rearward_v02_314x206.png"
+      ],
+      "approved": false
+    },
+    {
+      "id": "portraits:ch7_taxi_driver:default",
+      "status": "candidate-pending-owner-review",
+      "coverage": "candidate-files-present-pending-approval",
+      "required": true,
+      "files": [
+        "docs/chapter-07/artwork/review/taxi-driver-portrait/P05_ModelC_composite_v01_564x278.png",
+        "docs/chapter-07/artwork/review/taxi-driver-portrait/P05a_ModelC_bg_v01_564x278.png",
+        "docs/chapter-07/artwork/review/taxi-driver-portrait/P05b_ModelC_fg_v01_564x278.png"
+      ],
+      "approved": false
+    },
+    {
+      "id": "focus:transportation/taxi_map",
+      "status": "candidates-pending-owner-review",
+      "coverage": "candidate-files-present-pending-approval",
+      "required": true,
+      "files": [
+        "docs/chapter-07/artwork/review/taxi-map-focus/F03a_taxi_map_authorized_v01_564x278.png",
+        "docs/chapter-07/artwork/review/taxi-map-focus/F03b_taxi_map_expanded_held_v01_564x278.png"
+      ],
+      "approved": false
+    },
+    {
+      "id": "focus:transportation/taxi_driver",
+      "status": "candidates-pending-owner-review",
+      "coverage": "candidate-files-present-pending-approval",
+      "required": true,
+      "files": [
+        "docs/chapter-07/artwork/review/taxi-driver-focus/F02a_ModelC_identification_v02_small_badge_564x278.png",
+        "docs/chapter-07/artwork/review/taxi-driver-focus/F02b_ModelC_service_instructions_v01_564x278.png"
+      ],
+      "approved": false
+    }
+  ],
+  "verifiedAssets": [
+    {
+      "path": "docs/chapter-07/artwork/review/taxi-stand-pilot/D01_taxi_stand_v01_314x206.png",
+      "sha256": "8329a136fa7d74294d010dca9e16501f51c148a91bc71f592a3e9227eaadc261",
+      "gitBlob": "c4f84449ecb6f9f9cb2612f4ebcd1cfb4e34afa1",
+      "dimensions": [
+        314,
+        206
+      ],
+      "mode": "RGB",
+      "paletteColors": 96,
+      "exactNN4x": true,
+      "role": "production-candidate"
+    },
+    {
+      "path": "docs/chapter-07/artwork/review/taxi-driver-pilot/D02a_driver_greeting_v01_314x206.png",
+      "sha256": "64338f428aa821130e5089e131862ee1a1bad5ce76026b01daedcafd6025a8b5",
+      "gitBlob": "50c7b66783e10d10fd81c8b0db07783a2db6ef29",
+      "dimensions": [
+        314,
+        206
+      ],
+      "mode": "RGB",
+      "paletteColors": 96,
+      "exactNN4x": true,
+      "role": "production-candidate"
+    },
+    {
+      "path": "docs/chapter-07/artwork/review/taxi-driver-pilot/D02b_driver_head_turned_v01_314x206.png",
+      "sha256": "166a0b9829769aa9bd6bdf7aef329887bcd8c718acdd51a2e16962e29adce840",
+      "gitBlob": "67c7e0d7afea33e2c51209807cc55b52efba3b9a",
+      "dimensions": [
+        314,
+        206
+      ],
+      "mode": "RGB",
+      "paletteColors": 96,
+      "exactNN4x": true,
+      "role": "production-candidate"
+    },
+    {
+      "path": "docs/chapter-07/artwork/review/taxi-rear-cabin/v02/D03a_taxi_head_forward_v02_314x206.png",
+      "sha256": "e6e9ed1ffa5b22ae2030e9e23d7471d06e2ffe75fb96a831153917b155a24c88",
+      "gitBlob": "4c7809a97a11c1023178a1507598cc0f78d6ed3b",
+      "dimensions": [
+        314,
+        206
+      ],
+      "mode": "RGB",
+      "paletteColors": 112,
+      "exactNN4x": true,
+      "role": "production-candidate"
+    },
+    {
+      "path": "docs/chapter-07/artwork/review/taxi-rear-cabin/v02/D03b_taxi_head_rearward_v02_314x206.png",
+      "sha256": "d74f16c794e1fee65e9acc2bdfec564828d0e0d3c5cb12b830f065c332528db6",
+      "gitBlob": "2f42f8b7251dcbf79b2d79a693b09b7140d6a5f6",
+      "dimensions": [
+        314,
+        206
+      ],
+      "mode": "RGB",
+      "paletteColors": 112,
+      "exactNN4x": true,
+      "role": "production-candidate"
+    },
+    {
+      "path": "docs/chapter-07/artwork/review/taxi-rear-cabin/v02/D03f_arrival_door_open_rearward_v02_314x206.png",
+      "sha256": "c11bb28343d9b9233be87fbaae3459c195cdded21141defe8e42ad438fefe921",
+      "gitBlob": "bc1bffa63ac3be3acb8b4cbe61e400a8ccac8c8f",
+      "dimensions": [
+        314,
+        206
+      ],
+      "mode": "RGB",
+      "paletteColors": 112,
+      "exactNN4x": true,
+      "role": "production-candidate"
+    },
+    {
+      "path": "docs/chapter-07/artwork/review/taxi-rear-cabin/v02/D03c_loop_landmarks_forward_v02_314x206.png",
+      "sha256": "e4ea5c9feaa0aee67f13ec450c5aea4d43defa670fc2c61dab6816609c889b72",
+      "gitBlob": "ff14df11077284e29419ab7f66b087005494f3d2",
+      "dimensions": [
+        314,
+        206
+      ],
+      "mode": "RGB",
+      "paletteColors": 112,
+      "exactNN4x": true,
+      "role": "production-candidate"
+    },
+    {
+      "path": "docs/chapter-07/artwork/review/taxi-rear-cabin/v02/D03e_arrival_door_open_forward_v02_314x206.png",
+      "sha256": "375df09e300734a2c1cca83fbba80935046b38e0d7f33da3e47aff3d52db9e33",
+      "gitBlob": "c9b643d250419284b01989c80729501d29553b37",
+      "dimensions": [
+        314,
+        206
+      ],
+      "mode": "RGB",
+      "paletteColors": 112,
+      "exactNN4x": true,
+      "role": "production-candidate"
+    },
+    {
+      "path": "docs/chapter-07/artwork/review/taxi-driver-portrait/P05a_ModelC_bg_v01_564x278.png",
+      "sha256": "baf7a3d463a4e1e98fa63a199a706e24cae6a4be26bf5c354442a405b50df652",
+      "gitBlob": "8eef9a004f4b81f40a7acd183c491bdfd6eaeda0",
+      "dimensions": [
+        564,
+        278
+      ],
+      "mode": "RGB",
+      "paletteColors": 128,
+      "exactNN4x": true,
+      "role": "production-candidate"
+    },
+    {
+      "path": "docs/chapter-07/artwork/review/taxi-driver-portrait/P05b_ModelC_fg_v01_564x278.png",
+      "sha256": "8b9c9918936ae43eb9d6075dac0155c6ed1ee471ca604acd387fbe866f99a361",
+      "gitBlob": "36be9fa614adaf512a67ceb0618f3ae0546df693",
+      "dimensions": [
+        564,
+        278
+      ],
+      "mode": "RGBA",
+      "paletteColors": 118,
+      "exactNN4x": true,
+      "role": "production-candidate"
+    },
+    {
+      "path": "docs/chapter-07/artwork/review/taxi-driver-portrait/P05_ModelC_composite_v01_564x278.png",
+      "sha256": "38dd14c903d82e8b4a35c29c18b06bbcf09d31a477dc22c479e03ddb08a8a91e",
+      "gitBlob": "06512d4fbce153d9b7af0552f2cb3d6599a33c7d",
+      "dimensions": [
+        564,
+        278
+      ],
+      "mode": "RGB",
+      "paletteColors": 245,
+      "exactNN4x": true,
+      "role": "composite-proof-only"
+    },
+    {
+      "path": "docs/chapter-07/artwork/review/taxi-map-focus/F03a_taxi_map_authorized_v01_564x278.png",
+      "sha256": "90bffcc7dd73bac600c58ee61b3ddc7e3c8403ad0d4055251cf4aa27346f0ac7",
+      "gitBlob": "c0ace57c52d6b9daff72c70548d0ccde4a405839",
+      "dimensions": [
+        564,
+        278
+      ],
+      "mode": "RGB",
+      "paletteColors": 116,
+      "exactNN4x": true,
+      "role": "production-candidate"
+    },
+    {
+      "path": "docs/chapter-07/artwork/review/taxi-map-focus/F03b_taxi_map_expanded_held_v01_564x278.png",
+      "sha256": "7f677c5934105c187d5757a2df27dd58db02932419daa5a662538b9c53b88e65",
+      "gitBlob": "d5901f16e3d0209f1532211f93249935eca74421",
+      "dimensions": [
+        564,
+        278
+      ],
+      "mode": "RGB",
+      "paletteColors": 117,
+      "exactNN4x": true,
+      "role": "production-candidate"
+    },
+    {
+      "path": "docs/chapter-07/artwork/review/taxi-driver-focus/F02a_ModelC_identification_v02_small_badge_564x278.png",
+      "sha256": "0cdf79f9c690ebbb55abee1e73a9d2b2e23ac2beca48b64a970cadec70b83c95",
+      "gitBlob": "8e269e11f17d36b393eeda03c17c38b64768f97c",
+      "dimensions": [
+        564,
+        278
+      ],
+      "mode": "RGB",
+      "paletteColors": 128,
+      "exactNN4x": true,
+      "role": "production-candidate"
+    },
+    {
+      "path": "docs/chapter-07/artwork/review/taxi-driver-focus/F02b_ModelC_service_instructions_v01_564x278.png",
+      "sha256": "096e46eee091db598a9ace25066fc7fd5f3070b76c40e310a11c175d6aaf697d",
+      "gitBlob": "8ab28108f545b8dbcad132918377d9c5317bfd59",
+      "dimensions": [
+        564,
+        278
+      ],
+      "mode": "RGB",
+      "paletteColors": 128,
+      "exactNN4x": true,
+      "role": "production-candidate"
+    }
+  ],
+  "additionalQA": {
+    "path": "docs/chapter-07/artwork/review/taxi-rear-cabin/v02/D03d_loop_landmarks_rearward_QA_v02_314x206.png",
+    "sha256": "51a360b82c44a422382e54dd5b03cbee47c9d0bcd93025063649d67fda36d7df",
+    "gitBlob": "5d115a86051e9e866c9ba4ddb7ce5ac221aed520",
+    "dimensions": [
+      314,
+      206
+    ],
+    "role": "composition-QA-only",
+    "exactNN4x": true
+  },
+  "checks": {
+    "nativeDimensionsAndHashes": true,
+    "exactNN4x": true,
+    "binaryForegroundAlphaAndHiddenRGBZero": true,
+    "exactLayerComposite": true,
+    "disjointD03StateMasks": true,
+    "D03DeltasConfinedToAllowedMasks": true,
+    "exactMapReleasePNG": true,
+    "houseOutsideGreenInsideYellow": true,
+    "approvedNarrativeAndCanonicalCatalogUntouched": true
+  },
+  "remainingGates": [
+    {
+      "id": "D-G01",
+      "kind": "binding-blocker",
+      "finding": "Map expansion and release are folded choice-result text; pinned rules validator accepts beat/until only in node text. Two map cue selectors rejected by read-only probe.",
+      "requiredAction": "Integration consultant must establish validated result-scoped beat support and release/reset/restore semantics before any yellow Focus binding. Never substitute knowledge flag."
+    },
+    {
+      "id": "D-G02",
+      "kind": "binding-blocker",
+      "finding": "Rear service instructions are folded cooperation/periscope results returning to front inspection Focus. Same validator limitation; cannot safely bind by neck-known knowledge flag.",
+      "requiredAction": "Validated gated result presentation required for F02b and matching D02 head pose. Never show plate at initial eye-tracking node or persist it solely from knowledge."
+    },
+    {
+      "id": "D-G03",
+      "kind": "binding-qa",
+      "finding": "Node-text cues support D03 head turn/return and post-stop rear door in pinned engine; eleven read-only probes pass.",
+      "requiredAction": "Actual Chapter7 integration must verify typewriter, skip, save/restore, replay and settled states in browser. Door stays closed until stop cue; do not select stopped frame for entire arrival node."
+    },
+    {
+      "id": "D-G04",
+      "kind": "binding-qa",
+      "finding": "Pinned engine resolves a layered portrait by node.backdrop or cast default, independently of main-scene id.",
+      "requiredAction": "Reuse P05 layers through explicit portrait background registration at initial and feedback scenes; verify converter/catalog association and context. Do not generate an extra camera merely because main-scene IDs differ."
+    },
+    {
+      "id": "D-G05",
+      "kind": "cross-batch-art-review",
+      "finding": "D03 arrival exterior is generic municipal frontage; Exchange and local pedestrian-stop contexts need comparison with later E-H location art.",
+      "requiredAction": "Check route-specific exterior plausibility when those locations are produced; use exact local window mask if a correction is needed. Do not invent home arrival."
+    },
+    {
+      "id": "D-G06",
+      "kind": "conditional-production",
+      "finding": "D01 expanded_service_area main variant remains cue-review planned, with no source file. Pinned applyArt still draws the main scene during Focus, so its small map should track the expansion if that result cue is later supported.",
+      "requiredAction": "After validated folded-result cue support exists, verify visibility and produce a matching yellow local map delta for D01, synchronized with F03b and the exact green reset. Do not call this demand complete or use a Focus crop as main art."
+    },
+    {
+      "id": "D-G07",
+      "kind": "binding-catalog-correction",
+      "finding": "Canonical Chapter7 Focus placeholders still565x451, while verified game Focus class and native F02/F03 are564x278.",
+      "requiredAction": "Art-registry-only dimensions/paths correction during authorized integration; never rescale natives into item-inspection size."
+    },
+    {
+      "id": "D-G09",
+      "kind": "pose-branch-fidelity",
+      "finding": "Cooperation explicitly turns the head toward the windshield; periscope reveals the rear plate without a stated turn.",
+      "requiredAction": "Use D02b only for the cooperation head-turn result. Periscope can reveal F02b while retaining the unturned main pose; give-up returns to front inspection without rear plate."
+    },
+    {
+      "id": "D-G08",
+      "kind": "owner-visual-review",
+      "finding": "Every D image remains a proposal. Small MODEL C badge and calmer D03 v02 are latest owner-directed revisions.",
+      "requiredAction": "Keep all historical bytes and pending states; cont is not approval. D03 QA/composite proof are not independent narrative demands."
+    }
+  ],
+  "nextProduction": "E monorail batch from register, while D visual approvals and binding gates remain open. No narrative, activation, merge or deployment."
+}

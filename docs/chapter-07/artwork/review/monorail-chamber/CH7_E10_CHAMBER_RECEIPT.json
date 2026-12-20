@@ -1,0 +1,85 @@
+{
+  "productionId": "E10",
+  "status": "candidates-pending-owner-review",
+  "nativeSize": [
+    314,
+    206
+  ],
+  "exact4x": true,
+  "sources": [
+    {
+      "path": "monorail-chamber/sources/E10_level_imagegen.png",
+      "bytes": 1666796,
+      "sha256": "25aabf725c9d29fdf46747619cc63014240ea46ca52d51a40ebbd5d561e9d88a",
+      "gitBlob": "be85a8fab9d819347df2510722da3d054db4f534"
+    },
+    {
+      "path": "monorail-chamber/sources/E10_leaning_imagegen.png",
+      "bytes": 1782253,
+      "sha256": "3a78f2cdd0d50eee2398dd923b9d521d0f952d0524ed2b0bb8d90dc088815587",
+      "gitBlob": "1916720e2d296217bd0797e456757e046ce40ffa"
+    }
+  ],
+  "frames": [
+    {
+      "state": "level",
+      "native": {
+        "path": "monorail-chamber/E10a_chamber_level_v01_314x206.png",
+        "bytes": 61811,
+        "sha256": "c200deaa4d696be3fc3d5a78073fb578f1ed86d1939859212df2a3a152011a9b",
+        "gitBlob": "eadd3d0ad8ac81c4791684b239b42d38ae093f1b"
+      },
+      "preview": {
+        "path": "monorail-chamber/E10a_chamber_level_v01_4x.png",
+        "bytes": 90766,
+        "sha256": "75f800f4487bb80d8d8d57e8afb050954b0ff7f8201aa7f169a9e14ab5e43e4f",
+        "gitBlob": "d8349cd34fae6d0c566d1a34c0b7193b89697c0d"
+      },
+      "colors": 90
+    },
+    {
+      "state": "leaning",
+      "native": {
+        "path": "monorail-chamber/E10b_chamber_leaning_v01_314x206.png",
+        "bytes": 66341,
+        "sha256": "4e3e2a430666ebc310c1029f551da6b03f56f82fb97d65e720f47c5396b4193a",
+        "gitBlob": "700589fce0977381e2291ac74dc86219c72078f2"
+      },
+      "preview": {
+        "path": "monorail-chamber/E10b_chamber_leaning_v01_4x.png",
+        "bytes": 96859,
+        "sha256": "7ac5c3aa6cff7bede310b8bc89b9e44dc3c01993370850262195c7e97fed61cf",
+        "gitBlob": "a7755e68eb24003d99311368aa749bd9a9248c7f"
+      },
+      "colors": 90
+    }
+  ],
+  "allowedMask": {
+    "path": "monorail-chamber/qa/E10_motion_allowed_mask_314x206.png",
+    "bytes": 730,
+    "sha256": "e14ead93dfe818d8aba8f657b642ea949a6f7d32fd42157bf2f337d4368e4a52",
+    "gitBlob": "f4354e5cbc44c62c5d15667b7903bbe6ca83fcea"
+  },
+  "deltaMask": {
+    "path": "monorail-chamber/qa/E10_delta_mask_314x206.png",
+    "bytes": 3341,
+    "sha256": "11499f1505c6fd3a47de114ac7c50606fc48d7dfca29eb6f45c17c15e7913e20",
+    "gitBlob": "8150afe46b3932a234f93f45a51a74a5aede5c2b"
+  },
+  "overlay": {
+    "path": "monorail-chamber/E10_leaning_overlay_314x206.png",
+    "bytes": 34734,
+    "sha256": "17c0f1aad89f8ade1643e0c1e8eaa9354713b15b2b75ed6953df88d97df83b82",
+    "gitBlob": "ed6c271ef6dd2daa4e5a680353125bdaf34a4ca7"
+  },
+  "sheet": {
+    "path": "monorail-chamber/E10_chamber_review_1x.png",
+    "bytes": 92063,
+    "sha256": "80e1662dc840f89bd7bf644b6460fb7bf2de563ce212c35a47ea2827e0c049f0",
+    "gitBlob": "ffbe3ae1971bf637c7a5a9310ca5106abbdfa9fd"
+  },
+  "allowedPixels": 25465,
+  "deltaPixels": 21307,
+  "unchangedOutsideMask": 39219,
+  "timing": "Level iff ch7_mono_motion_stopped; otherwise leaning. Same camera, fixed room. No distinct platform inspection or pressure result scene."
+}

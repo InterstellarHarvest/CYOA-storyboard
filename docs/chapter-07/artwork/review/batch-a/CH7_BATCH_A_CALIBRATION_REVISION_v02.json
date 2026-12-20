@@ -1,0 +1,173 @@
+{
+  "schema": "ch7-artwork-calibration-revision-v2",
+  "date": "2026-12-16",
+  "status": "candidate-pending-owner-review",
+  "parentCommit": "0842d88fa77f702e4958cbfadc9d3ccc7d9c5096",
+  "ownerFeedback": [
+    "Screwdriver needs work.",
+    "Information, transportation symbols and exhibition signage need more legibility."
+  ],
+  "revisions": {
+    "A02": "Replacement native-grid lettering: INFORMATION, TRANSPORTATION EXHIBITION, clear matching rail/bus/ferry/air pictograms on both distant board and wayfinding sign; existing architecture, clocks, departure header, drum marks preserved.",
+    "A05a": "Flat steel shaft and flared blade, molded red-brown handle with collar, contact shadow. Same camera and DEMO selector.",
+    "A05b": "Unchanged v01; exact pickup counterpart.",
+    "A04a/b": "Unchanged; close-up pictograms already clear and served as reference."
+  },
+  "qa": {
+    "concourse": {
+      "changedPixels": 3405,
+      "bounds": [
+        55,
+        57,
+        310,
+        170
+      ],
+      "unchangedOutsideMasks": true,
+      "allowedMasks": [
+        [
+          55,
+          57,
+          76,
+          122
+        ],
+        [
+          94,
+          83,
+          114,
+          91
+        ],
+        [
+          94,
+          93,
+          114,
+          101
+        ],
+        [
+          94,
+          103,
+          114,
+          111
+        ],
+        [
+          94,
+          113,
+          114,
+          121
+        ],
+        [
+          248,
+          77,
+          310,
+          93
+        ],
+        [
+          124,
+          163,
+          192,
+          170
+        ]
+      ]
+    },
+    "screwdriverRevision": {
+      "changedPixels": 156,
+      "bounds": [
+        233,
+        149,
+        264,
+        156
+      ],
+      "unchangedOutsideMasks": true,
+      "allowedMasks": [
+        [
+          232,
+          148,
+          265,
+          157
+        ]
+      ]
+    },
+    "screwdriverPickup": {
+      "changedPixels": 148,
+      "bounds": [
+        233,
+        149,
+        264,
+        155
+      ],
+      "unchangedOutsideMasks": true,
+      "allowedMasks": [
+        [
+          232,
+          148,
+          265,
+          157
+        ]
+      ]
+    }
+  },
+  "nativeDimensions": "pass",
+  "exact4xNearestNeighbor": "pass",
+  "currentState": "No canonical selections or gameplay integration. Owner visual review pending.",
+  "files": {
+    "A02_concourse_v02_1x_and_4x.png": {
+      "bytes": 150006,
+      "dimensions": [
+        1590,
+        824
+      ],
+      "mode": "RGB",
+      "sha256": "0aab0fd26cf097d995d14d5dd30392bc230e8f89827ee28e0cb1550f004525e6",
+      "gitBlob": "c0b12560476d699450f10b77c9ce9016225d20a1"
+    },
+    "A02_concourse_v02_314x206.png": {
+      "bytes": 55858,
+      "dimensions": [
+        314,
+        206
+      ],
+      "mode": "RGB",
+      "sha256": "9aa56823095d5df4cb3bc79d30e9b9f69cbc62794e9ab4d0cc73e501dc15d50b",
+      "gitBlob": "c765653cc8c6835d0f2f9486e3e49bb4488f359d"
+    },
+    "A02_concourse_v02_4x.png": {
+      "bytes": 82840,
+      "dimensions": [
+        1256,
+        824
+      ],
+      "mode": "RGB",
+      "sha256": "ec6164d10056c27ffe61bb9b535eb92d7f8651e61af1bb2cc2c250c5c2984aed",
+      "gitBlob": "5b51e079d4c42c098f696d49a6ceaf4284baca49"
+    },
+    "A05a_panel_screwdriver_present_v02_314x206.png": {
+      "bytes": 64169,
+      "dimensions": [
+        314,
+        206
+      ],
+      "mode": "RGB",
+      "sha256": "83e6d509f40b2b4f0ff5b067044f5f4db48947492c4a2221e02835829a1d9dd6",
+      "gitBlob": "9c5e66af24857c72105eda94602270827b8565e2"
+    },
+    "A05a_panel_screwdriver_present_v02_4x.png": {
+      "bytes": 95839,
+      "dimensions": [
+        1256,
+        824
+      ],
+      "mode": "RGB",
+      "sha256": "066aa1fb3ee1ff5a10a0b8d6f5f95c29cbcaa3f739e6c80f312b075ea73fb6cb",
+      "gitBlob": "9e5f28e39dcc30239dc5e833ae2f2c915fd1a2c6"
+    },
+    "A05a_panel_screwdriver_v02_1x_and_4x.png": {
+      "bytes": 174577,
+      "dimensions": [
+        1590,
+        824
+      ],
+      "mode": "RGB",
+      "sha256": "4ffef90993b34ae2e34780cbf177f1dcc8e41f31621fd35a4acc231fdcdeb104",
+      "gitBlob": "5e88b85045955d7c9ae12f0d5089c8ec5f1e18a5"
+    }
+  }
+}

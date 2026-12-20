@@ -1,0 +1,60 @@
+{
+  "schema": "ch7-automatic-chauffeur-review-v1",
+  "date": "2026-12-17",
+  "sourceCommit": "360b888ef822c940f8bf491bf179beabce015c46",
+  "status": "candidate-pending-owner-review",
+  "notForGameplay": true,
+  "kind": "machine-voice-opaque-complete-candidate",
+  "native": {
+    "path": "P04_automatic_chauffeur_v01_564x278.png",
+    "bytes": 35546,
+    "sha256": "28d645c3d0a79fa3f55a755dcdc68897fae35c4843db9c1cfa56ccec354b3d6d",
+    "gitBlob": "ac43cb36479fff5fbb9fbe115a7c7f5ca1e56a4e"
+  },
+  "preview2x": {
+    "path": "P04_automatic_chauffeur_v01_2x.png",
+    "bytes": 44884,
+    "sha256": "345f7473863ef03374f3854684c51c5dd6899f3297a293fb8d4dc65064d24537",
+    "gitBlob": "d0271748a81c086536556d3597c6dea156fa4de8"
+  },
+  "preview4x": {
+    "path": "P04_automatic_chauffeur_v01_4x.png",
+    "bytes": 59935,
+    "sha256": "53dd018b34d8199f9aefbcd5c7e8e2ba863fefc86c2dd643b52729d878b59367",
+    "gitBlob": "8030cc66ae0e32c6d2d55de095ae8f9842987c45"
+  },
+  "nativeDimensions": [
+    564,
+    278
+  ],
+  "method": "Built-in ImageGen independent close camera of approved C02 integrated speaker/status panel. Nearest-neighbor native sampling and mapping to the exact approved cabin material palette; no dithering or new colors. Native coherent flat shade bands from row medians mapped back to approved colors, on broad blank metal/glass regions only, with explicit masks protecting every hardware feature; no interpolated colors.",
+  "materialCleanupDeltaPixels": 12046,
+  "materialCleanupDeltaMask": {
+    "path": "material_cleanup_delta_mask_564x278.png",
+    "bytes": 7122,
+    "sha256": "729b0fd0e73a269fe5ccb2349ebb04be6704a31518961893e3f72246903e21e3",
+    "gitBlob": "1cc0e5748b42fbeacc24227a4c6d2fa07011a510"
+  },
+  "materialCleanupAllowedMask": {
+    "path": "material_cleanup_allowed_mask_564x278.png",
+    "bytes": 1190,
+    "sha256": "35d07bd4ad418a4959e9be064362358c79f410659bc98728d7e162441e0cab76",
+    "gitBlob": "ce74b47404875320e5ec86bf10a381ec8130aede"
+  },
+  "paletteColors": 82,
+  "paletteSource": "docs/chapter-07/artwork/review/cabin-control-fix/C02_car_interior_v05_end_panel_314x206.png",
+  "sourcePaletteColors": 96,
+  "checks": {
+    "opaqueRGB": true,
+    "exactNN2x": true,
+    "exactNN4x": true,
+    "oneIntegratedPanel": true,
+    "speakerLeft": true,
+    "readyHappyRight": true,
+    "twoGreenJewels": true,
+    "noFaceOrBody": true,
+    "noSteeringWheelOrPedals": true,
+    "noDestinationOrMovingRoadImagery": true,
+    "labelsReadableAtNative": true
+  }
+}

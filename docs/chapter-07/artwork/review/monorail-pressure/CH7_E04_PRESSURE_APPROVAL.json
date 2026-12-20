@@ -1,0 +1,60 @@
+{
+  "productionId": "E04",
+  "date": "2026-12-18",
+  "owner": "Nate",
+  "ownerResponse": "Approved",
+  "reviewedCommit": "35014a28550bef31016900c8ecbb8734a5c7fe04",
+  "status": "approved-artwork-binding-pending",
+  "sourceReceipt": "docs/chapter-07/artwork/review/monorail-pressure/CH7_E04_PRESSURE_RECEIPT.json",
+  "reviewedStates": [
+    {
+      "state": "normal",
+      "native": {
+        "path": "docs/chapter-07/artwork/review/monorail-pressure/E04a_underplatform_normal_v01_314x206.png",
+        "bytes": 50038,
+        "sha256": "87bef03dec3a9c50301993f72161105f17abf05bd25a33d717eafd6a240ac6bb",
+        "gitBlob": "26d0308b2d7e989b7a58ca80f2c9cb302f3525b6"
+      },
+      "preview": {
+        "path": "docs/chapter-07/artwork/review/monorail-pressure/E04a_underplatform_normal_v01_4x.png",
+        "bytes": 76856,
+        "sha256": "48851efbeda18d81fafa4ae08395f463a25e76586486bdeee3c31b80798774be",
+        "gitBlob": "9d315011940949f71635acae5ba5790b81297ac8"
+      },
+      "deltaPixels": 0
+    },
+    {
+      "state": "increased",
+      "native": {
+        "path": "docs/chapter-07/artwork/review/monorail-pressure/E04b_pressure_increased_v01_314x206.png",
+        "bytes": 50134,
+        "sha256": "d6fe8f2a72ad95e9f940f0ae90e6c7bc94f1006343e0402dc65ccd7991f44172",
+        "gitBlob": "5e8f18541aca52933504f6ae7d97bf0f1863e9f2"
+      },
+      "preview": {
+        "path": "docs/chapter-07/artwork/review/monorail-pressure/E04b_pressure_increased_v01_4x.png",
+        "bytes": 76932,
+        "sha256": "c741234a98af4c3cfc77f4c0204c846ee38ce9aed6cbd32e5c280f5eb2fe04d6",
+        "gitBlob": "b1100bf4abeb437a02a64002ce5a0f099f9ca711"
+      },
+      "deltaPixels": 69
+    },
+    {
+      "state": "decreased",
+      "native": {
+        "path": "docs/chapter-07/artwork/review/monorail-pressure/E04c_pressure_decreased_v01_314x206.png",
+        "bytes": 50146,
+        "sha256": "b5e7bac7a16932ada1c8ffbedeaafa476320e6b3dcf7e8ce1df179abc7fe773e",
+        "gitBlob": "7e6cdaea3f66e349aae57a570bb8ac479b75ef5f"
+      },
+      "preview": {
+        "path": "docs/chapter-07/artwork/review/monorail-pressure/E04c_pressure_decreased_v01_4x.png",
+        "bytes": 76933,
+        "sha256": "502716d01361d3881c5dce62a4f93e1df70c9a40d2cc6b4ecc7f45c83257644d",
+        "gitBlob": "6fbdc62815d1d1584c5918974e90d4b52bca2965"
+      },
+      "deltaPixels": 69
+    }
+  ],
+  "scope": "E04 only; other approvals unchanged. No narrative, canonical/runtime binding, activation, merge or deploy. Pressure flag and folded-result timing constraints remain."
+}

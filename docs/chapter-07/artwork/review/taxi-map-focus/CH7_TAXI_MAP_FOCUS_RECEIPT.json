@@ -1,0 +1,163 @@
+{
+  "schema": "ch7-taxi-map-focus-review-v1",
+  "date": "2026-12-18",
+  "sourceCommit": "695a4437efb26ddbf8492d871fe5ecb371b92905",
+  "status": "candidates-pending-owner-review",
+  "notForGameplay": true,
+  "nativeDimensions": [
+    564,
+    278
+  ],
+  "preview4xDimensions": [
+    2256,
+    1112
+  ],
+  "method": "Built-in ImageGen independent physical cabinet; native nearest-neighbor sampling,112 frame colors plus independent8-color amber button ramp. Exact code-native fictional street diagram, service polygons, house/Exchange/restroom symbols and bitmap lettering. Same cabinet/streets/symbols in both states. No blur/dither.",
+  "artwork": [
+    {
+      "label": "Authorized service area",
+      "status": "candidate-pending-owner-review",
+      "native": {
+        "path": "F03a_taxi_map_authorized_v01_564x278.png",
+        "sha256": "90bffcc7dd73bac600c58ee61b3ddc7e3c8403ad0d4055251cf4aa27346f0ac7",
+        "gitBlob": "c0ace57c52d6b9daff72c70548d0ccde4a405839",
+        "bytes": 73091
+      },
+      "preview2x": {
+        "path": "F03a_taxi_map_authorized_v01_2x.png",
+        "sha256": "e1bcf09affaaa392c4c5a7cf504cbe8bdd234a81c1f54e294382cb989fa77f23",
+        "gitBlob": "59271d5c66f13ec926306221232a87bff6812898",
+        "bytes": 91392
+      },
+      "preview4x": {
+        "path": "F03a_taxi_map_authorized_v01_4x.png",
+        "sha256": "d043ec698fb9918651984481812c1e8a0532c1a6caa221da1c19de93030d01a6",
+        "gitBlob": "42020f96fd5f09aef9d8aa71ce5a09f3b02c4aab",
+        "bytes": 116850
+      },
+      "paletteColors": 116,
+      "exactNN": true
+    },
+    {
+      "label": "Momentary button-held expansion",
+      "status": "candidate-pending-owner-review",
+      "native": {
+        "path": "F03b_taxi_map_expanded_held_v01_564x278.png",
+        "sha256": "7f677c5934105c187d5757a2df27dd58db02932419daa5a662538b9c53b88e65",
+        "gitBlob": "d5901f16e3d0209f1532211f93249935eca74421",
+        "bytes": 73227
+      },
+      "preview2x": {
+        "path": "F03b_taxi_map_expanded_held_v01_2x.png",
+        "sha256": "98b352f521e4e694b2c140dbf6086a0643c71cbda555b3d4a6f4edcc02841e89",
+        "gitBlob": "9e442fad05164bed65dff79214c0b3658436c0a4",
+        "bytes": 91483
+      },
+      "preview4x": {
+        "path": "F03b_taxi_map_expanded_held_v01_4x.png",
+        "sha256": "83e3cf7be0cf2583c9e6cb85c8e42c5d0543514cd2cb56c602f2d88febdeb0e3",
+        "gitBlob": "edc798fbe6fd304068d81663c9823df453644870",
+        "bytes": 116964
+      },
+      "paletteColors": 117,
+      "exactNN": true
+    }
+  ],
+  "deltaPixels": 27658,
+  "deltaMask": {
+    "path": "qa/momentary_expansion_delta_mask_564x278.png",
+    "sha256": "057c28fb894c27a8d486b135a574bbafbbb0025abe84914a74dbef8de1ae1529",
+    "gitBlob": "c2b8279dc5b7d380ac66460d5dc4af7611cc5608",
+    "bytes": 1880
+  },
+  "allowedMask": {
+    "path": "qa/momentary_expansion_allowed_mask_564x278.png",
+    "sha256": "6ee061db6570d78b3cff9a1b998912526c586a1111a937d8e7d386292e2c5dab",
+    "gitBlob": "85d15f092156952b3d67aa5b697e50ad4ad1cbef",
+    "bytes": 520
+  },
+  "semanticCoordinates": {
+    "home": [
+      349,
+      125
+    ],
+    "exchange": [
+      238,
+      137
+    ],
+    "authorizedPolygon": [
+      [
+        76,
+        80
+      ],
+      [
+        317,
+        80
+      ],
+      [
+        317,
+        110
+      ],
+      [
+        331,
+        110
+      ],
+      [
+        331,
+        146
+      ],
+      [
+        317,
+        146
+      ],
+      [
+        317,
+        180
+      ],
+      [
+        76,
+        180
+      ]
+    ],
+    "expandedPolygon": [
+      [
+        76,
+        80
+      ],
+      [
+        479,
+        80
+      ],
+      [
+        479,
+        173
+      ],
+      [
+        447,
+        180
+      ],
+      [
+        76,
+        180
+      ]
+    ]
+  },
+  "checks": {
+    "houseOutsideGreen": true,
+    "houseInsideMomentaryYellow": true,
+    "exchangeInsideGreen": true,
+    "authorizedSubsetOfExpanded": true,
+    "allStreetsAndSymbolsFixed": true,
+    "physicalCabinetAndButtonUnchanged": true,
+    "exactReleasedPNGMatchesBase": true,
+    "exactNN2xAnd4x": true
+  },
+  "bindingNotes": [
+    "Focus native564x278; existing565x451 placeholder correction deferred to later binding.",
+    "Expanded state is held-button only; full phrase EXPANDED SERVICE AREA \u2014 COMING SOON!; release immediately returns to authorized bytes.",
+    "ch7_taxi_map_button_seen is knowledge only, never a persistent expansion selector.",
+    "Folded momentary outcome needs line-cue support review before use. Do not bind yellow as entire node or based on knowledge flag.",
+    "D01 wide-scene expanded variant remains cue-review planned; no new demand without evidence the scene is visible.",
+    "No narrative, canonical selection, runtime, activation, merge or deploy changes."
+  ]
+}

@@ -1,0 +1,153 @@
+{
+  "schema": "ch7-E01-E02-station-pilot-review-v1",
+  "date": "2026-12-18",
+  "sourceCommit": "38493cd436cd1da3117787b2e75c56ea6f9f1b80",
+  "status": "candidates-pending-owner-review",
+  "notForGameplay": true,
+  "nativeDimensions": [
+    314,
+    206
+  ],
+  "previewDimensions": [
+    1256,
+    824
+  ],
+  "artwork": [
+    {
+      "label": "Monorail platform / approach",
+      "status": "candidate-pending-owner-review",
+      "native": {
+        "path": "E01_monorail_station_v01_314x206.png",
+        "bytes": 53123,
+        "sha256": "3d10be4200c4047fcb3e49fe567ae56bfe07b089661a5dfdc53ab9d52eac6382",
+        "gitBlob": "9ca0c16ce5ab97d2a3e104a250a97404da9132b3"
+      },
+      "preview": {
+        "path": "E01_monorail_station_v01_4x.png",
+        "bytes": 77803,
+        "sha256": "43d09b0e500f579886328f2f2c27e5fcc8e3b3c5b9967c1c1c894c92a3648f07",
+        "gitBlob": "a97de56d55361bd9a0430c1611555a42fe5a2837"
+      },
+      "paletteColors": 80,
+      "letteringAllowedMask": {
+        "path": "qa/E01_monorail_station_v01_lettering_allowed_mask_314x206.png",
+        "bytes": 218,
+        "sha256": "4156b859723de46994cb31167c7aade22109c4057651aee4d0898dcb366471d7",
+        "gitBlob": "d0a40de584480e35796db131e1d03c909d270617"
+      },
+      "letteringDeltaMask": {
+        "path": "qa/E01_monorail_station_v01_lettering_delta_mask_314x206.png",
+        "bytes": 247,
+        "sha256": "f768946dd858a3e4e854ee43c0ceb1a8f3c94cf51dfcdad5ad4330eb7edce9e5",
+        "gitBlob": "a92c6e8792f211afb55ace91ff88773a0abd7b96"
+      },
+      "letteringDeltaPixels": 2423,
+      "exactNN4x": true
+    },
+    {
+      "label": "Attendant booth / before and after",
+      "status": "candidate-pending-owner-review",
+      "native": {
+        "path": "E02_monorail_booth_v01_314x206.png",
+        "bytes": 52420,
+        "sha256": "01ecaf86107de26d42c2ca337158bebd7aa40833415541156bc9ea1f382cdce3",
+        "gitBlob": "0c7319c97b51e9903cf7cca83ca8299fd64f5b43"
+      },
+      "preview": {
+        "path": "E02_monorail_booth_v01_4x.png",
+        "bytes": 77916,
+        "sha256": "aed596356f9df42c3f75b0288c29743c18fa6a9c596884f65e8250ec473091fa",
+        "gitBlob": "459240323b0663903499702c48f2e8c68895db7d"
+      },
+      "paletteColors": 124,
+      "letteringAllowedMask": {
+        "path": "qa/E02_monorail_booth_v01_lettering_allowed_mask_314x206.png",
+        "bytes": 220,
+        "sha256": "93d081313e6a424891ad5caf3311f8926b0fc12e75388955995017a62767fe61",
+        "gitBlob": "ae78c41a9039574acd20a81bc0eb2aea6929d7de"
+      },
+      "letteringDeltaMask": {
+        "path": "qa/E02_monorail_booth_v01_lettering_delta_mask_314x206.png",
+        "bytes": 220,
+        "sha256": "93d081313e6a424891ad5caf3311f8926b0fc12e75388955995017a62767fe61",
+        "gitBlob": "ae78c41a9039574acd20a81bc0eb2aea6929d7de"
+      },
+      "letteringDeltaPixels": 3128,
+      "exactNN4x": true
+    }
+  ],
+  "exactBoothReuse": {
+    "ch7_mono_booth": {
+      "path": "E02_monorail_booth_v01_314x206.png",
+      "bytes": 52420,
+      "sha256": "01ecaf86107de26d42c2ca337158bebd7aa40833415541156bc9ea1f382cdce3",
+      "gitBlob": "0c7319c97b51e9903cf7cca83ca8299fd64f5b43"
+    },
+    "ch7_mono_select": {
+      "path": "E02_monorail_booth_v01_314x206.png",
+      "bytes": 52420,
+      "sha256": "01ecaf86107de26d42c2ca337158bebd7aa40833415541156bc9ea1f382cdce3",
+      "gitBlob": "0c7319c97b51e9903cf7cca83ca8299fd64f5b43"
+    },
+    "ch7_mono_board": {
+      "path": "E02_monorail_booth_v01_314x206.png",
+      "bytes": 52420,
+      "sha256": "01ecaf86107de26d42c2ca337158bebd7aa40833415541156bc9ea1f382cdce3",
+      "gitBlob": "0c7319c97b51e9903cf7cca83ca8299fd64f5b43"
+    },
+    "ch7_mono_post": {
+      "path": "E02_monorail_booth_v01_314x206.png",
+      "bytes": 52420,
+      "sha256": "01ecaf86107de26d42c2ca337158bebd7aa40833415541156bc9ea1f382cdce3",
+      "gitBlob": "0c7319c97b51e9903cf7cca83ca8299fd64f5b43"
+    }
+  },
+  "sources": [
+    {
+      "path": "sources/station_exterior_imagegen.png",
+      "bytes": 1715618,
+      "sha256": "5553b6173fd58ccb0bd7c613b0c3e7419f5af41efe3d5d8229736a66ef975790",
+      "gitBlob": "70dc2b4e6f78b03cfe6c31d3a413476cab737da8"
+    },
+    {
+      "path": "sources/attendant_booth_imagegen.png",
+      "bytes": 1698003,
+      "sha256": "e6d457d4f559ee6f0ba4761d3b0677c8d0f745a48c45a817e63167fa4b859ad9",
+      "gitBlob": "5cc6337d36f795ef9cbb903695c0bf8a8f1194d8"
+    }
+  ],
+  "method": "Built-in ImageGen two independent main cameras from one station geography; native nearest-neighbor sampling,80-color exterior and72-color booth environmental palettes with independent24-color NPC and16-color control ramps, supplemented only by explicit small semantic index/button color families. Native5x7/3x5 exact lettering inside isolated masks. No interpolation, blur or dithering.",
+  "continuity": {
+    "booth": "Rounded cream booth, teal plinth/curved roof, curved blue-green glass; ground level left of staircase.",
+    "stairs": "Cream straight stair with teal rail ascends up-right to platform beside passenger door.",
+    "carriage": "One streamlined aluminum body, rounded nose left, cream window surrounds, dark-teal stripe, panoramic blue-green windows; single closed sliding passenger door near right.",
+    "platform": "Raised cream parapet and opaque underside/skirt; slender single concrete beam on tapered supports. Simulation machinery concealed.",
+    "attendant": "One middle-aged human woman, auburn-brown bob, dusty-rose uniform/cream blouse/teal piping, natural proportions and restrained smile, no chest plaque.",
+    "controls": "Directory book left, rotary selector/ticket machine right, four passive colored index marks, one unpressed green button. SELECT label; no named destination selected.",
+    "futureMapColors": {
+      "city": "blue",
+      "residential": "yellow",
+      "exchange": "orange",
+      "riverside": "violet"
+    }
+  },
+  "checks": {
+    "exactNN4x": true,
+    "exactSameBoothFileBeforeAfter": true,
+    "singleFemaleNPCOnlyInBoothView": true,
+    "noOtherPassengersOrDriver": true,
+    "noExteriorServiceDoor": true,
+    "noEarlySimulatorOrTVReveal": true,
+    "allLetteringDeltasConfined": true,
+    "semanticGreenButtonRetained": true
+  },
+  "limits": [
+    "E01 and E02 are independent cameras, not literal background crops; pixel identity applies to reused E02 pre/post states.",
+    "E01 distant booth is dark; attendant not legibly visible in exterior. E02 is the sole human figure in this pilot.",
+    "Future E05 normal-arrival platform insert must show the same station/booth/stair landmarks; do not generate a different station.",
+    "Default selector not bound to a route; four colors are passive index marks, not active destination selection.",
+    "Full PROVEN EXPERIMENTAL TRANSPORTATION wording stays in unchanged narrative; not crammed into the small native platform sign.",
+    "P06 layered attendant portrait remains planned, independently composed564x278.",
+    "No canonical selection, narrative, runtime, activation, main merge or deployment changes."
+  ]
+}
