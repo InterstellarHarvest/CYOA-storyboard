@@ -6,7 +6,8 @@
 //
 // Proves: the locked manifest and the bound narrative pin; every approved native source installed exactly once (as a record,
 // a shared reuse record, or a conditional reference) byte for byte, at its native size and alpha contract, and no review
-// proof installed; every record approved with no production path (or integrated exactly as the game report proves);
+// proof installed; every record approved (or reused) with no production path, or at exactly its suggestedFilename as the game
+// report proves (integrated, or still reused; docs/158 section 6);
 // canonical states only at nodes of their scene, conditions naming real flags / checks / items, and pairwise disjoint
 // (contradiction proof per pair with a shared node); every Chapter 7 node has its scene, portrait, Focus or ending art; the
 // conditional-art proposal: references byte-exact, every bound reference used, beats beginning authored text uniquely, and
@@ -52,7 +53,11 @@ for (const e of entries) {
   ok(!!live, e.key + ' missing from artwork.draft.json');
   if (!live) continue;
   const st = live.record.status;
-  ok(st === 'approved' || st === 'reused' ? live.record.assetPath === null : st === 'integrated' && integ.byKey.get(e.key)?.path === live.record.assetPath, e.key + ' status ' + st + ' / path ' + live.record.assetPath);
+  // Two states (Chapter 6 rule, docs/156 section 7; storyboard docs/158 section 6): approved (or an owner-resolved reuse) with no
+  // game path; or at exactly its suggestedFilename with story/game-integration.json listing the key at that path with its
+  // approved SHA-256 - integrated, or still reused (a reuse names its target's file; the Chapter 5 reused records).
+  const proved = live.record.assetPath === live.record.suggestedFilename && integ.byKey.get(e.key)?.path === live.record.assetPath && integ.byKey.get(e.key)?.sha256 === e.s.sha256;
+  ok(st === 'approved' ? live.record.assetPath === null : st === 'reused' ? live.record.assetPath === null || proved : st === 'integrated' && proved, e.key + ' status ' + st + ' / path ' + live.record.assetPath);
   const pv = preview[e.key];
   ok(pv && pv.sha256 === e.s.sha256 && fs.existsSync(R(pv.file)) && sha256(fs.readFileSync(R(pv.file))) === e.s.sha256, e.key + ' preview not byte-exact');
   const c = checkContract(live, e.s.buf);
