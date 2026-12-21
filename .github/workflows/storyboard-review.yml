@@ -39,6 +39,12 @@ jobs:
         run: node tools/storyboard/qa-ch6-artwork.mjs
       - name: Chapter 6 inventory enhancement (docs/157; recorded delta, once-only pickups, itemless acquisition, all four through every departure, selector-handle and voucher logic, pre-enhancement saves)
         run: node tools/storyboard/qa-ch6-inventory.mjs
+      - name: Chapter 7 authored graph audit (the gameplay activation undone exactly; every ending, card and alias witnessed; docs/158)
+        run: node tools/storyboard/ch7-assembly/qa-graph.mjs
+      - name: Chapter 7 artwork installation equals a fresh build from the register and binding plan (docs/158)
+        run: node tools/sync/ch7-art-integration.mjs --check
+      - name: Chapter 7 artwork QA (manifest and narrative pin, register coverage, byte-exact installation, record schema, node resolution, state disjointness, conditional proposal and region composites; docs/158)
+        run: node tools/storyboard/qa-ch7-artwork.mjs
       - name: Sync tool self-test (register-art refusals, status never lowered, regression detection)
         run: node tools/sync/qa-sync.mjs
       - name: Pages Batch D staging guard (23 approved-source references; only the recorded Paper Emergency v03 -> v04 replacement, with its preserved v03 copy)
