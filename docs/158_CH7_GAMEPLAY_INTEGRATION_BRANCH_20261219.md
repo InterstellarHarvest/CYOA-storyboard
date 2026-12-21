@@ -58,4 +58,55 @@ Every step of `.github/workflows/storyboard-review.yml` passed locally at `8a810
    - the death export;
    - `sync.js publish --storyboard` from the merged game commit;
    - re-pin the game and drop `pendingArtBindings`.
-4. Pages publication only with the owner's separate authorization.
+4. Pages publication only with the owner's separate authorization (given 2026-12-21; section 6).
+
+## 6. Merge and integration-status reconciliation (2026-12-21)
+
+**Authorization:** the owner approved Chapter 7 for merge and reconciliation on 2026-12-21: gameplay integration, all artwork, the fatalities and all 19 cast display names. Accepted candidates were storyboard #97 `9a030c3`, game #49 `32d80bc` and content `f8690faf22d9`. The public storyboard is published after validation. **Not authorized:** deploying the public game, or Chapter 8 production.
+
+- **This branch** was merged as PR #97: storyboard `main` **`424c22ae80f4845f43cfab55528da92b74133ef1`**. Its parents are `dea106f` + `9a030c3`, and its tree equals `9a030c3`. Before the merge, CI run 50719586492 on `9a030c3` succeeded. The Pages publish of `424c22a` succeeded.
+- **Game #49 re-pin.** The game was re-pinned to `424c22a` (`136314d`: revision stamps only; content `f8690faf22d9` unchanged). Checks on it:
+  - the content job, 25/25 steps, including story import 109/109;
+  - `validate_ch07` 767/767;
+  - the Chapter 7 browser suite 1260/1260.
+- **Game #49 merge.** It was merged as game `main` **`0d1011b67dd4edbe7c254b481d29244ce8200c05`**: a normal merge with parents `8687001` + `136314d`, its tree the same as `136314d`.
+
+Reconciliation branch `integration/ch07-art-reconciliation-20261221` (from `424c22a`; Chapter 6 precedent section 7 of docs/156):
+
+| Commit | What |
+|---|---|
+| `50ccfc2` | **Step A.** `assetPath` = `suggestedFilename` for exactly the 166 Chapter 7 records: the 161 approved files, and the five owner-resolved reuses, which name their target's file. Each was verified byte for byte against the merged game's installed file. The previews move out of `pending-integration/` through `register-art`: 161 R100 renames, same approved source and bytes. The five reuses' separate copies are removed, since each now shares its target's production preview. |
+| `fc10b5b` | **Deaths.** The eight fatal popups' `selectedSource` is the merged game file (`main`, git blob, and the SHA-256 their notes name first). The death export is regenerated; only those eight entries change. |
+| `0562a87` | **Publish.** Written by the game's `sync.js publish` from merged game `main` `0d1011b`, on a checkout of the local `main` branch:<br>- the 161 approved records become `integrated`; the five reuses stay `reused`; the machine voice's opaque-view container follows its views; no other record changes;<br>- `story/game-integration.json` names `0d1011b`, storyboard `424c22a`, content `f8690faf22d9`: 574 images + 95 conditional references;<br>- the five result-cue images are installed but unbound, so they are not in the build. Owner ruling 4: an approved, deferred engine enhancement. |
+| `2c52220` | **Death export statuses.** The eight Chapter 7 statuses become `integrated`; the 29 earlier entries are byte-identical. |
+| `d5a8553` | **Manifest destinations.** `ch7-art-integration.mjs --apply`: the installation manifest's 166 destinations follow the moved previews. The tool already reproduces reconciled records from the game report, so `--check` passes and a second `--apply` changes nothing. The Chapter 7 notes already read true in both states, so no note cleanup is needed. |
+| `609492a` | **Chapter 6 inventory register.** `integratedByGame` becomes `0d1011b`, the build the report now names (docs/157 section 7: the stamp is the report's build). Each of the nine demands is in it at its SHA-256; `installedByGame` is kept. |
+| `339eb84` | **QA rule.** `qa-ch7-artwork` accepts exactly two states: approved (or reused) with no path; or at exactly `suggestedFilename` with the report listing the key at that path with its approved SHA-256 (integrated, or still reused, as for Chapter 5's reused records). The integrated case now also requires the SHA-256. Negative controls each fail: a wrong SHA-256 for a reuse; an integrated record missing from the report (check-canon also fails); an approved record with a path. |
+
+**Verification** (local, every `storyboard-review.yml` step, Chromium + Firefox): all pass.
+
+| Suite | Result |
+|---|---|
+| check-canon | OK (game build `0d1011b`, storyboard `424c22a`, 574 images) |
+| Chapter 5 suites, `qa-ch6-narrative` | pass |
+| `ch6-art-integration --check`, `qa-ch6-artwork` | pass |
+| `qa-ch6-inventory` | 194/194 |
+| `ch7-assembly/qa-graph` | pass |
+| `ch7-art-integration --check` | OK |
+| `qa-ch7-artwork` | 3,131/0 |
+| qa-sync, the Chapter 3 guards | pass |
+| qa-smoke | pass (523 art records) |
+| death export | 37 entries |
+| art-lab static | pass |
+| qa-browser | 28/28 |
+| qa-timeline | 136/136 |
+| qa-ch5-browser | 28/28 |
+| qa-ch6-artwork-browser | 22/22 |
+| qa-artwork-preview | 64/64 |
+| art-lab pages-site | 70 |
+| art-lab browser | 106 |
+
+**After this PR merges:**
+- the game re-pins to its merge commit, drops `art/transportation.provenance.json` from `pendingArtBindings`, and records `RECONCILED` (game docs/116 section 14);
+- Pages publishes the reconciled storyboard (owner-authorized);
+- the public game is not deployed.
