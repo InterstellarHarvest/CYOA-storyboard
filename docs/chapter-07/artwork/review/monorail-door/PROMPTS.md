@@ -1,0 +1,3 @@
+# E09 source direction
+
+First ImageGen source references E05's closed cabin/sole doorway. Close POV in the aisle, cream opaque single sliding passenger door, chrome rounded frame, pale stripe, teal wainscot, right-hand red recessed release behind clear cover, blank upper and lower plaques. No side CRT windows. Second source is an edit of the first: leaf slides left, stripe moves with it, narrow right gap reveals concrete wall, dark railing and sliver of walkway; cover opens and handle pulls. No other doorway, exterior scenery, broad chamber reveal or player figure. Native final art uses both sources, shared palette with a local red ramp and gray gap palette, exact fixed master outside door/release masks, native typography.

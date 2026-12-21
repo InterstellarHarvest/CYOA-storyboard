@@ -1,0 +1,1277 @@
+{
+  "schema": "ch7-accepted-material-calibration-v1",
+  "snapshot": "54f53471181d87cb19e8a4b9147f97c188771c37",
+  "date": "2026-12-19",
+  "ownerAuthorization": "make changes reqired",
+  "scope": "Review branch only; eight previously approved corrected revisions selected. Twelve dependent pending wide candidates recalibrated without new approval. Historical files and prior approval receipts retained. No narrative, canonical art binding, merge or deploy.",
+  "approvedReplacements": 8,
+  "pendingRevisions": 12,
+  "registeredReferencesUpdated": 27,
+  "skippedIndependentCameras": [
+    {
+      "path": "docs/chapter-07/artwork/review/c03-c04-consistency/C03e_underseat_mechanism_v02_end_panel_314x206.png",
+      "reason": "Independent underseat camera; no visible curtain to correct.",
+      "status": "candidate-pending-owner-review"
+    }
+  ],
+  "allNativeAnd4xChecked": true,
+  "allStateDeltasVerified": true,
+  "ordinaryPairwiseStateMasksUnchanged": true,
+  "reviewSheet": {
+    "path": "docs/chapter-07/artwork/review/approved-material-palette-audit/CH7_DEPENDENT_CURTAIN_STATES_1x.png",
+    "bytes": 291814,
+    "sha256": "9bedd9b1cd13a421adb3eab7d356c082ea93645cb4461f69744bab0c31db4654",
+    "gitBlob": "f5643b1766ed02f2c40723e7195843fa99f66c33"
+  },
+  "frames": [
+    {
+      "previous": {
+        "revision": "C02a_curtain_closed_v03_end_panel_314x206",
+        "label": "Curtain fully drawn",
+        "status": "approved",
+        "nativeSize": [
+          314,
+          206
+        ],
+        "format": "RGB PNG",
+        "repositoryPNG": "docs/chapter-07/artwork/review/cabin-control-fix/C02a_curtain_closed_v03_end_panel_314x206.png",
+        "repositoryGitBlob": "28999eb847b720fecee96c4bf7cbcd06f265305e",
+        "nativeSHA256": "25633158ddd147daa9ffd46461078a3f99b1adf3ca29ea9e7675c6f1cd50f839",
+        "preview": "docs/chapter-07/artwork/review/cabin-control-fix/C02a_curtain_closed_v03_end_panel_4x.png",
+        "previewGitBlob": "eb163e47444b1370eb6ed9ce4e871cdab004de39",
+        "previewSHA256": "76cdb1bed9c8c3d1837cbe9dcb75eaf1d985d6ca298ad9ad3452931a9d6526ed",
+        "displayScale": 4,
+        "deltaMask": "docs/chapter-07/artwork/review/cabin-control-fix/qa/C02a_curtain_closed_v03_end_panel_delta_mask_314x206.png",
+        "deltaMaskGitBlob": "ac42621805894efff5a6ecbddffccb4b6f04c8c0",
+        "deltaMaskSHA256": "f0e83672cce601c919d5721c726c9b21ec791273fc4ee1156f4cf676b84fb705",
+        "deltaPixels": 17125,
+        "deltaParent": "C02_car_interior_v05_end_panel_314x206.png",
+        "scope": "Hides bench and end control. Overlay after moving window insert.",
+        "approval": "Nate, 2026-12-17: approved.",
+        "approvalReceipt": "docs/chapter-07/artwork/review/cabin-control-fix/CH7_END_PANEL_APPROVAL.json"
+      },
+      "native": {
+        "path": "docs/chapter-07/artwork/review/approved-material-palette-audit/revisions/C02a_curtain_closed_v03_end_panel_sage_candidate_314x206.png",
+        "bytes": 61696,
+        "sha256": "3fbedf0f84416e36097f7f7c004aac1a7e049e6d61e182395d86e1080fa42cf5",
+        "gitBlob": "87d3477e9612e0507c53bc1c55288c8ee35cc7b3"
+      },
+      "preview": {
+        "path": "docs/chapter-07/artwork/review/approved-material-palette-audit/revisions/C02a_curtain_closed_v03_end_panel_sage_candidate_4x.png",
+        "bytes": 92076,
+        "sha256": "5185ecf38158aebc9b9dc55b9517a349d671df8cf33fdfb29b19da60454ea16c",
+        "gitBlob": "d090a5e0de99cd5b42f0aa1829b24d50fe2b8cc7"
+      },
+      "repairMask": {
+        "path": "docs/chapter-07/artwork/review/approved-material-palette-audit/qa/closed_fabric_allowed_mask.png",
+        "bytes": 624,
+        "sha256": "3c9612fca2e56bc9b48efea354db13b3cda99f3a286c0bc7eb48313ad8aa73b3",
+        "gitBlob": "a7787d9d0d35ffd2fb2d22812fde69aa7d176c93"
+      },
+      "changedPixels": 17386,
+      "unchangedOutsideRepairMask": true,
+      "exactNearestNeighbor4x": true,
+      "registrationPaths": [
+        "scenes/C02/variants/0/selected"
+      ],
+      "stateDelta": {
+        "previousParent": "docs/chapter-07/artwork/review/cabin-control-fix/C02_car_interior_v05_end_panel_314x206.png",
+        "parent": "docs/chapter-07/artwork/review/approved-material-palette-audit/revisions/C02_car_interior_v05_end_panel_sage_candidate_314x206.png",
+        "previousPixels": 17125,
+        "pixels": 17813,
+        "mask": {
+          "path": "docs/chapter-07/artwork/review/approved-material-palette-audit/implementation-qa/C02a_curtain_closed_v03_end_panel_314x206_rebased_state_delta.png",
+          "bytes": 918,
+          "sha256": "5e54841e41bc8476230d7dd3c2dbd3f863b0d3bda35a4522ba7605cac3b427a8",
+          "gitBlob": "d54b16cd9b37715bf5879d245343a42cf78ea831"
+        },
+        "sameAsHistoricalStateMask": false
+      }
+    },
+    {
+      "previous": {
+        "revision": "C02b_ideal_road_v03_end_panel_314x206",
+        "label": "Smooth demonstration road",
+        "status": "approved",
+        "nativeSize": [
+          314,
+          206
+        ],
+        "format": "RGB PNG",
+        "repositoryPNG": "docs/chapter-07/artwork/review/cabin-control-fix/C02b_ideal_road_v03_end_panel_314x206.png",
+        "repositoryGitBlob": "d703d813019b0a9f483dd108090be7de00a7cfe3",
+        "nativeSHA256": "860366b99bfa11da730ef3aaf6c3f85cce3ff4b6f51d1798c0e7ccd913b71afa",
+        "preview": "docs/chapter-07/artwork/review/cabin-control-fix/C02b_ideal_road_v03_end_panel_4x.png",
+        "previewGitBlob": "734bd2f31868b6f5ce61725aa30a5152d4b427ff",
+        "previewSHA256": "bad9eb04ba8eac6cce81284025c185b4e879574bef85298249df018499d5eec1",
+        "displayScale": 4,
+        "deltaMask": "docs/chapter-07/artwork/review/cabin-control-fix/qa/C02b_ideal_road_v03_end_panel_delta_mask_314x206.png",
+        "deltaMaskGitBlob": "4e8f20dc04f8f13a9dd132b8fc84ec79a3cb68f3",
+        "deltaMaskSHA256": "1666d8a2f4d24d62971e8cf2fa5836d71c9bbd595c5e4b697371abcf48819b85",
+        "deltaPixels": 11104,
+        "deltaParent": "C02_car_interior_v05_end_panel_314x206.png",
+        "scope": "Window-only changes.",
+        "approval": "Nate, 2026-12-17: approved.",
+        "approvalReceipt": "docs/chapter-07/artwork/review/cabin-control-fix/CH7_END_PANEL_APPROVAL.json"
+      },
+      "native": {
+        "path": "docs/chapter-07/artwork/review/approved-material-palette-audit/revisions/C02b_ideal_road_v03_end_panel_sage_candidate_314x206.png",
+        "bytes": 71224,
+        "sha256": "56c07096252f2ee9d429ba723884405eeddacecc0562100e51612fa03591afe1",
+        "gitBlob": "0b493ae5a3eac0997870eb7f4bfc54f01955d99f"
+      },
+      "preview": {
+        "path": "docs/chapter-07/artwork/review/approved-material-palette-audit/revisions/C02b_ideal_road_v03_end_panel_sage_candidate_4x.png",
+        "bytes": 105581,
+        "sha256": "20cb3474003a4333fd9d3d5590d9addd1a33b7b77e7efe9db48eb9ee72ce9105",
+        "gitBlob": "f13eeda9a7c2c0dd1ef2d1d9972a9270c443f344"
+      },
+      "repairMask": {
+        "path": "docs/chapter-07/artwork/review/approved-material-palette-audit/qa/open_fabric_allowed_mask.png",
+        "bytes": 532,
+        "sha256": "a2f167a7c963426b0c7b4b9e272608bb763d07a288c6f30f7ed2091d742df88c",
+        "gitBlob": "6205a427097d44d17f2b37db68c13ed2cd793350"
+      },
+      "changedPixels": 2367,
+      "unchangedOutsideRepairMask": true,
+      "exactNearestNeighbor4x": true,
+      "registrationPaths": [
+        "scenes/C02/variants/1/selected/smooth"
+      ],
+      "stateDelta": {
+        "previousParent": "docs/chapter-07/artwork/review/cabin-control-fix/C02_car_interior_v05_end_panel_314x206.png",
+        "parent": "docs/chapter-07/artwork/review/approved-material-palette-audit/revisions/C02_car_interior_v05_end_panel_sage_candidate_314x206.png",
+        "previousPixels": 11104,
+        "pixels": 11104,
+        "mask": {
+          "path": "docs/chapter-07/artwork/review/cabin-control-fix/qa/C02b_ideal_road_v03_end_panel_delta_mask_314x206.png",
+          "bytes": 1678,
+          "sha256": "1666d8a2f4d24d62971e8cf2fa5836d71c9bbd595c5e4b697371abcf48819b85",
+          "gitBlob": "4e8f20dc04f8f13a9dd132b8fc84ec79a3cb68f3"
+        },
+        "sameAsHistoricalStateMask": true
+      }
+    },
+    {
+      "previous": {
+        "revision": "C02c_cobbled_road_v03_end_panel_314x206",
+        "label": "Cobblestone demonstration road",
+        "status": "approved",
+        "nativeSize": [
+          314,
+          206
+        ],
+        "format": "RGB PNG",
+        "repositoryPNG": "docs/chapter-07/artwork/review/cabin-control-fix/C02c_cobbled_road_v03_end_panel_314x206.png",
+        "repositoryGitBlob": "5443f11cbb6c2babee6f0135ed7381ede16a9d11",
+        "nativeSHA256": "6171b0f4399d4ab13f14463e2145257caf8d9d71f77f8159154697273c75b978",
+        "preview": "docs/chapter-07/artwork/review/cabin-control-fix/C02c_cobbled_road_v03_end_panel_4x.png",
+        "previewGitBlob": "727f755e111be1ededf847d2f7dbb6e244b80dc8",
+        "previewSHA256": "82a987e73de7bc375a21155a37ab2533e0d7aa4f338a3f9282a3d8c11eb3b0a1",
+        "displayScale": 4,
+        "deltaMask": "docs/chapter-07/artwork/review/cabin-control-fix/qa/C02c_cobbled_road_v03_end_panel_delta_mask_314x206.png",
+        "deltaMaskGitBlob": "a45fd97a0492ce9aa4a3cfcb05656dbf5553f49a",
+        "deltaMaskSHA256": "e67079a584d5f40f6bdd2f021f910b74554513df57203c9c23c439e13b05a0f7",
+        "deltaPixels": 11539,
+        "deltaParent": "C02_car_interior_v05_end_panel_314x206.png",
+        "scope": "Window-only change, same landscape as smooth.",
+        "approval": "Nate, 2026-12-17: approved.",
+        "approvalReceipt": "docs/chapter-07/artwork/review/cabin-control-fix/CH7_END_PANEL_APPROVAL.json"
+      },
+      "native": {
+        "path": "docs/chapter-07/artwork/review/approved-material-palette-audit/revisions/C02c_cobbled_road_v03_end_panel_sage_candidate_314x206.png",
+        "bytes": 73954,
+        "sha256": "bf17f59466a2e1f9a3dde6d5465e270d56f1047d1e9602648741bac4f6798c91",
+        "gitBlob": "c497f2165dab0c7f7e28b5bf4ff0cf42720156b0"
+      },
+      "preview": {
+        "path": "docs/chapter-07/artwork/review/approved-material-palette-audit/revisions/C02c_cobbled_road_v03_end_panel_sage_candidate_4x.png",
+        "bytes": 108859,
+        "sha256": "e062738a0a153b2f2ae0c706e309797537ccda00d7a0137f48ddbb9d0225c860",
+        "gitBlob": "13607c4be213406498c18c25981b1a01c72d1af6"
+      },
+      "repairMask": {
+        "path": "docs/chapter-07/artwork/review/approved-material-palette-audit/qa/open_fabric_allowed_mask.png",
+        "bytes": 532,
+        "sha256": "a2f167a7c963426b0c7b4b9e272608bb763d07a288c6f30f7ed2091d742df88c",
+        "gitBlob": "6205a427097d44d17f2b37db68c13ed2cd793350"
+      },
+      "changedPixels": 2367,
+      "unchangedOutsideRepairMask": true,
+      "exactNearestNeighbor4x": true,
+      "registrationPaths": [
+        "scenes/C02/variants/1/selected/cobblestone"
+      ],
+      "stateDelta": {
+        "previousParent": "docs/chapter-07/artwork/review/cabin-control-fix/C02_car_interior_v05_end_panel_314x206.png",
+        "parent": "docs/chapter-07/artwork/review/approved-material-palette-audit/revisions/C02_car_interior_v05_end_panel_sage_candidate_314x206.png",
+        "previousPixels": 11539,
+        "pixels": 11539,
+        "mask": {
+          "path": "docs/chapter-07/artwork/review/cabin-control-fix/qa/C02c_cobbled_road_v03_end_panel_delta_mask_314x206.png",
+          "bytes": 1572,
+          "sha256": "e67079a584d5f40f6bdd2f021f910b74554513df57203c9c23c439e13b05a0f7",
+          "gitBlob": "a45fd97a0492ce9aa4a3cfcb05656dbf5553f49a"
+        },
+        "sameAsHistoricalStateMask": true
+      }
+    },
+    {
+      "previous": {
+        "revision": "C02d_cup_present_v03_end_panel_314x206",
+        "label": "Coffee delivered",
+        "status": "approved",
+        "nativeSize": [
+          314,
+          206
+        ],
+        "format": "RGB PNG",
+        "repositoryPNG": "docs/chapter-07/artwork/review/cabin-control-fix/C02d_cup_present_v03_end_panel_314x206.png",
+        "repositoryGitBlob": "71407ef9f6a47e093a6dd26e90f0e5edf0c5e08f",
+        "nativeSHA256": "0f0c0ae368db9948061d4f8fa14656ea14862cd184ac0ea4c7138da65c796c83",
+        "preview": "docs/chapter-07/artwork/review/cabin-control-fix/C02d_cup_present_v03_end_panel_4x.png",
+        "previewGitBlob": "c7725829b8bdfb26a5e73106c300470a75573500",
+        "previewSHA256": "3049bcbda5e3f18c752ff452c548e038f7e03b0449b00d529fa42c18aa8c5ec7",
+        "displayScale": 4,
+        "deltaMask": "docs/chapter-07/artwork/review/cabin-control-fix/qa/C02d_cup_present_v03_end_panel_delta_mask_314x206.png",
+        "deltaMaskGitBlob": "3119974e66c9082abc93f7647f8af9d4797a09a6",
+        "deltaMaskSHA256": "ebbcbdc6ee38f78abeaf8c7b1f0064cd795527ac03f2d39bd8a610cb03d11f57",
+        "deltaPixels": 189,
+        "deltaParent": "C02_car_interior_v05_end_panel_314x206.png",
+        "scope": "Cup present, same fixed seat control.",
+        "approval": "Nate, 2026-12-17: approved.",
+        "approvalReceipt": "docs/chapter-07/artwork/review/cabin-control-fix/CH7_END_PANEL_APPROVAL.json"
+      },
+      "native": {
+        "path": "docs/chapter-07/artwork/review/approved-material-palette-audit/revisions/C02d_cup_present_v03_end_panel_sage_candidate_314x206.png",
+        "bytes": 75386,
+        "sha256": "2129cc9d6c7bde6bd95e7c858d83ab381d0da5ffb912afb4e697ac9d2e88d4c6",
+        "gitBlob": "c664e637373a6139583dc729a9d5182099a495d5"
+      },
+      "preview": {
+        "path": "docs/chapter-07/artwork/review/approved-material-palette-audit/revisions/C02d_cup_present_v03_end_panel_sage_candidate_4x.png",
+        "bytes": 111029,
+        "sha256": "9d885bf1fb876b5a8200964ce8d506e4143e70a720dd5702fd2dff13f2c2ea79",
+        "gitBlob": "91a31b91a03c89e0247d2877644140ddf8a14be4"
+      },
+      "repairMask": {
+        "path": "docs/chapter-07/artwork/review/approved-material-palette-audit/qa/open_fabric_allowed_mask.png",
+        "bytes": 532,
+        "sha256": "a2f167a7c963426b0c7b4b9e272608bb763d07a288c6f30f7ed2091d742df88c",
+        "gitBlob": "6205a427097d44d17f2b37db68c13ed2cd793350"
+      },
+      "changedPixels": 2367,
+      "unchangedOutsideRepairMask": true,
+      "exactNearestNeighbor4x": true,
+      "registrationPaths": [
+        "scenes/C02/variants/2/selected/delivered"
+      ],
+      "stateDelta": {
+        "previousParent": "docs/chapter-07/artwork/review/cabin-control-fix/C02_car_interior_v05_end_panel_314x206.png",
+        "parent": "docs/chapter-07/artwork/review/approved-material-palette-audit/revisions/C02_car_interior_v05_end_panel_sage_candidate_314x206.png",
+        "previousPixels": 189,
+        "pixels": 189,
+        "mask": {
+          "path": "docs/chapter-07/artwork/review/cabin-control-fix/qa/C02d_cup_present_v03_end_panel_delta_mask_314x206.png",
+          "bytes": 234,
+          "sha256": "ebbcbdc6ee38f78abeaf8c7b1f0064cd795527ac03f2d39bd8a610cb03d11f57",
+          "gitBlob": "3119974e66c9082abc93f7647f8af9d4797a09a6"
+        },
+        "sameAsHistoricalStateMask": true
+      }
+    },
+    {
+      "previous": {
+        "revision": "C02e_cup_covered_v03_end_panel_314x206",
+        "label": "Coffee covered",
+        "status": "approved",
+        "nativeSize": [
+          314,
+          206
+        ],
+        "format": "RGB PNG",
+        "repositoryPNG": "docs/chapter-07/artwork/review/cabin-control-fix/C02e_cup_covered_v03_end_panel_314x206.png",
+        "repositoryGitBlob": "cac0067e0ddcaa2e38c65b1da97748cb110882b5",
+        "nativeSHA256": "44036eaef4a671e3edad4420c0f0eb0b4fb03361e58060d9914273a4dde05a6c",
+        "preview": "docs/chapter-07/artwork/review/cabin-control-fix/C02e_cup_covered_v03_end_panel_4x.png",
+        "previewGitBlob": "fd332a8be356ac6fae46c84d928e39493dcf30d8",
+        "previewSHA256": "8a1be7188551126459b97f99f6b4adc12dc9fcfc9d20c2074fb52205b3de52d7",
+        "displayScale": 4,
+        "deltaMask": "docs/chapter-07/artwork/review/cabin-control-fix/qa/C02e_cup_covered_v03_end_panel_delta_mask_314x206.png",
+        "deltaMaskGitBlob": "70331a52fdc9653b8de0b2965a802965b33a265f",
+        "deltaMaskSHA256": "54fbd29cf6ef524f7392538f25629c59dbe3db3375b6e69d787d14a4b45f5d69",
+        "deltaPixels": 257,
+        "deltaParent": "C02_car_interior_v05_end_panel_314x206.png",
+        "scope": "Coffee cover, same fixed seat control.",
+        "approval": "Nate, 2026-12-17: approved.",
+        "approvalReceipt": "docs/chapter-07/artwork/review/cabin-control-fix/CH7_END_PANEL_APPROVAL.json"
+      },
+      "native": {
+        "path": "docs/chapter-07/artwork/review/approved-material-palette-audit/revisions/C02e_cup_covered_v03_end_panel_sage_candidate_314x206.png",
+        "bytes": 75489,
+        "sha256": "3d2fb633acca75950cada1e1b2686439b04be2917680586c165e59ce769c00a2",
+        "gitBlob": "3dec8d4ff8aee5e2dd1e5e64dfec188fadd0935f"
+      },
+      "preview": {
+        "path": "docs/chapter-07/artwork/review/approved-material-palette-audit/revisions/C02e_cup_covered_v03_end_panel_sage_candidate_4x.png",
+        "bytes": 111112,
+        "sha256": "57b236576f5863a1063226f792681574702e799295ccf2fd6adbd5d7b272c150",
+        "gitBlob": "e8c50113da253ad894d041d2a6737200ac2d515e"
+      },
+      "repairMask": {
+        "path": "docs/chapter-07/artwork/review/approved-material-palette-audit/qa/open_fabric_allowed_mask.png",
+        "bytes": 532,
+        "sha256": "a2f167a7c963426b0c7b4b9e272608bb763d07a288c6f30f7ed2091d742df88c",
+        "gitBlob": "6205a427097d44d17f2b37db68c13ed2cd793350"
+      },
+      "changedPixels": 2367,
+      "unchangedOutsideRepairMask": true,
+      "exactNearestNeighbor4x": true,
+      "registrationPaths": [
+        "scenes/C02/variants/2/selected/covered"
+      ],
+      "stateDelta": {
+        "previousParent": "docs/chapter-07/artwork/review/cabin-control-fix/C02_car_interior_v05_end_panel_314x206.png",
+        "parent": "docs/chapter-07/artwork/review/approved-material-palette-audit/revisions/C02_car_interior_v05_end_panel_sage_candidate_314x206.png",
+        "previousPixels": 257,
+        "pixels": 257,
+        "mask": {
+          "path": "docs/chapter-07/artwork/review/cabin-control-fix/qa/C02e_cup_covered_v03_end_panel_delta_mask_314x206.png",
+          "bytes": 248,
+          "sha256": "54fbd29cf6ef524f7392538f25629c59dbe3db3375b6e69d787d14a4b45f5d69",
+          "gitBlob": "70331a52fdc9653b8de0b2965a802965b33a265f"
+        },
+        "sameAsHistoricalStateMask": true
+      }
+    },
+    {
+      "previous": {
+        "revision": "C02f_coffee_spilled_v03_end_panel_314x206",
+        "label": "Coffee spilled",
+        "status": "approved",
+        "nativeSize": [
+          314,
+          206
+        ],
+        "format": "RGB PNG",
+        "repositoryPNG": "docs/chapter-07/artwork/review/cabin-control-fix/C02f_coffee_spilled_v03_end_panel_314x206.png",
+        "repositoryGitBlob": "a954b7fe9521af2ad11e0bcafc6f9d6889d907f4",
+        "nativeSHA256": "237c352e39f0c223972c62ead910079e167a61fed912c67a9f76ece8a27af20e",
+        "preview": "docs/chapter-07/artwork/review/cabin-control-fix/C02f_coffee_spilled_v03_end_panel_4x.png",
+        "previewGitBlob": "9ce3ca1256d7ac738a107fb6b6587593203f8a61",
+        "previewSHA256": "6b7e346a2ae3819d6f1dc32034216b0ffe0308a11b441a348aae7ee39b5ea17c",
+        "displayScale": 4,
+        "deltaMask": "docs/chapter-07/artwork/review/cabin-control-fix/qa/C02f_coffee_spilled_v03_end_panel_delta_mask_314x206.png",
+        "deltaMaskGitBlob": "fc1396c6127224583de9d6171ec3a0ef18a04f05",
+        "deltaMaskSHA256": "bdfa4a1ee065e8b041787285299930de984b246872bacb0fe01e2a36a26ddc87",
+        "deltaPixels": 235,
+        "deltaParent": "C02_car_interior_v05_end_panel_314x206.png",
+        "scope": "Coffee spill, same fixed seat control.",
+        "approval": "Nate, 2026-12-17: approved.",
+        "approvalReceipt": "docs/chapter-07/artwork/review/cabin-control-fix/CH7_END_PANEL_APPROVAL.json"
+      },
+      "native": {
+        "path": "docs/chapter-07/artwork/review/approved-material-palette-audit/revisions/C02f_coffee_spilled_v03_end_panel_sage_candidate_314x206.png",
+        "bytes": 75545,
+        "sha256": "6cdd2396785f02bb90fe1d768a3fc40e088a7b0e0fac183ebd4686ce07e8984f",
+        "gitBlob": "619fb16bea43d191cc69f9622e3c75460ec8e560"
+      },
+      "preview": {
+        "path": "docs/chapter-07/artwork/review/approved-material-palette-audit/revisions/C02f_coffee_spilled_v03_end_panel_sage_candidate_4x.png",
+        "bytes": 111166,
+        "sha256": "86dc9fc9a8fe81bbd6cdc0789a7ebe76495bcb5ac637ed43f34181698d832820",
+        "gitBlob": "409938d05167089084798e2dd0952ca4b7855867"
+      },
+      "repairMask": {
+        "path": "docs/chapter-07/artwork/review/approved-material-palette-audit/qa/open_fabric_allowed_mask.png",
+        "bytes": 532,
+        "sha256": "a2f167a7c963426b0c7b4b9e272608bb763d07a288c6f30f7ed2091d742df88c",
+        "gitBlob": "6205a427097d44d17f2b37db68c13ed2cd793350"
+      },
+      "changedPixels": 2367,
+      "unchangedOutsideRepairMask": true,
+      "exactNearestNeighbor4x": true,
+      "registrationPaths": [
+        "scenes/C02/variants/2/selected/spilled"
+      ],
+      "stateDelta": {
+        "previousParent": "docs/chapter-07/artwork/review/cabin-control-fix/C02_car_interior_v05_end_panel_314x206.png",
+        "parent": "docs/chapter-07/artwork/review/approved-material-palette-audit/revisions/C02_car_interior_v05_end_panel_sage_candidate_314x206.png",
+        "previousPixels": 235,
+        "pixels": 235,
+        "mask": {
+          "path": "docs/chapter-07/artwork/review/cabin-control-fix/qa/C02f_coffee_spilled_v03_end_panel_delta_mask_314x206.png",
+          "bytes": 268,
+          "sha256": "bdfa4a1ee065e8b041787285299930de984b246872bacb0fe01e2a36a26ddc87",
+          "gitBlob": "fc1396c6127224583de9d6171ec3a0ef18a04f05"
+        },
+        "sameAsHistoricalStateMask": true
+      }
+    },
+    {
+      "previous": {
+        "revision": "C02_car_interior_v05_end_panel_314x206",
+        "label": "Stationary cabin, closed cushion",
+        "status": "approved",
+        "nativeSize": [
+          314,
+          206
+        ],
+        "format": "RGB PNG",
+        "repositoryPNG": "docs/chapter-07/artwork/review/cabin-control-fix/C02_car_interior_v05_end_panel_314x206.png",
+        "repositoryGitBlob": "fbfa547c67f445367076891c696a26930990c49c",
+        "nativeSHA256": "0b916bbe60c36cb2d5ef3dfc34aeab6fe16a559529ea5ccf7e8592c1345b583a",
+        "preview": "docs/chapter-07/artwork/review/cabin-control-fix/C02_car_interior_v05_end_panel_4x.png",
+        "previewGitBlob": "0d4ec6065259db15e8edef9614a8b8e7d94b963e",
+        "previewSHA256": "1b2fc1dbfd0434124ae1b20af09aaf10e3a29c532268e9a106912fea7fce4b2b",
+        "displayScale": 4,
+        "deltaMask": "docs/chapter-07/artwork/review/cabin-control-fix/qa/C02_car_interior_v05_end_panel_delta_mask_314x206.png",
+        "deltaMaskGitBlob": "2f4e7ee231f34773fe80726e1d3d24825f2547eb",
+        "deltaMaskSHA256": "5fe7d3fdc63bc9ab891ff83764b64c67e64c0d3435a4415f8f87779358cd1e5d",
+        "deltaPixels": 1410,
+        "deltaParent": "C02_car_interior_v04_calibrated_314x206.png",
+        "scope": "Fixed end-face control with dark jewels, closed toilet cushion; historical original preserved.",
+        "approval": "Nate, 2026-12-17: approved.",
+        "approvalReceipt": "docs/chapter-07/artwork/review/cabin-control-fix/CH7_END_PANEL_APPROVAL.json"
+      },
+      "native": {
+        "path": "docs/chapter-07/artwork/review/approved-material-palette-audit/revisions/C02_car_interior_v05_end_panel_sage_candidate_314x206.png",
+        "bytes": 75235,
+        "sha256": "9039d089fc246ee708d5828a439f0e22c5dbe49f7db18b0ca9802e6f8f6236a9",
+        "gitBlob": "8ab77890539df9a62688af09c555d34a6b72bc69"
+      },
+      "preview": {
+        "path": "docs/chapter-07/artwork/review/approved-material-palette-audit/revisions/C02_car_interior_v05_end_panel_sage_candidate_4x.png",
+        "bytes": 110780,
+        "sha256": "6f71da1b46e2e09a1c3efcc0e08e5bf2a611ced85bdf04967748cc34dfb3f2d8",
+        "gitBlob": "96d43a6d677787059a71e2bcf994d2f6292398a1"
+      },
+      "repairMask": {
+        "path": "docs/chapter-07/artwork/review/approved-material-palette-audit/qa/open_fabric_allowed_mask.png",
+        "bytes": 532,
+        "sha256": "a2f167a7c963426b0c7b4b9e272608bb763d07a288c6f30f7ed2091d742df88c",
+        "gitBlob": "6205a427097d44d17f2b37db68c13ed2cd793350"
+      },
+      "changedPixels": 2367,
+      "unchangedOutsideRepairMask": true,
+      "exactNearestNeighbor4x": true,
+      "registrationPaths": [
+        "scenes/C02/selected"
+      ],
+      "stateDelta": {
+        "previousParent": "docs/chapter-07/artwork/review/cabin-remaster/C02_car_interior_v04_calibrated_314x206.png",
+        "parent": "docs/chapter-07/artwork/review/cabin-remaster/C02_car_interior_v04_calibrated_314x206.png",
+        "previousPixels": 1410,
+        "pixels": 3777,
+        "mask": {
+          "path": "docs/chapter-07/artwork/review/approved-material-palette-audit/implementation-qa/C02_car_interior_v05_end_panel_314x206_rebased_state_delta.png",
+          "bytes": 667,
+          "sha256": "8b97806e8ea3fbcb76a4cd984e453dc9080693fde2c4829f86e538bf1b26a42f",
+          "gitBlob": "511d6668e257785555789a4b0ae793757d47ec13"
+        },
+        "sameAsHistoricalStateMask": false
+      }
+    },
+    {
+      "previous": {
+        "revision": "C03_toilet_reveal_v02_end_panel_314x206",
+        "label": "Toilet revealed, unavailable",
+        "status": "approved",
+        "nativeSize": [
+          314,
+          206
+        ],
+        "format": "RGB PNG",
+        "repositoryPNG": "docs/chapter-07/artwork/review/cabin-control-fix/C03_toilet_reveal_v02_end_panel_314x206.png",
+        "repositoryGitBlob": "71e6eb883bbdc0bd690b2d03021fbb6830f34bd8",
+        "nativeSHA256": "318a8b02126903842a5236e2f2462314347282e466140a48160659723740a460",
+        "preview": "docs/chapter-07/artwork/review/cabin-control-fix/C03_toilet_reveal_v02_end_panel_4x.png",
+        "previewGitBlob": "7fc1caf20091488019881dd963f1f46655e33dd6",
+        "previewSHA256": "ce487c3ebade33a4ed761d0e1ad5a266f137a58a093aee5a41aaf19533c8c4ba",
+        "displayScale": 4,
+        "deltaMask": "docs/chapter-07/artwork/review/cabin-control-fix/qa/C03_reveal_delta_vs_C02_v05_314x206.png",
+        "deltaMaskGitBlob": "4d781f5266da7e14a74fdee5a600ec4a4be26791",
+        "deltaMaskSHA256": "1704f1e9a5cb16ee85f19dae0c26fb197ace0c89b8544f91cdef0059a207c1e4",
+        "deltaPixels": 3764,
+        "deltaParent": "C02_car_interior_v05_end_panel_314x206.png",
+        "scope": "Hinged cushion, bowl exposed; fixed end-face plate unchanged from C02 closed state. Both lamps inactive.",
+        "approval": "Nate, 2026-12-17: approved.",
+        "approvalReceipt": "docs/chapter-07/artwork/review/cabin-control-fix/CH7_END_PANEL_APPROVAL.json"
+      },
+      "native": {
+        "path": "docs/chapter-07/artwork/review/approved-material-palette-audit/revisions/C03_toilet_reveal_v02_end_panel_sage_candidate_314x206.png",
+        "bytes": 76744,
+        "sha256": "15f27674d9e8e5a6a3b150f8b93550b3e8b5861808cb62495fff4fbf16f68440",
+        "gitBlob": "561e6746ccba51b188113f08fd49290e5e2d5154"
+      },
+      "preview": {
+        "path": "docs/chapter-07/artwork/review/approved-material-palette-audit/revisions/C03_toilet_reveal_v02_end_panel_sage_candidate_4x.png",
+        "bytes": 112511,
+        "sha256": "aff0990625329c5a0f57cceddf10aaa2c82fad1d00fc37e762287a5d405355fb",
+        "gitBlob": "17503c77dc7ef232f58ed1aa5e2eded265ebe688"
+      },
+      "repairMask": {
+        "path": "docs/chapter-07/artwork/review/approved-material-palette-audit/qa/open_fabric_allowed_mask.png",
+        "bytes": 532,
+        "sha256": "a2f167a7c963426b0c7b4b9e272608bb763d07a288c6f30f7ed2091d742df88c",
+        "gitBlob": "6205a427097d44d17f2b37db68c13ed2cd793350"
+      },
+      "changedPixels": 2367,
+      "unchangedOutsideRepairMask": true,
+      "exactNearestNeighbor4x": true,
+      "registrationPaths": [
+        "scenes/C03/variants/0/selected/automatic",
+        "scenes/C03/variants/1/selected/unavailableReuse",
+        "scenes/C03/selected"
+      ],
+      "stateDelta": {
+        "previousParent": "docs/chapter-07/artwork/review/cabin-control-fix/C02_car_interior_v05_end_panel_314x206.png",
+        "parent": "docs/chapter-07/artwork/review/approved-material-palette-audit/revisions/C02_car_interior_v05_end_panel_sage_candidate_314x206.png",
+        "previousPixels": 3764,
+        "pixels": 3764,
+        "mask": {
+          "path": "docs/chapter-07/artwork/review/cabin-control-fix/qa/C03_reveal_delta_vs_C02_v05_314x206.png",
+          "bytes": 1027,
+          "sha256": "1704f1e9a5cb16ee85f19dae0c26fb197ace0c89b8544f91cdef0059a207c1e4",
+          "gitBlob": "4d781f5266da7e14a74fdee5a600ec4a4be26791"
+        },
+        "sameAsHistoricalStateMask": true
+      }
+    },
+    {
+      "previous": {
+        "revision": "C03c_selector_manual_v02_end_panel_314x206",
+        "label": "MANUAL",
+        "status": "candidate-pending-owner-review",
+        "nativeSize": [
+          314,
+          206
+        ],
+        "format": "RGB PNG",
+        "repositoryPNG": "docs/chapter-07/artwork/review/c03-states-calibrated/C03c_selector_manual_v02_end_panel_314x206.png",
+        "repositoryGitBlob": "260f13aa20b38d2674bb2c84ab385dbfb7d64a35",
+        "nativeSHA256": "3f1d4cdf79541c52b39494c0471a32a233f46516ea5f59f1cbc6d2abc16f9600",
+        "preview": "docs/chapter-07/artwork/review/c03-states-calibrated/C03c_selector_manual_v02_end_panel_4x.png",
+        "previewGitBlob": "bd76a17559c426859103a196319af2f84a0ac41e",
+        "previewSHA256": "05011e3a09012eb1923e9f49e9fbff28bcf183ea173e30dca45be2c95eeb066d",
+        "displayScale": 4,
+        "deltaMask": "docs/chapter-07/artwork/review/c03-states-calibrated/qa/C03c_selector_manual_v02_end_panel_delta_mask_314x206.png",
+        "deltaMaskGitBlob": "df9c34cfe440423a9c0207a20ecb63079bae6d2c",
+        "deltaMaskSHA256": "3b4d695c48cf5100623bfded8b0efa6ddcf8bb6bc4381a2c1c7dd08896958223",
+        "deltaPixels": 15,
+        "deltaParent": "C03_toilet_reveal_v02_end_panel_314x206.png",
+        "scope": "Ascending diagonal slot only."
+      },
+      "native": {
+        "path": "docs/chapter-07/artwork/review/approved-material-palette-audit/dependent-revisions/C03c_selector_manual_v02_end_panel_sage_calibrated_314x206.png",
+        "bytes": 76738,
+        "sha256": "3565993a4078ba9d015ad163aaef0bca21b5d55149f1ae9363c757cc7a424014",
+        "gitBlob": "77ba256dc9cf04dbc98c92125b49140dbbd55f0e"
+      },
+      "preview": {
+        "path": "docs/chapter-07/artwork/review/approved-material-palette-audit/dependent-revisions/C03c_selector_manual_v02_end_panel_sage_calibrated_4x.png",
+        "bytes": 112490,
+        "sha256": "92c499bab20b97f670f9159d5e463c0fd9c994d9115f2d417897de4aaf3e61de",
+        "gitBlob": "1723177fa205006adc61a753b1e4b34bd8019972"
+      },
+      "repairMask": {
+        "path": "docs/chapter-07/artwork/review/approved-material-palette-audit/qa/open_fabric_allowed_mask.png",
+        "bytes": 532,
+        "sha256": "a2f167a7c963426b0c7b4b9e272608bb763d07a288c6f30f7ed2091d742df88c",
+        "gitBlob": "6205a427097d44d17f2b37db68c13ed2cd793350"
+      },
+      "changedPixels": 2367,
+      "unchangedOutsideRepairMask": true,
+      "exactNearestNeighbor4x": true,
+      "registrationPaths": [
+        "scenes/C03/variants/0/proposedCalibrated/manual"
+      ],
+      "stateDelta": {
+        "previousParent": "docs/chapter-07/artwork/review/cabin-control-fix/C03_toilet_reveal_v02_end_panel_314x206.png",
+        "parent": "docs/chapter-07/artwork/review/approved-material-palette-audit/revisions/C03_toilet_reveal_v02_end_panel_sage_candidate_314x206.png",
+        "previousPixels": 15,
+        "pixels": 15,
+        "mask": {
+          "path": "docs/chapter-07/artwork/review/c03-states-calibrated/qa/C03c_selector_manual_v02_end_panel_delta_mask_314x206.png",
+          "bytes": 174,
+          "sha256": "3b4d695c48cf5100623bfded8b0efa6ddcf8bb6bc4381a2c1c7dd08896958223",
+          "gitBlob": "df9c34cfe440423a9c0207a20ecb63079bae6d2c"
+        },
+        "sameAsHistoricalStateMask": true
+      }
+    },
+    {
+      "previous": {
+        "revision": "C03d_selector_purge_v02_end_panel_314x206",
+        "label": "PURGE",
+        "status": "candidate-pending-owner-review",
+        "nativeSize": [
+          314,
+          206
+        ],
+        "format": "RGB PNG",
+        "repositoryPNG": "docs/chapter-07/artwork/review/c03-states-calibrated/C03d_selector_purge_v02_end_panel_314x206.png",
+        "repositoryGitBlob": "e73d8848d7dae5885dc5434d1dcb805e47f45df9",
+        "nativeSHA256": "500fbfab40bbea25af8201fe42048bf6ece5f0943f2dac708bef8aaab0b906bd",
+        "preview": "docs/chapter-07/artwork/review/c03-states-calibrated/C03d_selector_purge_v02_end_panel_4x.png",
+        "previewGitBlob": "bb1c539d06ea9b328ad265d4faff6373a7a9a651",
+        "previewSHA256": "4ffe447e1468d032ba47c16e15d9661fd785e2fe114791593563d9291c345530",
+        "displayScale": 4,
+        "deltaMask": "docs/chapter-07/artwork/review/c03-states-calibrated/qa/C03d_selector_purge_v02_end_panel_delta_mask_314x206.png",
+        "deltaMaskGitBlob": "e411a0d4c9067668b8ca8182a4e755b736892ac4",
+        "deltaMaskSHA256": "3daf77bb47d1a04dd343f67da8f250a90390028eb16d717f959ac86e63de68a6",
+        "deltaPixels": 16,
+        "deltaParent": "C03_toilet_reveal_v02_end_panel_314x206.png",
+        "scope": "Descending diagonal slot only."
+      },
+      "native": {
+        "path": "docs/chapter-07/artwork/review/approved-material-palette-audit/dependent-revisions/C03d_selector_purge_v02_end_panel_sage_calibrated_314x206.png",
+        "bytes": 76755,
+        "sha256": "7c50afcfd27ca50b0e49c029b62979bbedc6037241dc0e4b1f9335b1f03dfdbb",
+        "gitBlob": "1831b2ba56ee05742bc8b13eb3305af2a5171397"
+      },
+      "preview": {
+        "path": "docs/chapter-07/artwork/review/approved-material-palette-audit/dependent-revisions/C03d_selector_purge_v02_end_panel_sage_calibrated_4x.png",
+        "bytes": 112516,
+        "sha256": "979cf0d29cfc6945fac9ddbb718cc1e1aabf441cf32fd3c5c7258bd356082955",
+        "gitBlob": "264533b4cc64453f53cc99232bde5565d3e0342a"
+      },
+      "repairMask": {
+        "path": "docs/chapter-07/artwork/review/approved-material-palette-audit/qa/open_fabric_allowed_mask.png",
+        "bytes": 532,
+        "sha256": "a2f167a7c963426b0c7b4b9e272608bb763d07a288c6f30f7ed2091d742df88c",
+        "gitBlob": "6205a427097d44d17f2b37db68c13ed2cd793350"
+      },
+      "changedPixels": 2367,
+      "unchangedOutsideRepairMask": true,
+      "exactNearestNeighbor4x": true,
+      "registrationPaths": [
+        "scenes/C03/variants/0/proposedCalibrated/purge"
+      ],
+      "stateDelta": {
+        "previousParent": "docs/chapter-07/artwork/review/cabin-control-fix/C03_toilet_reveal_v02_end_panel_314x206.png",
+        "parent": "docs/chapter-07/artwork/review/approved-material-palette-audit/revisions/C03_toilet_reveal_v02_end_panel_sage_candidate_314x206.png",
+        "previousPixels": 16,
+        "pixels": 16,
+        "mask": {
+          "path": "docs/chapter-07/artwork/review/c03-states-calibrated/qa/C03d_selector_purge_v02_end_panel_delta_mask_314x206.png",
+          "bytes": 167,
+          "sha256": "3daf77bb47d1a04dd343f67da8f250a90390028eb16d717f959ac86e63de68a6",
+          "gitBlob": "e411a0d4c9067668b8ca8182a4e755b736892ac4"
+        },
+        "sameAsHistoricalStateMask": true
+      }
+    },
+    {
+      "previous": {
+        "revision": "C03a_available_v02_end_panel_314x206",
+        "label": "Revealed/available",
+        "status": "candidate-pending-owner-review",
+        "nativeSize": [
+          314,
+          206
+        ],
+        "format": "RGB PNG",
+        "repositoryPNG": "docs/chapter-07/artwork/review/c03-states-calibrated/C03a_available_v02_end_panel_314x206.png",
+        "repositoryGitBlob": "2f11d40a39999e3b70df972b7ab782d158f0dcd5",
+        "nativeSHA256": "20fbb83ce20dd8421ba8000c2a48d9c3b3542906a60f016a60414f17ea9dc441",
+        "preview": "docs/chapter-07/artwork/review/c03-states-calibrated/C03a_available_v02_end_panel_4x.png",
+        "previewGitBlob": "438278af916ced896285b3535d4719d68e19911b",
+        "previewSHA256": "76ed1e749463197ea45e701ce3c3684a52c1443adbbc963d7064de3d99134fdc",
+        "displayScale": 4,
+        "deltaMask": "docs/chapter-07/artwork/review/c03-states-calibrated/qa/C03a_available_v02_end_panel_delta_mask_314x206.png",
+        "deltaMaskGitBlob": "d698a8e18fe6431d9d0ee288fef34ea48145d63a",
+        "deltaMaskSHA256": "fc6f32bc4cb6cac7f8811fe2be734719a8fbf459f033dab97732c6286f2c6d7a",
+        "deltaPixels": 19,
+        "deltaParent": "C03_toilet_reveal_v02_end_panel_314x206.png",
+        "scope": "Green jewel only at new fixed end-panel mount."
+      },
+      "native": {
+        "path": "docs/chapter-07/artwork/review/approved-material-palette-audit/dependent-revisions/C03a_available_v02_end_panel_sage_calibrated_314x206.png",
+        "bytes": 76745,
+        "sha256": "da8e07540b099d7a369e2bf97a4ea4c9e05968bffe00e6542d0db5eb7d48eaa5",
+        "gitBlob": "3b95359681cd81564721370b8503c3c111dcaf92"
+      },
+      "preview": {
+        "path": "docs/chapter-07/artwork/review/approved-material-palette-audit/dependent-revisions/C03a_available_v02_end_panel_sage_calibrated_4x.png",
+        "bytes": 112510,
+        "sha256": "186d723a85a57077616562eead29268976cbaecb59cd084ea487c0afc026bd2f",
+        "gitBlob": "e7dbb4286f7111e36bbdaf1a568ee349f6dd887f"
+      },
+      "repairMask": {
+        "path": "docs/chapter-07/artwork/review/approved-material-palette-audit/qa/open_fabric_allowed_mask.png",
+        "bytes": 532,
+        "sha256": "a2f167a7c963426b0c7b4b9e272608bb763d07a288c6f30f7ed2091d742df88c",
+        "gitBlob": "6205a427097d44d17f2b37db68c13ed2cd793350"
+      },
+      "changedPixels": 2367,
+      "unchangedOutsideRepairMask": true,
+      "exactNearestNeighbor4x": true,
+      "registrationPaths": [
+        "scenes/C03/variants/1/proposedCalibrated/available"
+      ],
+      "stateDelta": {
+        "previousParent": "docs/chapter-07/artwork/review/cabin-control-fix/C03_toilet_reveal_v02_end_panel_314x206.png",
+        "parent": "docs/chapter-07/artwork/review/approved-material-palette-audit/revisions/C03_toilet_reveal_v02_end_panel_sage_candidate_314x206.png",
+        "previousPixels": 19,
+        "pixels": 19,
+        "mask": {
+          "path": "docs/chapter-07/artwork/review/c03-states-calibrated/qa/C03a_available_v02_end_panel_delta_mask_314x206.png",
+          "bytes": 184,
+          "sha256": "fc6f32bc4cb6cac7f8811fe2be734719a8fbf459f033dab97732c6286f2c6d7a",
+          "gitBlob": "d698a8e18fe6431d9d0ee288fef34ea48145d63a"
+        },
+        "sameAsHistoricalStateMask": true
+      }
+    },
+    {
+      "previous": {
+        "revision": "C02g_available_closed_v01_end_panel_314x206",
+        "label": "Closed/available",
+        "status": "candidate-pending-owner-review",
+        "nativeSize": [
+          314,
+          206
+        ],
+        "format": "RGB PNG",
+        "repositoryPNG": "docs/chapter-07/artwork/review/c03-states-calibrated/C02g_available_closed_v01_end_panel_314x206.png",
+        "repositoryGitBlob": "cec8e6e1cac158b17a575c1ff976b1137a258ebb",
+        "nativeSHA256": "e318376e9940aa6d2602641873a401ec8e217e0aa9f1a42c2436cb56f1682eaa",
+        "preview": "docs/chapter-07/artwork/review/c03-states-calibrated/C02g_available_closed_v01_end_panel_4x.png",
+        "previewGitBlob": "7a5de126ca018b9302184edd0476277ae2ca6881",
+        "previewSHA256": "2ed34f663c7e710a4a5caa51b178db98ebc5bf8587864de5bc40a949307883d5",
+        "displayScale": 4,
+        "deltaMask": "docs/chapter-07/artwork/review/c03-states-calibrated/qa/C02g_available_closed_v01_end_panel_delta_mask_314x206.png",
+        "deltaMaskGitBlob": "d698a8e18fe6431d9d0ee288fef34ea48145d63a",
+        "deltaMaskSHA256": "fc6f32bc4cb6cac7f8811fe2be734719a8fbf459f033dab97732c6286f2c6d7a",
+        "deltaPixels": 19,
+        "deltaParent": "C02_car_interior_v05_end_panel_314x206.png",
+        "scope": "Exactly same 19-pixel jewel change. Use in first-road beat when flag allows."
+      },
+      "native": {
+        "path": "docs/chapter-07/artwork/review/approved-material-palette-audit/dependent-revisions/C02g_available_closed_v01_end_panel_sage_calibrated_314x206.png",
+        "bytes": 75237,
+        "sha256": "a3d35d2a0b8f19c601b91d33f9f001c9531e229eebff8652c8f42f5409ec5d81",
+        "gitBlob": "413bf8017e3725d11d1761101ca3794211b247a3"
+      },
+      "preview": {
+        "path": "docs/chapter-07/artwork/review/approved-material-palette-audit/dependent-revisions/C02g_available_closed_v01_end_panel_sage_calibrated_4x.png",
+        "bytes": 110781,
+        "sha256": "bdc2b73f3f57e0189cf8f2a81794a999a788fa806cbba5a01e0acce7a3f593d8",
+        "gitBlob": "7f420685dbf3b22f50f666afa4a3e406e282baa0"
+      },
+      "repairMask": {
+        "path": "docs/chapter-07/artwork/review/approved-material-palette-audit/qa/open_fabric_allowed_mask.png",
+        "bytes": 532,
+        "sha256": "a2f167a7c963426b0c7b4b9e272608bb763d07a288c6f30f7ed2091d742df88c",
+        "gitBlob": "6205a427097d44d17f2b37db68c13ed2cd793350"
+      },
+      "changedPixels": 2367,
+      "unchangedOutsideRepairMask": true,
+      "exactNearestNeighbor4x": true,
+      "registrationPaths": [
+        "scenes/C03/variants/1/proposedCalibrated/closedAvailable"
+      ],
+      "stateDelta": {
+        "previousParent": "docs/chapter-07/artwork/review/cabin-control-fix/C02_car_interior_v05_end_panel_314x206.png",
+        "parent": "docs/chapter-07/artwork/review/approved-material-palette-audit/revisions/C02_car_interior_v05_end_panel_sage_candidate_314x206.png",
+        "previousPixels": 19,
+        "pixels": 19,
+        "mask": {
+          "path": "docs/chapter-07/artwork/review/c03-states-calibrated/qa/C02g_available_closed_v01_end_panel_delta_mask_314x206.png",
+          "bytes": 184,
+          "sha256": "fc6f32bc4cb6cac7f8811fe2be734719a8fbf459f033dab97732c6286f2c6d7a",
+          "gitBlob": "d698a8e18fe6431d9d0ee288fef34ea48145d63a"
+        },
+        "sameAsHistoricalStateMask": true
+      }
+    },
+    {
+      "previous": {
+        "revision": "C03b_rising_water_v02_end_panel_314x206",
+        "label": "Rising water",
+        "status": "candidate-pending-owner-review",
+        "nativeSize": [
+          314,
+          206
+        ],
+        "format": "RGB PNG",
+        "repositoryPNG": "docs/chapter-07/artwork/review/c03-states-calibrated/C03b_rising_water_v02_end_panel_314x206.png",
+        "repositoryGitBlob": "0e2819dbbaae6cde6f1b54fc401d75aca5013a38",
+        "nativeSHA256": "4c16e54d96db768cf8505689a99b7cfa006e178bd44a608733d06e77377fe30d",
+        "preview": "docs/chapter-07/artwork/review/c03-states-calibrated/C03b_rising_water_v02_end_panel_4x.png",
+        "previewGitBlob": "313c0fd77605c090c1f27c1bede44e0155fd9dae",
+        "previewSHA256": "81f580762dd4c5c5e602d15ee3d569e736771e9687ce91872c0b556a85bb81a2",
+        "displayScale": 4,
+        "deltaMask": "docs/chapter-07/artwork/review/c03-states-calibrated/qa/C03b_rising_water_v02_end_panel_delta_mask_314x206.png",
+        "deltaMaskGitBlob": "c26ab72ce6a779fb4134d634c4d2aa40eeee0f5e",
+        "deltaMaskSHA256": "dbefa06f07a5482ea2ab48437f6d53d712c8bb9eaedceb41da785a577ad7432c",
+        "deltaPixels": 207,
+        "deltaParent": "C03_toilet_reveal_v02_end_panel_314x206.png",
+        "scope": "Manual-flush water rises almost to rim; compose selector and road independently; no successful relief."
+      },
+      "native": {
+        "path": "docs/chapter-07/artwork/review/approved-material-palette-audit/dependent-revisions/C03b_rising_water_v02_end_panel_sage_calibrated_314x206.png",
+        "bytes": 76500,
+        "sha256": "7502bd789354c612bfaf08600667f5b01846d3f085c82663e7b658787a797376",
+        "gitBlob": "7cbd6bf9b7fd275c42e9f01e7555f0e62a36e5a8"
+      },
+      "preview": {
+        "path": "docs/chapter-07/artwork/review/approved-material-palette-audit/dependent-revisions/C03b_rising_water_v02_end_panel_sage_calibrated_4x.png",
+        "bytes": 112178,
+        "sha256": "587cedace534acc4a5065adaeaa91d54de806049f55c68af53557ad86a8c7c77",
+        "gitBlob": "0a62e4b649267ab4563f224ceb439ab3fc06f639"
+      },
+      "repairMask": {
+        "path": "docs/chapter-07/artwork/review/approved-material-palette-audit/qa/open_fabric_allowed_mask.png",
+        "bytes": 532,
+        "sha256": "a2f167a7c963426b0c7b4b9e272608bb763d07a288c6f30f7ed2091d742df88c",
+        "gitBlob": "6205a427097d44d17f2b37db68c13ed2cd793350"
+      },
+      "changedPixels": 2367,
+      "unchangedOutsideRepairMask": true,
+      "exactNearestNeighbor4x": true,
+      "registrationPaths": [
+        "scenes/C03/variants/2/proposedCalibrated"
+      ],
+      "stateDelta": {
+        "previousParent": "docs/chapter-07/artwork/review/cabin-control-fix/C03_toilet_reveal_v02_end_panel_314x206.png",
+        "parent": "docs/chapter-07/artwork/review/approved-material-palette-audit/revisions/C03_toilet_reveal_v02_end_panel_sage_candidate_314x206.png",
+        "previousPixels": 207,
+        "pixels": 207,
+        "mask": {
+          "path": "docs/chapter-07/artwork/review/c03-states-calibrated/qa/C03b_rising_water_v02_end_panel_delta_mask_314x206.png",
+          "bytes": 230,
+          "sha256": "dbefa06f07a5482ea2ab48437f6d53d712c8bb9eaedceb41da785a577ad7432c",
+          "gitBlob": "c26ab72ce6a779fb4134d634c4d2aa40eeee0f5e"
+        },
+        "sameAsHistoricalStateMask": true
+      }
+    },
+    {
+      "previous": {
+        "revision": "C04a_automatic_sanitation_v02_end_panel_314x206",
+        "label": "C04a: automatic sanitation",
+        "status": "candidate-pending-owner-review",
+        "nativeSize": [
+          314,
+          206
+        ],
+        "format": "RGB PNG",
+        "repositoryPNG": "docs/chapter-07/artwork/review/c03-c04-consistency/C04a_automatic_sanitation_v02_end_panel_314x206.png",
+        "repositoryGitBlob": "180b8d5e23fb33c64d68e0c664ba34f26bd64123",
+        "nativeSHA256": "d8f0fb9a3a3613ede00f88a8f4f075a4155e2b0cdff665a31bcdd421ebb930c8",
+        "preview": "docs/chapter-07/artwork/review/c03-c04-consistency/C04a_automatic_sanitation_v02_end_panel_4x.png",
+        "previewGitBlob": "4a18a45712534f3266031276673ffa5b59d0c4cf",
+        "previewSHA256": "eb5850e8911ee21d8aef432908a8e1fdade2d47e2b4ab03211ae1143e83379c9",
+        "displayScale": 4,
+        "deltaMask": "docs/chapter-07/artwork/review/c03-c04-consistency/qa/C04a_automatic_sanitation_v02_end_panel_delta_mask_314x206.png",
+        "deltaPixels": 667,
+        "deltaParent": "docs/chapter-07/artwork/review/cabin-control-fix/C03_toilet_reveal_v02_end_panel_314x206.png",
+        "scope": "Review-only candidate; historical selections unchanged. No canonical/runtime binding."
+      },
+      "native": {
+        "path": "docs/chapter-07/artwork/review/approved-material-palette-audit/dependent-revisions/C04a_automatic_sanitation_v02_end_panel_sage_calibrated_314x206.png",
+        "bytes": 77888,
+        "sha256": "d29aa6adb316c0b5c55d1ce4c9fd56d3c7b74bd65adcda714922498b8b94f581",
+        "gitBlob": "6105491e72a19da5ce9a168d38b20ac3958c69ec"
+      },
+      "preview": {
+        "path": "docs/chapter-07/artwork/review/approved-material-palette-audit/dependent-revisions/C04a_automatic_sanitation_v02_end_panel_sage_calibrated_4x.png",
+        "bytes": 113787,
+        "sha256": "66d3e5db1702fbb2656eb004d5981ea89d522a428c0c6b6734fa7d972d13127d",
+        "gitBlob": "40d9ddad626a3961d14512b7c54b3f05f417de76"
+      },
+      "repairMask": {
+        "path": "docs/chapter-07/artwork/review/approved-material-palette-audit/qa/open_fabric_allowed_mask.png",
+        "bytes": 532,
+        "sha256": "a2f167a7c963426b0c7b4b9e272608bb763d07a288c6f30f7ed2091d742df88c",
+        "gitBlob": "6205a427097d44d17f2b37db68c13ed2cd793350"
+      },
+      "changedPixels": 2367,
+      "unchangedOutsideRepairMask": true,
+      "exactNearestNeighbor4x": true,
+      "registrationPaths": [
+        "scenes/C04/variants/0/proposedCalibrated",
+        "scenes/C04/proposedCalibrated"
+      ],
+      "stateDelta": {
+        "previousParent": "docs/chapter-07/artwork/review/cabin-control-fix/C03_toilet_reveal_v02_end_panel_314x206.png",
+        "parent": "docs/chapter-07/artwork/review/approved-material-palette-audit/revisions/C03_toilet_reveal_v02_end_panel_sage_candidate_314x206.png",
+        "previousPixels": 667,
+        "pixels": 667,
+        "mask": {
+          "path": "docs/chapter-07/artwork/review/c03-c04-consistency/qa/C04a_automatic_sanitation_v02_end_panel_delta_mask_314x206.png",
+          "bytes": 465,
+          "sha256": "e15c485784baeb419ad6d074511b49373f148b6d9aad8193e46c316905e581fc",
+          "gitBlob": "b1cb4c7e6b776fe35790cbf23daa2412d0795cf0"
+        },
+        "sameAsHistoricalStateMask": true
+      }
+    },
+    {
+      "previous": {
+        "revision": "C04b_purge_warning_v02_end_panel_314x206",
+        "label": "C04b: purge warning",
+        "status": "candidate-pending-owner-review",
+        "nativeSize": [
+          314,
+          206
+        ],
+        "format": "RGB PNG",
+        "repositoryPNG": "docs/chapter-07/artwork/review/c03-c04-consistency/C04b_purge_warning_v02_end_panel_314x206.png",
+        "repositoryGitBlob": "3e9d682270f9273d5e8d01f6dca518fcb9e81a8c",
+        "nativeSHA256": "3e97b9d8f780320c56a25fce41768d18eb870947affaebc3b58054109578a5b9",
+        "preview": "docs/chapter-07/artwork/review/c03-c04-consistency/C04b_purge_warning_v02_end_panel_4x.png",
+        "previewGitBlob": "1ec92dc1360d0dd46dc17c598142231c63ec3577",
+        "previewSHA256": "a353a843d1788321e226046399a4101d8d9ff1aaa2a3007a647d32222990c366",
+        "displayScale": 4,
+        "deltaMask": "docs/chapter-07/artwork/review/c03-c04-consistency/qa/C04b_purge_warning_v02_end_panel_delta_mask_314x206.png",
+        "deltaPixels": 346,
+        "deltaParent": "docs/chapter-07/artwork/review/cabin-control-fix/C03_toilet_reveal_v02_end_panel_314x206.png",
+        "scope": "Review-only candidate; historical selections unchanged. No canonical/runtime binding."
+      },
+      "native": {
+        "path": "docs/chapter-07/artwork/review/approved-material-palette-audit/dependent-revisions/C04b_purge_warning_v02_end_panel_sage_calibrated_314x206.png",
+        "bytes": 77163,
+        "sha256": "5db1de62cb563b58947da845ebfc06ce96e4a3a23d2b79ed2232c77315170a86",
+        "gitBlob": "4d0d94e2a4d9ea95d89136f40e7115eddc4a7782"
+      },
+      "preview": {
+        "path": "docs/chapter-07/artwork/review/approved-material-palette-audit/dependent-revisions/C04b_purge_warning_v02_end_panel_sage_calibrated_4x.png",
+        "bytes": 113015,
+        "sha256": "4408547f8e5f3008012529094d8269e3f08861d18e0631556020ac2ce72510bb",
+        "gitBlob": "314da3185da23cd5d2e35fd2a1c4898f6c7331a9"
+      },
+      "repairMask": {
+        "path": "docs/chapter-07/artwork/review/approved-material-palette-audit/qa/open_fabric_allowed_mask.png",
+        "bytes": 532,
+        "sha256": "a2f167a7c963426b0c7b4b9e272608bb763d07a288c6f30f7ed2091d742df88c",
+        "gitBlob": "6205a427097d44d17f2b37db68c13ed2cd793350"
+      },
+      "changedPixels": 2367,
+      "unchangedOutsideRepairMask": true,
+      "exactNearestNeighbor4x": true,
+      "registrationPaths": [
+        "scenes/C04/variants/1/proposedCalibrated"
+      ],
+      "stateDelta": {
+        "previousParent": "docs/chapter-07/artwork/review/cabin-control-fix/C03_toilet_reveal_v02_end_panel_314x206.png",
+        "parent": "docs/chapter-07/artwork/review/approved-material-palette-audit/revisions/C03_toilet_reveal_v02_end_panel_sage_candidate_314x206.png",
+        "previousPixels": 346,
+        "pixels": 346,
+        "mask": {
+          "path": "docs/chapter-07/artwork/review/c03-c04-consistency/qa/C04b_purge_warning_v02_end_panel_delta_mask_314x206.png",
+          "bytes": 350,
+          "sha256": "463eb306c16b3943dcd34778e428422bf3a727971cc992d6c111066d90367aa0",
+          "gitBlob": "ea3e91976c5f48a2d6cb5c162e2000aca9fee705"
+        },
+        "sameAsHistoricalStateMask": true
+      }
+    },
+    {
+      "previous": {
+        "revision": "C04c_purge_obstruction_v02_end_panel_314x206",
+        "label": "C04c: obstruction removal",
+        "status": "candidate-pending-owner-review",
+        "nativeSize": [
+          314,
+          206
+        ],
+        "format": "RGB PNG",
+        "repositoryPNG": "docs/chapter-07/artwork/review/c03-c04-consistency/C04c_purge_obstruction_v02_end_panel_314x206.png",
+        "repositoryGitBlob": "cd7a4b6125dca1fff67d1fd0b60403a9ccebf20f",
+        "nativeSHA256": "45c2a71d16d53df98b7e0c801c29d7937c461951821f370db3e72dca94c3f333",
+        "preview": "docs/chapter-07/artwork/review/c03-c04-consistency/C04c_purge_obstruction_v02_end_panel_4x.png",
+        "previewGitBlob": "bba65ece71011da85b590de84dac5c6fa9f3cdbf",
+        "previewSHA256": "7f7e13f50e5d92cb4cced545606cf8f4da8251e2b0e5166ae013e1655e5b4e3d",
+        "displayScale": 4,
+        "deltaMask": "docs/chapter-07/artwork/review/c03-c04-consistency/qa/C04c_purge_obstruction_v02_end_panel_delta_mask_314x206.png",
+        "deltaPixels": 205,
+        "deltaParent": "docs/chapter-07/artwork/review/c03-c04-consistency/C04b_purge_warning_v02_end_panel_314x206.png",
+        "scope": "Review-only candidate; historical selections unchanged. No canonical/runtime binding."
+      },
+      "native": {
+        "path": "docs/chapter-07/artwork/review/approved-material-palette-audit/dependent-revisions/C04c_purge_obstruction_v02_end_panel_sage_calibrated_314x206.png",
+        "bytes": 77296,
+        "sha256": "4fac8cf13fc556c7dc155336aa66f0ec00ca05643567707dec83b4177350c0e6",
+        "gitBlob": "4a7b92d68e788cd4c4296d4d2c9dc7fd3bad9352"
+      },
+      "preview": {
+        "path": "docs/chapter-07/artwork/review/approved-material-palette-audit/dependent-revisions/C04c_purge_obstruction_v02_end_panel_sage_calibrated_4x.png",
+        "bytes": 113283,
+        "sha256": "3198f23d9e435abf1d6e042e315fca84323687ca1cb4213d96726ddcd094fc8a",
+        "gitBlob": "91094ad1b953f33023951adc14c5edbfe406f8ec"
+      },
+      "repairMask": {
+        "path": "docs/chapter-07/artwork/review/approved-material-palette-audit/qa/open_fabric_allowed_mask.png",
+        "bytes": 532,
+        "sha256": "a2f167a7c963426b0c7b4b9e272608bb763d07a288c6f30f7ed2091d742df88c",
+        "gitBlob": "6205a427097d44d17f2b37db68c13ed2cd793350"
+      },
+      "changedPixels": 2367,
+      "unchangedOutsideRepairMask": true,
+      "exactNearestNeighbor4x": true,
+      "registrationPaths": [
+        "scenes/C04/variants/2/proposedCalibrated"
+      ],
+      "stateDelta": {
+        "previousParent": "docs/chapter-07/artwork/review/c03-c04-consistency/C04b_purge_warning_v02_end_panel_314x206.png",
+        "parent": "docs/chapter-07/artwork/review/approved-material-palette-audit/dependent-revisions/C04b_purge_warning_v02_end_panel_sage_calibrated_314x206.png",
+        "previousPixels": 205,
+        "pixels": 205,
+        "mask": {
+          "path": "docs/chapter-07/artwork/review/c03-c04-consistency/qa/C04c_purge_obstruction_v02_end_panel_delta_mask_314x206.png",
+          "bytes": 268,
+          "sha256": "e4c62024c437cc3c4d2bcb62cdd7e978b90f2a53f2145269e947f896ec383da7",
+          "gitBlob": "58620fdc4619f50354c78fb76200d6bcea0d0473"
+        },
+        "sameAsHistoricalStateMask": true
+      }
+    },
+    {
+      "previous": {
+        "revision": "C05b_suspension_left_raised_v01_314x206",
+        "label": "C05b: left bench raised",
+        "status": "candidate-pending-owner-review",
+        "nativeSize": [
+          314,
+          206
+        ],
+        "format": "RGB PNG",
+        "repositoryPNG": "docs/chapter-07/artwork/review/c05-suspension/C05b_suspension_left_raised_v01_314x206.png",
+        "repositoryGitBlob": "c96be5a853374196859e57e2051925f1bf6c100a",
+        "nativeSHA256": "bfddbb4d8d7ccdff383b0138b363e82560bc982bee1ce755586e7c2359e10008",
+        "preview": "docs/chapter-07/artwork/review/c05-suspension/C05b_suspension_left_raised_v01_4x.png",
+        "previewGitBlob": "7fb1b6134c3676e60232a8e00ae1d3584d9323b2",
+        "previewSHA256": "014ee0c88cf5f5e99e2fdc750ffeb2e225886fc53e12d52f7ecb53d7876a6b6e",
+        "displayScale": 4,
+        "deltaMask": "docs/chapter-07/artwork/review/c05-suspension/qa/C05b_suspension_left_raised_v01_delta_mask_314x206.png",
+        "deltaPixels": 9928,
+        "deltaParent": "docs/chapter-07/artwork/review/cabin-control-fix/C02c_cobbled_road_v03_end_panel_314x206.png",
+        "scope": "Review-only candidate; historical selections unchanged. No canonical/runtime binding."
+      },
+      "native": {
+        "path": "docs/chapter-07/artwork/review/approved-material-palette-audit/dependent-revisions/C05b_suspension_left_raised_v01_sage_calibrated_314x206.png",
+        "bytes": 72931,
+        "sha256": "cc4f27fa3ff6c914ed4e44f7b7cc6f475564e35e5c212c5875d75f8fb06245e1",
+        "gitBlob": "dc54363e736a01b3259c350f44eba9149bad7393"
+      },
+      "preview": {
+        "path": "docs/chapter-07/artwork/review/approved-material-palette-audit/dependent-revisions/C05b_suspension_left_raised_v01_sage_calibrated_4x.png",
+        "bytes": 107049,
+        "sha256": "6b3f74a1e00b7b4d3029a39759427c8e7239c3ee7a4c6c9200b2228a888caecd",
+        "gitBlob": "16ed88c94e614c036584a81c5d64ecfbf8c7b833"
+      },
+      "repairMask": {
+        "path": "docs/chapter-07/artwork/review/approved-material-palette-audit/qa/open_fabric_allowed_mask.png",
+        "bytes": 532,
+        "sha256": "a2f167a7c963426b0c7b4b9e272608bb763d07a288c6f30f7ed2091d742df88c",
+        "gitBlob": "6205a427097d44d17f2b37db68c13ed2cd793350"
+      },
+      "changedPixels": 2367,
+      "unchangedOutsideRepairMask": true,
+      "exactNearestNeighbor4x": true,
+      "registrationPaths": [
+        "scenes/C05/variants/0/proposedCalibrated/leftRaised",
+        "scenes/C05/proposedCalibrated/leftRaised"
+      ],
+      "stateDelta": {
+        "previousParent": "docs/chapter-07/artwork/review/cabin-control-fix/C02c_cobbled_road_v03_end_panel_314x206.png",
+        "parent": "docs/chapter-07/artwork/review/approved-material-palette-audit/revisions/C02c_cobbled_road_v03_end_panel_sage_candidate_314x206.png",
+        "previousPixels": 9928,
+        "pixels": 9928,
+        "mask": {
+          "path": "docs/chapter-07/artwork/review/c05-suspension/qa/C05b_suspension_left_raised_v01_delta_mask_314x206.png",
+          "bytes": 1356,
+          "sha256": "a74cb3845f2f32c00f6b7d88e64823784bc9d25cc2bc9b6110e66be2e1623035",
+          "gitBlob": "0e3c39744bf01f54c08da0f0f7fea70eb3bb4a42"
+        },
+        "sameAsHistoricalStateMask": true
+      }
+    },
+    {
+      "previous": {
+        "revision": "C05c_suspension_right_raised_v01_314x206",
+        "label": "C05c: right bench raised",
+        "status": "candidate-pending-owner-review",
+        "nativeSize": [
+          314,
+          206
+        ],
+        "format": "RGB PNG",
+        "repositoryPNG": "docs/chapter-07/artwork/review/c05-suspension/C05c_suspension_right_raised_v01_314x206.png",
+        "repositoryGitBlob": "2259c07cb4007ea0400ff5ecc1a92ea238d399ec",
+        "nativeSHA256": "bda5319d747fe42b6ded17fb5fdd83f8d3313cf55af453e92f2c838cc3e4083a",
+        "preview": "docs/chapter-07/artwork/review/c05-suspension/C05c_suspension_right_raised_v01_4x.png",
+        "previewGitBlob": "6f8369a95560dd8d50509972a8b776a826625288",
+        "previewSHA256": "8d7148ef49bf6485eda2757ec04c9b4cd9288c394a80e0a7404628a021e833f8",
+        "displayScale": 4,
+        "deltaMask": "docs/chapter-07/artwork/review/c05-suspension/qa/C05c_suspension_right_raised_v01_delta_mask_314x206.png",
+        "deltaPixels": 7938,
+        "deltaParent": "docs/chapter-07/artwork/review/cabin-control-fix/C02c_cobbled_road_v03_end_panel_314x206.png",
+        "scope": "Review-only candidate; historical selections unchanged. No canonical/runtime binding."
+      },
+      "native": {
+        "path": "docs/chapter-07/artwork/review/approved-material-palette-audit/dependent-revisions/C05c_suspension_right_raised_v01_sage_calibrated_314x206.png",
+        "bytes": 74147,
+        "sha256": "2eabff463b3ab67ceeaf2c28777dc64bccc53e64d60872b7353705fae7866e65",
+        "gitBlob": "a44474f0339ccf86389d8fcf98dd4081b4b69619"
+      },
+      "preview": {
+        "path": "docs/chapter-07/artwork/review/approved-material-palette-audit/dependent-revisions/C05c_suspension_right_raised_v01_sage_calibrated_4x.png",
+        "bytes": 108605,
+        "sha256": "cd97955dc3019c5b90c18e2c71a80c3653a4bce19c341502b0d82a9cce4f87e3",
+        "gitBlob": "f11a09a31baa16f422be955e857c5946cf95cde2"
+      },
+      "repairMask": {
+        "path": "docs/chapter-07/artwork/review/approved-material-palette-audit/implementation-qa/right_raised_visible_fabric_mask.png",
+        "bytes": 532,
+        "sha256": "66430e4d818d8f39741ce6aa5566d548931097059217e15ab5634a6a8d563084",
+        "gitBlob": "7f372b93a7a775decf82e9b775422633001914f2"
+      },
+      "changedPixels": 2306,
+      "unchangedOutsideRepairMask": true,
+      "exactNearestNeighbor4x": true,
+      "registrationPaths": [
+        "scenes/C05/variants/0/proposedCalibrated/rightRaised",
+        "scenes/C05/proposedCalibrated/rightRaised"
+      ],
+      "stateDelta": {
+        "previousParent": "docs/chapter-07/artwork/review/cabin-control-fix/C02c_cobbled_road_v03_end_panel_314x206.png",
+        "parent": "docs/chapter-07/artwork/review/approved-material-palette-audit/revisions/C02c_cobbled_road_v03_end_panel_sage_candidate_314x206.png",
+        "previousPixels": 7938,
+        "pixels": 7938,
+        "mask": {
+          "path": "docs/chapter-07/artwork/review/c05-suspension/qa/C05c_suspension_right_raised_v01_delta_mask_314x206.png",
+          "bytes": 1414,
+          "sha256": "919aaa4655efff7c3e08ff8fc48ca9ad332c4e46b8acc56cada587d91cba3aa2",
+          "gitBlob": "03fb88e7c5a0d421c9bb0c636255bcddc3498678"
+        },
+        "sameAsHistoricalStateMask": true
+      }
+    },
+    {
+      "previous": {
+        "revision": "C05d_suspension_both_raised_v01_314x206",
+        "label": "C05d: both benches raised",
+        "status": "candidate-pending-owner-review",
+        "nativeSize": [
+          314,
+          206
+        ],
+        "format": "RGB PNG",
+        "repositoryPNG": "docs/chapter-07/artwork/review/c05-suspension/C05d_suspension_both_raised_v01_314x206.png",
+        "repositoryGitBlob": "8fe193f30cfed66e68a5c72e32fa11f92db0ddaa",
+        "nativeSHA256": "4815ca488d920f6b9f1366e416e2aad5d95616de950a1efaa78e5b9670bd9b24",
+        "preview": "docs/chapter-07/artwork/review/c05-suspension/C05d_suspension_both_raised_v01_4x.png",
+        "previewGitBlob": "4a0dde4235c7e1811db6e4d2702917f97088657c",
+        "previewSHA256": "8dcf7b7feaca2b591ba8f115ddd35fed7b9ce9c1328a63214868659c35f76ebd",
+        "displayScale": 4,
+        "deltaMask": "docs/chapter-07/artwork/review/c05-suspension/qa/C05d_suspension_both_raised_v01_delta_mask_314x206.png",
+        "deltaPixels": 17380,
+        "deltaParent": "docs/chapter-07/artwork/review/cabin-control-fix/C02c_cobbled_road_v03_end_panel_314x206.png",
+        "scope": "Review-only candidate; historical selections unchanged. No canonical/runtime binding."
+      },
+      "native": {
+        "path": "docs/chapter-07/artwork/review/approved-material-palette-audit/dependent-revisions/C05d_suspension_both_raised_v01_sage_calibrated_314x206.png",
+        "bytes": 72145,
+        "sha256": "64bcedd5d169d96e9622c1694da01de8c6c543520204c267aa1508f2b74112cc",
+        "gitBlob": "b85b39c1a0b04a07666681dba1ad4499e89e00ce"
+      },
+      "preview": {
+        "path": "docs/chapter-07/artwork/review/approved-material-palette-audit/dependent-revisions/C05d_suspension_both_raised_v01_sage_calibrated_4x.png",
+        "bytes": 105719,
+        "sha256": "5dc5a7d8d4e7582a4657e54c8d5a0c248df7c3c8bae863168407cd4317e6aeab",
+        "gitBlob": "2f82af33823d177224bfffca7ba7eacd274caeea"
+      },
+      "repairMask": {
+        "path": "docs/chapter-07/artwork/review/approved-material-palette-audit/implementation-qa/right_raised_visible_fabric_mask.png",
+        "bytes": 532,
+        "sha256": "66430e4d818d8f39741ce6aa5566d548931097059217e15ab5634a6a8d563084",
+        "gitBlob": "7f372b93a7a775decf82e9b775422633001914f2"
+      },
+      "changedPixels": 2306,
+      "unchangedOutsideRepairMask": true,
+      "exactNearestNeighbor4x": true,
+      "registrationPaths": [
+        "scenes/C05/variants/0/proposedCalibrated/bothRaised",
+        "scenes/C05/proposedCalibrated/bothRaised"
+      ],
+      "stateDelta": {
+        "previousParent": "docs/chapter-07/artwork/review/cabin-control-fix/C02c_cobbled_road_v03_end_panel_314x206.png",
+        "parent": "docs/chapter-07/artwork/review/approved-material-palette-audit/revisions/C02c_cobbled_road_v03_end_panel_sage_candidate_314x206.png",
+        "previousPixels": 17380,
+        "pixels": 17380,
+        "mask": {
+          "path": "docs/chapter-07/artwork/review/c05-suspension/qa/C05d_suspension_both_raised_v01_delta_mask_314x206.png",
+          "bytes": 2209,
+          "sha256": "a9877a720458d0c34644c5ee446f464ddc5c7ccf281af019ec9714719f33fbce",
+          "gitBlob": "330ab506d98cd48811591fb105afb374b77addcc"
+        },
+        "sameAsHistoricalStateMask": true
+      }
+    },
+    {
+      "previous": {
+        "revision": "C05a_suspension_lowered_v01_314x206",
+        "label": "C05a: lowered, pothole road",
+        "status": "candidate-pending-owner-review",
+        "nativeSize": [
+          314,
+          206
+        ],
+        "format": "RGB PNG",
+        "repositoryPNG": "docs/chapter-07/artwork/review/c05-suspension/C05a_suspension_lowered_v01_314x206.png",
+        "repositoryGitBlob": "f958ef7ed46629933a8a5ed88edc71a62637c495",
+        "nativeSHA256": "4f2cb6e647626a4021b0ae717d7b7ea806a20062ff46ecd298a47e79727face9",
+        "preview": "docs/chapter-07/artwork/review/c05-suspension/C05a_suspension_lowered_v01_4x.png",
+        "previewGitBlob": "1c44977796f50694e7123de42066ceff03a093c5",
+        "previewSHA256": "f490e41de97745e03cddd2724490b3c803ced04f774bc98b879f015e2af6e663",
+        "displayScale": 4,
+        "deltaMask": "docs/chapter-07/artwork/review/c05-suspension/qa/C05a_suspension_lowered_v01_delta_mask_314x206.png",
+        "deltaPixels": 486,
+        "deltaParent": "docs/chapter-07/artwork/review/cabin-control-fix/C02c_cobbled_road_v03_end_panel_314x206.png",
+        "scope": "Review-only candidate; historical selections unchanged. No canonical/runtime binding."
+      },
+      "native": {
+        "path": "docs/chapter-07/artwork/review/approved-material-palette-audit/dependent-revisions/C05a_suspension_lowered_v01_sage_calibrated_314x206.png",
+        "bytes": 74118,
+        "sha256": "8e319bbedd3d6990989db7b7300819964dd73a089fdddf37e94e9f48859424ab",
+        "gitBlob": "ed1148eaa029a6e5dc3e9d0592201cea63745914"
+      },
+      "preview": {
+        "path": "docs/chapter-07/artwork/review/approved-material-palette-audit/dependent-revisions/C05a_suspension_lowered_v01_sage_calibrated_4x.png",
+        "bytes": 109067,
+        "sha256": "077783f8ea5806bb7f2e2b628f80d35e374990703963b3ef4d2042a9717f8449",
+        "gitBlob": "470b1a8ee3d99a5c8341f98ce646af7009ac6f53"
+      },
+      "repairMask": {
+        "path": "docs/chapter-07/artwork/review/approved-material-palette-audit/qa/open_fabric_allowed_mask.png",
+        "bytes": 532,
+        "sha256": "a2f167a7c963426b0c7b4b9e272608bb763d07a288c6f30f7ed2091d742df88c",
+        "gitBlob": "6205a427097d44d17f2b37db68c13ed2cd793350"
+      },
+      "changedPixels": 2367,
+      "unchangedOutsideRepairMask": true,
+      "exactNearestNeighbor4x": true,
+      "registrationPaths": [
+        "scenes/C05/variants/1/proposedCalibrated",
+        "scenes/C05/proposedCalibrated/lowered"
+      ],
+      "stateDelta": {
+        "previousParent": "docs/chapter-07/artwork/review/cabin-control-fix/C02c_cobbled_road_v03_end_panel_314x206.png",
+        "parent": "docs/chapter-07/artwork/review/approved-material-palette-audit/revisions/C02c_cobbled_road_v03_end_panel_sage_candidate_314x206.png",
+        "previousPixels": 486,
+        "pixels": 486,
+        "mask": {
+          "path": "docs/chapter-07/artwork/review/c05-suspension/qa/C05a_suspension_lowered_v01_delta_mask_314x206.png",
+          "bytes": 275,
+          "sha256": "e4471d8bd40befdddd52d548e4648569e5380177f1a65ac39dfabdb8e3526b8b",
+          "gitBlob": "a32b8bb506ab201a283c8adeaf57e6ed8a21c8f2"
+        },
+        "sameAsHistoricalStateMask": true
+      }
+    }
+  ]
+}

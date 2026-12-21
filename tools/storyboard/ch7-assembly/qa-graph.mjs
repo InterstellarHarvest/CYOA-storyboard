@@ -3,8 +3,13 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {buildExpanded,build} from './assemble.mjs';
 import {runsFor,checkpointNumbers} from './consolidate.mjs';
+import {fileURLToPath} from 'node:url';
+import {ch7NarrativeAsBound} from '../../sync/lib.mjs';
 const read=p=>JSON.parse(fs.readFileSync(new URL('../../../'+p,import.meta.url),'utf8'));
-const chapter=read('story/chapters/chapter-07.draft.json'), compact=chapter.nodes, nodes=buildExpanded().nodes, items=read('story/items.draft.json'), spec=read('docs/chapter-07/CH7_MECHANICS.json'), layout=read('story/storyboard-layout.json');
+// The authored narrative: the gameplay activation (docs/158, CH7_ACTIVATION_158.json) undone exactly and proved.
+const asBound=ch7NarrativeAsBound(fileURLToPath(new URL('../../../',import.meta.url)));
+assert.deepEqual(asBound.problems,[],'Chapter 7 activation record');
+const chapter=JSON.parse(asBound.text), compact=chapter.nodes, nodes=buildExpanded().nodes, items=read('story/items.draft.json'), spec=read('docs/chapter-07/CH7_MECHANICS.json'), layout=read('story/storyboard-layout.json');
 const all=Object.keys(items).filter(k=>!spec.items.some(i=>i.id===k));
 const actions=n=>[...n.choices.map(c=>({id:c.id,c,type:'card'})),...['show','use'].flatMap(type=>Object.entries(n[type]||{}).map(([id,c])=>({id,c,type})))];
 const adj=new Map(Object.keys(nodes).map(k=>[k,new Set()])), rev=new Map(Object.keys(nodes).map(k=>[k,new Set()]));

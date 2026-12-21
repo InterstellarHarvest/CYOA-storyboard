@@ -1,0 +1,248 @@
+{
+  "chapter": 7,
+  "batch": "B2 targeted refinement",
+  "revision": "v03",
+  "status": "candidate-pending-owner-review",
+  "sourceCommit": "c84cb785a135f493e1adbb7a3819d85daf74945a",
+  "ownerFeedback": [
+    "NPC sidewalk stopped is all pixelated",
+    "controls still illegible on cabinet"
+  ],
+  "method": "Built-in ImageGen localized replacement of the maintenance attendant using B06 clean scene, stopped v02 and previously integrated Ch6 cafeteria + revised manual-walkway in-scene human references. Same logical pixel scale, natural adult proportions, slightly larger figure and broad coherent clothing shade clusters. Native compositing on exact B1 v03 clean scene; existing depressed button copied byte-exact. Cabinet titles/warnings hand-lettered with bold wider native glyphs; three enlarged enamel control-label plates with full LEISURELY/BUSINESS/EXECUTIVE, clear 4x7 lettering and full 1px inter-glyph spacing; ECONOMY MODE indicator re-lettered. Other six B2 v02 frames retained without alteration.",
+  "referencePrompts": {
+    "B06": "Replace fragmented small attendant with a naturally proportioned, coherent 61–66 logical-pixel tall maintenance attendant a few steps closer; plain khaki jacket, dark teal trousers and cap, minimal facial detail; preserve exact scene and depressed button.",
+    "exactB06": "Use case: precise-object-edit. Correct the in-scene maintenance attendant in image 1 only. Image 1 is the actual stopped-executive-sidewalk game artwork, image 2 is its original clean background, image 3 is integrated Chapter 6 cafeteria with the natural, clean in-scene human figure style, image 4 is the revised Chapter 7 manual walkway demonstration NPC. Replace the little muddy heavily fragmented figure in image 1 with ONE clean, anatomically natural adult male maintenance attendant, a few steps closer to the viewer on the open tiled landing, feet around the last clear floor tile just before the conveyor's exit line, near the same place slightly to the right of his old position. At native 314x206 resolution he should be roughly 61-66 pixels tall, with believable head and limb proportions matching the cafeteria attendant and manual demonstrator. Simple khaki maintenance jacket in calm natural warm sand/brown shades, subdued dark teal trousers, teal period work cap and dark shoes; clothes have broad coherent shade clusters, not speckles, camouflage, or noisy single pixels. Relaxed politely questioning stance with one hand slightly out, face drawn in a few coherent natural flesh tones and subtle real eyes, NO cartoon head, NO exaggerated face or busy details. A subtle native cast shadow on floor. Do not pixelate an already pixelated miniature or render a coarse double-resolution sprite. The figure must be the SAME pixel scale and quality as the surroundings and previous chapters. Preserve exactly the original camera, hall, coral-red automobile, tire displays, tile geometry, belt rails, depressed red stop button, THREE SECONDS sign, all other objects and lighting. Only the attendant is changed. 3:2 full-bleed opaque adventure-game main scene, native 314x206 logical pixels, crisp clean natural pixel-art clusters, no blur, no added people or text, no new frame."
+  },
+  "nativeChecks": {
+    "B06_stopped_v03_314x206.png": {
+      "nativeSize": [
+        314,
+        206
+      ],
+      "previewSize": [
+        1256,
+        824
+      ],
+      "opaqueRGB": true,
+      "previewExactNearestNeighbor": true,
+      "changedPixelsVsV02": 1268,
+      "boundsInclusive": [
+        111,
+        78,
+        149,
+        145
+      ]
+    },
+    "B07_control_cabinet_v03_314x206.png": {
+      "nativeSize": [
+        314,
+        206
+      ],
+      "previewSize": [
+        1256,
+        824
+      ],
+      "opaqueRGB": true,
+      "previewExactNearestNeighbor": true,
+      "changedPixelsVsV02": 3600,
+      "boundsInclusive": [
+        104,
+        61,
+        236,
+        98
+      ]
+    },
+    "B07_economy_v03_314x206.png": {
+      "nativeSize": [
+        314,
+        206
+      ],
+      "previewSize": [
+        1256,
+        824
+      ],
+      "opaqueRGB": true,
+      "previewExactNearestNeighbor": true,
+      "changedPixelsVsV02": 4190,
+      "boundsInclusive": [
+        104,
+        61,
+        236,
+        178
+      ]
+    },
+    "B07_equalized_v03_314x206.png": {
+      "nativeSize": [
+        314,
+        206
+      ],
+      "previewSize": [
+        1256,
+        824
+      ],
+      "opaqueRGB": true,
+      "previewExactNearestNeighbor": true,
+      "changedPixelsVsV02": 3600,
+      "boundsInclusive": [
+        104,
+        61,
+        236,
+        98
+      ]
+    },
+    "B07_locked_v03_314x206.png": {
+      "nativeSize": [
+        314,
+        206
+      ],
+      "previewSize": [
+        1256,
+        824
+      ],
+      "opaqueRGB": true,
+      "previewExactNearestNeighbor": true,
+      "changedPixelsVsV02": 6339,
+      "boundsInclusive": [
+        104,
+        61,
+        232,
+        147
+      ]
+    }
+  },
+  "qa": [
+    "All five 314×206 opaque RGB; exact 1256×824 nearest-neighbor previews.",
+    "Four cabinet headers pixel-identical; three open label plates pixel-identical across accessible, economy and equalized.",
+    "Original gauge positions and control states remain exactly unchanged; typography only.",
+    "Stopped state matches B1 approved scene outside localized figure and existing button region; depressed button copied exactly from v02.",
+    "Other six B2 frames stay on v02; no duplicate or changed narrative records."
+  ],
+  "files": {
+    "B06_stopped_v02_v03_4x_comparison.png": {
+      "bytes": 212019,
+      "gitBlob": "e441e8cac4e0e36a28a52ea3dc08f52265627600",
+      "sha256": "897b56c367de4e06c34e473e7755a0dad79c93f940192b80f42c8582387502b0",
+      "dimensions": [
+        2536,
+        866
+      ]
+    },
+    "B06_stopped_v03_1x_4x_comparison.png": {
+      "bytes": 329687,
+      "gitBlob": "29bff7cca8ee1973b74909b5f9aeeb4222b332e8",
+      "sha256": "4c3573f036facb305f553e7f8092e2146919374dc43c98420eca9d89efcf904d",
+      "dimensions": [
+        1600,
+        864
+      ]
+    },
+    "B06_stopped_v03_314x206.png": {
+      "bytes": 123624,
+      "gitBlob": "2c57b5a2021e40aad95c8b0a80d498885a9dc083",
+      "sha256": "11e7162873d7b6d14167a2d3cb1ab1b3874b3d3d1d2cf2f4206e27e9d51dca7e",
+      "dimensions": [
+        314,
+        206
+      ]
+    },
+    "B06_stopped_v03_4x.png": {
+      "bytes": 188036,
+      "gitBlob": "c35cc505f743ff5a9c785e99f740c4e1634a13bd",
+      "sha256": "2832298f7b3c14d7ac470fe862857553f7ddce2636c49aa95f1b50e3603749e4",
+      "dimensions": [
+        1256,
+        824
+      ]
+    },
+    "B07_control_cabinet_v02_v03_4x_comparison.png": {
+      "bytes": 219309,
+      "gitBlob": "9cfada7133fbdfdfc36bfca3a9f2d01edec0124b",
+      "sha256": "aa7030e07c6ec36aeca057c4b8f03a089c33c329e4c8469edd361a69cffda833",
+      "dimensions": [
+        2536,
+        866
+      ]
+    },
+    "B07_control_cabinet_v03_1x_4x_comparison.png": {
+      "bytes": 338894,
+      "gitBlob": "afc317bea38451a6d40744155ab28100a9427cdf",
+      "sha256": "dcce1507b386eb26ebba2a50b9588bcdab6456c31999e783978fb166ec4bd70f",
+      "dimensions": [
+        1600,
+        864
+      ]
+    },
+    "B07_control_cabinet_v03_314x206.png": {
+      "bytes": 127428,
+      "gitBlob": "10e9bacf77c0993e9a21bec8dfc50f0868432348",
+      "sha256": "9a2dd89762ee00f719e7d720d8959af028b1e262bbf0dd2073bb250d559034f7",
+      "dimensions": [
+        314,
+        206
+      ]
+    },
+    "B07_control_cabinet_v03_4x.png": {
+      "bytes": 194515,
+      "gitBlob": "17c0a69427a763b4bb3b44d0a1da6f7a10004116",
+      "sha256": "228be11c4ec84b6bec9e1258c1de6dd5debdc7cefeb11325034e1b92bd2b1eb5",
+      "dimensions": [
+        1256,
+        824
+      ]
+    },
+    "B07_economy_v03_314x206.png": {
+      "bytes": 126536,
+      "gitBlob": "ef6a466b6d04fefd248a648df3efffa90efb1d85",
+      "sha256": "073b68e30240b0b6e331e6c4b29a6bc7b89846072cca05213b9d072cca9bb149",
+      "dimensions": [
+        314,
+        206
+      ]
+    },
+    "B07_economy_v03_4x.png": {
+      "bytes": 193214,
+      "gitBlob": "2d5ee77231e3478af0daa8bc17bc9ca182835668",
+      "sha256": "090c534c65d238e0147da0563256986b852d425588a139aecf9be754d3e72dfc",
+      "dimensions": [
+        1256,
+        824
+      ]
+    },
+    "B07_equalized_v03_314x206.png": {
+      "bytes": 127319,
+      "gitBlob": "e4f30cf8bec0ed60f56adf3a8558517336328f27",
+      "sha256": "1eca157670b8e695e23a8ba46bb3ee832eea434ef1dc1746586f22f94b799b64",
+      "dimensions": [
+        314,
+        206
+      ]
+    },
+    "B07_equalized_v03_4x.png": {
+      "bytes": 194310,
+      "gitBlob": "fd0ddd18ec8ba4dae97535157d228a72ebbe0670",
+      "sha256": "acc188862794842585c77564b33b9c1c09e0a90927ad2317b6e548d290ca49de",
+      "dimensions": [
+        1256,
+        824
+      ]
+    },
+    "B07_locked_v03_314x206.png": {
+      "bytes": 120175,
+      "gitBlob": "22e5864a7a1555095c0fa961e7f71dfa745ec911",
+      "sha256": "ad04f6d6bce4e03765b8cea36876375b608e123413ba078a2724b42fd18f9e64",
+      "dimensions": [
+        314,
+        206
+      ]
+    },
+    "B07_locked_v03_4x.png": {
+      "bytes": 184779,
+      "gitBlob": "590f95657c3250a1f069cf0003097b6f9f9c65d0",
+      "sha256": "0fabddc1c649de7479d4d7eba47b99a5eff693cded48e813d508ce02e6e120f7",
+      "dimensions": [
+        1256,
+        824
+      ]
+    }
+  }
+}

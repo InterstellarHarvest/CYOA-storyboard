@@ -1,0 +1,90 @@
+{
+  "schema": "ch7-D02-ModelC-review-v1",
+  "date": "2026-12-17",
+  "sourceCommit": "dcef36b9e25d716569b968f76f9a0a908b241cc8",
+  "status": "candidate-pending-owner-review",
+  "notForGameplay": true,
+  "method": "Built-in ImageGen independent external cab camera and head-only edit. Native NN sample, independent96-color master palette; head edit mapped to exact same palette and explicit local mask. AVAILABLE roof message and MODEL C badge use native glyphs. No dithering.",
+  "artwork": [
+    {
+      "label": "Greeting: fixed molded smile",
+      "native": {
+        "path": "D02a_driver_greeting_v01_314x206.png",
+        "bytes": 88825,
+        "sha256": "64338f428aa821130e5089e131862ee1a1bad5ce76026b01daedcafd6025a8b5",
+        "gitBlob": "50c7b66783e10d10fd81c8b0db07783a2db6ef29"
+      },
+      "preview": {
+        "path": "D02a_driver_greeting_v01_4x.png",
+        "bytes": 125952,
+        "sha256": "314aa76776ee9ea53d1c071aa95f4a60f3eef9713248d2e2f9ce584f18099a20",
+        "gitBlob": "466f51e644fe0644c35be81655fbe04eada9dfa4"
+      },
+      "paletteColors": 96
+    },
+    {
+      "label": "Head toward windshield: service plate visible",
+      "native": {
+        "path": "D02b_driver_head_turned_v01_314x206.png",
+        "bytes": 88297,
+        "sha256": "166a0b9829769aa9bd6bdf7aef329887bcd8c718acdd51a2e16962e29adce840",
+        "gitBlob": "67c7e0d7afea33e2c51209807cc55b52efba3b9a"
+      },
+      "preview": {
+        "path": "D02b_driver_head_turned_v01_4x.png",
+        "bytes": 125082,
+        "sha256": "c2fb17d44b979d2cab97ca499fb0b509fd103f1db7ad350d19878821059c204f",
+        "gitBlob": "0ad44f211599231c8149a1f19fff2a17696874e5"
+      },
+      "paletteColors": 96
+    }
+  ],
+  "headTurnDeltaMask": {
+    "path": "qa/head_turn_delta_mask_314x206.png",
+    "bytes": 890,
+    "sha256": "61d0327c0b4650f35a42a1d63e2c343e060518daf50650762de372ad02c67e44",
+    "gitBlob": "7b9fff30dfc8a6a9c35c8523ccfdd55d06726d4e"
+  },
+  "headTurnAllowedMask": {
+    "path": "qa/head_turn_allowed_mask_314x206.png",
+    "bytes": 449,
+    "sha256": "135e1efb479c996618cb057017905883929a9d275a9c2989a2a670eff5c9830d",
+    "gitBlob": "0f9bb48b88c540982f19eca0446409b28391f4e6"
+  },
+  "headTurnDeltaPixels": 2648,
+  "letteringDeltaMask": {
+    "path": "qa/native_lettering_delta_mask_314x206.png",
+    "bytes": 377,
+    "sha256": "00df78a2ef64419f1b4109b08b68f9b40ecd0d01cd5d26098daf06569eeb615e",
+    "gitBlob": "d5e3a79e3bf4c9131c2fed40245c465b7d76bb72"
+  },
+  "letteringAllowedMask": {
+    "path": "qa/native_lettering_allowed_mask_314x206.png",
+    "bytes": 248,
+    "sha256": "891fae3267cc2e3aff114022a9e3c4ae27b1a9452788d7c2487e4877b3ea81b4",
+    "gitBlob": "eeeeed8eff631f6f405b8d66b28b619f3648728b"
+  },
+  "nativeDimensions": [
+    314,
+    206
+  ],
+  "previewDimensions": [
+    1256,
+    824
+  ],
+  "checks": {
+    "exactNN4x": true,
+    "backgroundOutsideHeadMaskIdentical": true,
+    "torsoHandsWheelMeterDirectoryIdentical": true,
+    "roofAndAvailabilityIdentical": true,
+    "rearDoorAndSeatIdentical": true,
+    "same96ColorPalette": true,
+    "oneFixedSmile": true
+  },
+  "notes": [
+    "Pilot Model C identity pending owner visual approval.",
+    "Full front identification and service instruction paragraphs belong in separate564x278 Focus camera; main plate uses coherent engraved lines.",
+    "Head state is only a review candidate after cooperation/periscope reveal; knowledge flags must not persist temporary head rotation.",
+    "All prior approved art, narrative, runtime and canonical bindings remain untouched."
+  ]
+}

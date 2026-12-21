@@ -1,0 +1,235 @@
+{
+  "schema": "ch7-batch-b1-review-v1",
+  "date": "2026-12-16",
+  "status": "candidate-pending-owner-review",
+  "baseReviewCommit": "8f50f8ab949a20b9326cd496a5c0753a3dc6256c",
+  "nativeCandidates": 7,
+  "baseCameras": 5,
+  "mapping": {
+    "B01": "transportation/promenade and B02 transportation/sidewalks reuse",
+    "B01b": "same camera economy flag",
+    "B03": "transportation/leisurely_sidewalk",
+    "B04": "transportation/business_sidewalk",
+    "B04b": "same camera after ch7_hat_attempted, subject to selector/graph proof",
+    "B05": "transportation/executive_entrance",
+    "B06": "transportation/executive_sidewalk"
+  },
+  "notes": [
+    "Source art generated with built-in ImageGen using approved A02/A01 and B01 hall continuity references. Native local lettering/prop color and shape refinements, then exact 4\u00d7 previews.",
+    "B01 inactive supplementary sign is blank; economy variant reads ECONOMY MODE; B01/B02 share camera.",
+    "B04 hat removed only after all three decline/reach/hook outcomes setting ch7_hat_attempted; retain two other hats. Absent patch locally reconstructs original belt/rail geometry.",
+    "B06 red emergency mushroom button clarified. Stopped version deferred for consistent maintenance attendant depiction alongside B07 controls.",
+    "Car exterior is a distant reference for B09/C; no interior steering, pedals, or driver visible.",
+    "One tiny elderly woman appears in B03 because overtaking beat explicitly requires her; no random background pedestrians.",
+    "No game activation, narrative edits or deployment."
+  ],
+  "remainingBatchB": [
+    "B06 stopped/maintenance attendant state",
+    "B07 control cabinet open/locked/economy/equalized",
+    "B08 manual walkway timing station",
+    "B09 automobile approach",
+    "B10 lost property and required variants",
+    "P02 elderly gentleman independent portrait pair",
+    "I04 brown fedora and I05 pocket periscope slot/inspection pairs",
+    "Required narrative cue and selector proof"
+  ],
+  "qa": {
+    "dimensions": "pass",
+    "opaqueRGB": "pass",
+    "nearestNeighbor4x": "pass",
+    "economyPair": {
+      "changedPixels": 106,
+      "bounds": [
+        194,
+        98,
+        241,
+        102
+      ],
+      "unchangedOutsideMask": true
+    },
+    "fedoraPair": {
+      "changedPixels": 636,
+      "bounds": [
+        179,
+        148,
+        214,
+        172
+      ],
+      "unchangedOutsideMask": true
+    },
+    "artworkContinuity": "Shared hall, belt order/colorways, glazed cream arches and automobile exhibit. Narrative-specific only elderly woman in Leisurely view. Visual owner review pending.",
+    "binding": "unselected, not implemented/runtime tested"
+  },
+  "files": {
+    "B01_economy_states_4x_comparison.png": {
+      "dimensions": [
+        2532,
+        854
+      ],
+      "mode": "RGB",
+      "bytes": 139813,
+      "sha256": "c37b601a7b1e6ac7da8f0494abb50518faddb82ea95ec3b11e387fbc301e8284",
+      "gitBlob": "f55f3ab42a8e7f244477444a6fb7a481a1d2dbf5"
+    },
+    "B01_promenade_v01_314x206.png": {
+      "dimensions": [
+        314,
+        206
+      ],
+      "mode": "RGB",
+      "bytes": 83770,
+      "sha256": "f9a09505d08533e544238a4d80da90ef7b0efa1c7041954b1ba0918627022e17",
+      "gitBlob": "a0a00fbe41d21df39dc1de93d77dcd5cff05d6f5"
+    },
+    "B01_promenade_v01_4x.png": {
+      "dimensions": [
+        1256,
+        824
+      ],
+      "mode": "RGB",
+      "bytes": 119715,
+      "sha256": "d5cc71717252d42f7d3424138bee3057009f8eb04f262a8a6fb07351d0f54314",
+      "gitBlob": "4fafcdce106566c6b4981966d89ec2bbc9cf3cbf"
+    },
+    "B01b_promenade_economy_v01_314x206.png": {
+      "dimensions": [
+        314,
+        206
+      ],
+      "mode": "RGB",
+      "bytes": 83865,
+      "sha256": "8a5ae77263c85c7aa636e414cf0b5d52cf02b27f9bb241a89f447ad573f77c6b",
+      "gitBlob": "d5fbf6cd012dfa9f8667437d849aba594efc827c"
+    },
+    "B01b_promenade_economy_v01_4x.png": {
+      "dimensions": [
+        1256,
+        824
+      ],
+      "mode": "RGB",
+      "bytes": 119837,
+      "sha256": "c344de09c65e543c5f9c5a5bc46928fe8da70ac19189e2616880b9eea5195036",
+      "gitBlob": "f945a56a90b650cec1d8c9528bc75535361d2564"
+    },
+    "B03_leisurely_sidewalk_v01_314x206.png": {
+      "dimensions": [
+        314,
+        206
+      ],
+      "mode": "RGB",
+      "bytes": 85676,
+      "sha256": "5291305d89d873d9f64a65c9c4affb7a40260430710eb1661d54fba9b1b824b8",
+      "gitBlob": "1358cd9ff208d65443a7e5a7733285520ac37452"
+    },
+    "B03_leisurely_sidewalk_v01_4x.png": {
+      "dimensions": [
+        1256,
+        824
+      ],
+      "mode": "RGB",
+      "bytes": 124267,
+      "sha256": "9c894895208e573dcd2cd071397630617575ead24d3d60d7b053572ccbfd4fc6",
+      "gitBlob": "edd22c9e6055f9242338f4db321b83dfee949678"
+    },
+    "B04_business_sidewalk_v01_314x206.png": {
+      "dimensions": [
+        314,
+        206
+      ],
+      "mode": "RGB",
+      "bytes": 73015,
+      "sha256": "3052a0b8ef96f89247fe2f15d178ed486701e7d927ac496794baf96a0f957195",
+      "gitBlob": "7d0cca0512281896ad66cc7f690671a5fcefad72"
+    },
+    "B04_business_sidewalk_v01_4x.png": {
+      "dimensions": [
+        1256,
+        824
+      ],
+      "mode": "RGB",
+      "bytes": 107559,
+      "sha256": "7dc6b51f6b819f9d0095ddee1ebf3a68fe93da49111120551f3484ef66dd11ee",
+      "gitBlob": "c250d864a1f1adce56d1d9ea30a87276918cc0d7"
+    },
+    "B04_fedora_states_4x_comparison.png": {
+      "dimensions": [
+        2532,
+        854
+      ],
+      "mode": "RGB",
+      "bytes": 126662,
+      "sha256": "c82a12597850f0c86a5d171dfcd3246eaa4ce35a4db9571b0ad889683c54b1a8",
+      "gitBlob": "077fd667d73bbb48781bf388f867e808eefc8285"
+    },
+    "B04b_business_sidewalk_fedora_absent_v01_314x206.png": {
+      "dimensions": [
+        314,
+        206
+      ],
+      "mode": "RGB",
+      "bytes": 72671,
+      "sha256": "24a594a1ceda7642624ff0122f42cdf5c53ebd485f965c34112fd7f8e6834250",
+      "gitBlob": "85e9944f2db8f4d41c9e85b3252fa0b50e77b528"
+    },
+    "B04b_business_sidewalk_fedora_absent_v01_4x.png": {
+      "dimensions": [
+        1256,
+        824
+      ],
+      "mode": "RGB",
+      "bytes": 107114,
+      "sha256": "4adccce3a5b7b16b1e48079f5e55a25974370cf44e684f5b16c956f406feec32",
+      "gitBlob": "d79bd74523e11020516a4ea92f37693fca906120"
+    },
+    "B05_executive_boarding_v01_314x206.png": {
+      "dimensions": [
+        314,
+        206
+      ],
+      "mode": "RGB",
+      "bytes": 75994,
+      "sha256": "a35fe267bc945d63de897708cea72034441e912b99f2d3da3eb81d49eb0a9490",
+      "gitBlob": "7ff54de677e95e2dc56ced70333f7b42d19737ea"
+    },
+    "B05_executive_boarding_v01_4x.png": {
+      "dimensions": [
+        1256,
+        824
+      ],
+      "mode": "RGB",
+      "bytes": 109468,
+      "sha256": "15651d68c3c4b873e31b6d6c99361acfb5dfda8ea93e75f39601c4ac4144fd7a",
+      "gitBlob": "1ec1e967fbc71cbf39b09118c94040e072317db8"
+    },
+    "B06_executive_sidewalk_v01_314x206.png": {
+      "dimensions": [
+        314,
+        206
+      ],
+      "mode": "RGB",
+      "bytes": 75616,
+      "sha256": "15269b023e048ed7636b434eb104ff26ae56f0e4070064d6bd4a38c86e2ca44c",
+      "gitBlob": "84fcc958fd4c5c97c5b6e2e480769365244b8566"
+    },
+    "B06_executive_sidewalk_v01_4x.png": {
+      "dimensions": [
+        1256,
+        824
+      ],
+      "mode": "RGB",
+      "bytes": 111449,
+      "sha256": "c33f5a1fd305c57878d0a054f6af989953aa1ecd68cb8710096fd9a6f2ab4e85",
+      "gitBlob": "d18bacbaf22715e6e2bc50ea7162925c22abeae5"
+    },
+    "CH7_batch_B1_main_review_1x.png": {
+      "dimensions": [
+        942,
+        696
+      ],
+      "mode": "RGB",
+      "bytes": 431634,
+      "sha256": "535f72abd836e5fc8b0070f2c3f863dc60e2ebcfa874a91cb766b26e6ccd15e3",
+      "gitBlob": "67eded6d390efa0d5d31cf3d65938d59fbf82403"
+    }
+  }
+}

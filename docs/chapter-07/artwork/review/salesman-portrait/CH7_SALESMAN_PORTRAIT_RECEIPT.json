@@ -1,0 +1,62 @@
+{
+  "schema": "ch7-salesman-portrait-review-v1",
+  "date": "2026-12-17",
+  "sourceCommit": "058a4ca29c9dd0b68a7c3d3709342edf2466b56b",
+  "status": "candidate-pending-owner-review",
+  "notForGameplay": true,
+  "method": "Built-in ImageGen independent showroom background and transparent character layer; nearest-neighbor native sampling; separate adaptive 128-color material palettes without dithering; foreground alpha threshold128, hidden RGB zero. No alteration of approved source art.",
+  "background": {
+    "path": "P03a_salesman_bg_v01_564x278.png",
+    "bytes": 191157,
+    "sha256": "7faa3bf51beff0e6cf1736e5f2316b70d6f698c83b545f8da3ed559fb6d0a066",
+    "gitBlob": "de69d72b25e1eae02079117332c6b10cbbed738b"
+  },
+  "foreground": {
+    "path": "P03b_salesman_fg_v01_564x278.png",
+    "bytes": 73954,
+    "sha256": "04600037445350214784d7c94daaad8fb1e63421799c09789edac072610f2425",
+    "gitBlob": "b5269dd758d0463047586af2cada6bd0a0bfbfe4"
+  },
+  "composite": {
+    "path": "P03_salesman_composite_v01_564x278.png",
+    "bytes": 210566,
+    "sha256": "714f3f7d82212a5d45dbc04a854d9d86f2d6af57ea23068ce7db283c906c4bf5",
+    "gitBlob": "1887261e0685a02eab8d5193754e4a2956a23384"
+  },
+  "nativeDimensions": [
+    564,
+    278
+  ],
+  "previews": {
+    "2x": [
+      1128,
+      556
+    ],
+    "4x": [
+      2256,
+      1112
+    ]
+  },
+  "paletteColors": {
+    "background": 128,
+    "foregroundVisible": 122
+  },
+  "alphaValues": [
+    0,
+    255
+  ],
+  "checks": {
+    "exactNativeComposite": true,
+    "exactNN4x": true,
+    "transparentRightHalf": true,
+    "independentCharacterPalette": true,
+    "salesmanOutsideVehicle": true,
+    "carCoralRedCreamRoof": true,
+    "noDriver": true
+  },
+  "referenceImages": [
+    "docs/chapter-07/artwork/review/batch-c1/C01_automobile_v01_314x206.png",
+    "docs/chapter-07/artwork/review/batch-b2/portrait-items-v02/P02_leisurely_gentleman_composite_v02_564x278.png",
+    "docs/chapter-06/artwork/review/A06_catering_supervisor_v02_composite.png"
+  ]
+}

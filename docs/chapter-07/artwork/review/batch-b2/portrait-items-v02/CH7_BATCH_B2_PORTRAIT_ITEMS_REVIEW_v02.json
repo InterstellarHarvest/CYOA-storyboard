@@ -1,0 +1,494 @@
+{
+  "schema": "ch7-batch-b2-portrait-items-review-v1",
+  "date": "2026-12-17",
+  "baseReviewCommit": "941ea746bcda7143c72aa1c4bbf70bf8c814af0d",
+  "branch": "art/ch07-going-nowhere-review-20261216",
+  "notForGameplay": true,
+  "ownerApproval": "pending",
+  "narrativeBase": "dea106f26e3a43323376993105b88e48e8050a6d",
+  "scope": "New candidate portrait and item views only; six native production candidates, two exact 4x slot views, one 1x portrait composite, two QA files. Approved environment frame bytes unchanged.",
+  "method": "Built-in image generation, independent portrait backplate and transparent character source; dedicated item slot and higher-density inspection masters. Native nearest-neighbor normalization; alpha threshold to 0/255 and zero transparent RGB; inspection on flat warm-gray reference-matched backing; no palette cap. Targeted native pixel body-color restoration on newly generated background only.",
+  "sources": {
+    "leisurely": {
+      "revision": "B03_leisurely_sidewalk_v03_314x206",
+      "status": "approved",
+      "nativeSize": [
+        314,
+        206
+      ],
+      "repositoryPNG": "docs/chapter-07/artwork/review/batch-b1/car-color-v03/B03_leisurely_sidewalk_v03_314x206.png",
+      "repositoryGitBlob": "cbe61eaa6980a269322a4f169b12efe49ff1b124",
+      "nativeSHA256": "743ff3da76d589e0cf8d76d8d93d5d6d2bf1490efbc9509e7b91e0c5b002fea5",
+      "preview": "docs/chapter-07/artwork/review/batch-b1/car-color-v03/B03_leisurely_sidewalk_v03_4x.png",
+      "previewGitBlob": "c04f2595c394105ef8cb0f466182625567bc28e0",
+      "displayScale": 4,
+      "approval": "Nate, 2026-12-16: good approved",
+      "scope": "Review branch approval only; no runtime or canonical storyboard binding."
+    },
+    "business": {
+      "revision": "B04_business_sidewalk_v03_314x206",
+      "status": "approved",
+      "nativeSize": [
+        314,
+        206
+      ],
+      "repositoryPNG": "docs/chapter-07/artwork/review/batch-b1/car-color-v03/B04_business_sidewalk_v03_314x206.png",
+      "repositoryGitBlob": "79a801f1d3c15ac5687822f73850ce1afc15543e",
+      "nativeSHA256": "148c14f829660de6a0eecd6c17212ed6146c5883ca63f7779bacb68088c43a56",
+      "preview": "docs/chapter-07/artwork/review/batch-b1/car-color-v03/B04_business_sidewalk_v03_4x.png",
+      "previewGitBlob": "c879e03170e3b793eeea532fadd1fc32dc56310f",
+      "displayScale": 4,
+      "approval": "Nate, 2026-12-16: good approved",
+      "scope": "Review branch approval only; no runtime or canonical storyboard binding."
+    },
+    "lostProperty": {
+      "revision": "B10_lost_property_v02_314x206",
+      "status": "approved",
+      "nativeSize": [
+        314,
+        206
+      ],
+      "repositoryPNG": "docs/chapter-07/artwork/review/batch-b2/environments-v02/B10_lost_property_v02_314x206.png",
+      "repositoryGitBlob": "12d498e53df2d4708287a1650704929e1c5525f1",
+      "nativeSHA256": "b9a66a12703ffec48a1738d5debec87f0d12a317be3c88179e270dac059c865e",
+      "preview": "docs/chapter-07/artwork/review/batch-b2/environments-v02/B10_lost_property_v02_4x.png",
+      "previewGitBlob": "94a55091710292f2dcbcb125504122e916bde20f",
+      "displayScale": 4,
+      "approval": "Nate, 2026-12-17: approved",
+      "scope": "Review branch approval only; no canonical storyboard binding, game activation, main merge or deployment."
+    },
+    "priorPortrait": {
+      "background": {
+        "revision": "P01a_information_desk_bg_v01_564x278",
+        "status": "approved",
+        "nativeSize": [
+          564,
+          278
+        ],
+        "repositoryPNG": "docs/chapter-07/artwork/review/batch-a/P01a_information_desk_bg_v01_564x278.png",
+        "repositoryGitBlob": "2629dba3fcfcd796c307e5080c972c96b8134887",
+        "nativeSHA256": "6c4f9a5059b809866a4cad3d6bcf942bb2e8e9e8204b67b1a3d735d09b6b667d",
+        "approval": "Nate, 2026-12-16: good. approved all",
+        "scope": "Review branch approval only; no runtime or canonical storyboard binding."
+      },
+      "foreground": {
+        "revision": "P01b_information_attendant_fg_v01_564x278",
+        "status": "approved",
+        "nativeSize": [
+          564,
+          278
+        ],
+        "repositoryPNG": "docs/chapter-07/artwork/review/batch-a/P01b_information_attendant_fg_v01_564x278.png",
+        "repositoryGitBlob": "0d2b7dde2710a158b4ca1015ad547a0149dc29fa",
+        "nativeSHA256": "9fdc4da92d0578548c5d9be67b25656e9044fbc66716ed711793707a4351ca40",
+        "approval": "Nate, 2026-12-16: good. approved all",
+        "scope": "Review branch approval only; no runtime or canonical storyboard binding."
+      },
+      "composite": "docs/chapter-07/artwork/review/batch-a/P01_information_attendant_composite_v01_564x278.png",
+      "status": "approved"
+    },
+    "priorInspection": {
+      "revision": "I03b_flathead_screwdriver_inspect_v01_565x451.png",
+      "status": "approved-to-proceed",
+      "nativeSize": [
+        565,
+        451
+      ],
+      "repositoryPNG": "docs/chapter-07/artwork/review/batch-a/followup/I03b_flathead_screwdriver_inspect_v01_565x451.png",
+      "repositoryGitBlob": "914d07c6ae39e09ba88d622aa85a65fae63f7ff8",
+      "nativeSHA256": "84a45794994274a438a5a03161fc274a12b36bf1eaf02f7bfcdbc7d19ba73fde",
+      "approval": "Nate: cont, after consolidated follow-up presentation. Accepted to proceed; not an explicit individual visual sign-off.",
+      "scope": "Artwork review selection only; canonical/runtime binding pending."
+    }
+  },
+  "portrait": {
+    "status": "candidate-pending-owner-review",
+    "background": {
+      "revision": "P02a_leisurely_gentleman_bg_v02_564x278",
+      "status": "candidate-pending-owner-review",
+      "nativeSize": [
+        564,
+        278
+      ],
+      "format": "RGB PNG",
+      "repositoryPNG": "docs/chapter-07/artwork/review/batch-b2/portrait-items-v02/P02a_leisurely_gentleman_bg_v02_564x278.png",
+      "repositoryGitBlob": "442ca287abd03b906b79e2946ef1df58ed4ee5b4",
+      "nativeSHA256": "3dbc453c8f185cd6fd9764f50213c4348bc35fa43fb36192831d933af7b2a22c",
+      "scope": "Candidate only; notForGameplay=true; no canonical storyboard binding, game activation, merge or deployment."
+    },
+    "foreground": {
+      "revision": "P02b_leisurely_gentleman_fg_v02_564x278",
+      "status": "candidate-pending-owner-review",
+      "nativeSize": [
+        564,
+        278
+      ],
+      "format": "RGBA PNG",
+      "repositoryPNG": "docs/chapter-07/artwork/review/batch-b2/portrait-items-v02/P02b_leisurely_gentleman_fg_v02_564x278.png",
+      "repositoryGitBlob": "413d7d0dc0ce88e485a8d61d206e77f5b2cf40c0",
+      "nativeSHA256": "77d2c24e9852450fa998f38b41e4167bffc25dceda4d7576e38a3263f61c65ff",
+      "scope": "Candidate only; notForGameplay=true; no canonical storyboard binding, game activation, merge or deployment.",
+      "alphaValues": [
+        0,
+        255
+      ]
+    },
+    "composite": {
+      "revision": "P02_leisurely_gentleman_composite_v02_564x278",
+      "status": "candidate-pending-owner-review",
+      "nativeSize": [
+        564,
+        278
+      ],
+      "format": "RGB PNG",
+      "repositoryPNG": "docs/chapter-07/artwork/review/batch-b2/portrait-items-v02/P02_leisurely_gentleman_composite_v02_564x278.png",
+      "repositoryGitBlob": "8c64d054a05018e432d97dda2780064822c0d838",
+      "nativeSHA256": "a45557c1bcfd1a11e061e37c52c67ee744f896af0fce31df8c70431dd7691d28",
+      "scope": "Candidate only; notForGameplay=true; no canonical storyboard binding, game activation, merge or deployment."
+    },
+    "displayScale": 1
+  },
+  "items": {
+    "ch7_brown_fedora": {
+      "slot": {
+        "revision": "I04a_brown_fedora_slot_v01_96x96",
+        "status": "candidate-pending-owner-review",
+        "nativeSize": [
+          96,
+          96
+        ],
+        "format": "RGBA PNG",
+        "repositoryPNG": "docs/chapter-07/artwork/review/batch-b2/portrait-items-v02/I04a_brown_fedora_slot_v01_96x96.png",
+        "repositoryGitBlob": "a65659df455e201ead7ca66bbfaca8bbac45f78c",
+        "nativeSHA256": "b614f3c1c0290529c4f08b2bb7ddf5dc877672ccb73233d2bf2186b6c8eebc71",
+        "scope": "Candidate only; notForGameplay=true; no canonical storyboard binding, game activation, merge or deployment.",
+        "alphaValues": [
+          0,
+          255
+        ],
+        "displayScale": 4,
+        "preview": "docs/chapter-07/artwork/review/batch-b2/portrait-items-v02/I04a_brown_fedora_slot_v01_4x.png",
+        "previewGitBlob": "9988863273b3ce4f0fa8ae03f0a601eb66fc3ae9",
+        "previewSHA256": "4530149d81e76d1c4d74bbb48f880d6ba8854ce93c188810ecb4748c1af6d3ce"
+      },
+      "inspect": {
+        "revision": "I04b_brown_fedora_inspect_v02_565x451",
+        "status": "candidate-pending-owner-review",
+        "nativeSize": [
+          565,
+          451
+        ],
+        "format": "RGB PNG",
+        "repositoryPNG": "docs/chapter-07/artwork/review/batch-b2/portrait-items-v02/I04b_brown_fedora_inspect_v02_565x451.png",
+        "repositoryGitBlob": "ddfc22ec44bad9770b4da2992bcfe204cce3a909",
+        "nativeSHA256": "567554deed4bde6f3b5a35f2d9444a074595cc7ff500e3e213ff3b21f9cdadcd",
+        "scope": "Candidate only; notForGameplay=true; no canonical storyboard binding, game activation, merge or deployment.",
+        "displayScale": 1
+      }
+    },
+    "ch7_pocket_periscope": {
+      "slot": {
+        "revision": "I05a_pocket_periscope_slot_v01_96x96",
+        "status": "candidate-pending-owner-review",
+        "nativeSize": [
+          96,
+          96
+        ],
+        "format": "RGBA PNG",
+        "repositoryPNG": "docs/chapter-07/artwork/review/batch-b2/portrait-items-v02/I05a_pocket_periscope_slot_v01_96x96.png",
+        "repositoryGitBlob": "cab56bf2230dc027906c3ea7d1b8ac1d73b736cd",
+        "nativeSHA256": "5e4625afca9e2874cb67c4fbeb8a0aed690247061b4a1f70cfff07ef7b075cb6",
+        "scope": "Candidate only; notForGameplay=true; no canonical storyboard binding, game activation, merge or deployment.",
+        "alphaValues": [
+          0,
+          255
+        ],
+        "displayScale": 4,
+        "preview": "docs/chapter-07/artwork/review/batch-b2/portrait-items-v02/I05a_pocket_periscope_slot_v01_4x.png",
+        "previewGitBlob": "ccec6bc1804c1541a3e80c59ee6e90e1adf0bec7",
+        "previewSHA256": "cd03d2e03266e223d10b66bf7f7c5fff31d131b44193cadc74b7d36a660992e6"
+      },
+      "inspect": {
+        "revision": "I05b_pocket_periscope_inspect_v02_565x451",
+        "status": "candidate-pending-owner-review",
+        "nativeSize": [
+          565,
+          451
+        ],
+        "format": "RGB PNG",
+        "repositoryPNG": "docs/chapter-07/artwork/review/batch-b2/portrait-items-v02/I05b_pocket_periscope_inspect_v02_565x451.png",
+        "repositoryGitBlob": "22d77b4cb65ce20663766dcb27863047a440e479",
+        "nativeSHA256": "4d93c4330a9a1dc74ef7fc928d0223e58a670637a6fd4208a9577955260e022c",
+        "scope": "Candidate only; notForGameplay=true; no canonical storyboard binding, game activation, merge or deployment.",
+        "displayScale": 1
+      }
+    }
+  },
+  "visualQA": [
+    "Hatless older gentleman, close upper-body natural proportions, Independent palette, cleaner shade clusters vs rejected v01.",
+    "B03 glass arch, green tread and rail continuity; coral-red cream-roof display, powder-blue and ochre flanking cars.",
+    "Fedora same chestnut felt, charcoal band, crease and silhouette as B04 source; v02 inspect less coarse than v01.",
+    "Periscope same olive-brass upright body, base and opposing dark optical housings as B10 source; v02 inspection distinct from slot in detail but not design.",
+    "No added background people, signage, tiny item lettering or dates."
+  ],
+  "technicalQA": {
+    "nativeSizeAndModesVerified": true,
+    "hardAlphaVerified": true,
+    "portraitCompositeExact": true,
+    "slotsNearestNeighbor4xExact": true,
+    "carPaintLocalMask": {
+      "changedPixels": 408,
+      "base": {
+        "revision": "P02a_leisurely_gentleman_bg_v01_564x278",
+        "status": "candidate-pending-owner-review",
+        "nativeSize": [
+          564,
+          278
+        ],
+        "format": "RGB PNG",
+        "repositoryPNG": "docs/chapter-07/artwork/review/batch-b2/portrait-items-v02/qa/P02a_leisurely_gentleman_bg_v01_564x278.png",
+        "repositoryGitBlob": "bb945ca951e11cd7f628b21e927e94e7638831f6",
+        "nativeSHA256": "0ef0a321541165e6d6ed46faeb780713fce81416723a1b538a4897ad92014bdc",
+        "scope": "Candidate only; notForGameplay=true; no canonical storyboard binding, game activation, merge or deployment."
+      },
+      "mask": {
+        "revision": "P02a_bg_car_color_delta_mask_v02_564x278",
+        "status": "candidate-pending-owner-review",
+        "nativeSize": [
+          564,
+          278
+        ],
+        "format": "L PNG",
+        "repositoryPNG": "docs/chapter-07/artwork/review/batch-b2/portrait-items-v02/qa/P02a_bg_car_color_delta_mask_v02_564x278.png",
+        "repositoryGitBlob": "3b018fb26b04f533e8842b46fb4df9f5d177a12c",
+        "nativeSHA256": "0d688623e3a5911ad45f5218cf0fa9099ed7087f6cef82ccfaacdfb7c15e266a",
+        "scope": "Candidate only; notForGameplay=true; no canonical storyboard binding, game activation, merge or deployment."
+      },
+      "onlyMaskedPixelsChanged": true
+    },
+    "files": [
+      {
+        "name": "I04a_brown_fedora_slot_v01_4x.png",
+        "size": [
+          384,
+          384
+        ],
+        "mode": "RGBA",
+        "sha256": "4530149d81e76d1c4d74bbb48f880d6ba8854ce93c188810ecb4748c1af6d3ce",
+        "blob": "9988863273b3ce4f0fa8ae03f0a601eb66fc3ae9",
+        "byteLength": 8669,
+        "alpha": [
+          0,
+          255
+        ],
+        "nearestNeighbor4xVerified": true,
+        "path": "docs/chapter-07/artwork/review/batch-b2/portrait-items-v02/I04a_brown_fedora_slot_v01_4x.png"
+      },
+      {
+        "name": "I04a_brown_fedora_slot_v01_96x96.png",
+        "size": [
+          96,
+          96
+        ],
+        "mode": "RGBA",
+        "sha256": "b614f3c1c0290529c4f08b2bb7ddf5dc877672ccb73233d2bf2186b6c8eebc71",
+        "blob": "a65659df455e201ead7ca66bbfaca8bbac45f78c",
+        "byteLength": 5308,
+        "alpha": [
+          0,
+          255
+        ],
+        "path": "docs/chapter-07/artwork/review/batch-b2/portrait-items-v02/I04a_brown_fedora_slot_v01_96x96.png"
+      },
+      {
+        "name": "I04b_brown_fedora_inspect_v02_565x451.png",
+        "size": [
+          565,
+          451
+        ],
+        "mode": "RGB",
+        "sha256": "567554deed4bde6f3b5a35f2d9444a074595cc7ff500e3e213ff3b21f9cdadcd",
+        "blob": "ddfc22ec44bad9770b4da2992bcfe204cce3a909",
+        "byteLength": 114997,
+        "path": "docs/chapter-07/artwork/review/batch-b2/portrait-items-v02/I04b_brown_fedora_inspect_v02_565x451.png"
+      },
+      {
+        "name": "I05a_pocket_periscope_slot_v01_4x.png",
+        "size": [
+          384,
+          384
+        ],
+        "mode": "RGBA",
+        "sha256": "cd03d2e03266e223d10b66bf7f7c5fff31d131b44193cadc74b7d36a660992e6",
+        "blob": "ccec6bc1804c1541a3e80c59ee6e90e1adf0bec7",
+        "byteLength": 9130,
+        "alpha": [
+          0,
+          255
+        ],
+        "nearestNeighbor4xVerified": true,
+        "path": "docs/chapter-07/artwork/review/batch-b2/portrait-items-v02/I05a_pocket_periscope_slot_v01_4x.png"
+      },
+      {
+        "name": "I05a_pocket_periscope_slot_v01_96x96.png",
+        "size": [
+          96,
+          96
+        ],
+        "mode": "RGBA",
+        "sha256": "5e4625afca9e2874cb67c4fbeb8a0aed690247061b4a1f70cfff07ef7b075cb6",
+        "blob": "cab56bf2230dc027906c3ea7d1b8ac1d73b736cd",
+        "byteLength": 5343,
+        "alpha": [
+          0,
+          255
+        ],
+        "path": "docs/chapter-07/artwork/review/batch-b2/portrait-items-v02/I05a_pocket_periscope_slot_v01_96x96.png"
+      },
+      {
+        "name": "I05b_pocket_periscope_inspect_v02_565x451.png",
+        "size": [
+          565,
+          451
+        ],
+        "mode": "RGB",
+        "sha256": "4d93c4330a9a1dc74ef7fc928d0223e58a670637a6fd4208a9577955260e022c",
+        "blob": "22d77b4cb65ce20663766dcb27863047a440e479",
+        "byteLength": 68059,
+        "path": "docs/chapter-07/artwork/review/batch-b2/portrait-items-v02/I05b_pocket_periscope_inspect_v02_565x451.png"
+      },
+      {
+        "name": "P02_leisurely_gentleman_composite_v02_564x278.png",
+        "size": [
+          564,
+          278
+        ],
+        "mode": "RGB",
+        "sha256": "a45557c1bcfd1a11e061e37c52c67ee744f896af0fce31df8c70431dd7691d28",
+        "blob": "8c64d054a05018e432d97dda2780064822c0d838",
+        "byteLength": 253336,
+        "path": "docs/chapter-07/artwork/review/batch-b2/portrait-items-v02/P02_leisurely_gentleman_composite_v02_564x278.png"
+      },
+      {
+        "name": "P02a_bg_car_color_delta_mask_v02_564x278.png",
+        "size": [
+          564,
+          278
+        ],
+        "mode": "L",
+        "sha256": "0d688623e3a5911ad45f5218cf0fa9099ed7087f6cef82ccfaacdfb7c15e266a",
+        "blob": "3b018fb26b04f533e8842b46fb4df9f5d177a12c",
+        "byteLength": 348,
+        "path": "docs/chapter-07/artwork/review/batch-b2/portrait-items-v02/qa/P02a_bg_car_color_delta_mask_v02_564x278.png"
+      },
+      {
+        "name": "P02a_leisurely_gentleman_bg_v01_564x278.png",
+        "size": [
+          564,
+          278
+        ],
+        "mode": "RGB",
+        "sha256": "0ef0a321541165e6d6ed46faeb780713fce81416723a1b538a4897ad92014bdc",
+        "blob": "bb945ca951e11cd7f628b21e927e94e7638831f6",
+        "byteLength": 240265,
+        "path": "docs/chapter-07/artwork/review/batch-b2/portrait-items-v02/qa/P02a_leisurely_gentleman_bg_v01_564x278.png"
+      },
+      {
+        "name": "P02a_leisurely_gentleman_bg_v02_564x278.png",
+        "size": [
+          564,
+          278
+        ],
+        "mode": "RGB",
+        "sha256": "3dbc453c8f185cd6fd9764f50213c4348bc35fa43fb36192831d933af7b2a22c",
+        "blob": "442ca287abd03b906b79e2946ef1df58ed4ee5b4",
+        "byteLength": 240189,
+        "path": "docs/chapter-07/artwork/review/batch-b2/portrait-items-v02/P02a_leisurely_gentleman_bg_v02_564x278.png"
+      },
+      {
+        "name": "P02b_leisurely_gentleman_fg_v02_564x278.png",
+        "size": [
+          564,
+          278
+        ],
+        "mode": "RGBA",
+        "sha256": "77d2c24e9852450fa998f38b41e4167bffc25dceda4d7576e38a3263f61c65ff",
+        "blob": "413d7d0dc0ce88e485a8d61d206e77f5b2cf40c0",
+        "byteLength": 81859,
+        "alpha": [
+          0,
+          255
+        ],
+        "path": "docs/chapter-07/artwork/review/batch-b2/portrait-items-v02/P02b_leisurely_gentleman_fg_v02_564x278.png"
+      }
+    ]
+  },
+  "generationPrompts": [
+    {
+      "key": "bg",
+      "prompt": "Create a NEW original video game dialogue BACKGROUND ONLY, wide 2.03:1 composition, exactly the art style of the attached Out of Order original assets. The first reference is the approved Leisurely moving sidewalk scene; the second is the approved dialogue background, showing native portrait-level pixel density. Establish a closer eye-level viewpoint on that same 1960s glass-vaulted transportation exhibition: salmon-cream arch supports; blue glass grid; sage/teal moving walkway tread, glass and mint-chrome railing running towards a distant coral-red cream-roof automobile display, sunlit cream floor and greenhouse greenery. This is a separately authored conversation backplate, not an enlarged 314x206 scene. A person will overlay the left half, so keep the background coherent unobstructed and crop at bottom where foreground rail is behind the person. The right half establishes the rail and moving belt at closer eye level, not a distant main-scene long shot. No person anywhere, no signs, no text, no UI. Restrained period lighting, crisp natural color clusters and recognizable material ramps. True pixel-art style that will be nearest-neighbor sampled to 564x278 native; no blur, no painterly gradients, no coarse dithering, no continuous heavy outlines. Preserve palette and architecture from first reference.",
+      "referenceFiles": [
+        "B03_leisurely_sidewalk_v03_314x206.png",
+        "P01a_information_desk_bg_v01_564x278.png"
+      ],
+      "transparent": false
+    },
+    {
+      "key": "fg",
+      "prompt": "New original character foreground for Out of Order, TRANSPARENT BACKGROUND, wide 2.03:1 canvas at the approved dialogue portrait composition. Match the art direction, detail density and proportions of the attached approved portrait, but completely different character: a friendly elderly gentleman, approximately 70, hatless, sparse neatly brushed silver hair with receding hairline, warm natural face, small amiable smile, realistic mature face proportions and subtle wrinkles, mid-century light warm-grey/taupe sport coat, muted green tie, ivory shirt. The gentleman enjoys going round the leisurely moving sidewalk; he is a visitor, not an attendant, no uniform, badges or hat. Close upper-chest-up three-quarter view turned toward player, occupy LEFT 50% of wide canvas like the reference, face large and readable; head near top with 5% margin and shoulders naturally cropped by bottom boundary, no complete floating bust base. Right 50% must be fully transparent, no scene, no lettering, no props, no shadows on background. Excellent handmade crisp high-density pixel art, authentic natural anatomy and restrained material colors, soft but discrete pixel-cluster shading, no dark continuous decorative outlines or cartoon proportions. Intended for 564x278 native 1x display, no fake enlarged pixel blocks. Match reference's warm directional light and pixel density. Preserve actual alpha transparency.",
+      "referenceFiles": [
+        "P01_information_attendant_composite_v01_564x278.png"
+      ],
+      "transparent": true
+    },
+    {
+      "key": "fedora",
+      "prompt": "Original Out of Order collectible item sprite, actual fully transparent background. Render exactly the attached brown felt fedora from approved Business moving sidewalk, reference crop is the prop design authority: mid-brown warm chestnut felt, near-black charcoal grosgrain band, broad gently bent brim and creased pinched crown, three-quarter front angle with visible top of crown. Second reference shows the approved pixel craftsmanship and neutral inspection item style; do not include its screwdriver. Isolated single fedora in centered composition, entire hat with modest margin. No words, logos, hands, props or floor/shadow extending beyond silhouette. Strong silhouette read at 96x96; attractive enough for higher-resolution inspection. Match source's chestnut, caramel-lit rim, dark brown shadow underside, very dark charcoal band; no new ribbon, feather, contrasting bow or different brim. Handcrafted crisp high-density pixel art, deliberate broad coherent shade clusters, limited texture, no blurry interpolation, no excessive dithering, no heavy black outer stroke. Truly transparent background. This one source must support native slot and inspection views.",
+      "referenceFiles": [
+        "fedora_reference.png",
+        "I03b_flathead_screwdriver_inspect_v01_565x451.png"
+      ],
+      "transparent": true
+    },
+    {
+      "key": "periscope",
+      "prompt": "Original Out of Order collectible item sprite, actual fully transparent background. Exactly match the pocket periscope standing on the approved lost property table shown in cropped first reference: short straight narrow rectangular vertical olive-brass body with flat bevel/chamfer corners, dark brown narrow right edge, widened brass rectangular foot/base rim, black optical eyepiece protruding on left near top and opposed shorter dark optical housing on right slightly lower, distinct dark cylindrical rectangular lenses with gray metallic glint, same stepped silhouette. This is a quirky compact two-mirror pocket periscope, not a telescope, binocular, monocular, weapon, pipe or modern electronic camera. Second reference is approved item craftsmanship only. Isolated single device, whole object centered with margins; same three-quarter view as scene prop so its two optical ends can be seen. No text, buttons, logos, hand, other items, floor or external shadow. Authentic mid-century olive-brass painted and dark metal materials, warm olive/brass body muted, crisp coherent pixel shading and selective edge clusters. No noisy dithering, glossy photorealism or heavy black outlines. Strong recognizability at 96x96 and enough native detail for 565x451 inspection. Truly transparent background.",
+      "referenceFiles": [
+        "periscope_reference.png",
+        "I03b_flathead_screwdriver_inspect_v01_565x451.png"
+      ],
+      "transparent": true
+    },
+    {
+      "key": "fg2",
+      "prompt": "Refine the FIRST image (the hatless elderly gentleman cutout), retaining exactly its character, age, pose, expression, light gray taupe jacket, pale shirt and muted green necktie, and left aligned chest-up framing on 2:1 transparent canvas. Re-render as true classic adventure-game pixel art matching the SECOND and THIRD approved Out of Order character portraits in facial, clothing, and hair shading. These reference portraits have clean, sharply defined contiguous native shade clusters and discrete color planes: very little fine-grain realism or fabric texture, no speckled noise, no photographic skin texture, no soft airbrush; crisp small stepped edges, lifelike features not cartoon. Use deliberate broad planes with intermediate accent colors, natural eye and mouth detail, no heavy black contours. Keep same face scale, left alignment and shoulder cropping, newer 564x278 native 1x portrait art, right half blank actual transparency, no scene, no hat. Avoid coarse giant pixel blocks, low-res sprite enlargement or outline-heavy cartoon.",
+      "referenceFiles": [
+        "output/P02b_leisurely_gentleman_fg_v01_564x278.png",
+        "refs/P01_information_attendant_composite_v01_564x278.png",
+        "refs/A06_catering_supervisor_v02_composite.png"
+      ],
+      "transparent": true
+    },
+    {
+      "key": "fedora2",
+      "prompt": "Re-render the same exact brown felt fedora from the first and second reference, isolated with actual transparent background, on wide 5:4 canvas. First reference has correct shape/angle/size, but it is too coarse, with enormous block pixels. This is the detailed inventory inspection art, not an enlarged scene sprite. Render from scratch at ~565x451 logical pixels, preserving exact silhouette, slightly pinched creased chestnut felt crown, dark charcoal grosgrain band, continuous warm brown brim, same angle, same colors, same proportion and no new bow. Use the third image's finer authentic pixel-art detail density with smaller individual pixels, elegantly controlled shading planes to describe felt and hat folds, a lightly defined band groove and selective material highlights; smooth silhouette built from native pixel steps (1–3 logical px), never giant 8–12 pixel blocks; absolutely no noisy dithering, photos, gradients or continuous harsh outline. Center entire hat with margins. No text, hands, surface, backdrop or additional item. Real transparent background.",
+      "referenceFiles": [
+        "output/I04b_brown_fedora_inspect_v01_565x451.png",
+        "refs/fedora_reference.png",
+        "refs/I03b_flathead_screwdriver_inspect_v01_565x451.png"
+      ],
+      "transparent": true
+    },
+    {
+      "key": "periscope2",
+      "prompt": "Re-render the exact first pocket periscope design with a transparent background, matching the original approved tiny scene prop (second reference). Same silhouette, brass/olive rectangular upright body, flat top with chamfered corners, wider olive-brass foot, two opposite black optical housings with restrained specular grays, left one larger and higher than right. Keep same size ratios, angle and palette. This is high-detail inspection art at 565x451 logical px, not an enlarged scene icon; use the third reference's finer stepped edge detail (1–3 native pixels), deliberate coherent color ramps to clarify the metal rims, lens glass and body edge. Restrained clean material detail, no large fake-pixel cubes, no photorealism, no granular noise, no knobs, lettering, hands, logos or other props. Isolated whole object centered with modest margins, transparent actual alpha. Do not redesign the periscope.",
+      "referenceFiles": [
+        "output/I05b_pocket_periscope_inspect_v01_565x451.png",
+        "refs/periscope_reference.png",
+        "refs/I03b_flathead_screwdriver_inspect_v01_565x451.png"
+      ],
+      "transparent": true
+    }
+  ],
+  "next": "Owner review as a single B2 portrait/inventory package. On approval, stamp exact selected bytes in register and proceed to Batch C: demonstration automobile, preserving B1 colors, B09/B10 spatial context and automatic chauffeur/no driver/no steering wheel/no pedals."
+}

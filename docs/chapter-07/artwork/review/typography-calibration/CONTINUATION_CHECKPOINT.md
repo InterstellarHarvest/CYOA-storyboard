@@ -1,0 +1,5 @@
+# Chapter 7 Artwork PMO — typography correction checkpoint
+
+Repository InterstellarHarvest/CYOA-storyboard, review branch art/ch07-going-nowhere-review-20261216. Parent 0c046f3153ee437399b645acd02a15494371a4a1 (E12 and E reconciliation). Containing commit updates only pending E01/E06/E09/E12 review references and typography evidence. The [prior E checkpoint](../e-reconciliation/CONTINUATION_CHECKPOINT.md) is still authoritative for all non-typography rulings and scope. E01 v03, E06 nine v02 states, E09 both v02 states, E12 v02 use corrected single-pixel I/T stems. E11 and every historical approved image unchanged. Corrected font font4x7_regular.json; use one-native-pixel letter strokes for future signage; no double center stems. Current pending asset refs, prior approved selections, source overlays and timeline preserved; no activation.
+
+Next F01: Pneumatic Parcel Transportation exhibit. Read compact nodes and CH7_ARTWORK_REGISTER.json; continue sensible batches. Exact numeric context capacity unavailable. No narrative, gameplay binding, canonical paths, merge or deploy.

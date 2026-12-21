@@ -1,0 +1,2954 @@
+{
+  "schema": "ch7-installation-manifest-v1",
+  "about": "Storyboard-only proof that every installed Chapter 7 image is the exact owner-approved native PNG of the locked manifest. Written by tools/sync/ch7-art-integration.mjs; re-checked by tools/storyboard/qa-ch7-artwork.mjs.",
+  "bindings": "docs/chapter-07/artwork/CH7_CANONICAL_BINDINGS_20261219.json",
+  "approvedManifest": "docs/chapter-07/artwork/integration-handoff/CH7_APPROVED_ART_BINDINGS.json",
+  "approvedManifestSHA256": "27825751dd51d1a6bcb0c8c48aa853382998ec98ec78cc40a165a5dc2ad6d69f",
+  "records": [
+    {
+      "key": "scenes:transportation/exterior",
+      "kind": "scene",
+      "source": "docs/chapter-07/artwork/review/batch-a/A01_exterior_v01_314x206.png",
+      "sourceCommit": "0842d88fa77f702e4958cbfadc9d3ccc7d9c5096",
+      "sourceGitBlob": "bdbca4d9fd05fa012eab7cf1c633ea56e7e1142b",
+      "sha256": "c793dc306f1507e3c474b5796fc088491a58b8f1b7e57de76e886e0ad77439b1",
+      "size": [
+        314,
+        206
+      ],
+      "destination": "assets/selected/pending-integration/scenes/transportation/exterior.png"
+    },
+    {
+      "key": "scenes:transportation/concourse",
+      "kind": "scene",
+      "source": "docs/chapter-07/artwork/review/batch-a/A02_concourse_v02_314x206.png",
+      "sourceCommit": "e67abc8b3b3c57b29c56b10c32526f3f87a3096e",
+      "sourceGitBlob": "c765653cc8c6835d0f2f9486e3e49bb4488f359d",
+      "sha256": "9aa56823095d5df4cb3bc79d30e9b9f69cbc62794e9ab4d0cc73e501dc15d50b",
+      "size": [
+        314,
+        206
+      ],
+      "destination": "assets/selected/pending-integration/scenes/transportation/concourse.png"
+    },
+    {
+      "key": "scenes:transportation/information_desk",
+      "kind": "scene",
+      "source": "docs/chapter-07/artwork/review/batch-a/A02_concourse_v02_314x206.png",
+      "sourceCommit": "e67abc8b3b3c57b29c56b10c32526f3f87a3096e",
+      "sourceGitBlob": "c765653cc8c6835d0f2f9486e3e49bb4488f359d",
+      "sha256": "9aa56823095d5df4cb3bc79d30e9b9f69cbc62794e9ab4d0cc73e501dc15d50b",
+      "size": [
+        314,
+        206
+      ],
+      "destination": "assets/selected/pending-integration/scenes/transportation/information_desk.png"
+    },
+    {
+      "key": "scenes:transportation/information_desk#portraitBackground",
+      "kind": "portrait-background",
+      "source": "docs/chapter-07/artwork/review/batch-a/P01a_information_desk_bg_v01_564x278.png",
+      "sourceCommit": "0842d88fa77f702e4958cbfadc9d3ccc7d9c5096",
+      "sourceGitBlob": "2629dba3fcfcd796c307e5080c972c96b8134887",
+      "sha256": "6c4f9a5059b809866a4cad3d6bcf942bb2e8e9e8204b67b1a3d735d09b6b667d",
+      "size": [
+        564,
+        278
+      ],
+      "destination": "assets/selected/pending-integration/scenes/transportation/information_desk/portraitBackground.png"
+    },
+    {
+      "key": "scenes:transportation/departures_board",
+      "kind": "scene",
+      "source": "docs/chapter-07/artwork/review/batch-a/A04a_departures_demo_v01_314x206.png",
+      "sourceCommit": "0842d88fa77f702e4958cbfadc9d3ccc7d9c5096",
+      "sourceGitBlob": "19602f9c631fd119de17ca3f06d5dc6c8d524ce7",
+      "sha256": "f3acf8fcd7d2aa4854c0d260ec62e678ab7f834c092260d4568bc36806ff7b15",
+      "size": [
+        314,
+        206
+      ],
+      "destination": "assets/selected/pending-integration/scenes/transportation/departures_board.png"
+    },
+    {
+      "key": "scenes:transportation/departures_board#states:actual",
+      "kind": "scene-state",
+      "source": "docs/chapter-07/artwork/review/batch-a/A04b_departures_actual_v01_314x206.png",
+      "sourceCommit": "0842d88fa77f702e4958cbfadc9d3ccc7d9c5096",
+      "sourceGitBlob": "70c9a26a76939553a87547aa0f68f37e6f133fac",
+      "sha256": "1f2a0b8df3a8292e7ddcc931b310605831d635c7534368d0450d0195febd71ee",
+      "size": [
+        314,
+        206
+      ],
+      "destination": "assets/selected/pending-integration/scenes/transportation/departures_board/states/actual.png"
+    },
+    {
+      "key": "scenes:transportation/departures_panel",
+      "kind": "scene",
+      "source": "docs/chapter-07/artwork/review/batch-a/A05a_panel_screwdriver_present_v02_314x206.png",
+      "sourceCommit": "e67abc8b3b3c57b29c56b10c32526f3f87a3096e",
+      "sourceGitBlob": "9c5e66af24857c72105eda94602270827b8565e2",
+      "sha256": "83e6d509f40b2b4f0ff5b067044f5f4db48947492c4a2221e02835829a1d9dd6",
+      "size": [
+        314,
+        206
+      ],
+      "destination": "assets/selected/pending-integration/scenes/transportation/departures_panel.png"
+    },
+    {
+      "key": "scenes:transportation/departures_panel#states:screwdriver_removed",
+      "kind": "scene-state",
+      "source": "docs/chapter-07/artwork/review/batch-a/A05b_panel_screwdriver_absent_v01_314x206.png",
+      "sourceCommit": "0842d88fa77f702e4958cbfadc9d3ccc7d9c5096",
+      "sourceGitBlob": "4c496d440b0bcc398cfc399cdf541b6d3e2c86ba",
+      "sha256": "8ab8d63fab0e791baffa2d9ad52982b52803bae4fe0d45787c25e5dcd654bbea",
+      "size": [
+        314,
+        206
+      ],
+      "destination": "assets/selected/pending-integration/scenes/transportation/departures_panel/states/screwdriver_removed.png"
+    },
+    {
+      "key": "scenes:transportation/departures_panel#states:selector_actual",
+      "kind": "scene-state",
+      "source": "docs/chapter-07/artwork/review/batch-a/followup/A05c_panel_actual_screwdriver_present_v01_314x206.png",
+      "sourceCommit": "4f7b3375c4a8080eca7f02b53f43476dda2fee4b",
+      "sourceGitBlob": "ab4a9fd965607a247232621f70fe0c861ac39147",
+      "sha256": "a46e0344eecd2467caac1ac15d770f3981fc8e46f61887e070ec972d171a463d",
+      "size": [
+        314,
+        206
+      ],
+      "destination": "assets/selected/pending-integration/scenes/transportation/departures_panel/states/selector_actual.png"
+    },
+    {
+      "key": "scenes:transportation/departures_panel#states:selector_actual_screwdriver_removed",
+      "kind": "scene-state",
+      "source": "docs/chapter-07/artwork/review/batch-a/followup/A05d_panel_actual_screwdriver_absent_v01_314x206.png",
+      "sourceCommit": "4f7b3375c4a8080eca7f02b53f43476dda2fee4b",
+      "sourceGitBlob": "a0e28a0c2a21e6961a537a95989b56b14c3b091d",
+      "sha256": "91260050ea6af18111babad8df10e8112fa2a854c10671127a7344a92ec53287",
+      "size": [
+        314,
+        206
+      ],
+      "destination": "assets/selected/pending-integration/scenes/transportation/departures_panel/states/selector_actual_screwdriver_removed.png"
+    },
+    {
+      "key": "scenes:transportation/promenade",
+      "kind": "scene",
+      "source": "docs/chapter-07/artwork/review/batch-b1/car-color-v03/B01_promenade_v03_314x206.png",
+      "sourceCommit": "30d4a37d00eda17f6915d5d0f67becb3b130d2da",
+      "sourceGitBlob": "75900bc0ba85ded16daf8f7c898eee77dff1c2d2",
+      "sha256": "72f5503550ad0cb724daf43d404e749be5d3e356f1de40cb395b3d9c64b05718",
+      "size": [
+        314,
+        206
+      ],
+      "destination": "assets/selected/pending-integration/scenes/transportation/promenade.png"
+    },
+    {
+      "key": "scenes:transportation/promenade#states:economy",
+      "kind": "scene-state",
+      "source": "docs/chapter-07/artwork/review/batch-b1/car-color-v03/B01b_promenade_economy_v03_314x206.png",
+      "sourceCommit": "30d4a37d00eda17f6915d5d0f67becb3b130d2da",
+      "sourceGitBlob": "79f4bc5eb65adcca4c6ef051c5c871c529e30f1b",
+      "sha256": "841444aa3dffff7da841e8d5765d3d860bc90c7e4baa2b2b7398bb263c52fca7",
+      "size": [
+        314,
+        206
+      ],
+      "destination": "assets/selected/pending-integration/scenes/transportation/promenade/states/economy.png"
+    },
+    {
+      "key": "scenes:transportation/sidewalks",
+      "kind": "scene",
+      "source": "docs/chapter-07/artwork/review/batch-b1/car-color-v03/B01_promenade_v03_314x206.png",
+      "sourceCommit": "30d4a37d00eda17f6915d5d0f67becb3b130d2da",
+      "sourceGitBlob": "75900bc0ba85ded16daf8f7c898eee77dff1c2d2",
+      "sha256": "72f5503550ad0cb724daf43d404e749be5d3e356f1de40cb395b3d9c64b05718",
+      "size": [
+        314,
+        206
+      ],
+      "destination": "assets/selected/pending-integration/scenes/transportation/sidewalks.png"
+    },
+    {
+      "key": "scenes:transportation/sidewalks#states:economy",
+      "kind": "scene-state",
+      "source": "docs/chapter-07/artwork/review/batch-b1/car-color-v03/B01b_promenade_economy_v03_314x206.png",
+      "sourceCommit": "30d4a37d00eda17f6915d5d0f67becb3b130d2da",
+      "sourceGitBlob": "79f4bc5eb65adcca4c6ef051c5c871c529e30f1b",
+      "sha256": "841444aa3dffff7da841e8d5765d3d860bc90c7e4baa2b2b7398bb263c52fca7",
+      "size": [
+        314,
+        206
+      ],
+      "destination": "assets/selected/pending-integration/scenes/transportation/sidewalks/states/economy.png"
+    },
+    {
+      "key": "scenes:transportation/leisurely_sidewalk",
+      "kind": "scene",
+      "source": "docs/chapter-07/artwork/review/batch-b1/car-color-v03/B03_leisurely_sidewalk_v03_314x206.png",
+      "sourceCommit": "30d4a37d00eda17f6915d5d0f67becb3b130d2da",
+      "sourceGitBlob": "cbe61eaa6980a269322a4f169b12efe49ff1b124",
+      "sha256": "743ff3da76d589e0cf8d76d8d93d5d6d2bf1490efbc9509e7b91e0c5b002fea5",
+      "size": [
+        314,
+        206
+      ],
+      "destination": "assets/selected/pending-integration/scenes/transportation/leisurely_sidewalk.png"
+    },
+    {
+      "key": "scenes:transportation/leisurely_sidewalk#portraitBackground",
+      "kind": "portrait-background",
+      "source": "docs/chapter-07/artwork/review/batch-b2/portrait-items-v02/P02a_leisurely_gentleman_bg_v02_564x278.png",
+      "sourceCommit": "5ba13d6a5b4d13f15ebc415a5c303b7e2e65be6c",
+      "sourceGitBlob": "442ca287abd03b906b79e2946ef1df58ed4ee5b4",
+      "sha256": "3dbc453c8f185cd6fd9764f50213c4348bc35fa43fb36192831d933af7b2a22c",
+      "size": [
+        564,
+        278
+      ],
+      "destination": "assets/selected/pending-integration/scenes/transportation/leisurely_sidewalk/portraitBackground.png"
+    },
+    {
+      "key": "scenes:transportation/business_sidewalk",
+      "kind": "scene",
+      "source": "docs/chapter-07/artwork/review/batch-b1/car-color-v03/B04_business_sidewalk_v03_314x206.png",
+      "sourceCommit": "30d4a37d00eda17f6915d5d0f67becb3b130d2da",
+      "sourceGitBlob": "79a801f1d3c15ac5687822f73850ce1afc15543e",
+      "sha256": "148c14f829660de6a0eecd6c17212ed6146c5883ca63f7779bacb68088c43a56",
+      "size": [
+        314,
+        206
+      ],
+      "destination": "assets/selected/pending-integration/scenes/transportation/business_sidewalk.png"
+    },
+    {
+      "key": "scenes:transportation/business_sidewalk#states:fedora_absent",
+      "kind": "scene-state",
+      "source": "docs/chapter-07/artwork/review/batch-b1/car-color-v03/B04b_business_sidewalk_fedora_absent_v03_314x206.png",
+      "sourceCommit": "30d4a37d00eda17f6915d5d0f67becb3b130d2da",
+      "sourceGitBlob": "2f62860c1eef3152a42da332a10489599c0c2b64",
+      "sha256": "2812c6065256b6dce1578592a1a1c1896dea42cabe4d74e87aaf73f8e0d9a623",
+      "size": [
+        314,
+        206
+      ],
+      "destination": "assets/selected/pending-integration/scenes/transportation/business_sidewalk/states/fedora_absent.png"
+    },
+    {
+      "key": "scenes:transportation/executive_entrance",
+      "kind": "scene",
+      "source": "docs/chapter-07/artwork/review/batch-b1/car-color-v03/B05_executive_boarding_v03_314x206.png",
+      "sourceCommit": "30d4a37d00eda17f6915d5d0f67becb3b130d2da",
+      "sourceGitBlob": "323c67af58c63678080d2170a570edf36ff0a369",
+      "sha256": "801eadb4df9ed072ceb17c1684b4d7f49c9433d81b5ba80608ebed5cfb2e75d4",
+      "size": [
+        314,
+        206
+      ],
+      "destination": "assets/selected/pending-integration/scenes/transportation/executive_entrance.png"
+    },
+    {
+      "key": "scenes:transportation/executive_sidewalk",
+      "kind": "scene",
+      "source": "docs/chapter-07/artwork/review/batch-b1/car-color-v03/B06_executive_sidewalk_v03_314x206.png",
+      "sourceCommit": "30d4a37d00eda17f6915d5d0f67becb3b130d2da",
+      "sourceGitBlob": "382fd5b636a32dcc80b84630151443ce191efbbd",
+      "sha256": "72d3eadd1c4846e6f4915a37f0678d33339746043df7286a1b7a766feb55267c",
+      "size": [
+        314,
+        206
+      ],
+      "destination": "assets/selected/pending-integration/scenes/transportation/executive_sidewalk.png"
+    },
+    {
+      "key": "scenes:transportation/executive_sidewalk#states:stopped",
+      "kind": "scene-state",
+      "source": "docs/chapter-07/artwork/review/batch-b2/targeted-v03/B06_stopped_v03_314x206.png",
+      "sourceCommit": "6cf4e0016565cf77eadbb92696a6c77857bad89d",
+      "sourceGitBlob": "2c57b5a2021e40aad95c8b0a80d498885a9dc083",
+      "sha256": "11e7162873d7b6d14167a2d3cb1ab1b3874b3d3d1d2cf2f4206e27e9d51dca7e",
+      "size": [
+        314,
+        206
+      ],
+      "destination": "assets/selected/pending-integration/scenes/transportation/executive_sidewalk/states/stopped.png"
+    },
+    {
+      "key": "scenes:transportation/sidewalk_controls",
+      "kind": "scene",
+      "source": "docs/chapter-07/artwork/review/batch-b2/targeted-v03/B07_control_cabinet_v03_314x206.png",
+      "sourceCommit": "6cf4e0016565cf77eadbb92696a6c77857bad89d",
+      "sourceGitBlob": "10e9bacf77c0993e9a21bec8dfc50f0868432348",
+      "sha256": "9a2dd89762ee00f719e7d720d8959af028b1e262bbf0dd2073bb250d559034f7",
+      "size": [
+        314,
+        206
+      ],
+      "destination": "assets/selected/pending-integration/scenes/transportation/sidewalk_controls.png"
+    },
+    {
+      "key": "scenes:transportation/sidewalk_controls#states:economy",
+      "kind": "scene-state",
+      "source": "docs/chapter-07/artwork/review/batch-b2/targeted-v03/B07_economy_v03_314x206.png",
+      "sourceCommit": "6cf4e0016565cf77eadbb92696a6c77857bad89d",
+      "sourceGitBlob": "ef6a466b6d04fefd248a648df3efffa90efb1d85",
+      "sha256": "073b68e30240b0b6e331e6c4b29a6bc7b89846072cca05213b9d072cca9bb149",
+      "size": [
+        314,
+        206
+      ],
+      "destination": "assets/selected/pending-integration/scenes/transportation/sidewalk_controls/states/economy.png"
+    },
+    {
+      "key": "scenes:transportation/sidewalk_controls#states:equalized",
+      "kind": "scene-state",
+      "source": "docs/chapter-07/artwork/review/batch-b2/targeted-v03/B07_equalized_v03_314x206.png",
+      "sourceCommit": "6cf4e0016565cf77eadbb92696a6c77857bad89d",
+      "sourceGitBlob": "e4f30cf8bec0ed60f56adf3a8558517336328f27",
+      "sha256": "1eca157670b8e695e23a8ba46bb3ee832eea434ef1dc1746586f22f94b799b64",
+      "size": [
+        314,
+        206
+      ],
+      "destination": "assets/selected/pending-integration/scenes/transportation/sidewalk_controls/states/equalized.png"
+    },
+    {
+      "key": "scenes:transportation/sidewalk_controls#states:locked",
+      "kind": "scene-state",
+      "source": "docs/chapter-07/artwork/review/batch-b2/targeted-v03/B07_locked_v03_314x206.png",
+      "sourceCommit": "6cf4e0016565cf77eadbb92696a6c77857bad89d",
+      "sourceGitBlob": "22e5864a7a1555095c0fa961e7f71dfa745ec911",
+      "sha256": "ad04f6d6bce4e03765b8cea36876375b608e123413ba078a2724b42fd18f9e64",
+      "size": [
+        314,
+        206
+      ],
+      "destination": "assets/selected/pending-integration/scenes/transportation/sidewalk_controls/states/locked.png"
+    },
+    {
+      "key": "scenes:transportation/manual_walkway",
+      "kind": "scene",
+      "source": "docs/chapter-07/artwork/review/batch-b2/environments-v02/B08_manual_walkway_v02_314x206.png",
+      "sourceCommit": "c84cb785a135f493e1adbb7a3819d85daf74945a",
+      "sourceGitBlob": "e38ec65c9fa6f52004de8d63d063db00924e8c61",
+      "sha256": "9d1c581efcb257e9991b104941cb8984cfda4bd0d2d50514c5382638aaa4b0ba",
+      "size": [
+        314,
+        206
+      ],
+      "destination": "assets/selected/pending-integration/scenes/transportation/manual_walkway.png"
+    },
+    {
+      "key": "scenes:transportation/auto_approach",
+      "kind": "scene",
+      "source": "docs/chapter-07/artwork/review/batch-b2/environments-v02/B09_auto_approach_v02_314x206.png",
+      "sourceCommit": "c84cb785a135f493e1adbb7a3819d85daf74945a",
+      "sourceGitBlob": "a04b9dec0a02574469a0532488348692861f8767",
+      "sha256": "89f1047d022d23c563ba888acd847f62f8bde7dafb99aed7576337ef1bb709e7",
+      "size": [
+        314,
+        206
+      ],
+      "destination": "assets/selected/pending-integration/scenes/transportation/auto_approach.png"
+    },
+    {
+      "key": "scenes:transportation/lost_property",
+      "kind": "scene",
+      "source": "docs/chapter-07/artwork/review/batch-b2/environments-v02/B10_lost_property_v02_314x206.png",
+      "sourceCommit": "c84cb785a135f493e1adbb7a3819d85daf74945a",
+      "sourceGitBlob": "12d498e53df2d4708287a1650704929e1c5525f1",
+      "sha256": "b9a66a12703ffec48a1738d5debec87f0d12a317be3c88179e270dac059c865e",
+      "size": [
+        314,
+        206
+      ],
+      "destination": "assets/selected/pending-integration/scenes/transportation/lost_property.png"
+    },
+    {
+      "key": "scenes:transportation/automobile",
+      "kind": "scene",
+      "source": "docs/chapter-07/artwork/review/batch-c1/C01_automobile_v01_314x206.png",
+      "sourceCommit": "4fd824441dabb562d4850cda294fd2ad3e99d37f",
+      "sourceGitBlob": "1f6080833c22b4ca200272d172c579cbea9a9fb3",
+      "sha256": "167e158abd4b645dbe61829e5f5651294d493d6d9377843dc66cfbc07e47341d",
+      "size": [
+        314,
+        206
+      ],
+      "destination": "assets/selected/pending-integration/scenes/transportation/automobile.png"
+    },
+    {
+      "key": "scenes:transportation/automobile#portraitBackground",
+      "kind": "portrait-background",
+      "source": "docs/chapter-07/artwork/review/salesman-portrait/P03a_salesman_bg_v01_564x278.png",
+      "sourceCommit": "360b888ef822c940f8bf491bf179beabce015c46",
+      "sourceGitBlob": "de69d72b25e1eae02079117332c6b10cbbed738b",
+      "sha256": "7faa3bf51beff0e6cf1736e5f2316b70d6f698c83b545f8da3ed559fb6d0a066",
+      "size": [
+        564,
+        278
+      ],
+      "destination": "assets/selected/pending-integration/scenes/transportation/automobile/portraitBackground.png"
+    },
+    {
+      "key": "scenes:transportation/automobile#states:door_open",
+      "kind": "scene-state",
+      "source": "docs/chapter-07/artwork/review/batch-c1/C01b_automobile_door_open_v01_314x206.png",
+      "sourceCommit": "4fd824441dabb562d4850cda294fd2ad3e99d37f",
+      "sourceGitBlob": "46833d01c8ad48ceede7fdbfe4080c46df5ee89b",
+      "sha256": "f37ca40a6f5fe1ee529b8a44128cd2c45367116c924f7d5e33963e2aeb2edcf3",
+      "size": [
+        314,
+        206
+      ],
+      "destination": "assets/selected/pending-integration/scenes/transportation/automobile/states/door_open.png"
+    },
+    {
+      "key": "scenes:transportation/car_interior",
+      "kind": "scene",
+      "source": "docs/chapter-07/artwork/review/approved-material-palette-audit/revisions/C02_car_interior_v05_end_panel_sage_candidate_314x206.png",
+      "sourceCommit": "54f53471181d87cb19e8a4b9147f97c188771c37",
+      "sourceGitBlob": "8ab77890539df9a62688af09c555d34a6b72bc69",
+      "sha256": "9039d089fc246ee708d5828a439f0e22c5dbe49f7db18b0ca9802e6f8f6236a9",
+      "size": [
+        314,
+        206
+      ],
+      "destination": "assets/selected/pending-integration/scenes/transportation/car_interior.png"
+    },
+    {
+      "key": "scenes:transportation/car_toilet",
+      "kind": "scene",
+      "source": "docs/chapter-07/artwork/review/approved-material-palette-audit/revisions/C03_toilet_reveal_v02_end_panel_sage_candidate_314x206.png",
+      "sourceCommit": "54f53471181d87cb19e8a4b9147f97c188771c37",
+      "sourceGitBlob": "561e6746ccba51b188113f08fd49290e5e2d5154",
+      "sha256": "15f27674d9e8e5a6a3b150f8b93550b3e8b5861808cb62495fff4fbf16f68440",
+      "size": [
+        314,
+        206
+      ],
+      "destination": "assets/selected/pending-integration/scenes/transportation/car_toilet.png"
+    },
+    {
+      "key": "scenes:transportation/car_toilet#states:underseat",
+      "kind": "scene-state",
+      "source": "docs/chapter-07/artwork/review/c03-c04-consistency/C03e_underseat_mechanism_v02_end_panel_314x206.png",
+      "sourceCommit": "4f3d2239873ff763c4be434230917bd7db5805fa",
+      "sourceGitBlob": "e0c694d42a6c19bca9475dc1dae83cd2385b09cb",
+      "sha256": "b29a8ac79dd12408f6854d9b94342b12c1af90a48fca166d0f982000fd2b6cd0",
+      "size": [
+        314,
+        206
+      ],
+      "destination": "assets/selected/pending-integration/scenes/transportation/car_toilet/states/underseat.png"
+    },
+    {
+      "key": "scenes:transportation/car_toilet_hazard",
+      "kind": "scene",
+      "source": "docs/chapter-07/artwork/review/approved-material-palette-audit/dependent-revisions/C04a_automatic_sanitation_v02_end_panel_sage_calibrated_314x206.png",
+      "sourceCommit": "52b70d80abc9af93003a63e22ff1fc882eeac5ae",
+      "sourceGitBlob": "6105491e72a19da5ce9a168d38b20ac3958c69ec",
+      "sha256": "d29aa6adb316c0b5c55d1ce4c9fd56d3c7b74bd65adcda714922498b8b94f581",
+      "size": [
+        314,
+        206
+      ],
+      "destination": "assets/selected/pending-integration/scenes/transportation/car_toilet_hazard.png"
+    },
+    {
+      "key": "scenes:transportation/car_toilet_hazard#states:purge_warning",
+      "kind": "scene-state",
+      "source": "docs/chapter-07/artwork/review/approved-material-palette-audit/dependent-revisions/C04b_purge_warning_v02_end_panel_sage_calibrated_314x206.png",
+      "sourceCommit": "52b70d80abc9af93003a63e22ff1fc882eeac5ae",
+      "sourceGitBlob": "4d0d94e2a4d9ea95d89136f40e7115eddc4a7782",
+      "sha256": "5db1de62cb563b58947da845ebfc06ce96e4a3a23d2b79ed2232c77315170a86",
+      "size": [
+        314,
+        206
+      ],
+      "destination": "assets/selected/pending-integration/scenes/transportation/car_toilet_hazard/states/purge_warning.png"
+    },
+    {
+      "key": "scenes:transportation/car_toilet_hazard#states:purge_obstruction",
+      "kind": "scene-state",
+      "source": "docs/chapter-07/artwork/review/approved-material-palette-audit/dependent-revisions/C04c_purge_obstruction_v02_end_panel_sage_calibrated_314x206.png",
+      "sourceCommit": "52b70d80abc9af93003a63e22ff1fc882eeac5ae",
+      "sourceGitBlob": "4a7b92d68e788cd4c4296d4d2c9dc7fd3bad9352",
+      "sha256": "4fac8cf13fc556c7dc155336aa66f0ec00ca05643567707dec83b4177350c0e6",
+      "size": [
+        314,
+        206
+      ],
+      "destination": "assets/selected/pending-integration/scenes/transportation/car_toilet_hazard/states/purge_obstruction.png"
+    },
+    {
+      "key": "scenes:transportation/car_suspension",
+      "kind": "scene",
+      "source": "docs/chapter-07/artwork/review/approved-material-palette-audit/dependent-revisions/C05a_suspension_lowered_v01_sage_calibrated_314x206.png",
+      "sourceCommit": "52b70d80abc9af93003a63e22ff1fc882eeac5ae",
+      "sourceGitBlob": "ed1148eaa029a6e5dc3e9d0592201cea63745914",
+      "sha256": "8e319bbedd3d6990989db7b7300819964dd73a089fdddf37e94e9f48859424ab",
+      "size": [
+        314,
+        206
+      ],
+      "destination": "assets/selected/pending-integration/scenes/transportation/car_suspension.png"
+    },
+    {
+      "key": "scenes:transportation/car_suspension#states:right_raised",
+      "kind": "scene-state",
+      "source": "docs/chapter-07/artwork/review/approved-material-palette-audit/dependent-revisions/C05c_suspension_right_raised_v01_sage_calibrated_314x206.png",
+      "sourceCommit": "52b70d80abc9af93003a63e22ff1fc882eeac5ae",
+      "sourceGitBlob": "a44474f0339ccf86389d8fcf98dd4081b4b69619",
+      "sha256": "2eabff463b3ab67ceeaf2c28777dc64bccc53e64d60872b7353705fae7866e65",
+      "size": [
+        314,
+        206
+      ],
+      "destination": "assets/selected/pending-integration/scenes/transportation/car_suspension/states/right_raised.png"
+    },
+    {
+      "key": "scenes:transportation/car_suspension#states:left_raised",
+      "kind": "scene-state",
+      "source": "docs/chapter-07/artwork/review/approved-material-palette-audit/dependent-revisions/C05b_suspension_left_raised_v01_sage_calibrated_314x206.png",
+      "sourceCommit": "52b70d80abc9af93003a63e22ff1fc882eeac5ae",
+      "sourceGitBlob": "dc54363e736a01b3259c350f44eba9149bad7393",
+      "sha256": "cc4f27fa3ff6c914ed4e44f7b7cc6f475564e35e5c212c5875d75f8fb06245e1",
+      "size": [
+        314,
+        206
+      ],
+      "destination": "assets/selected/pending-integration/scenes/transportation/car_suspension/states/left_raised.png"
+    },
+    {
+      "key": "scenes:transportation/taxi_stand",
+      "kind": "scene",
+      "source": "docs/chapter-07/artwork/review/taxi-stand-pilot/D01_taxi_stand_v01_314x206.png",
+      "sourceCommit": "dcef36b9e25d716569b968f76f9a0a908b241cc8",
+      "sourceGitBlob": "c4f84449ecb6f9f9cb2612f4ebcd1cfb4e34afa1",
+      "sha256": "8329a136fa7d74294d010dca9e16501f51c148a91bc71f592a3e9227eaadc261",
+      "size": [
+        314,
+        206
+      ],
+      "destination": "assets/selected/pending-integration/scenes/transportation/taxi_stand.png"
+    },
+    {
+      "key": "scenes:transportation/taxi_driver",
+      "kind": "scene",
+      "source": "docs/chapter-07/artwork/review/taxi-driver-pilot/D02a_driver_greeting_v01_314x206.png",
+      "sourceCommit": "811fffb76bfbf2f5f72016e9fe94c883f2d2e145",
+      "sourceGitBlob": "50c7b66783e10d10fd81c8b0db07783a2db6ef29",
+      "sha256": "64338f428aa821130e5089e131862ee1a1bad5ce76026b01daedcafd6025a8b5",
+      "size": [
+        314,
+        206
+      ],
+      "destination": "assets/selected/pending-integration/scenes/transportation/taxi_driver.png"
+    },
+    {
+      "key": "scenes:transportation/taxi_driver#portraitBackground",
+      "kind": "portrait-background",
+      "source": "docs/chapter-07/artwork/review/taxi-driver-portrait/P05a_ModelC_bg_v01_564x278.png",
+      "sourceCommit": "f5fb235e51057087c926609d8d8e88192c638c37",
+      "sourceGitBlob": "8eef9a004f4b81f40a7acd183c491bdfd6eaeda0",
+      "sha256": "baf7a3d463a4e1e98fa63a199a706e24cae6a4be26bf5c354442a405b50df652",
+      "size": [
+        564,
+        278
+      ],
+      "destination": "assets/selected/pending-integration/scenes/transportation/taxi_driver/portraitBackground.png"
+    },
+    {
+      "key": "scenes:transportation/taxi_driver#states:head_rotated",
+      "kind": "scene-state",
+      "source": "docs/chapter-07/artwork/review/taxi-driver-pilot/D02b_driver_head_turned_v01_314x206.png",
+      "sourceCommit": "811fffb76bfbf2f5f72016e9fe94c883f2d2e145",
+      "sourceGitBlob": "67c7e0d7afea33e2c51209807cc55b52efba3b9a",
+      "sha256": "166a0b9829769aa9bd6bdf7aef329887bcd8c718acdd51a2e16962e29adce840",
+      "size": [
+        314,
+        206
+      ],
+      "destination": "assets/selected/pending-integration/scenes/transportation/taxi_driver/states/head_rotated.png"
+    },
+    {
+      "key": "scenes:transportation/taxi_interior",
+      "kind": "scene",
+      "source": "docs/chapter-07/artwork/review/taxi-rear-cabin/v02/D03a_taxi_head_forward_v02_314x206.png",
+      "sourceCommit": "695a4437efb26ddbf8492d871fe5ecb371b92905",
+      "sourceGitBlob": "4c7809a97a11c1023178a1507598cc0f78d6ed3b",
+      "sha256": "e6e9ed1ffa5b22ae2030e9e23d7471d06e2ffe75fb96a831153917b155a24c88",
+      "size": [
+        314,
+        206
+      ],
+      "destination": "assets/selected/pending-integration/scenes/transportation/taxi_interior.png"
+    },
+    {
+      "key": "scenes:transportation/taxi_interior#states:loop_landmarks",
+      "kind": "scene-state",
+      "source": "docs/chapter-07/artwork/review/taxi-rear-cabin/v02/D03c_loop_landmarks_forward_v02_314x206.png",
+      "sourceCommit": "695a4437efb26ddbf8492d871fe5ecb371b92905",
+      "sourceGitBlob": "ff14df11077284e29419ab7f66b087005494f3d2",
+      "sha256": "e4ea5c9feaa0aee67f13ec450c5aea4d43defa670fc2c61dab6816609c889b72",
+      "size": [
+        314,
+        206
+      ],
+      "destination": "assets/selected/pending-integration/scenes/transportation/taxi_interior/states/loop_landmarks.png"
+    },
+    {
+      "key": "scenes:transportation/taxi_interior#states:arrival_rearward",
+      "kind": "scene-state",
+      "source": "docs/chapter-07/artwork/review/taxi-rear-cabin/v02/D03f_arrival_door_open_rearward_v02_314x206.png",
+      "sourceCommit": "695a4437efb26ddbf8492d871fe5ecb371b92905",
+      "sourceGitBlob": "bc1bffa63ac3be3acb8b4cbe61e400a8ccac8c8f",
+      "sha256": "c11bb28343d9b9233be87fbaae3459c195cdded21141defe8e42ad438fefe921",
+      "size": [
+        314,
+        206
+      ],
+      "destination": "assets/selected/pending-integration/scenes/transportation/taxi_interior/states/arrival_rearward.png"
+    },
+    {
+      "key": "scenes:transportation/monorail_exterior",
+      "kind": "scene",
+      "source": "docs/chapter-07/artwork/review/typography-calibration/e01/E01_monorail_station_v03_regular_stems_314x206.png",
+      "sourceCommit": "d58dae26b1668efe3c209ffc7e170ecd03fd3878",
+      "sourceGitBlob": "d8502d74dc9779f2c5b105cf082211c0caaaa8df",
+      "sha256": "5a3e5a760b96f646160d1c7ee22711ec9c7cde03bebebf0b6a89762d47664df6",
+      "size": [
+        314,
+        206
+      ],
+      "destination": "assets/selected/pending-integration/scenes/transportation/monorail_exterior.png"
+    },
+    {
+      "key": "scenes:transportation/monorail_booth",
+      "kind": "scene",
+      "source": "docs/chapter-07/artwork/review/monorail-station-pilot/E02_monorail_booth_v01_314x206.png",
+      "sourceCommit": "17043412b315e04fc4ea714549be3c277ec8b599",
+      "sourceGitBlob": "0c7319c97b51e9903cf7cca83ca8299fd64f5b43",
+      "sha256": "01ecaf86107de26d42c2ca337158bebd7aa40833415541156bc9ea1f382cdce3",
+      "size": [
+        314,
+        206
+      ],
+      "destination": "assets/selected/pending-integration/scenes/transportation/monorail_booth.png"
+    },
+    {
+      "key": "scenes:transportation/monorail_booth#portraitBackground",
+      "kind": "portrait-background",
+      "source": "docs/chapter-07/artwork/review/monorail-attendant-portrait/P06a_monorail_attendant_bg_v01_564x278.png",
+      "sourceCommit": "7873ff0aa3d46627a1fd6e756cc89958e519463d",
+      "sourceGitBlob": "3ccb5f597ee28ec2d3732619ce718454c87120e7",
+      "sha256": "a8319690a434914e9f0e7059cb84ebc9433fb5879f72d89e6efcaddb04842e92",
+      "size": [
+        564,
+        278
+      ],
+      "destination": "assets/selected/pending-integration/scenes/transportation/monorail_booth/portraitBackground.png"
+    },
+    {
+      "key": "scenes:transportation/monorail_map",
+      "kind": "scene",
+      "source": "docs/chapter-07/artwork/review/monorail-route-map/E03a_monorail_map_v01_314x206.png",
+      "sourceCommit": "daa366b7e69e74fe8933f02c33f0180b6cb6f54c",
+      "sourceGitBlob": "906e248a3968b9530914ee59e60412f1c10a44a5",
+      "sha256": "aa7891fd748b482f8872622e95c9982b94465da68c5ff1081d718ffd8413e78c",
+      "size": [
+        314,
+        206
+      ],
+      "destination": "assets/selected/pending-integration/scenes/transportation/monorail_map.png"
+    },
+    {
+      "key": "scenes:transportation/monorail_map#states:city_highlight",
+      "kind": "scene-state",
+      "source": "docs/chapter-07/artwork/review/monorail-route-map/E03b_city_preview_v01_314x206.png",
+      "sourceCommit": "daa366b7e69e74fe8933f02c33f0180b6cb6f54c",
+      "sourceGitBlob": "3882ccef238155474cde1398f33012618b6954aa",
+      "sha256": "923b5e4abd3fdc2602ed35d8f46877fda4b3006c7e9ca3fa0e5a9835a55e6ad9",
+      "size": [
+        314,
+        206
+      ],
+      "destination": "assets/selected/pending-integration/scenes/transportation/monorail_map/states/city_highlight.png"
+    },
+    {
+      "key": "scenes:transportation/monorail_map#states:residential_highlight",
+      "kind": "scene-state",
+      "source": "docs/chapter-07/artwork/review/monorail-route-map/E03c_residential_preview_v01_314x206.png",
+      "sourceCommit": "daa366b7e69e74fe8933f02c33f0180b6cb6f54c",
+      "sourceGitBlob": "83f49903a51c43bb649ef1035f23a50bf0d10dfe",
+      "sha256": "90be164d64511e28ac92965c06601b37fb6de0c77b6d679b6b90d28ce8cdbb00",
+      "size": [
+        314,
+        206
+      ],
+      "destination": "assets/selected/pending-integration/scenes/transportation/monorail_map/states/residential_highlight.png"
+    },
+    {
+      "key": "scenes:transportation/monorail_map#states:exchange_highlight",
+      "kind": "scene-state",
+      "source": "docs/chapter-07/artwork/review/monorail-route-map/E03d_exchange_preview_v01_314x206.png",
+      "sourceCommit": "daa366b7e69e74fe8933f02c33f0180b6cb6f54c",
+      "sourceGitBlob": "f19c31533eeb70f1f0fb0d3ba2bff8cc92431a8f",
+      "sha256": "a2bdf06e2945c64c4faa7f637cb673faff19eecb0838cccdba1cdb5c9ca545b0",
+      "size": [
+        314,
+        206
+      ],
+      "destination": "assets/selected/pending-integration/scenes/transportation/monorail_map/states/exchange_highlight.png"
+    },
+    {
+      "key": "scenes:transportation/monorail_map#states:riverside_highlight",
+      "kind": "scene-state",
+      "source": "docs/chapter-07/artwork/review/monorail-route-map/E03e_riverside_preview_v01_314x206.png",
+      "sourceCommit": "daa366b7e69e74fe8933f02c33f0180b6cb6f54c",
+      "sourceGitBlob": "04ef9b9cf9991e9ce8d9d348a7d8eaf9e486d395",
+      "sha256": "6e8bbe6d8e25f0b3c500741d1f903e47fafecec3521fb60f2c6e9a2b3fe55255",
+      "size": [
+        314,
+        206
+      ],
+      "destination": "assets/selected/pending-integration/scenes/transportation/monorail_map/states/riverside_highlight.png"
+    },
+    {
+      "key": "scenes:transportation/monorail_underplatform",
+      "kind": "scene",
+      "source": "docs/chapter-07/artwork/review/monorail-pressure/E04a_underplatform_normal_v01_314x206.png",
+      "sourceCommit": "35014a28550bef31016900c8ecbb8734a5c7fe04",
+      "sourceGitBlob": "26d0308b2d7e989b7a58ca80f2c9cb302f3525b6",
+      "sha256": "87bef03dec3a9c50301993f72161105f17abf05bd25a33d717eafd6a240ac6bb",
+      "size": [
+        314,
+        206
+      ],
+      "destination": "assets/selected/pending-integration/scenes/transportation/monorail_underplatform.png"
+    },
+    {
+      "key": "scenes:transportation/monorail_underplatform#states:pressure_increased",
+      "kind": "scene-state",
+      "source": "docs/chapter-07/artwork/review/monorail-pressure/E04b_pressure_increased_v01_314x206.png",
+      "sourceCommit": "35014a28550bef31016900c8ecbb8734a5c7fe04",
+      "sourceGitBlob": "5e8f18541aca52933504f6ae7d97bf0f1863e9f2",
+      "sha256": "d6fe8f2a72ad95e9f940f0ae90e6c7bc94f1006343e0402dc65ccd7991f44172",
+      "size": [
+        314,
+        206
+      ],
+      "destination": "assets/selected/pending-integration/scenes/transportation/monorail_underplatform/states/pressure_increased.png"
+    },
+    {
+      "key": "scenes:transportation/monorail_underplatform#states:pressure_decreased",
+      "kind": "scene-state",
+      "source": "docs/chapter-07/artwork/review/monorail-pressure/E04c_pressure_decreased_v01_314x206.png",
+      "sourceCommit": "35014a28550bef31016900c8ecbb8734a5c7fe04",
+      "sourceGitBlob": "7e6cdaea3f66e349aae57a570bb8ac479b75ef5f",
+      "sha256": "b5e7bac7a16932ada1c8ffbedeaafa476320e6b3dcf7e8ce1df179abc7fe773e",
+      "size": [
+        314,
+        206
+      ],
+      "destination": "assets/selected/pending-integration/scenes/transportation/monorail_underplatform/states/pressure_decreased.png"
+    },
+    {
+      "key": "scenes:transportation/monorail_interior",
+      "kind": "scene",
+      "source": "docs/chapter-07/artwork/review/monorail-carriage/E05a_city_clean_v01_314x206.png",
+      "sourceCommit": "99c7892d1f14e6edf870d20a2e1660e462e7b21d",
+      "sourceGitBlob": "7865d6e380041910ddd6349075765393f8029cf6",
+      "sha256": "5dcb8c6ace6d7dbfc4c710e6b45c5bf1e30ac70389a759fb3203d8ab14dfc112",
+      "size": [
+        314,
+        206
+      ],
+      "destination": "assets/selected/pending-integration/scenes/transportation/monorail_interior.png"
+    },
+    {
+      "key": "scenes:transportation/monorail_interior#states:clean_residential",
+      "kind": "scene-state",
+      "source": "docs/chapter-07/artwork/review/monorail-carriage/E05b_residential_clean_v01_314x206.png",
+      "sourceCommit": "99c7892d1f14e6edf870d20a2e1660e462e7b21d",
+      "sourceGitBlob": "3d39c6cca481c97ea61a5c5f54b834743207c671",
+      "sha256": "3ea6f6f9485f620ece5b6be2cf3c5bd9232dee810d6c35448b4d81961280bb34",
+      "size": [
+        314,
+        206
+      ],
+      "destination": "assets/selected/pending-integration/scenes/transportation/monorail_interior/states/clean_residential.png"
+    },
+    {
+      "key": "scenes:transportation/monorail_interior#states:clean_exchange",
+      "kind": "scene-state",
+      "source": "docs/chapter-07/artwork/review/monorail-carriage/E05c_exchange_clean_v01_314x206.png",
+      "sourceCommit": "99c7892d1f14e6edf870d20a2e1660e462e7b21d",
+      "sourceGitBlob": "47ac91ac38fc881d292d684f9e275fa9d9c69edd",
+      "sha256": "703c40997d2e806a0b2936f0a8d707c547e2447d57e6501884a91a22be5d0647",
+      "size": [
+        314,
+        206
+      ],
+      "destination": "assets/selected/pending-integration/scenes/transportation/monorail_interior/states/clean_exchange.png"
+    },
+    {
+      "key": "scenes:transportation/monorail_interior#states:clean_riverside",
+      "kind": "scene-state",
+      "source": "docs/chapter-07/artwork/review/monorail-carriage/E05d_riverside_clean_v01_314x206.png",
+      "sourceCommit": "99c7892d1f14e6edf870d20a2e1660e462e7b21d",
+      "sourceGitBlob": "37e1fc83a2a38a1c042919a8d9af180391557942",
+      "sha256": "0ebb34d33130d3213403e5985c57fc0b9ac49a6ee116702640cf9e4969136957",
+      "size": [
+        314,
+        206
+      ],
+      "destination": "assets/selected/pending-integration/scenes/transportation/monorail_interior/states/clean_riverside.png"
+    },
+    {
+      "key": "scenes:transportation/monorail_interior#states:scanlines_city",
+      "kind": "scene-state",
+      "source": "docs/chapter-07/artwork/review/monorail-display/E05e_city_scanlines_v01_314x206.png",
+      "sourceCommit": "ca4c2876337a950bd7b0f3efee8b76f106f3b768",
+      "sourceGitBlob": "4b1a0b39bc327e9a1e1abda86ba17ae3336048e5",
+      "sha256": "4593876aeb7c8d91890ac45c1a01d261ea3e286144fcd4691cccae76b14e460c",
+      "size": [
+        314,
+        206
+      ],
+      "destination": "assets/selected/pending-integration/scenes/transportation/monorail_interior/states/scanlines_city.png"
+    },
+    {
+      "key": "scenes:transportation/monorail_interior#states:scanlines_residential",
+      "kind": "scene-state",
+      "source": "docs/chapter-07/artwork/review/monorail-display/E05e_residential_scanlines_v01_314x206.png",
+      "sourceCommit": "ca4c2876337a950bd7b0f3efee8b76f106f3b768",
+      "sourceGitBlob": "baa8a9cb7d49fb25a30bf43cc9406897614b02bf",
+      "sha256": "2990c1f2295a972640fce2809e3c77c6b47fb284fcc0ed16e35602f20199d268",
+      "size": [
+        314,
+        206
+      ],
+      "destination": "assets/selected/pending-integration/scenes/transportation/monorail_interior/states/scanlines_residential.png"
+    },
+    {
+      "key": "scenes:transportation/monorail_interior#states:scanlines_exchange",
+      "kind": "scene-state",
+      "source": "docs/chapter-07/artwork/review/monorail-display/E05e_exchange_scanlines_v01_314x206.png",
+      "sourceCommit": "ca4c2876337a950bd7b0f3efee8b76f106f3b768",
+      "sourceGitBlob": "4476e5e0a4007caebef1d0575bde545f6da51ab9",
+      "sha256": "8f807fcc2b8a1c8ee3bc6b6a7fbfc1d82e5450cfd76a224640bdbdbc576ee07b",
+      "size": [
+        314,
+        206
+      ],
+      "destination": "assets/selected/pending-integration/scenes/transportation/monorail_interior/states/scanlines_exchange.png"
+    },
+    {
+      "key": "scenes:transportation/monorail_interior#states:scanlines_riverside",
+      "kind": "scene-state",
+      "source": "docs/chapter-07/artwork/review/monorail-display/E05e_riverside_scanlines_v01_314x206.png",
+      "sourceCommit": "ca4c2876337a950bd7b0f3efee8b76f106f3b768",
+      "sourceGitBlob": "3f9f8a98701e5553ec35ce8b1f11a59d4b954530",
+      "sha256": "17ba7732c9dd198e9068dc854c36651492cbc6d64d9a53997355d06eddf7aa25",
+      "size": [
+        314,
+        206
+      ],
+      "destination": "assets/selected/pending-integration/scenes/transportation/monorail_interior/states/scanlines_riverside.png"
+    },
+    {
+      "key": "scenes:transportation/monorail_interior#states:rolling_city",
+      "kind": "scene-state",
+      "source": "docs/chapter-07/artwork/review/monorail-display/E05f_city_rolling_v01_314x206.png",
+      "sourceCommit": "ca4c2876337a950bd7b0f3efee8b76f106f3b768",
+      "sourceGitBlob": "fea573d7c1cc68538bf790501a9e674316f03bba",
+      "sha256": "c539d3efc0b8c6f3b09bb0d619161ae8dfb9ade08a65e699b92c3d8cf874a660",
+      "size": [
+        314,
+        206
+      ],
+      "destination": "assets/selected/pending-integration/scenes/transportation/monorail_interior/states/rolling_city.png"
+    },
+    {
+      "key": "scenes:transportation/monorail_interior#states:rolling_residential",
+      "kind": "scene-state",
+      "source": "docs/chapter-07/artwork/review/monorail-display/E05f_residential_rolling_v01_314x206.png",
+      "sourceCommit": "ca4c2876337a950bd7b0f3efee8b76f106f3b768",
+      "sourceGitBlob": "a2e3f8a034052602ac57eb11c64cdff67e6278ae",
+      "sha256": "08b8e19cfe43446b2b119f8142a8393060e14749adfd9bf41644b15960faa47b",
+      "size": [
+        314,
+        206
+      ],
+      "destination": "assets/selected/pending-integration/scenes/transportation/monorail_interior/states/rolling_residential.png"
+    },
+    {
+      "key": "scenes:transportation/monorail_interior#states:rolling_exchange",
+      "kind": "scene-state",
+      "source": "docs/chapter-07/artwork/review/monorail-display/E05f_exchange_rolling_v01_314x206.png",
+      "sourceCommit": "ca4c2876337a950bd7b0f3efee8b76f106f3b768",
+      "sourceGitBlob": "3cbfdd9705acefa8cd1de99d60a3636443eb6105",
+      "sha256": "53fcd7ad2cef5ecce50718079528b972c2eec321500556d4fa1f62f0326c237c",
+      "size": [
+        314,
+        206
+      ],
+      "destination": "assets/selected/pending-integration/scenes/transportation/monorail_interior/states/rolling_exchange.png"
+    },
+    {
+      "key": "scenes:transportation/monorail_interior#states:rolling_riverside",
+      "kind": "scene-state",
+      "source": "docs/chapter-07/artwork/review/monorail-display/E05f_riverside_rolling_v01_314x206.png",
+      "sourceCommit": "ca4c2876337a950bd7b0f3efee8b76f106f3b768",
+      "sourceGitBlob": "fd5640221769dffab04444021a6bad882c6aeaf3",
+      "sha256": "eee2ebdd48867fcf0305a0061cf7db3a5e1ff5a242a239b910f631ef12ea2934",
+      "size": [
+        314,
+        206
+      ],
+      "destination": "assets/selected/pending-integration/scenes/transportation/monorail_interior/states/rolling_riverside.png"
+    },
+    {
+      "key": "scenes:transportation/monorail_window_controls",
+      "kind": "scene",
+      "source": "docs/chapter-07/artwork/review/typography-calibration/e06/E06a_city_rolling_v02_regular_stems_314x206.png",
+      "sourceCommit": "d58dae26b1668efe3c209ffc7e170ecd03fd3878",
+      "sourceGitBlob": "11feb0a964fae02e6a6c36a7a82d476a4f61a025",
+      "sha256": "4aa7e0b04768556d12bcba0f3429f5edaf5af6bafbb30afa2639183e6c386f1e",
+      "size": [
+        314,
+        206
+      ],
+      "destination": "assets/selected/pending-integration/scenes/transportation/monorail_window_controls.png"
+    },
+    {
+      "key": "scenes:transportation/monorail_window_controls#states:rolling_residential",
+      "kind": "scene-state",
+      "source": "docs/chapter-07/artwork/review/typography-calibration/e06/E06a_residential_rolling_v02_regular_stems_314x206.png",
+      "sourceCommit": "d58dae26b1668efe3c209ffc7e170ecd03fd3878",
+      "sourceGitBlob": "968041d71027515f4a52ec49a02284cd7bbd4403",
+      "sha256": "5961d0cfac042a7bc601cbcf8fb00395d8ff9b40f82fd0e35e48b11b68dc673c",
+      "size": [
+        314,
+        206
+      ],
+      "destination": "assets/selected/pending-integration/scenes/transportation/monorail_window_controls/states/rolling_residential.png"
+    },
+    {
+      "key": "scenes:transportation/monorail_window_controls#states:rolling_exchange",
+      "kind": "scene-state",
+      "source": "docs/chapter-07/artwork/review/typography-calibration/e06/E06a_exchange_rolling_v02_regular_stems_314x206.png",
+      "sourceCommit": "d58dae26b1668efe3c209ffc7e170ecd03fd3878",
+      "sourceGitBlob": "1dd49663e60df6004835178e8cbff43b8ca0b956",
+      "sha256": "2d4480c15223d2511377343df222920d6f355de09c60b9ef18051ce805f903f2",
+      "size": [
+        314,
+        206
+      ],
+      "destination": "assets/selected/pending-integration/scenes/transportation/monorail_window_controls/states/rolling_exchange.png"
+    },
+    {
+      "key": "scenes:transportation/monorail_window_controls#states:rolling_riverside",
+      "kind": "scene-state",
+      "source": "docs/chapter-07/artwork/review/typography-calibration/e06/E06a_riverside_rolling_v02_regular_stems_314x206.png",
+      "sourceCommit": "d58dae26b1668efe3c209ffc7e170ecd03fd3878",
+      "sourceGitBlob": "a22e3563c869664754c0a991a9cc03bde4e29fa7",
+      "sha256": "988b062385a9f04fb6267fcef6231eff7d4094cf260f3a719f844a64252c1ff5",
+      "size": [
+        314,
+        206
+      ],
+      "destination": "assets/selected/pending-integration/scenes/transportation/monorail_window_controls/states/rolling_riverside.png"
+    },
+    {
+      "key": "scenes:transportation/monorail_window_controls#states:washed_city",
+      "kind": "scene-state",
+      "source": "docs/chapter-07/artwork/review/typography-calibration/e06/E06b_city_washed_v02_regular_stems_314x206.png",
+      "sourceCommit": "d58dae26b1668efe3c209ffc7e170ecd03fd3878",
+      "sourceGitBlob": "14a76985355a6ac103890f04711d32e9447572f4",
+      "sha256": "f60618b7ad1d108274171d3aa9ba9ab88b1485d8671954f12d6bc94b3da82c0a",
+      "size": [
+        314,
+        206
+      ],
+      "destination": "assets/selected/pending-integration/scenes/transportation/monorail_window_controls/states/washed_city.png"
+    },
+    {
+      "key": "scenes:transportation/monorail_window_controls#states:washed_residential",
+      "kind": "scene-state",
+      "source": "docs/chapter-07/artwork/review/typography-calibration/e06/E06b_residential_washed_v02_regular_stems_314x206.png",
+      "sourceCommit": "d58dae26b1668efe3c209ffc7e170ecd03fd3878",
+      "sourceGitBlob": "fde3548f5939b0a45886359bcdd91d62b97fcf74",
+      "sha256": "092232cc663c96590e72f8bd63327a18a7eeaa0e5f8b2ee2fccae77da88485ba",
+      "size": [
+        314,
+        206
+      ],
+      "destination": "assets/selected/pending-integration/scenes/transportation/monorail_window_controls/states/washed_residential.png"
+    },
+    {
+      "key": "scenes:transportation/monorail_window_controls#states:washed_exchange",
+      "kind": "scene-state",
+      "source": "docs/chapter-07/artwork/review/typography-calibration/e06/E06b_exchange_washed_v02_regular_stems_314x206.png",
+      "sourceCommit": "d58dae26b1668efe3c209ffc7e170ecd03fd3878",
+      "sourceGitBlob": "26ab219be2cd930e421d659dfea2e48f766e38c1",
+      "sha256": "b870b7f780989ffe2cc93d88ffe9dba4c3251ab02c2b73ed039b6bade9db3f7a",
+      "size": [
+        314,
+        206
+      ],
+      "destination": "assets/selected/pending-integration/scenes/transportation/monorail_window_controls/states/washed_exchange.png"
+    },
+    {
+      "key": "scenes:transportation/monorail_window_controls#states:washed_riverside",
+      "kind": "scene-state",
+      "source": "docs/chapter-07/artwork/review/typography-calibration/e06/E06b_riverside_washed_v02_regular_stems_314x206.png",
+      "sourceCommit": "d58dae26b1668efe3c209ffc7e170ecd03fd3878",
+      "sourceGitBlob": "e2e191cd7eafd8626add3f5b96b48e51583c95d5",
+      "sha256": "73ba40f4e1d3b60804c26e5aa55ed80ad2941a1fa04dbddb95bc10978d2e6002",
+      "size": [
+        314,
+        206
+      ],
+      "destination": "assets/selected/pending-integration/scenes/transportation/monorail_window_controls/states/washed_riverside.png"
+    },
+    {
+      "key": "scenes:transportation/monorail_pressure_hazard",
+      "kind": "scene",
+      "source": "docs/chapter-07/artwork/review/monorail-hazard/E07a_increased_city_rolling_v01_314x206.png",
+      "sourceCommit": "57b015bfa63d1d586aeb5cb86297382cb43d0d39",
+      "sourceGitBlob": "51416395917074f03b5356d6642c52b77a98be64",
+      "sha256": "a095d1e0439882b18d9cc0507d4e97df4a0a095e7c77b1eb711a58ae3e713336",
+      "size": [
+        314,
+        206
+      ],
+      "destination": "assets/selected/pending-integration/scenes/transportation/monorail_pressure_hazard.png"
+    },
+    {
+      "key": "scenes:transportation/monorail_pressure_hazard#states:decreased",
+      "kind": "scene-state",
+      "source": "docs/chapter-07/artwork/review/monorail-hazard/E07b_decreased_city_rolling_v01_314x206.png",
+      "sourceCommit": "57b015bfa63d1d586aeb5cb86297382cb43d0d39",
+      "sourceGitBlob": "3a372eded649e3a59eed713148b50c4a2ff37255",
+      "sha256": "848590e9ea5027afd0745ee00d6e4748cb7fc1ac37e4da69685747ae51ab0244",
+      "size": [
+        314,
+        206
+      ],
+      "destination": "assets/selected/pending-integration/scenes/transportation/monorail_pressure_hazard/states/decreased.png"
+    },
+    {
+      "key": "scenes:transportation/monorail_motion_assembly",
+      "kind": "scene",
+      "source": "docs/chapter-07/artwork/review/final-consistency-revisions/E08a_motion_run_v02_plaque_spacing_314x206.png",
+      "sourceCommit": "4e3f2c4f8aedb608ff5e972efdec9ab61d2c8329",
+      "sourceGitBlob": "d608b0e7b51ca13cb5d4e20d9ded8d74a1707931",
+      "sha256": "1ee5597d1b3e11cc9dfb5809bbab980cc0d75c85a58c11e193f25299577cdb2d",
+      "size": [
+        314,
+        206
+      ],
+      "destination": "assets/selected/pending-integration/scenes/transportation/monorail_motion_assembly.png"
+    },
+    {
+      "key": "scenes:transportation/monorail_motion_assembly#states:stopped",
+      "kind": "scene-state",
+      "source": "docs/chapter-07/artwork/review/final-consistency-revisions/E08b_motion_stop_v02_plaque_spacing_314x206.png",
+      "sourceCommit": "4e3f2c4f8aedb608ff5e972efdec9ab61d2c8329",
+      "sourceGitBlob": "a9c5851394218108ca95f9c983e7bb1849af0e96",
+      "sha256": "02e1e292c41826ce49c1a4de16f22fc502fd03fd8bbde866276b592cda17bf47",
+      "size": [
+        314,
+        206
+      ],
+      "destination": "assets/selected/pending-integration/scenes/transportation/monorail_motion_assembly/states/stopped.png"
+    },
+    {
+      "key": "scenes:transportation/monorail_door",
+      "kind": "scene",
+      "source": "docs/chapter-07/artwork/review/typography-calibration/e09/E09a_door_closed_v02_regular_stems_314x206.png",
+      "sourceCommit": "d58dae26b1668efe3c209ffc7e170ecd03fd3878",
+      "sourceGitBlob": "6923997fd6951dee077030951816e78cc48092ad",
+      "sha256": "4e702075915d4dfa1a48f7b3aedfba2c366b3a346ff28cb662a8d143e3c3aff8",
+      "size": [
+        314,
+        206
+      ],
+      "destination": "assets/selected/pending-integration/scenes/transportation/monorail_door.png"
+    },
+    {
+      "key": "scenes:transportation/monorail_door#states:ajar",
+      "kind": "scene-state",
+      "source": "docs/chapter-07/artwork/review/typography-calibration/e09/E09b_door_ajar_v02_regular_stems_314x206.png",
+      "sourceCommit": "d58dae26b1668efe3c209ffc7e170ecd03fd3878",
+      "sourceGitBlob": "1bb41b20d2ffc29fe45ad43fe8ad0c363b203c23",
+      "sha256": "ddd5db72a140a2b1e002385b49f3ac5f28eeee26bb8849e73fed44f5858aeb40",
+      "size": [
+        314,
+        206
+      ],
+      "destination": "assets/selected/pending-integration/scenes/transportation/monorail_door/states/ajar.png"
+    },
+    {
+      "key": "scenes:transportation/monorail_chamber",
+      "kind": "scene",
+      "source": "docs/chapter-07/artwork/review/monorail-chamber/E10b_chamber_leaning_v01_314x206.png",
+      "sourceCommit": "c9abda859af4a96d99cc16fe3f0ad37a3f4a1487",
+      "sourceGitBlob": "700589fce0977381e2291ac74dc86219c72078f2",
+      "sha256": "4e3e2a430666ebc310c1029f551da6b03f56f82fb97d65e720f47c5396b4193a",
+      "size": [
+        314,
+        206
+      ],
+      "destination": "assets/selected/pending-integration/scenes/transportation/monorail_chamber.png"
+    },
+    {
+      "key": "scenes:transportation/monorail_chamber#states:level",
+      "kind": "scene-state",
+      "source": "docs/chapter-07/artwork/review/monorail-chamber/E10a_chamber_level_v01_314x206.png",
+      "sourceCommit": "c9abda859af4a96d99cc16fe3f0ad37a3f4a1487",
+      "sourceGitBlob": "eadd3d0ad8ac81c4791684b239b42d38ae093f1b",
+      "sha256": "c200deaa4d696be3fc3d5a78073fb578f1ed86d1939859212df2a3a152011a9b",
+      "size": [
+        314,
+        206
+      ],
+      "destination": "assets/selected/pending-integration/scenes/transportation/monorail_chamber/states/level.png"
+    },
+    {
+      "key": "scenes:transportation/monorail_video",
+      "kind": "scene",
+      "source": "docs/chapter-07/artwork/review/monorail-video/E11_video_cabinet_v01_314x206.png",
+      "sourceCommit": "c1a55916ba58f3c7a4afaea22e2089141ed2962b",
+      "sourceGitBlob": "839c2f6045f846a2171fe013da5d562f5de1c86d",
+      "sha256": "0673b70c8fae76b0523aa11d06538996f8841905180529eef1e7f6116a8c579f",
+      "size": [
+        314,
+        206
+      ],
+      "destination": "assets/selected/pending-integration/scenes/transportation/monorail_video.png"
+    },
+    {
+      "key": "scenes:transportation/monorail_receiving",
+      "kind": "scene",
+      "source": "docs/chapter-07/artwork/review/typography-calibration/e12/E12_receiving_v02_regular_stems_314x206.png",
+      "sourceCommit": "d58dae26b1668efe3c209ffc7e170ecd03fd3878",
+      "sourceGitBlob": "aa7387db3c7a02ecb69461d5866d2a769af11b9b",
+      "sha256": "5df8f73c850a82c44ceb718c7b701701e3769f8be7c7b2e60eb417fec8115f74",
+      "size": [
+        314,
+        206
+      ],
+      "destination": "assets/selected/pending-integration/scenes/transportation/monorail_receiving.png"
+    },
+    {
+      "key": "scenes:transportation/pneumatic_exterior",
+      "kind": "scene",
+      "source": "docs/chapter-07/artwork/review/pneumatic-perspective-calibration/F01_pneumatic_exterior_v02_plaque_alignment_314x206.png",
+      "sourceCommit": "4616cbf16557b7c5726ece2b172bf004bee19447",
+      "sourceGitBlob": "59d4ec44589a267b5bb94cc9086bbe70cc9e6df0",
+      "sha256": "1412423f40f472393ae760cbea47baa1c58491bfbe507b249340570e3f6bc76a",
+      "size": [
+        314,
+        206
+      ],
+      "destination": "assets/selected/pending-integration/scenes/transportation/pneumatic_exterior.png"
+    },
+    {
+      "key": "scenes:transportation/pneumatic_dispatch",
+      "kind": "scene",
+      "source": "docs/chapter-07/artwork/review/pneumatic-perspective-calibration/F02a_dispatch_v02_plaque_alignment_314x206.png",
+      "sourceCommit": "4616cbf16557b7c5726ece2b172bf004bee19447",
+      "sourceGitBlob": "f86f4d8bbfbee225e650adcf1761dea3eae7a004",
+      "sha256": "fc6f83ec3d21b1855a3da7066ed86577273910ff1b5102f4978611d149b0e87b",
+      "size": [
+        314,
+        206
+      ],
+      "destination": "assets/selected/pending-integration/scenes/transportation/pneumatic_dispatch.png"
+    },
+    {
+      "key": "scenes:transportation/pneumatic_dispatch#portraitBackground",
+      "kind": "portrait-background",
+      "source": "docs/chapter-07/artwork/review/pneumatic-dispatch-map-journey/P07a_dispatch_attendant_bg_v01_564x278.png",
+      "sourceCommit": "f882584a9d31a2ba743d928f1f266522a175c7a1",
+      "sourceGitBlob": "f8d022ee7be55c418d842877a984d5e68185926e",
+      "sha256": "a98b478e8de0d96d12658ce2d7e9a5441874a216db617059bd2633b0c89a164b",
+      "size": [
+        564,
+        278
+      ],
+      "destination": "assets/selected/pending-integration/scenes/transportation/pneumatic_dispatch/portraitBackground.png"
+    },
+    {
+      "key": "scenes:transportation/pneumatic_dispatch#states:returned",
+      "kind": "scene-state",
+      "source": "docs/chapter-07/artwork/review/pneumatic-perspective-calibration/F02b_returned_POV_v02_plaque_alignment_314x206.png",
+      "sourceCommit": "4616cbf16557b7c5726ece2b172bf004bee19447",
+      "sourceGitBlob": "d59c6b9c38b0cb9edf700c68bc1ae9e967abacda",
+      "sha256": "4629d45a582e9805de88e6188529829bff33bf61deb7af9fbc6d4b44780e6f9b",
+      "size": [
+        314,
+        206
+      ],
+      "destination": "assets/selected/pending-integration/scenes/transportation/pneumatic_dispatch/states/returned.png"
+    },
+    {
+      "key": "scenes:transportation/pneumatic_capsule",
+      "kind": "scene",
+      "source": "docs/chapter-07/artwork/review/pneumatic-perspective-calibration/F03a_capsule_inspection_v02_plaque_alignment_314x206.png",
+      "sourceCommit": "4616cbf16557b7c5726ece2b172bf004bee19447",
+      "sourceGitBlob": "1767a317c0a4053332ff3eb66cd7307b73e5c582",
+      "sha256": "5339018ee4db6b22f827b1a7e2728ad7ee8f3fa2cf224b50403ebef80766b020",
+      "size": [
+        314,
+        206
+      ],
+      "destination": "assets/selected/pending-integration/scenes/transportation/pneumatic_capsule.png"
+    },
+    {
+      "key": "scenes:transportation/pneumatic_capsule#states:loaded",
+      "kind": "scene-state",
+      "source": "docs/chapter-07/artwork/review/pneumatic-perspective-calibration/F03b_capsule_loaded_POV_v02_plaque_alignment_314x206.png",
+      "sourceCommit": "4616cbf16557b7c5726ece2b172bf004bee19447",
+      "sourceGitBlob": "df3814a540e890e35bf1d62a7f2cd78d4d8368e0",
+      "sha256": "1731ef6671840e8ec9150bd843e36531ba3f9034c545e580417d4e3f65eef7d0",
+      "size": [
+        314,
+        206
+      ],
+      "destination": "assets/selected/pending-integration/scenes/transportation/pneumatic_capsule/states/loaded.png"
+    },
+    {
+      "key": "scenes:transportation/pneumatic_receiving_demo",
+      "kind": "scene",
+      "source": "docs/chapter-07/artwork/review/pneumatic-dispatch-capsule/F04b_demo_delivered_closed_v01_314x206.png",
+      "sourceCommit": "5868d90910b93919195bf9a0f70e35476dd1a0d2",
+      "sourceGitBlob": "70c719490b20adb03919cd4f01f6473e74e071c3",
+      "sha256": "3bb7b099f08f6d817f1d69bae59072d2c9e70c9e050a9327fa0ea576ff953b8a",
+      "size": [
+        314,
+        206
+      ],
+      "destination": "assets/selected/pending-integration/scenes/transportation/pneumatic_receiving_demo.png"
+    },
+    {
+      "key": "scenes:transportation/pneumatic_receiving_demo#states:open",
+      "kind": "scene-state",
+      "source": "docs/chapter-07/artwork/review/pneumatic-dispatch-capsule/F04c_demo_capsule_open_v01_314x206.png",
+      "sourceCommit": "5868d90910b93919195bf9a0f70e35476dd1a0d2",
+      "sourceGitBlob": "d26b516c3ca9222c8fc43bb690344d8420a30315",
+      "sha256": "054d1d70c09737f7f0d1ac15424d033e82f2838e17287b113296d06570ff51f5",
+      "size": [
+        314,
+        206
+      ],
+      "destination": "assets/selected/pending-integration/scenes/transportation/pneumatic_receiving_demo/states/open.png"
+    },
+    {
+      "key": "scenes:transportation/pneumatic_map",
+      "kind": "scene",
+      "source": "docs/chapter-07/artwork/review/pneumatic-dispatch-map-journey/F05a_pneumatic_map_v01_314x206.png",
+      "sourceCommit": "f882584a9d31a2ba743d928f1f266522a175c7a1",
+      "sourceGitBlob": "35a34ac42e33e81278451b456b851241fbf1f37b",
+      "sha256": "c7ee49e8f90905a3807d52a1e69b082ed934f77c838971ab5ad4f97f520a8691",
+      "size": [
+        314,
+        206
+      ],
+      "destination": "assets/selected/pending-integration/scenes/transportation/pneumatic_map.png"
+    },
+    {
+      "key": "scenes:transportation/pneumatic_map#states:residential_highlight",
+      "kind": "scene-state",
+      "source": "docs/chapter-07/artwork/review/pneumatic-dispatch-map-journey/F05b_residential_highlight_v01_314x206.png",
+      "sourceCommit": "f882584a9d31a2ba743d928f1f266522a175c7a1",
+      "sourceGitBlob": "3f313331dc8d9928a67ca12e503b9b0fb85ec310",
+      "sha256": "6307de9482a0919898015f61a3c1fc59e0f0a780bd9226c6c58b0baa59226c25",
+      "size": [
+        314,
+        206
+      ],
+      "destination": "assets/selected/pending-integration/scenes/transportation/pneumatic_map/states/residential_highlight.png"
+    },
+    {
+      "key": "scenes:transportation/pneumatic_map#states:exchange_highlight",
+      "kind": "scene-state",
+      "source": "docs/chapter-07/artwork/review/pneumatic-dispatch-map-journey/F05c_exchange_highlight_v01_314x206.png",
+      "sourceCommit": "f882584a9d31a2ba743d928f1f266522a175c7a1",
+      "sourceGitBlob": "b115b4c9cf8ab7be5a7097bbc7f900f01bf00c92",
+      "sha256": "40262cf2c27bd566bb930f971605dac52fa398dfb4bfa18af5b49450dbf18217",
+      "size": [
+        314,
+        206
+      ],
+      "destination": "assets/selected/pending-integration/scenes/transportation/pneumatic_map/states/exchange_highlight.png"
+    },
+    {
+      "key": "scenes:transportation/pneumatic_interior",
+      "kind": "scene",
+      "source": "docs/chapter-07/artwork/review/pneumatic-dispatch-map-journey/F06a_capsule_await_amber_v01_314x206.png",
+      "sourceCommit": "f882584a9d31a2ba743d928f1f266522a175c7a1",
+      "sourceGitBlob": "11ec17799c49db928b2ca43fec3b86517d76aa6d",
+      "sha256": "842835f406b06c89331cb0c27b2133fc72a785d2024a90705ae983b429a8d4fc",
+      "size": [
+        314,
+        206
+      ],
+      "destination": "assets/selected/pending-integration/scenes/transportation/pneumatic_interior.png"
+    },
+    {
+      "key": "scenes:transportation/pneumatic_interior#states:travelling",
+      "kind": "scene-state",
+      "source": "docs/chapter-07/artwork/review/pneumatic-dispatch-map-journey/F06b_capsule_travelling_green_v01_314x206.png",
+      "sourceCommit": "f882584a9d31a2ba743d928f1f266522a175c7a1",
+      "sourceGitBlob": "cbabeeac54cd663bdef87c91c82ea1137c898eaa",
+      "sha256": "41c45d18da740797bfe89bdf3f0ac8cfc22a7d142f628007c3258b9a2b6dc19e",
+      "size": [
+        314,
+        206
+      ],
+      "destination": "assets/selected/pending-integration/scenes/transportation/pneumatic_interior/states/travelling.png"
+    },
+    {
+      "key": "scenes:transportation/pneumatic_interior#states:obstruction",
+      "kind": "scene-state",
+      "source": "docs/chapter-07/artwork/review/pneumatic-dispatch-map-journey/F06c_vent_obstruction_v01_314x206.png",
+      "sourceCommit": "f882584a9d31a2ba743d928f1f266522a175c7a1",
+      "sourceGitBlob": "2748f551305cb7e7db1c3c8fcf24433226dfd07b",
+      "sha256": "c5264a9eb609d91c43d5851910b65073e7fe566df9bc8abf12b279af2e7da4b6",
+      "size": [
+        314,
+        206
+      ],
+      "destination": "assets/selected/pending-integration/scenes/transportation/pneumatic_interior/states/obstruction.png"
+    },
+    {
+      "key": "scenes:transportation/pneumatic_interior#states:inverted_halted",
+      "kind": "scene-state",
+      "source": "docs/chapter-07/artwork/review/pneumatic-dispatch-map-journey/F06d_capsule_inverted_arrival_amber_v01_314x206.png",
+      "sourceCommit": "f882584a9d31a2ba743d928f1f266522a175c7a1",
+      "sourceGitBlob": "5465327ed5eb1609c2bc44a88e5f5130f2a39bf0",
+      "sha256": "1f0f182e2b2a0122eb47ee472f2fd4bd48ce5c5b1a59fff751af59a3bbe39079",
+      "size": [
+        314,
+        206
+      ],
+      "destination": "assets/selected/pending-integration/scenes/transportation/pneumatic_interior/states/inverted_halted.png"
+    },
+    {
+      "key": "scenes:transportation/pneumatic_interior#states:open_upright",
+      "kind": "scene-state",
+      "source": "docs/chapter-07/artwork/review/pneumatic-dispatch-map-journey/F06f_capsule_acknowledged_open_v01_314x206.png",
+      "sourceCommit": "f882584a9d31a2ba743d928f1f266522a175c7a1",
+      "sourceGitBlob": "146de8861d678ec1c8e58dbc78e627e88e3aff29",
+      "sha256": "da27365eef6df4942b03202f66bfd8ab5fa9b57ab7e990734641b8bc90d51d1b",
+      "size": [
+        314,
+        206
+      ],
+      "destination": "assets/selected/pending-integration/scenes/transportation/pneumatic_interior/states/open_upright.png"
+    },
+    {
+      "key": "scenes:transportation/pneumatic_interior#states:open_inverted",
+      "kind": "scene-state",
+      "source": "docs/chapter-07/artwork/review/pneumatic-dispatch-map-journey/F06g_capsule_inverted_acknowledged_open_v01_314x206.png",
+      "sourceCommit": "f882584a9d31a2ba743d928f1f266522a175c7a1",
+      "sourceGitBlob": "c32fcf08b70ab91338ba8e05866fbad28f8b212b",
+      "sha256": "8bcb34d425e28715473e379d991ce5b66757b2c96cac6fd47d79e75e13ea0fb3",
+      "size": [
+        314,
+        206
+      ],
+      "destination": "assets/selected/pending-integration/scenes/transportation/pneumatic_interior/states/open_inverted.png"
+    },
+    {
+      "key": "scenes:transportation/pneumatic_receiving",
+      "kind": "scene",
+      "source": "docs/chapter-07/artwork/review/pneumatic-destinations/I01b_exchange_pneumatic_receiving_v01_314x206.png",
+      "sourceCommit": "5347b24dcf07e4623ada49c426266d49203a0fcc",
+      "sourceGitBlob": "6977a298ebb99017468638e7876fce6f7d20d90d",
+      "sha256": "58cef4f27fc6d9e2f9705aa1391b8863a03881fa0ded7cd364c4b83bd9242bb0",
+      "size": [
+        314,
+        206
+      ],
+      "destination": "assets/selected/pending-integration/scenes/transportation/pneumatic_receiving.png"
+    },
+    {
+      "key": "scenes:transportation/pneumatic_receiving#states:residential",
+      "kind": "scene-state",
+      "source": "docs/chapter-07/artwork/review/pneumatic-destinations/F08a_residential_collection_v01_314x206.png",
+      "sourceCommit": "5347b24dcf07e4623ada49c426266d49203a0fcc",
+      "sourceGitBlob": "d1fd5a3df6b4a1861f85b08a20b0cd520fad8eac",
+      "sha256": "6906f4cf507473c71758ebab0aa8cf3bc47741b6822cfb32a36df18239c03f33",
+      "size": [
+        314,
+        206
+      ],
+      "destination": "assets/selected/pending-integration/scenes/transportation/pneumatic_receiving/states/residential.png"
+    },
+    {
+      "key": "scenes:transportation/residential_collection_point",
+      "kind": "scene",
+      "source": "docs/chapter-07/artwork/review/pneumatic-destinations/F08a_residential_collection_v01_314x206.png",
+      "sourceCommit": "5347b24dcf07e4623ada49c426266d49203a0fcc",
+      "sourceGitBlob": "d1fd5a3df6b4a1861f85b08a20b0cd520fad8eac",
+      "sha256": "6906f4cf507473c71758ebab0aa8cf3bc47741b6822cfb32a36df18239c03f33",
+      "size": [
+        314,
+        206
+      ],
+      "destination": "assets/selected/pending-integration/scenes/transportation/residential_collection_point.png"
+    },
+    {
+      "key": "scenes:transportation/residential_collection_point#states:outside",
+      "kind": "scene-state",
+      "source": "docs/chapter-07/artwork/review/pneumatic-destinations/F08b_residential_collection_outside_v01_314x206.png",
+      "sourceCommit": "5347b24dcf07e4623ada49c426266d49203a0fcc",
+      "sourceGitBlob": "95f07c41ada33ed689c0d7c9bfb58575fecc5721",
+      "sha256": "20bdfb2e185e092dc4b2534e54bcf5ab5e5fae0376cfaa0bbd500f07ee2f6967",
+      "size": [
+        314,
+        206
+      ],
+      "destination": "assets/selected/pending-integration/scenes/transportation/residential_collection_point/states/outside.png"
+    },
+    {
+      "key": "scenes:transportation/central_parcel_office",
+      "kind": "scene",
+      "source": "docs/chapter-07/artwork/review/final-consistency-revisions/F09_central_parcel_office_v03_title_spacing_314x206.png",
+      "sourceCommit": "4e3f2c4f8aedb608ff5e972efdec9ab61d2c8329",
+      "sourceGitBlob": "893dd72fdf0665837385fcbb921722beaafc4d11",
+      "sha256": "0d4532da1bbc0118d01c585f9f3af989871d2785dc18601809b15d82702688a4",
+      "size": [
+        314,
+        206
+      ],
+      "destination": "assets/selected/pending-integration/scenes/transportation/central_parcel_office.png"
+    },
+    {
+      "key": "scenes:transportation/baggage_exhibit",
+      "kind": "scene",
+      "source": "docs/chapter-07/artwork/review/baggage-material-calibration/G01_baggage_exhibit_v02_material_ramps_314x206.png",
+      "sourceCommit": "20492bf1c59e395a24df925535a7ebc13cd2ba92",
+      "sourceGitBlob": "7f63192e1b30a61af312d402c3e3d731699f7e48",
+      "sha256": "7c914a6764125ab5d55d950484eeeb5c0b4009524761ce206cc6eef5e0a99e8a",
+      "size": [
+        314,
+        206
+      ],
+      "destination": "assets/selected/pending-integration/scenes/transportation/baggage_exhibit.png"
+    },
+    {
+      "key": "scenes:transportation/baggage_exhibit#portraitBackground",
+      "kind": "portrait-background",
+      "source": "docs/chapter-07/artwork/review/baggage-material-calibration/P08a_baggage_attendant_bg_v02_material_ramps_564x278.png",
+      "sourceCommit": "20492bf1c59e395a24df925535a7ebc13cd2ba92",
+      "sourceGitBlob": "91a6b5ce3d8eff934c57d18919e8c25779711dae",
+      "sha256": "5de0dbaade2c883f0b1d11e7779930b900462c0baf71a67ea9da87e199cfa169",
+      "size": [
+        564,
+        278
+      ],
+      "destination": "assets/selected/pending-integration/scenes/transportation/baggage_exhibit/portraitBackground.png"
+    },
+    {
+      "key": "scenes:transportation/baggage_intake",
+      "kind": "scene",
+      "source": "docs/chapter-07/artwork/review/final-consistency-revisions/G02a_intake_demo_ready_v02_material_ramps_spacing_314x206.png",
+      "sourceCommit": "4e3f2c4f8aedb608ff5e972efdec9ab61d2c8329",
+      "sourceGitBlob": "bd1b07e429fd88adb77800b6add3c34890bb0b69",
+      "sha256": "9bb54ab62aa2c3da9fe1a6869b6231f6c11fa6b8e5a12fa6f7ea53e0904ca00d",
+      "size": [
+        314,
+        206
+      ],
+      "destination": "assets/selected/pending-integration/scenes/transportation/baggage_intake.png"
+    },
+    {
+      "key": "scenes:transportation/baggage_intake#states:demo_sent",
+      "kind": "scene-state",
+      "source": "docs/chapter-07/artwork/review/final-consistency-revisions/G02b_intake_demo_sent_v02_reuse_spacing_314x206.png",
+      "sourceCommit": "4e3f2c4f8aedb608ff5e972efdec9ab61d2c8329",
+      "sourceGitBlob": "3107860b9949b368487eda49f20e2baac809d7fc",
+      "sha256": "abccd6f64a23ab01c138047214e790d42e60e8db8732eddd36801b0647f7e9b9",
+      "size": [
+        314,
+        206
+      ],
+      "destination": "assets/selected/pending-integration/scenes/transportation/baggage_intake/states/demo_sent.png"
+    },
+    {
+      "key": "scenes:transportation/baggage_carousel",
+      "kind": "scene",
+      "source": "docs/chapter-07/artwork/review/baggage-material-calibration/G03a_collection_carousel_v02_material_ramps_314x206.png",
+      "sourceCommit": "20492bf1c59e395a24df925535a7ebc13cd2ba92",
+      "sourceGitBlob": "4991ae3a8c6741663ba100e99be82b61875db7d2",
+      "sha256": "0525ff0b60363e4757552b99f20fd19504408e506ac9b47d3cbdc54cbaf14fe3",
+      "size": [
+        314,
+        206
+      ],
+      "destination": "assets/selected/pending-integration/scenes/transportation/baggage_carousel.png"
+    },
+    {
+      "key": "scenes:transportation/baggage_carousel#states:demo_returned",
+      "kind": "scene-state",
+      "source": "docs/chapter-07/artwork/review/baggage-material-calibration/G03b_carousel_demo_returned_v02_material_ramps_314x206.png",
+      "sourceCommit": "20492bf1c59e395a24df925535a7ebc13cd2ba92",
+      "sourceGitBlob": "009ee84b3dcbb2fd86bd54f5eedef74e65adf6a7",
+      "sha256": "63fe00b241733c346a8ab19c4576ee42da602ea7ea9897e9be0d5c1907624bd6",
+      "size": [
+        314,
+        206
+      ],
+      "destination": "assets/selected/pending-integration/scenes/transportation/baggage_carousel/states/demo_returned.png"
+    },
+    {
+      "key": "scenes:transportation/baggage_sorting",
+      "kind": "scene",
+      "source": "docs/chapter-07/artwork/review/baggage-material-calibration/G04_industrial_baggage_sorting_v02_material_ramps_314x206.png",
+      "sourceCommit": "20492bf1c59e395a24df925535a7ebc13cd2ba92",
+      "sourceGitBlob": "841e118f3118d31ba16ee93c71ac6edb67bb4c27",
+      "sha256": "51145c5afb01f66d7edf42dfd2346e89255e90def7de5bbd1cea6aeb259789cb",
+      "size": [
+        314,
+        206
+      ],
+      "destination": "assets/selected/pending-integration/scenes/transportation/baggage_sorting.png"
+    },
+    {
+      "key": "scenes:transportation/baggage_wrapping",
+      "kind": "scene",
+      "source": "docs/chapter-07/artwork/review/baggage-outbound/G05_wrapping_drums_v01_314x206.png",
+      "sourceCommit": "4d03e1c9d23ce274cdfb211b41b4aa3366aea196",
+      "sourceGitBlob": "2d8297bf3b4b6c77e7663f8a52a0ef8041bb752c",
+      "sha256": "524d51c82094a8070b6a778da0c96d1e19ba14451c4d384587b55cea92a193f2",
+      "size": [
+        314,
+        206
+      ],
+      "destination": "assets/selected/pending-integration/scenes/transportation/baggage_wrapping.png"
+    },
+    {
+      "key": "scenes:transportation/baggage_loading",
+      "kind": "scene",
+      "source": "docs/chapter-07/artwork/review/baggage-attendant-outline/G06_loading_platform_v02_natural_npc_edges_314x206.png",
+      "sourceCommit": "e61985703a85aa32479edc21e8c749b955569b7e",
+      "sourceGitBlob": "da52f6bbaae07ea2347144d7bd1d691ef8e2cffa",
+      "sha256": "950e4fc64341ac915d482a0dca9a0db12de9c5f3dc2f3df62750eea7f2e35602",
+      "size": [
+        314,
+        206
+      ],
+      "destination": "assets/selected/pending-integration/scenes/transportation/baggage_loading.png"
+    },
+    {
+      "key": "scenes:transportation/baggage_vehicle",
+      "kind": "scene",
+      "source": "docs/chapter-07/artwork/review/baggage-outbound/G07_baggage_vehicle_POV_v01_314x206.png",
+      "sourceCommit": "4d03e1c9d23ce274cdfb211b41b4aa3366aea196",
+      "sourceGitBlob": "c17e79b536e83c7482a4bedc297da53e18f8bb1a",
+      "sha256": "788b5b504e07a1938998ec56da21550662235033be3fe685595ec9748179c35f",
+      "size": [
+        314,
+        206
+      ],
+      "destination": "assets/selected/pending-integration/scenes/transportation/baggage_vehicle.png"
+    },
+    {
+      "key": "scenes:transportation/city_center_road",
+      "kind": "scene",
+      "source": "docs/chapter-07/artwork/review/street-route/H01_city_center_road_v01_314x206.png",
+      "sourceCommit": "6309ffb13e67a294ce4888f35618f052552a1694",
+      "sourceGitBlob": "d20e1355515e3a159ddf2fd7245969171a31673d",
+      "sha256": "9a8d06408154f014134c7b4dbc592286707e9dd75c688f13e1dea140e0214fe6",
+      "size": [
+        314,
+        206
+      ],
+      "destination": "assets/selected/pending-integration/scenes/transportation/city_center_road.png"
+    },
+    {
+      "key": "scenes:transportation/traffic_control",
+      "kind": "scene",
+      "source": "docs/chapter-07/artwork/review/street-route/H02_traffic_control_v01_314x206.png",
+      "sourceCommit": "6309ffb13e67a294ce4888f35618f052552a1694",
+      "sourceGitBlob": "47cfe64b68dc9c1b3b05ed8f302a1054aebdbf58",
+      "sha256": "829d86377a61a75a62a7f3cb12eb6132fa97f26788773ad84e90996d57cb6f0b",
+      "size": [
+        314,
+        206
+      ],
+      "destination": "assets/selected/pending-integration/scenes/transportation/traffic_control.png"
+    },
+    {
+      "key": "scenes:transportation/pedestrian_footpath",
+      "kind": "scene",
+      "source": "docs/chapter-07/artwork/review/street-route/H03_pedestrian_footpath_v01_314x206.png",
+      "sourceCommit": "6309ffb13e67a294ce4888f35618f052552a1694",
+      "sourceGitBlob": "051718ed55f6e3e36b44f3a84f92cc8ba23d91f9",
+      "sha256": "f1d882750584f63619660b483fd660fe3762e78bb27e75c0a8a4eb1cf724d477",
+      "size": [
+        314,
+        206
+      ],
+      "destination": "assets/selected/pending-integration/scenes/transportation/pedestrian_footpath.png"
+    },
+    {
+      "key": "scenes:transportation/original_bus_stop",
+      "kind": "scene",
+      "source": "docs/chapter-07/artwork/review/street-route/H04_original_bus_stop_v01_314x206.png",
+      "sourceCommit": "6309ffb13e67a294ce4888f35618f052552a1694",
+      "sourceGitBlob": "e932e356fa9a27b011aba9e91e0024d4348c6aea",
+      "sha256": "6e8b028d7a5835eff6bff7ea17eb18efacbe00d79a1123d2f1603a40a58e98fe",
+      "size": [
+        314,
+        206
+      ],
+      "destination": "assets/selected/pending-integration/scenes/transportation/original_bus_stop.png"
+    },
+    {
+      "key": "scenes:transportation/street_furniture",
+      "kind": "scene",
+      "source": "docs/chapter-07/artwork/review/street-furniture-calibration/H05_street_furniture_v02_material_npc_314x206.png",
+      "sourceCommit": "44ff70e42b0c4e9c515cc95fc17f2d7416831568",
+      "sourceGitBlob": "0f1b05569c40640bcab54de7215e17c66ced5aea",
+      "sha256": "291ee218402bfdd80544866633897955013307724682a785b9658149cb7c6d8c",
+      "size": [
+        314,
+        206
+      ],
+      "destination": "assets/selected/pending-integration/scenes/transportation/street_furniture.png"
+    },
+    {
+      "key": "scenes:transportation/public_convenience_display",
+      "kind": "scene",
+      "source": "docs/chapter-07/artwork/review/municipal-bus/H06a_public_convenience_closed_v01_314x206.png",
+      "sourceCommit": "d0a133734ec3cf6843cc27b94739a126faac6348",
+      "sourceGitBlob": "f1e8e339e2f5fb76ce1bc1f9873c04ae4c1e196d",
+      "sha256": "a700df514bf466c0b51b59c7f443049a56e9c22cf00de19856f9f5ca4286163b",
+      "size": [
+        314,
+        206
+      ],
+      "destination": "assets/selected/pending-integration/scenes/transportation/public_convenience_display.png"
+    },
+    {
+      "key": "scenes:transportation/public_convenience_display#states:cutaway",
+      "kind": "scene-state",
+      "source": "docs/chapter-07/artwork/review/municipal-bus/H06b_public_convenience_cutaway_v01_314x206.png",
+      "sourceCommit": "d0a133734ec3cf6843cc27b94739a126faac6348",
+      "sourceGitBlob": "a44f57295780db7fe57e98b96de444ae566d6039",
+      "sha256": "5225f5f0d278d9f6aa67ab91e18023b818d34e191f8a6f56c7fbc86a27306016",
+      "size": [
+        314,
+        206
+      ],
+      "destination": "assets/selected/pending-integration/scenes/transportation/public_convenience_display/states/cutaway.png"
+    },
+    {
+      "key": "scenes:transportation/temporary_bus_stop",
+      "kind": "scene",
+      "source": "docs/chapter-07/artwork/review/municipal-bus/H07_temporary_bus_stop_v01_314x206.png",
+      "sourceCommit": "d0a133734ec3cf6843cc27b94739a126faac6348",
+      "sourceGitBlob": "7fc128a895292c03094658fd5b8ce06595ac6bb9",
+      "sha256": "967a3e517476ca4767a2b88ca6feb2224d0d286a8c72780dbd6a7bc6cb6ff6b6",
+      "size": [
+        314,
+        206
+      ],
+      "destination": "assets/selected/pending-integration/scenes/transportation/temporary_bus_stop.png"
+    },
+    {
+      "key": "scenes:transportation/municipal_bus",
+      "kind": "scene",
+      "source": "docs/chapter-07/artwork/review/municipal-bus-simplified/H08a_municipal_bus_boarding_v03_simplified_314x206.png",
+      "sourceCommit": "6fb43a4405b7a6d08ea09f0459399b00ee9b316f",
+      "sourceGitBlob": "18269404013c35c85d131bddeeb6b583d28deafa",
+      "sha256": "b1bc66c0360e9c483e419a8a76b72e95fc6e30198c2cb3827dd3eae2ee8d2877",
+      "size": [
+        314,
+        206
+      ],
+      "destination": "assets/selected/pending-integration/scenes/transportation/municipal_bus.png"
+    },
+    {
+      "key": "scenes:transportation/municipal_bus#portraitBackground",
+      "kind": "portrait-background",
+      "source": "docs/chapter-07/artwork/review/municipal-bus-driver-portrait/P08a_bus_driver_bg_v01_564x278.png",
+      "sourceCommit": "5c1cace87ea7198e332ad8816e326eed9db798ea",
+      "sourceGitBlob": "acd3bad7de2d346ed33a0b4161ec7f194811a21d",
+      "sha256": "bea6fc268171ce18fcc63f51a51331a3064bac76ee809070d80da768ed3ef2cf",
+      "size": [
+        564,
+        278
+      ],
+      "destination": "assets/selected/pending-integration/scenes/transportation/municipal_bus/portraitBackground.png"
+    },
+    {
+      "key": "scenes:transportation/municipal_bus#states:ride",
+      "kind": "scene-state",
+      "source": "docs/chapter-07/artwork/review/municipal-bus-simplified/H08b_municipal_bus_ride_v03_simplified_314x206.png",
+      "sourceCommit": "6fb43a4405b7a6d08ea09f0459399b00ee9b316f",
+      "sourceGitBlob": "f35e917e2de4b4c56a6b6091a1644a5725291421",
+      "sha256": "389bb6169aa3c52c1ca791a69ab5614d55a48de4ce4f0d116ac79efc140f6d3e",
+      "size": [
+        314,
+        206
+      ],
+      "destination": "assets/selected/pending-integration/scenes/transportation/municipal_bus/states/ride.png"
+    },
+    {
+      "key": "scenes:transportation/transportation_exchange",
+      "kind": "scene",
+      "source": "docs/chapter-07/artwork/review/pneumatic-destinations/I01a_transportation_exchange_v01_314x206.png",
+      "sourceCommit": "5347b24dcf07e4623ada49c426266d49203a0fcc",
+      "sourceGitBlob": "011d1136bf5b54e38372cfa7d977057f3f3f6632",
+      "sha256": "a04daf18fcd91026fc43e836ae629e54c800b41a76efd0ffd5f2867fe89d7fa3",
+      "size": [
+        314,
+        206
+      ],
+      "destination": "assets/selected/pending-integration/scenes/transportation/transportation_exchange.png"
+    },
+    {
+      "key": "scenes:transportation/transportation_exchange#states:pneumatic_receiving",
+      "kind": "scene-state",
+      "source": "docs/chapter-07/artwork/review/pneumatic-destinations/I01b_exchange_pneumatic_receiving_v01_314x206.png",
+      "sourceCommit": "5347b24dcf07e4623ada49c426266d49203a0fcc",
+      "sourceGitBlob": "6977a298ebb99017468638e7876fce6f7d20d90d",
+      "sha256": "58cef4f27fc6d9e2f9705aa1391b8863a03881fa0ded7cd364c4b83bd9242bb0",
+      "size": [
+        314,
+        206
+      ],
+      "destination": "assets/selected/pending-integration/scenes/transportation/transportation_exchange/states/pneumatic_receiving.png"
+    },
+    {
+      "key": "scenes:transportation/exchange_restroom",
+      "kind": "scene",
+      "source": "docs/chapter-07/artwork/review/pneumatic-destinations/I02_exchange_restroom_closed_v01_314x206.png",
+      "sourceCommit": "5347b24dcf07e4623ada49c426266d49203a0fcc",
+      "sourceGitBlob": "a0205548e620504bb74c870fef7f7aabe9d70977",
+      "sha256": "3a6cd6087d33faabb2349afd0136ab8f3617c3a2b906a19f33376f8d784ff9c8",
+      "size": [
+        314,
+        206
+      ],
+      "destination": "assets/selected/pending-integration/scenes/transportation/exchange_restroom.png"
+    },
+    {
+      "key": "scenes:transportation/central_parcel_street",
+      "kind": "scene",
+      "source": "docs/chapter-07/artwork/review/parcel-visual-calibration/I03_central_parcel_street_v02_vehicles_signs_314x206.png",
+      "sourceCommit": "c716bac7dfed6d13eaa26f51ba698292a30537e2",
+      "sourceGitBlob": "a9aeb5ad9d1cdc1e483009c84786b61eefdfbfe9",
+      "sha256": "081eed7f42c6f04813052d36c7b63c6a147710c92fef3d35c946367e55ad36f9",
+      "size": [
+        314,
+        206
+      ],
+      "destination": "assets/selected/pending-integration/scenes/transportation/central_parcel_street.png"
+    },
+    {
+      "key": "scenes:transportation/residential_street",
+      "kind": "scene",
+      "source": "docs/chapter-07/artwork/review/pneumatic-destinations/I04_residential_street_v01_314x206.png",
+      "sourceCommit": "5347b24dcf07e4623ada49c426266d49203a0fcc",
+      "sourceGitBlob": "915a3de28a32c46e96c22e3ff0dd0c67dd5d2a4f",
+      "sha256": "f4bb8e33c40c9b8c9cd18ec2c5ac8c50fcebb3d43ae9dbb97467f883672294b4",
+      "size": [
+        314,
+        206
+      ],
+      "destination": "assets/selected/pending-integration/scenes/transportation/residential_street.png"
+    },
+    {
+      "key": "portraits:ch7_information_attendant:default",
+      "kind": "portrait",
+      "source": "docs/chapter-07/artwork/review/batch-a/P01b_information_attendant_fg_v01_564x278.png",
+      "sourceCommit": "0842d88fa77f702e4958cbfadc9d3ccc7d9c5096",
+      "sourceGitBlob": "0d2b7dde2710a158b4ca1015ad547a0149dc29fa",
+      "sha256": "9fdc4da92d0578548c5d9be67b25656e9044fbc66716ed711793707a4351ca40",
+      "size": [
+        564,
+        278
+      ],
+      "destination": "assets/selected/pending-integration/portraits/ch7_information_attendant/default.png"
+    },
+    {
+      "key": "portraits:ch7_elderly_gentleman:default",
+      "kind": "portrait",
+      "source": "docs/chapter-07/artwork/review/batch-b2/portrait-items-v02/P02b_leisurely_gentleman_fg_v02_564x278.png",
+      "sourceCommit": "5ba13d6a5b4d13f15ebc415a5c303b7e2e65be6c",
+      "sourceGitBlob": "413d7d0dc0ce88e485a8d61d206e77f5b2cf40c0",
+      "sha256": "77d2c24e9852450fa998f38b41e4167bffc25dceda4d7576e38a3263f61c65ff",
+      "size": [
+        564,
+        278
+      ],
+      "destination": "assets/selected/pending-integration/portraits/ch7_elderly_gentleman/default.png"
+    },
+    {
+      "key": "portraits:ch7_car_salesman:default",
+      "kind": "portrait",
+      "source": "docs/chapter-07/artwork/review/salesman-portrait/P03b_salesman_fg_v01_564x278.png",
+      "sourceCommit": "360b888ef822c940f8bf491bf179beabce015c46",
+      "sourceGitBlob": "b5269dd758d0463047586af2cada6bd0a0bfbfe4",
+      "sha256": "04600037445350214784d7c94daaad8fb1e63421799c09789edac072610f2425",
+      "size": [
+        564,
+        278
+      ],
+      "destination": "assets/selected/pending-integration/portraits/ch7_car_salesman/default.png"
+    },
+    {
+      "key": "portraits:ch7_taxi_driver:default",
+      "kind": "portrait",
+      "source": "docs/chapter-07/artwork/review/taxi-driver-portrait/P05b_ModelC_fg_v01_564x278.png",
+      "sourceCommit": "f5fb235e51057087c926609d8d8e88192c638c37",
+      "sourceGitBlob": "36be9fa614adaf512a67ceb0618f3ae0546df693",
+      "sha256": "8b9c9918936ae43eb9d6075dac0155c6ed1ee471ca604acd387fbe866f99a361",
+      "size": [
+        564,
+        278
+      ],
+      "destination": "assets/selected/pending-integration/portraits/ch7_taxi_driver/default.png"
+    },
+    {
+      "key": "portraits:ch7_monorail_attendant:default",
+      "kind": "portrait",
+      "source": "docs/chapter-07/artwork/review/final-consistency-revisions/P06_foreground_natural_edges_v02_564x278.png",
+      "sourceCommit": "4e3f2c4f8aedb608ff5e972efdec9ab61d2c8329",
+      "sourceGitBlob": "3fbb664a6d6697bb03d9f762cc8165b4f73fa2d1",
+      "sha256": "2a39b003f0013bc0c4cc6134d92844d20fb94ecc3c0eefc2577d1acc7d184cfc",
+      "size": [
+        564,
+        278
+      ],
+      "destination": "assets/selected/pending-integration/portraits/ch7_monorail_attendant/default.png"
+    },
+    {
+      "key": "portraits:ch7_pneumatic_attendant:default",
+      "kind": "portrait",
+      "source": "docs/chapter-07/artwork/review/final-consistency-revisions/P07_foreground_natural_edges_v02_564x278.png",
+      "sourceCommit": "4e3f2c4f8aedb608ff5e972efdec9ab61d2c8329",
+      "sourceGitBlob": "54639f23a9f2ea36305e322b392d394f609d678b",
+      "sha256": "72926b482ed0a761069d0b8f41c8e9702c83c7d8549fa750c939c479adbd2a16",
+      "size": [
+        564,
+        278
+      ],
+      "destination": "assets/selected/pending-integration/portraits/ch7_pneumatic_attendant/default.png"
+    },
+    {
+      "key": "portraits:ch7_baggage_attendant:default",
+      "kind": "portrait",
+      "source": "docs/chapter-07/artwork/review/final-consistency-revisions/P08_foreground_natural_edges_v02_564x278.png",
+      "sourceCommit": "4e3f2c4f8aedb608ff5e972efdec9ab61d2c8329",
+      "sourceGitBlob": "22d35584be0b6f27e0c86aa07dcb0fea9e37b7ea",
+      "sha256": "58b7aa2a6db7d74b8f8e3daabc7ac76230b9620d7afec0f6e4897ef920a596e9",
+      "size": [
+        564,
+        278
+      ],
+      "destination": "assets/selected/pending-integration/portraits/ch7_baggage_attendant/default.png"
+    },
+    {
+      "key": "portraits:ch7_bus_driver:default",
+      "kind": "portrait",
+      "source": "docs/chapter-07/artwork/review/municipal-bus-driver-portrait/P08b_bus_driver_fg_v01_564x278.png",
+      "sourceCommit": "5c1cace87ea7198e332ad8816e326eed9db798ea",
+      "sourceGitBlob": "ccd803e68335bddd308378ee067ef60b27aff03c",
+      "sha256": "2b902bb641452059114b9a10399fe4d8b63d9710911d736ecd66a8d5cd13caaa",
+      "size": [
+        564,
+        278
+      ],
+      "destination": "assets/selected/pending-integration/portraits/ch7_bus_driver/default.png"
+    },
+    {
+      "key": "portraits:ch7_automatic_chauffeur:default#views:transportation/car_interior",
+      "kind": "portrait-view",
+      "source": "docs/chapter-07/artwork/review/automatic-chauffeur/P04_automatic_chauffeur_v01_564x278.png",
+      "sourceCommit": "5d3af8798888c6105977cd59806e09704e03d79a",
+      "sourceGitBlob": "ac43cb36479fff5fbb9fbe115a7c7f5ca1e56a4e",
+      "sha256": "28d645c3d0a79fa3f55a755dcdc68897fae35c4843db9c1cfa56ccec354b3d6d",
+      "size": [
+        564,
+        278
+      ],
+      "destination": "assets/selected/pending-integration/portraits/ch7_automatic_chauffeur/default/views/transportation/car_interior.png"
+    },
+    {
+      "key": "focus:transportation/car_toilet/convenience",
+      "kind": "focus",
+      "source": "docs/chapter-07/artwork/review/convenience-focus/F01_convenience_focus_v01_564x278.png",
+      "sourceCommit": "058a4ca29c9dd0b68a7c3d3709342edf2466b56b",
+      "sourceGitBlob": "7f686e65a7aa700eb7b87df3d36eecd6a0b59b02",
+      "sha256": "fbd7c884e131574c7d98030d2123c201122334ff47a1569a5f3b4b84757c6a41",
+      "size": [
+        564,
+        278
+      ],
+      "destination": "assets/selected/pending-integration/focus/transportation/car_toilet/convenience.png"
+    },
+    {
+      "key": "focus:transportation/taxi_map",
+      "kind": "focus",
+      "source": "docs/chapter-07/artwork/review/taxi-map-focus/F03a_taxi_map_authorized_v01_564x278.png",
+      "sourceCommit": "950829154661ed47e8fa0b0f97bc3144c4667084",
+      "sourceGitBlob": "c0ace57c52d6b9daff72c70548d0ccde4a405839",
+      "sha256": "90bffcc7dd73bac600c58ee61b3ddc7e3c8403ad0d4055251cf4aa27346f0ac7",
+      "size": [
+        564,
+        278
+      ],
+      "destination": "assets/selected/pending-integration/focus/transportation/taxi_map.png"
+    },
+    {
+      "key": "focus:transportation/taxi_driver",
+      "kind": "focus",
+      "source": "docs/chapter-07/artwork/review/taxi-driver-focus/F02a_ModelC_identification_v02_small_badge_564x278.png",
+      "sourceCommit": "0b20cf2ae3da79ac2d228e02849e0bfdda479d45",
+      "sourceGitBlob": "8e269e11f17d36b393eeda03c17c38b64768f97c",
+      "sha256": "0cdf79f9c690ebbb55abee1e73a9d2b2e23ac2beca48b64a970cadec70b83c95",
+      "size": [
+        564,
+        278
+      ],
+      "destination": "assets/selected/pending-integration/focus/transportation/taxi_driver.png"
+    },
+    {
+      "key": "items:ch7_single_journey_ticket#slot",
+      "kind": "item-slot",
+      "source": "docs/chapter-07/artwork/review/batch-a/I01a_single_journey_ticket_slot_v01_96x96.png",
+      "sourceCommit": "0842d88fa77f702e4958cbfadc9d3ccc7d9c5096",
+      "sourceGitBlob": "388c0167f99fa56f838b1cdfc2919e80b4ee2c2b",
+      "sha256": "24025fa61d0a171dd1688081144750820e3068425cbd30db53ca918389445b36",
+      "size": [
+        96,
+        96
+      ],
+      "destination": "assets/selected/pending-integration/items/ch7_single_journey_ticket/slot.png"
+    },
+    {
+      "key": "items:ch7_single_journey_ticket#inspect",
+      "kind": "item-inspect",
+      "source": "docs/chapter-07/artwork/review/batch-a/I01b_single_journey_ticket_inspect_v01_565x451.png",
+      "sourceCommit": "0842d88fa77f702e4958cbfadc9d3ccc7d9c5096",
+      "sourceGitBlob": "b3dfb57f58cc10414d76e8be649d26644ad7fceb",
+      "sha256": "c8e8bf78cfcd89fc2350b1eb6d5dac6bcf6edfdf16a3b6c9c4a32d19d843c978",
+      "size": [
+        565,
+        451
+      ],
+      "destination": "assets/selected/pending-integration/items/ch7_single_journey_ticket/inspect.png"
+    },
+    {
+      "key": "items:ch7_route27_timetable#slot",
+      "kind": "item-slot",
+      "source": "docs/chapter-07/artwork/review/batch-a/followup/I02a_route27_timetable_slot_v01_96x96.png",
+      "sourceCommit": "4f7b3375c4a8080eca7f02b53f43476dda2fee4b",
+      "sourceGitBlob": "4e7561ddef7a17fdd8f0bb4d20a09f8306b7c036",
+      "sha256": "dc8851ee9ff12470d2ef2d37d7966aa8b3560add28f5559edf008a6be8e6c240",
+      "size": [
+        96,
+        96
+      ],
+      "destination": "assets/selected/pending-integration/items/ch7_route27_timetable/slot.png"
+    },
+    {
+      "key": "items:ch7_route27_timetable#inspect",
+      "kind": "item-inspect",
+      "source": "docs/chapter-07/artwork/review/batch-a/followup/I02b_route27_timetable_inspect_v01_565x451.png",
+      "sourceCommit": "4f7b3375c4a8080eca7f02b53f43476dda2fee4b",
+      "sourceGitBlob": "0ad509beff340117a2af6c969a28ef984b0558c0",
+      "sha256": "6edead17674798b45410359b499cd4fbe68e6236990c8b361d6d6092cc3db000",
+      "size": [
+        565,
+        451
+      ],
+      "destination": "assets/selected/pending-integration/items/ch7_route27_timetable/inspect.png"
+    },
+    {
+      "key": "items:ch7_flathead_screwdriver#slot",
+      "kind": "item-slot",
+      "source": "docs/chapter-07/artwork/review/batch-a/followup/I03a_flathead_screwdriver_slot_v01_96x96.png",
+      "sourceCommit": "4f7b3375c4a8080eca7f02b53f43476dda2fee4b",
+      "sourceGitBlob": "e4dd2584afe49ba1552d8b005df8c7e42f2eb87a",
+      "sha256": "fd60eeb49e4e652ad751b35b5b5104691437a620d86687cb410d3c7c763980db",
+      "size": [
+        96,
+        96
+      ],
+      "destination": "assets/selected/pending-integration/items/ch7_flathead_screwdriver/slot.png"
+    },
+    {
+      "key": "items:ch7_flathead_screwdriver#inspect",
+      "kind": "item-inspect",
+      "source": "docs/chapter-07/artwork/review/batch-a/followup/I03b_flathead_screwdriver_inspect_v01_565x451.png",
+      "sourceCommit": "4f7b3375c4a8080eca7f02b53f43476dda2fee4b",
+      "sourceGitBlob": "914d07c6ae39e09ba88d622aa85a65fae63f7ff8",
+      "sha256": "84a45794994274a438a5a03161fc274a12b36bf1eaf02f7bfcdbc7d19ba73fde",
+      "size": [
+        565,
+        451
+      ],
+      "destination": "assets/selected/pending-integration/items/ch7_flathead_screwdriver/inspect.png"
+    },
+    {
+      "key": "items:ch7_brown_fedora#slot",
+      "kind": "item-slot",
+      "source": "docs/chapter-07/artwork/review/batch-b2/portrait-items-v02/I04a_brown_fedora_slot_v01_96x96.png",
+      "sourceCommit": "5ba13d6a5b4d13f15ebc415a5c303b7e2e65be6c",
+      "sourceGitBlob": "a65659df455e201ead7ca66bbfaca8bbac45f78c",
+      "sha256": "b614f3c1c0290529c4f08b2bb7ddf5dc877672ccb73233d2bf2186b6c8eebc71",
+      "size": [
+        96,
+        96
+      ],
+      "destination": "assets/selected/pending-integration/items/ch7_brown_fedora/slot.png"
+    },
+    {
+      "key": "items:ch7_brown_fedora#inspect",
+      "kind": "item-inspect",
+      "source": "docs/chapter-07/artwork/review/batch-b2/portrait-items-v02/I04b_brown_fedora_inspect_v02_565x451.png",
+      "sourceCommit": "5ba13d6a5b4d13f15ebc415a5c303b7e2e65be6c",
+      "sourceGitBlob": "ddfc22ec44bad9770b4da2992bcfe204cce3a909",
+      "sha256": "567554deed4bde6f3b5a35f2d9444a074595cc7ff500e3e213ff3b21f9cdadcd",
+      "size": [
+        565,
+        451
+      ],
+      "destination": "assets/selected/pending-integration/items/ch7_brown_fedora/inspect.png"
+    },
+    {
+      "key": "items:ch7_pocket_periscope#slot",
+      "kind": "item-slot",
+      "source": "docs/chapter-07/artwork/review/batch-b2/portrait-items-v02/I05a_pocket_periscope_slot_v01_96x96.png",
+      "sourceCommit": "5ba13d6a5b4d13f15ebc415a5c303b7e2e65be6c",
+      "sourceGitBlob": "cab56bf2230dc027906c3ea7d1b8ac1d73b736cd",
+      "sha256": "5e4625afca9e2874cb67c4fbeb8a0aed690247061b4a1f70cfff07ef7b075cb6",
+      "size": [
+        96,
+        96
+      ],
+      "destination": "assets/selected/pending-integration/items/ch7_pocket_periscope/slot.png"
+    },
+    {
+      "key": "items:ch7_pocket_periscope#inspect",
+      "kind": "item-inspect",
+      "source": "docs/chapter-07/artwork/review/batch-b2/portrait-items-v02/I05b_pocket_periscope_inspect_v03_565x451.png",
+      "sourceCommit": "2339458d591e56c12148ee5ff56e176c6d4edf42",
+      "sourceGitBlob": "a5e1421c75de9edb1505f8c6f3bc683c3a8926f3",
+      "sha256": "bb6f1ecdefb042a41422df15b6129d3e4e5e28ad5d51ac39937595f7089ced53",
+      "size": [
+        565,
+        451
+      ],
+      "destination": "assets/selected/pending-integration/items/ch7_pocket_periscope/inspect.png"
+    },
+    {
+      "key": "deathScreens:transportation/ch7_executive_speed",
+      "kind": "death-screen",
+      "source": "docs/chapter-07/artwork/review/fatalities-j1/J01_executive_speed_v01_314x206.png",
+      "sourceCommit": "5c1cace87ea7198e332ad8816e326eed9db798ea",
+      "sourceGitBlob": "fa5b406fb4cc7a10791a7ae733de90ec5e654dae",
+      "sha256": "f2f08940b188f695a081af675415aea3563721a81280526199493e4de77fc216",
+      "size": [
+        314,
+        206
+      ],
+      "destination": "assets/selected/pending-integration/deathScreens/transportation/ch7_executive_speed.png"
+    },
+    {
+      "key": "deathScreens:transportation/ch7_return_service",
+      "kind": "death-screen",
+      "source": "docs/chapter-07/artwork/review/fatalities-j1/J02_return_service_v01_314x206.png",
+      "sourceCommit": "5c1cace87ea7198e332ad8816e326eed9db798ea",
+      "sourceGitBlob": "79136f2e993aeac8039f4b2e755b19e7e997dbfd",
+      "sha256": "81c5fc4157eb36d145e22c683c94a77c74faf4b3da32a9430d5eda4b74a92be9",
+      "size": [
+        314,
+        206
+      ],
+      "destination": "assets/selected/pending-integration/deathScreens/transportation/ch7_return_service.png"
+    },
+    {
+      "key": "deathScreens:transportation/ch7_display_model_only",
+      "kind": "death-screen",
+      "source": "docs/chapter-07/artwork/review/final-consistency-revisions/J03_display_model_only_v02_plaque_spacing_314x206.png",
+      "sourceCommit": "4e3f2c4f8aedb608ff5e972efdec9ab61d2c8329",
+      "sourceGitBlob": "2b019bae510c0a2046cc78bfc1a1616db9681c77",
+      "sha256": "ba07a939baee313d51382a8569c7e4f2c47b4ea9f5a6e2a561d4934d69a73160",
+      "size": [
+        314,
+        206
+      ],
+      "destination": "assets/selected/pending-integration/deathScreens/transportation/ch7_display_model_only.png"
+    },
+    {
+      "key": "deathScreens:transportation/ch7_personal_convenience",
+      "kind": "death-screen",
+      "source": "docs/chapter-07/artwork/review/final-consistency-revisions/J04_afterstate_fixed_cabin_v02_314x206.png",
+      "sourceCommit": "4e3f2c4f8aedb608ff5e972efdec9ab61d2c8329",
+      "sourceGitBlob": "87057b566cd47b1c2c462f99b3f9f21315339a38",
+      "sha256": "6322bbcf3cd4375791752054ab050746972633d4d7ccff3b3c09c51992ee693c",
+      "size": [
+        314,
+        206
+      ],
+      "destination": "assets/selected/pending-integration/deathScreens/transportation/ch7_personal_convenience.png"
+    },
+    {
+      "key": "deathScreens:transportation/ch7_flushed_with_success",
+      "kind": "death-screen",
+      "source": "docs/chapter-07/artwork/review/final-consistency-revisions/J05_afterstate_fixed_cabin_v02_314x206.png",
+      "sourceCommit": "4e3f2c4f8aedb608ff5e972efdec9ab61d2c8329",
+      "sourceGitBlob": "ae82351f20cccb0d345577c1cacc43704f79ec3f",
+      "sha256": "723cd6839c973d8d7cae4183ba4403becfd7d44438b5801d03e439f73714a9f1",
+      "size": [
+        314,
+        206
+      ],
+      "destination": "assets/selected/pending-integration/deathScreens/transportation/ch7_flushed_with_success.png"
+    },
+    {
+      "key": "deathScreens:transportation/ch7_simulated_accident",
+      "kind": "death-screen",
+      "source": "docs/chapter-07/artwork/review/fatalities-j2/J06_simulated_accident_v01_314x206.png",
+      "sourceCommit": "8ca46ec8bf1f2aa18909c661698a5e6eaee3fdc6",
+      "sourceGitBlob": "ab659a3153aab8a6842908f20c8e4d00e6306fdb",
+      "sha256": "3f61dbae6e00454c4209cfe17a94f9b744bed04d12f2a739a4b40b664c44c34e",
+      "size": [
+        314,
+        206
+      ],
+      "destination": "assets/selected/pending-integration/deathScreens/transportation/ch7_simulated_accident.png"
+    },
+    {
+      "key": "deathScreens:transportation/damaged_in_transit",
+      "kind": "death-screen",
+      "source": "docs/chapter-07/artwork/review/fatalities-j2/J07_damaged_in_transit_v01_314x206.png",
+      "sourceCommit": "8ca46ec8bf1f2aa18909c661698a5e6eaee3fdc6",
+      "sourceGitBlob": "fb4d18ea05e04af83e4405fedd95e07b34270779",
+      "sha256": "7be8201a0d758ca70f21defe13f6ec27fd4ed034460c096a73d99dd990bf5451",
+      "size": [
+        314,
+        206
+      ],
+      "destination": "assets/selected/pending-integration/deathScreens/transportation/damaged_in_transit.png"
+    },
+    {
+      "key": "deathScreens:transportation/sealed_for_your_protection",
+      "kind": "death-screen",
+      "source": "docs/chapter-07/artwork/review/fatalities-j2/J08_sealed_for_your_protection_v01_314x206.png",
+      "sourceCommit": "8ca46ec8bf1f2aa18909c661698a5e6eaee3fdc6",
+      "sourceGitBlob": "ee8ce00e35c5649056351bbf6f52fbdc96be2e0a",
+      "sha256": "1375eb14fa90724a266a13eb4fe482d208b1e51158df67753a5fdd7295c5d8f2",
+      "size": [
+        314,
+        206
+      ],
+      "destination": "assets/selected/pending-integration/deathScreens/transportation/sealed_for_your_protection.png"
+    }
+  ],
+  "conditionalReferences": [
+    {
+      "id": "taxi_map_expanded_held",
+      "surface": "focus",
+      "base": "transportation/taxi_map",
+      "source": "docs/chapter-07/artwork/review/taxi-map-focus/F03b_taxi_map_expanded_held_v01_564x278.png",
+      "sourceCommit": "950829154661ed47e8fa0b0f97bc3144c4667084",
+      "sourceGitBlob": "d5901f16e3d0209f1532211f93249935eca74421",
+      "sha256": "7f677c5934105c187d5757a2df27dd58db02932419daa5a662538b9c53b88e65",
+      "size": [
+        564,
+        278
+      ],
+      "destination": "tools/prologue-art-lab/assets/approved/conditional-production-references/chapter-07/taxi_map/taxi_map_expanded_held.png",
+      "unbound": true
+    },
+    {
+      "id": "taxi_driver_service_instructions",
+      "surface": "focus",
+      "base": "transportation/taxi_driver",
+      "source": "docs/chapter-07/artwork/review/taxi-driver-focus/F02b_ModelC_service_instructions_v01_564x278.png",
+      "sourceCommit": "0b20cf2ae3da79ac2d228e02849e0bfdda479d45",
+      "sourceGitBlob": "8ab28108f545b8dbcad132918377d9c5317bfd59",
+      "sha256": "096e46eee091db598a9ace25066fc7fd5f3070b76c40e310a11c175d6aaf697d",
+      "size": [
+        564,
+        278
+      ],
+      "destination": "tools/prologue-art-lab/assets/approved/conditional-production-references/chapter-07/taxi_driver/taxi_driver_service_instructions.png",
+      "unbound": true
+    },
+    {
+      "id": "lost_property_wood",
+      "surface": "scene",
+      "base": "transportation/lost_property",
+      "source": "docs/chapter-07/artwork/review/batch-b2/environments-v02/B10_recoverable_wood_v02_314x206.png",
+      "sourceCommit": "c84cb785a135f493e1adbb7a3819d85daf74945a",
+      "sourceGitBlob": "10041e173b39c9824636955d87124a567b16c1fd",
+      "sha256": "414dd2bbcb6324854dcdf4894d8a00c1b8febd4487c330db4e39c6d316f6b06d",
+      "size": [
+        314,
+        206
+      ],
+      "destination": "tools/prologue-art-lab/assets/approved/conditional-production-references/chapter-07/lost_property/lost_property_wood.png"
+    },
+    {
+      "id": "lost_property_periscope_taken",
+      "surface": "scene",
+      "base": "transportation/lost_property",
+      "source": "docs/chapter-07/artwork/review/batch-b2/environments-v02/B10_periscope_absent_v02_314x206.png",
+      "sourceCommit": "c84cb785a135f493e1adbb7a3819d85daf74945a",
+      "sourceGitBlob": "df81b33644113a945016acc6a0aed2322160f208",
+      "sha256": "2e8f45289864604c3646d4e9367e55a8e53a18f57c62007f24ce4ba3c8614a4b",
+      "size": [
+        314,
+        206
+      ],
+      "destination": "tools/prologue-art-lab/assets/approved/conditional-production-references/chapter-07/lost_property/lost_property_periscope_taken.png"
+    },
+    {
+      "id": "lost_property_fedora",
+      "surface": "scene",
+      "base": "transportation/lost_property",
+      "source": "docs/chapter-07/artwork/review/batch-b2/environments-v02/B10_fedora_surrendered_v02_314x206.png",
+      "sourceCommit": "c84cb785a135f493e1adbb7a3819d85daf74945a",
+      "sourceGitBlob": "b5473ce346f9ea14edb571c4922f7fb8491573b4",
+      "sha256": "f79ab5f97a190e5c34c21ba0b4f817bafdba019e4a566b5a2c0f5e862f55f1ec",
+      "size": [
+        314,
+        206
+      ],
+      "destination": "tools/prologue-art-lab/assets/approved/conditional-production-references/chapter-07/lost_property/lost_property_fedora.png"
+    },
+    {
+      "id": "cabin_window_ideal_road",
+      "surface": "scene",
+      "base": "transportation/car_interior",
+      "source": "docs/chapter-07/artwork/review/approved-material-palette-audit/revisions/C02b_ideal_road_v03_end_panel_sage_candidate_314x206.png",
+      "sourceCommit": "54f53471181d87cb19e8a4b9147f97c188771c37",
+      "sourceGitBlob": "0b493ae5a3eac0997870eb7f4bfc54f01955d99f",
+      "sha256": "56c07096252f2ee9d429ba723884405eeddacecc0562100e51612fa03591afe1",
+      "size": [
+        314,
+        206
+      ],
+      "destination": "tools/prologue-art-lab/assets/approved/conditional-production-references/chapter-07/car_interior/cabin_window_ideal_road.png"
+    },
+    {
+      "id": "cabin_window_cobbles",
+      "surface": "scene",
+      "base": "transportation/car_interior",
+      "source": "docs/chapter-07/artwork/review/approved-material-palette-audit/revisions/C02c_cobbled_road_v03_end_panel_sage_candidate_314x206.png",
+      "sourceCommit": "54f53471181d87cb19e8a4b9147f97c188771c37",
+      "sourceGitBlob": "c497f2165dab0c7f7e28b5bf4ff0cf42720156b0",
+      "sha256": "bf17f59466a2e1f9a3dde6d5465e270d56f1047d1e9602648741bac4f6798c91",
+      "size": [
+        314,
+        206
+      ],
+      "destination": "tools/prologue-art-lab/assets/approved/conditional-production-references/chapter-07/car_interior/cabin_window_cobbles.png"
+    },
+    {
+      "id": "cabin_curtain_closed",
+      "surface": "scene",
+      "base": "transportation/car_interior",
+      "source": "docs/chapter-07/artwork/review/approved-material-palette-audit/revisions/C02a_curtain_closed_v03_end_panel_sage_candidate_314x206.png",
+      "sourceCommit": "54f53471181d87cb19e8a4b9147f97c188771c37",
+      "sourceGitBlob": "87d3477e9612e0507c53bc1c55288c8ee35cc7b3",
+      "sha256": "3fbedf0f84416e36097f7f7c004aac1a7e049e6d61e182395d86e1080fa42cf5",
+      "size": [
+        314,
+        206
+      ],
+      "destination": "tools/prologue-art-lab/assets/approved/conditional-production-references/chapter-07/car_interior/cabin_curtain_closed.png"
+    },
+    {
+      "id": "cabin_available_lamp",
+      "surface": "scene",
+      "base": "transportation/car_interior",
+      "source": "docs/chapter-07/artwork/review/approved-material-palette-audit/dependent-revisions/C02g_available_closed_v01_end_panel_sage_calibrated_314x206.png",
+      "sourceCommit": "52b70d80abc9af93003a63e22ff1fc882eeac5ae",
+      "sourceGitBlob": "413bf8017e3725d11d1761101ca3794211b247a3",
+      "sha256": "a3d35d2a0b8f19c601b91d33f9f001c9531e229eebff8652c8f42f5409ec5d81",
+      "size": [
+        314,
+        206
+      ],
+      "destination": "tools/prologue-art-lab/assets/approved/conditional-production-references/chapter-07/car_interior/cabin_available_lamp.png"
+    },
+    {
+      "id": "cabin_cup",
+      "surface": "scene",
+      "base": "transportation/car_interior",
+      "source": "docs/chapter-07/artwork/review/approved-material-palette-audit/revisions/C02d_cup_present_v03_end_panel_sage_candidate_314x206.png",
+      "sourceCommit": "54f53471181d87cb19e8a4b9147f97c188771c37",
+      "sourceGitBlob": "c664e637373a6139583dc729a9d5182099a495d5",
+      "sha256": "2129cc9d6c7bde6bd95e7c858d83ab381d0da5ffb912afb4e697ac9d2e88d4c6",
+      "size": [
+        314,
+        206
+      ],
+      "destination": "tools/prologue-art-lab/assets/approved/conditional-production-references/chapter-07/car_interior/cabin_cup.png"
+    },
+    {
+      "id": "cabin_cup_covered",
+      "surface": "scene",
+      "base": "transportation/car_interior",
+      "source": "docs/chapter-07/artwork/review/approved-material-palette-audit/revisions/C02e_cup_covered_v03_end_panel_sage_candidate_314x206.png",
+      "sourceCommit": "54f53471181d87cb19e8a4b9147f97c188771c37",
+      "sourceGitBlob": "3dec8d4ff8aee5e2dd1e5e64dfec188fadd0935f",
+      "sha256": "3d2fb633acca75950cada1e1b2686439b04be2917680586c165e59ce769c00a2",
+      "size": [
+        314,
+        206
+      ],
+      "destination": "tools/prologue-art-lab/assets/approved/conditional-production-references/chapter-07/car_interior/cabin_cup_covered.png"
+    },
+    {
+      "id": "cabin_coffee_spilled",
+      "surface": "scene",
+      "base": "transportation/car_interior",
+      "source": "docs/chapter-07/artwork/review/approved-material-palette-audit/revisions/C02f_coffee_spilled_v03_end_panel_sage_candidate_314x206.png",
+      "sourceCommit": "54f53471181d87cb19e8a4b9147f97c188771c37",
+      "sourceGitBlob": "619fb16bea43d191cc69f9622e3c75460ec8e560",
+      "sha256": "6cdd2396785f02bb90fe1d768a3fc40e088a7b0e0fac183ebd4686ce07e8984f",
+      "size": [
+        314,
+        206
+      ],
+      "destination": "tools/prologue-art-lab/assets/approved/conditional-production-references/chapter-07/car_interior/cabin_coffee_spilled.png"
+    },
+    {
+      "id": "toilet_available_lamp",
+      "surface": "scene",
+      "base": "transportation/car_toilet",
+      "source": "docs/chapter-07/artwork/review/approved-material-palette-audit/dependent-revisions/C03a_available_v02_end_panel_sage_calibrated_314x206.png",
+      "sourceCommit": "52b70d80abc9af93003a63e22ff1fc882eeac5ae",
+      "sourceGitBlob": "3b95359681cd81564721370b8503c3c111dcaf92",
+      "sha256": "da8e07540b099d7a369e2bf97a4ea4c9e05968bffe00e6542d0db5eb7d48eaa5",
+      "size": [
+        314,
+        206
+      ],
+      "destination": "tools/prologue-art-lab/assets/approved/conditional-production-references/chapter-07/car_toilet/toilet_available_lamp.png"
+    },
+    {
+      "id": "toilet_selector_manual",
+      "surface": "scene",
+      "base": "transportation/car_toilet",
+      "source": "docs/chapter-07/artwork/review/approved-material-palette-audit/dependent-revisions/C03c_selector_manual_v02_end_panel_sage_calibrated_314x206.png",
+      "sourceCommit": "52b70d80abc9af93003a63e22ff1fc882eeac5ae",
+      "sourceGitBlob": "77ba256dc9cf04dbc98c92125b49140dbbd55f0e",
+      "sha256": "3565993a4078ba9d015ad163aaef0bca21b5d55149f1ae9363c757cc7a424014",
+      "size": [
+        314,
+        206
+      ],
+      "destination": "tools/prologue-art-lab/assets/approved/conditional-production-references/chapter-07/car_toilet/toilet_selector_manual.png"
+    },
+    {
+      "id": "toilet_selector_purge",
+      "surface": "scene",
+      "base": "transportation/car_toilet",
+      "source": "docs/chapter-07/artwork/review/approved-material-palette-audit/dependent-revisions/C03d_selector_purge_v02_end_panel_sage_calibrated_314x206.png",
+      "sourceCommit": "52b70d80abc9af93003a63e22ff1fc882eeac5ae",
+      "sourceGitBlob": "1831b2ba56ee05742bc8b13eb3305af2a5171397",
+      "sha256": "7c50afcfd27ca50b0e49c029b62979bbedc6037241dc0e4b1f9335b1f03dfdbb",
+      "size": [
+        314,
+        206
+      ],
+      "destination": "tools/prologue-art-lab/assets/approved/conditional-production-references/chapter-07/car_toilet/toilet_selector_purge.png"
+    },
+    {
+      "id": "toilet_rising_water",
+      "surface": "scene",
+      "base": "transportation/car_toilet",
+      "source": "docs/chapter-07/artwork/review/approved-material-palette-audit/dependent-revisions/C03b_rising_water_v02_end_panel_sage_calibrated_314x206.png",
+      "sourceCommit": "52b70d80abc9af93003a63e22ff1fc882eeac5ae",
+      "sourceGitBlob": "7cbd6bf9b7fd275c42e9f01e7555f0e62a36e5a8",
+      "sha256": "7502bd789354c612bfaf08600667f5b01846d3f085c82663e7b658787a797376",
+      "size": [
+        314,
+        206
+      ],
+      "destination": "tools/prologue-art-lab/assets/approved/conditional-production-references/chapter-07/car_toilet/toilet_rising_water.png"
+    },
+    {
+      "id": "suspension_both_raised",
+      "surface": "scene",
+      "base": "transportation/car_suspension",
+      "source": "docs/chapter-07/artwork/review/approved-material-palette-audit/dependent-revisions/C05d_suspension_both_raised_v01_sage_calibrated_314x206.png",
+      "sourceCommit": "52b70d80abc9af93003a63e22ff1fc882eeac5ae",
+      "sourceGitBlob": "b85b39c1a0b04a07666681dba1ad4499e89e00ce",
+      "sha256": "64bcedd5d169d96e9622c1694da01de8c6c543520204c267aa1508f2b74112cc",
+      "size": [
+        314,
+        206
+      ],
+      "destination": "tools/prologue-art-lab/assets/approved/conditional-production-references/chapter-07/car_suspension/suspension_both_raised.png",
+      "unbound": true
+    },
+    {
+      "id": "taxi_head_rearward_road",
+      "surface": "scene",
+      "base": "transportation/taxi_interior",
+      "source": "docs/chapter-07/artwork/review/taxi-rear-cabin/v02/D03b_taxi_head_rearward_v02_314x206.png",
+      "sourceCommit": "695a4437efb26ddbf8492d871fe5ecb371b92905",
+      "sourceGitBlob": "2f42f8b7251dcbf79b2d79a693b09b7140d6a5f6",
+      "sha256": "d74f16c794e1fee65e9acc2bdfec564828d0e0d3c5cb12b830f065c332528db6",
+      "size": [
+        314,
+        206
+      ],
+      "destination": "tools/prologue-art-lab/assets/approved/conditional-production-references/chapter-07/taxi_interior/taxi_head_rearward_road.png"
+    },
+    {
+      "id": "taxi_arrival_forward",
+      "surface": "scene",
+      "base": "transportation/taxi_interior",
+      "source": "docs/chapter-07/artwork/review/taxi-rear-cabin/v02/D03e_arrival_door_open_forward_v02_314x206.png",
+      "sourceCommit": "695a4437efb26ddbf8492d871fe5ecb371b92905",
+      "sourceGitBlob": "c9b643d250419284b01989c80729501d29553b37",
+      "sha256": "375df09e300734a2c1cca83fbba80935046b38e0d7f33da3e47aff3d52db9e33",
+      "size": [
+        314,
+        206
+      ],
+      "destination": "tools/prologue-art-lab/assets/approved/conditional-production-references/chapter-07/taxi_interior/taxi_arrival_forward.png"
+    },
+    {
+      "id": "mono_boarding_open",
+      "surface": "scene",
+      "base": "transportation/monorail_interior",
+      "source": "docs/chapter-07/artwork/review/monorail-arrival/E05q_platform_boarding_open_v01_314x206.png",
+      "sourceCommit": "ef0d93a726f5c2b93c4a43e5d236c294d1ec7296",
+      "sourceGitBlob": "140ae59ea6111a7e28cd92dbcf0ce1247f1c15e9",
+      "sha256": "802432fa4839a248f5809fb8c0fbf81c90fda14372f195b46a4fc4397edabbc9",
+      "size": [
+        314,
+        206
+      ],
+      "destination": "tools/prologue-art-lab/assets/approved/conditional-production-references/chapter-07/monorail_interior/mono_boarding_open.png"
+    },
+    {
+      "id": "mono_predeparture_closed",
+      "surface": "scene",
+      "base": "transportation/monorail_interior",
+      "source": "docs/chapter-07/artwork/review/monorail-arrival/E05p_platform_predeparture_closed_v01_314x206.png",
+      "sourceCommit": "ef0d93a726f5c2b93c4a43e5d236c294d1ec7296",
+      "sourceGitBlob": "32bda5d5307f21801cef8bdf3f45e50fc6189850",
+      "sha256": "cd8a70778ba7f130c5014fc20ecaf73aba6214d8d1c8b9c008cc939fb42e9bfa",
+      "size": [
+        314,
+        206
+      ],
+      "destination": "tools/prologue-art-lab/assets/approved/conditional-production-references/chapter-07/monorail_interior/mono_predeparture_closed.png"
+    },
+    {
+      "id": "mono_arrival_playback_closed",
+      "surface": "scene",
+      "base": "transportation/monorail_interior",
+      "source": "docs/chapter-07/artwork/review/monorail-arrival/E05r_arrival_playback_closed_v01_314x206.png",
+      "sourceCommit": "ef0d93a726f5c2b93c4a43e5d236c294d1ec7296",
+      "sourceGitBlob": "9e02f70645b91cebf82b5d858018b025b86b8434",
+      "sha256": "601fa73180b2600af5dfe7d9d77d9568fbe5323fa8255058b8eb6909ce4f9dfb",
+      "size": [
+        314,
+        206
+      ],
+      "destination": "tools/prologue-art-lab/assets/approved/conditional-production-references/chapter-07/monorail_interior/mono_arrival_playback_closed.png"
+    },
+    {
+      "id": "mono_arrival_open_visible",
+      "surface": "scene",
+      "base": "transportation/monorail_interior",
+      "source": "docs/chapter-07/artwork/review/monorail-arrival/E05s_arrival_open_visible_v01_314x206.png",
+      "sourceCommit": "ef0d93a726f5c2b93c4a43e5d236c294d1ec7296",
+      "sourceGitBlob": "d9852a447a5a76c8b33189c37db3abc00df73cca",
+      "sha256": "5d3d41f2db05530b921ebf719bc227ac03d15db0533f3099b573f4113fbe017c",
+      "size": [
+        314,
+        206
+      ],
+      "destination": "tools/prologue-art-lab/assets/approved/conditional-production-references/chapter-07/monorail_interior/mono_arrival_open_visible.png"
+    },
+    {
+      "id": "mono_arrival_open_washed",
+      "surface": "scene",
+      "base": "transportation/monorail_interior",
+      "source": "docs/chapter-07/artwork/review/monorail-arrival/E05t_arrival_open_washed_v01_314x206.png",
+      "sourceCommit": "ef0d93a726f5c2b93c4a43e5d236c294d1ec7296",
+      "sourceGitBlob": "f373dd95a0a7d073d93bafa46a180426234a3c2d",
+      "sha256": "0423bf6dba6a57c7cb3733c9b2d5d46e3999f9f3c98094b1ef66e90de86563fe",
+      "size": [
+        314,
+        206
+      ],
+      "destination": "tools/prologue-art-lab/assets/approved/conditional-production-references/chapter-07/monorail_interior/mono_arrival_open_washed.png"
+    },
+    {
+      "id": "mono_arrival_open_dark",
+      "surface": "scene",
+      "base": "transportation/monorail_interior",
+      "source": "docs/chapter-07/artwork/review/monorail-arrival/E05u_arrival_open_dark_v01_314x206.png",
+      "sourceCommit": "ef0d93a726f5c2b93c4a43e5d236c294d1ec7296",
+      "sourceGitBlob": "e4779a203fa0f60f9fba6e8ccdb6bb69bc5ce2c9",
+      "sha256": "751ac7d7d81b223db07dd8149086e703b617540678f3b584deada2587592ad61",
+      "size": [
+        314,
+        206
+      ],
+      "destination": "tools/prologue-art-lab/assets/approved/conditional-production-references/chapter-07/monorail_interior/mono_arrival_open_dark.png"
+    },
+    {
+      "id": "mono_arrival_open_disabled",
+      "surface": "scene",
+      "base": "transportation/monorail_interior",
+      "source": "docs/chapter-07/artwork/review/monorail-arrival/E05v_arrival_open_disabled_v01_314x206.png",
+      "sourceCommit": "ef0d93a726f5c2b93c4a43e5d236c294d1ec7296",
+      "sourceGitBlob": "9749334b1eca4dc88f674d0b958fac1d2d0f1d78",
+      "sha256": "56a002b15b2cd1581ec9bf83848cf32f82f62e7abb9690e418461b365249682f",
+      "size": [
+        314,
+        206
+      ],
+      "destination": "tools/prologue-art-lab/assets/approved/conditional-production-references/chapter-07/monorail_interior/mono_arrival_open_disabled.png"
+    },
+    {
+      "id": "mono_panel_loose",
+      "surface": "scene",
+      "base": "transportation/monorail_interior",
+      "source": "docs/chapter-07/artwork/review/monorail-floor-panel/E05m_panel_loose_v01_314x206.png",
+      "sourceCommit": "2e34897787db68ff0016034e9201c8913aeb16cf",
+      "sourceGitBlob": "2ec7b0503dc80a4ebaffc344e847378d6e798068",
+      "sha256": "a13f731ab063dd47946fb684f6add9c73bb5e032284de8f545a23a376167a13c",
+      "size": [
+        314,
+        206
+      ],
+      "destination": "tools/prologue-art-lab/assets/approved/conditional-production-references/chapter-07/monorail_interior/mono_panel_loose.png"
+    },
+    {
+      "id": "mono_panel_hanging",
+      "surface": "scene",
+      "base": "transportation/monorail_interior",
+      "source": "docs/chapter-07/artwork/review/monorail-floor-panel/E05n_panel_hanging_v01_314x206.png",
+      "sourceCommit": "2e34897787db68ff0016034e9201c8913aeb16cf",
+      "sourceGitBlob": "2701a1e1190f8535e853ff3f73b9f083aefc51ed",
+      "sha256": "ac7a0eb24986cbf45e30651bacacd93d0847373b165925d7aa6ab41aaae8b78e",
+      "size": [
+        314,
+        206
+      ],
+      "destination": "tools/prologue-art-lab/assets/approved/conditional-production-references/chapter-07/monorail_interior/mono_panel_hanging.png"
+    },
+    {
+      "id": "mono_panel_detached",
+      "surface": "scene",
+      "base": "transportation/monorail_interior",
+      "source": "docs/chapter-07/artwork/review/monorail-floor-panel/E05o_panel_detached_v01_314x206.png",
+      "sourceCommit": "2e34897787db68ff0016034e9201c8913aeb16cf",
+      "sourceGitBlob": "a63557a1e2b79448189c0fb5a01e397fa3773409",
+      "sha256": "6a27d5e273aeaa7e067cbce7b0869705424ca566e76192a91470ae76d8b5a3b3",
+      "size": [
+        314,
+        206
+      ],
+      "destination": "tools/prologue-art-lab/assets/approved/conditional-production-references/chapter-07/monorail_interior/mono_panel_detached.png"
+    },
+    {
+      "id": "mono_washed_city",
+      "surface": "scene",
+      "base": "transportation/monorail_interior",
+      "source": "docs/chapter-07/artwork/review/monorail-display/E05h_city_washed_v01_314x206.png",
+      "sourceCommit": "ca4c2876337a950bd7b0f3efee8b76f106f3b768",
+      "sourceGitBlob": "26f9d924c6b8c87e042b91ce07bd833e5858924c",
+      "sha256": "8cc0c4cfed70423b5f9296cf9f5c66b58d7fd30a81ef5ccb59738a32597edd08",
+      "size": [
+        314,
+        206
+      ],
+      "destination": "tools/prologue-art-lab/assets/approved/conditional-production-references/chapter-07/monorail_interior/mono_washed_city.png"
+    },
+    {
+      "id": "mono_dark_city",
+      "surface": "scene",
+      "base": "transportation/monorail_interior",
+      "source": "docs/chapter-07/artwork/review/monorail-display/E05g_city_dark_v01_314x206.png",
+      "sourceCommit": "ca4c2876337a950bd7b0f3efee8b76f106f3b768",
+      "sourceGitBlob": "2ffb085f43d8ef06e67021e7f8c6fb5b341929d1",
+      "sha256": "ab27731c6bccb8d9cd1bddde810e4bf6b926b121c25b8209824b5f8d1e980cbf",
+      "size": [
+        314,
+        206
+      ],
+      "destination": "tools/prologue-art-lab/assets/approved/conditional-production-references/chapter-07/monorail_interior/mono_dark_city.png"
+    },
+    {
+      "id": "mono_stable_city",
+      "surface": "scene",
+      "base": "transportation/monorail_interior",
+      "source": "docs/chapter-07/artwork/review/monorail-display/E05i_city_stable_v01_314x206.png",
+      "sourceCommit": "ca4c2876337a950bd7b0f3efee8b76f106f3b768",
+      "sourceGitBlob": "4dee89624b4f0da36f071dae10a82c86adc076e7",
+      "sha256": "e866a24853eb69eb0b34fd4e55fd78119f972f0a54a506e5a034de8761ad042b",
+      "size": [
+        314,
+        206
+      ],
+      "destination": "tools/prologue-art-lab/assets/approved/conditional-production-references/chapter-07/monorail_interior/mono_stable_city.png"
+    },
+    {
+      "id": "mono_stable_washed_city",
+      "surface": "scene",
+      "base": "transportation/monorail_interior",
+      "source": "docs/chapter-07/artwork/review/monorail-display/E05j_city_stable_washed_v01_314x206.png",
+      "sourceCommit": "ca4c2876337a950bd7b0f3efee8b76f106f3b768",
+      "sourceGitBlob": "f02d8f0487a819bcd375f86bdd558159f9918510",
+      "sha256": "ec256be96a5351f165c576547f899d620cff27db4a23194d73cbcc1081d462f7",
+      "size": [
+        314,
+        206
+      ],
+      "destination": "tools/prologue-art-lab/assets/approved/conditional-production-references/chapter-07/monorail_interior/mono_stable_washed_city.png"
+    },
+    {
+      "id": "mono_disabled_city",
+      "surface": "scene",
+      "base": "transportation/monorail_interior",
+      "source": "docs/chapter-07/artwork/review/monorail-display/E05k_city_disabled_v01_314x206.png",
+      "sourceCommit": "ca4c2876337a950bd7b0f3efee8b76f106f3b768",
+      "sourceGitBlob": "68f6b1cf7d3f91969a9fbf5441eb4eeb2fb76a61",
+      "sha256": "9c20190eab9820796c3ec96f9326f74891553c2c198556ece4a6ad03464fa023",
+      "size": [
+        314,
+        206
+      ],
+      "destination": "tools/prologue-art-lab/assets/approved/conditional-production-references/chapter-07/monorail_interior/mono_disabled_city.png"
+    },
+    {
+      "id": "mono_washed_residential",
+      "surface": "scene",
+      "base": "transportation/monorail_interior",
+      "source": "docs/chapter-07/artwork/review/monorail-display/E05h_residential_washed_v01_314x206.png",
+      "sourceCommit": "ca4c2876337a950bd7b0f3efee8b76f106f3b768",
+      "sourceGitBlob": "b51ef6de74a1300cdb334dad77adeaacdab33f66",
+      "sha256": "31096cf145dbfc6f2439e4dc01dff95f802828a91c9a313d8f7d633da317169a",
+      "size": [
+        314,
+        206
+      ],
+      "destination": "tools/prologue-art-lab/assets/approved/conditional-production-references/chapter-07/monorail_interior/mono_washed_residential.png"
+    },
+    {
+      "id": "mono_dark_residential",
+      "surface": "scene",
+      "base": "transportation/monorail_interior",
+      "source": "docs/chapter-07/artwork/review/monorail-display/E05g_residential_dark_v01_314x206.png",
+      "sourceCommit": "ca4c2876337a950bd7b0f3efee8b76f106f3b768",
+      "sourceGitBlob": "c222e9423372ac60d449d7cb04d6d597450468e0",
+      "sha256": "d8057b15099435d9160845211eee5c7ad279e7405ca3f8f3118a3c88c989e4a4",
+      "size": [
+        314,
+        206
+      ],
+      "destination": "tools/prologue-art-lab/assets/approved/conditional-production-references/chapter-07/monorail_interior/mono_dark_residential.png"
+    },
+    {
+      "id": "mono_stable_residential",
+      "surface": "scene",
+      "base": "transportation/monorail_interior",
+      "source": "docs/chapter-07/artwork/review/monorail-display/E05i_residential_stable_v01_314x206.png",
+      "sourceCommit": "ca4c2876337a950bd7b0f3efee8b76f106f3b768",
+      "sourceGitBlob": "b1023dd721067ef75daa68c371cdafcedf505117",
+      "sha256": "fad09fb5b7a8bae2bc5d62eff624d1d21995cf4f39436757b93060aeee781828",
+      "size": [
+        314,
+        206
+      ],
+      "destination": "tools/prologue-art-lab/assets/approved/conditional-production-references/chapter-07/monorail_interior/mono_stable_residential.png"
+    },
+    {
+      "id": "mono_stable_washed_residential",
+      "surface": "scene",
+      "base": "transportation/monorail_interior",
+      "source": "docs/chapter-07/artwork/review/monorail-display/E05j_residential_stable_washed_v01_314x206.png",
+      "sourceCommit": "ca4c2876337a950bd7b0f3efee8b76f106f3b768",
+      "sourceGitBlob": "91d5b5b5a1e68c700f0bf41aa8d23b8fa1793b37",
+      "sha256": "a84b64d154282d728854e5353b6e98c0a7def8e0eca612e6b0e579958df85c21",
+      "size": [
+        314,
+        206
+      ],
+      "destination": "tools/prologue-art-lab/assets/approved/conditional-production-references/chapter-07/monorail_interior/mono_stable_washed_residential.png"
+    },
+    {
+      "id": "mono_disabled_residential",
+      "surface": "scene",
+      "base": "transportation/monorail_interior",
+      "source": "docs/chapter-07/artwork/review/monorail-display/E05k_residential_disabled_v01_314x206.png",
+      "sourceCommit": "ca4c2876337a950bd7b0f3efee8b76f106f3b768",
+      "sourceGitBlob": "94d2db30276ad3e90a349d9a16b5aaf976720527",
+      "sha256": "76a72895d2457513c6f6ce6b4c4e67fec9b2ece18d2960a8ed77ff65c885fa4c",
+      "size": [
+        314,
+        206
+      ],
+      "destination": "tools/prologue-art-lab/assets/approved/conditional-production-references/chapter-07/monorail_interior/mono_disabled_residential.png"
+    },
+    {
+      "id": "mono_washed_exchange",
+      "surface": "scene",
+      "base": "transportation/monorail_interior",
+      "source": "docs/chapter-07/artwork/review/monorail-display/E05h_exchange_washed_v01_314x206.png",
+      "sourceCommit": "ca4c2876337a950bd7b0f3efee8b76f106f3b768",
+      "sourceGitBlob": "7cdc7afa1d4e04fad821676886a42eb8181987a1",
+      "sha256": "31ade7471dde1162e839f4b72f37dee2e796db8cd8c9708f6783d5546c1a10b3",
+      "size": [
+        314,
+        206
+      ],
+      "destination": "tools/prologue-art-lab/assets/approved/conditional-production-references/chapter-07/monorail_interior/mono_washed_exchange.png"
+    },
+    {
+      "id": "mono_dark_exchange",
+      "surface": "scene",
+      "base": "transportation/monorail_interior",
+      "source": "docs/chapter-07/artwork/review/monorail-display/E05g_exchange_dark_v01_314x206.png",
+      "sourceCommit": "ca4c2876337a950bd7b0f3efee8b76f106f3b768",
+      "sourceGitBlob": "7d5c71ad7272a7078f83d6d2af9af0ae375dd756",
+      "sha256": "04aa4148fee4872eb36854a97957c3b38ff3041f5e61e7035b88364a9db172bc",
+      "size": [
+        314,
+        206
+      ],
+      "destination": "tools/prologue-art-lab/assets/approved/conditional-production-references/chapter-07/monorail_interior/mono_dark_exchange.png"
+    },
+    {
+      "id": "mono_stable_exchange",
+      "surface": "scene",
+      "base": "transportation/monorail_interior",
+      "source": "docs/chapter-07/artwork/review/monorail-display/E05i_exchange_stable_v01_314x206.png",
+      "sourceCommit": "ca4c2876337a950bd7b0f3efee8b76f106f3b768",
+      "sourceGitBlob": "3b34b672f4271f6e9c2e21d6660ea63dd44e8b2c",
+      "sha256": "95f7ae77ad74f7d34810777937a4018e0ea0ed640be5f2e7db665ed9229d60c0",
+      "size": [
+        314,
+        206
+      ],
+      "destination": "tools/prologue-art-lab/assets/approved/conditional-production-references/chapter-07/monorail_interior/mono_stable_exchange.png"
+    },
+    {
+      "id": "mono_stable_washed_exchange",
+      "surface": "scene",
+      "base": "transportation/monorail_interior",
+      "source": "docs/chapter-07/artwork/review/monorail-display/E05j_exchange_stable_washed_v01_314x206.png",
+      "sourceCommit": "ca4c2876337a950bd7b0f3efee8b76f106f3b768",
+      "sourceGitBlob": "0132f4f4aa42df5aea31097bde74e9c26b26a36a",
+      "sha256": "ecca5af12e37cf7935fa744a92e3663318dbddf52ee30c9679c8b5a57b974b4b",
+      "size": [
+        314,
+        206
+      ],
+      "destination": "tools/prologue-art-lab/assets/approved/conditional-production-references/chapter-07/monorail_interior/mono_stable_washed_exchange.png"
+    },
+    {
+      "id": "mono_disabled_exchange",
+      "surface": "scene",
+      "base": "transportation/monorail_interior",
+      "source": "docs/chapter-07/artwork/review/monorail-display/E05k_exchange_disabled_v01_314x206.png",
+      "sourceCommit": "ca4c2876337a950bd7b0f3efee8b76f106f3b768",
+      "sourceGitBlob": "1bf6e13ce267a51fc2d9583fffc5be0646c81f62",
+      "sha256": "e17ff7c836a831f29388618738523c00f0318561b5ee4a3a72b2904fbeefb915",
+      "size": [
+        314,
+        206
+      ],
+      "destination": "tools/prologue-art-lab/assets/approved/conditional-production-references/chapter-07/monorail_interior/mono_disabled_exchange.png"
+    },
+    {
+      "id": "mono_washed_riverside",
+      "surface": "scene",
+      "base": "transportation/monorail_interior",
+      "source": "docs/chapter-07/artwork/review/monorail-display/E05h_riverside_washed_v01_314x206.png",
+      "sourceCommit": "ca4c2876337a950bd7b0f3efee8b76f106f3b768",
+      "sourceGitBlob": "6a5afb2a4abd1e10b8540d42d11f6a7987067dae",
+      "sha256": "40eb7a20aacb7bb4a52e26701c98de1f4e8890811129c0c936ad0212ba807f70",
+      "size": [
+        314,
+        206
+      ],
+      "destination": "tools/prologue-art-lab/assets/approved/conditional-production-references/chapter-07/monorail_interior/mono_washed_riverside.png"
+    },
+    {
+      "id": "mono_dark_riverside",
+      "surface": "scene",
+      "base": "transportation/monorail_interior",
+      "source": "docs/chapter-07/artwork/review/monorail-display/E05g_riverside_dark_v01_314x206.png",
+      "sourceCommit": "ca4c2876337a950bd7b0f3efee8b76f106f3b768",
+      "sourceGitBlob": "8c148721a6ae3ec075fc138ba24d300ad2f0db85",
+      "sha256": "a372daa60edc73c01b4dedac9e3dc8f31e1ec4b3e27bf401c208e66e1a38f15d",
+      "size": [
+        314,
+        206
+      ],
+      "destination": "tools/prologue-art-lab/assets/approved/conditional-production-references/chapter-07/monorail_interior/mono_dark_riverside.png"
+    },
+    {
+      "id": "mono_stable_riverside",
+      "surface": "scene",
+      "base": "transportation/monorail_interior",
+      "source": "docs/chapter-07/artwork/review/monorail-display/E05i_riverside_stable_v01_314x206.png",
+      "sourceCommit": "ca4c2876337a950bd7b0f3efee8b76f106f3b768",
+      "sourceGitBlob": "32e256de8ae11c4f053ce46d7ba809942ec627ae",
+      "sha256": "bc84ecdcace087117e5e304390bd8a88689cf2f42e1e3abcb03e5f80ef491d77",
+      "size": [
+        314,
+        206
+      ],
+      "destination": "tools/prologue-art-lab/assets/approved/conditional-production-references/chapter-07/monorail_interior/mono_stable_riverside.png"
+    },
+    {
+      "id": "mono_stable_washed_riverside",
+      "surface": "scene",
+      "base": "transportation/monorail_interior",
+      "source": "docs/chapter-07/artwork/review/monorail-display/E05j_riverside_stable_washed_v01_314x206.png",
+      "sourceCommit": "ca4c2876337a950bd7b0f3efee8b76f106f3b768",
+      "sourceGitBlob": "4b8debe5676ff2e9fe6cd67376018d6de12381bc",
+      "sha256": "cbdff2ed44f0fad5a223eaa0f1c83c51b534bbbaa017edba29ec273bb395338b",
+      "size": [
+        314,
+        206
+      ],
+      "destination": "tools/prologue-art-lab/assets/approved/conditional-production-references/chapter-07/monorail_interior/mono_stable_washed_riverside.png"
+    },
+    {
+      "id": "mono_disabled_riverside",
+      "surface": "scene",
+      "base": "transportation/monorail_interior",
+      "source": "docs/chapter-07/artwork/review/monorail-display/E05k_riverside_disabled_v01_314x206.png",
+      "sourceCommit": "ca4c2876337a950bd7b0f3efee8b76f106f3b768",
+      "sourceGitBlob": "9357ad182f83adc846287d318375a3af88d8b783",
+      "sha256": "9dfc88e89ce323387be36f0544145a86b37af715d6ecfcfbc62a4f2d82daea64",
+      "size": [
+        314,
+        206
+      ],
+      "destination": "tools/prologue-art-lab/assets/approved/conditional-production-references/chapter-07/monorail_interior/mono_disabled_riverside.png"
+    },
+    {
+      "id": "controls_dark",
+      "surface": "scene",
+      "base": "transportation/monorail_window_controls",
+      "source": "docs/chapter-07/artwork/review/typography-calibration/e06/E06c_all_dark_v02_regular_stems_314x206.png",
+      "sourceCommit": "d58dae26b1668efe3c209ffc7e170ecd03fd3878",
+      "sourceGitBlob": "8920707f61f11b7e593d6d79fc208b784a6c9627",
+      "sha256": "89e28bca9c4b39869205234d843c7a64750b21051cbaee94bf60d4ca3f010141",
+      "size": [
+        314,
+        206
+      ],
+      "destination": "tools/prologue-art-lab/assets/approved/conditional-production-references/chapter-07/monorail_window_controls/controls_dark.png"
+    },
+    {
+      "id": "capsule_travelling_inverted",
+      "surface": "scene",
+      "base": "transportation/pneumatic_interior",
+      "source": "docs/chapter-07/artwork/review/pneumatic-dispatch-map-journey/F06e_capsule_inverted_travel_green_v01_314x206.png",
+      "sourceCommit": "f882584a9d31a2ba743d928f1f266522a175c7a1",
+      "sourceGitBlob": "1f87a50838140b82759f055b109a9c99d9db1f2b",
+      "sha256": "f87712616833696e811721edec83d1a7a5be6bd345151550daecb7c03977a73d",
+      "size": [
+        314,
+        206
+      ],
+      "destination": "tools/prologue-art-lab/assets/approved/conditional-production-references/chapter-07/pneumatic_interior/capsule_travelling_inverted.png"
+    },
+    {
+      "id": "intake_hat_test_demo_present",
+      "surface": "scene",
+      "base": "transportation/baggage_intake",
+      "source": "docs/chapter-07/artwork/review/final-consistency-revisions/G02c_fedora_test_demo_present_v02_material_ramps_spacing_314x206.png",
+      "sourceCommit": "4e3f2c4f8aedb608ff5e972efdec9ab61d2c8329",
+      "sourceGitBlob": "8bfc76dc144a0800b931db7f9c0bfc80445f842a",
+      "sha256": "6464492acbd519654be94ac81c072a57db72a98da397e90e39309dbad792d486",
+      "size": [
+        314,
+        206
+      ],
+      "destination": "tools/prologue-art-lab/assets/approved/conditional-production-references/chapter-07/baggage_intake/intake_hat_test_demo_present.png",
+      "unbound": true
+    },
+    {
+      "id": "intake_hat_test_demo_sent",
+      "surface": "scene",
+      "base": "transportation/baggage_intake",
+      "source": "docs/chapter-07/artwork/review/final-consistency-revisions/G02d_fedora_test_demo_sent_v02_material_ramps_spacing_314x206.png",
+      "sourceCommit": "4e3f2c4f8aedb608ff5e972efdec9ab61d2c8329",
+      "sourceGitBlob": "4d7ef2d5466c6b773d65328ac7de547188867398",
+      "sha256": "4546674b0f8f53a0bf7780e65a807cc656f5cb68a4cde4b77f42033836bdf170",
+      "size": [
+        314,
+        206
+      ],
+      "destination": "tools/prologue-art-lab/assets/approved/conditional-production-references/chapter-07/baggage_intake/intake_hat_test_demo_sent.png",
+      "unbound": true
+    }
+  ],
+  "notInstalled": [
+    {
+      "path": "docs/chapter-07/artwork/review/pneumatic-dispatch-capsule/F04a_demo_awaiting_delivery_v01_314x206.png",
+      "disposition": "optional-pre-bell-proof"
+    },
+    {
+      "path": "docs/chapter-07/artwork/review/batch-a/P01_information_attendant_composite_v01_564x278.png",
+      "disposition": "portrait-composite-proof"
+    },
+    {
+      "path": "docs/chapter-07/artwork/review/batch-b2/portrait-items-v02/P02_leisurely_gentleman_composite_v02_564x278.png",
+      "disposition": "portrait-composite-proof"
+    },
+    {
+      "path": "docs/chapter-07/artwork/review/salesman-portrait/P03_salesman_composite_v01_564x278.png",
+      "disposition": "portrait-composite-proof"
+    },
+    {
+      "path": "docs/chapter-07/artwork/review/taxi-driver-portrait/P05_ModelC_composite_v01_564x278.png",
+      "disposition": "portrait-composite-proof"
+    },
+    {
+      "path": "docs/chapter-07/artwork/review/final-consistency-revisions/P06_composite_natural_edges_v02_564x278.png",
+      "disposition": "portrait-composite-proof"
+    },
+    {
+      "path": "docs/chapter-07/artwork/review/final-consistency-revisions/P07_composite_natural_edges_v02_564x278.png",
+      "disposition": "portrait-composite-proof"
+    },
+    {
+      "path": "docs/chapter-07/artwork/review/final-consistency-revisions/P08_composite_natural_edges_v02_564x278.png",
+      "disposition": "portrait-composite-proof"
+    },
+    {
+      "path": "docs/chapter-07/artwork/review/municipal-bus-driver-portrait/P08_bus_driver_composite_v01_564x278.png",
+      "disposition": "portrait-composite-proof"
+    }
+  ]
+}

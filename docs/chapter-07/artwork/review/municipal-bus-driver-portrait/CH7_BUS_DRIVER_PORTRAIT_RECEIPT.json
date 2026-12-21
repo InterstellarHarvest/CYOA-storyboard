@@ -1,0 +1,676 @@
+{
+  "schema": "ch7-bus-driver-layered-review-v1",
+  "status": "candidate-pending-owner-review",
+  "sourceCommit": "6fb43a4405b7a6d08ea09f0459399b00ee9b316f",
+  "notForGameplay": true,
+  "artwork": {
+    "background": {
+      "native": {
+        "path": "docs/chapter-07/artwork/review/municipal-bus-driver-portrait/P08a_bus_driver_bg_v01_564x278.png",
+        "bytes": 81790,
+        "sha256": "bea6fc268171ce18fcc63f51a51331a3064bac76ee809070d80da768ed3ef2cf",
+        "gitBlob": "acd3bad7de2d346ed33a0b4161ec7f194811a21d"
+      },
+      "preview2x": {
+        "path": "docs/chapter-07/artwork/review/municipal-bus-driver-portrait/P08a_bus_driver_bg_v01_2x.png",
+        "bytes": 104158,
+        "sha256": "4f378ebbafbf40d845c842b1f0d8fbdd08287cc305cb675afdaf23e709a381e7",
+        "gitBlob": "27fac03feffb88e3160c6711487fea41946f272e"
+      },
+      "preview4x": {
+        "path": "docs/chapter-07/artwork/review/municipal-bus-driver-portrait/P08a_bus_driver_bg_v01_4x.png",
+        "bytes": 131663,
+        "sha256": "f2d7209e2dd2eb536b361254ee4f21b95adb2e94b6ff6f7ab5c521ffd0b7c406",
+        "gitBlob": "3c31224ac55c037f8496c094b4512586ccbc42c7"
+      }
+    },
+    "foreground": {
+      "native": {
+        "path": "docs/chapter-07/artwork/review/municipal-bus-driver-portrait/P08b_bus_driver_fg_v01_564x278.png",
+        "bytes": 49421,
+        "sha256": "2b902bb641452059114b9a10399fe4d8b63d9710911d736ecd66a8d5cd13caaa",
+        "gitBlob": "ccd803e68335bddd308378ee067ef60b27aff03c"
+      },
+      "preview2x": {
+        "path": "docs/chapter-07/artwork/review/municipal-bus-driver-portrait/P08b_bus_driver_fg_v01_2x.png",
+        "bytes": 64353,
+        "sha256": "7df9e7c08c1324c233ebbe73a566dff50bda89085cbdfe4266aa9ffa9a2e113d",
+        "gitBlob": "33283ccf9e2e81067af5e25420acca8c8c66202a"
+      },
+      "preview4x": {
+        "path": "docs/chapter-07/artwork/review/municipal-bus-driver-portrait/P08b_bus_driver_fg_v01_4x.png",
+        "bytes": 83011,
+        "sha256": "a0edbc93784917547353afac8d15425399c8f28ecee8f5b5caf093efe8e9a6f2",
+        "gitBlob": "d39cc2b87990de40170d1b1a4b84bd73d8b84304"
+      }
+    },
+    "composite": {
+      "native": {
+        "path": "docs/chapter-07/artwork/review/municipal-bus-driver-portrait/P08_bus_driver_composite_v01_564x278.png",
+        "bytes": 109260,
+        "sha256": "fdef983eed88a1c894caf18e2134c14481c30d07ec3755948a37cf12ef4aee03",
+        "gitBlob": "db6eb90c58c09463cc607ecf7213f66dde2a82e3"
+      },
+      "preview2x": {
+        "path": "docs/chapter-07/artwork/review/municipal-bus-driver-portrait/P08_bus_driver_composite_v01_2x.png",
+        "bytes": 138600,
+        "sha256": "6b138750fe97bc4f5d0e2000f1ba4bb9b90f08dc5effa6815283efa7e08be974",
+        "gitBlob": "8d8633a681d7128fa4cdeb6caeb0ff6de73e6cb8"
+      },
+      "preview4x": {
+        "path": "docs/chapter-07/artwork/review/municipal-bus-driver-portrait/P08_bus_driver_composite_v01_4x.png",
+        "bytes": 170736,
+        "sha256": "99bb9a2eb9179e390ad87591d38ff64abbe016e0f7e2d2782502494337a202b1",
+        "gitBlob": "d2249abe14a31ff9619fe265aa18fc98250014ab"
+      }
+    }
+  },
+  "foregroundTransform": {
+    "sourceAlphaBounds": [
+      549,
+      10,
+      1242,
+      872
+    ],
+    "sampledSize": [
+      211,
+      263
+    ],
+    "offset": [
+      140,
+      15
+    ],
+    "method": "nearest-neighbor, original aspect ratio"
+  },
+  "alphaValues": [
+    0,
+    255
+  ],
+  "foregroundVisibleColors": 107,
+  "backgroundColors": 110,
+  "skinRamp": [
+    [
+      123,
+      99,
+      82
+    ],
+    [
+      133,
+      68,
+      41
+    ],
+    [
+      141,
+      84,
+      57
+    ],
+    [
+      151,
+      74,
+      44
+    ],
+    [
+      157,
+      124,
+      101
+    ],
+    [
+      172,
+      97,
+      62
+    ],
+    [
+      173,
+      88,
+      53
+    ],
+    [
+      188,
+      98,
+      59
+    ],
+    [
+      194,
+      106,
+      65
+    ],
+    [
+      200,
+      109,
+      66
+    ],
+    [
+      212,
+      123,
+      77
+    ],
+    [
+      222,
+      192,
+      164
+    ],
+    [
+      224,
+      165,
+      126
+    ],
+    [
+      226,
+      133,
+      82
+    ],
+    [
+      227,
+      149,
+      102
+    ],
+    [
+      230,
+      139,
+      88
+    ],
+    [
+      232,
+      141,
+      88
+    ],
+    [
+      233,
+      139,
+      87
+    ],
+    [
+      233,
+      202,
+      173
+    ],
+    [
+      234,
+      142,
+      89
+    ],
+    [
+      234,
+      144,
+      91
+    ],
+    [
+      236,
+      145,
+      92
+    ],
+    [
+      237,
+      144,
+      91
+    ],
+    [
+      238,
+      146,
+      93
+    ],
+    [
+      238,
+      209,
+      183
+    ],
+    [
+      240,
+      150,
+      97
+    ],
+    [
+      241,
+      149,
+      97
+    ],
+    [
+      241,
+      157,
+      106
+    ],
+    [
+      242,
+      151,
+      98
+    ],
+    [
+      242,
+      152,
+      99
+    ],
+    [
+      242,
+      155,
+      103
+    ],
+    [
+      243,
+      150,
+      98
+    ],
+    [
+      243,
+      153,
+      100
+    ],
+    [
+      244,
+      152,
+      99
+    ],
+    [
+      244,
+      154,
+      100
+    ],
+    [
+      245,
+      154,
+      101
+    ],
+    [
+      245,
+      155,
+      101
+    ],
+    [
+      245,
+      156,
+      103
+    ],
+    [
+      246,
+      156,
+      103
+    ],
+    [
+      246,
+      157,
+      104
+    ],
+    [
+      247,
+      156,
+      103
+    ],
+    [
+      247,
+      158,
+      105
+    ]
+  ],
+  "clothRamp": [
+    [
+      25,
+      26,
+      23
+    ],
+    [
+      27,
+      32,
+      28
+    ],
+    [
+      31,
+      34,
+      31
+    ],
+    [
+      34,
+      39,
+      35
+    ],
+    [
+      36,
+      41,
+      37
+    ],
+    [
+      39,
+      42,
+      38
+    ],
+    [
+      39,
+      45,
+      40
+    ],
+    [
+      41,
+      46,
+      42
+    ],
+    [
+      41,
+      47,
+      43
+    ],
+    [
+      42,
+      48,
+      43
+    ],
+    [
+      43,
+      48,
+      44
+    ],
+    [
+      44,
+      50,
+      45
+    ],
+    [
+      47,
+      52,
+      47
+    ],
+    [
+      50,
+      56,
+      51
+    ],
+    [
+      51,
+      56,
+      51
+    ],
+    [
+      51,
+      57,
+      52
+    ],
+    [
+      51,
+      58,
+      52
+    ],
+    [
+      52,
+      58,
+      52
+    ],
+    [
+      52,
+      58,
+      53
+    ],
+    [
+      53,
+      58,
+      53
+    ],
+    [
+      53,
+      59,
+      54
+    ],
+    [
+      53,
+      60,
+      54
+    ],
+    [
+      54,
+      59,
+      54
+    ],
+    [
+      54,
+      60,
+      55
+    ],
+    [
+      55,
+      61,
+      56
+    ],
+    [
+      56,
+      62,
+      57
+    ],
+    [
+      57,
+      51,
+      44
+    ],
+    [
+      59,
+      60,
+      56
+    ],
+    [
+      60,
+      66,
+      60
+    ],
+    [
+      63,
+      68,
+      62
+    ],
+    [
+      67,
+      69,
+      63
+    ],
+    [
+      67,
+      72,
+      65
+    ],
+    [
+      67,
+      73,
+      66
+    ],
+    [
+      68,
+      73,
+      66
+    ],
+    [
+      68,
+      74,
+      67
+    ],
+    [
+      69,
+      73,
+      66
+    ],
+    [
+      69,
+      74,
+      67
+    ],
+    [
+      69,
+      75,
+      67
+    ],
+    [
+      70,
+      74,
+      67
+    ],
+    [
+      70,
+      75,
+      67
+    ],
+    [
+      70,
+      75,
+      68
+    ],
+    [
+      70,
+      76,
+      68
+    ],
+    [
+      70,
+      77,
+      69
+    ],
+    [
+      71,
+      75,
+      68
+    ],
+    [
+      71,
+      76,
+      68
+    ],
+    [
+      71,
+      76,
+      69
+    ],
+    [
+      71,
+      77,
+      68
+    ],
+    [
+      71,
+      77,
+      69
+    ],
+    [
+      72,
+      77,
+      69
+    ],
+    [
+      72,
+      78,
+      70
+    ],
+    [
+      73,
+      76,
+      69
+    ],
+    [
+      73,
+      78,
+      70
+    ],
+    [
+      74,
+      79,
+      71
+    ],
+    [
+      75,
+      80,
+      72
+    ],
+    [
+      77,
+      81,
+      73
+    ],
+    [
+      78,
+      83,
+      74
+    ],
+    [
+      78,
+      84,
+      74
+    ],
+    [
+      79,
+      83,
+      74
+    ],
+    [
+      79,
+      85,
+      75
+    ],
+    [
+      80,
+      85,
+      76
+    ],
+    [
+      80,
+      86,
+      76
+    ],
+    [
+      82,
+      87,
+      77
+    ],
+    [
+      83,
+      88,
+      78
+    ],
+    [
+      86,
+      90,
+      80
+    ],
+    [
+      94,
+      97,
+      87
+    ]
+  ],
+  "fareBoxMaterialAllowed": {
+    "path": "docs/chapter-07/artwork/review/municipal-bus-driver-portrait/qa/farebox_allowed.png",
+    "bytes": 308,
+    "sha256": "1121ef81304b9e3424bb5879370e69d99c0840db3ea0c7145ddaa323a353c6b5",
+    "gitBlob": "cd20faf66126a91316d9ca73df5fb74e17cd0508"
+  },
+  "fareBoxMaterialDelta": {
+    "path": "docs/chapter-07/artwork/review/municipal-bus-driver-portrait/qa/farebox_delta.png",
+    "bytes": 308,
+    "sha256": "1121ef81304b9e3424bb5879370e69d99c0840db3ea0c7145ddaa323a353c6b5",
+    "gitBlob": "cd20faf66126a91316d9ca73df5fb74e17cd0508"
+  },
+  "exactOutsideFareboxMask": true,
+  "sources": [
+    {
+      "path": "docs/chapter-07/artwork/review/municipal-bus-driver-portrait/sources/bus_driver_bg.png",
+      "bytes": 1461742,
+      "sha256": "602c2f24ac79a3a9cdc591d37672c062959818498e90cdb085a065fdb43aac6e",
+      "gitBlob": "d2d0f1d61b9d1b255492e44c72a09cc3cba13c6c"
+    },
+    {
+      "path": "docs/chapter-07/artwork/review/municipal-bus-driver-portrait/sources/bus_driver_fg.png",
+      "bytes": 571151,
+      "sha256": "46f66880ff2639e2212fb2da770a20fe4fc3965de589a6cea5f5d1449b7797a3",
+      "gitBlob": "7c2c48e4ac1866e720974ff03a58976e5feac77a"
+    }
+  ],
+  "checks": {
+    "independentPortraitCamera": true,
+    "exactNativeComposite": true,
+    "binaryAlpha": true,
+    "hiddenRGBZero": true,
+    "exactNN2xAnd4x": true,
+    "fareboxUnobscured": true,
+    "sameLayerReuse": true
+  },
+  "sameLayerReuse": {
+    "ch7_bus_ticket": {
+      "background": "bea6fc268171ce18fcc63f51a51331a3064bac76ee809070d80da768ed3ef2cf",
+      "foreground": "2b902bb641452059114b9a10399fe4d8b63d9710911d736ecd66a8d5cd13caaa"
+    },
+    "ch7_bus_deferred": {
+      "background": "bea6fc268171ce18fcc63f51a51331a3064bac76ee809070d80da768ed3ef2cf",
+      "foreground": "2b902bb641452059114b9a10399fe4d8b63d9710911d736ecd66a8d5cd13caaa"
+    }
+  }
+}

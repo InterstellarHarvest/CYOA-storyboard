@@ -1,0 +1,214 @@
+{
+  "schema": "ch7-batch-a-followup-review-v1",
+  "date": "2026-12-16",
+  "status": "candidate-pending-owner-review",
+  "ownerApprovedCalibrationHead": "193b333a72e9c001ecfbe715494481bdff660a7a",
+  "nativeCandidates": 6,
+  "mapping": {
+    "A05c": "transportation/departures_panel actual with screwdriver present",
+    "A05d": "transportation/departures_panel actual with screwdriver absent",
+    "I02a/b": "ch7_route27_timetable slot/inspect",
+    "I03a/b": "ch7_flathead_screwdriver slot/inspect"
+  },
+  "source": "I02 and I03 generated using built-in ImageGen with approved item and A05a art references; normalized exact native pixel sizes and binary alpha. A05c/d native-grid surgical selector edit of approved A05 variants.",
+  "notes": [
+    "Timetable icon intentionally lacks text; header, red stripe and rows match cream inspection.",
+    "Screwdriver inspection and icon use red-brown handle, silver shaft and flared flathead matching stool prop.",
+    "Distant generic board marks retained; exact close-up state already approved. Verify necessity of distant alternate state during binding QA.",
+    "Chapter 7 remains notForGameplay true."
+  ],
+  "qa": {
+    "presentDemoToActual": {
+      "changedPixels": 50,
+      "bounds": [
+        240,
+        85,
+        261,
+        97
+      ],
+      "unchangedOutsideMask": true
+    },
+    "absentDemoToActual": {
+      "changedPixels": 50,
+      "bounds": [
+        240,
+        85,
+        261,
+        97
+      ],
+      "unchangedOutsideMask": true
+    },
+    "actualPickup": {
+      "changedPixels": 148,
+      "bounds": [
+        233,
+        149,
+        264,
+        155
+      ],
+      "unchangedOutsideMask": true
+    },
+    "dimensions": "pass",
+    "binaryAlpha": "pass",
+    "exact4x": "pass",
+    "timetableText": "Verified exact title and narrative wording visually. No fabricated timetable times or dates.",
+    "binding": "pending runtime selector proof. No canonical story changes."
+  },
+  "files": {
+    "A05c_panel_actual_screwdriver_present_v01_1x_and_4x.png": {
+      "dimensions": [
+        1590,
+        824
+      ],
+      "mode": "RGB",
+      "bytes": 174539,
+      "sha256": "a0a59a8a0581b4bfec7a58d0ed184185321e1502377213dd2ba248e274a19c58",
+      "gitBlob": "c223fefd09994a4843e77c15f7e28872c50814fd",
+      "alpha": null
+    },
+    "A05c_panel_actual_screwdriver_present_v01_314x206.png": {
+      "dimensions": [
+        314,
+        206
+      ],
+      "mode": "RGB",
+      "bytes": 64142,
+      "sha256": "a46e0344eecd2467caac1ac15d770f3981fc8e46f61887e070ec972d171a463d",
+      "gitBlob": "ab4a9fd965607a247232621f70fe0c861ac39147",
+      "alpha": null
+    },
+    "A05c_panel_actual_screwdriver_present_v01_4x.png": {
+      "dimensions": [
+        1256,
+        824
+      ],
+      "mode": "RGB",
+      "bytes": 95830,
+      "sha256": "e8093a24fb5abdcf53f9b77c4cbd7024f3a46cba0546f92fb8a1c3022aaaacff",
+      "gitBlob": "87f1c2e3d207b12d45b27fa53ac91b3b28267941",
+      "alpha": null
+    },
+    "A05d_panel_actual_screwdriver_absent_v01_1x_and_4x.png": {
+      "dimensions": [
+        1590,
+        824
+      ],
+      "mode": "RGB",
+      "bytes": 174372,
+      "sha256": "1241361fc8ebeee9fbe647cce7a8eb05a1f5c4a2220bc302f615d90fb75dbf10",
+      "gitBlob": "93813845a6f9bd457576245cc32f95ba2eb7162b",
+      "alpha": null
+    },
+    "A05d_panel_actual_screwdriver_absent_v01_314x206.png": {
+      "dimensions": [
+        314,
+        206
+      ],
+      "mode": "RGB",
+      "bytes": 64046,
+      "sha256": "91260050ea6af18111babad8df10e8112fa2a854c10671127a7344a92ec53287",
+      "gitBlob": "a0e28a0c2a21e6961a537a95989b56b14c3b091d",
+      "alpha": null
+    },
+    "A05d_panel_actual_screwdriver_absent_v01_4x.png": {
+      "dimensions": [
+        1256,
+        824
+      ],
+      "mode": "RGB",
+      "bytes": 95735,
+      "sha256": "0939cd38370be9ce9d6dae289539b36436793f687b4f344395d3d3ed1ea24cc9",
+      "gitBlob": "6179f56c99a195ae13fc3296c4cca6f0c4ff4f55",
+      "alpha": null
+    },
+    "CH7_batch_A_followup_inventory_review.png": {
+      "dimensions": [
+        1130,
+        869
+      ],
+      "mode": "RGB",
+      "bytes": 431844,
+      "sha256": "46d6377b45a2e42f10d710250c544565b58c40531eb8be8437d217c4faff6e85",
+      "gitBlob": "78deeca085bf28dcb2552b4a7e829dba43ab0de5",
+      "alpha": null
+    },
+    "I02a_route27_timetable_slot_v01_4x.png": {
+      "dimensions": [
+        384,
+        384
+      ],
+      "mode": "RGBA",
+      "bytes": 7118,
+      "sha256": "31e2aa033dee1c74108a9597d969bceeab2a0cc266222590965b0d1bfd566538",
+      "gitBlob": "64a1d5ae070b8043063d3350d5ffaded63ceec37",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    "I02a_route27_timetable_slot_v01_96x96.png": {
+      "dimensions": [
+        96,
+        96
+      ],
+      "mode": "RGBA",
+      "bytes": 4154,
+      "sha256": "dc8851ee9ff12470d2ef2d37d7966aa8b3560add28f5559edf008a6be8e6c240",
+      "gitBlob": "4e7561ddef7a17fdd8f0bb4d20a09f8306b7c036",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    "I02b_route27_timetable_inspect_v01_565x451.png": {
+      "dimensions": [
+        565,
+        451
+      ],
+      "mode": "RGB",
+      "bytes": 289865,
+      "sha256": "6edead17674798b45410359b499cd4fbe68e6236990c8b361d6d6092cc3db000",
+      "gitBlob": "0ad509beff340117a2af6c969a28ef984b0558c0",
+      "alpha": null
+    },
+    "I03a_flathead_screwdriver_slot_v01_4x.png": {
+      "dimensions": [
+        384,
+        384
+      ],
+      "mode": "RGBA",
+      "bytes": 4034,
+      "sha256": "ca31b3e15d47da097cd9ece63a3e38019fe7cbfbbd0447a1b9f24e2fc3214901",
+      "gitBlob": "6b54673cc3289a45ad4c743cbd51fc351d6ea338",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    "I03a_flathead_screwdriver_slot_v01_96x96.png": {
+      "dimensions": [
+        96,
+        96
+      ],
+      "mode": "RGBA",
+      "bytes": 2275,
+      "sha256": "fd60eeb49e4e652ad751b35b5b5104691437a620d86687cb410d3c7c763980db",
+      "gitBlob": "e4dd2584afe49ba1552d8b005df8c7e42f2eb87a",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    "I03b_flathead_screwdriver_inspect_v01_565x451.png": {
+      "dimensions": [
+        565,
+        451
+      ],
+      "mode": "RGB",
+      "bytes": 107211,
+      "sha256": "84a45794994274a438a5a03161fc274a12b36bf1eaf02f7bfcdbc7d19ba73fde",
+      "gitBlob": "914d07c6ae39e09ba88d622aa85a65fae63f7ff8",
+      "alpha": null
+    }
+  }
+}

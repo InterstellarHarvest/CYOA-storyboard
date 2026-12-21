@@ -1,0 +1,112 @@
+{
+  "platformCount": 1,
+  "platformId": "exhibition_boarding_platform",
+  "ports": [
+    {
+      "route": "city",
+      "platform": "exhibition_boarding_platform",
+      "xy": [
+        82,
+        62
+      ]
+    },
+    {
+      "route": "residential",
+      "platform": "exhibition_boarding_platform",
+      "xy": [
+        82,
+        88
+      ]
+    },
+    {
+      "route": "exchange",
+      "platform": "exhibition_boarding_platform",
+      "xy": [
+        82,
+        114
+      ]
+    },
+    {
+      "route": "riverside",
+      "platform": "exhibition_boarding_platform",
+      "xy": [
+        82,
+        140
+      ]
+    }
+  ],
+  "routes": [
+    {
+      "id": "city",
+      "color": "blue",
+      "path": [
+        [
+          82,
+          62
+        ],
+        [
+          165,
+          62
+        ]
+      ],
+      "terminal": "city",
+      "intermediateStops": [],
+      "transfers": [],
+      "junctions": []
+    },
+    {
+      "id": "residential",
+      "color": "yellow",
+      "path": [
+        [
+          82,
+          88
+        ],
+        [
+          165,
+          88
+        ]
+      ],
+      "terminal": "residential",
+      "intermediateStops": [],
+      "transfers": [],
+      "junctions": []
+    },
+    {
+      "id": "exchange",
+      "color": "orange",
+      "path": [
+        [
+          82,
+          114
+        ],
+        [
+          165,
+          114
+        ]
+      ],
+      "terminal": "exchange",
+      "intermediateStops": [],
+      "transfers": [],
+      "junctions": []
+    },
+    {
+      "id": "riverside",
+      "color": "violet",
+      "path": [
+        [
+          82,
+          140
+        ],
+        [
+          165,
+          140
+        ]
+      ],
+      "terminal": "riverside",
+      "intermediateStops": [],
+      "transfers": [],
+      "junctions": []
+    }
+  ]
+}

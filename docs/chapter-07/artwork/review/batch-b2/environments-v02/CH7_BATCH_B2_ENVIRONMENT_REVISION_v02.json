@@ -1,0 +1,575 @@
+{
+  "chapter": 7,
+  "batch": "B2 environments",
+  "revision": "v02",
+  "status": "candidate-pending-owner-review",
+  "sourceCommit": "c692cf4b2509e9e6c163f995d116be29d72c9471",
+  "ownerFeedback": [
+    "control text needs work",
+    "NPC inconsistent with earlier in-scene figures",
+    "pedestrian exit sign needs work",
+    "lost property main scene is too detailed (items and NPC)",
+    "check all action-state variants for similar issues"
+  ],
+  "references": [
+    {
+      "repository": "InterstellarHarvest/out-of-order",
+      "ref": "8687001",
+      "path": "art/scenes/grand_bellevue/ballroom.png",
+      "gitBlob": "7c8b4759b51eebc8862300cf2c91a1148b19a04a"
+    },
+    {
+      "repository": "InterstellarHarvest/out-of-order",
+      "ref": "8687001",
+      "path": "art/scenes/catering/cafeteria.png",
+      "gitBlob": "da9972047da4a508ffe506db5d42de0a665b2afe"
+    },
+    {
+      "repository": "InterstellarHarvest/out-of-order",
+      "ref": "8687001",
+      "path": "art/scenes/biology_park/concourse_crash.png",
+      "gitBlob": "e37207cee86008a7c6c2baea6ba6c11ab6691b01"
+    },
+    {
+      "repository": "InterstellarHarvest/out-of-order",
+      "ref": "8687001",
+      "path": "art/scenes/security_park/demonstration_yard.png",
+      "gitBlob": "5f502a7a69ba4eac04776d83dc05cfbe585e5692"
+    }
+  ],
+  "method": "Built-in ImageGen targeted B08 NPC revision and new pulled-back B10 scene with actual integrated Chapter 4/6 character references. Native graft for B08 confined to figure region; other prominent signs hand-lettered at native pixel scale. B06 local clothing-only simplification, existing stopped camera and button unchanged. B07 labels/header/warning and B09 pedestrian/lost signs only, no camera changes. B10 rebuilt state variants using new shared environmental base, exact Ch6 ball and B1 hat-derived sprites.",
+  "promptSummary": {
+    "B08": "Replace anime-like attendant only; normal adult proportions, restrained olive period uniform, minimal facial detail, actual Ch4 ballroom and Ch6 cafeteria style, same location and stopwatch. Graft on original backplate.",
+    "B10": "Pull camera back several paces to environmental mid-distance, table half to two-thirds scene width, natural-proportioned restrained NPC, simple shoes/spectacles/toupee/periscope clusters, established red car and pedestrian exit, no extra background NPCs."
+  },
+  "nativeChecks": {
+    "B06_stopped_v02_314x206.png": {
+      "nativeSize": [
+        314,
+        206
+      ],
+      "previewSize": [
+        1256,
+        824
+      ],
+      "opaqueRGB": true,
+      "previewExactNearestNeighbor": true,
+      "diffV01Pixels": 344,
+      "diffV01BoundsInclusive": [
+        116,
+        99,
+        136,
+        129
+      ]
+    },
+    "B07_control_cabinet_v02_314x206.png": {
+      "nativeSize": [
+        314,
+        206
+      ],
+      "previewSize": [
+        1256,
+        824
+      ],
+      "opaqueRGB": true,
+      "previewExactNearestNeighbor": true,
+      "diffV01Pixels": 2002,
+      "diffV01BoundsInclusive": [
+        115,
+        62,
+        228,
+        97
+      ]
+    },
+    "B07_economy_v02_314x206.png": {
+      "nativeSize": [
+        314,
+        206
+      ],
+      "previewSize": [
+        1256,
+        824
+      ],
+      "opaqueRGB": true,
+      "previewExactNearestNeighbor": true,
+      "diffV01Pixels": 2552,
+      "diffV01BoundsInclusive": [
+        115,
+        62,
+        228,
+        178
+      ]
+    },
+    "B07_equalized_v02_314x206.png": {
+      "nativeSize": [
+        314,
+        206
+      ],
+      "previewSize": [
+        1256,
+        824
+      ],
+      "opaqueRGB": true,
+      "previewExactNearestNeighbor": true,
+      "diffV01Pixels": 2002,
+      "diffV01BoundsInclusive": [
+        115,
+        62,
+        228,
+        97
+      ]
+    },
+    "B07_locked_v02_314x206.png": {
+      "nativeSize": [
+        314,
+        206
+      ],
+      "previewSize": [
+        1256,
+        824
+      ],
+      "opaqueRGB": true,
+      "previewExactNearestNeighbor": true,
+      "diffV01Pixels": 5236,
+      "diffV01BoundsInclusive": [
+        118,
+        62,
+        213,
+        147
+      ]
+    },
+    "B08_manual_walkway_v02_314x206.png": {
+      "nativeSize": [
+        314,
+        206
+      ],
+      "previewSize": [
+        1256,
+        824
+      ],
+      "opaqueRGB": true,
+      "previewExactNearestNeighbor": true,
+      "diffV01Pixels": 5826,
+      "diffV01BoundsInclusive": [
+        78,
+        40,
+        225,
+        164
+      ]
+    },
+    "B09_auto_approach_v02_314x206.png": {
+      "nativeSize": [
+        314,
+        206
+      ],
+      "previewSize": [
+        1256,
+        824
+      ],
+      "opaqueRGB": true,
+      "previewExactNearestNeighbor": true,
+      "diffV01Pixels": 1406,
+      "diffV01BoundsInclusive": [
+        181,
+        69,
+        310,
+        170
+      ]
+    },
+    "B10_fedora_surrendered_v02_314x206.png": {
+      "nativeSize": [
+        314,
+        206
+      ],
+      "previewSize": [
+        1256,
+        824
+      ],
+      "opaqueRGB": true,
+      "previewExactNearestNeighbor": true,
+      "diffV01Pixels": 64682,
+      "diffV01BoundsInclusive": [
+        0,
+        0,
+        313,
+        205
+      ]
+    },
+    "B10_lost_property_v02_314x206.png": {
+      "nativeSize": [
+        314,
+        206
+      ],
+      "previewSize": [
+        1256,
+        824
+      ],
+      "opaqueRGB": true,
+      "previewExactNearestNeighbor": true,
+      "diffV01Pixels": 64682,
+      "diffV01BoundsInclusive": [
+        0,
+        0,
+        313,
+        205
+      ]
+    },
+    "B10_periscope_absent_v02_314x206.png": {
+      "nativeSize": [
+        314,
+        206
+      ],
+      "previewSize": [
+        1256,
+        824
+      ],
+      "opaqueRGB": true,
+      "previewExactNearestNeighbor": true,
+      "diffV01Pixels": 64682,
+      "diffV01BoundsInclusive": [
+        0,
+        0,
+        313,
+        205
+      ]
+    },
+    "B10_recoverable_wood_v02_314x206.png": {
+      "nativeSize": [
+        314,
+        206
+      ],
+      "previewSize": [
+        1256,
+        824
+      ],
+      "opaqueRGB": true,
+      "previewExactNearestNeighbor": true,
+      "diffV01Pixels": 64682,
+      "diffV01BoundsInclusive": [
+        0,
+        0,
+        313,
+        205
+      ]
+    }
+  },
+  "stateMasks": {
+    "B07_locked": {
+      "base": "B07_control_cabinet",
+      "changedPixels": 24368,
+      "boundsInclusive": [
+        36,
+        80,
+        242,
+        200
+      ]
+    },
+    "B07_economy": {
+      "base": "B07_control_cabinet",
+      "changedPixels": 643,
+      "boundsInclusive": [
+        152,
+        108,
+        222,
+        178
+      ]
+    },
+    "B07_equalized": {
+      "base": "B07_control_cabinet",
+      "changedPixels": 160,
+      "boundsInclusive": [
+        118,
+        109,
+        222,
+        125
+      ]
+    },
+    "B10_periscope_absent": {
+      "base": "B10_lost_property",
+      "changedPixels": 296,
+      "boundsInclusive": [
+        199,
+        112,
+        218,
+        132
+      ]
+    },
+    "B10_recoverable_wood": {
+      "base": "B10_lost_property",
+      "changedPixels": 67,
+      "boundsInclusive": [
+        87,
+        125,
+        95,
+        134
+      ]
+    },
+    "B10_fedora_surrendered": {
+      "base": "B10_lost_property",
+      "changedPixels": 174,
+      "boundsInclusive": [
+        219,
+        121,
+        236,
+        134
+      ]
+    }
+  },
+  "qa": [
+    "All eleven exact native-size opaque RGB and exact nearest-neighbor 4x previews.",
+    "Four cabinet headers equal pixel-for-pixel; open gauge labels equal across economy/equalized; state readings maintained.",
+    "All three revised B10 prop state delta masks are pairwise disjoint; other props and shared signage remain unchanged.",
+    "B06 stopped uniform refined only, scene and depressed button retained.",
+    "B10 camera replaced deliberately, all variants derived from it. No forced overall palette limit or microscopic tag lettering."
+  ],
+  "deferred": [
+    "elderly gentleman 564x278 layered portrait",
+    "fedora slot and inspection",
+    "pocket periscope slot and inspection"
+  ],
+  "files": {
+    "B06_stopped_v02_314x206.png": {
+      "bytes": 122885,
+      "gitBlob": "36fa81adecdf246f96984d1100c3d99a9406ef0e",
+      "sha256": "dabb0841b0e50af8fd576ab905cd9fe66db5ec527fe4cc4385ea1d645ffe09cf",
+      "dimensions": [
+        314,
+        206
+      ]
+    },
+    "B06_stopped_v02_4x.png": {
+      "bytes": 186879,
+      "gitBlob": "4ca3901abf1526e4b84b577656c70d015ab17abc",
+      "sha256": "3ee6575037ddd02d012dfdfd622eb5e9b281657013822b5400a0abf9289cb896",
+      "dimensions": [
+        1256,
+        824
+      ]
+    },
+    "B07_control_cabinet_v02_1x_4x_comparison.png": {
+      "bytes": 345845,
+      "gitBlob": "4b23ade8cea00d20ebc81da122feb18c7966e85b",
+      "sha256": "67e7cf841062f54d89e28f84479dbbfab2a8bc8ab36d2b34490551aadb21a091",
+      "dimensions": [
+        1600,
+        864
+      ]
+    },
+    "B07_control_cabinet_v02_314x206.png": {
+      "bytes": 130042,
+      "gitBlob": "b4010359c350393963b0d77e50dd7061db9dc4b6",
+      "sha256": "3470acfb665bc39a04c15879c4bdc41cce80432d00f40b377809178b8c34c320",
+      "dimensions": [
+        314,
+        206
+      ]
+    },
+    "B07_control_cabinet_v02_4x.png": {
+      "bytes": 198254,
+      "gitBlob": "32d6f115f4872bf5263025ad7b57db5d08b1a38f",
+      "sha256": "193116ca3dd5950ad784688e77dc9a1ef9be4790b2982cc4f1f6069b3541dce3",
+      "dimensions": [
+        1256,
+        824
+      ]
+    },
+    "B07_economy_v02_314x206.png": {
+      "bytes": 129269,
+      "gitBlob": "a886a73c8992f41ebc03b151d2ec74ebb2319e48",
+      "sha256": "3c2d1aae20ae1fbf5d60dd100733caae7d6b71f7a36fa5601f0c412c03884128",
+      "dimensions": [
+        314,
+        206
+      ]
+    },
+    "B07_economy_v02_4x.png": {
+      "bytes": 197086,
+      "gitBlob": "6efa9b758f1b0f2f8cd465a279c75ad6d5c17a6b",
+      "sha256": "bd0653dbf1c9ec20524d0d8e635f12b9bc346db1f05024bfabc43ea68305f5bc",
+      "dimensions": [
+        1256,
+        824
+      ]
+    },
+    "B07_equalized_v02_314x206.png": {
+      "bytes": 129932,
+      "gitBlob": "47059b037cb5b9fb0f8b1589f49de230e4a6edf3",
+      "sha256": "c60464438b867795f77f6c5505f4a367d5badf9b06b0d4da80ab3192d1615b0c",
+      "dimensions": [
+        314,
+        206
+      ]
+    },
+    "B07_equalized_v02_4x.png": {
+      "bytes": 198042,
+      "gitBlob": "021e569732018cdefc1c9acf88dcfa5afb3eb212",
+      "sha256": "de582d94f45c56415b78e845de80e87bf87f135eee561cdf97d985cdc43cfba7",
+      "dimensions": [
+        1256,
+        824
+      ]
+    },
+    "B07_locked_v02_314x206.png": {
+      "bytes": 121783,
+      "gitBlob": "4715ae8070f7803adeddb97116b9817c82e284c0",
+      "sha256": "504b1d049851350dab174d29b64bf0e1a09e811566da42bc9ac58da5e0191fbd",
+      "dimensions": [
+        314,
+        206
+      ]
+    },
+    "B07_locked_v02_4x.png": {
+      "bytes": 187015,
+      "gitBlob": "4a69ec02acc296cfbee69d86e2b81c3b0f514b86",
+      "sha256": "87e32a45633bdb8101fa3eb5cb7017734b26ab5ace27fee662d30112fd9234ef",
+      "dimensions": [
+        1256,
+        824
+      ]
+    },
+    "B08_manual_walkway_v02_1x_4x_comparison.png": {
+      "bytes": 354982,
+      "gitBlob": "175bbcdd67ead87e4cc749c912298ba4701d7717",
+      "sha256": "e54d7f16c71f9add2773d336f55a458380943d604379aab1a37d061c399e5fd4",
+      "dimensions": [
+        1600,
+        864
+      ]
+    },
+    "B08_manual_walkway_v02_314x206.png": {
+      "bytes": 134263,
+      "gitBlob": "e38ec65c9fa6f52004de8d63d063db00924e8c61",
+      "sha256": "9d1c581efcb257e9991b104941cb8984cfda4bd0d2d50514c5382638aaa4b0ba",
+      "dimensions": [
+        314,
+        206
+      ]
+    },
+    "B08_manual_walkway_v02_4x.png": {
+      "bytes": 204308,
+      "gitBlob": "f4117004a9a78bfdd05c17885918e5badb182e8a",
+      "sha256": "fb344b9df2b3c1db56fe015e788859ad0943a6e1a9f11dc3ca710d27caf8b08a",
+      "dimensions": [
+        1256,
+        824
+      ]
+    },
+    "B09_auto_approach_v02_1x_4x_comparison.png": {
+      "bytes": 357328,
+      "gitBlob": "7d2c998c8ad82a21160c0ba53bd0d67fc54d700c",
+      "sha256": "aa5176087bbafa49ab1041543f5ffaf68c2135b79af1e3443938b83a7878667c",
+      "dimensions": [
+        1600,
+        864
+      ]
+    },
+    "B09_auto_approach_v02_314x206.png": {
+      "bytes": 134550,
+      "gitBlob": "a04b9dec0a02574469a0532488348692861f8767",
+      "sha256": "89f1047d022d23c563ba888acd847f62f8bde7dafb99aed7576337ef1bb709e7",
+      "dimensions": [
+        314,
+        206
+      ]
+    },
+    "B09_auto_approach_v02_4x.png": {
+      "bytes": 204668,
+      "gitBlob": "e70e522c04d679835622f8ee089620f20ef87f7b",
+      "sha256": "b21a367ec31d050b743b0b228ab0a1a4ecc41f33451f6300a18f363a3d2ead32",
+      "dimensions": [
+        1256,
+        824
+      ]
+    },
+    "B10_fedora_surrendered_v02_314x206.png": {
+      "bytes": 122599,
+      "gitBlob": "b5473ce346f9ea14edb571c4922f7fb8491573b4",
+      "sha256": "f79ab5f97a190e5c34c21ba0b4f817bafdba019e4a566b5a2c0f5e862f55f1ec",
+      "dimensions": [
+        314,
+        206
+      ]
+    },
+    "B10_fedora_surrendered_v02_4x.png": {
+      "bytes": 188239,
+      "gitBlob": "7790be2641464dae5fffa1125de7f8ba532276b2",
+      "sha256": "8cad1804eae9d921daca7a2cf4e2d1a45a32c6afa8448655686af31eb5075b76",
+      "dimensions": [
+        1256,
+        824
+      ]
+    },
+    "B10_lost_property_v02_1x_4x_comparison.png": {
+      "bytes": 329545,
+      "gitBlob": "6b7f0e4ee6028c1706c6de2c96179fb6b719d9cb",
+      "sha256": "85f833f780abf7afa7637abeec113e0ba9f03fe721bbef09c287d0368e8bfcc2",
+      "dimensions": [
+        1600,
+        864
+      ]
+    },
+    "B10_lost_property_v02_314x206.png": {
+      "bytes": 122399,
+      "gitBlob": "12d498e53df2d4708287a1650704929e1c5525f1",
+      "sha256": "b9a66a12703ffec48a1738d5debec87f0d12a317be3c88179e270dac059c865e",
+      "dimensions": [
+        314,
+        206
+      ]
+    },
+    "B10_lost_property_v02_4x.png": {
+      "bytes": 188051,
+      "gitBlob": "94a55091710292f2dcbcb125504122e916bde20f",
+      "sha256": "0364760e2566f10bd54303315a137f37060e73201c5499ead9cf2dfec978fc9c",
+      "dimensions": [
+        1256,
+        824
+      ]
+    },
+    "B10_periscope_absent_v02_314x206.png": {
+      "bytes": 122007,
+      "gitBlob": "df81b33644113a945016acc6a0aed2322160f208",
+      "sha256": "2e8f45289864604c3646d4e9367e55a8e53a18f57c62007f24ce4ba3c8614a4b",
+      "dimensions": [
+        314,
+        206
+      ]
+    },
+    "B10_periscope_absent_v02_4x.png": {
+      "bytes": 187429,
+      "gitBlob": "ddb130351601aebf719e90a13816b52886bea896",
+      "sha256": "911b0b8c97584f24fc49aa79dafd8033f7a68ebd312c554837bde3c20799a224",
+      "dimensions": [
+        1256,
+        824
+      ]
+    },
+    "B10_recoverable_wood_v02_314x206.png": {
+      "bytes": 122519,
+      "gitBlob": "10041e173b39c9824636955d87124a567b16c1fd",
+      "sha256": "414dd2bbcb6324854dcdf4894d8a00c1b8febd4487c330db4e39c6d316f6b06d",
+      "dimensions": [
+        314,
+        206
+      ]
+    },
+    "B10_recoverable_wood_v02_4x.png": {
+      "bytes": 188210,
+      "gitBlob": "ff42428a461fae8b0637fc087ad701b91acba0aa",
+      "sha256": "5ec42dcd7f80485c6b404f2dfdfdf4e1c8959ee8d6cae98a629f9bcf67781a86",
+      "dimensions": [
+        1256,
+        824
+      ]
+    },
+    "CH7_batch_B2_environments_v02_1x.png": {
+      "bytes": 962857,
+      "gitBlob": "db4d722fc1c9049caadb699b2a6cc3df0cd461dc",
+      "sha256": "428600a1f0151145b000a626b8a91d5d081d7b97d79c58a50ddae0f6d94f563b",
+      "dimensions": [
+        942,
+        916
+      ]
+    }
+  }
+}

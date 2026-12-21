@@ -1,0 +1,106 @@
+{
+  "schema": "ch7-owner-approval-receipt-1",
+  "owner": "Nate",
+  "date": "2026-12-19",
+  "verbatimOwnerApproval": "Approved: all Chapter 7 artwork including final revisions, all eight fatality popup messages, and gameplay integration on review branches. Finalize the approval register and handoff.",
+  "artSourceCommit": "4e3f2c4f8aedb608ff5e972efdec9ab61d2c8329",
+  "preflightCommit": "dca8b26d38f124c0f40578842885199b6072e991",
+  "preflightSHA256": "f4d2f1773c2e8731cbde3315309f4c63bd78e2d770ceb0c1e3f58973abb21388",
+  "selectionManifest": "docs/chapter-07/artwork/integration-handoff/CH7_APPROVED_ART_BINDINGS.json",
+  "selectionManifestSHA256": "27825751dd51d1a6bcb0c8c48aa853382998ec98ec78cc40a165a5dc2ad6d69f",
+  "registerSHA256": "69e604959c21bf5ae6e18a60856fcc8675eb1d21e91320a24f4de3ee02d95f8c",
+  "scope": "Latest consolidated selection including 13 final replacements; superseded candidates excluded; legacy approvals preserved; 9 proofs approved for review only. No runtime changes.",
+  "counts": {
+    "scenes": 63,
+    "sceneVariantFamilies": 60,
+    "portraits": 9,
+    "focus": 3,
+    "items": 5,
+    "itemViews": 10,
+    "fatalities": 8,
+    "assetStatusCounts": {
+      "approved": 214,
+      "approved-review-proof-only": 9
+    },
+    "approvedNativeSourcePaths": 214,
+    "approvedReviewProofPaths": 9,
+    "currentApprovedAndProofPaths": 223
+  },
+  "popupCopy": [
+    {
+      "node": "ch7_f01",
+      "id": "ch7_executive_speed",
+      "title": "EXECUTIVE SPEED",
+      "description": "Thank you for choosing our fastest service.",
+      "button": "BEGIN AGAIN",
+      "status": "approved",
+      "artRef": "transportation/ch7_executive_speed"
+    },
+    {
+      "node": "ch7_f02",
+      "id": "ch7_return_service",
+      "title": "RETURN SERVICE",
+      "description": "Continuous service for your convenience.",
+      "button": "BEGIN AGAIN",
+      "status": "approved",
+      "artRef": "transportation/ch7_return_service"
+    },
+    {
+      "node": "ch7_f03",
+      "id": "ch7_display_model_only",
+      "title": "DISPLAY MODEL ONLY",
+      "description": "Actual product may differ from illustration.",
+      "button": "BEGIN AGAIN",
+      "status": "approved",
+      "artRef": "transportation/ch7_display_model_only"
+    },
+    {
+      "node": "ch7_car_f04",
+      "id": "ch7_personal_convenience",
+      "title": "PERSONAL CONVENIENCE",
+      "description": "Passenger compartment successfully sanitized.",
+      "button": "BEGIN AGAIN",
+      "status": "approved",
+      "artRef": "transportation/ch7_personal_convenience"
+    },
+    {
+      "node": "ch7_car_f05",
+      "id": "ch7_flushed_with_success",
+      "title": "FLUSHED WITH SUCCESS",
+      "description": "Obstruction removed. Ready for next passenger.",
+      "button": "BEGIN AGAIN",
+      "status": "approved",
+      "artRef": "transportation/ch7_flushed_with_success"
+    },
+    {
+      "node": "ch7_f06",
+      "id": "ch7_simulated_accident",
+      "title": "SIMULATED ACCIDENT",
+      "description": "No actual derailment has occurred.",
+      "button": "BEGIN AGAIN",
+      "status": "approved",
+      "artRef": "transportation/ch7_simulated_accident"
+    },
+    {
+      "node": "ch7_f07",
+      "id": "ch7_damaged_in_transit",
+      "title": "DAMAGED IN TRANSIT",
+      "description": "Some contents may have shifted during transportation.",
+      "button": "BEGIN AGAIN",
+      "status": "approved",
+      "artRef": "transportation/damaged_in_transit"
+    },
+    {
+      "node": "ch7_f08",
+      "id": "ch7_sealed_for_your_protection",
+      "title": "SEALED FOR YOUR PROTECTION",
+      "description": "Baggage prepared for convenient transportation and storage.",
+      "button": "BEGIN AGAIN",
+      "status": "approved",
+      "artRef": "transportation/sealed_for_your_protection"
+    }
+  ],
+  "reviewBranchIntegrationAuthorized": true,
+  "mergePublishDeployAuthorized": false,
+  "canonicalChapterSHA256Unchanged": "f811c57ca69ef9ac36e95aac72ed1096a7ddd9358b4087870c03289fd2335b29"
+}

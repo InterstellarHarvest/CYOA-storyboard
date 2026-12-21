@@ -1,0 +1,2934 @@
+{
+  "schema": "ch7-canonical-art-bindings-v1",
+  "about": "Storyboard binding authority for the owner-approved Chapter 7 artwork (game docs/116, storyboard docs/158). WHICH file: the locked approved manifest (CH7_APPROVED_ART_BINDINGS.json, SHA-256 in approvedManifestSHA256). WHEN it shows: this file. Canonical records and their states are installed by tools/sync/ch7-art-integration.mjs; the conditional section is the game-owned conditional art proposal (game issue #27 mechanism; Chapter 4 docs/152 section 4, Chapter 6 precedent). Bindings were derived from the actual graph (story/chapters/chapter-07.draft.json at narrativeBlob) and the engine (sceneStates: disjoint at/if, one key of each kind; conditional art: priority order, text beats, region patches); the manifest anchors and triggers were treated as proposals only.",
+  "approvedManifest": "docs/chapter-07/artwork/integration-handoff/CH7_APPROVED_ART_BINDINGS.json",
+  "approvedManifestSHA256": "27825751dd51d1a6bcb0c8c48aa853382998ec98ec78cc40a165a5dc2ad6d69f",
+  "approvalReceipt": "docs/chapter-07/artwork/integration-handoff/OWNER_APPROVAL_RECEIPT.json",
+  "register": "docs/chapter-07/artwork/CH7_ARTWORK_REGISTER.json",
+  "narrativeBlob": "72384b41865e10fee48f03e711eafe73fe9c10ce",
+  "sourceRepo": "InterstellarHarvest/CYOA-storyboard",
+  "sourceRef": "art/ch07-going-nowhere-review-20261216",
+  "sourceCommit": "30793533ef889bb1b71a0015725ffee72c3f98a3",
+  "conditionalReferenceDir": "tools/prologue-art-lab/assets/approved/conditional-production-references/chapter-07/",
+  "scenes": [
+    {
+      "id": "transportation/exterior",
+      "title": "WORLD OF TRANSPORTATION — EXTERIOR",
+      "file": "docs/chapter-07/artwork/review/batch-a/A01_exterior_v01_314x206.png"
+    },
+    {
+      "id": "transportation/concourse",
+      "title": "CONCOURSE",
+      "file": "docs/chapter-07/artwork/review/batch-a/A02_concourse_v02_314x206.png"
+    },
+    {
+      "id": "transportation/information_desk",
+      "title": "INFORMATION DESK (REUSES THE CONCOURSE)",
+      "reuseOf": "transportation/concourse",
+      "file": "docs/chapter-07/artwork/review/batch-a/A02_concourse_v02_314x206.png",
+      "portraitBackground": {
+        "title": "INFORMATION ATTENDANT — CONVERSATION BACKGROUND",
+        "file": "docs/chapter-07/artwork/review/batch-a/P01a_information_desk_bg_v01_564x278.png"
+      },
+      "decision": "Owner-resolved reuse (register A03): the information desk is the concourse view; its dialogue shows the P01 layered portrait."
+    },
+    {
+      "id": "transportation/departures_board",
+      "title": "DEPARTURES BOARD",
+      "file": "docs/chapter-07/artwork/review/batch-a/A04a_departures_demo_v01_314x206.png",
+      "states": [
+        {
+          "id": "actual",
+          "title": "BOARD SHOWING ACTUAL DEPARTURES",
+          "file": "docs/chapter-07/artwork/review/batch-a/A04b_departures_actual_v01_314x206.png",
+          "at": [
+            "ch7_departures"
+          ],
+          "if": {
+            "flag": "ch7_board_actual"
+          },
+          "decision": "Register trigger ch7_board_source = actual; every selector toggle sets ch7_board_actual and ch7_board_source together, so the boolean is used."
+        }
+      ]
+    },
+    {
+      "id": "transportation/departures_panel",
+      "title": "DEPARTURES BOARD MAINTENANCE PANEL",
+      "file": "docs/chapter-07/artwork/review/batch-a/A05a_panel_screwdriver_present_v02_314x206.png",
+      "states": [
+        {
+          "id": "screwdriver_removed",
+          "title": "SCREWDRIVER TAKEN (DEMO)",
+          "file": "docs/chapter-07/artwork/review/batch-a/A05b_panel_screwdriver_absent_v01_314x206.png",
+          "at": [
+            "ch7_departures_panel",
+            "ch7_board_selector"
+          ],
+          "if": {
+            "flag": "ch7_screwdriver_acquired",
+            "notFlag": "ch7_board_actual"
+          },
+          "decision": "Orthogonal states: the screwdriver leaves on ch7_screwdriver_acquired (never on possession, so a used or surrendered screwdriver never reappears); the selector shows DEMO."
+        },
+        {
+          "id": "selector_actual",
+          "title": "SELECTOR ON ACTUAL, SCREWDRIVER PRESENT",
+          "file": "docs/chapter-07/artwork/review/batch-a/followup/A05c_panel_actual_screwdriver_present_v01_314x206.png",
+          "at": [
+            "ch7_departures_panel",
+            "ch7_board_selector"
+          ],
+          "if": {
+            "flag": "ch7_board_actual",
+            "notFlag": "ch7_screwdriver_acquired"
+          },
+          "decision": "Selector ACTUAL, screwdriver still on the stool."
+        },
+        {
+          "id": "selector_actual_screwdriver_removed",
+          "title": "SELECTOR ON ACTUAL, SCREWDRIVER TAKEN",
+          "file": "docs/chapter-07/artwork/review/batch-a/followup/A05d_panel_actual_screwdriver_absent_v01_314x206.png",
+          "at": [
+            "ch7_departures_panel",
+            "ch7_board_selector"
+          ],
+          "if": {
+            "flagIs": [
+              "ch7_board_actual",
+              true
+            ],
+            "flag": "ch7_screwdriver_acquired"
+          },
+          "decision": "Both orthogonal changes; the four panel frames cover every combination exactly."
+        }
+      ]
+    },
+    {
+      "id": "transportation/promenade",
+      "title": "PROMENADE — WALKING WITHOUT WALKING",
+      "file": "docs/chapter-07/artwork/review/batch-b1/car-color-v03/B01_promenade_v03_314x206.png",
+      "states": [
+        {
+          "id": "economy",
+          "title": "EXECUTIVE LANE IN ECONOMY MODE",
+          "file": "docs/chapter-07/artwork/review/batch-b1/car-color-v03/B01b_promenade_economy_v03_314x206.png",
+          "at": [
+            "ch7_promenade"
+          ],
+          "if": {
+            "flag": "ch7_exec_economy"
+          },
+          "decision": "Register trigger ch7_exec_economy; cleared again when the attendant restores the settings at ch7_cabinet_equal."
+        }
+      ]
+    },
+    {
+      "id": "transportation/sidewalks",
+      "title": "MOVING SIDEWALKS (REUSES THE PROMENADE)",
+      "reuseOf": "transportation/promenade",
+      "file": "docs/chapter-07/artwork/review/batch-b1/car-color-v03/B01_promenade_v03_314x206.png",
+      "states": [
+        {
+          "id": "economy",
+          "title": "EXECUTIVE LANE IN ECONOMY MODE",
+          "reuseOf": "transportation/promenade#states:economy",
+          "file": "docs/chapter-07/artwork/review/batch-b1/car-color-v03/B01b_promenade_economy_v03_314x206.png",
+          "at": [
+            "ch7_sidewalks"
+          ],
+          "if": {
+            "flag": "ch7_exec_economy"
+          },
+          "decision": "Register anchors ch7_promenade and ch7_sidewalks; the sidewalks view is the promenade view (owner-resolved reuse B02)."
+        }
+      ],
+      "decision": "Owner-resolved reuse (register B02)."
+    },
+    {
+      "id": "transportation/leisurely_sidewalk",
+      "title": "LEISURELY SIDEWALK",
+      "file": "docs/chapter-07/artwork/review/batch-b1/car-color-v03/B03_leisurely_sidewalk_v03_314x206.png",
+      "portraitBackground": {
+        "title": "ELDERLY GENTLEMAN — CONVERSATION BACKGROUND",
+        "file": "docs/chapter-07/artwork/review/batch-b2/portrait-items-v02/P02a_leisurely_gentleman_bg_v02_564x278.png"
+      }
+    },
+    {
+      "id": "transportation/business_sidewalk",
+      "title": "BUSINESS SIDEWALK",
+      "file": "docs/chapter-07/artwork/review/batch-b1/car-color-v03/B04_business_sidewalk_v03_314x206.png",
+      "states": [
+        {
+          "id": "fedora_absent",
+          "title": "FEDORA GONE FROM THE RAILING",
+          "file": "docs/chapter-07/artwork/review/batch-b1/car-color-v03/B04b_business_sidewalk_fedora_absent_v03_314x206.png",
+          "at": [
+            "ch7_business",
+            "ch7_business_exec_transfer"
+          ],
+          "if": {
+            "flag": "ch7_hat_attempted"
+          },
+          "decision": "Every hat outcome (caught, lost to the Executive lane, left) sets ch7_hat_attempted; on a later visit to the Business lane the fedora is gone. ch7_business_hat is only open while the hat is still there."
+        }
+      ]
+    },
+    {
+      "id": "transportation/executive_entrance",
+      "title": "EXECUTIVE SIDEWALK BOARDING POINT",
+      "file": "docs/chapter-07/artwork/review/batch-b1/car-color-v03/B05_executive_boarding_v03_314x206.png"
+    },
+    {
+      "id": "transportation/executive_sidewalk",
+      "title": "EXECUTIVE SIDEWALK",
+      "file": "docs/chapter-07/artwork/review/batch-b1/car-color-v03/B06_executive_sidewalk_v03_314x206.png",
+      "states": [
+        {
+          "id": "stopped",
+          "title": "EMERGENCY STOP PRESSED",
+          "file": "docs/chapter-07/artwork/review/batch-b2/targeted-v03/B06_stopped_v03_314x206.png",
+          "at": [
+            "ch7_exec_stop"
+          ],
+          "decision": "Node-specific: the sidewalk has slid to a halt."
+        }
+      ]
+    },
+    {
+      "id": "transportation/sidewalk_controls",
+      "title": "PEDESTRIAN VELOCITY CONTROL CABINET",
+      "file": "docs/chapter-07/artwork/review/batch-b2/targeted-v03/B07_control_cabinet_v03_314x206.png",
+      "states": [
+        {
+          "id": "economy",
+          "title": "EXECUTIVE GAUGE AT ECONOMY",
+          "file": "docs/chapter-07/artwork/review/batch-b2/targeted-v03/B07_economy_v03_314x206.png",
+          "at": [
+            "ch7_sidewalk_cabinet"
+          ],
+          "if": {
+            "flag": "ch7_exec_economy"
+          },
+          "decision": "Shown at the open cabinet while ECONOMY MODE is set (the reduce card is a self-loop: the gauge drops when its result has been read)."
+        },
+        {
+          "id": "equalized",
+          "title": "ALL THREE SPEEDS EQUALIZED",
+          "file": "docs/chapter-07/artwork/review/batch-b2/targeted-v03/B07_equalized_v03_314x206.png",
+          "at": [
+            "ch7_cabinet_equal"
+          ],
+          "decision": "Node-specific: never from the persistent flag alone (the attendant restores the settings on every way out)."
+        },
+        {
+          "id": "locked",
+          "title": "CABINET LOCKED",
+          "file": "docs/chapter-07/artwork/review/batch-b2/targeted-v03/B07_locked_v03_314x206.png",
+          "at": [
+            "ch7_cabinet_locked_view"
+          ],
+          "decision": "Node-specific locked view; the economy and equalized gauges are disjoint from it by node."
+        }
+      ]
+    },
+    {
+      "id": "transportation/manual_walkway",
+      "title": "MANUAL TRANSPORTATION DEMONSTRATION AREA",
+      "file": "docs/chapter-07/artwork/review/batch-b2/environments-v02/B08_manual_walkway_v02_314x206.png"
+    },
+    {
+      "id": "transportation/auto_approach",
+      "title": "AUTOMOBILE EXHIBITION APPROACH",
+      "file": "docs/chapter-07/artwork/review/batch-b2/environments-v02/B09_auto_approach_v02_314x206.png"
+    },
+    {
+      "id": "transportation/lost_property",
+      "title": "LOST PROPERTY",
+      "file": "docs/chapter-07/artwork/review/batch-b2/environments-v02/B10_lost_property_v02_314x206.png",
+      "decision": "Three independent table props (wooden ball, periscope, fedora) with pairwise-disjoint rectangles: game-owned region patches compose every reachable combination exactly (conditional section)."
+    },
+    {
+      "id": "transportation/automobile",
+      "title": "AUTOMOBILE OF TOMORROW",
+      "file": "docs/chapter-07/artwork/review/batch-c1/C01_automobile_v01_314x206.png",
+      "portraitBackground": {
+        "title": "CAR SALESMAN — CONVERSATION BACKGROUND",
+        "file": "docs/chapter-07/artwork/review/salesman-portrait/P03a_salesman_bg_v01_564x278.png"
+      },
+      "states": [
+        {
+          "id": "door_open",
+          "title": "PLATFORM STOPPED, PASSENGER DOOR OPEN",
+          "file": "docs/chapter-07/artwork/review/batch-c1/C01b_automobile_door_open_v01_314x206.png",
+          "at": [
+            "ch7_car_door"
+          ],
+          "decision": "Node-specific stationary invitation; the door closes again on every way out."
+        }
+      ]
+    },
+    {
+      "id": "transportation/car_interior",
+      "title": "AUTOMOBILE INTERIOR",
+      "file": "docs/chapter-07/artwork/review/approved-material-palette-audit/revisions/C02_car_interior_v05_end_panel_sage_candidate_314x206.png",
+      "decision": "One fixed cabin camera shared with car_toilet, car_toilet_hazard and car_suspension. Window (stationary / ideal road / cobbles), seat-end AVAILABLE lamp, cup, and curtain are independent approved deltas of this master: game-owned region patches (conditional section)."
+    },
+    {
+      "id": "transportation/car_toilet",
+      "title": "AUTOMOBILE TOILET REVEALED",
+      "file": "docs/chapter-07/artwork/review/approved-material-palette-audit/revisions/C03_toilet_reveal_v02_end_panel_sage_candidate_314x206.png",
+      "states": [
+        {
+          "id": "underseat",
+          "title": "BENEATH THE SEAT",
+          "file": "docs/chapter-07/artwork/review/c03-c04-consistency/C03e_underseat_mechanism_v02_end_panel_314x206.png",
+          "at": [
+            "ch7_car_underseat"
+          ],
+          "decision": "Node-specific under-seat view (pre-launch, lamps inactive)."
+        }
+      ],
+      "decision": "Same camera as the interior with the cushion lifted. Selector slot (MANUAL / PURGE), AVAILABLE lamp, rising water and the moving window are region patches (conditional section)."
+    },
+    {
+      "id": "transportation/car_toilet_hazard",
+      "title": "AUTOMATIC SANITATION",
+      "file": "docs/chapter-07/artwork/review/approved-material-palette-audit/dependent-revisions/C04a_automatic_sanitation_v02_end_panel_sage_calibrated_314x206.png",
+      "states": [
+        {
+          "id": "purge_warning",
+          "title": "PURGE WARNING",
+          "file": "docs/chapter-07/artwork/review/approved-material-palette-audit/dependent-revisions/C04b_purge_warning_v02_end_panel_sage_calibrated_314x206.png",
+          "at": [
+            "ch7_car_purge"
+          ],
+          "decision": "Node-specific."
+        },
+        {
+          "id": "purge_obstruction",
+          "title": "OBSTRUCTION REMOVAL",
+          "file": "docs/chapter-07/artwork/review/approved-material-palette-audit/dependent-revisions/C04c_purge_obstruction_v02_end_panel_sage_calibrated_314x206.png",
+          "at": [
+            "ch7_car_purge_obstruction"
+          ],
+          "decision": "Node-specific."
+        }
+      ],
+      "decision": "The cabin hazards happen on the Traditional Road Construction (cobbles): the cobbled window is a region patch (conditional section)."
+    },
+    {
+      "id": "transportation/car_suspension",
+      "title": "INDEPENDENT PASSENGER SUSPENSION",
+      "file": "docs/chapter-07/artwork/review/approved-material-palette-audit/dependent-revisions/C05a_suspension_lowered_v01_sage_calibrated_314x206.png",
+      "states": [
+        {
+          "id": "right_raised",
+          "title": "TOILET BENCH RAISED",
+          "file": "docs/chapter-07/artwork/review/approved-material-palette-audit/dependent-revisions/C05c_suspension_right_raised_v01_sage_calibrated_314x206.png",
+          "at": [
+            "ch7_car_suspension",
+            "ch7_car_suspension_inspect",
+            "ch7_car_feet"
+          ],
+          "if": {
+            "flagIs": [
+              "ch7_car_seat",
+              "toilet"
+            ]
+          },
+          "decision": "Your bench is raised (the toilet bench is the right-hand bench behind the curtain rail)."
+        },
+        {
+          "id": "left_raised",
+          "title": "OPPOSITE BENCH RAISED",
+          "file": "docs/chapter-07/artwork/review/approved-material-palette-audit/dependent-revisions/C05b_suspension_left_raised_v01_sage_calibrated_314x206.png",
+          "at": [
+            "ch7_car_suspension",
+            "ch7_car_suspension_inspect",
+            "ch7_car_feet"
+          ],
+          "if": {
+            "flagIs": [
+              "ch7_car_seat",
+              "opposite"
+            ]
+          },
+          "decision": "Your bench is raised (opposite seat)."
+        }
+      ],
+      "decision": "Lowered is the default (voluntary decline, and the moment before your bench rises). C05d (both raised) has no authored on-screen moment: the seat-change result that adjusts both benches is typed at ch7_car_finish, in the interior. Installed, verified, unbound."
+    },
+    {
+      "id": "transportation/taxi_stand",
+      "title": "AUTOMATIC TAXI STAND",
+      "file": "docs/chapter-07/artwork/review/taxi-stand-pilot/D01_taxi_stand_v01_314x206.png"
+    },
+    {
+      "id": "transportation/taxi_driver",
+      "title": "AUTOMATIC TAXI — MODEL C DRIVER",
+      "file": "docs/chapter-07/artwork/review/taxi-driver-pilot/D02a_driver_greeting_v01_314x206.png",
+      "portraitBackground": {
+        "title": "TAXI DRIVER — CONVERSATION BACKGROUND",
+        "file": "docs/chapter-07/artwork/review/taxi-driver-portrait/P05a_ModelC_bg_v01_564x278.png"
+      },
+      "states": [
+        {
+          "id": "head_rotated",
+          "title": "HEAD TURNED TOWARD YOU",
+          "file": "docs/chapter-07/artwork/review/taxi-driver-pilot/D02b_driver_head_turned_v01_314x206.png",
+          "at": [
+            "ch7_taxi_neck"
+          ],
+          "decision": "Node-specific: his head keeps rotating to face you as you move alongside."
+        }
+      ]
+    },
+    {
+      "id": "transportation/taxi_interior",
+      "title": "TAXI REAR CABIN",
+      "file": "docs/chapter-07/artwork/review/taxi-rear-cabin/v02/D03a_taxi_head_forward_v02_314x206.png",
+      "states": [
+        {
+          "id": "loop_landmarks",
+          "title": "FOUNTAIN, FLOWER BED, COURTESY SIGN",
+          "file": "docs/chapter-07/artwork/review/taxi-rear-cabin/v02/D03c_loop_landmarks_forward_v02_314x206.png",
+          "at": [
+            "ch7_taxi_anomaly"
+          ],
+          "decision": "Node-specific loop."
+        },
+        {
+          "id": "arrival_rearward",
+          "title": "STOPPED, DOOR OPEN, HEAD FACING YOU",
+          "file": "docs/chapter-07/artwork/review/taxi-rear-cabin/v02/D03f_arrival_door_open_rearward_v02_314x206.png",
+          "at": [
+            "ch7_taxi_arrival",
+            "ch7_taxi_feedback_yes",
+            "ch7_taxi_feedback_eventual",
+            "ch7_taxi_feedback_home",
+            "ch7_taxi_feedback_silent"
+          ],
+          "decision": "Settled arrival: stopped with the rear door open while he asks for (and answers) your feedback. Earlier beats of ch7_taxi_arrival are conditional art."
+        }
+      ]
+    },
+    {
+      "id": "transportation/monorail_exterior",
+      "title": "MONORAIL OF TOMORROW — STATION",
+      "file": "docs/chapter-07/artwork/review/typography-calibration/e01/E01_monorail_station_v03_regular_stems_314x206.png"
+    },
+    {
+      "id": "transportation/monorail_booth",
+      "title": "MONORAIL TICKET BOOTH",
+      "file": "docs/chapter-07/artwork/review/monorail-station-pilot/E02_monorail_booth_v01_314x206.png",
+      "portraitBackground": {
+        "title": "MONORAIL ATTENDANT — CONVERSATION BACKGROUND",
+        "file": "docs/chapter-07/artwork/review/monorail-attendant-portrait/P06a_monorail_attendant_bg_v01_564x278.png"
+      }
+    },
+    {
+      "id": "transportation/monorail_map",
+      "title": "PERSONALIZED MONORAIL ROUTE MAP",
+      "file": "docs/chapter-07/artwork/review/monorail-route-map/E03a_monorail_map_v01_314x206.png",
+      "states": [
+        {
+          "id": "city_highlight",
+          "title": "CITY CENTER HIGHLIGHTED",
+          "file": "docs/chapter-07/artwork/review/monorail-route-map/E03b_city_preview_v01_314x206.png",
+          "at": [
+            "ch7_mono_map_city"
+          ],
+          "decision": "Node-specific preview (never a lingering selected destination)."
+        },
+        {
+          "id": "residential_highlight",
+          "title": "RESIDENTIAL DISTRICT HIGHLIGHTED",
+          "file": "docs/chapter-07/artwork/review/monorail-route-map/E03c_residential_preview_v01_314x206.png",
+          "at": [
+            "ch7_mono_map_residential"
+          ],
+          "decision": "Node-specific preview (never a lingering selected destination)."
+        },
+        {
+          "id": "exchange_highlight",
+          "title": "TRANSPORTATION EXCHANGE HIGHLIGHTED",
+          "file": "docs/chapter-07/artwork/review/monorail-route-map/E03d_exchange_preview_v01_314x206.png",
+          "at": [
+            "ch7_mono_map_exchange"
+          ],
+          "decision": "Node-specific preview (never a lingering selected destination)."
+        },
+        {
+          "id": "riverside_highlight",
+          "title": "RIVERSIDE RECREATION HIGHLIGHTED",
+          "file": "docs/chapter-07/artwork/review/monorail-route-map/E03e_riverside_preview_v01_314x206.png",
+          "at": [
+            "ch7_mono_map_riverside"
+          ],
+          "decision": "Node-specific preview (never a lingering selected destination)."
+        }
+      ]
+    },
+    {
+      "id": "transportation/monorail_underplatform",
+      "title": "BENEATH THE MONORAIL PLATFORM",
+      "file": "docs/chapter-07/artwork/review/monorail-pressure/E04a_underplatform_normal_v01_314x206.png",
+      "states": [
+        {
+          "id": "pressure_increased",
+          "title": "PRESSURE NEEDLE RAISED",
+          "file": "docs/chapter-07/artwork/review/monorail-pressure/E04b_pressure_increased_v01_314x206.png",
+          "at": [
+            "ch7_mono_structure",
+            "ch7_mono_pressure_dial"
+          ],
+          "if": {
+            "flagIs": [
+              "ch7_mono_pressure",
+              "increased"
+            ]
+          },
+          "decision": "The gauge is in the same view at both under-platform nodes; it changes once and stays."
+        },
+        {
+          "id": "pressure_decreased",
+          "title": "PRESSURE NEEDLE LOWERED",
+          "file": "docs/chapter-07/artwork/review/monorail-pressure/E04c_pressure_decreased_v01_314x206.png",
+          "at": [
+            "ch7_mono_structure",
+            "ch7_mono_pressure_dial"
+          ],
+          "if": {
+            "flagIs": [
+              "ch7_mono_pressure",
+              "decreased"
+            ]
+          },
+          "decision": "As above."
+        }
+      ]
+    },
+    {
+      "id": "transportation/monorail_interior",
+      "title": "MONORAIL CARRIAGE",
+      "file": "docs/chapter-07/artwork/review/monorail-carriage/E05a_city_clean_v01_314x206.png",
+      "states": [
+        {
+          "id": "clean_residential",
+          "title": "RESIDENTIAL DISTRICT — CLEAN MEDIA",
+          "file": "docs/chapter-07/artwork/review/monorail-carriage/E05b_residential_clean_v01_314x206.png",
+          "at": [
+            "ch7_mono_depart"
+          ],
+          "if": {
+            "flagIs": [
+              "ch7_mono_destination",
+              "residential"
+            ]
+          },
+          "decision": "Departure settles on the selected destination media (city is the default)."
+        },
+        {
+          "id": "clean_exchange",
+          "title": "TRANSPORTATION EXCHANGE — CLEAN MEDIA",
+          "file": "docs/chapter-07/artwork/review/monorail-carriage/E05c_exchange_clean_v01_314x206.png",
+          "at": [
+            "ch7_mono_depart"
+          ],
+          "if": {
+            "flagIs": [
+              "ch7_mono_destination",
+              "exchange"
+            ]
+          },
+          "decision": "Departure settles on the selected destination media (city is the default)."
+        },
+        {
+          "id": "clean_riverside",
+          "title": "RIVERSIDE RECREATION — CLEAN MEDIA",
+          "file": "docs/chapter-07/artwork/review/monorail-carriage/E05d_riverside_clean_v01_314x206.png",
+          "at": [
+            "ch7_mono_depart"
+          ],
+          "if": {
+            "flagIs": [
+              "ch7_mono_destination",
+              "riverside"
+            ]
+          },
+          "decision": "Departure settles on the selected destination media (city is the default)."
+        },
+        {
+          "id": "scanlines_city",
+          "title": "CITY CENTER — SCANLINES",
+          "file": "docs/chapter-07/artwork/review/monorail-display/E05e_city_scanlines_v01_314x206.png",
+          "at": [
+            "ch7_mono_scenery"
+          ],
+          "if": {
+            "flagIs": [
+              "ch7_mono_destination",
+              "city"
+            ]
+          },
+          "decision": "Node progression: faint scanlines across the clouds."
+        },
+        {
+          "id": "scanlines_residential",
+          "title": "RESIDENTIAL DISTRICT — SCANLINES",
+          "file": "docs/chapter-07/artwork/review/monorail-display/E05e_residential_scanlines_v01_314x206.png",
+          "at": [
+            "ch7_mono_scenery"
+          ],
+          "if": {
+            "flagIs": [
+              "ch7_mono_destination",
+              "residential"
+            ]
+          },
+          "decision": "Node progression: faint scanlines across the clouds."
+        },
+        {
+          "id": "scanlines_exchange",
+          "title": "TRANSPORTATION EXCHANGE — SCANLINES",
+          "file": "docs/chapter-07/artwork/review/monorail-display/E05e_exchange_scanlines_v01_314x206.png",
+          "at": [
+            "ch7_mono_scenery"
+          ],
+          "if": {
+            "flagIs": [
+              "ch7_mono_destination",
+              "exchange"
+            ]
+          },
+          "decision": "Node progression: faint scanlines across the clouds."
+        },
+        {
+          "id": "scanlines_riverside",
+          "title": "RIVERSIDE RECREATION — SCANLINES",
+          "file": "docs/chapter-07/artwork/review/monorail-display/E05e_riverside_scanlines_v01_314x206.png",
+          "at": [
+            "ch7_mono_scenery"
+          ],
+          "if": {
+            "flagIs": [
+              "ch7_mono_destination",
+              "riverside"
+            ]
+          },
+          "decision": "Node progression: faint scanlines across the clouds."
+        },
+        {
+          "id": "rolling_city",
+          "title": "CITY CENTER — ROLLING PICTURE",
+          "file": "docs/chapter-07/artwork/review/monorail-display/E05f_city_rolling_v01_314x206.png",
+          "at": [
+            "ch7_mono_glitch"
+          ],
+          "if": {
+            "flagIs": [
+              "ch7_mono_destination",
+              "city"
+            ]
+          },
+          "decision": "Node progression: the picture rolls."
+        },
+        {
+          "id": "rolling_residential",
+          "title": "RESIDENTIAL DISTRICT — ROLLING PICTURE",
+          "file": "docs/chapter-07/artwork/review/monorail-display/E05f_residential_rolling_v01_314x206.png",
+          "at": [
+            "ch7_mono_glitch"
+          ],
+          "if": {
+            "flagIs": [
+              "ch7_mono_destination",
+              "residential"
+            ]
+          },
+          "decision": "Node progression: the picture rolls."
+        },
+        {
+          "id": "rolling_exchange",
+          "title": "TRANSPORTATION EXCHANGE — ROLLING PICTURE",
+          "file": "docs/chapter-07/artwork/review/monorail-display/E05f_exchange_rolling_v01_314x206.png",
+          "at": [
+            "ch7_mono_glitch"
+          ],
+          "if": {
+            "flagIs": [
+              "ch7_mono_destination",
+              "exchange"
+            ]
+          },
+          "decision": "Node progression: the picture rolls."
+        },
+        {
+          "id": "rolling_riverside",
+          "title": "RIVERSIDE RECREATION — ROLLING PICTURE",
+          "file": "docs/chapter-07/artwork/review/monorail-display/E05f_riverside_rolling_v01_314x206.png",
+          "at": [
+            "ch7_mono_glitch"
+          ],
+          "if": {
+            "flagIs": [
+              "ch7_mono_destination",
+              "riverside"
+            ]
+          },
+          "decision": "Node progression: the picture rolls."
+        }
+      ],
+      "decision": "Display (visible / washed / dark / stable / stable-washed / disabled) x destination at the hazard, panel and arrival nodes needs two string flags in priority order, plus beat-timed door and platform moments and the floor-panel region: game-owned conditional art."
+    },
+    {
+      "id": "transportation/monorail_window_controls",
+      "title": "PANORAMIC VISUAL SYSTEM CONTROLS",
+      "file": "docs/chapter-07/artwork/review/typography-calibration/e06/E06a_city_rolling_v02_regular_stems_314x206.png",
+      "states": [
+        {
+          "id": "rolling_residential",
+          "title": "RESIDENTIAL DISTRICT — ROLLING",
+          "file": "docs/chapter-07/artwork/review/typography-calibration/e06/E06a_residential_rolling_v02_regular_stems_314x206.png",
+          "at": [
+            "ch7_mono_controls"
+          ],
+          "if": {
+            "flagIs": [
+              "ch7_mono_destination",
+              "residential"
+            ],
+            "notFlag": "ch7_mono_contrast_used"
+          },
+          "decision": "Entry view (city is the default). A brightness change is drawn by the conditional dark state, which takes precedence."
+        },
+        {
+          "id": "rolling_exchange",
+          "title": "TRANSPORTATION EXCHANGE — ROLLING",
+          "file": "docs/chapter-07/artwork/review/typography-calibration/e06/E06a_exchange_rolling_v02_regular_stems_314x206.png",
+          "at": [
+            "ch7_mono_controls"
+          ],
+          "if": {
+            "flagIs": [
+              "ch7_mono_destination",
+              "exchange"
+            ],
+            "notFlag": "ch7_mono_contrast_used"
+          },
+          "decision": "Entry view (city is the default). A brightness change is drawn by the conditional dark state, which takes precedence."
+        },
+        {
+          "id": "rolling_riverside",
+          "title": "RIVERSIDE RECREATION — ROLLING",
+          "file": "docs/chapter-07/artwork/review/typography-calibration/e06/E06a_riverside_rolling_v02_regular_stems_314x206.png",
+          "at": [
+            "ch7_mono_controls"
+          ],
+          "if": {
+            "flagIs": [
+              "ch7_mono_destination",
+              "riverside"
+            ],
+            "notFlag": "ch7_mono_contrast_used"
+          },
+          "decision": "Entry view (city is the default). A brightness change is drawn by the conditional dark state, which takes precedence."
+        },
+        {
+          "id": "washed_city",
+          "title": "CITY CENTER — WASHED OUT",
+          "file": "docs/chapter-07/artwork/review/typography-calibration/e06/E06b_city_washed_v02_regular_stems_314x206.png",
+          "at": [
+            "ch7_mono_controls"
+          ],
+          "if": {
+            "flagIs": [
+              "ch7_mono_destination",
+              "city"
+            ],
+            "flag": "ch7_mono_contrast_used",
+            "notFlag": "ch7_mono_brightness_used"
+          },
+          "decision": "After the contrast self-loop."
+        },
+        {
+          "id": "washed_residential",
+          "title": "RESIDENTIAL DISTRICT — WASHED OUT",
+          "file": "docs/chapter-07/artwork/review/typography-calibration/e06/E06b_residential_washed_v02_regular_stems_314x206.png",
+          "at": [
+            "ch7_mono_controls"
+          ],
+          "if": {
+            "flagIs": [
+              "ch7_mono_destination",
+              "residential"
+            ],
+            "flag": "ch7_mono_contrast_used",
+            "notFlag": "ch7_mono_brightness_used"
+          },
+          "decision": "After the contrast self-loop."
+        },
+        {
+          "id": "washed_exchange",
+          "title": "TRANSPORTATION EXCHANGE — WASHED OUT",
+          "file": "docs/chapter-07/artwork/review/typography-calibration/e06/E06b_exchange_washed_v02_regular_stems_314x206.png",
+          "at": [
+            "ch7_mono_controls"
+          ],
+          "if": {
+            "flagIs": [
+              "ch7_mono_destination",
+              "exchange"
+            ],
+            "flag": "ch7_mono_contrast_used",
+            "notFlag": "ch7_mono_brightness_used"
+          },
+          "decision": "After the contrast self-loop."
+        },
+        {
+          "id": "washed_riverside",
+          "title": "RIVERSIDE RECREATION — WASHED OUT",
+          "file": "docs/chapter-07/artwork/review/typography-calibration/e06/E06b_riverside_washed_v02_regular_stems_314x206.png",
+          "at": [
+            "ch7_mono_controls"
+          ],
+          "if": {
+            "flagIs": [
+              "ch7_mono_destination",
+              "riverside"
+            ],
+            "flag": "ch7_mono_contrast_used",
+            "notFlag": "ch7_mono_brightness_used"
+          },
+          "decision": "After the contrast self-loop."
+        }
+      ],
+      "decision": "Dark is shared by every destination and must win over the rolling entry view: conditional art (priority)."
+    },
+    {
+      "id": "transportation/monorail_pressure_hazard",
+      "title": "MONORAIL — PRESSURE FAILURE",
+      "file": "docs/chapter-07/artwork/review/monorail-hazard/E07a_increased_city_rolling_v01_314x206.png",
+      "states": [
+        {
+          "id": "decreased",
+          "title": "ONE SIDE DROPS",
+          "file": "docs/chapter-07/artwork/review/monorail-hazard/E07b_decreased_city_rolling_v01_314x206.png",
+          "at": [
+            "ch7_mono_decreased",
+            "ch7_mono_wedge_death",
+            "ch7_f06"
+          ],
+          "if": {
+            "flagIs": [
+              "ch7_mono_pressure",
+              "decreased"
+            ]
+          },
+          "decision": "Owner reuse ruling 2026-12-18: increased and its lead-in reuse E07a, decreased and its lead-in reuse E07b."
+        }
+      ]
+    },
+    {
+      "id": "transportation/monorail_motion_assembly",
+      "title": "PASSENGER MOTION ASSEMBLY",
+      "file": "docs/chapter-07/artwork/review/final-consistency-revisions/E08a_motion_run_v02_plaque_spacing_314x206.png",
+      "states": [
+        {
+          "id": "stopped",
+          "title": "MOTION SWITCH ON STOP",
+          "file": "docs/chapter-07/artwork/review/final-consistency-revisions/E08b_motion_stop_v02_plaque_spacing_314x206.png",
+          "at": [
+            "ch7_mono_assembly",
+            "ch7_mono_connections"
+          ],
+          "if": {
+            "flag": "ch7_mono_motion_stopped"
+          },
+          "decision": "Only the explicit stop switches RUN to STOP."
+        }
+      ]
+    },
+    {
+      "id": "transportation/monorail_door",
+      "title": "EMERGENCY EXIT RELEASE",
+      "file": "docs/chapter-07/artwork/review/typography-calibration/e09/E09a_door_closed_v02_regular_stems_314x206.png",
+      "states": [
+        {
+          "id": "ajar",
+          "title": "PASSENGER DOOR AJAR",
+          "file": "docs/chapter-07/artwork/review/typography-calibration/e09/E09b_door_ajar_v02_regular_stems_314x206.png",
+          "at": [
+            "ch7_mono_door"
+          ],
+          "decision": "Node-specific: the door has opened several inches."
+        }
+      ]
+    },
+    {
+      "id": "transportation/monorail_chamber",
+      "title": "SIMULATOR CHAMBER",
+      "file": "docs/chapter-07/artwork/review/monorail-chamber/E10b_chamber_leaning_v01_314x206.png",
+      "states": [
+        {
+          "id": "level",
+          "title": "CARRIAGE LEVEL",
+          "file": "docs/chapter-07/artwork/review/monorail-chamber/E10a_chamber_level_v01_314x206.png",
+          "at": [
+            "ch7_mono_chamber"
+          ],
+          "if": {
+            "flag": "ch7_mono_motion_stopped"
+          },
+          "decision": "Level iff the motion system was stopped; otherwise leaning."
+        }
+      ]
+    },
+    {
+      "id": "transportation/monorail_video",
+      "title": "VIDEO PLAYBACK CABINET",
+      "file": "docs/chapter-07/artwork/review/monorail-video/E11_video_cabinet_v01_314x206.png"
+    },
+    {
+      "id": "transportation/monorail_receiving",
+      "title": "SIMULATION EQUIPMENT RECEIVING",
+      "file": "docs/chapter-07/artwork/review/typography-calibration/e12/E12_receiving_v02_regular_stems_314x206.png"
+    },
+    {
+      "id": "transportation/pneumatic_exterior",
+      "title": "PNEUMATIC EXPRESS",
+      "file": "docs/chapter-07/artwork/review/pneumatic-perspective-calibration/F01_pneumatic_exterior_v02_plaque_alignment_314x206.png"
+    },
+    {
+      "id": "transportation/pneumatic_dispatch",
+      "title": "PNEUMATIC DISPATCH COUNTER",
+      "file": "docs/chapter-07/artwork/review/pneumatic-perspective-calibration/F02a_dispatch_v02_plaque_alignment_314x206.png",
+      "portraitBackground": {
+        "title": "DISPATCH ATTENDANT — CONVERSATION BACKGROUND",
+        "file": "docs/chapter-07/artwork/review/pneumatic-dispatch-map-journey/P07a_dispatch_attendant_bg_v01_564x278.png"
+      },
+      "states": [
+        {
+          "id": "returned",
+          "title": "RETURNED TO SENDER (FROM INSIDE THE CAPSULE)",
+          "file": "docs/chapter-07/artwork/review/pneumatic-perspective-calibration/F02b_returned_POV_v02_plaque_alignment_314x206.png",
+          "at": [
+            "ch7_pneumatic_returned"
+          ],
+          "decision": "Node-specific first-person view."
+        }
+      ]
+    },
+    {
+      "id": "transportation/pneumatic_capsule",
+      "title": "PERSONAL DISPATCH CAPSULE",
+      "file": "docs/chapter-07/artwork/review/pneumatic-perspective-calibration/F03a_capsule_inspection_v02_plaque_alignment_314x206.png",
+      "states": [
+        {
+          "id": "loaded",
+          "title": "LOADED, RESTRAINT LOWERED",
+          "file": "docs/chapter-07/artwork/review/pneumatic-perspective-calibration/F03b_capsule_loaded_POV_v02_plaque_alignment_314x206.png",
+          "at": [
+            "ch7_pneumatic_loading"
+          ],
+          "decision": "Node-specific first-person view."
+        }
+      ]
+    },
+    {
+      "id": "transportation/pneumatic_receiving_demo",
+      "title": "PASSENGER COLLECTION POINT (DEMONSTRATION)",
+      "file": "docs/chapter-07/artwork/review/pneumatic-dispatch-capsule/F04b_demo_delivered_closed_v01_314x206.png",
+      "states": [
+        {
+          "id": "open",
+          "title": "DEMONSTRATION CAPSULE OPEN",
+          "file": "docs/chapter-07/artwork/review/pneumatic-dispatch-capsule/F04c_demo_capsule_open_v01_314x206.png",
+          "at": [
+            "ch7_pneumatic_demo_arrival"
+          ],
+          "if": {
+            "flag": "ch7_pneumatic_demo_open"
+          },
+          "decision": "Opens with the collection button and stays open."
+        }
+      ],
+      "decision": "The pre-bell awaiting-delivery proof (F04a) is review-only and is not installed."
+    },
+    {
+      "id": "transportation/pneumatic_map",
+      "title": "MUNICIPAL PNEUMATIC NETWORK BOARD",
+      "file": "docs/chapter-07/artwork/review/pneumatic-dispatch-map-journey/F05a_pneumatic_map_v01_314x206.png",
+      "states": [
+        {
+          "id": "residential_highlight",
+          "title": "RESIDENTIAL COLLECTION POINT HIGHLIGHTED",
+          "file": "docs/chapter-07/artwork/review/pneumatic-dispatch-map-journey/F05b_residential_highlight_v01_314x206.png",
+          "at": [
+            "ch7_pneumatic_map_residential"
+          ],
+          "decision": "Node-specific."
+        },
+        {
+          "id": "exchange_highlight",
+          "title": "TRANSPORTATION EXCHANGE HIGHLIGHTED",
+          "file": "docs/chapter-07/artwork/review/pneumatic-dispatch-map-journey/F05c_exchange_highlight_v01_314x206.png",
+          "at": [
+            "ch7_pneumatic_map_exchange"
+          ],
+          "decision": "Node-specific. Central Parcel is never selectable."
+        }
+      ]
+    },
+    {
+      "id": "transportation/pneumatic_interior",
+      "title": "INSIDE THE CAPSULE",
+      "file": "docs/chapter-07/artwork/review/pneumatic-dispatch-map-journey/F06a_capsule_await_amber_v01_314x206.png",
+      "states": [
+        {
+          "id": "travelling",
+          "title": "TRAVELLING (GREEN)",
+          "file": "docs/chapter-07/artwork/review/pneumatic-dispatch-map-journey/F06b_capsule_travelling_green_v01_314x206.png",
+          "at": [
+            "ch7_pneumatic_await",
+            "ch7_pneumatic_impact_survive"
+          ],
+          "decision": "Settled: the amber indicator has turned green and the capsule is moving (the amber beat is conditional art)."
+        },
+        {
+          "id": "obstruction",
+          "title": "VENTS OBSTRUCTED",
+          "file": "docs/chapter-07/artwork/review/pneumatic-dispatch-map-journey/F06c_vent_obstruction_v01_314x206.png",
+          "at": [
+            "ch7_pneumatic_obstruction"
+          ],
+          "if": {
+            "flag": "ch7_pneumatic_loose"
+          },
+          "decision": "Only with loose belongings."
+        },
+        {
+          "id": "inverted_halted",
+          "title": "UPSIDE DOWN, HALTED (AMBER)",
+          "file": "docs/chapter-07/artwork/review/pneumatic-dispatch-map-journey/F06d_capsule_inverted_arrival_amber_v01_314x206.png",
+          "at": [
+            "ch7_pneumatic_sort",
+            "ch7_pneumatic_verify",
+            "ch7_pneumatic_arrival"
+          ],
+          "if": {
+            "flagIs": [
+              "ch7_pneumatic_upright",
+              false
+            ]
+          },
+          "decision": "Halted at the junction and at the receiving cradle, inverted (no THIS WAY UP label). A priority consignment accelerates at verify: conditional art takes precedence there."
+        },
+        {
+          "id": "open_upright",
+          "title": "LID OPEN (UPRIGHT)",
+          "file": "docs/chapter-07/artwork/review/pneumatic-dispatch-map-journey/F06f_capsule_acknowledged_open_v01_314x206.png",
+          "at": [
+            "ch7_pneumatic_collected"
+          ],
+          "if": {
+            "flag": "ch7_pneumatic_upright"
+          },
+          "decision": "Collection."
+        },
+        {
+          "id": "open_inverted",
+          "title": "LID OPEN (INVERTED)",
+          "file": "docs/chapter-07/artwork/review/pneumatic-dispatch-map-journey/F06g_capsule_inverted_acknowledged_open_v01_314x206.png",
+          "at": [
+            "ch7_pneumatic_collected"
+          ],
+          "if": {
+            "flagIs": [
+              "ch7_pneumatic_upright",
+              false
+            ]
+          },
+          "decision": "Collection."
+        }
+      ]
+    },
+    {
+      "id": "transportation/pneumatic_receiving",
+      "title": "ASSIGNED RECEIVING TERMINAL (REUSE)",
+      "reuseOf": "transportation/transportation_exchange#states:pneumatic_receiving",
+      "file": "docs/chapter-07/artwork/review/pneumatic-destinations/I01b_exchange_pneumatic_receiving_v01_314x206.png",
+      "states": [
+        {
+          "id": "residential",
+          "title": "RESIDENTIAL COLLECTION POINT",
+          "reuseOf": "transportation/residential_collection_point",
+          "file": "docs/chapter-07/artwork/review/pneumatic-destinations/F08a_residential_collection_v01_314x206.png",
+          "at": [
+            "ch7_pneumatic_destination_dispatch"
+          ],
+          "if": {
+            "flag": "ch7_pneumatic_residential"
+          },
+          "decision": "Exact byte reuse of the residential collection point; the Exchange receiver is the default."
+        }
+      ],
+      "decision": "Owner-resolved reuse (register F07): no fourth terminal."
+    },
+    {
+      "id": "transportation/residential_collection_point",
+      "title": "RESIDENTIAL COLLECTION POINT",
+      "file": "docs/chapter-07/artwork/review/pneumatic-destinations/F08a_residential_collection_v01_314x206.png",
+      "states": [
+        {
+          "id": "outside",
+          "title": "OUTSIDE THE COLLECTION POINT",
+          "file": "docs/chapter-07/artwork/review/pneumatic-destinations/F08b_residential_collection_outside_v01_314x206.png",
+          "at": [
+            "ch7_residential_exit"
+          ],
+          "decision": "Node-specific step-out."
+        }
+      ]
+    },
+    {
+      "id": "transportation/central_parcel_office",
+      "title": "CENTRAL PARCEL OFFICE",
+      "file": "docs/chapter-07/artwork/review/final-consistency-revisions/F09_central_parcel_office_v03_title_spacing_314x206.png"
+    },
+    {
+      "id": "transportation/baggage_exhibit",
+      "title": "AUTOMATIC BAGGAGE TRANSPORTATION",
+      "file": "docs/chapter-07/artwork/review/baggage-material-calibration/G01_baggage_exhibit_v02_material_ramps_314x206.png",
+      "portraitBackground": {
+        "title": "BAGGAGE ATTENDANT — CONVERSATION BACKGROUND",
+        "file": "docs/chapter-07/artwork/review/baggage-material-calibration/P08a_baggage_attendant_bg_v02_material_ramps_564x278.png"
+      }
+    },
+    {
+      "id": "transportation/baggage_intake",
+      "title": "BAGGAGE INTAKE",
+      "file": "docs/chapter-07/artwork/review/final-consistency-revisions/G02a_intake_demo_ready_v02_material_ramps_spacing_314x206.png",
+      "states": [
+        {
+          "id": "demo_sent",
+          "title": "DEMONSTRATION SUITCASE SENT",
+          "file": "docs/chapter-07/artwork/review/final-consistency-revisions/G02b_intake_demo_sent_v02_reuse_spacing_314x206.png",
+          "at": [
+            "ch7_baggage_intake"
+          ],
+          "if": {
+            "flag": "ch7_baggage_demo_sent"
+          },
+          "decision": "Persistent: the demonstration case has gone into the machine."
+        }
+      ],
+      "decision": "The two hat-test frames (G02c, G02d) show only the folded result of USE BROWN FEDORA (the hat goes in and comes back); ch7_baggage_hat_tested is history, not a visual state. Installed, verified, unbound."
+    },
+    {
+      "id": "transportation/baggage_carousel",
+      "title": "COLLECTION CAROUSEL",
+      "file": "docs/chapter-07/artwork/review/baggage-material-calibration/G03a_collection_carousel_v02_material_ramps_314x206.png",
+      "states": [
+        {
+          "id": "demo_returned",
+          "title": "DEMONSTRATION SUITCASE ON THE CAROUSEL",
+          "file": "docs/chapter-07/artwork/review/baggage-material-calibration/G03b_carousel_demo_returned_v02_material_ramps_314x206.png",
+          "at": [
+            "ch7_baggage_carousel"
+          ],
+          "if": {
+            "flag": "ch7_baggage_demo_sent"
+          },
+          "decision": "After the case is sent, including after it is claimed and returned."
+        }
+      ]
+    },
+    {
+      "id": "transportation/baggage_sorting",
+      "title": "BAGGAGE SORTING HALL",
+      "file": "docs/chapter-07/artwork/review/baggage-material-calibration/G04_industrial_baggage_sorting_v02_material_ramps_314x206.png"
+    },
+    {
+      "id": "transportation/baggage_wrapping",
+      "title": "PROTECTIVE WRAPPING DRUMS",
+      "file": "docs/chapter-07/artwork/review/baggage-outbound/G05_wrapping_drums_v01_314x206.png",
+      "decision": "drums_active selects the same PNG (no separate state)."
+    },
+    {
+      "id": "transportation/baggage_loading",
+      "title": "OUTBOUND LOADING PLATFORM",
+      "file": "docs/chapter-07/artwork/review/baggage-attendant-outline/G06_loading_platform_v02_natural_npc_edges_314x206.png"
+    },
+    {
+      "id": "transportation/baggage_vehicle",
+      "title": "BAGGAGE VEHICLE",
+      "file": "docs/chapter-07/artwork/review/baggage-outbound/G07_baggage_vehicle_POV_v01_314x206.png"
+    },
+    {
+      "id": "transportation/city_center_road",
+      "title": "CITY CENTER ROAD",
+      "file": "docs/chapter-07/artwork/review/street-route/H01_city_center_road_v01_314x206.png"
+    },
+    {
+      "id": "transportation/traffic_control",
+      "title": "AUTOMATIC TRAFFIC BARRIER",
+      "file": "docs/chapter-07/artwork/review/street-route/H02_traffic_control_v01_314x206.png"
+    },
+    {
+      "id": "transportation/pedestrian_footpath",
+      "title": "PEDESTRIAN FOOTPATH",
+      "file": "docs/chapter-07/artwork/review/street-route/H03_pedestrian_footpath_v01_314x206.png"
+    },
+    {
+      "id": "transportation/original_bus_stop",
+      "title": "ROUTE 27 STOP (RELOCATED)",
+      "file": "docs/chapter-07/artwork/review/street-route/H04_original_bus_stop_v01_314x206.png"
+    },
+    {
+      "id": "transportation/street_furniture",
+      "title": "STREET FURNITURE OF TOMORROW",
+      "file": "docs/chapter-07/artwork/review/street-furniture-calibration/H05_street_furniture_v02_material_npc_314x206.png"
+    },
+    {
+      "id": "transportation/public_convenience_display",
+      "title": "PUBLIC CONVENIENCE OF TOMORROW",
+      "file": "docs/chapter-07/artwork/review/municipal-bus/H06a_public_convenience_closed_v01_314x206.png",
+      "states": [
+        {
+          "id": "cutaway",
+          "title": "DOOR OPEN: ILLUMINATED CUTAWAY",
+          "file": "docs/chapter-07/artwork/review/municipal-bus/H06b_public_convenience_cutaway_v01_314x206.png",
+          "at": [
+            "ch7_street_toilet_cutaway"
+          ],
+          "decision": "Node-specific; the closed master returns at the next node."
+        }
+      ]
+    },
+    {
+      "id": "transportation/temporary_bus_stop",
+      "title": "TEMPORARY ROUTE 27 STOP",
+      "file": "docs/chapter-07/artwork/review/municipal-bus/H07_temporary_bus_stop_v01_314x206.png"
+    },
+    {
+      "id": "transportation/municipal_bus",
+      "title": "MUNICIPAL BUS — ROUTE 27",
+      "file": "docs/chapter-07/artwork/review/municipal-bus-simplified/H08a_municipal_bus_boarding_v03_simplified_314x206.png",
+      "portraitBackground": {
+        "title": "BUS DRIVER — CONVERSATION BACKGROUND",
+        "file": "docs/chapter-07/artwork/review/municipal-bus-driver-portrait/P08a_bus_driver_bg_v01_564x278.png"
+      },
+      "states": [
+        {
+          "id": "ride",
+          "title": "ON BOARD",
+          "file": "docs/chapter-07/artwork/review/municipal-bus-simplified/H08b_municipal_bus_ride_v03_simplified_314x206.png",
+          "at": [
+            "ch7_bus_journey"
+          ],
+          "decision": "After boarding."
+        }
+      ]
+    },
+    {
+      "id": "transportation/transportation_exchange",
+      "title": "MUNICIPAL TRANSPORTATION EXCHANGE",
+      "file": "docs/chapter-07/artwork/review/pneumatic-destinations/I01a_transportation_exchange_v01_314x206.png",
+      "states": [
+        {
+          "id": "pneumatic_receiving",
+          "title": "INSIDE THE PNEUMATIC RECEIVER",
+          "file": "docs/chapter-07/artwork/review/pneumatic-destinations/I01b_exchange_pneumatic_receiving_v01_314x206.png",
+          "at": [
+            "ch7_pneumatic_exchange"
+          ],
+          "decision": "Node-specific; the deferred-fare narration reuses the exterior."
+        }
+      ]
+    },
+    {
+      "id": "transportation/exchange_restroom",
+      "title": "EXCHANGE PUBLIC CONVENIENCES (CLOSED)",
+      "file": "docs/chapter-07/artwork/review/pneumatic-destinations/I02_exchange_restroom_closed_v01_314x206.png"
+    },
+    {
+      "id": "transportation/central_parcel_street",
+      "title": "OUTSIDE THE CENTRAL PARCEL OFFICE",
+      "file": "docs/chapter-07/artwork/review/parcel-visual-calibration/I03_central_parcel_street_v02_vehicles_signs_314x206.png"
+    },
+    {
+      "id": "transportation/residential_street",
+      "title": "RESIDENTIAL STREET",
+      "file": "docs/chapter-07/artwork/review/pneumatic-destinations/I04_residential_street_v01_314x206.png"
+    }
+  ],
+  "portraits": [
+    {
+      "key": "ch7_information_attendant:default",
+      "title": "INFORMATION ATTENDANT",
+      "file": "docs/chapter-07/artwork/review/batch-a/P01b_information_attendant_fg_v01_564x278.png",
+      "backgroundScene": "transportation/information_desk"
+    },
+    {
+      "key": "ch7_elderly_gentleman:default",
+      "title": "ELDERLY GENTLEMAN",
+      "file": "docs/chapter-07/artwork/review/batch-b2/portrait-items-v02/P02b_leisurely_gentleman_fg_v02_564x278.png",
+      "backgroundScene": "transportation/leisurely_sidewalk"
+    },
+    {
+      "key": "ch7_car_salesman:default",
+      "title": "CAR SALESMAN",
+      "file": "docs/chapter-07/artwork/review/salesman-portrait/P03b_salesman_fg_v01_564x278.png",
+      "backgroundScene": "transportation/automobile"
+    },
+    {
+      "key": "ch7_taxi_driver:default",
+      "title": "TAXI DRIVER",
+      "file": "docs/chapter-07/artwork/review/taxi-driver-portrait/P05b_ModelC_fg_v01_564x278.png",
+      "backgroundScene": "transportation/taxi_driver"
+    },
+    {
+      "key": "ch7_monorail_attendant:default",
+      "title": "MONORAIL ATTENDANT",
+      "file": "docs/chapter-07/artwork/review/final-consistency-revisions/P06_foreground_natural_edges_v02_564x278.png",
+      "backgroundScene": "transportation/monorail_booth"
+    },
+    {
+      "key": "ch7_pneumatic_attendant:default",
+      "title": "DISPATCH ATTENDANT",
+      "file": "docs/chapter-07/artwork/review/final-consistency-revisions/P07_foreground_natural_edges_v02_564x278.png",
+      "backgroundScene": "transportation/pneumatic_dispatch"
+    },
+    {
+      "key": "ch7_baggage_attendant:default",
+      "title": "BAGGAGE ATTENDANT",
+      "file": "docs/chapter-07/artwork/review/final-consistency-revisions/P08_foreground_natural_edges_v02_564x278.png",
+      "backgroundScene": "transportation/baggage_exhibit"
+    },
+    {
+      "key": "ch7_bus_driver:default",
+      "title": "BUS DRIVER",
+      "file": "docs/chapter-07/artwork/review/municipal-bus-driver-portrait/P08b_bus_driver_fg_v01_564x278.png",
+      "backgroundScene": "transportation/municipal_bus"
+    }
+  ],
+  "opaquePortraits": [
+    {
+      "key": "ch7_automatic_chauffeur:default",
+      "title": "AUTOMATIC CHAUFFEUR — COMPLETE OPAQUE CONVERSATION VIEW",
+      "views": {
+        "transportation/car_interior": {
+          "title": "AUTOMATIC CHAUFFEUR — CABIN CONVERSATION VIEW",
+          "file": "docs/chapter-07/artwork/review/automatic-chauffeur/P04_automatic_chauffeur_v01_564x278.png"
+        }
+      },
+      "decision": "Machine voice (docs/92 section 1 opaque-complete exception, as the House): one complete opaque view in the cabin, no anthropomorphic transparent foreground, no NPC overlay."
+    }
+  ],
+  "focus": [
+    {
+      "id": "transportation/car_toilet/convenience",
+      "title": "CONCEALED CONVENIENCE",
+      "file": "docs/chapter-07/artwork/review/convenience-focus/F01_convenience_focus_v01_564x278.png"
+    },
+    {
+      "id": "transportation/taxi_map",
+      "title": "SERVICE AREA MAP",
+      "file": "docs/chapter-07/artwork/review/taxi-map-focus/F03a_taxi_map_authorized_v01_564x278.png",
+      "references": [
+        {
+          "id": "taxi_map_expanded_held",
+          "file": "docs/chapter-07/artwork/review/taxi-map-focus/F03b_taxi_map_expanded_held_v01_564x278.png",
+          "unbound": "The yellow EXPANDED SERVICE AREA shows only while the button is held, inside the folded result of the button card (ch7_taxi_map/button). The runtime cannot yet time art to a choice result, and ch7_taxi_map_button_seen is knowledge, never a visual state. Installed, verified, unbound; result-cue support is an owner decision."
+        }
+      ]
+    },
+    {
+      "id": "transportation/taxi_driver",
+      "title": "MODEL C COURTESY DRIVER",
+      "file": "docs/chapter-07/artwork/review/taxi-driver-focus/F02a_ModelC_identification_v02_small_badge_564x278.png",
+      "references": [
+        {
+          "id": "taxi_driver_service_instructions",
+          "file": "docs/chapter-07/artwork/review/taxi-driver-focus/F02b_ModelC_service_instructions_v01_564x278.png",
+          "unbound": "The rear SERVICE INSTRUCTIONS are read inside the folded results of ch7_taxi_neck straight / periscope, typed on this Focus before its own text returns. ch7_taxi_neck_known is knowledge, never a visual state. Installed, verified, unbound; result-cue support is an owner decision."
+        }
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "ch7_single_journey_ticket",
+      "name": "COMPLIMENTARY SINGLE-JOURNEY TICKET",
+      "slot": "docs/chapter-07/artwork/review/batch-a/I01a_single_journey_ticket_slot_v01_96x96.png",
+      "inspect": "docs/chapter-07/artwork/review/batch-a/I01b_single_journey_ticket_inspect_v01_565x451.png"
+    },
+    {
+      "id": "ch7_route27_timetable",
+      "name": "ROUTE 27 BUS TIMETABLE",
+      "slot": "docs/chapter-07/artwork/review/batch-a/followup/I02a_route27_timetable_slot_v01_96x96.png",
+      "inspect": "docs/chapter-07/artwork/review/batch-a/followup/I02b_route27_timetable_inspect_v01_565x451.png"
+    },
+    {
+      "id": "ch7_flathead_screwdriver",
+      "name": "FLATHEAD SCREWDRIVER",
+      "slot": "docs/chapter-07/artwork/review/batch-a/followup/I03a_flathead_screwdriver_slot_v01_96x96.png",
+      "inspect": "docs/chapter-07/artwork/review/batch-a/followup/I03b_flathead_screwdriver_inspect_v01_565x451.png"
+    },
+    {
+      "id": "ch7_brown_fedora",
+      "name": "BROWN FEDORA",
+      "slot": "docs/chapter-07/artwork/review/batch-b2/portrait-items-v02/I04a_brown_fedora_slot_v01_96x96.png",
+      "inspect": "docs/chapter-07/artwork/review/batch-b2/portrait-items-v02/I04b_brown_fedora_inspect_v02_565x451.png"
+    },
+    {
+      "id": "ch7_pocket_periscope",
+      "name": "POCKET PERISCOPE",
+      "slot": "docs/chapter-07/artwork/review/batch-b2/portrait-items-v02/I05a_pocket_periscope_slot_v01_96x96.png",
+      "inspect": "docs/chapter-07/artwork/review/batch-b2/portrait-items-v02/I05b_pocket_periscope_inspect_v03_565x451.png"
+    }
+  ],
+  "deathScreens": [
+    {
+      "id": "transportation/ch7_executive_speed",
+      "node": "ch7_f01",
+      "title": "EXECUTIVE SPEED",
+      "file": "docs/chapter-07/artwork/review/fatalities-j1/J01_executive_speed_v01_314x206.png"
+    },
+    {
+      "id": "transportation/ch7_return_service",
+      "node": "ch7_f02",
+      "title": "RETURN SERVICE",
+      "file": "docs/chapter-07/artwork/review/fatalities-j1/J02_return_service_v01_314x206.png"
+    },
+    {
+      "id": "transportation/ch7_display_model_only",
+      "node": "ch7_f03",
+      "title": "DISPLAY MODEL ONLY",
+      "file": "docs/chapter-07/artwork/review/final-consistency-revisions/J03_display_model_only_v02_plaque_spacing_314x206.png"
+    },
+    {
+      "id": "transportation/ch7_personal_convenience",
+      "node": "ch7_car_f04",
+      "title": "PERSONAL CONVENIENCE",
+      "file": "docs/chapter-07/artwork/review/final-consistency-revisions/J04_afterstate_fixed_cabin_v02_314x206.png"
+    },
+    {
+      "id": "transportation/ch7_flushed_with_success",
+      "node": "ch7_car_f05",
+      "title": "FLUSHED WITH SUCCESS",
+      "file": "docs/chapter-07/artwork/review/final-consistency-revisions/J05_afterstate_fixed_cabin_v02_314x206.png"
+    },
+    {
+      "id": "transportation/ch7_simulated_accident",
+      "node": "ch7_f06",
+      "title": "SIMULATED ACCIDENT",
+      "file": "docs/chapter-07/artwork/review/fatalities-j2/J06_simulated_accident_v01_314x206.png"
+    },
+    {
+      "id": "transportation/damaged_in_transit",
+      "node": "ch7_f07",
+      "title": "DAMAGED IN TRANSIT",
+      "file": "docs/chapter-07/artwork/review/fatalities-j2/J07_damaged_in_transit_v01_314x206.png"
+    },
+    {
+      "id": "transportation/sealed_for_your_protection",
+      "node": "ch7_f08",
+      "title": "SEALED FOR YOUR PROTECTION",
+      "file": "docs/chapter-07/artwork/review/fatalities-j2/J08_sealed_for_your_protection_v01_314x206.png"
+    }
+  ],
+  "conditional": {
+    "references": [
+      {
+        "id": "lost_property_wood",
+        "base": "transportation/lost_property",
+        "file": "docs/chapter-07/artwork/review/batch-b2/environments-v02/B10_recoverable_wood_v02_314x206.png"
+      },
+      {
+        "id": "lost_property_periscope_taken",
+        "base": "transportation/lost_property",
+        "file": "docs/chapter-07/artwork/review/batch-b2/environments-v02/B10_periscope_absent_v02_314x206.png"
+      },
+      {
+        "id": "lost_property_fedora",
+        "base": "transportation/lost_property",
+        "file": "docs/chapter-07/artwork/review/batch-b2/environments-v02/B10_fedora_surrendered_v02_314x206.png"
+      },
+      {
+        "id": "cabin_window_ideal_road",
+        "base": "transportation/car_interior",
+        "file": "docs/chapter-07/artwork/review/approved-material-palette-audit/revisions/C02b_ideal_road_v03_end_panel_sage_candidate_314x206.png"
+      },
+      {
+        "id": "cabin_window_cobbles",
+        "base": "transportation/car_interior",
+        "file": "docs/chapter-07/artwork/review/approved-material-palette-audit/revisions/C02c_cobbled_road_v03_end_panel_sage_candidate_314x206.png"
+      },
+      {
+        "id": "cabin_curtain_closed",
+        "base": "transportation/car_interior",
+        "file": "docs/chapter-07/artwork/review/approved-material-palette-audit/revisions/C02a_curtain_closed_v03_end_panel_sage_candidate_314x206.png"
+      },
+      {
+        "id": "cabin_available_lamp",
+        "base": "transportation/car_interior",
+        "file": "docs/chapter-07/artwork/review/approved-material-palette-audit/dependent-revisions/C02g_available_closed_v01_end_panel_sage_calibrated_314x206.png"
+      },
+      {
+        "id": "cabin_cup",
+        "base": "transportation/car_interior",
+        "file": "docs/chapter-07/artwork/review/approved-material-palette-audit/revisions/C02d_cup_present_v03_end_panel_sage_candidate_314x206.png"
+      },
+      {
+        "id": "cabin_cup_covered",
+        "base": "transportation/car_interior",
+        "file": "docs/chapter-07/artwork/review/approved-material-palette-audit/revisions/C02e_cup_covered_v03_end_panel_sage_candidate_314x206.png"
+      },
+      {
+        "id": "cabin_coffee_spilled",
+        "base": "transportation/car_interior",
+        "file": "docs/chapter-07/artwork/review/approved-material-palette-audit/revisions/C02f_coffee_spilled_v03_end_panel_sage_candidate_314x206.png"
+      },
+      {
+        "id": "toilet_available_lamp",
+        "base": "transportation/car_toilet",
+        "file": "docs/chapter-07/artwork/review/approved-material-palette-audit/dependent-revisions/C03a_available_v02_end_panel_sage_calibrated_314x206.png"
+      },
+      {
+        "id": "toilet_selector_manual",
+        "base": "transportation/car_toilet",
+        "file": "docs/chapter-07/artwork/review/approved-material-palette-audit/dependent-revisions/C03c_selector_manual_v02_end_panel_sage_calibrated_314x206.png"
+      },
+      {
+        "id": "toilet_selector_purge",
+        "base": "transportation/car_toilet",
+        "file": "docs/chapter-07/artwork/review/approved-material-palette-audit/dependent-revisions/C03d_selector_purge_v02_end_panel_sage_calibrated_314x206.png"
+      },
+      {
+        "id": "toilet_rising_water",
+        "base": "transportation/car_toilet",
+        "file": "docs/chapter-07/artwork/review/approved-material-palette-audit/dependent-revisions/C03b_rising_water_v02_end_panel_sage_calibrated_314x206.png"
+      },
+      {
+        "id": "suspension_both_raised",
+        "base": "transportation/car_suspension",
+        "file": "docs/chapter-07/artwork/review/approved-material-palette-audit/dependent-revisions/C05d_suspension_both_raised_v01_sage_calibrated_314x206.png",
+        "unbound": "No Chapter 7 node shows both benches raised: the seat-change result that adjusts both benches (ch7_car_suspension_inspect/change) is typed at ch7_car_finish, in the interior. Installed, verified, unbound."
+      },
+      {
+        "id": "taxi_head_rearward_road",
+        "base": "transportation/taxi_interior",
+        "file": "docs/chapter-07/artwork/review/taxi-rear-cabin/v02/D03b_taxi_head_rearward_v02_314x206.png"
+      },
+      {
+        "id": "taxi_arrival_forward",
+        "base": "transportation/taxi_interior",
+        "file": "docs/chapter-07/artwork/review/taxi-rear-cabin/v02/D03e_arrival_door_open_forward_v02_314x206.png"
+      },
+      {
+        "id": "mono_boarding_open",
+        "base": "transportation/monorail_interior",
+        "file": "docs/chapter-07/artwork/review/monorail-arrival/E05q_platform_boarding_open_v01_314x206.png"
+      },
+      {
+        "id": "mono_predeparture_closed",
+        "base": "transportation/monorail_interior",
+        "file": "docs/chapter-07/artwork/review/monorail-arrival/E05p_platform_predeparture_closed_v01_314x206.png"
+      },
+      {
+        "id": "mono_arrival_playback_closed",
+        "base": "transportation/monorail_interior",
+        "file": "docs/chapter-07/artwork/review/monorail-arrival/E05r_arrival_playback_closed_v01_314x206.png"
+      },
+      {
+        "id": "mono_arrival_open_visible",
+        "base": "transportation/monorail_interior",
+        "file": "docs/chapter-07/artwork/review/monorail-arrival/E05s_arrival_open_visible_v01_314x206.png"
+      },
+      {
+        "id": "mono_arrival_open_washed",
+        "base": "transportation/monorail_interior",
+        "file": "docs/chapter-07/artwork/review/monorail-arrival/E05t_arrival_open_washed_v01_314x206.png"
+      },
+      {
+        "id": "mono_arrival_open_dark",
+        "base": "transportation/monorail_interior",
+        "file": "docs/chapter-07/artwork/review/monorail-arrival/E05u_arrival_open_dark_v01_314x206.png"
+      },
+      {
+        "id": "mono_arrival_open_disabled",
+        "base": "transportation/monorail_interior",
+        "file": "docs/chapter-07/artwork/review/monorail-arrival/E05v_arrival_open_disabled_v01_314x206.png"
+      },
+      {
+        "id": "mono_panel_loose",
+        "base": "transportation/monorail_interior",
+        "file": "docs/chapter-07/artwork/review/monorail-floor-panel/E05m_panel_loose_v01_314x206.png"
+      },
+      {
+        "id": "mono_panel_hanging",
+        "base": "transportation/monorail_interior",
+        "file": "docs/chapter-07/artwork/review/monorail-floor-panel/E05n_panel_hanging_v01_314x206.png"
+      },
+      {
+        "id": "mono_panel_detached",
+        "base": "transportation/monorail_interior",
+        "file": "docs/chapter-07/artwork/review/monorail-floor-panel/E05o_panel_detached_v01_314x206.png"
+      },
+      {
+        "id": "mono_washed_city",
+        "base": "transportation/monorail_interior",
+        "file": "docs/chapter-07/artwork/review/monorail-display/E05h_city_washed_v01_314x206.png"
+      },
+      {
+        "id": "mono_dark_city",
+        "base": "transportation/monorail_interior",
+        "file": "docs/chapter-07/artwork/review/monorail-display/E05g_city_dark_v01_314x206.png"
+      },
+      {
+        "id": "mono_stable_city",
+        "base": "transportation/monorail_interior",
+        "file": "docs/chapter-07/artwork/review/monorail-display/E05i_city_stable_v01_314x206.png"
+      },
+      {
+        "id": "mono_stable_washed_city",
+        "base": "transportation/monorail_interior",
+        "file": "docs/chapter-07/artwork/review/monorail-display/E05j_city_stable_washed_v01_314x206.png"
+      },
+      {
+        "id": "mono_disabled_city",
+        "base": "transportation/monorail_interior",
+        "file": "docs/chapter-07/artwork/review/monorail-display/E05k_city_disabled_v01_314x206.png"
+      },
+      {
+        "id": "mono_washed_residential",
+        "base": "transportation/monorail_interior",
+        "file": "docs/chapter-07/artwork/review/monorail-display/E05h_residential_washed_v01_314x206.png"
+      },
+      {
+        "id": "mono_dark_residential",
+        "base": "transportation/monorail_interior",
+        "file": "docs/chapter-07/artwork/review/monorail-display/E05g_residential_dark_v01_314x206.png"
+      },
+      {
+        "id": "mono_stable_residential",
+        "base": "transportation/monorail_interior",
+        "file": "docs/chapter-07/artwork/review/monorail-display/E05i_residential_stable_v01_314x206.png"
+      },
+      {
+        "id": "mono_stable_washed_residential",
+        "base": "transportation/monorail_interior",
+        "file": "docs/chapter-07/artwork/review/monorail-display/E05j_residential_stable_washed_v01_314x206.png"
+      },
+      {
+        "id": "mono_disabled_residential",
+        "base": "transportation/monorail_interior",
+        "file": "docs/chapter-07/artwork/review/monorail-display/E05k_residential_disabled_v01_314x206.png"
+      },
+      {
+        "id": "mono_washed_exchange",
+        "base": "transportation/monorail_interior",
+        "file": "docs/chapter-07/artwork/review/monorail-display/E05h_exchange_washed_v01_314x206.png"
+      },
+      {
+        "id": "mono_dark_exchange",
+        "base": "transportation/monorail_interior",
+        "file": "docs/chapter-07/artwork/review/monorail-display/E05g_exchange_dark_v01_314x206.png"
+      },
+      {
+        "id": "mono_stable_exchange",
+        "base": "transportation/monorail_interior",
+        "file": "docs/chapter-07/artwork/review/monorail-display/E05i_exchange_stable_v01_314x206.png"
+      },
+      {
+        "id": "mono_stable_washed_exchange",
+        "base": "transportation/monorail_interior",
+        "file": "docs/chapter-07/artwork/review/monorail-display/E05j_exchange_stable_washed_v01_314x206.png"
+      },
+      {
+        "id": "mono_disabled_exchange",
+        "base": "transportation/monorail_interior",
+        "file": "docs/chapter-07/artwork/review/monorail-display/E05k_exchange_disabled_v01_314x206.png"
+      },
+      {
+        "id": "mono_washed_riverside",
+        "base": "transportation/monorail_interior",
+        "file": "docs/chapter-07/artwork/review/monorail-display/E05h_riverside_washed_v01_314x206.png"
+      },
+      {
+        "id": "mono_dark_riverside",
+        "base": "transportation/monorail_interior",
+        "file": "docs/chapter-07/artwork/review/monorail-display/E05g_riverside_dark_v01_314x206.png"
+      },
+      {
+        "id": "mono_stable_riverside",
+        "base": "transportation/monorail_interior",
+        "file": "docs/chapter-07/artwork/review/monorail-display/E05i_riverside_stable_v01_314x206.png"
+      },
+      {
+        "id": "mono_stable_washed_riverside",
+        "base": "transportation/monorail_interior",
+        "file": "docs/chapter-07/artwork/review/monorail-display/E05j_riverside_stable_washed_v01_314x206.png"
+      },
+      {
+        "id": "mono_disabled_riverside",
+        "base": "transportation/monorail_interior",
+        "file": "docs/chapter-07/artwork/review/monorail-display/E05k_riverside_disabled_v01_314x206.png"
+      },
+      {
+        "id": "controls_dark",
+        "base": "transportation/monorail_window_controls",
+        "file": "docs/chapter-07/artwork/review/typography-calibration/e06/E06c_all_dark_v02_regular_stems_314x206.png"
+      },
+      {
+        "id": "capsule_travelling_inverted",
+        "base": "transportation/pneumatic_interior",
+        "file": "docs/chapter-07/artwork/review/pneumatic-dispatch-map-journey/F06e_capsule_inverted_travel_green_v01_314x206.png"
+      },
+      {
+        "id": "intake_hat_test_demo_present",
+        "base": "transportation/baggage_intake",
+        "file": "docs/chapter-07/artwork/review/final-consistency-revisions/G02c_fedora_test_demo_present_v02_material_ramps_spacing_314x206.png",
+        "unbound": "USE BROWN FEDORA at ch7_baggage_intake is a folded result (the hat goes in and the conveyor returns it); ch7_baggage_hat_tested is history, never a visual state. The runtime cannot yet time art to a choice result. Installed, verified, unbound; result-cue support is an owner decision."
+      },
+      {
+        "id": "intake_hat_test_demo_sent",
+        "base": "transportation/baggage_intake",
+        "file": "docs/chapter-07/artwork/review/final-consistency-revisions/G02d_fedora_test_demo_sent_v02_material_ramps_spacing_314x206.png",
+        "unbound": "As intake_hat_test_demo_present, for the test after the demonstration case was sent. Installed, verified, unbound; result-cue support is an owner decision."
+      }
+    ],
+    "states": {
+      "scene:transportation/lost_property": [
+        {
+          "id": "wood_waiting",
+          "ref": "lost_property_wood",
+          "at": [
+            "ch7_lost_property",
+            "ch7_lost_hat",
+            "ch7_unclaimed"
+          ],
+          "if": {
+            "flag": "ch7_wood_in_transit"
+          },
+          "layer": {
+            "parent": "docs/chapter-07/artwork/review/batch-b2/environments-v02/B10_lost_property_v02_314x206.png"
+          },
+          "decision": "The wooden ball sent down the Executive lane waits on the table until you recover it (ch7_wood_in_transit)."
+        },
+        {
+          "id": "periscope_taken",
+          "ref": "lost_property_periscope_taken",
+          "at": [
+            "ch7_lost_property",
+            "ch7_lost_hat",
+            "ch7_unclaimed"
+          ],
+          "if": {
+            "flag": "ch7_periscope_acquired"
+          },
+          "layer": {
+            "parent": "docs/chapter-07/artwork/review/batch-b2/environments-v02/B10_lost_property_v02_314x206.png"
+          },
+          "decision": "The periscope never reappears once taken (all three views share the camera)."
+        },
+        {
+          "id": "fedora_left_reach",
+          "ref": "lost_property_fedora",
+          "at": [
+            "ch7_lost_property",
+            "ch7_lost_hat",
+            "ch7_unclaimed"
+          ],
+          "if": {
+            "passed": "ch7_hat_retrieval_reach",
+            "lacks": "ch7_brown_fedora"
+          },
+          "layer": {
+            "parent": "docs/chapter-07/artwork/review/batch-b2/environments-v02/B10_lost_property_v02_314x206.png"
+          },
+          "decision": "Surrendered fedora: you caught it (by hand) and no longer hold it. Its only way out of the inventory is LEAVE THE FEDORA (“We’ll add it to the lost-property collection.”). No new flag."
+        },
+        {
+          "id": "fedora_left_boathook",
+          "ref": "lost_property_fedora",
+          "at": [
+            "ch7_lost_property",
+            "ch7_lost_hat",
+            "ch7_unclaimed"
+          ],
+          "if": {
+            "passed": "ch7_hat_retrieval_boathook",
+            "lacks": "ch7_brown_fedora"
+          },
+          "layer": {
+            "parent": "docs/chapter-07/artwork/review/batch-b2/environments-v02/B10_lost_property_v02_314x206.png"
+          },
+          "decision": "As fedora_left_reach, caught with the boathook (only one hat attempt can be made)."
+        }
+      ],
+      "scene:transportation/car_interior": [
+        {
+          "id": "window_ideal_road",
+          "ref": "cabin_window_ideal_road",
+          "at": [
+            "ch7_car_first_road"
+          ],
+          "layer": {
+            "parent": "docs/chapter-07/artwork/review/approved-material-palette-audit/revisions/C02_car_interior_v05_end_panel_sage_candidate_314x206.png"
+          },
+          "decision": "“We are now demonstrating our Ideal Road Surface.”"
+        },
+        {
+          "id": "window_ideal_road_after_cobbles",
+          "ref": "cabin_window_ideal_road",
+          "at": [
+            "ch7_car_delayed"
+          ],
+          "beat": "Traditional Road Construction demonstration complete.",
+          "layer": {
+            "parent": "docs/chapter-07/artwork/review/approved-material-palette-audit/revisions/C02_car_interior_v05_end_panel_sage_candidate_314x206.png"
+          },
+          "decision": "The cobbles have given way to a smoother surface."
+        },
+        {
+          "id": "window_cobbles_delayed",
+          "ref": "cabin_window_cobbles",
+          "at": [
+            "ch7_car_delayed"
+          ],
+          "until": "Traditional Road Construction demonstration complete.",
+          "layer": {
+            "parent": "docs/chapter-07/artwork/review/approved-material-palette-audit/revisions/C02_car_interior_v05_end_panel_sage_candidate_314x206.png"
+          },
+          "decision": "Delayed opens while the flower still vibrates on the cobbles, until the chauffeur announces the end of the demonstration."
+        },
+        {
+          "id": "window_cobbles",
+          "ref": "cabin_window_cobbles",
+          "at": [
+            "ch7_car_refreshments",
+            "ch7_car_voucher",
+            "ch7_car_entertainment",
+            "ch7_car_stop",
+            "ch7_car_emergency"
+          ],
+          "layer": {
+            "parent": "docs/chapter-07/artwork/review/approved-material-palette-audit/revisions/C02_car_interior_v05_end_panel_sage_candidate_314x206.png"
+          },
+          "decision": "Between the ideal road and the delayed node the automobile is on the Traditional Road Construction (cobbles)."
+        },
+        {
+          "id": "available_lamp",
+          "ref": "cabin_available_lamp",
+          "at": [
+            "ch7_car_first_road",
+            "ch7_car_delayed",
+            "ch7_car_refreshments",
+            "ch7_car_voucher",
+            "ch7_car_entertainment",
+            "ch7_car_stop",
+            "ch7_car_emergency"
+          ],
+          "if": {
+            "notFlag": "ch7_car_toilet_disabled"
+          },
+          "layer": {
+            "parent": "docs/chapter-07/artwork/review/approved-material-palette-audit/revisions/C02_car_interior_v05_end_panel_sage_candidate_314x206.png"
+          },
+          "decision": "AVAILABLE IN MOTION lit green while moving and not withdrawn (first road / delayed prose)."
+        },
+        {
+          "id": "cup_presented",
+          "ref": "cabin_cup",
+          "at": [
+            "ch7_car_refreshments",
+            "ch7_car_voucher"
+          ],
+          "layer": {
+            "parent": "docs/chapter-07/artwork/review/approved-material-palette-audit/revisions/C02_car_interior_v05_end_panel_sage_candidate_314x206.png"
+          },
+          "decision": "A porcelain cup appears."
+        },
+        {
+          "id": "cup_after_sip",
+          "ref": "cabin_cup",
+          "at": [
+            "ch7_car_delayed",
+            "ch7_car_finish"
+          ],
+          "if": {
+            "flag": "ch7_car_coffee_attempted"
+          },
+          "layer": {
+            "parent": "docs/chapter-07/artwork/review/approved-material-palette-audit/revisions/C02_car_interior_v05_end_panel_sage_candidate_314x206.png"
+          },
+          "decision": "After a sip (either outcome) the cup is back in its holder."
+        },
+        {
+          "id": "cup_covered",
+          "ref": "cabin_cup_covered",
+          "at": [
+            "ch7_car_delayed",
+            "ch7_car_finish"
+          ],
+          "if": {
+            "flag": "ch7_car_coffee_covered"
+          },
+          "layer": {
+            "parent": "docs/chapter-07/artwork/review/approved-material-palette-audit/revisions/C02_car_interior_v05_end_panel_sage_candidate_314x206.png"
+          },
+          "decision": "The saucer lid."
+        },
+        {
+          "id": "coffee_spilled",
+          "ref": "cabin_coffee_spilled",
+          "at": [
+            "ch7_car_delayed",
+            "ch7_car_finish"
+          ],
+          "if": {
+            "flag": "ch7_car_coffee_table"
+          },
+          "layer": {
+            "parent": "docs/chapter-07/artwork/review/approved-material-palette-audit/revisions/C02_car_interior_v05_end_panel_sage_candidate_314x206.png"
+          },
+          "decision": "Left in the holder: coffee spills across the table."
+        },
+        {
+          "id": "curtain_closed",
+          "ref": "cabin_curtain_closed",
+          "at": [
+            "ch7_car_interior",
+            "ch7_car_chauffeur",
+            "ch7_car_chauffeur_inner",
+            "ch7_car_table",
+            "ch7_car_stationary_entertainment",
+            "ch7_car_privacy",
+            "ch7_car_board_toilet",
+            "ch7_car_board_opposite",
+            "ch7_car_first_road",
+            "ch7_car_delayed",
+            "ch7_car_refreshments",
+            "ch7_car_voucher",
+            "ch7_car_entertainment",
+            "ch7_car_stop",
+            "ch7_car_emergency",
+            "ch7_car_finish"
+          ],
+          "if": {
+            "flag": "ch7_curtain_closed"
+          },
+          "layer": {
+            "parent": "docs/chapter-07/artwork/review/approved-material-palette-audit/revisions/C02_car_interior_v05_end_panel_sage_candidate_314x206.png"
+          },
+          "decision": "The pale green curtain drawn around the toilet bench (persistent until retracted or the purge opens it)."
+        }
+      ],
+      "scene:transportation/car_toilet": [
+        {
+          "id": "window_ideal_road",
+          "ref": "cabin_window_ideal_road",
+          "at": [
+            "ch7_car_toilet_motion",
+            "ch7_car_delayed_toilet"
+          ],
+          "layer": {
+            "parent": "docs/chapter-07/artwork/review/approved-material-palette-audit/revisions/C02_car_interior_v05_end_panel_sage_candidate_314x206.png"
+          },
+          "decision": "Same cabin camera: the ideal road before the cobbles, and after them."
+        },
+        {
+          "id": "window_cobbles",
+          "ref": "cabin_window_cobbles",
+          "at": [
+            "ch7_car_manual",
+            "ch7_car_manual_empty",
+            "ch7_car_manual_flush"
+          ],
+          "layer": {
+            "parent": "docs/chapter-07/artwork/review/approved-material-palette-audit/revisions/C02_car_interior_v05_end_panel_sage_candidate_314x206.png"
+          },
+          "decision": "Seated on the cobbles."
+        },
+        {
+          "id": "available_lamp",
+          "ref": "toilet_available_lamp",
+          "at": [
+            "ch7_car_toilet_motion"
+          ],
+          "if": {
+            "notFlag": "ch7_car_toilet_disabled"
+          },
+          "layer": {
+            "parent": "docs/chapter-07/artwork/review/approved-material-palette-audit/revisions/C03_toilet_reveal_v02_end_panel_sage_candidate_314x206.png"
+          },
+          "decision": "Register anchor: lit while moving; at ch7_car_delayed_toilet the lamp goes out (the node withdraws the facilities on entry)."
+        },
+        {
+          "id": "selector_manual",
+          "ref": "toilet_selector_manual",
+          "at": [
+            "ch7_car_toilet",
+            "ch7_car_selector",
+            "ch7_car_mode",
+            "ch7_car_toilet_motion",
+            "ch7_car_manual",
+            "ch7_car_manual_empty",
+            "ch7_car_manual_flush",
+            "ch7_car_delayed_toilet"
+          ],
+          "if": {
+            "flagIs": [
+              "ch7_car_sanitation_mode",
+              "manual"
+            ]
+          },
+          "layer": {
+            "parent": "docs/chapter-07/artwork/review/approved-material-palette-audit/revisions/C03_toilet_reveal_v02_end_panel_sage_candidate_314x206.png"
+          },
+          "decision": "Positional selector slot (ascending diagonal) whenever the mode is MANUAL."
+        },
+        {
+          "id": "selector_purge",
+          "ref": "toilet_selector_purge",
+          "at": [
+            "ch7_car_toilet",
+            "ch7_car_selector",
+            "ch7_car_mode",
+            "ch7_car_toilet_motion",
+            "ch7_car_manual",
+            "ch7_car_manual_empty",
+            "ch7_car_manual_flush",
+            "ch7_car_delayed_toilet"
+          ],
+          "if": {
+            "flagIs": [
+              "ch7_car_sanitation_mode",
+              "purge"
+            ]
+          },
+          "layer": {
+            "parent": "docs/chapter-07/artwork/review/approved-material-palette-audit/revisions/C03_toilet_reveal_v02_end_panel_sage_candidate_314x206.png"
+          },
+          "decision": "Positional selector slot (descending diagonal) whenever the mode is PURGE."
+        },
+        {
+          "id": "rising_water",
+          "ref": "toilet_rising_water",
+          "at": [
+            "ch7_car_manual_flush"
+          ],
+          "layer": {
+            "parent": "docs/chapter-07/artwork/review/approved-material-palette-audit/revisions/C03_toilet_reveal_v02_end_panel_sage_candidate_314x206.png"
+          },
+          "decision": "A pump operates. The water rises."
+        }
+      ],
+      "scene:transportation/car_toilet_hazard": [
+        {
+          "id": "window_cobbles",
+          "ref": "cabin_window_cobbles",
+          "at": [
+            "ch7_car_automatic",
+            "ch7_car_still_here",
+            "ch7_car_f04",
+            "ch7_car_purge",
+            "ch7_car_purge_obstruction",
+            "ch7_car_f05"
+          ],
+          "layer": {
+            "parent": "docs/chapter-07/artwork/review/approved-material-palette-audit/revisions/C02_car_interior_v05_end_panel_sage_candidate_314x206.png"
+          },
+          "decision": "“You encounter the first cobblestone.” The hazard frames were derived over the stationary master; the cobbled window is composed over them."
+        }
+      ],
+      "scene:transportation/car_suspension": [
+        {
+          "id": "lowered_before_rise",
+          "ref": "record:scenes:transportation/car_suspension",
+          "at": [
+            "ch7_car_suspension"
+          ],
+          "until": "Your bench rises several inches.",
+          "decision": "Both benches down until your bench rises."
+        },
+        {
+          "id": "raised_toilet_before_descent",
+          "ref": "record:scenes:transportation/car_suspension#states:right_raised",
+          "at": [
+            "ch7_car_decline_suspension"
+          ],
+          "until": "Your bench descends.",
+          "if": {
+            "flagIs": [
+              "ch7_car_seat",
+              "toilet"
+            ]
+          },
+          "decision": "Still raised until it descends (toilet bench)."
+        },
+        {
+          "id": "raised_opposite_before_descent",
+          "ref": "record:scenes:transportation/car_suspension#states:left_raised",
+          "at": [
+            "ch7_car_decline_suspension"
+          ],
+          "until": "Your bench descends.",
+          "if": {
+            "flagIs": [
+              "ch7_car_seat",
+              "opposite"
+            ]
+          },
+          "decision": "Still raised until it descends (opposite bench)."
+        },
+        {
+          "id": "cup_after_sip",
+          "ref": "cabin_cup",
+          "at": [
+            "ch7_car_suspension",
+            "ch7_car_suspension_inspect",
+            "ch7_car_decline_suspension",
+            "ch7_car_feet"
+          ],
+          "if": {
+            "flag": "ch7_car_coffee_attempted"
+          },
+          "layer": {
+            "parent": "docs/chapter-07/artwork/review/approved-material-palette-audit/revisions/C02_car_interior_v05_end_panel_sage_candidate_314x206.png",
+            "frames": true
+          },
+          "decision": "The cup stays in its holder through the potholes."
+        },
+        {
+          "id": "cup_covered",
+          "ref": "cabin_cup_covered",
+          "at": [
+            "ch7_car_suspension",
+            "ch7_car_suspension_inspect",
+            "ch7_car_decline_suspension",
+            "ch7_car_feet"
+          ],
+          "if": {
+            "flag": "ch7_car_coffee_covered"
+          },
+          "layer": {
+            "parent": "docs/chapter-07/artwork/review/approved-material-palette-audit/revisions/C02_car_interior_v05_end_panel_sage_candidate_314x206.png",
+            "frames": true
+          },
+          "decision": "The saucer lid."
+        },
+        {
+          "id": "coffee_spilled",
+          "ref": "cabin_coffee_spilled",
+          "at": [
+            "ch7_car_suspension",
+            "ch7_car_suspension_inspect",
+            "ch7_car_decline_suspension",
+            "ch7_car_feet"
+          ],
+          "if": {
+            "flag": "ch7_car_coffee_table"
+          },
+          "layer": {
+            "parent": "docs/chapter-07/artwork/review/approved-material-palette-audit/revisions/C02_car_interior_v05_end_panel_sage_candidate_314x206.png",
+            "frames": true
+          },
+          "decision": "The spilled coffee."
+        },
+        {
+          "id": "curtain_closed",
+          "ref": "cabin_curtain_closed",
+          "at": [
+            "ch7_car_suspension",
+            "ch7_car_suspension_inspect",
+            "ch7_car_decline_suspension",
+            "ch7_car_feet"
+          ],
+          "if": {
+            "flag": "ch7_curtain_closed"
+          },
+          "layer": {
+            "parent": "docs/chapter-07/artwork/review/approved-material-palette-audit/revisions/C02_car_interior_v05_end_panel_sage_candidate_314x206.png",
+            "frames": true
+          },
+          "decision": "“The curtain sways violently around the toilet bench.” Drawn in front of whichever bench is raised."
+        }
+      ],
+      "scene:transportation/taxi_interior": [
+        {
+          "id": "head_rearward_departure",
+          "ref": "taxi_head_rearward_road",
+          "at": [
+            "ch7_taxi_underway"
+          ],
+          "beat": "The rear passenger door closes.",
+          "until": "His head finally rotates toward the windshield.",
+          "decision": "He turns completely around to face you and keeps facing you as the taxi starts."
+        },
+        {
+          "id": "arrival_moving",
+          "ref": "record:scenes:transportation/taxi_interior",
+          "at": [
+            "ch7_taxi_arrival"
+          ],
+          "until": "The taxi stops.",
+          "decision": "Still approaching (head forward, road)."
+        },
+        {
+          "id": "arrival_stopped_forward",
+          "ref": "taxi_arrival_forward",
+          "at": [
+            "ch7_taxi_arrival"
+          ],
+          "beat": "The taxi stops.",
+          "until": "We have arrived!",
+          "decision": "Stopped, meter stopped, rear door open; then he turns to ask for your feedback (the settled canonical state)."
+        }
+      ],
+      "scene:transportation/monorail_interior": [
+        {
+          "id": "boarding_open",
+          "ref": "mono_boarding_open",
+          "at": [
+            "ch7_mono_depart"
+          ],
+          "until": "Welcome aboard the Monorail of Tomorrow!",
+          "decision": "Boarding: door open at the original platform."
+        },
+        {
+          "id": "predeparture_closed",
+          "ref": "mono_predeparture_closed",
+          "at": [
+            "ch7_mono_depart"
+          ],
+          "beat": "Welcome aboard the Monorail of Tomorrow!",
+          "until": "The platform seems to slip away.",
+          "decision": "Door closed, still at the platform, until it “slips away”."
+        },
+        {
+          "id": "arrival_open_dark",
+          "ref": "mono_arrival_open_dark",
+          "at": [
+            "ch7_mono_arrival"
+          ],
+          "beat": "The door opens.",
+          "if": {
+            "flag": "ch7_mono_brightness_used"
+          },
+          "decision": "Brightness turned the left screen dark; the real platform through the open door."
+        },
+        {
+          "id": "arrival_open_stable",
+          "ref": "mono_arrival_open_visible",
+          "at": [
+            "ch7_mono_arrival"
+          ],
+          "beat": "The door opens.",
+          "if": {
+            "passed": "ch7_monorail_vertical_hold_adjust"
+          },
+          "decision": "Vertical hold steadied a visible picture."
+        },
+        {
+          "id": "arrival_open_stable_washed",
+          "ref": "mono_arrival_open_washed",
+          "at": [
+            "ch7_mono_arrival"
+          ],
+          "beat": "The door opens.",
+          "if": {
+            "passed": "ch7_monorail_vertical_hold_adjust_washed"
+          },
+          "decision": "Steadied, still washed out."
+        },
+        {
+          "id": "arrival_open_disabled",
+          "ref": "mono_arrival_open_disabled",
+          "at": [
+            "ch7_mono_arrival"
+          ],
+          "beat": "The door opens.",
+          "if": {
+            "flag": "ch7_mono_hold_attempted"
+          },
+          "decision": "Vertical hold failed (both passes are listed above)."
+        },
+        {
+          "id": "arrival_open_washed",
+          "ref": "mono_arrival_open_washed",
+          "at": [
+            "ch7_mono_arrival"
+          ],
+          "beat": "The door opens.",
+          "if": {
+            "flag": "ch7_mono_contrast_used"
+          },
+          "decision": "Contrast washed the picture out."
+        },
+        {
+          "id": "arrival_open_visible",
+          "ref": "mono_arrival_open_visible",
+          "at": [
+            "ch7_mono_arrival"
+          ],
+          "beat": "The door opens.",
+          "decision": "Untouched display."
+        },
+        {
+          "id": "dark_city",
+          "ref": "mono_dark_city",
+          "at": [
+            "ch7_mono_hazard",
+            "ch7_mono_panel"
+          ],
+          "if": {
+            "flagIs": [
+              "ch7_mono_destination",
+              "city"
+            ],
+            "flag": "ch7_mono_brightness_used"
+          },
+          "decision": "Display dark."
+        },
+        {
+          "id": "stable_city",
+          "ref": "mono_stable_city",
+          "at": [
+            "ch7_mono_hazard",
+            "ch7_mono_panel"
+          ],
+          "if": {
+            "flagIs": [
+              "ch7_mono_destination",
+              "city"
+            ],
+            "passed": "ch7_monorail_vertical_hold_adjust"
+          },
+          "decision": "PLAY / PROGRAM 04 steady picture."
+        },
+        {
+          "id": "stable_washed_city",
+          "ref": "mono_stable_washed_city",
+          "at": [
+            "ch7_mono_hazard",
+            "ch7_mono_panel"
+          ],
+          "if": {
+            "flagIs": [
+              "ch7_mono_destination",
+              "city"
+            ],
+            "passed": "ch7_monorail_vertical_hold_adjust_washed"
+          },
+          "decision": "Steady, washed."
+        },
+        {
+          "id": "disabled_city",
+          "ref": "mono_disabled_city",
+          "at": [
+            "ch7_mono_hazard",
+            "ch7_mono_panel"
+          ],
+          "if": {
+            "flagIs": [
+              "ch7_mono_destination",
+              "city"
+            ],
+            "flag": "ch7_mono_hold_attempted"
+          },
+          "decision": "Vertical hold failed."
+        },
+        {
+          "id": "washed_city",
+          "ref": "mono_washed_city",
+          "at": [
+            "ch7_mono_hazard",
+            "ch7_mono_panel"
+          ],
+          "if": {
+            "flagIs": [
+              "ch7_mono_destination",
+              "city"
+            ],
+            "flag": "ch7_mono_contrast_used"
+          },
+          "decision": "Contrast washed out."
+        },
+        {
+          "id": "dark_residential",
+          "ref": "mono_dark_residential",
+          "at": [
+            "ch7_mono_hazard",
+            "ch7_mono_panel"
+          ],
+          "if": {
+            "flagIs": [
+              "ch7_mono_destination",
+              "residential"
+            ],
+            "flag": "ch7_mono_brightness_used"
+          },
+          "decision": "Display dark."
+        },
+        {
+          "id": "stable_residential",
+          "ref": "mono_stable_residential",
+          "at": [
+            "ch7_mono_hazard",
+            "ch7_mono_panel"
+          ],
+          "if": {
+            "flagIs": [
+              "ch7_mono_destination",
+              "residential"
+            ],
+            "passed": "ch7_monorail_vertical_hold_adjust"
+          },
+          "decision": "PLAY / PROGRAM 04 steady picture."
+        },
+        {
+          "id": "stable_washed_residential",
+          "ref": "mono_stable_washed_residential",
+          "at": [
+            "ch7_mono_hazard",
+            "ch7_mono_panel"
+          ],
+          "if": {
+            "flagIs": [
+              "ch7_mono_destination",
+              "residential"
+            ],
+            "passed": "ch7_monorail_vertical_hold_adjust_washed"
+          },
+          "decision": "Steady, washed."
+        },
+        {
+          "id": "disabled_residential",
+          "ref": "mono_disabled_residential",
+          "at": [
+            "ch7_mono_hazard",
+            "ch7_mono_panel"
+          ],
+          "if": {
+            "flagIs": [
+              "ch7_mono_destination",
+              "residential"
+            ],
+            "flag": "ch7_mono_hold_attempted"
+          },
+          "decision": "Vertical hold failed."
+        },
+        {
+          "id": "washed_residential",
+          "ref": "mono_washed_residential",
+          "at": [
+            "ch7_mono_hazard",
+            "ch7_mono_panel"
+          ],
+          "if": {
+            "flagIs": [
+              "ch7_mono_destination",
+              "residential"
+            ],
+            "flag": "ch7_mono_contrast_used"
+          },
+          "decision": "Contrast washed out."
+        },
+        {
+          "id": "clean_residential",
+          "ref": "record:scenes:transportation/monorail_interior#states:clean_residential",
+          "at": [
+            "ch7_mono_hazard",
+            "ch7_mono_panel"
+          ],
+          "if": {
+            "flagIs": [
+              "ch7_mono_destination",
+              "residential"
+            ]
+          },
+          "decision": "Untouched display (city is the base)."
+        },
+        {
+          "id": "dark_exchange",
+          "ref": "mono_dark_exchange",
+          "at": [
+            "ch7_mono_hazard",
+            "ch7_mono_panel"
+          ],
+          "if": {
+            "flagIs": [
+              "ch7_mono_destination",
+              "exchange"
+            ],
+            "flag": "ch7_mono_brightness_used"
+          },
+          "decision": "Display dark."
+        },
+        {
+          "id": "stable_exchange",
+          "ref": "mono_stable_exchange",
+          "at": [
+            "ch7_mono_hazard",
+            "ch7_mono_panel"
+          ],
+          "if": {
+            "flagIs": [
+              "ch7_mono_destination",
+              "exchange"
+            ],
+            "passed": "ch7_monorail_vertical_hold_adjust"
+          },
+          "decision": "PLAY / PROGRAM 04 steady picture."
+        },
+        {
+          "id": "stable_washed_exchange",
+          "ref": "mono_stable_washed_exchange",
+          "at": [
+            "ch7_mono_hazard",
+            "ch7_mono_panel"
+          ],
+          "if": {
+            "flagIs": [
+              "ch7_mono_destination",
+              "exchange"
+            ],
+            "passed": "ch7_monorail_vertical_hold_adjust_washed"
+          },
+          "decision": "Steady, washed."
+        },
+        {
+          "id": "disabled_exchange",
+          "ref": "mono_disabled_exchange",
+          "at": [
+            "ch7_mono_hazard",
+            "ch7_mono_panel"
+          ],
+          "if": {
+            "flagIs": [
+              "ch7_mono_destination",
+              "exchange"
+            ],
+            "flag": "ch7_mono_hold_attempted"
+          },
+          "decision": "Vertical hold failed."
+        },
+        {
+          "id": "washed_exchange",
+          "ref": "mono_washed_exchange",
+          "at": [
+            "ch7_mono_hazard",
+            "ch7_mono_panel"
+          ],
+          "if": {
+            "flagIs": [
+              "ch7_mono_destination",
+              "exchange"
+            ],
+            "flag": "ch7_mono_contrast_used"
+          },
+          "decision": "Contrast washed out."
+        },
+        {
+          "id": "clean_exchange",
+          "ref": "record:scenes:transportation/monorail_interior#states:clean_exchange",
+          "at": [
+            "ch7_mono_hazard",
+            "ch7_mono_panel"
+          ],
+          "if": {
+            "flagIs": [
+              "ch7_mono_destination",
+              "exchange"
+            ]
+          },
+          "decision": "Untouched display (city is the base)."
+        },
+        {
+          "id": "dark_riverside",
+          "ref": "mono_dark_riverside",
+          "at": [
+            "ch7_mono_hazard",
+            "ch7_mono_panel"
+          ],
+          "if": {
+            "flagIs": [
+              "ch7_mono_destination",
+              "riverside"
+            ],
+            "flag": "ch7_mono_brightness_used"
+          },
+          "decision": "Display dark."
+        },
+        {
+          "id": "stable_riverside",
+          "ref": "mono_stable_riverside",
+          "at": [
+            "ch7_mono_hazard",
+            "ch7_mono_panel"
+          ],
+          "if": {
+            "flagIs": [
+              "ch7_mono_destination",
+              "riverside"
+            ],
+            "passed": "ch7_monorail_vertical_hold_adjust"
+          },
+          "decision": "PLAY / PROGRAM 04 steady picture."
+        },
+        {
+          "id": "stable_washed_riverside",
+          "ref": "mono_stable_washed_riverside",
+          "at": [
+            "ch7_mono_hazard",
+            "ch7_mono_panel"
+          ],
+          "if": {
+            "flagIs": [
+              "ch7_mono_destination",
+              "riverside"
+            ],
+            "passed": "ch7_monorail_vertical_hold_adjust_washed"
+          },
+          "decision": "Steady, washed."
+        },
+        {
+          "id": "disabled_riverside",
+          "ref": "mono_disabled_riverside",
+          "at": [
+            "ch7_mono_hazard",
+            "ch7_mono_panel"
+          ],
+          "if": {
+            "flagIs": [
+              "ch7_mono_destination",
+              "riverside"
+            ],
+            "flag": "ch7_mono_hold_attempted"
+          },
+          "decision": "Vertical hold failed."
+        },
+        {
+          "id": "washed_riverside",
+          "ref": "mono_washed_riverside",
+          "at": [
+            "ch7_mono_hazard",
+            "ch7_mono_panel"
+          ],
+          "if": {
+            "flagIs": [
+              "ch7_mono_destination",
+              "riverside"
+            ],
+            "flag": "ch7_mono_contrast_used"
+          },
+          "decision": "Contrast washed out."
+        },
+        {
+          "id": "clean_riverside",
+          "ref": "record:scenes:transportation/monorail_interior#states:clean_riverside",
+          "at": [
+            "ch7_mono_hazard",
+            "ch7_mono_panel"
+          ],
+          "if": {
+            "flagIs": [
+              "ch7_mono_destination",
+              "riverside"
+            ]
+          },
+          "decision": "Untouched display (city is the base)."
+        },
+        {
+          "id": "arrival_playback_closed",
+          "ref": "mono_arrival_playback_closed",
+          "at": [
+            "ch7_mono_arrival"
+          ],
+          "decision": "Before the door opens: the common arrival tape with the door closed."
+        },
+        {
+          "id": "arrival_left_dark",
+          "ref": "mono_arrival_open_dark",
+          "at": [
+            "ch7_mono_arrival"
+          ],
+          "until": "The door opens.",
+          "if": {
+            "flag": "ch7_mono_brightness_used"
+          },
+          "layer": {
+            "parent": "docs/chapter-07/artwork/review/monorail-arrival/E05r_arrival_playback_closed_v01_314x206.png",
+            "mask": "docs/chapter-07/artwork/review/monorail-carriage/qa/left_window_allowed_mask_314x206.png"
+          },
+          "decision": "Dark left screen before the door opens."
+        },
+        {
+          "id": "arrival_left_stable_washed",
+          "ref": "mono_arrival_open_washed",
+          "at": [
+            "ch7_mono_arrival"
+          ],
+          "until": "The door opens.",
+          "if": {
+            "passed": "ch7_monorail_vertical_hold_adjust_washed"
+          },
+          "layer": {
+            "parent": "docs/chapter-07/artwork/review/monorail-arrival/E05r_arrival_playback_closed_v01_314x206.png",
+            "mask": "docs/chapter-07/artwork/review/monorail-carriage/qa/left_window_allowed_mask_314x206.png"
+          },
+          "decision": "Washed left screen (steadied)."
+        },
+        {
+          "id": "arrival_left_disabled_visible",
+          "ref": "mono_arrival_open_disabled",
+          "at": [
+            "ch7_mono_arrival"
+          ],
+          "until": "The door opens.",
+          "if": {
+            "failed": "ch7_monorail_vertical_hold_adjust"
+          },
+          "layer": {
+            "parent": "docs/chapter-07/artwork/review/monorail-arrival/E05r_arrival_playback_closed_v01_314x206.png",
+            "mask": "docs/chapter-07/artwork/review/monorail-carriage/qa/left_window_allowed_mask_314x206.png"
+          },
+          "decision": "Disabled left screen."
+        },
+        {
+          "id": "arrival_left_disabled_washed",
+          "ref": "mono_arrival_open_disabled",
+          "at": [
+            "ch7_mono_arrival"
+          ],
+          "until": "The door opens.",
+          "if": {
+            "failed": "ch7_monorail_vertical_hold_adjust_washed"
+          },
+          "layer": {
+            "parent": "docs/chapter-07/artwork/review/monorail-arrival/E05r_arrival_playback_closed_v01_314x206.png",
+            "mask": "docs/chapter-07/artwork/review/monorail-carriage/qa/left_window_allowed_mask_314x206.png"
+          },
+          "decision": "Disabled left screen (from washed)."
+        },
+        {
+          "id": "arrival_left_washed",
+          "ref": "mono_arrival_open_washed",
+          "at": [
+            "ch7_mono_arrival"
+          ],
+          "until": "The door opens.",
+          "if": {
+            "flag": "ch7_mono_contrast_used",
+            "notFlag": "ch7_mono_brightness_used",
+            "untried": "ch7_monorail_vertical_hold_adjust_washed"
+          },
+          "layer": {
+            "parent": "docs/chapter-07/artwork/review/monorail-arrival/E05r_arrival_playback_closed_v01_314x206.png",
+            "mask": "docs/chapter-07/artwork/review/monorail-carriage/qa/left_window_allowed_mask_314x206.png"
+          },
+          "decision": "Washed left screen."
+        },
+        {
+          "id": "panel_loose",
+          "ref": "mono_panel_loose",
+          "at": [
+            "ch7_mono_panel",
+            "ch7_mono_arrival"
+          ],
+          "if": {
+            "notFlag": "ch7_mono_pressure_survived"
+          },
+          "layer": {
+            "parent": "docs/chapter-07/artwork/review/monorail-carriage/E05a_city_clean_v01_314x206.png",
+            "mask": "docs/chapter-07/artwork/review/monorail-floor-panel/qa/floor_panel_allowed_mask_314x206.png",
+            "wholeMask": true
+          },
+          "decision": "“A decorative panel near the floor rattles loose.” (normal banking)"
+        },
+        {
+          "id": "panel_hanging",
+          "ref": "mono_panel_hanging",
+          "at": [
+            "ch7_mono_panel",
+            "ch7_mono_arrival"
+          ],
+          "if": {
+            "flagIs": [
+              "ch7_mono_pressure",
+              "increased"
+            ]
+          },
+          "layer": {
+            "parent": "docs/chapter-07/artwork/review/monorail-carriage/E05a_city_clean_v01_314x206.png",
+            "mask": "docs/chapter-07/artwork/review/monorail-floor-panel/qa/floor_panel_allowed_mask_314x206.png",
+            "wholeMask": true
+          },
+          "decision": "“…hangs partially detached.” (increased pressure survived)"
+        },
+        {
+          "id": "panel_detached",
+          "ref": "mono_panel_detached",
+          "at": [
+            "ch7_mono_panel",
+            "ch7_mono_arrival"
+          ],
+          "if": {
+            "flagIs": [
+              "ch7_mono_pressure",
+              "decreased"
+            ]
+          },
+          "layer": {
+            "parent": "docs/chapter-07/artwork/review/monorail-carriage/E05a_city_clean_v01_314x206.png",
+            "mask": "docs/chapter-07/artwork/review/monorail-floor-panel/qa/floor_panel_allowed_mask_314x206.png",
+            "wholeMask": true
+          },
+          "decision": "“A decorative panel lies on the floor.” (decreased pressure survived)"
+        }
+      ],
+      "scene:transportation/monorail_window_controls": [
+        {
+          "id": "dark",
+          "ref": "controls_dark",
+          "at": [
+            "ch7_mono_controls"
+          ],
+          "if": {
+            "flag": "ch7_mono_brightness_used"
+          },
+          "decision": "Brightness: the picture disappears (one frame for every destination)."
+        }
+      ],
+      "scene:transportation/pneumatic_interior": [
+        {
+          "id": "await_amber",
+          "ref": "record:scenes:transportation/pneumatic_interior",
+          "at": [
+            "ch7_pneumatic_await"
+          ],
+          "until": "You wait. Somewhere outside, a motor begins to hum.",
+          "decision": "Amber until “The amber indicator turns green.”"
+        },
+        {
+          "id": "verify_priority_inverted",
+          "ref": "capsule_travelling_inverted",
+          "at": [
+            "ch7_pneumatic_verify"
+          ],
+          "if": {
+            "flag": "ch7_pneumatic_priority",
+            "notFlag": "ch7_pneumatic_upright"
+          },
+          "decision": "Priority consignment “immediately accelerates”, upside down. A priority consignment is never upright: URGENT and THIS WAY UP are one label."
+        },
+        {
+          "id": "obstruction_clear",
+          "ref": "record:scenes:transportation/pneumatic_interior#states:travelling",
+          "at": [
+            "ch7_pneumatic_obstruction"
+          ],
+          "if": {
+            "notFlag": "ch7_pneumatic_loose"
+          },
+          "decision": "“The capsule continues along the tube.”"
+        }
+      ]
+    },
+    "exclusive": {
+      "scene:transportation/lost_property": [
+        [
+          "fedora_left_reach",
+          "fedora_left_boathook"
+        ]
+      ],
+      "scene:transportation/car_interior": [
+        [
+          "window_ideal_road",
+          "window_ideal_road_after_cobbles",
+          "window_cobbles_delayed",
+          "window_cobbles"
+        ],
+        [
+          "cup_presented",
+          "cup_after_sip",
+          "cup_covered",
+          "coffee_spilled"
+        ]
+      ],
+      "scene:transportation/car_toilet": [
+        [
+          "window_ideal_road",
+          "window_cobbles"
+        ],
+        [
+          "selector_manual",
+          "selector_purge"
+        ]
+      ],
+      "scene:transportation/car_suspension": [
+        [
+          "cup_after_sip",
+          "cup_covered",
+          "coffee_spilled"
+        ]
+      ],
+      "scene:transportation/monorail_interior": [
+        [
+          "arrival_left_dark",
+          "arrival_left_stable_washed",
+          "arrival_left_disabled_visible",
+          "arrival_left_disabled_washed",
+          "arrival_left_washed"
+        ],
+        [
+          "panel_loose",
+          "panel_hanging",
+          "panel_detached"
+        ]
+      ]
+    }
+  },
+  "notInstalled": [
+    {
+      "path": "docs/chapter-07/artwork/review/pneumatic-dispatch-capsule/F04a_demo_awaiting_delivery_v01_314x206.png",
+      "disposition": "optional-pre-bell-proof"
+    },
+    {
+      "path": "docs/chapter-07/artwork/review/batch-a/P01_information_attendant_composite_v01_564x278.png",
+      "disposition": "portrait-composite-proof"
+    },
+    {
+      "path": "docs/chapter-07/artwork/review/batch-b2/portrait-items-v02/P02_leisurely_gentleman_composite_v02_564x278.png",
+      "disposition": "portrait-composite-proof"
+    },
+    {
+      "path": "docs/chapter-07/artwork/review/salesman-portrait/P03_salesman_composite_v01_564x278.png",
+      "disposition": "portrait-composite-proof"
+    },
+    {
+      "path": "docs/chapter-07/artwork/review/taxi-driver-portrait/P05_ModelC_composite_v01_564x278.png",
+      "disposition": "portrait-composite-proof"
+    },
+    {
+      "path": "docs/chapter-07/artwork/review/final-consistency-revisions/P06_composite_natural_edges_v02_564x278.png",
+      "disposition": "portrait-composite-proof"
+    },
+    {
+      "path": "docs/chapter-07/artwork/review/final-consistency-revisions/P07_composite_natural_edges_v02_564x278.png",
+      "disposition": "portrait-composite-proof"
+    },
+    {
+      "path": "docs/chapter-07/artwork/review/final-consistency-revisions/P08_composite_natural_edges_v02_564x278.png",
+      "disposition": "portrait-composite-proof"
+    },
+    {
+      "path": "docs/chapter-07/artwork/review/municipal-bus-driver-portrait/P08_bus_driver_composite_v01_564x278.png",
+      "disposition": "portrait-composite-proof"
+    }
+  ]
+}

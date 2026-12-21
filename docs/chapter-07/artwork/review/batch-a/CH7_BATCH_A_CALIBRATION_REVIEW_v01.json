@@ -1,0 +1,301 @@
+{
+  "schema": "ch7-artwork-calibration-review-v1",
+  "date": "2026-12-16",
+  "status": "candidate-pending-owner-review",
+  "baseCommit": "dea106f26e3a43323376993105b88e48e8050a6d",
+  "planningCommit": "e1a0a5dcc8b494c3bfdfbf72ce38bef0b1feadef",
+  "notForGameplay": true,
+  "candidateNativeCount": 10,
+  "reviewFileCount": 9,
+  "sourceCount": 8,
+  "mapping": {
+    "A01": "transportation/exterior",
+    "A02": "transportation/concourse (A03 fallback candidate)",
+    "A04a/b": "transportation/departures_board (default demo / actual)",
+    "A05a/b": "transportation/departures_panel (screwdriver present / absent, demo both)",
+    "P01a/b": "ch7_information_attendant",
+    "I01a/b": "ch7_single_journey_ticket"
+  },
+  "qa": {
+    "nativeDimensions": "pass",
+    "binaryAlpha": "pass",
+    "nearestNeighbor4x": "pass",
+    "boardPair": {
+      "changedPixels": 1427,
+      "totalPixels": 64684,
+      "bounds": [
+        109,
+        65,
+        253,
+        143
+      ],
+      "unchangedOutsideIntentMask": true
+    },
+    "panelPair": {
+      "changedPixels": 59,
+      "totalPixels": 64684,
+      "bounds": [
+        236,
+        151,
+        257,
+        156
+      ],
+      "unchangedOutsideIntentMask": true
+    },
+    "storyBindings": "unselected, not implemented or runtime-tested",
+    "visualReview": "PMO inspected native images and 2x environment contact; owner review pending"
+  },
+  "remainingBatchA": [
+    "A05 alternate ACTUAL selector combinations with and without screwdriver",
+    "I02 timetable slot/inspection",
+    "I03 flathead screwdriver slot/inspection",
+    "Full graph and renderer binding proof after artwork approval"
+  ],
+  "notes": [
+    "Exterior and concourse no background NPCs.",
+    "Mechanical board DEMO illustrates the four statuses as a static tableau, not sequential animation.",
+    "Concourse and portrait background board at distant scale uses graphic marks rather than microtext. Actual state close view is explicit; decide if distant board state also needs variation during binding QA.",
+    "Panel images share identical DEMO selector.",
+    "Ticket slot no attempted microtext, same pale blue and red arrow motif as inspection.",
+    "Foreground independently layered, with 0/255 alpha; visual preview composite not a production asset."
+  ],
+  "files": {
+    "A01_exterior_v01_314x206.png": {
+      "dimensions": [
+        314,
+        206
+      ],
+      "mode": "RGB",
+      "sha256": "c793dc306f1507e3c474b5796fc088491a58b8f1b7e57de76e886e0ad77439b1",
+      "gitBlob": "bdbca4d9fd05fa012eab7cf1c633ea56e7e1142b",
+      "bytes": 52567,
+      "alpha": null,
+      "colors": 64
+    },
+    "A01_exterior_v01_4x.png": {
+      "dimensions": [
+        1256,
+        824
+      ],
+      "mode": "RGB",
+      "sha256": "3073e164e589097c46b8cad08a24ffa80f96b66e62fa106981e0a504ae855305",
+      "gitBlob": "8645c8e2d6c03dfa97a39223d8fdc02ba34f5694",
+      "bytes": 79836,
+      "alpha": null,
+      "colors": 64
+    },
+    "A02_concourse_v01_314x206.png": {
+      "dimensions": [
+        314,
+        206
+      ],
+      "mode": "RGB",
+      "sha256": "91e34b90f97d38c40476ef025689fb2445b8c906f9e8c24ce50dbc5ef5b644af",
+      "gitBlob": "c9c352c6cd510e2f76843ff25aa268a7159d18ee",
+      "bytes": 60817,
+      "alpha": null,
+      "colors": 64
+    },
+    "A02_concourse_v01_4x.png": {
+      "dimensions": [
+        1256,
+        824
+      ],
+      "mode": "RGB",
+      "sha256": "3cd4c03c1e8d4042f652092dc722e3b3079d144f5ad6c86df000d75bddd6efca",
+      "gitBlob": "9406cc8cf76faf83c1dabac45b6aad5edb167a78",
+      "bytes": 89538,
+      "alpha": null,
+      "colors": 64
+    },
+    "A04a_departures_demo_v01_314x206.png": {
+      "dimensions": [
+        314,
+        206
+      ],
+      "mode": "RGB",
+      "sha256": "f3acf8fcd7d2aa4854c0d260ec62e678ab7f834c092260d4568bc36806ff7b15",
+      "gitBlob": "19602f9c631fd119de17ca3f06d5dc6c8d524ce7",
+      "bytes": 45254,
+      "alpha": null,
+      "colors": 65
+    },
+    "A04a_departures_demo_v01_4x.png": {
+      "dimensions": [
+        1256,
+        824
+      ],
+      "mode": "RGB",
+      "sha256": "fa1a034429998fe64721e0cfb63637af49e25f1bc0d0cb22c8dbf07e7094611a",
+      "gitBlob": "2668b71d7a9c52e6ce7a599483f1f29a6066b306",
+      "bytes": 70235,
+      "alpha": null,
+      "colors": 65
+    },
+    "A04b_departures_actual_v01_314x206.png": {
+      "dimensions": [
+        314,
+        206
+      ],
+      "mode": "RGB",
+      "sha256": "1f2a0b8df3a8292e7ddcc931b310605831d635c7534368d0450d0195febd71ee",
+      "gitBlob": "70c9a26a76939553a87547aa0f68f37e6f133fac",
+      "bytes": 45319,
+      "alpha": null,
+      "colors": 65
+    },
+    "A04b_departures_actual_v01_4x.png": {
+      "dimensions": [
+        1256,
+        824
+      ],
+      "mode": "RGB",
+      "sha256": "60c5116bc94416a8fb2cd4252f16711273ada057f5c593529115db547b67ad34",
+      "gitBlob": "841cf47b71c1892db25f3da24b2012eddfbb7427",
+      "bytes": 70439,
+      "alpha": null,
+      "colors": 65
+    },
+    "A05a_panel_screwdriver_present_v01_314x206.png": {
+      "dimensions": [
+        314,
+        206
+      ],
+      "mode": "RGB",
+      "sha256": "0233227d241285bcdb4d677b4c23569f130457eb0163eb5a8087209acba01f66",
+      "gitBlob": "f1910165cdb63c15b53239d7eb7323ab8775728f",
+      "bytes": 64161,
+      "alpha": null,
+      "colors": 80
+    },
+    "A05a_panel_screwdriver_present_v01_4x.png": {
+      "dimensions": [
+        1256,
+        824
+      ],
+      "mode": "RGB",
+      "sha256": "dae473ae2e3100e992a81997c65f0f81b82f8dd80447fd6d795b1bcf84ac48b3",
+      "gitBlob": "01c2f7e6c0efc7645a5196a4279dfa367d90b6bd",
+      "bytes": 95838,
+      "alpha": null,
+      "colors": 80
+    },
+    "A05b_panel_screwdriver_absent_v01_314x206.png": {
+      "dimensions": [
+        314,
+        206
+      ],
+      "mode": "RGB",
+      "sha256": "8ab8d63fab0e791baffa2d9ad52982b52803bae4fe0d45787c25e5dcd654bbea",
+      "gitBlob": "4c496d440b0bcc398cfc399cdf541b6d3e2c86ba",
+      "bytes": 64072,
+      "alpha": null,
+      "colors": 75
+    },
+    "A05b_panel_screwdriver_absent_v01_4x.png": {
+      "dimensions": [
+        1256,
+        824
+      ],
+      "mode": "RGB",
+      "sha256": "7140de1343e7d244655779e02458c268aed917763031e3682aafe69fdb5cc0e1",
+      "gitBlob": "ea2c1f7399668cc94df0f7509f48c4416d9edcbc",
+      "bytes": 95744,
+      "alpha": null,
+      "colors": 75
+    },
+    "CH7_batch_A_main_review_1x.png": {
+      "dimensions": [
+        942,
+        464
+      ],
+      "mode": "RGB",
+      "sha256": "07d4634395ae2bf3a5897f47a5ea52fbed713eb969e308d34344e27abbc329f0",
+      "gitBlob": "3cb6636bc1193097fbd3e0bed5627a1b99bb69b1",
+      "bytes": 292410,
+      "alpha": null,
+      "colors": 466
+    },
+    "I01a_single_journey_ticket_slot_v01_4x.png": {
+      "dimensions": [
+        384,
+        384
+      ],
+      "mode": "RGBA",
+      "sha256": "e7396506233e38f0991e3e11edab056965623570d3f1a005d69b0993424cc88b",
+      "gitBlob": "07f33b9b7d65b53bff59b591e65b1cbb4b938c88",
+      "bytes": 5883,
+      "alpha": [
+        0,
+        255
+      ],
+      "colors": 433
+    },
+    "I01a_single_journey_ticket_slot_v01_96x96.png": {
+      "dimensions": [
+        96,
+        96
+      ],
+      "mode": "RGBA",
+      "sha256": "24025fa61d0a171dd1688081144750820e3068425cbd30db53ca918389445b36",
+      "gitBlob": "388c0167f99fa56f838b1cdfc2919e80b4ee2c2b",
+      "bytes": 3594,
+      "alpha": [
+        0,
+        255
+      ],
+      "colors": 433
+    },
+    "I01b_single_journey_ticket_inspect_v01_565x451.png": {
+      "dimensions": [
+        565,
+        451
+      ],
+      "mode": "RGB",
+      "sha256": "c8e8bf78cfcd89fc2350b1eb6d5dac6bcf6edfdf16a3b6c9c4a32d19d843c978",
+      "gitBlob": "b3dfb57f58cc10414d76e8be649d26644ad7fceb",
+      "bytes": 226773,
+      "alpha": null,
+      "colors": 12961
+    },
+    "P01_information_attendant_composite_v01_564x278.png": {
+      "dimensions": [
+        564,
+        278
+      ],
+      "mode": "RGB",
+      "sha256": "6374abfd5be15378a6bef7653a615bb0bc2b0fd4b8f4efab93cbe2c08e42eb17",
+      "gitBlob": "b1fbf6fd5c9fb117023635f311e8bc9cb644f769",
+      "bytes": 155725,
+      "alpha": null,
+      "colors": 10924
+    },
+    "P01a_information_desk_bg_v01_564x278.png": {
+      "dimensions": [
+        564,
+        278
+      ],
+      "mode": "RGB",
+      "sha256": "6c4f9a5059b809866a4cad3d6bcf942bb2e8e9e8204b67b1a3d735d09b6b667d",
+      "gitBlob": "2629dba3fcfcd796c307e5080c972c96b8134887",
+      "bytes": 117256,
+      "alpha": null,
+      "colors": 96
+    },
+    "P01b_information_attendant_fg_v01_564x278.png": {
+      "dimensions": [
+        564,
+        278
+      ],
+      "mode": "RGBA",
+      "sha256": "9fdc4da92d0578548c5d9be67b25656e9044fbc66716ed711793707a4351ca40",
+      "gitBlob": "0d2b7dde2710a158b4ca1015ad547a0149dc29fa",
+      "bytes": 78666,
+      "alpha": [
+        0,
+        255
+      ],
+      "colors": 10829
+    }
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "schema": "ch7-D01-taxi-stand-review-v1",
+  "date": "2026-12-17",
+  "sourceCommit": "5d3af8798888c6105977cd59806e09704e03d79a",
+  "status": "candidate-pending-owner-review",
+  "notForGameplay": true,
+  "native": {
+    "path": "D01_taxi_stand_v01_314x206.png",
+    "bytes": 78257,
+    "sha256": "8329a136fa7d74294d010dca9e16501f51c148a91bc71f592a3e9227eaadc261",
+    "gitBlob": "c4f84449ecb6f9f9cb2612f4ebcd1cfb4e34afa1"
+  },
+  "preview": {
+    "path": "D01_taxi_stand_v01_4x.png",
+    "bytes": 112369,
+    "sha256": "bdce5e1754f1a2ff54a4857d5bd9524bd2d595813426f2e10eb82162e94e31fa",
+    "gitBlob": "d00a49b68a2aaee0f261364adfe0da414d75f57a"
+  },
+  "nativeDimensions": [
+    314,
+    206
+  ],
+  "previewDimensions": [
+    1256,
+    824
+  ],
+  "letteringDeltaPixels": 1899,
+  "letteringDeltaMask": {
+    "path": "native_lettering_delta_mask_314x206.png",
+    "bytes": 493,
+    "sha256": "af6397fd5bddc9dd9c9239401dfdbb637640f55aff302278b7d061dbb2b31005",
+    "gitBlob": "36463fbf471bab6381a9f1655a56b3dbadb40fa5"
+  },
+  "letteringAllowedMask": {
+    "path": "native_lettering_allowed_mask_314x206.png",
+    "bytes": 241,
+    "sha256": "3e6ada0fc870dd508b11db1a265eb9b5ac42ab46afd477c0462c4d31552a7165",
+    "gitBlob": "ee8f1087af3803c520d99b88b3de27b1e4816cb5"
+  },
+  "paletteColors": 96,
+  "method": "Built-in ImageGen independent camera with approved B01 architecture reference; nearest-neighbor native sampling, adaptive96 environmental palette preserving distinct yellow vehicle ramp and teal/cream/chrome; no dithering. Nearest AVAILABLE roof sign enlarged locally and service-area qualifier and board heading set in explicit native3x5 glyphs; separate masks preserve vehicle/background outside those edits.",
+  "checks": {
+    "exactNN4x": true,
+    "threeMatchingYellowTaxis": true,
+    "creamRoofsAndChrome": true,
+    "noPeople": true,
+    "noVisibleDriverYet": true,
+    "mapGreenBase": true,
+    "noPersistentYellowExpansion": true,
+    "canopyFareAndMapSigns": true
+  },
+  "notes": [
+    "New D pilot only; yellow fleet and canopy await visual approval.",
+    "Humanoid Model C driver and ordinary wheel cab reserved for D02/D03, distinct from demonstration-car integrated panel.",
+    "Expanded map state is momentary and separately reviewed at Focus/trigger stage; no new flags or runtime predicates."
+  ]
+}

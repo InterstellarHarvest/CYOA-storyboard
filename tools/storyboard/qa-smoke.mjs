@@ -97,7 +97,9 @@ for(const record of productionRecords.filter(r=>r.status==='generated')){
 // Chapter 5 B30 intentionally aliases seventeen already-approved park scenes.
 // Keep the original nine reused records intact while admitting those aliases;
 // check-canon and the B31/B32 art audits pin their exact selected sources.
-assert.equal(productionRecords.filter(r=>r.status==='reused').length,9+17,'nine pre-Chapter 5 reuses plus seventeen intentional Chapter 5 scene aliases');
+// Chapter 7 reuses three approved scenes under other scene ids (information desk, sidewalks, pneumatic receiving).
+assert.equal(productionRecords.filter(r=>r.status==='reused').length,9+17+3,'nine pre-Chapter 5 reuses, seventeen intentional Chapter 5 scene aliases and three Chapter 7 scene reuses');
+assert.deepEqual(Object.entries(artwork.scenes).filter(([id,r])=>id.startsWith('transportation/')&&r.status==='reused').map(([id])=>id).sort(),['transportation/information_desk','transportation/pneumatic_receiving','transportation/sidewalks'],'Chapter 7 has exactly three scene reuses');
 assert.equal(Object.entries(artwork.scenes).filter(([id,r])=>id.startsWith('security_park/')&&r.status==='reused').length,17,'Chapter 5 has exactly seventeen intentional scene aliases');
 assert.deepEqual(['wedding_entry','refreshment_table','bridal_corridor','freight_lift'].map(k=>artwork.scenes['grand_bellevue/'+k]?.status),['reused','reused','reused','reused'],'Chapter 4 C3 reuse keys are registered reused');
 assert.equal(artwork.deathScreens['house_of_tomorrow/rest_assured_voluntary'],undefined,'one shared Rest Assured death record (owner ruling docs/104), no per-cause duplicate');
@@ -171,7 +173,14 @@ assert.ok(artwork.scenes['biology_park/conveniences_bureau'].notes.includes('SHA
 assert.equal(artwork.scenes['pavilion/human_behavior_workshop']?.assetPath,null,'workshop art pending');
 // Public storyboard intentionally mirrors metadata, not private generated images.
 
-for(const portrait of Object.values(artwork.portraits)){
+for(const [portraitId,portrait] of Object.entries(artwork.portraits)){
+  if(portrait.format==='opaque-complete'&&portraitId.startsWith('ch7_')){
+    // Chapter 7 machine voice (storyboard docs/158): one complete opaque view per conversation location; approved with no
+    // production path until the gameplay reconciliation, then integrated at exactly its suggested file.
+    assert.ok(Object.values(portrait.views||{}).length>=1,'Chapter 7 machine voice uses complete opaque views');
+    assert.ok(Object.values(portrait.views).every((view)=>(view.status==='approved'&&view.assetPath===null)||(view.status==='integrated'&&view.assetPath===view.suggestedFilename)),'Chapter 7 opaque views approved or integrated');
+    continue;
+  }
   if(portrait.format==='opaque-complete'){
     assert.ok(Object.values(portrait.views||{}).length>=1,'House intercom uses complete scene-specific opaque views');
     assert.ok(Object.entries(portrait.views).every(([k,view])=>houseBriefViews.includes(k)||(view.status==='integrated'&&view.assetPath)),'all selected House portrait views integrated');
@@ -277,8 +286,20 @@ assert.equal(chapters[6].development.notForGameplay,false,'Chapter 6 is consumed
  const arrivalReads=JSON.stringify(chapters[6].nodes.ch6_arrival.text);
  for(const r of Object.values(exits5).filter(r=>r!=='service_road'))assert.ok(arrivalReads.includes('["ch5_exit_route","'+r+'"]'),'ch6_arrival has an opening variant for '+r);
  for(const a of ['launched','walked'])assert.ok(arrivalReads.includes('["ch5_exit_approach","'+a+'"]'),'ch6_arrival has the service-road '+a+' opening variant');
- assert.ok(Object.values(chapters[6].nodes).every(n=>!(n.choices||[]).some(c=>c.chapter)),'no Chapter 6 card leaves the chapter (no Chapter 7)');
- assert.ok(Object.values(chapters[6].nodes).filter(n=>n.end).every(n=>n.choices.length===1&&n.choices[0].restart===true),'every Chapter 6 ending offers BEGIN AGAIN');
+ // Chapter 6 -> 7 hand-off (storyboard docs/158; game docs/116): exactly the four surviving departures leave Chapter 6, each with
+ // one CONTINUE into chapter-07 keeping its ch6_exit_route effect; every fatal ending keeps BEGIN AGAIN.
+ const exits6={ch6_exit_public_walkway:'public_walkway',ch6_exit_exhibition_side:'exhibition_side',ch6_exit_staff_passage:'staff_passage',ch6_exit_dispatch_road:'dispatch_road'};
+ const leaving6=Object.entries(chapters[6].nodes).filter(([,n])=>(n.choices||[]).some(c=>c.chapter)).map(([id])=>id).sort();
+ assert.deepEqual(leaving6,Object.keys(exits6).sort(),'only the four surviving departures leave Chapter 6');
+ for(const [id,route] of Object.entries(exits6)){const n=chapters[6].nodes[id];assert.deepEqual(n.choices,[{id:'continue_to_chapter_07_'+id,kind:'continue',text:'CONTINUE',chapter:'chapter-07'}],id+' hands off with one CONTINUE');assert.deepEqual(n.effects,{set:{ch6_exit_route:route}},id+' keeps its exit route');}
+ assert.ok(Object.values(chapters[6].nodes).filter(n=>n.end&&n.deathPopup).every(n=>n.choices.length===1&&n.choices[0].restart===true),'every Chapter 6 fatal ending offers BEGIN AGAIN');
+ const ch7=chapters.find(c=>c&&c.start==='ch7_arrival');
+ assert.ok(ch7&&ch7.development.notForGameplay===false,'Chapter 7 is consumed by the gameplay integration');
+ const arrival7=JSON.stringify(ch7.nodes.ch7_arrival.text);
+ for(const r of Object.values(exits6))assert.ok(arrival7.includes('["ch6_exit_route","'+r+'"]'),'ch7_arrival has an opening variant for '+r);
+ assert.ok(Object.values(ch7.nodes).every(n=>!(n.choices||[]).some(c=>c.chapter)),'no Chapter 7 card leaves the chapter (no Chapter 8)');
+ assert.ok(Object.values(ch7.nodes).filter(n=>n.end).every(n=>n.choices.length===1&&n.choices[0].restart===true),'every Chapter 7 ending offers BEGIN AGAIN');
+ assert.deepEqual(Object.values(ch7.nodes).filter(n=>n.deathPopup).map(n=>n.deathPopup.status),Array(8).fill('owner-approved'),'the eight Chapter 7 popups are owner-approved (receipt 2026-12-19)');
  // Owner ruling 2026-12-09 (docs/156): the seven Chapter 6 fatal popups are owner-approved as authored.
  assert.deepEqual(Object.values(chapters[6].nodes).filter(n=>n.deathPopup).map(n=>n.deathPopup.status),Array(7).fill('owner-approved'),'the seven Chapter 6 popups are owner-approved');}
 assert.deepEqual(layoutSource.chapters['chapter-06'].timeline.incidents.flatMap(g=>g.nodes).slice().sort(),Object.keys(chapters[6].nodes).sort(),'Chapter 6 timeline covers every node once');

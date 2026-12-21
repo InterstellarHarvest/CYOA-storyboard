@@ -113,7 +113,8 @@ async function run(name, base) {
   const cls = (id) => (cards.find((c) => c.id === id) || {}).cls || '';
   check(b, 'start card ' + ch6.start + ' marked', /\bstart\b/.test(cls(ch6.start)));
   const fatal = Object.keys(N).filter((k) => N[k].deathPopup), surv = Object.keys(N).filter((k) => N[k].end && !N[k].deathPopup);
-  check(b, 'seven fatal cards styled fatal, four departures styled surviving', fatal.length === 7 && fatal.every((k) => /\bfatal\b/.test(cls(k))) && surv.length === 4 && surv.every((k) => /\bsurvivor\b/.test(cls(k)) && !/\bfatal\b/.test(cls(k))));
+  // docs/158: the four departures hand off into Chapter 7, so the viewer draws them as chapter exits (as Chapter 5's).
+  check(b, 'seven fatal cards styled fatal, four departures styled as chapter exits into Chapter 7', fatal.length === 7 && fatal.every((k) => /\bfatal\b/.test(cls(k))) && surv.length === 4 && surv.every((k) => /\bexit\b/.test(cls(k)) && !/\bfatal\b/.test(cls(k))));
   await shot('01_chapter_start');
 
   // 2. Every node's artwork references.

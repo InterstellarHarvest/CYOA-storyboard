@@ -1,0 +1,95 @@
+{
+  "schema": "ch7-style-calibration-pilot-v1",
+  "date": "2026-12-17",
+  "parent": "9d2c1079fadef3a9fc58cc7445f48a89e7bd5d3d",
+  "branch": "art/ch07-going-nowhere-review-20261216",
+  "ownerFeedback": "things are starting to get blurry from too much detail and wide palettes",
+  "status": "style-calibration-pending-owner-review",
+  "scope": "Independent test only: no approved or existing candidate PNGs replaced, no canonical binding or gameplay changes.",
+  "auditMethod": "Count unique native RGB values in actual 314×206 PNGs, without converting preview images or sampling. Counts are indicators, not aesthetic-quality thresholds.",
+  "counts": {
+    "Ch2 formal entrance": 61,
+    "Ch5 demonstration yard": 40,
+    "Ch6 cafeteria": 80,
+    "Ch7 A01 exterior": 64,
+    "Ch7 A02 concourse": 68,
+    "Ch7 B01 promenade": 38042,
+    "Ch7 B03 leisurely sidewalk": 35078,
+    "Ch7 B06 executive sidewalk": 33890,
+    "Ch7 B09 automobile approach": 41739,
+    "Ch7 B10 lost property": 32769,
+    "Ch7 C01 automobile": 38274,
+    "Ch7 C02 stationary cabin": 32511,
+    "C03 v01 toilet reveal": 34515,
+    "C03e v01 underseat": 30484,
+    "C03a v01 availability": 34523,
+    "C03b v01 rising water": 34518,
+    "C03c v01 manual selector": 34517,
+    "C03d v01 purge selector": 34508,
+    "C04a v01 sanitation": 35071,
+    "C04b v01 purge warning": 34691,
+    "C04c v01 obstruction": 34809,
+    "C03 calibration": 96,
+    "C03e calibration": 94
+  },
+  "pilotFiles": [
+    {
+      "path": "docs/chapter-07/artwork/review/style-calibration-20261217/C03_wide_balanced_314x206.png",
+      "sha": "94c9eb3f62dfe6ceed40bbfb26b4cba4ad315fb5",
+      "sha256": "798a0f0a031b690bded5e8698d954eec36e04bf8800cf469bdf42706d7aec547",
+      "size": 77765
+    },
+    {
+      "path": "docs/chapter-07/artwork/review/style-calibration-20261217/C03_wide_balanced_4x.png",
+      "sha": "ec4a6af1a3ea7c5e44f21df0ae4437988d51c70b",
+      "sha256": "4a11fe177749745447ff51b1d398846182343ffd8826506c4960ed40101270a5",
+      "size": 112713
+    },
+    {
+      "path": "docs/chapter-07/artwork/review/style-calibration-20261217/C03e_underseat_balanced_314x206.png",
+      "sha": "7e397a13b830eb6edd80abb2459752b47bc79650",
+      "sha256": "774bf9e5b265c47000b4cbcb80dba587305da0e9fb5393f46e3772f2b5064ab2",
+      "size": 61517
+    },
+    {
+      "path": "docs/chapter-07/artwork/review/style-calibration-20261217/C03e_underseat_balanced_4x.png",
+      "sha": "b1c7ab05ad6f63f918374ee21790577d2e934840",
+      "sha256": "b167f71f01557ee7530bcb89ea228a588b21f78586ee2173c4531c2d212747b7",
+      "size": 90930
+    },
+    {
+      "path": "docs/chapter-07/artwork/review/style-calibration-20261217/C03_style_comparison_2x.png",
+      "sha": "c780b7c21ebcaf744936eaed1203b36d5218524c",
+      "sha256": "6415da79bf8662242105a8ed0d2918e7a1c6824d1f21b25fa0368281f98b3c77",
+      "size": 521559
+    },
+    {
+      "path": "docs/chapter-07/artwork/review/style-calibration-20261217/shared_palette.json",
+      "sha": "d680c9aa7a07c68774abfdafa46831315ae2f1d6",
+      "sha256": "0a09a32afbdfccc3ceff36151890effa6878b41e111668d424d19c788ab10d81",
+      "size": 1635
+    }
+  ],
+  "reviewChecks": {
+    "nativeRGB": true,
+    "exact314x206": true,
+    "exactNearestNeighbor4x": true,
+    "sharedPalette": "96 representative colors including preserved signal accents; wide uses 96, underseat 94",
+    "nativeTextAndSelectorReused": "Existing glyph and three-tick selector pixel regions used as targeted continuity patches and remapped to shared palette."
+  },
+  "method": [
+    "Compared actual earlier approved Chapters 2, 5, 6 references, and existing Ch7 A/B/C native samples.",
+    "Built-in image generator redrew two style candidates with the prior composition and explicit earlier chapter references, reducing material texture and thin detail, followed by a second balanced pass to avoid overly flat/coarse pilot.",
+    "Native nearest-neighbor sampling, no LANCZOS; calibrated common material palette with retained greens, red, amber, brass and sky accents, no added dithering; preserve prior panel glyph and selector layout through localized native source reuse.",
+    "Inspect all at native 1× and exact 4×. Use connected pixel clusters and discrete shading, not color counts alone."
+  ],
+  "prompts": [
+    "Wide and underseat redraws: preserve physical layout/camera and muted color families; first simplify to many fewer pipes/seams/rivets with 3–5 ramps, then balanced pass using true Ch2/Ch6 314×206 anchors with 4–7 stepped material ramps, preserve meaningful joints and curvature but reject oversized logical blocks, smooth gradients and microtexture. Preserve single slotted selector and three ticks, period geometry, no occupant/driver."
+  ],
+  "proposedGates": [
+    "Use previous chapters (typically 40–80 colors, sometimes more) and accepted A as references; do not force a universal 64 or 96 target. Any main scene with hundreds/thousands of distinct colors is a style-review flag, and no automatic acceptance of downscaled illustration.",
+    "Inspect 1× before 4×; crisp coherent clusters, clear planned labels, distinct material/NPC ramps; use exact nearest-neighbor, no interpolated previews, no noisy dithering, no microtexture or photo-gradients.",
+    "Audit and treat connected scene families as a unit. Need owner review before re-rendering previously approved B1/B2 or C1/C2. For now C03/C04 v01 pending style correction; C05 on hold."
+  ],
+  "decisionNeeded": "Approve or refine the balanced pilot. Recommend remaster C1/C2 cabin and re-derive C03/C04 together to avoid state-frame jumps; separately audit B1/B2 approved high-color samples before any changes."
+}

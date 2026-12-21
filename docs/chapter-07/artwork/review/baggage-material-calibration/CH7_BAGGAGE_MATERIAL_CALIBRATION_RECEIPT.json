@@ -1,0 +1,1687 @@
+{
+  "schema": "ch7-baggage-material-calibration-v2",
+  "sourceCommit": "f3d75a8ef1735107d04abdaf53b66f33abc41d45",
+  "ownerFeedback": "colors of some items is flat because palette is limited",
+  "status": "candidate-pending-owner-review",
+  "notForGameplay": true,
+  "artwork": {
+    "exhibit": {
+      "native": {
+        "path": "G01_baggage_exhibit_v02_material_ramps_314x206.png",
+        "bytes": 72464,
+        "sha256": "7c914a6764125ab5d55d950484eeeb5c0b4009524761ce206cc6eef5e0a99e8a",
+        "gitBlob": "7f63192e1b30a61af312d402c3e3d731699f7e48"
+      },
+      "nativeDimensions": [
+        314,
+        206
+      ],
+      "format": "RGB",
+      "colors": 118,
+      "exactNearest": true,
+      "preview4x": {
+        "path": "G01_baggage_exhibit_v02_material_ramps_4x.png",
+        "bytes": 105489,
+        "sha256": "7b6233ea34eae5c08247a1adffd9ec324e839570bf6d67ac0ab2ee6f5e2d0cd4",
+        "gitBlob": "02d01bd3d1938040e92646f81ad9b658c581eb6e"
+      },
+      "materialProof": {
+        "changedPixels": 1894,
+        "allowedMask": {
+          "path": "qa/exhibit_material_allowed.png",
+          "bytes": 630,
+          "sha256": "e0fda3cba81749442b4cefc787ba6c7319277b555245c4ff510d8f09d11906e5",
+          "gitBlob": "fdacfa598571b006b17ce31f55d87ef1c3fc9a3f"
+        },
+        "deltaMask": {
+          "path": "qa/exhibit_material_delta.png",
+          "bytes": 630,
+          "sha256": "e0fda3cba81749442b4cefc787ba6c7319277b555245c4ff510d8f09d11906e5",
+          "gitBlob": "fdacfa598571b006b17ce31f55d87ef1c3fc9a3f"
+        },
+        "exactOutsideMask": true,
+        "props": [
+          {
+            "id": "brown_inlet",
+            "group": "chestnut",
+            "treatedPixels": 329,
+            "applied": true,
+            "beforeUniqueColors": 21,
+            "afterUniqueColors": 11,
+            "sourceMAEbefore": 16.86,
+            "sourceMAEafter": 6.08,
+            "proposedMAE": 6.08
+          },
+          {
+            "id": "gold_turntable",
+            "group": "gold",
+            "treatedPixels": 378,
+            "applied": false,
+            "beforeUniqueColors": 27,
+            "afterUniqueColors": 27,
+            "sourceMAEbefore": 9.95,
+            "sourceMAEafter": 9.95,
+            "proposedMAE": 11.26
+          },
+          {
+            "id": "brown_outlet",
+            "group": "chestnut",
+            "treatedPixels": 366,
+            "applied": true,
+            "beforeUniqueColors": 35,
+            "afterUniqueColors": 12,
+            "sourceMAEbefore": 15.61,
+            "sourceMAEafter": 7.84,
+            "proposedMAE": 7.84
+          },
+          {
+            "id": "red_foreground",
+            "group": "red",
+            "treatedPixels": 656,
+            "applied": true,
+            "beforeUniqueColors": 35,
+            "afterUniqueColors": 9,
+            "sourceMAEbefore": 18.54,
+            "sourceMAEafter": 9.52,
+            "proposedMAE": 9.52
+          },
+          {
+            "id": "teal_foreground",
+            "group": "teal",
+            "treatedPixels": 642,
+            "applied": false,
+            "beforeUniqueColors": 32,
+            "afterUniqueColors": 32,
+            "sourceMAEbefore": 6.99,
+            "sourceMAEafter": 6.99,
+            "proposedMAE": 9.1
+          },
+          {
+            "id": "cream_foreground",
+            "group": "cream",
+            "treatedPixels": 543,
+            "applied": true,
+            "beforeUniqueColors": 34,
+            "afterUniqueColors": 7,
+            "sourceMAEbefore": 7.45,
+            "sourceMAEafter": 6.38,
+            "proposedMAE": 6.38
+          }
+        ]
+      }
+    },
+    "ready": {
+      "native": {
+        "path": "G02a_intake_demo_ready_v02_material_ramps_314x206.png",
+        "bytes": 69043,
+        "sha256": "bc27d39153fdce5ed8e0dbf9d865653cd815167d2bd8a9b2e87670f087f56c11",
+        "gitBlob": "d595e8639692dc973af233f69139b8cc336afa05"
+      },
+      "nativeDimensions": [
+        314,
+        206
+      ],
+      "format": "RGB",
+      "colors": 105,
+      "exactNearest": true,
+      "preview4x": {
+        "path": "G02a_intake_demo_ready_v02_material_ramps_4x.png",
+        "bytes": 102338,
+        "sha256": "fc3e30331ab311407b8dfa804b74268acf5934ef898783edd5fe145f0694925e",
+        "gitBlob": "19e2f677d04975d578b67bf0275a293181079176"
+      },
+      "materialProof": {
+        "changedPixels": 1642,
+        "allowedMask": {
+          "path": "qa/ready_material_allowed.png",
+          "bytes": 386,
+          "sha256": "355e5e4f26c074f588849b179b17afecfe1deeb442bfe2d95ae1541544d4dbb3",
+          "gitBlob": "0f3b0eb31c6dc7529722aa59a4680ffafaffb8cc"
+        },
+        "deltaMask": {
+          "path": "qa/ready_material_delta.png",
+          "bytes": 386,
+          "sha256": "355e5e4f26c074f588849b179b17afecfe1deeb442bfe2d95ae1541544d4dbb3",
+          "gitBlob": "0f3b0eb31c6dc7529722aa59a4680ffafaffb8cc"
+        },
+        "exactOutsideMask": true,
+        "props": [
+          {
+            "id": "demo_case",
+            "group": "chestnut",
+            "treatedPixels": 1642,
+            "applied": true,
+            "beforeUniqueColors": 31,
+            "afterUniqueColors": 14,
+            "sourceMAEbefore": 15.37,
+            "sourceMAEafter": 9.12,
+            "proposedMAE": 9.12
+          }
+        ]
+      }
+    },
+    "carouselBase": {
+      "native": {
+        "path": "G03a_collection_carousel_v02_material_ramps_314x206.png",
+        "bytes": 76262,
+        "sha256": "0525ff0b60363e4757552b99f20fd19504408e506ac9b47d3cbdc54cbaf14fe3",
+        "gitBlob": "4991ae3a8c6741663ba100e99be82b61875db7d2"
+      },
+      "nativeDimensions": [
+        314,
+        206
+      ],
+      "format": "RGB",
+      "colors": 114,
+      "exactNearest": true,
+      "preview4x": {
+        "path": "G03a_collection_carousel_v02_material_ramps_4x.png",
+        "bytes": 111557,
+        "sha256": "fdfdd8e8337db9c2a4eaec39c8f3bfb33255c9c9155ed335ae59f1d5cb735c40",
+        "gitBlob": "3d6e4fd5e655604d19c12636d03080c3fa6eaa0c"
+      },
+      "materialProof": {
+        "changedPixels": 1394,
+        "allowedMask": {
+          "path": "qa/carouselBase_material_allowed.png",
+          "bytes": 449,
+          "sha256": "912fd4ed3c4427014d4db5bbe2cdccc6bf2cae10641277f3ce897729415e0ddc",
+          "gitBlob": "a6f20a7a1fbdf92e9a1628e1bb19315ab20c180e"
+        },
+        "deltaMask": {
+          "path": "qa/carouselBase_material_delta.png",
+          "bytes": 449,
+          "sha256": "912fd4ed3c4427014d4db5bbe2cdccc6bf2cae10641277f3ce897729415e0ddc",
+          "gitBlob": "a6f20a7a1fbdf92e9a1628e1bb19315ab20c180e"
+        },
+        "exactOutsideMask": true,
+        "props": [
+          {
+            "id": "red",
+            "group": "red",
+            "treatedPixels": 535,
+            "applied": true,
+            "beforeUniqueColors": 31,
+            "afterUniqueColors": 7,
+            "sourceMAEbefore": 13.93,
+            "sourceMAEafter": 8.44,
+            "proposedMAE": 8.44
+          },
+          {
+            "id": "teal",
+            "group": "teal",
+            "treatedPixels": 374,
+            "applied": false,
+            "beforeUniqueColors": 21,
+            "afterUniqueColors": 21,
+            "sourceMAEbefore": 6.38,
+            "sourceMAEafter": 6.38,
+            "proposedMAE": 7.25
+          },
+          {
+            "id": "cream",
+            "group": "cream",
+            "treatedPixels": 714,
+            "applied": false,
+            "beforeUniqueColors": 50,
+            "afterUniqueColors": 50,
+            "sourceMAEbefore": 5.77,
+            "sourceMAEafter": 5.77,
+            "proposedMAE": 6.18
+          },
+          {
+            "id": "gold",
+            "group": "gold",
+            "treatedPixels": 485,
+            "applied": true,
+            "beforeUniqueColors": 25,
+            "afterUniqueColors": 8,
+            "sourceMAEbefore": 33.22,
+            "sourceMAEafter": 8.99,
+            "proposedMAE": 8.99
+          },
+          {
+            "id": "unclaimed_teal",
+            "group": "teal",
+            "treatedPixels": 184,
+            "applied": false,
+            "beforeUniqueColors": 19,
+            "afterUniqueColors": 19,
+            "sourceMAEbefore": 5.72,
+            "sourceMAEafter": 5.72,
+            "proposedMAE": 8.13
+          },
+          {
+            "id": "unclaimed_cream",
+            "group": "cream",
+            "treatedPixels": 241,
+            "applied": false,
+            "beforeUniqueColors": 41,
+            "afterUniqueColors": 41,
+            "sourceMAEbefore": 5.86,
+            "sourceMAEafter": 5.86,
+            "proposedMAE": 9.62
+          },
+          {
+            "id": "unclaimed_brown",
+            "group": "chestnut",
+            "treatedPixels": 374,
+            "applied": true,
+            "beforeUniqueColors": 40,
+            "afterUniqueColors": 9,
+            "sourceMAEbefore": 14.49,
+            "sourceMAEafter": 10.42,
+            "proposedMAE": 10.42
+          }
+        ]
+      }
+    },
+    "sorting": {
+      "native": {
+        "path": "G04_industrial_baggage_sorting_v02_material_ramps_314x206.png",
+        "bytes": 86681,
+        "sha256": "51145c5afb01f66d7edf42dfd2346e89255e90def7de5bbd1cea6aeb259789cb",
+        "gitBlob": "841e118f3118d31ba16ee93c71ac6edb67bb4c27"
+      },
+      "nativeDimensions": [
+        314,
+        206
+      ],
+      "format": "RGB",
+      "colors": 110,
+      "exactNearest": true,
+      "preview4x": {
+        "path": "G04_industrial_baggage_sorting_v02_material_ramps_4x.png",
+        "bytes": 124872,
+        "sha256": "8d7a18c5b090cfb51171c7a1c1d8f24f8ab2700832269455c5792e793cbd6f19",
+        "gitBlob": "cac4d65ffa1a947188a92681077889be87901669"
+      },
+      "materialProof": {
+        "changedPixels": 2257,
+        "allowedMask": {
+          "path": "qa/sorting_material_allowed.png",
+          "bytes": 786,
+          "sha256": "59fa60029036383f557b7902c221bc6f2607776e4217bd18fa8a272b32324dd0",
+          "gitBlob": "8b9ffa9c249ee50c91370df63a0b5842d10573ca"
+        },
+        "deltaMask": {
+          "path": "qa/sorting_material_delta.png",
+          "bytes": 786,
+          "sha256": "59fa60029036383f557b7902c221bc6f2607776e4217bd18fa8a272b32324dd0",
+          "gitBlob": "8b9ffa9c249ee50c91370df63a0b5842d10573ca"
+        },
+        "exactOutsideMask": true,
+        "props": [
+          {
+            "id": "industrial_brown_foreground",
+            "group": "industrialBrown",
+            "treatedPixels": 1486,
+            "applied": true,
+            "beforeUniqueColors": 36,
+            "afterUniqueColors": 11,
+            "sourceMAEbefore": 8.36,
+            "sourceMAEafter": 5.18,
+            "proposedMAE": 5.18
+          },
+          {
+            "id": "industry_blue",
+            "group": "industrialTeal",
+            "treatedPixels": 547,
+            "applied": true,
+            "beforeUniqueColors": 20,
+            "afterUniqueColors": 9,
+            "sourceMAEbefore": 10.8,
+            "sourceMAEafter": 3.66,
+            "proposedMAE": 3.66
+          },
+          {
+            "id": "industrial_brown_outbound",
+            "group": "industrialBrown",
+            "treatedPixels": 224,
+            "applied": true,
+            "beforeUniqueColors": 27,
+            "afterUniqueColors": 11,
+            "sourceMAEbefore": 10.68,
+            "sourceMAEafter": 8.79,
+            "proposedMAE": 8.79
+          }
+        ]
+      }
+    },
+    "sent": {
+      "native": {
+        "path": "G02b_intake_demo_sent_v02_reuse_314x206.png",
+        "bytes": 68424,
+        "sha256": "592f0e15cb239a19db5e1b318f51e5ccb4e827548e7dc5ed8d8cb3b458bb9f5e",
+        "gitBlob": "4eb9ea8f81d1053412e217f3b58358882353a6c3"
+      },
+      "nativeDimensions": [
+        314,
+        206
+      ],
+      "format": "RGB",
+      "colors": 92,
+      "exactNearest": true,
+      "preview4x": {
+        "path": "G02b_intake_demo_sent_v02_reuse_4x.png",
+        "bytes": 101535,
+        "sha256": "e1d5fa0d80c4f20f6e6c42fbfe24d157dee743050b29279657ce4a95e8425c9c",
+        "gitBlob": "f314e2001c77228661b8b51dadea30d3888896e2"
+      },
+      "changedPixels": 2671,
+      "allowedMask": {
+        "path": "qa/G02b_sent_allowed.png",
+        "bytes": 325,
+        "sha256": "8649b8205369af2fc4af74c08de789e8dbb61f0c7b1a0bfd69bd606371706cb8",
+        "gitBlob": "853b6d835c9232b0f57ea6d43f115a261416cd43"
+      },
+      "deltaMask": {
+        "path": "qa/G02b_sent_delta.png",
+        "bytes": 681,
+        "sha256": "88bc557c16bdc415b633fb6f43fd017b471dd601559e823d5409ce8a4e46553a",
+        "gitBlob": "b7260a427fa71ea38560f1fb340ebf87c8201142"
+      },
+      "exactOutsideMask": true,
+      "unchangedNativeReuse": true
+    },
+    "hatBefore": {
+      "native": {
+        "path": "G02c_fedora_test_demo_present_v02_material_ramps_314x206.png",
+        "bytes": 70031,
+        "sha256": "44dcb29cc72a3b65066af6cab463ab3080d2a36032206baa35d115d70c960155",
+        "gitBlob": "4bd06814ed52736ca4f9b2482350431655c67b89"
+      },
+      "nativeDimensions": [
+        314,
+        206
+      ],
+      "format": "RGB",
+      "colors": 116,
+      "exactNearest": true,
+      "preview4x": {
+        "path": "G02c_fedora_test_demo_present_v02_material_ramps_4x.png",
+        "bytes": 103607,
+        "sha256": "08b0839f0ccc8d756c052c505d1e28cb3810b56002ec514ca89843db50c597ab",
+        "gitBlob": "4b95a352254bf412b7de8c757767300d781b9369"
+      },
+      "changedPixels": 1022,
+      "allowedMask": {
+        "path": "qa/hatBefore_state_allowed.png",
+        "bytes": 225,
+        "sha256": "53ea48cd51252eb6defb67b53cb89dc43df8dc8bda2c508970292e140833feee",
+        "gitBlob": "6727b31afd33cce928cc2ab63228dc76a58c742b"
+      },
+      "deltaMask": {
+        "path": "qa/hatBefore_state_delta.png",
+        "bytes": 478,
+        "sha256": "afe4254e2b66067002afbb84ab44c90628b10f789558a676f800264b0faa6da5",
+        "gitBlob": "3227014510f6a87c5fbfe79eb1649292ef2280a1"
+      },
+      "exactOutsideMask": true,
+      "materialProof": {
+        "changedPixels": 341,
+        "allowedMask": {
+          "path": "qa/fedora_material_allowed.png",
+          "bytes": 290,
+          "sha256": "425bd4a335ea06e842c57b1fa4e92057b5a3641124eaf5631dc1851c740f5e68",
+          "gitBlob": "78d5c997176eca059eb75459bcc1f340e5a91948"
+        },
+        "deltaMask": {
+          "path": "qa/fedora_material_delta.png",
+          "bytes": 290,
+          "sha256": "425bd4a335ea06e842c57b1fa4e92057b5a3641124eaf5631dc1851c740f5e68",
+          "gitBlob": "78d5c997176eca059eb75459bcc1f340e5a91948"
+        },
+        "exactOutsideMask": true,
+        "props": [
+          {
+            "id": "approved_fedora",
+            "group": "fedora",
+            "treatedPixels": 341,
+            "applied": true,
+            "beforeUniqueColors": 5,
+            "afterUniqueColors": 11,
+            "sourceMAEbefore": 20.85,
+            "sourceMAEafter": 3.73,
+            "proposedMAE": 3.73
+          }
+        ]
+      },
+      "revisionDeltaProof": {
+        "changedPixels": 1983,
+        "allowedMask": {
+          "path": "qa/hatBefore_revision_allowed.png",
+          "bytes": 493,
+          "sha256": "f6c673a8e3418a1c116e1920ac555c9e410eeebf62835926c66e78de87212a3d",
+          "gitBlob": "ee8ec8e8b74b6584c55bbbe9133da730ec86a859"
+        },
+        "deltaMask": {
+          "path": "qa/hatBefore_revision_delta.png",
+          "bytes": 493,
+          "sha256": "f6c673a8e3418a1c116e1920ac555c9e410eeebf62835926c66e78de87212a3d",
+          "gitBlob": "ee8ec8e8b74b6584c55bbbe9133da730ec86a859"
+        },
+        "exactOutsideMask": true
+      }
+    },
+    "hatAfter": {
+      "native": {
+        "path": "G02d_fedora_test_demo_sent_v02_material_ramps_314x206.png",
+        "bytes": 69320,
+        "sha256": "a1705d1bd077ccd2478d22f3e0968b7452abbc88bb8cd06c2de17b7564604e4e",
+        "gitBlob": "1aa259de36f4975ccf2bfc7615dcb22a4871f2f4"
+      },
+      "nativeDimensions": [
+        314,
+        206
+      ],
+      "format": "RGB",
+      "colors": 103,
+      "exactNearest": true,
+      "preview4x": {
+        "path": "G02d_fedora_test_demo_sent_v02_material_ramps_4x.png",
+        "bytes": 102745,
+        "sha256": "3d19af848ff5a62b4f7e44bb8eef749f474158f163abb5564b56bd87d37855c2",
+        "gitBlob": "02295d65334d23dedc4547bc68497ac727361e89"
+      },
+      "changedPixels": 1022,
+      "allowedMask": {
+        "path": "qa/hatAfter_state_allowed.png",
+        "bytes": 225,
+        "sha256": "53ea48cd51252eb6defb67b53cb89dc43df8dc8bda2c508970292e140833feee",
+        "gitBlob": "6727b31afd33cce928cc2ab63228dc76a58c742b"
+      },
+      "deltaMask": {
+        "path": "qa/hatAfter_state_delta.png",
+        "bytes": 478,
+        "sha256": "afe4254e2b66067002afbb84ab44c90628b10f789558a676f800264b0faa6da5",
+        "gitBlob": "3227014510f6a87c5fbfe79eb1649292ef2280a1"
+      },
+      "exactOutsideMask": true,
+      "materialProof": {
+        "changedPixels": 341,
+        "allowedMask": {
+          "path": "qa/fedora_material_allowed.png",
+          "bytes": 290,
+          "sha256": "425bd4a335ea06e842c57b1fa4e92057b5a3641124eaf5631dc1851c740f5e68",
+          "gitBlob": "78d5c997176eca059eb75459bcc1f340e5a91948"
+        },
+        "deltaMask": {
+          "path": "qa/fedora_material_delta.png",
+          "bytes": 290,
+          "sha256": "425bd4a335ea06e842c57b1fa4e92057b5a3641124eaf5631dc1851c740f5e68",
+          "gitBlob": "78d5c997176eca059eb75459bcc1f340e5a91948"
+        },
+        "exactOutsideMask": true,
+        "props": [
+          {
+            "id": "approved_fedora",
+            "group": "fedora",
+            "treatedPixels": 341,
+            "applied": true,
+            "beforeUniqueColors": 5,
+            "afterUniqueColors": 11,
+            "sourceMAEbefore": 20.85,
+            "sourceMAEafter": 3.73,
+            "proposedMAE": 3.73
+          }
+        ]
+      },
+      "revisionDeltaProof": {
+        "changedPixels": 341,
+        "allowedMask": {
+          "path": "qa/hatAfter_revision_allowed.png",
+          "bytes": 290,
+          "sha256": "425bd4a335ea06e842c57b1fa4e92057b5a3641124eaf5631dc1851c740f5e68",
+          "gitBlob": "78d5c997176eca059eb75459bcc1f340e5a91948"
+        },
+        "deltaMask": {
+          "path": "qa/hatAfter_revision_delta.png",
+          "bytes": 290,
+          "sha256": "425bd4a335ea06e842c57b1fa4e92057b5a3641124eaf5631dc1851c740f5e68",
+          "gitBlob": "78d5c997176eca059eb75459bcc1f340e5a91948"
+        },
+        "exactOutsideMask": true
+      }
+    },
+    "carouselDemo": {
+      "native": {
+        "path": "G03b_carousel_demo_returned_v02_material_ramps_314x206.png",
+        "bytes": 76647,
+        "sha256": "63fe00b241733c346a8ab19c4576ee42da602ea7ea9897e9be0d5c1907624bd6",
+        "gitBlob": "009ee84b3dcbb2fd86bd54f5eedef74e65adf6a7"
+      },
+      "nativeDimensions": [
+        314,
+        206
+      ],
+      "format": "RGB",
+      "colors": 119,
+      "exactNearest": true,
+      "preview4x": {
+        "path": "G03b_carousel_demo_returned_v02_material_ramps_4x.png",
+        "bytes": 112097,
+        "sha256": "7c3fc55e0ca8b1bb07290ed6f815a38e4de8e1c3f363f6e567ee8096ce7c1fa8",
+        "gitBlob": "a627d492eb2d035751b5c135760b25b534d1d29f"
+      },
+      "changedPixels": 1000,
+      "allowedMask": {
+        "path": "qa/G03b_demo_state_allowed.png",
+        "bytes": 233,
+        "sha256": "25917201f984b125c79f22737ab91da40c0e0005572fff36a3a4f450292c68c6",
+        "gitBlob": "cb75f1494e426cde4084e043677eb99610f002da"
+      },
+      "deltaMask": {
+        "path": "qa/G03b_demo_state_delta.png",
+        "bytes": 464,
+        "sha256": "4cc614282e6de5f306db45500444fea0a4ada1fb02481e8c70dbb62704832e2d",
+        "gitBlob": "e51cc7738321770650061e4eba6745a5e2849543"
+      },
+      "exactOutsideMask": true,
+      "materialProof": {
+        "changedPixels": 664,
+        "allowedMask": {
+          "path": "qa/demo_returned_material_allowed.png",
+          "bytes": 281,
+          "sha256": "7f912a4f27a510e2fa207053212baa40876d311ce964dacbad9744bcb201409c",
+          "gitBlob": "2765bb7c375c155582bd025a322d20c8fec016ee"
+        },
+        "deltaMask": {
+          "path": "qa/demo_returned_material_delta.png",
+          "bytes": 281,
+          "sha256": "7f912a4f27a510e2fa207053212baa40876d311ce964dacbad9744bcb201409c",
+          "gitBlob": "2765bb7c375c155582bd025a322d20c8fec016ee"
+        },
+        "exactOutsideMask": true,
+        "props": [
+          {
+            "id": "returned_demo",
+            "group": "chestnut",
+            "treatedPixels": 664,
+            "applied": true,
+            "beforeUniqueColors": 24,
+            "afterUniqueColors": 14,
+            "sourceMAEbefore": 19.54,
+            "sourceMAEafter": 8.0,
+            "proposedMAE": 8.0
+          }
+        ]
+      },
+      "revisionDeltaProof": {
+        "changedPixels": 2058,
+        "allowedMask": {
+          "path": "qa/carouselDemo_revision_allowed.png",
+          "bytes": 536,
+          "sha256": "9f800146bbb410c21545e6f7d14b0c0c5813275ec376d7eea5f4775089b690cc",
+          "gitBlob": "a1bf827eb73e2398b36b33ffd6a0d801b04eadda"
+        },
+        "deltaMask": {
+          "path": "qa/carouselDemo_revision_delta.png",
+          "bytes": 536,
+          "sha256": "9f800146bbb410c21545e6f7d14b0c0c5813275ec376d7eea5f4775089b690cc",
+          "gitBlob": "a1bf827eb73e2398b36b33ffd6a0d801b04eadda"
+        },
+        "exactOutsideMask": true
+      }
+    }
+  },
+  "portrait": {
+    "background": {
+      "native": {
+        "path": "P08a_baggage_attendant_bg_v02_material_ramps_564x278.png",
+        "bytes": 144270,
+        "sha256": "5de0dbaade2c883f0b1d11e7779930b900462c0baf71a67ea9da87e199cfa169",
+        "gitBlob": "91a6b5ce3d8eff934c57d18919e8c25779711dae"
+      },
+      "nativeDimensions": [
+        564,
+        278
+      ],
+      "format": "RGB",
+      "colors": 136,
+      "exactNearest": true,
+      "preview2x": {
+        "path": "P08a_baggage_attendant_bg_v02_material_ramps_2x.png",
+        "bytes": 175731,
+        "sha256": "5aa3bc2d0a5ebe02d166f3fa88ef7aff56802303f660d5eb326c6f6c42a437bb",
+        "gitBlob": "82293e945dcb5fe3f9d7b2a0d3133da7456c4384"
+      },
+      "preview4x": {
+        "path": "P08a_baggage_attendant_bg_v02_material_ramps_4x.png",
+        "bytes": 217501,
+        "sha256": "5d05fb6ed47f226adb505e6551ff2a4e0567521f80476d22d2cc91f8c0c1e485",
+        "gitBlob": "fb22ae5f92d3b8cd2d1b2dd4c4e38593b9489f66"
+      },
+      "materialProof": {
+        "changedPixels": 4683,
+        "allowedMask": {
+          "path": "qa/portrait_bg_material_allowed.png",
+          "bytes": 969,
+          "sha256": "5abaf1c5da8b03ad3c27f1168ba144906f38a48058687f013538558169000c92",
+          "gitBlob": "9abf625a27e5015cdf50bb78148d0adebc8d430f"
+        },
+        "deltaMask": {
+          "path": "qa/portrait_bg_material_delta.png",
+          "bytes": 969,
+          "sha256": "5abaf1c5da8b03ad3c27f1168ba144906f38a48058687f013538558169000c92",
+          "gitBlob": "9abf625a27e5015cdf50bb78148d0adebc8d430f"
+        },
+        "exactOutsideMask": true,
+        "props": [
+          {
+            "id": "brown_inlet",
+            "group": "chestnut",
+            "treatedPixels": 852,
+            "applied": true,
+            "beforeUniqueColors": 18,
+            "afterUniqueColors": 13,
+            "sourceMAEbefore": 9.55,
+            "sourceMAEafter": 5.64,
+            "proposedMAE": 5.64
+          },
+          {
+            "id": "gold_turntable",
+            "group": "gold",
+            "treatedPixels": 956,
+            "applied": true,
+            "beforeUniqueColors": 27,
+            "afterUniqueColors": 10,
+            "sourceMAEbefore": 25.32,
+            "sourceMAEafter": 10.28,
+            "proposedMAE": 10.28
+          },
+          {
+            "id": "brown_outlet",
+            "group": "chestnut",
+            "treatedPixels": 1015,
+            "applied": true,
+            "beforeUniqueColors": 25,
+            "afterUniqueColors": 14,
+            "sourceMAEbefore": 8.89,
+            "sourceMAEafter": 6.11,
+            "proposedMAE": 6.11
+          },
+          {
+            "id": "red_foreground",
+            "group": "red",
+            "treatedPixels": 1860,
+            "applied": true,
+            "beforeUniqueColors": 52,
+            "afterUniqueColors": 9,
+            "sourceMAEbefore": 10.68,
+            "sourceMAEafter": 8.63,
+            "proposedMAE": 8.63
+          },
+          {
+            "id": "teal_foreground",
+            "group": "teal",
+            "treatedPixels": 1659,
+            "applied": false,
+            "beforeUniqueColors": 36,
+            "afterUniqueColors": 36,
+            "sourceMAEbefore": 6.11,
+            "sourceMAEafter": 6.11,
+            "proposedMAE": 8.38
+          },
+          {
+            "id": "cream_foreground",
+            "group": "cream",
+            "treatedPixels": 1586,
+            "applied": false,
+            "beforeUniqueColors": 50,
+            "afterUniqueColors": 50,
+            "sourceMAEbefore": 4.7,
+            "sourceMAEafter": 4.7,
+            "proposedMAE": 6.22
+          }
+        ]
+      }
+    },
+    "foregroundReference": {
+      "native": {
+        "path": "docs/chapter-07/artwork/review/baggage-public-sorting/P08b_baggage_attendant_fg_v01_564x278.png",
+        "bytes": 38155,
+        "sha256": "faa20eb8f1501098a8ee2a11528d514dbbc325bc8d8d40e3619066fd05cbeefe",
+        "gitBlob": "949442bce05b45a401b4dc7ac4e9e4018ed2a7a9"
+      },
+      "preview4x": {
+        "path": "docs/chapter-07/artwork/review/baggage-public-sorting/P08b_baggage_attendant_fg_v01_4x.png",
+        "bytes": 67714,
+        "sha256": "ac8909537cb1a2918d8c5684ac5de622def4c398dcbe2b31c28ff1aec8b23415",
+        "gitBlob": "adeb2af0f42fba57ee8af51b458388d0349cc0cc"
+      },
+      "nativeDimensions": [
+        564,
+        278
+      ],
+      "format": "RGBA",
+      "alphaValues": [
+        0,
+        255
+      ]
+    },
+    "composite": {
+      "native": {
+        "path": "P08_baggage_attendant_composite_v02_material_ramps_564x278.png",
+        "bytes": 159453,
+        "sha256": "e510b3e3e95b4d541d1b6ae9bbdea0368892631dc678c0720207205e4751e561",
+        "gitBlob": "93d173cad48aa92e170bbf92776533ee0f3ac6bd"
+      },
+      "nativeDimensions": [
+        564,
+        278
+      ],
+      "format": "RGB",
+      "colors": 226,
+      "exactNearest": true,
+      "preview2x": {
+        "path": "P08_baggage_attendant_composite_v02_material_ramps_2x.png",
+        "bytes": 195053,
+        "sha256": "539332b7a051b642fc09a5324951419ce3f633df9de8faacabe754544516b035",
+        "gitBlob": "9c6b340860ed42282e232f9fffa8ec19b9fb1194"
+      },
+      "preview4x": {
+        "path": "P08_baggage_attendant_composite_v02_material_ramps_4x.png",
+        "bytes": 239246,
+        "sha256": "1ce332fd3a6d35f64a1bbbd7ff051d8e7b18c3dfcb0b73bfc16d0e2c1659bf56",
+        "gitBlob": "1a03f06f47f876d00c5ba1dc07fe19334002e595"
+      },
+      "materialProof": {
+        "changedPixels": 4134,
+        "allowedMask": {
+          "path": "qa/portrait_composite_material_allowed.png",
+          "bytes": 942,
+          "sha256": "d7fd19c0e22b99f7af9515640b85778495e7bbe31e30b259475df971994a3a69",
+          "gitBlob": "6a1fe80faedd095ff0ed3cd4f9d06e0db35a90a8"
+        },
+        "deltaMask": {
+          "path": "qa/portrait_composite_material_delta.png",
+          "bytes": 942,
+          "sha256": "d7fd19c0e22b99f7af9515640b85778495e7bbe31e30b259475df971994a3a69",
+          "gitBlob": "6a1fe80faedd095ff0ed3cd4f9d06e0db35a90a8"
+        },
+        "exactOutsideMask": true
+      }
+    },
+    "exactComposite": true,
+    "foregroundUnchanged": true
+  },
+  "materialRamps": {
+    "chestnut": [
+      [
+        57,
+        31,
+        17
+      ],
+      [
+        78,
+        47,
+        31
+      ],
+      [
+        99,
+        53,
+        30
+      ],
+      [
+        110,
+        58,
+        32
+      ],
+      [
+        110,
+        65,
+        39
+      ],
+      [
+        116,
+        55,
+        26
+      ],
+      [
+        120,
+        69,
+        43
+      ],
+      [
+        141,
+        77,
+        44
+      ],
+      [
+        143,
+        56,
+        19
+      ],
+      [
+        156,
+        63,
+        22
+      ],
+      [
+        171,
+        111,
+        69
+      ],
+      [
+        215,
+        157,
+        96
+      ],
+      [
+        217,
+        135,
+        54
+      ],
+      [
+        242,
+        201,
+        131
+      ]
+    ],
+    "red": [
+      [
+        105,
+        35,
+        28
+      ],
+      [
+        141,
+        46,
+        38
+      ],
+      [
+        182,
+        59,
+        50
+      ],
+      [
+        189,
+        67,
+        53
+      ],
+      [
+        201,
+        60,
+        43
+      ],
+      [
+        205,
+        65,
+        46
+      ],
+      [
+        207,
+        120,
+        95
+      ],
+      [
+        226,
+        82,
+        61
+      ],
+      [
+        241,
+        199,
+        163
+      ]
+    ],
+    "gold": [
+      [
+        116,
+        72,
+        9
+      ],
+      [
+        161,
+        101,
+        17
+      ],
+      [
+        191,
+        128,
+        27
+      ],
+      [
+        209,
+        141,
+        12
+      ],
+      [
+        211,
+        137,
+        13
+      ],
+      [
+        217,
+        143,
+        0
+      ],
+      [
+        226,
+        146,
+        28
+      ],
+      [
+        233,
+        159,
+        41
+      ],
+      [
+        239,
+        181,
+        64
+      ],
+      [
+        248,
+        217,
+        127
+      ]
+    ],
+    "teal": [
+      [
+        1,
+        118,
+        108
+      ],
+      [
+        1,
+        124,
+        113
+      ],
+      [
+        2,
+        124,
+        113
+      ],
+      [
+        10,
+        55,
+        55
+      ],
+      [
+        10,
+        88,
+        83
+      ],
+      [
+        11,
+        124,
+        111
+      ],
+      [
+        14,
+        115,
+        104
+      ],
+      [
+        17,
+        140,
+        125
+      ],
+      [
+        65,
+        197,
+        175
+      ]
+    ],
+    "cream": [
+      [
+        137,
+        113,
+        91
+      ],
+      [
+        197,
+        162,
+        125
+      ],
+      [
+        234,
+        193,
+        146
+      ],
+      [
+        249,
+        209,
+        159
+      ],
+      [
+        250,
+        200,
+        137
+      ],
+      [
+        251,
+        217,
+        170
+      ],
+      [
+        252,
+        210,
+        158
+      ],
+      [
+        253,
+        209,
+        152
+      ],
+      [
+        253,
+        240,
+        208
+      ]
+    ],
+    "fedora": [
+      [
+        51,
+        27,
+        17
+      ],
+      [
+        87,
+        42,
+        24
+      ],
+      [
+        103,
+        50,
+        27
+      ],
+      [
+        113,
+        56,
+        30
+      ],
+      [
+        137,
+        65,
+        34
+      ],
+      [
+        154,
+        77,
+        40
+      ],
+      [
+        163,
+        78,
+        39
+      ],
+      [
+        169,
+        85,
+        44
+      ],
+      [
+        175,
+        88,
+        46
+      ],
+      [
+        183,
+        93,
+        47
+      ],
+      [
+        216,
+        116,
+        61
+      ]
+    ],
+    "industrialBrown": [
+      [
+        81,
+        48,
+        41
+      ],
+      [
+        106,
+        62,
+        51
+      ],
+      [
+        110,
+        64,
+        51
+      ],
+      [
+        112,
+        65,
+        52
+      ],
+      [
+        115,
+        66,
+        54
+      ],
+      [
+        133,
+        79,
+        62
+      ],
+      [
+        172,
+        113,
+        89
+      ],
+      [
+        208,
+        134,
+        93
+      ],
+      [
+        223,
+        164,
+        114
+      ],
+      [
+        230,
+        184,
+        139
+      ],
+      [
+        244,
+        219,
+        183
+      ]
+    ],
+    "industrialTeal": [
+      [
+        22,
+        49,
+        59
+      ],
+      [
+        41,
+        80,
+        93
+      ],
+      [
+        42,
+        84,
+        98
+      ],
+      [
+        45,
+        87,
+        100
+      ],
+      [
+        46,
+        85,
+        98
+      ],
+      [
+        54,
+        91,
+        105
+      ],
+      [
+        56,
+        95,
+        108
+      ],
+      [
+        58,
+        97,
+        111
+      ],
+      [
+        107,
+        142,
+        153
+      ]
+    ]
+  },
+  "materialLimits": {
+    "chestnut": 14,
+    "red": 9,
+    "gold": 10,
+    "teal": 9,
+    "cream": 9,
+    "fedora": 11,
+    "industrialBrown": 11,
+    "industrialTeal": 9
+  },
+  "materialStats": {
+    "exhibit": {
+      "changedPixels": 1894,
+      "allowedMask": {
+        "path": "qa/exhibit_material_allowed.png",
+        "bytes": 630,
+        "sha256": "e0fda3cba81749442b4cefc787ba6c7319277b555245c4ff510d8f09d11906e5",
+        "gitBlob": "fdacfa598571b006b17ce31f55d87ef1c3fc9a3f"
+      },
+      "deltaMask": {
+        "path": "qa/exhibit_material_delta.png",
+        "bytes": 630,
+        "sha256": "e0fda3cba81749442b4cefc787ba6c7319277b555245c4ff510d8f09d11906e5",
+        "gitBlob": "fdacfa598571b006b17ce31f55d87ef1c3fc9a3f"
+      },
+      "exactOutsideMask": true,
+      "props": [
+        {
+          "id": "brown_inlet",
+          "group": "chestnut",
+          "treatedPixels": 329,
+          "applied": true,
+          "beforeUniqueColors": 21,
+          "afterUniqueColors": 11,
+          "sourceMAEbefore": 16.86,
+          "sourceMAEafter": 6.08,
+          "proposedMAE": 6.08
+        },
+        {
+          "id": "gold_turntable",
+          "group": "gold",
+          "treatedPixels": 378,
+          "applied": false,
+          "beforeUniqueColors": 27,
+          "afterUniqueColors": 27,
+          "sourceMAEbefore": 9.95,
+          "sourceMAEafter": 9.95,
+          "proposedMAE": 11.26
+        },
+        {
+          "id": "brown_outlet",
+          "group": "chestnut",
+          "treatedPixels": 366,
+          "applied": true,
+          "beforeUniqueColors": 35,
+          "afterUniqueColors": 12,
+          "sourceMAEbefore": 15.61,
+          "sourceMAEafter": 7.84,
+          "proposedMAE": 7.84
+        },
+        {
+          "id": "red_foreground",
+          "group": "red",
+          "treatedPixels": 656,
+          "applied": true,
+          "beforeUniqueColors": 35,
+          "afterUniqueColors": 9,
+          "sourceMAEbefore": 18.54,
+          "sourceMAEafter": 9.52,
+          "proposedMAE": 9.52
+        },
+        {
+          "id": "teal_foreground",
+          "group": "teal",
+          "treatedPixels": 642,
+          "applied": false,
+          "beforeUniqueColors": 32,
+          "afterUniqueColors": 32,
+          "sourceMAEbefore": 6.99,
+          "sourceMAEafter": 6.99,
+          "proposedMAE": 9.1
+        },
+        {
+          "id": "cream_foreground",
+          "group": "cream",
+          "treatedPixels": 543,
+          "applied": true,
+          "beforeUniqueColors": 34,
+          "afterUniqueColors": 7,
+          "sourceMAEbefore": 7.45,
+          "sourceMAEafter": 6.38,
+          "proposedMAE": 6.38
+        }
+      ]
+    },
+    "ready": {
+      "changedPixels": 1642,
+      "allowedMask": {
+        "path": "qa/ready_material_allowed.png",
+        "bytes": 386,
+        "sha256": "355e5e4f26c074f588849b179b17afecfe1deeb442bfe2d95ae1541544d4dbb3",
+        "gitBlob": "0f3b0eb31c6dc7529722aa59a4680ffafaffb8cc"
+      },
+      "deltaMask": {
+        "path": "qa/ready_material_delta.png",
+        "bytes": 386,
+        "sha256": "355e5e4f26c074f588849b179b17afecfe1deeb442bfe2d95ae1541544d4dbb3",
+        "gitBlob": "0f3b0eb31c6dc7529722aa59a4680ffafaffb8cc"
+      },
+      "exactOutsideMask": true,
+      "props": [
+        {
+          "id": "demo_case",
+          "group": "chestnut",
+          "treatedPixels": 1642,
+          "applied": true,
+          "beforeUniqueColors": 31,
+          "afterUniqueColors": 14,
+          "sourceMAEbefore": 15.37,
+          "sourceMAEafter": 9.12,
+          "proposedMAE": 9.12
+        }
+      ]
+    },
+    "carouselBase": {
+      "changedPixels": 1394,
+      "allowedMask": {
+        "path": "qa/carouselBase_material_allowed.png",
+        "bytes": 449,
+        "sha256": "912fd4ed3c4427014d4db5bbe2cdccc6bf2cae10641277f3ce897729415e0ddc",
+        "gitBlob": "a6f20a7a1fbdf92e9a1628e1bb19315ab20c180e"
+      },
+      "deltaMask": {
+        "path": "qa/carouselBase_material_delta.png",
+        "bytes": 449,
+        "sha256": "912fd4ed3c4427014d4db5bbe2cdccc6bf2cae10641277f3ce897729415e0ddc",
+        "gitBlob": "a6f20a7a1fbdf92e9a1628e1bb19315ab20c180e"
+      },
+      "exactOutsideMask": true,
+      "props": [
+        {
+          "id": "red",
+          "group": "red",
+          "treatedPixels": 535,
+          "applied": true,
+          "beforeUniqueColors": 31,
+          "afterUniqueColors": 7,
+          "sourceMAEbefore": 13.93,
+          "sourceMAEafter": 8.44,
+          "proposedMAE": 8.44
+        },
+        {
+          "id": "teal",
+          "group": "teal",
+          "treatedPixels": 374,
+          "applied": false,
+          "beforeUniqueColors": 21,
+          "afterUniqueColors": 21,
+          "sourceMAEbefore": 6.38,
+          "sourceMAEafter": 6.38,
+          "proposedMAE": 7.25
+        },
+        {
+          "id": "cream",
+          "group": "cream",
+          "treatedPixels": 714,
+          "applied": false,
+          "beforeUniqueColors": 50,
+          "afterUniqueColors": 50,
+          "sourceMAEbefore": 5.77,
+          "sourceMAEafter": 5.77,
+          "proposedMAE": 6.18
+        },
+        {
+          "id": "gold",
+          "group": "gold",
+          "treatedPixels": 485,
+          "applied": true,
+          "beforeUniqueColors": 25,
+          "afterUniqueColors": 8,
+          "sourceMAEbefore": 33.22,
+          "sourceMAEafter": 8.99,
+          "proposedMAE": 8.99
+        },
+        {
+          "id": "unclaimed_teal",
+          "group": "teal",
+          "treatedPixels": 184,
+          "applied": false,
+          "beforeUniqueColors": 19,
+          "afterUniqueColors": 19,
+          "sourceMAEbefore": 5.72,
+          "sourceMAEafter": 5.72,
+          "proposedMAE": 8.13
+        },
+        {
+          "id": "unclaimed_cream",
+          "group": "cream",
+          "treatedPixels": 241,
+          "applied": false,
+          "beforeUniqueColors": 41,
+          "afterUniqueColors": 41,
+          "sourceMAEbefore": 5.86,
+          "sourceMAEafter": 5.86,
+          "proposedMAE": 9.62
+        },
+        {
+          "id": "unclaimed_brown",
+          "group": "chestnut",
+          "treatedPixels": 374,
+          "applied": true,
+          "beforeUniqueColors": 40,
+          "afterUniqueColors": 9,
+          "sourceMAEbefore": 14.49,
+          "sourceMAEafter": 10.42,
+          "proposedMAE": 10.42
+        }
+      ]
+    },
+    "sorting": {
+      "changedPixels": 2257,
+      "allowedMask": {
+        "path": "qa/sorting_material_allowed.png",
+        "bytes": 786,
+        "sha256": "59fa60029036383f557b7902c221bc6f2607776e4217bd18fa8a272b32324dd0",
+        "gitBlob": "8b9ffa9c249ee50c91370df63a0b5842d10573ca"
+      },
+      "deltaMask": {
+        "path": "qa/sorting_material_delta.png",
+        "bytes": 786,
+        "sha256": "59fa60029036383f557b7902c221bc6f2607776e4217bd18fa8a272b32324dd0",
+        "gitBlob": "8b9ffa9c249ee50c91370df63a0b5842d10573ca"
+      },
+      "exactOutsideMask": true,
+      "props": [
+        {
+          "id": "industrial_brown_foreground",
+          "group": "industrialBrown",
+          "treatedPixels": 1486,
+          "applied": true,
+          "beforeUniqueColors": 36,
+          "afterUniqueColors": 11,
+          "sourceMAEbefore": 8.36,
+          "sourceMAEafter": 5.18,
+          "proposedMAE": 5.18
+        },
+        {
+          "id": "industry_blue",
+          "group": "industrialTeal",
+          "treatedPixels": 547,
+          "applied": true,
+          "beforeUniqueColors": 20,
+          "afterUniqueColors": 9,
+          "sourceMAEbefore": 10.8,
+          "sourceMAEafter": 3.66,
+          "proposedMAE": 3.66
+        },
+        {
+          "id": "industrial_brown_outbound",
+          "group": "industrialBrown",
+          "treatedPixels": 224,
+          "applied": true,
+          "beforeUniqueColors": 27,
+          "afterUniqueColors": 11,
+          "sourceMAEbefore": 10.68,
+          "sourceMAEafter": 8.79,
+          "proposedMAE": 8.79
+        }
+      ]
+    },
+    "hat": {
+      "changedPixels": 341,
+      "allowedMask": {
+        "path": "qa/fedora_material_allowed.png",
+        "bytes": 290,
+        "sha256": "425bd4a335ea06e842c57b1fa4e92057b5a3641124eaf5631dc1851c740f5e68",
+        "gitBlob": "78d5c997176eca059eb75459bcc1f340e5a91948"
+      },
+      "deltaMask": {
+        "path": "qa/fedora_material_delta.png",
+        "bytes": 290,
+        "sha256": "425bd4a335ea06e842c57b1fa4e92057b5a3641124eaf5631dc1851c740f5e68",
+        "gitBlob": "78d5c997176eca059eb75459bcc1f340e5a91948"
+      },
+      "exactOutsideMask": true,
+      "props": [
+        {
+          "id": "approved_fedora",
+          "group": "fedora",
+          "treatedPixels": 341,
+          "applied": true,
+          "beforeUniqueColors": 5,
+          "afterUniqueColors": 11,
+          "sourceMAEbefore": 20.85,
+          "sourceMAEafter": 3.73,
+          "proposedMAE": 3.73
+        }
+      ]
+    },
+    "carouselDemo": {
+      "changedPixels": 664,
+      "allowedMask": {
+        "path": "qa/demo_returned_material_allowed.png",
+        "bytes": 281,
+        "sha256": "7f912a4f27a510e2fa207053212baa40876d311ce964dacbad9744bcb201409c",
+        "gitBlob": "2765bb7c375c155582bd025a322d20c8fec016ee"
+      },
+      "deltaMask": {
+        "path": "qa/demo_returned_material_delta.png",
+        "bytes": 281,
+        "sha256": "7f912a4f27a510e2fa207053212baa40876d311ce964dacbad9744bcb201409c",
+        "gitBlob": "2765bb7c375c155582bd025a322d20c8fec016ee"
+      },
+      "exactOutsideMask": true,
+      "props": [
+        {
+          "id": "returned_demo",
+          "group": "chestnut",
+          "treatedPixels": 664,
+          "applied": true,
+          "beforeUniqueColors": 24,
+          "afterUniqueColors": 14,
+          "sourceMAEbefore": 19.54,
+          "sourceMAEafter": 8.0,
+          "proposedMAE": 8.0
+        }
+      ]
+    },
+    "portrait": {
+      "changedPixels": 4683,
+      "allowedMask": {
+        "path": "qa/portrait_bg_material_allowed.png",
+        "bytes": 969,
+        "sha256": "5abaf1c5da8b03ad3c27f1168ba144906f38a48058687f013538558169000c92",
+        "gitBlob": "9abf625a27e5015cdf50bb78148d0adebc8d430f"
+      },
+      "deltaMask": {
+        "path": "qa/portrait_bg_material_delta.png",
+        "bytes": 969,
+        "sha256": "5abaf1c5da8b03ad3c27f1168ba144906f38a48058687f013538558169000c92",
+        "gitBlob": "9abf625a27e5015cdf50bb78148d0adebc8d430f"
+      },
+      "exactOutsideMask": true,
+      "props": [
+        {
+          "id": "brown_inlet",
+          "group": "chestnut",
+          "treatedPixels": 852,
+          "applied": true,
+          "beforeUniqueColors": 18,
+          "afterUniqueColors": 13,
+          "sourceMAEbefore": 9.55,
+          "sourceMAEafter": 5.64,
+          "proposedMAE": 5.64
+        },
+        {
+          "id": "gold_turntable",
+          "group": "gold",
+          "treatedPixels": 956,
+          "applied": true,
+          "beforeUniqueColors": 27,
+          "afterUniqueColors": 10,
+          "sourceMAEbefore": 25.32,
+          "sourceMAEafter": 10.28,
+          "proposedMAE": 10.28
+        },
+        {
+          "id": "brown_outlet",
+          "group": "chestnut",
+          "treatedPixels": 1015,
+          "applied": true,
+          "beforeUniqueColors": 25,
+          "afterUniqueColors": 14,
+          "sourceMAEbefore": 8.89,
+          "sourceMAEafter": 6.11,
+          "proposedMAE": 6.11
+        },
+        {
+          "id": "red_foreground",
+          "group": "red",
+          "treatedPixels": 1860,
+          "applied": true,
+          "beforeUniqueColors": 52,
+          "afterUniqueColors": 9,
+          "sourceMAEbefore": 10.68,
+          "sourceMAEafter": 8.63,
+          "proposedMAE": 8.63
+        },
+        {
+          "id": "teal_foreground",
+          "group": "teal",
+          "treatedPixels": 1659,
+          "applied": false,
+          "beforeUniqueColors": 36,
+          "afterUniqueColors": 36,
+          "sourceMAEbefore": 6.11,
+          "sourceMAEafter": 6.11,
+          "proposedMAE": 8.38
+        },
+        {
+          "id": "cream_foreground",
+          "group": "cream",
+          "treatedPixels": 1586,
+          "applied": false,
+          "beforeUniqueColors": 50,
+          "afterUniqueColors": 50,
+          "sourceMAEbefore": 4.7,
+          "sourceMAEafter": 4.7,
+          "proposedMAE": 6.22
+        }
+      ]
+    }
+  },
+  "weightedSourceColorMAE": {
+    "before": 11.72,
+    "after": 7.09
+  },
+  "reviewSheets": {
+    "exhibitIntake": {
+      "path": "CH7_G01_G02_MATERIAL_REVIEW_2x.png",
+      "bytes": 373502,
+      "sha256": "62c99595ed3f09847acffb2a5d3c37ecb6a9bcb7b095ae6674ddc994f77cdcf9",
+      "gitBlob": "e09148b984d3e066c6d0b9ea8bc6d7bddba1d867"
+    },
+    "carouselSorting": {
+      "path": "CH7_G03_G04_MATERIAL_REVIEW_2x.png",
+      "bytes": 219930,
+      "sha256": "4f5556e7c1ca2948ffa5305a7f8f6a66ed35030cc78ca38886791c791e90f95c",
+      "gitBlob": "831d51575c6efe6ecc6bb87742227412ebbf5578"
+    },
+    "comparison": {
+      "path": "CH7_BAGGAGE_MATERIAL_COMPARISON_2x.png",
+      "bytes": 145962,
+      "sha256": "f88c1691da3c25a3781ab1dd431ff2836433e5d45035c4522ce9101ec8d2c95c",
+      "gitBlob": "2596846967baaf9c0772db29a4be8bd7c8a3e232"
+    }
+  },
+  "checks": {
+    "exactOutsidePropMasks": true,
+    "originalStateMasksRetained": true,
+    "identicalFedoraStatePatch": true,
+    "sentStatePixelIdentical": true,
+    "foregroundUnchanged": true,
+    "exactNN4x": true,
+    "storyUnchanged": true
+  },
+  "notes": [
+    "Use source-derived reserved color ramps for luggage material (9\u201314 colors per group) rather than one global median-cut budget; all original neutral trim and architecture preserved outside tightly bounded source-color masks.",
+    "No regeneration or changed line art, pose, sign, objects, or approval. Palette may be larger overall due to deliberate prop material allocation, not added texture/dithering. Props already adequately represented stay byte-identical. Underlying state families and hard-alpha FG preserved."
+  ]
+}

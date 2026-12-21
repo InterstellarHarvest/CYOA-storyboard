@@ -1,0 +1,5 @@
+# Chapter 7 continuation — H06–H08 main candidates
+
+Repository InterstellarHarvest/CYOA-storyboard, branch art/ch07-going-nowhere-review-20261216. H06–H08 independent main scenes now pending owner review, no approval inferred. Earlier H05 v02 also pending; earlier candidates and approvals preserved.
+
+Next: layered portrait ch7_bus_driver:default (564×278 opaque background and hard binary-alpha foreground; independent cab conversation camera, plain blue-gray uniform, same middle-aged driver identity as H08a). Reuse for ticket and deferred fare; no additional poses. H08a corrected source is sources/H08_boarding.png. Then inspect actual remaining register (I01 already has exterior & receiving candidates; no duplication). Continue in coherent multi-image batches unless owner decision needed; exact context capacity unavailable, check conservative checkpoints. Crisp native shape clusters, distinct material ramps and natural NPC edges, native lettering with consistent I/T stems and sign-plane alignment. No narrative edits, activation, merge or deploy.
