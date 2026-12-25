@@ -29,8 +29,8 @@ Read current storyboard README, canonical pipeline docs/105, story/storyboard-ma
 4. A residential service disruption affects the last block; several sensible ways to get past it without mandatory inventory or dice. Concrete, distinct dilemmas instead of repeated permission desks.
 5. Final surviving routes reach the front of the actual home. Reserve entry/interior, resolution of the day's story and any final toilet payoff for Chapter 9. Endpoint remains provisional.
 
-## Draft review 08.01–08.23
-The editable working graph is now `story/chapters/chapter-08.draft.json` on this review branch. Its runtime-shaped node and choice text is the source of truth for this drafted batch; this checkpoint summarizes the review and production decisions. The graph is explicitly `notForGameplay: true`, not in the canonical manifest while incomplete, and ends at the 08.23 editorial boundary (not a runtime ending). The next coherent batch should extend this same JSON and keep the production records synchronized. Dialogue speech is unquoted in Dialogue mode; off-screen voices in Narrative B are quoted prose; player-spoken choice cards use kind `spoken`.
+## Draft review 08.01–08.28
+The editable working graph is now `story/chapters/chapter-08.draft.json` on this review branch. Its runtime-shaped node and choice text is the source of truth for this drafted batch; this checkpoint summarizes the review and production decisions. The graph is explicitly `notForGameplay: true`, not in the canonical manifest while incomplete, and ends at the 08.28 editorial boundary (not a runtime ending). The next coherent batch should extend this same JSON and keep the production records synchronized. Dialogue speech is unquoted in Dialogue mode; off-screen voices in Narrative B are quoted prose; player-spoken choice cards use kind `spoken`.
 
 ### 08.01 — Familiar pavement (`ch8_arrival`)
 Mode: Narrative B. Objective: GET HOME.
@@ -286,10 +286,44 @@ Main `neighborhood/residential_houses`.
 >
 > Today you are beginning to wonder how you ever managed it.
 
-Current graph: 46 nodes, 105 choice cards, 13 SHOW/USE mappings, 7 hidden-check families (10 check mappings including mirrored USE), 4 proposed fatalities, 2 optional collectibles. All 46 nodes structurally reachable, every nonterminal can reach 08.23 or fatality, no unknown in-batch destinations/item IDs; safe no-item/no-dice route validated. Prior 35-node graph changed only former boundary 08.17; earlier item records unchanged. 08.23 sole temporary boundary, not runtime ending. Full canonical/runtime QA deferred.
+08.23 now leads to 08.24, the combined domestic service truck.
+
+### 08.24 — Combined household refuse and repair service
+Main `neighborhood/household_service_truck`: unattended municipal truck, repair window, automatic collection arm, ordinary dustbin surrounded by a contained mound of white foam. Sign COMBINED HOUSEHOLD REFUSE AND REPAIR SERVICE / NOTHING WASTED. Actual domestic application of the familiar Chapter 5 security-foam technology; no people, no exposition.
+- Inspect repair window or collector; ordinary opposite pavement always available around truck.
+- No additional fatality forced here: foam hazard has already been explored explicitly in Ch5, so this is a smaller practical callback, not another duplicate foam trap. Considered death potential; do not reward reckless action with a necessary route.
+
+### 08.25–25b — Repair exchange
+Focus `neighborhood/repair_exchange`: small inspection shelf, material drawer, collection cup and standard replacement components. HOUSEHOLD REPAIR EXCHANGE / DAMAGED ARTICLES ACCEPTED FOR RECOVERABLE MATERIAL / STANDARD REPLACEMENT COMPONENTS ISSUED SUBJECT TO MATERIAL VALUE. Removed items and replacement components appear never to meet.
+- Optional SHOW `red_stapler`: reads maker's name, ARTICLE TYPE: OFFICE EQUIPMENT / OWNERSHIP: NOT ESTABLISHED / REPAIR: NOT INDICATED. Retain and preserve the original prologue ambiguity; no new ownership ruling. One-shot.
+- Optional SHOW `broken_property_bits` if actually carried from Chapter 5: ORIGINAL ARTICLE: UNRECOGNIZABLE / RECOVERABLE MATERIAL: SUFFICIENT / ONE STANDARD HOUSEHOLD REPAIR COMPONENT AVAILABLE. Offers ordinary rubber washer; no automatic item loss.
+- Explicit confirm EXCHANGE THE BROKEN BITS FOR THE WASHER -> consume bits, give `ch8_household_washer` once, set `ch8_repair_exchange_done`. KEEP THE BROKEN BITS -> preserve and return. This deliberately does not restore the unknown original or any missing office possessions.
+- New draft inventory item **HOUSEHOLD REPAIR WASHER** (small rubber sealing washer in paper packet; claimed to fit most applications). Concrete optional candidate for Chapter 9 domestic plumbing/repair; do not make necessary or imply exact home fault/final resolution in advance.
+- Exchange result REPAIR SUCCESSFULLY COMPLETED, despite no resemblance to original. Safe exit, no checks or item requirement.
+
+### 08.26–26b — Refuse collector / paper collection tag
+Focus `neighborhood/refuse_label`: folded paper tag on wire clip, two faces COLLECT and RETURN TO HOUSEHOLD. Fold has sprung open; scanner alternates instructions, sprays more foam at stationary bin.
+- Fold tag by hand (optional one-shot, no risk/check): it springs open again after player steps back. Ordinary safe bypass remains.
+- **USE `red_stapler`** if carried: fold tag and staple paper edges together with COLLECT visible. Machine reads tag and collects bin plus foam; retain stapler, guaranteed immediate direct route, `ch8_refuse_route=stapler`.
+- **USE `ch5_foam_release_cartridge`** if actually held: use the sealed one-charge applicator at mound edge; consume cartridge, foam collapses into pale puddle, step around bin; `ch8_refuse_route=cartridge`. No new physical properties beyond established cartridge and foam.
+- **USE `ch8_evening_bulletin`** if held -> explicit confirmation to use as stiff paper backing and leave with bin, or keep. On confirm, consume newspaper, hold COLLECT tag closed beneath wire clip, machine collects bin plus paper. `ch8_refuse_route=bulletin`. No item loss on cancel. Optional practical use of previous Chapter 8 collectible; if spent, no future possession/READ assumption.
+- All three direct solutions share cleared narration, preserve unrelated items and prior state. No new extra sprite, no required animation, assess one small scene variant only if narrative needs it.
+
+### 08.27 — Walk around
+Safe ordinary pavement bypass, no item/check/permission. "The machine appears to have found a reliable way of increasing the quantity of refuse." New `ch8_refuse_route=around`. All routes converge.
+
+### 08.28 — Last houses
+Main `neighborhood/last_houses`; optional repair-exchanged and stapler-use flavor, then:
+> The fronts of the last few houses come into view.
+>
+> You can see the familiar gap between the hedges farther up the street.
+>
+> You would very much like this to be the last machine you have to deal with today.
+
+Current graph: 55 nodes, 129 choice cards, 18 SHOW/USE mappings, 7 hidden-check families (10 check mappings), 4 proposed fatalities, 3 optional collectibles. All 55 nodes structurally reachable; every nonterminal can reach 08.28 or a fatality, no unknown in-batch destinations/item IDs, safe no-item/no-dice route validated. Previous 46-node graph changed only former boundary 08.23; earlier item records unchanged. 08.28 sole temporary boundary, not runtime ending. Full canonical/runtime QA deferred.
 
 ## Open decisions and continuation
 - Working title, exact neighborhood layout, regulatory systems, opening risk odds and home-front ending subject to owner review. Neighbor needs no name or sprite at present.
-- Next: 08.23+ familiar houses and further automated domestic service(s), then approach the actual house. Consider a distinctive evening residential infrastructure incident (e.g. cleaning/refuse/safety/lighting) or genuinely unusual local discovery; avoid forcing another identity terminal. Reserve actual entry, interior, and toilet resolution for Chapter 9. Record optional arrival discrepancy and newspaper flags/items for later callback without deciding final explanation.
+- Next: 08.28+ final residential approach. Consider a distinctive dusk street-lighting or neighborhood safety mechanism as the last substantive obstacle, then reach the actual front door as Chapter 8's surviving endpoint. Consider the exact endpoint and title for final owner review. Reserve entry, interior, final explanation and toilet resolution for Chapter 9. Preserve optional arrival-discrepancy, forwarding, plant, washer and other carried state; do not assume spent newspaper/cartridge/other items. No further arbitrary detours once home is reached.
 - Review each new incident for fatality potential and item interactions. 08-F01–04 and item-assisted optional checks are proposed; all safe exits remain. All surviving branches advance; hidden d6 only for risky attempts, with explicit pass/fail and persistent attempt flags when appropriate.
 - Editable graph staged on this branch; extend it in place. Keep checkpoint/register synchronized. Manifest registration and full storyboard test updates are deferred until the chapter is coherently assembled (existing smoke QA has exact Chapter 7 manifest baseline). No changes to main or gameplay activation.
