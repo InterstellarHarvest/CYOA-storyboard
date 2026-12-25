@@ -65,6 +65,23 @@ for(let [i,[x,y,r]] of [[219,110,9],[233,115,10],[249,121,11],[269,127,13]].entr
 oval(x,y,r-3,r+2,dark);oval(x,y,r-4,r,'e9cc9e');for(let j=-3;j<=3;j++)rect(x+j,y-r+2+Math.round(Math.abs(j)/2),1,3,'258253')
 line(x,y+1,x+[-1,1,0,2][i],y-r+3,dark);disk(x,y+1,1,dark)}
 line(191,145,201,153,cream);line(197,153,201,153,cream);line(201,149,201,153,cream)
+// C02: separate the recessed yellow conduit and the elevated pedestrian guard.
+// Raised rail runs past the camera. Its uprights sit on pavement, in front of all pipes.
+for(const [x,y,base,a] of [[101,94,115,2],[108,96,129,3],[122,102,154,4],[144,112,193,6],[182,129,261,7],[245,157,381,9]]){
+ const u=x-Math.floor(a/2)
+ rect(u-1,base,a+2,2,'745023')
+ rect(u,y,a,base-y+1,'a36a21')
+ rect(u+1,y,Math.ceil(a*.68),base-y,'f6be3d')
+ rect(u+a-1,y,1,base-y,'fff0ad')
+ rect(u+a-2,y,1,base-y,"ffdb71");rect(u+1,y,1,base-y,"d6952a");rect(u,y,a,Math.max(2,Math.floor(a*.65)),'905720')
+ rect(u-1,base-1,a+2,2,'ffc74c')
+}
+for(let x=100;x<314;x++){
+ const y=Math.round(93+(x-101)*.445),r=Math.round(1.7+(x-100)*.018)
+ for(let j=-r;j<=r;j++){
+ let color=j<-r*.55?'fff6d7':j<0?'ffe8b2':j<r*.43?'b8c3a5':j<r*.75?'356359':'153935'
+ rect(x,y+j,1,1,color)}
+}
 })
 function happy(x,y){
 let g='6be39d'
