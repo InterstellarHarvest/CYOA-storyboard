@@ -1,0 +1,720 @@
+{
+  "title": "There Goes the Neighborhood",
+  "start": "ch8_arrival",
+  "scene": "transportation/residential_street",
+  "development": {
+    "status": "incremental-narrative-review",
+    "notForGameplay": true,
+    "reviewCheckpoint": "2026-12-24: review-only opening 08.01–08.07, one proposed fatality, four optional carried-item interaction families. 08.07 is an explicit editorial boundary; not a runtime ending. Not yet manifest-registered. All content remains reviewable."
+  },
+  "nodes": {
+    "ch8_arrival": {
+      "mode": "narrative",
+      "scene": "transportation/residential_street",
+      "text": [
+        "The noise of the Exposition is finally behind you.",
+        "A radio plays through an open window. Somewhere, a sprinkler ticks. You even recognize the uneven stretch of pavement beneath your feet.",
+        "You know the way from here. Past the little row of shops, across the next street, and home.",
+        "You look down.",
+        "You know exactly which slab usually wobbles when you step on it.",
+        "It isn't there."
+      ],
+      "choices": [
+        {
+          "id": "continue",
+          "kind": "action",
+          "text": "CONTINUE.",
+          "to": "ch8_pavement_works"
+        }
+      ],
+      "notes": "CH8 review 08.01. Direct reuse of the approved Chapter 7 residential street; all carried state preserved.",
+      "objective": "GET HOME"
+    },
+    "ch8_pavement_works": {
+      "mode": "narrative",
+      "scene": "neighborhood/pavement_works",
+      "text": [
+        "The missing slab is in a remarkably tidy stack on the back of a municipal truck. So are all the ones in front of you.",
+        "A compact machine is lifting the paving slabs, scrubbing them, and passing them onto the truck. Each one emerges sparkling clean.",
+        "PEDESTRIAN IMPROVEMENTS IN PROGRESS",
+        "Your pavement ends at a shallow trench. There is a pedestrian crossing behind you. Beside the works, a familiar neighbor's garden gate stands ajar. The machine operates unattended. A yellow INFORMATION button sits beneath a small speaker grille."
+      ],
+      "choices": [
+        {
+          "id": "information",
+          "kind": "action",
+          "text": "PRESS THE INFORMATION BUTTON.",
+          "to": "ch8_pavement_information"
+        },
+        {
+          "id": "examine",
+          "kind": "action",
+          "text": "EXAMINE THE PAVEMENT RECONDITIONER.",
+          "to": "ch8_pavement_machine"
+        },
+        {
+          "id": "crossing",
+          "kind": "action",
+          "text": "GO BACK TO THE CROSSING.",
+          "to": "ch8_crossing"
+        },
+        {
+          "id": "neighbor",
+          "kind": "action",
+          "text": "APPROACH THE NEIGHBOR'S GATE.",
+          "to": "ch8_neighbor_gate"
+        }
+      ],
+      "notes": "CH8 review 08.02. No human municipal worker."
+    },
+    "ch8_pavement_information": {
+      "mode": "narrative",
+      "scene": "neighborhood/pavement_works",
+      "text": [
+        "A tiny green lamp illuminates.",
+        "\"GOOD EVENING. YOUR PAVEMENT IS BEING IMPROVED.\""
+      ],
+      "choices": [
+        {
+          "id": "replacement",
+          "kind": "spoken",
+          "text": "WHEN ARE YOU PUTTING IT BACK?",
+          "to": "ch8_pavement_information",
+          "if": {
+            "notFlag": "ch8_pavement_replacement_asked"
+          },
+          "effects": {
+            "set": {
+              "ch8_pavement_replacement_asked": true
+            }
+          },
+          "result": [
+            "\"THE PAVEMENT RECONDITIONING SERVICE DOES NOT PROVIDE PAVEMENT REPLACEMENT.\"",
+            "You wait for further information.",
+            "\"THE PAVEMENT REPLACEMENT SERVICE WILL COMMENCE UPON COMPLETION OF PAVEMENT RECONDITIONING.\""
+          ]
+        },
+        {
+          "id": "access",
+          "kind": "spoken",
+          "text": "HOW AM I SUPPOSED TO GET PAST?",
+          "to": "ch8_pavement_information",
+          "if": {
+            "notFlag": "ch8_pavement_access_asked"
+          },
+          "effects": {
+            "set": {
+              "ch8_pavement_access_asked": true
+            }
+          },
+          "result": [
+            "\"PEDESTRIAN ACCESS IS AVAILABLE AT THE DESIGNATED CROSSING.\"",
+            "A small arrow lights up, pointing back the way you came."
+          ]
+        },
+        {
+          "id": "crossing",
+          "kind": "action",
+          "text": "GO BACK TO THE CROSSING.",
+          "to": "ch8_crossing",
+          "if": {
+            "flag": "ch8_pavement_access_asked"
+          }
+        },
+        {
+          "id": "neighbor",
+          "kind": "action",
+          "text": "APPROACH THE NEIGHBOR'S GATE.",
+          "to": "ch8_neighbor_gate",
+          "if": {
+            "flag": "ch8_pavement_access_asked"
+          }
+        },
+        {
+          "id": "back",
+          "kind": "action",
+          "text": "STEP AWAY.",
+          "to": "ch8_pavement_works"
+        }
+      ],
+      "notes": "CH8 review 08.03. Responses folded into one-shot inquiry results; no NPC sprite."
+    },
+    "ch8_pavement_machine": {
+      "mode": "focus",
+      "scene": "neighborhood/pavement_works",
+      "focus": "neighborhood/pavement_reconditioner",
+      "text": [
+        "The machine's little metal teeth lift each slab onto a conveyor. A brush passes over it. Water spurts from two nozzles.",
+        "The clean slab rolls out onto the truck.",
+        "Three brass panels identify the stages.",
+        "REMOVE.\nCLEAN.\nSTACK.",
+        "There is no fourth stage.",
+        "A narrow steel loading plate spans part of the trench. It is level with the pavement at the beginning of each cycle, then rises with the next slab. A warning is stamped into its edge:",
+        "KEEP OFF LOADING PLATE."
+      ],
+      "choices": [
+        {
+          "id": "back",
+          "kind": "action",
+          "text": "STEP BACK.",
+          "to": "ch8_pavement_works"
+        },
+        {
+          "id": "shortcut",
+          "kind": "action",
+          "text": "QUICKLY CROSS THE LOADING PLATE.",
+          "to": "ch8_pavement_commit"
+        },
+        {
+          "id": "crossing",
+          "kind": "action",
+          "text": "GO BACK TO THE CROSSING.",
+          "to": "ch8_crossing"
+        },
+        {
+          "id": "neighbor",
+          "kind": "action",
+          "text": "APPROACH THE NEIGHBOR'S GATE.",
+          "to": "ch8_neighbor_gate"
+        },
+        {
+          "id": "time_cycle",
+          "text": "USE APPLAUSE TIMING CLICKER.",
+          "kind": "action",
+          "if": {
+            "has": "timing_clicker",
+            "notFlag": "ch8_pavement_timed"
+          },
+          "effects": {
+            "set": {
+              "ch8_pavement_timed": true
+            }
+          },
+          "to": "ch8_pavement_machine",
+          "result": [
+            "You press the button as the plate rises. Six seconds later, it rises again. You press the clicker a second time. Six seconds.",
+            "You have finally found a use for your professional experience."
+          ]
+        }
+      ],
+      "use": {
+        "timing_clicker": {
+          "kind": "action",
+          "if": {
+            "has": "timing_clicker",
+            "notFlag": "ch8_pavement_timed"
+          },
+          "effects": {
+            "set": {
+              "ch8_pavement_timed": true
+            }
+          },
+          "to": "ch8_pavement_machine",
+          "result": [
+            "You press the button as the plate rises. Six seconds later, it rises again. You press the clicker a second time. Six seconds.",
+            "You have finally found a use for your professional experience."
+          ]
+        }
+      },
+      "notes": "CH8 review 08.04. Clicker retained. Canonical hidden-d6 mod on following commitment; no new art state."
+    },
+    "ch8_pavement_commit": {
+      "mode": "narrative",
+      "scene": "neighborhood/pavement_works",
+      "text": [
+        "You can probably cross the plate before the mechanism starts again. The sign clearly advises against it."
+      ],
+      "choices": [
+        {
+          "id": "cross_now",
+          "kind": "action",
+          "text": "CROSS NOW.",
+          "if": {
+            "notFlag": "ch8_pavement_attempted"
+          },
+          "effects": {
+            "set": {
+              "ch8_pavement_attempted": true
+            }
+          },
+          "check": {
+            "id": "ch8_pavement_plate",
+            "sides": 6,
+            "need": 4,
+            "mods": [
+              {
+                "if": {
+                  "flag": "ch8_pavement_timed"
+                },
+                "add": 1
+              }
+            ]
+          },
+          "pass": {
+            "to": "ch8_pavement_success"
+          },
+          "fail": {
+            "to": "ch8_f01"
+          }
+        },
+        {
+          "id": "reconsider",
+          "kind": "action",
+          "text": "THINK BETTER OF IT.",
+          "to": "ch8_pavement_machine"
+        }
+      ],
+      "notes": "CH8 review 08.04a. Optional risk: 3/6 survival, or 4/6 with clicker. One checked commitment."
+    },
+    "ch8_pavement_success": {
+      "mode": "narrative",
+      "scene": "neighborhood/pavement_works",
+      "text": [
+        "You hurry across the plate as it starts to tilt. Your last step lands on the far pavement. Behind you, another slab disappears into the machine."
+      ],
+      "choices": [
+        {
+          "id": "shops",
+          "kind": "action",
+          "text": "CONTINUE TOWARD THE SHOPS.",
+          "to": "ch8_shops_approach",
+          "effects": {
+            "set": {
+              "ch8_opening_route": "pavement_shortcut"
+            }
+          }
+        }
+      ],
+      "notes": "CH8 review 08.04b. No new scene needed."
+    },
+    "ch8_f01": {
+      "mode": "narrative",
+      "scene": "neighborhood/pavement_works",
+      "text": [
+        "The plate rises. You pass through the machine as part of its next scheduled load.",
+        "The pavement comes out beautifully."
+      ],
+      "choices": [
+        {
+          "id": "begin_again",
+          "kind": "system",
+          "text": "BEGIN AGAIN",
+          "restart": true
+        }
+      ],
+      "notes": "CH8 review 08-F01. Proposed fatality; art and popup not approved. No protagonist face.",
+      "end": true,
+      "deathPopup": {
+        "id": "ch8_surface_restored",
+        "title": "SURFACE RESTORED",
+        "description": "Thank you for helping us maintain a uniform pavement.",
+        "button": "BEGIN AGAIN",
+        "status": "draft",
+        "artRef": "neighborhood/ch8_surface_restored"
+      },
+      "endingArt": "neighborhood/ch8_surface_restored"
+    },
+    "ch8_crossing": {
+      "mode": "narrative",
+      "scene": "neighborhood/pedestrian_crossing",
+      "text": [
+        "You walk back to the crossing, wait for the signal, and cross the street.",
+        "Nothing unusual happens.",
+        "You find this rather encouraging.",
+        "On the other side, you turn toward the shops."
+      ],
+      "choices": [
+        {
+          "id": "shops",
+          "kind": "action",
+          "text": "CONTINUE TOWARD THE SHOPS.",
+          "to": "ch8_shops_approach",
+          "effects": {
+            "set": {
+              "ch8_opening_route": "crossing"
+            }
+          }
+        }
+      ],
+      "notes": "CH8 review 08.05. Guaranteed safe. May eventually reuse an existing neighborhood scene if suitable."
+    },
+    "ch8_neighbor_gate": {
+      "mode": "narrative",
+      "scene": "neighborhood/neighbor_gate",
+      "text": [
+        "A familiar voice calls from an open window beside the garden gate.",
+        "\"Oh, hello! Mind your step. They've taken the pavement away again.\"",
+        "\"You look as though you've had a day.\""
+      ],
+      "choices": [
+        {
+          "id": "cut_through",
+          "kind": "spoken",
+          "text": "CAN I CUT THROUGH YOUR GARDEN?",
+          "to": "ch8_neighbor_permission"
+        },
+        {
+          "id": "lost_job",
+          "kind": "spoken",
+          "text": "I'VE LOST MY JOB.",
+          "to": "ch8_neighbor_gate",
+          "if": {
+            "notFlag": "ch8_neighbor_told_job"
+          },
+          "effects": {
+            "set": {
+              "ch8_neighbor_told_job": true
+            }
+          },
+          "result": [
+            "There is a brief pause.",
+            "\"Oh, I'm sorry. The wireless said half a million people were being given an opportunity to enjoy more free time. I didn't realize you were one of them.\"",
+            "You don't find yourself feeling particularly free."
+          ]
+        },
+        {
+          "id": "bathroom",
+          "kind": "spoken",
+          "text": "HAVE YOU GOT A BATHROOM I COULD USE?",
+          "to": "ch8_neighbor_gate",
+          "if": {
+            "notFlag": "ch8_neighbor_bathroom_asked"
+          },
+          "effects": {
+            "set": {
+              "ch8_neighbor_bathroom_asked": true
+            }
+          },
+          "result": [
+            "\"I would say yes, but all the water is out here at the moment.\"",
+            "You glance toward the garden.",
+            "\"The regulator gives the lawn priority. It's a very thirsty lawn.\""
+          ]
+        },
+        {
+          "id": "show_notice",
+          "text": "SHOW TERMINATION NOTICE.",
+          "kind": "action",
+          "if": {
+            "has": "termination_notice",
+            "notFlag": "ch8_neighbor_notice_shown"
+          },
+          "effects": {
+            "set": {
+              "ch8_neighbor_notice_shown": true
+            }
+          },
+          "to": "ch8_neighbor_gate",
+          "result": [
+            "You hold up the pink notice toward the open window.",
+            {
+              "desc": "\"Review requested. Well, I hope they're not expecting you to go without wages while they decide.\"",
+              "if": {
+                "flagIs": [
+                  "termination_status",
+                  "disputed"
+                ]
+              }
+            },
+            {
+              "desc": "\"Receipt does not mean agreement. How considerate of them to print that on something you didn't ask for.\"",
+              "if": {
+                "flagIs": [
+                  "termination_status",
+                  "acknowledged"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "go_around",
+          "kind": "action",
+          "text": "NEVER MIND. I'LL GO AROUND.",
+          "to": "ch8_crossing"
+        }
+      ],
+      "notes": "CH8 review 08.06. Familiar neighbor off-screen voice only, no human sprite. Do not assign identity, family or exact address.",
+      "show": {
+        "termination_notice": {
+          "kind": "action",
+          "if": {
+            "has": "termination_notice",
+            "notFlag": "ch8_neighbor_notice_shown"
+          },
+          "effects": {
+            "set": {
+              "ch8_neighbor_notice_shown": true
+            }
+          },
+          "to": "ch8_neighbor_gate",
+          "result": [
+            "You hold up the pink notice toward the open window.",
+            {
+              "desc": "\"Review requested. Well, I hope they're not expecting you to go without wages while they decide.\"",
+              "if": {
+                "flagIs": [
+                  "termination_status",
+                  "disputed"
+                ]
+              }
+            },
+            {
+              "desc": "\"Receipt does not mean agreement. How considerate of them to print that on something you didn't ask for.\"",
+              "if": {
+                "flagIs": [
+                  "termination_status",
+                  "acknowledged"
+                ]
+              }
+            }
+          ]
+        }
+      }
+    },
+    "ch8_neighbor_permission": {
+      "mode": "narrative",
+      "scene": "neighborhood/neighbor_gate",
+      "text": [
+        "\"Of course! The little gate at the other end is open.\"",
+        "\"Mind the sprinkler, though. They installed a water-saving device last week.\"",
+        "You hear the sound of water pouring onto something.",
+        "\"It hasn't saved me very much so far.\""
+      ],
+      "choices": [
+        {
+          "id": "enter",
+          "kind": "action",
+          "text": "GO THROUGH THE GATE.",
+          "to": "ch8_garden"
+        },
+        {
+          "id": "crossing",
+          "kind": "action",
+          "text": "GO AROUND INSTEAD.",
+          "to": "ch8_crossing"
+        }
+      ],
+      "notes": "CH8 review 08.06a. Optional shortcut."
+    },
+    "ch8_garden": {
+      "mode": "narrative",
+      "scene": "neighborhood/neighbor_garden",
+      "text": [
+        "A strip of lawn glistens. An automatic sprinkler sweeps back and forth over the same patch of grass, including the path that leads to the other gate.",
+        "WATER CONSERVATION UNIT\nDOMESTIC SUPPLY TEMPORARILY SUSPENDED",
+        "A little indicator reads INSUFFICIENT MOISTURE.",
+        "You watch a puddle form beneath it."
+      ],
+      "choices": [
+        {
+          "id": "inspect",
+          "kind": "action",
+          "text": "EXAMINE THE MOISTURE DETECTOR.",
+          "to": "ch8_garden_detector"
+        },
+        {
+          "id": "through",
+          "kind": "action",
+          "text": "WALK THROUGH THE SPRAY.",
+          "to": "ch8_garden_wet"
+        },
+        {
+          "id": "water_plant",
+          "text": "USE SMALL DESK PLANT.",
+          "kind": "action",
+          "if": {
+            "has": "desk_plant",
+            "notFlag": "ch8_plant_watered"
+          },
+          "effects": {
+            "set": {
+              "ch8_plant_watered": true
+            }
+          },
+          "to": "ch8_garden",
+          "result": [
+            "You hold your little plant at the edge of the spray. Water darkens the soil.",
+            "You take it back before the machine can demonstrate what it means by thorough.",
+            "It has had quite a day, too."
+          ]
+        },
+        {
+          "id": "back",
+          "kind": "action",
+          "text": "RETURN TO THE STREET.",
+          "to": "ch8_neighbor_gate"
+        }
+      ],
+      "notes": "CH8 review 08.06b. Watering is a persistent optional callback, not required. Ordinary irrigation nuisance; no contrived fatality.",
+      "use": {
+        "desk_plant": {
+          "kind": "action",
+          "if": {
+            "has": "desk_plant",
+            "notFlag": "ch8_plant_watered"
+          },
+          "effects": {
+            "set": {
+              "ch8_plant_watered": true
+            }
+          },
+          "to": "ch8_garden",
+          "result": [
+            "You hold your little plant at the edge of the spray. Water darkens the soil.",
+            "You take it back before the machine can demonstrate what it means by thorough.",
+            "It has had quite a day, too."
+          ]
+        }
+      }
+    },
+    "ch8_garden_detector": {
+      "mode": "focus",
+      "scene": "neighborhood/neighbor_garden",
+      "focus": "neighborhood/irrigation_detector",
+      "text": [
+        "The detector sits under a deep, transparent weatherproof hood.",
+        "A small plate beneath it is perfectly dry. The lawn surrounding it is almost entirely underwater.",
+        "A label reads: MOISTURE DETECTOR — PROTECT FROM RAIN."
+      ],
+      "choices": [
+        {
+          "id": "cloth",
+          "text": "USE YELLOW MAINTENANCE CLOTH.",
+          "kind": "action",
+          "if": {
+            "has": "park_maintenance_cloth",
+            "notFlag": "ch8_garden_sensor_wet"
+          },
+          "effects": {
+            "set": {
+              "ch8_garden_sensor_wet": true
+            }
+          },
+          "to": "ch8_garden_dry",
+          "result": [
+            "You let the cloth absorb some of the spray, then press it against the dry detector plate.",
+            "The indicator changes to MOISTURE DETECTED.",
+            "The sprinkler stops. You retrieve the cloth."
+          ]
+        },
+        {
+          "id": "through",
+          "kind": "action",
+          "text": "WALK THROUGH THE SPRAY.",
+          "to": "ch8_garden_wet"
+        },
+        {
+          "id": "back",
+          "kind": "action",
+          "text": "STEP BACK.",
+          "to": "ch8_garden"
+        }
+      ],
+      "use": {
+        "park_maintenance_cloth": {
+          "kind": "action",
+          "if": {
+            "has": "park_maintenance_cloth",
+            "notFlag": "ch8_garden_sensor_wet"
+          },
+          "effects": {
+            "set": {
+              "ch8_garden_sensor_wet": true
+            }
+          },
+          "to": "ch8_garden_dry",
+          "result": [
+            "You let the cloth absorb some of the spray, then press it against the dry detector plate.",
+            "The indicator changes to MOISTURE DETECTED.",
+            "The sprinkler stops. You retrieve the cloth."
+          ]
+        }
+      },
+      "notes": "CH8 review 08.06c. Item-use solves wet-path nuisance, retains cloth. No equipment penetration or engine changes."
+    },
+    "ch8_garden_wet": {
+      "mode": "narrative",
+      "scene": "neighborhood/neighbor_garden",
+      "text": [
+        "You hurry along the path. The sprinkler sweeps across your shoes with extraordinary precision.",
+        "By the time you reach the far gate, you have acquired two considerably heavier shoes."
+      ],
+      "choices": [
+        {
+          "id": "leave",
+          "kind": "action",
+          "text": "LEAVE THROUGH THE FAR GATE.",
+          "to": "ch8_shops_approach",
+          "effects": {
+            "set": {
+              "ch8_opening_route": "garden_wet"
+            }
+          }
+        }
+      ],
+      "notes": "CH8 review 08.06d. Guaranteed, equipment is ordinary low-pressure spray. Text rather than wet clothing art."
+    },
+    "ch8_garden_dry": {
+      "mode": "narrative",
+      "scene": "neighborhood/neighbor_garden",
+      "text": [
+        "For a few seconds, the garden is remarkably peaceful.",
+        "\"Oh! It's stopped!\" calls the familiar voice from the window.",
+        "You take advantage of the silence and cross to the far gate."
+      ],
+      "choices": [
+        {
+          "id": "leave",
+          "kind": "action",
+          "text": "LEAVE THROUGH THE FAR GATE.",
+          "to": "ch8_shops_approach",
+          "effects": {
+            "set": {
+              "ch8_opening_route": "garden_dry"
+            }
+          }
+        }
+      ],
+      "notes": "CH8 review 08.06e. Reuse garden view; no mandatory sprinkler-state art; passage is immediate."
+    },
+    "ch8_shops_approach": {
+      "mode": "narrative",
+      "scene": "neighborhood/local_shops",
+      "text": [
+        {
+          "desc": "You leave the neighbor's garden with two thoroughly watered shoes.",
+          "if": {
+            "flagIs": [
+              "ch8_opening_route",
+              "garden_wet"
+            ]
+          }
+        },
+        {
+          "desc": "You leave the neighbor's garden with a sense of having been useful to somebody.",
+          "if": {
+            "flagIs": [
+              "ch8_opening_route",
+              "garden_dry"
+            ]
+          }
+        },
+        {
+          "desc": "You are rather pleased to be walking on ordinary, stationary paving slabs again.",
+          "if": {
+            "flagIs": [
+              "ch8_opening_route",
+              "pavement_shortcut"
+            ]
+          }
+        },
+        "The little row of neighborhood shops comes into view.",
+        "You recognize the grocer's awning, the chemist's sign and the bright red post box at the corner.",
+        "Your house is on the next block."
+      ],
+      "choices": [],
+      "notes": "CH8 review 08.07. TEMPORARY EDITORIAL BOUNDARY: shops incident to be authored next. Not a surviving ending or activated chapter; choices intentionally pending."
+    }
+  }
+}
