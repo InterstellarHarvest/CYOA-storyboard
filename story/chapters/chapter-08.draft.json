@@ -5,7 +5,7 @@
   "development": {
     "status": "incremental-narrative-review",
     "notForGameplay": true,
-    "reviewCheckpoint": "2026-12-25: editable review 08.01–08.23, through residential arrival records and automatic evening bulletin delivery. Four proposed fatalities, two optional collectibles. 08.23 sole editorial boundary; not runtime ending, not manifest-registered."
+    "reviewCheckpoint": "2026-12-25: editable review 08.01–08.28 through household repair and refuse service, optional repair exchange and earlier-item callbacks. Four proposed fatalities, three optional collectibles. 08.28 sole editorial boundary; not runtime ending, not manifest-registered."
   },
   "nodes": {
     "ch8_arrival": {
@@ -2260,8 +2260,512 @@
         "You have walked this way hundreds of times without finding anything remarkable about it.",
         "Today you are beginning to wonder how you ever managed it."
       ],
+      "choices": [
+        {
+          "id": "continue",
+          "kind": "action",
+          "text": "CONTINUE ALONG THE STREET.",
+          "to": "ch8_refuse_service"
+        }
+      ],
+      "notes": "CH8 review 08.23. Familiar houses lead into curbside household services."
+    },
+    "ch8_refuse_service": {
+      "mode": "narrative",
+      "scene": "neighborhood/household_service_truck",
+      "text": [
+        "An unattended municipal truck has parked beside a row of dustbins.",
+        "COMBINED HOUSEHOLD REFUSE AND REPAIR SERVICE\nNOTHING WASTED",
+        "One side of the truck has a neat little repair window. At the other, a mechanical collection arm is attempting to pick up a dustbin.",
+        "A white mound of packing foam surrounds the bin. The arm retreats, dispenses a little more foam, and tries again.",
+        "The bin and its increasingly substantial surroundings occupy most of the pavement. You can still walk around the truck along the opposite pavement."
+      ],
+      "choices": [
+        {
+          "id": "repair",
+          "kind": "action",
+          "text": "EXAMINE THE REPAIR WINDOW.",
+          "to": "ch8_repair_window"
+        },
+        {
+          "id": "bin",
+          "kind": "action",
+          "text": "EXAMINE THE REFUSE COLLECTOR.",
+          "to": "ch8_refuse_label"
+        },
+        {
+          "id": "around",
+          "kind": "action",
+          "text": "WALK AROUND THE TRUCK.",
+          "to": "ch8_refuse_around"
+        }
+      ],
+      "notes": "CH8 review 08.24. Actual domestic application of foam technology from Ch5, small contained amount. Unattended machine, safe route always available; no forced loss or duplicate foam fatality."
+    },
+    "ch8_repair_window": {
+      "mode": "focus",
+      "scene": "neighborhood/household_service_truck",
+      "focus": "neighborhood/repair_exchange",
+      "text": [
+        "The little window has a shallow inspection shelf and a drawer beneath it.",
+        "HOUSEHOLD REPAIR EXCHANGE\nDAMAGED ARTICLES ACCEPTED FOR RECOVERABLE MATERIAL",
+        "STANDARD REPLACEMENT COMPONENTS ISSUED SUBJECT TO MATERIAL VALUE",
+        "You notice that the replacement components are stored on one side of the machine, and whatever is accepted as material disappears into the other.",
+        "It doesn't appear that the two ever meet."
+      ],
+      "choices": [
+        {
+          "id": "bits",
+          "text": "SHOW PILE OF BROKEN BITS.",
+          "kind": "action",
+          "if": {
+            "has": "broken_property_bits",
+            "notFlag": "ch8_repair_exchange_done"
+          },
+          "to": "ch8_repair_quote",
+          "result": [
+            "You hold up the assortment of bent metal and cracked plastic.",
+            "The little inspection window lights up."
+          ]
+        },
+        {
+          "id": "stapler",
+          "text": "SHOW RED SWANGLINE STAPLER.",
+          "kind": "action",
+          "if": {
+            "has": "red_stapler",
+            "notFlag": "ch8_stapler_origin_checked"
+          },
+          "effects": {
+            "set": {
+              "ch8_stapler_origin_checked": true
+            }
+          },
+          "to": "ch8_repair_window",
+          "result": [
+            "You hold the Swangline stapler up to the inspection window. The machine reads the maker's name.",
+            "ARTICLE TYPE: OFFICE EQUIPMENT\nOWNERSHIP: NOT ESTABLISHED\nREPAIR: NOT INDICATED",
+            "It makes no attempt to take the stapler.",
+            "You would have been rather surprised if it had reached a conclusion after all these years."
+          ]
+        },
+        {
+          "id": "bin",
+          "kind": "action",
+          "text": "EXAMINE THE REFUSE COLLECTOR.",
+          "to": "ch8_refuse_label"
+        },
+        {
+          "id": "back",
+          "kind": "action",
+          "text": "STEP AWAY FROM THE REPAIR WINDOW.",
+          "to": "ch8_refuse_service"
+        },
+        {
+          "id": "around",
+          "kind": "action",
+          "text": "WALK AROUND THE TRUCK.",
+          "to": "ch8_refuse_around"
+        }
+      ],
+      "notes": "CH8 review 08.25. Read-only appraisal, no item taken automatically; stapler ownership ambiguity preserved.",
+      "show": {
+        "broken_property_bits": {
+          "kind": "action",
+          "if": {
+            "has": "broken_property_bits",
+            "notFlag": "ch8_repair_exchange_done"
+          },
+          "to": "ch8_repair_quote",
+          "result": [
+            "You hold up the assortment of bent metal and cracked plastic.",
+            "The little inspection window lights up."
+          ]
+        },
+        "red_stapler": {
+          "kind": "action",
+          "if": {
+            "has": "red_stapler",
+            "notFlag": "ch8_stapler_origin_checked"
+          },
+          "effects": {
+            "set": {
+              "ch8_stapler_origin_checked": true
+            }
+          },
+          "to": "ch8_repair_window",
+          "result": [
+            "You hold the Swangline stapler up to the inspection window. The machine reads the maker's name.",
+            "ARTICLE TYPE: OFFICE EQUIPMENT\nOWNERSHIP: NOT ESTABLISHED\nREPAIR: NOT INDICATED",
+            "It makes no attempt to take the stapler.",
+            "You would have been rather surprised if it had reached a conclusion after all these years."
+          ]
+        }
+      }
+    },
+    "ch8_repair_quote": {
+      "mode": "narrative",
+      "scene": "neighborhood/household_service_truck",
+      "text": [
+        "The machine examines the fragments.",
+        "ORIGINAL ARTICLE: UNRECOGNIZABLE\nRECOVERABLE MATERIAL: SUFFICIENT",
+        "ONE STANDARD HOUSEHOLD REPAIR COMPONENT AVAILABLE",
+        "A small illustration shows a rubber washer.",
+        "The machine appears to be offering an exchange, rather than a repair."
+      ],
+      "choices": [
+        {
+          "id": "exchange",
+          "kind": "action",
+          "text": "EXCHANGE THE BROKEN BITS FOR THE WASHER.",
+          "to": "ch8_repair_exchanged",
+          "if": {
+            "has": "broken_property_bits",
+            "notFlag": "ch8_repair_exchange_done"
+          },
+          "effects": {
+            "take": [
+              "broken_property_bits"
+            ],
+            "give": [
+              "ch8_household_washer"
+            ],
+            "set": {
+              "ch8_repair_exchange_done": true
+            }
+          }
+        },
+        {
+          "id": "keep",
+          "kind": "action",
+          "text": "KEEP THE BROKEN BITS.",
+          "to": "ch8_repair_window"
+        }
+      ],
+      "notes": "CH8 review 08.25a. Explicit voluntary single exchange, consumes actual Ch5 bits. No restoration of original unknown/lost property; optional new ordinary repair part."
+    },
+    "ch8_repair_exchanged": {
+      "mode": "narrative",
+      "scene": "neighborhood/household_service_truck",
+      "text": [
+        "You deposit the broken fragments in the drawer.",
+        "A small paper packet drops into the collection cup.",
+        "STANDARD HOUSEHOLD REPAIR COMPONENT — RUBBER SEALING WASHER",
+        "A drawer closes. The display lights up.",
+        "REPAIR SUCCESSFULLY COMPLETED",
+        "You examine the packet. At least this appears to be something you could use."
+      ],
+      "choices": [
+        {
+          "id": "bin",
+          "kind": "action",
+          "text": "EXAMINE THE REFUSE COLLECTOR.",
+          "to": "ch8_refuse_label"
+        },
+        {
+          "id": "back",
+          "kind": "action",
+          "text": "STEP AWAY FROM THE REPAIR WINDOW.",
+          "to": "ch8_refuse_service"
+        },
+        {
+          "id": "around",
+          "kind": "action",
+          "text": "WALK AROUND THE TRUCK.",
+          "to": "ch8_refuse_around"
+        }
+      ],
+      "notes": "CH8 review 08.25b. New sealing washer is concrete potential optional domestic plumbing/repair item for Ch9; no required future gate or canon plumbing failure."
+    },
+    "ch8_refuse_label": {
+      "mode": "focus",
+      "scene": "neighborhood/household_service_truck",
+      "focus": "neighborhood/refuse_label",
+      "text": [
+        "A folded paper collection tag hangs from the bin on a wire clip. One face reads COLLECT. The other reads RETURN TO HOUSEHOLD.",
+        "The fold has come loose. A draught from the truck opens it, then closes it again.",
+        "A little scanner passes over the tag.",
+        "COLLECT",
+        "RETURN TO HOUSEHOLD",
+        "COLLECT",
+        "A nozzle deposits another dollop of foam beside the wheel."
+      ],
+      "choices": [
+        {
+          "id": "fold",
+          "kind": "action",
+          "text": "FOLD THE TAG CLOSED.",
+          "to": "ch8_refuse_label",
+          "if": {
+            "notFlag": "ch8_refuse_fold_tried"
+          },
+          "effects": {
+            "set": {
+              "ch8_refuse_fold_tried": true
+            }
+          },
+          "result": [
+            "You fold the tag so COLLECT is visible. You take your hand away as the arm starts another cycle.",
+            "The tag springs open.",
+            "RETURN TO HOUSEHOLD",
+            "Another little spurt of foam lands beside the bin."
+          ]
+        },
+        {
+          "id": "staple",
+          "text": "USE RED SWANGLINE STAPLER.",
+          "kind": "action",
+          "if": {
+            "has": "red_stapler",
+            "notFlag": "ch8_refuse_label_fixed"
+          },
+          "effects": {
+            "set": {
+              "ch8_refuse_label_fixed": true,
+              "ch8_refuse_route": "stapler"
+            }
+          },
+          "to": "ch8_refuse_cleared",
+          "result": [
+            "You refold the two sides of the tag and staple the paper edges together, leaving COLLECT visible.",
+            "The scanner passes over the tag.",
+            "COLLECTION INSTRUCTIONS CONFIRMED",
+            "The arm lifts the bin and the foam around it in one piece.",
+            "You have finally found a perfectly ordinary reason to carry a stapler."
+          ],
+          "notes": "Retained; safe repair of paper tag from edge, no machinery interference."
+        },
+        {
+          "id": "cartridge",
+          "text": "USE ONE-CHARGE FOAM-RELEASE CARTRIDGE.",
+          "kind": "action",
+          "if": {
+            "has": "ch5_foam_release_cartridge",
+            "notFlag": "ch8_refuse_foam_cleared"
+          },
+          "effects": {
+            "take": [
+              "ch5_foam_release_cartridge"
+            ],
+            "set": {
+              "ch8_refuse_foam_cleared": true,
+              "ch8_refuse_route": "cartridge"
+            }
+          },
+          "to": "ch8_refuse_cleared",
+          "result": [
+            "You recognize the white material. It looks remarkably like the foam used in the security park.",
+            "You break the seal on the pocket applicator and use its single charge at the edge of the mound.",
+            "The foam collapses into a pale puddle. You step around the bin before the collector begins its next attempt."
+          ]
+        },
+        {
+          "id": "paper",
+          "text": "USE EVENING BULLETIN.",
+          "kind": "action",
+          "if": {
+            "has": "ch8_evening_bulletin",
+            "notFlag": "ch8_refuse_label_fixed"
+          },
+          "to": "ch8_refuse_paper_offer",
+          "result": [
+            "The folded evening bulletin is considerably stiffer than the loose paper tag.",
+            "You could use it as a backing to keep the tag folded. It would have to stay with the bin."
+          ]
+        },
+        {
+          "id": "around",
+          "kind": "action",
+          "text": "WALK AROUND THE TRUCK.",
+          "to": "ch8_refuse_around"
+        },
+        {
+          "id": "back",
+          "kind": "action",
+          "text": "STEP AWAY FROM THE COLLECTOR.",
+          "to": "ch8_refuse_service"
+        }
+      ],
+      "notes": "CH8 review 08.26. Label is reachable from safe pavement edge, not collection area. No mandatory item; cartridge is single-charge, bulletin confirmation separate. No extra foam fatality (Ch5 already explored that mechanism).",
+      "use": {
+        "red_stapler": {
+          "kind": "action",
+          "if": {
+            "has": "red_stapler",
+            "notFlag": "ch8_refuse_label_fixed"
+          },
+          "effects": {
+            "set": {
+              "ch8_refuse_label_fixed": true,
+              "ch8_refuse_route": "stapler"
+            }
+          },
+          "to": "ch8_refuse_cleared",
+          "result": [
+            "You refold the two sides of the tag and staple the paper edges together, leaving COLLECT visible.",
+            "The scanner passes over the tag.",
+            "COLLECTION INSTRUCTIONS CONFIRMED",
+            "The arm lifts the bin and the foam around it in one piece.",
+            "You have finally found a perfectly ordinary reason to carry a stapler."
+          ],
+          "notes": "Retained; safe repair of paper tag from edge, no machinery interference."
+        },
+        "ch5_foam_release_cartridge": {
+          "kind": "action",
+          "if": {
+            "has": "ch5_foam_release_cartridge",
+            "notFlag": "ch8_refuse_foam_cleared"
+          },
+          "effects": {
+            "take": [
+              "ch5_foam_release_cartridge"
+            ],
+            "set": {
+              "ch8_refuse_foam_cleared": true,
+              "ch8_refuse_route": "cartridge"
+            }
+          },
+          "to": "ch8_refuse_cleared",
+          "result": [
+            "You recognize the white material. It looks remarkably like the foam used in the security park.",
+            "You break the seal on the pocket applicator and use its single charge at the edge of the mound.",
+            "The foam collapses into a pale puddle. You step around the bin before the collector begins its next attempt."
+          ]
+        },
+        "ch8_evening_bulletin": {
+          "kind": "action",
+          "if": {
+            "has": "ch8_evening_bulletin",
+            "notFlag": "ch8_refuse_label_fixed"
+          },
+          "to": "ch8_refuse_paper_offer",
+          "result": [
+            "The folded evening bulletin is considerably stiffer than the loose paper tag.",
+            "You could use it as a backing to keep the tag folded. It would have to stay with the bin."
+          ]
+        }
+      }
+    },
+    "ch8_refuse_paper_offer": {
+      "mode": "narrative",
+      "scene": "neighborhood/household_service_truck",
+      "text": [
+        "You could fold the newspaper around the loose tag and tuck it beneath the wire clip.",
+        "The collector would take the newspaper away with the bin.",
+        "You consider how much more of today's news you really need."
+      ],
+      "choices": [
+        {
+          "id": "attach",
+          "kind": "action",
+          "text": "USE THE BULLETIN AS BACKING AND LEAVE IT WITH THE BIN.",
+          "to": "ch8_refuse_cleared",
+          "if": {
+            "has": "ch8_evening_bulletin",
+            "notFlag": "ch8_refuse_label_fixed"
+          },
+          "effects": {
+            "take": [
+              "ch8_evening_bulletin"
+            ],
+            "set": {
+              "ch8_refuse_label_fixed": true,
+              "ch8_refuse_route": "bulletin"
+            }
+          },
+          "result": [
+            "You fold the paper around the tag and secure it under the clip with COLLECT visible.",
+            "The scanner passes over it.",
+            "COLLECTION INSTRUCTIONS CONFIRMED",
+            "The arm lifts the bin and its surroundings, along with the evening bulletin."
+          ]
+        },
+        {
+          "id": "keep",
+          "kind": "action",
+          "text": "KEEP YOUR NEWSPAPER.",
+          "to": "ch8_refuse_label"
+        }
+      ],
+      "notes": "CH8 review 08.26a. Explicit optional newspaper sacrifice with immediate practical payoff; no loss on cancel."
+    },
+    "ch8_refuse_cleared": {
+      "mode": "narrative",
+      "scene": "neighborhood/household_service_truck",
+      "text": [
+        {
+          "desc": "The collection arm retreats into the truck. For once, it appears to have completed its intended task.",
+          "if": {
+            "flag": "ch8_refuse_label_fixed"
+          }
+        },
+        {
+          "desc": "The pale puddle spreads harmlessly toward the gutter. The truck continues examining its bin.",
+          "if": {
+            "flag": "ch8_refuse_foam_cleared"
+          }
+        },
+        "There is now enough space for you to get past.",
+        "You continue along the pavement."
+      ],
+      "choices": [
+        {
+          "id": "continue",
+          "kind": "action",
+          "text": "CONTINUE TOWARD YOUR HOUSE.",
+          "to": "ch8_last_houses"
+        }
+      ],
+      "notes": "CH8 review 08.26b. Shared immediate direct route; no separate state art unless warranted. Route flag already assigned by exact chosen method."
+    },
+    "ch8_refuse_around": {
+      "mode": "narrative",
+      "scene": "neighborhood/household_service_truck",
+      "text": [
+        "You step onto the ordinary crossing at the end of the row, walk along the opposite pavement, and cross back beyond the truck.",
+        "By the time you look back, the mound beside the dustbin is a little larger.",
+        "The machine appears to have found a reliable way of increasing the quantity of refuse."
+      ],
+      "choices": [
+        {
+          "id": "continue",
+          "kind": "action",
+          "text": "CONTINUE TOWARD YOUR HOUSE.",
+          "to": "ch8_last_houses",
+          "effects": {
+            "set": {
+              "ch8_refuse_route": "around"
+            }
+          }
+        }
+      ],
+      "notes": "CH8 review 08.27. Guaranteed no-item/no-check detour, no new state."
+    },
+    "ch8_last_houses": {
+      "mode": "narrative",
+      "scene": "neighborhood/last_houses",
+      "text": [
+        {
+          "desc": "You have come home with a little fewer broken things than you started with.",
+          "if": {
+            "flag": "ch8_repair_exchange_done"
+          }
+        },
+        {
+          "desc": "You are pleased that something from your former desk has finally performed its original function.",
+          "if": {
+            "flagIs": [
+              "ch8_refuse_route",
+              "stapler"
+            ]
+          }
+        },
+        "The fronts of the last few houses come into view.",
+        "You can see the familiar gap between the hedges farther up the street.",
+        "You would very much like this to be the last machine you have to deal with today."
+      ],
       "choices": [],
-      "notes": "CH8 review 08.23. TEMPORARY EDITORIAL BOUNDARY; develop further street/domestic service incident(s), player not yet at house. Reserve actual entry for Chapter 9."
+      "notes": "CH8 review 08.28. TEMPORARY EDITORIAL BOUNDARY: final residential approach still to be authored. Do not enter own house or resolve toilet until Ch9."
     }
   }
 }
