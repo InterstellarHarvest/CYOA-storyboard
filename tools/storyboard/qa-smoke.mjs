@@ -122,7 +122,7 @@ assert.ok(artwork.deathScreens['pavilion/a_model_citizen']?.prompt,'death screen
 // Chapter 4 adds exactly the four owner-approved B2-16 fatal aftermaths (docs/148); the nine earlier
 // death-art records stay exactly nine, and no other Chapter 4 death record may appear.
 const ch4DeathScreens=['final_occupancy','pressed_and_steamed','folded_for_convenience','made_to_measure'].map(x=>'grand_bellevue/'+x);
-assert.equal(Object.keys(artwork.deathScreens).filter(k=>!k.startsWith('grand_bellevue/')&&!k.startsWith('security_park/')&&!k.startsWith('catering/')&&!k.startsWith('transportation/')).length,9,'nine pre-Chapter 4 fatal terminals and nine death-art source records');
+assert.equal(Object.keys(artwork.deathScreens).filter(k=>!k.startsWith('grand_bellevue/')&&!k.startsWith('security_park/')&&!k.startsWith('catering/')&&!k.startsWith('transportation/')&&!k.startsWith('neighborhood/')).length,9,'nine pre-Chapter 4 fatal terminals and nine death-art source records');
 // Chapter 6 registers exactly the seven owner-approved fatality aftermaths (docs/chapter-06/artwork/
 // CH6_STORYBOARD_INTEGRATION_20261209.md), one per fatal node, each the node's endingArt and popup artRef; approved
 // with no game path, or integrated at exactly its suggestedFilename as the game integration report proves (docs/156 section 7).
@@ -202,7 +202,7 @@ assert.equal(layoutSource.schema,'cyoa-storyboard-layout-v1');
 // The header lists exactly the manifest's chapters, in order; every chapter's art resolves through
 // the ONE shared artwork catalog (no per-chapter art catalogs).
 assert.deepEqual(manifest.chapters.map(c=>[c.id,c.title,c.status]),[
-  ['prologue-00','Prologue — The Last Good Day','draft'],['chapter-01','Chapter 1 — House of Tomorrow','draft'],['chapter-02','Chapter 2 — Biology Park','draft'],['chapter-03',"Chapter 3 — The People's Pavilion",'draft'],['chapter-04','Chapter 4 — Something Old, Something Sold','draft'],['chapter-05','Chapter 5 — For Your Protection','draft'],['chapter-06','Chapter 6 — At Your Service','draft'],['chapter-07','Chapter 7 — Going Nowhere','draft']],'manifest chapters and order: Chapter 3 and Chapter 4 activated (gameplay integration, game issue #27); Chapter 5 review candidate appended (PR #48, notForGameplay)');
+  ['prologue-00','Prologue — The Last Good Day','draft'],['chapter-01','Chapter 1 — House of Tomorrow','draft'],['chapter-02','Chapter 2 — Biology Park','draft'],['chapter-03',"Chapter 3 — The People's Pavilion",'draft'],['chapter-04','Chapter 4 — Something Old, Something Sold','draft'],['chapter-05','Chapter 5 — For Your Protection','draft'],['chapter-06','Chapter 6 — At Your Service','draft'],['chapter-07','Chapter 7 — Going Nowhere','draft'],['chapter-08','Chapter 8 — There Goes the Neighborhood','draft']],'manifest chapters and order, with Chapter 8 public narrative review (notForGameplay)');
 // Chapter 3 gameplay integration: the manifest activates exactly the locked approved reboot. Blob 857ffdf until 2026-11-26;
 // d0591d6 adds only Nate's approved Temporary Staff Pass grant at unauthorized_presenter (docs/153). 36a72dc (game issue #27) replaces
 // only the seven endings' BEGIN AGAIN cards with the CONTINUE hand-off into Chapter 4 that records ch3_exit_route.
@@ -217,6 +217,7 @@ const legacyCh3Raw=fs.readFileSync(path.join(root,'story/chapters/chapter-03.dra
 assert.ok(legacyCh3Raw.equals(archivedChapter3),'legacy Chapter 3 draft file retained byte-for-byte');
 const legacyCh3=JSON.parse(legacyCh3Raw.toString('utf8'));
 const fatalIds={
+  'chapter-08':['ch8_f01','ch8_f02','ch8_f03','ch8_f04'],
   'chapter-07':['ch7_f01','ch7_f02','ch7_f03','ch7_car_f04','ch7_car_f05','ch7_f06','ch7_f07','ch7_f08'],
   'chapter-06':["ch6_beverage_institutional_fatal","ch6_food_dinner_fatal","ch6_pudding_fatal","ch6_digestive_toilet_fatal","ch6_scullery_tray_fatal","ch6_banquet_cross_fatal","ch6_dispatch_self_fatal"],
   'chapter-01':['exit_chair_fatal'],
@@ -267,7 +268,31 @@ for(const ch of chapters){
     if(n.deathPopup?.artRef)assert.ok(artwork.deathScreens[n.deathPopup.artRef],'fatal popup art '+n.deathPopup.artRef);
   }
 }
-assert.deepEqual(Object.keys(layoutSource.chapters),['prologue-00','chapter-01','chapter-02','chapter-03','chapter-04','chapter-05','chapter-06','chapter-07'],'layout includes the Chapter 7 review draft');
+assert.deepEqual(Object.keys(layoutSource.chapters),['prologue-00','chapter-01','chapter-02','chapter-03','chapter-04','chapter-05','chapter-06','chapter-07','chapter-08'],'layout includes the Chapter 8 review draft');
+// Chapter 8 is public narrative, NOT an active gameplay chapter. All 60 nodes and their unproduced
+// artwork briefs are editable in the normal viewer. Chapter 7's runtime terminal remains untouched.
+{
+ const ch8=chapters[8], ids=Object.keys(ch8.nodes), ends=Object.entries(ch8.nodes).filter(([,n])=>n.end);
+ assert.equal(ch8.development.notForGameplay,true,'Chapter 8 is narrative-only');
+ assert.equal(ch8.start,'ch8_arrival');
+ assert.equal(ids.length,60);
+ assert.equal(Object.values(ch8.nodes).reduce((n,v)=>n+v.choices.length,0),140);
+ assert.deepEqual(layoutSource.chapters['chapter-08'].timeline.incidents.flatMap(i=>i.nodes).sort(),ids.slice().sort(),'Chapter 8 timeline covers every node once');
+ assert.deepEqual(ends.filter(([,n])=>!n.deathPopup).map(([id])=>id),['ch8_front_door'],'single surviving endpoint outside home');
+ assert.deepEqual(ends.filter(([,n])=>n.deathPopup).map(([id])=>id),fatalIds['chapter-08']);
+ assert.ok(ends.every(([,n])=>n.choices.length===1&&n.choices[0].restart===true),'all review terminals retain restart; no Ch9 runtime transition');
+ assert.ok(Object.values(ch8.nodes).every(n=>n.choices.every(c=>!c.chapter)),'no Chapter 8 runtime handoff');
+ for(const n of Object.values(ch8.nodes)){
+   assert.ok(artwork.scenes[n.scene],'Ch8 scene brief '+n.scene);
+   if(n.focus)assert.ok(artwork.focus[n.focus],'Ch8 focus brief '+n.focus);
+   if(n.endingArt)assert.ok(artwork.deathScreens[n.endingArt],'Ch8 death brief '+n.endingArt);
+ }
+ assert.equal(artwork.scenes['transportation/residential_street'].status,'integrated','reuse existing approved Chapter 7 street directly');
+ assert.equal(Object.keys(artwork.scenes).filter(k=>k.startsWith('neighborhood/')).length,17);
+ assert.equal(Object.keys(artwork.focus).filter(k=>k.startsWith('neighborhood/')).length,11);
+ assert.equal(Object.keys(artwork.deathScreens).filter(k=>k.startsWith('neighborhood/')).length,4);
+ assert.equal(Object.keys(items).filter(k=>k.startsWith('ch8_')).length,3);
+}
 assert.equal(chapters[6].development.notForGameplay,false,'Chapter 6 is consumed by the gameplay integration (docs/156; Chapter 4 and 5 precedents docs/154, docs/155)');
 // Chapter 5 -> 6 hand-off (docs/156, game docs/114; the Chapter 4 -> 5 precedent above): each of the four surviving endings
 // offers exactly one CONTINUE into chapter-06 and keeps its own approved ch5_exit_route effect; no fatal Chapter 5 ending
@@ -297,7 +322,7 @@ assert.equal(chapters[6].development.notForGameplay,false,'Chapter 6 is consumed
  assert.ok(ch7&&ch7.development.notForGameplay===false,'Chapter 7 is consumed by the gameplay integration');
  const arrival7=JSON.stringify(ch7.nodes.ch7_arrival.text);
  for(const r of Object.values(exits6))assert.ok(arrival7.includes('["ch6_exit_route","'+r+'"]'),'ch7_arrival has an opening variant for '+r);
- assert.ok(Object.values(ch7.nodes).every(n=>!(n.choices||[]).some(c=>c.chapter)),'no Chapter 7 card leaves the chapter (no Chapter 8)');
+ assert.ok(Object.values(ch7.nodes).every(n=>!(n.choices||[]).some(c=>c.chapter)),'no Chapter 7 runtime card leaves the chapter (Chapter 8 is storyboard review only)');
  assert.ok(Object.values(ch7.nodes).filter(n=>n.end).every(n=>n.choices.length===1&&n.choices[0].restart===true),'every Chapter 7 ending offers BEGIN AGAIN');
  assert.deepEqual(Object.values(ch7.nodes).filter(n=>n.deathPopup).map(n=>n.deathPopup.status),Array(8).fill('owner-approved'),'the eight Chapter 7 popups are owner-approved (receipt 2026-12-19)');
  // Owner ruling 2026-12-09 (docs/156): the seven Chapter 6 fatal popups are owner-approved as authored.
@@ -496,7 +521,7 @@ document.getElementById('exportLayout').onclick();
 
 // ---- Chapters: header, independent graphs/inspectors, independent layouts and selections ----------
 const select=document.getElementById('chapterSelect');
-assert.deepEqual(select.children.map(o=>[o.value,o.textContent]),[['0','Prologue — The Last Good Day'],['1','Chapter 1 — House of Tomorrow'],['2','Chapter 2 — Biology Park'],['3',"Chapter 3 — The People's Pavilion"],['4','Chapter 4 — Something Old, Something Sold'],['5','Chapter 5 — For Your Protection'],['6','Chapter 6 — At Your Service'],['7','Chapter 7 — Going Nowhere']],'header dropdown lists all eight manifest chapters in order');
+assert.deepEqual(select.children.map(o=>[o.value,o.textContent]),[['0','Prologue — The Last Good Day'],['1','Chapter 1 — House of Tomorrow'],['2','Chapter 2 — Biology Park'],['3',"Chapter 3 — The People's Pavilion"],['4','Chapter 4 — Something Old, Something Sold'],['5','Chapter 5 — For Your Protection'],['6','Chapter 6 — At Your Service'],['7','Chapter 7 — Going Nowhere'],['8','Chapter 8 — There Goes the Neighborhood']],'header dropdown lists all nine manifest chapters in order');
 const switchTo=async index=>{select.listeners.change({target:{value:String(index)}});await new Promise(resolve=>setTimeout(resolve,20));};
 const nodeIds=()=>document.getElementById('nodes').children.map(n=>n.children[0]?.textContent);
 const dragNode=(id,dx,dy,pointerId)=>{
@@ -595,7 +620,7 @@ document.getElementById('exportLayout').onclick();
 assert.equal(downloads.length,1,'one layout file exported');
 const exported=JSON.parse(await downloads[0].text());
 assert.equal(exported.schema,'cyoa-storyboard-layout-v1','exported schema unchanged');
-assert.deepEqual(Object.keys(exported.chapters).sort(),['chapter-01','chapter-02','chapter-03','chapter-04','chapter-05','chapter-06','chapter-07','prologue-00'],'export holds all eight chapters');
+assert.deepEqual(Object.keys(exported.chapters).sort(),['chapter-01','chapter-02','chapter-03','chapter-04','chapter-05','chapter-06','chapter-07','chapter-08','prologue-00'],'export holds all nine chapters');
 assert.deepEqual(exported.chapters['chapter-02'].positions.park_junction,ch2,'export holds Chapter 2');
 assert.deepEqual(exported.chapters['prologue-00'].positions.drone_intercepts,proA,'export holds Prologue A');
 assert.deepEqual(exported.chapters['prologue-00'].positions.reception_hallway,proB,'export holds Prologue B');
@@ -962,6 +987,13 @@ assert.ok(ch7Pane().some(x=>x.textContent==='FAIL response'),'checked choice fai
 assert.ok(ch7Pane().some(x=>x.textContent==='PASS item response'),'checked USE success response displayed');
 assert.ok(ch7Pane().some(x=>x.textContent==='FAIL item response'),'checked USE failure response displayed');
 assert.ok(ch7Pane().some(x=>x.className==='choice-result'&&String(x.textContent).includes('NO INFORMATION AVAILABLE')),'conditional result remains reviewable');
+
+await tSwitch(tv,8);
+assert.equal(snapshot(tv).nodes.length,60,'public Chapter 8 renders all 60 nodes');
+assert.ok(snapshot(tv).nodes.every(n=>/\bnode tl\b/.test(n.cls)),'Chapter 8 timeline rendered');
+assert.match(tv.doc.getElementById('chapterTitle').textContent,/Chapter 8 — There Goes the Neighborhood.*draft/);
+await inspectCh7('ch8_front_door');
+assert.ok(ch7Pane().some(x=>String(x.textContent).includes('the next door you need to open is your own')),'Chapter 8 surviving ending text inspectable');
 
 console.log(JSON.stringify({
  result:'PASS',nodes:Object.keys(chapter.nodes).length,chapters:manifest.chapters.map(c=>c.id),
