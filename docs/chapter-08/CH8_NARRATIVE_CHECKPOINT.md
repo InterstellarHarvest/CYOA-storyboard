@@ -30,11 +30,11 @@ Read current storyboard README, canonical pipeline docs/105, story/storyboard-ma
 5. Final surviving routes reach the front of the actual home. Reserve entry/interior, resolution of the day's story and any final toilet payoff for Chapter 9. Endpoint remains provisional.
 
 ## Draft review 08.01–08.07
-All text/choices below are proposed for collaborative review, not registered JSON. Editorial boundaries are not runtime endings. Dialogue speech is unquoted; player-spoken choice text is quoted. Narration is second-person present. IDs are reserved proposals, not registered nodes. Artwork needs are in CH8_NARRATIVE_PRODUCTION_REGISTER.md.
+The editable working graph is now `story/chapters/chapter-08.draft.json` on this review branch. Its runtime-shaped node and choice text is the source of truth for this drafted batch; this checkpoint summarizes the review and production decisions. The graph is explicitly `notForGameplay: true`, not in the canonical manifest while incomplete, and ends at the 08.07 editorial boundary (not a runtime ending). The next coherent batch should extend this same JSON and keep the production records synchronized. Dialogue speech is unquoted in Dialogue mode; off-screen voices in Narrative B are quoted prose; player-spoken choice cards use kind `spoken`.
 
 ### 08.01 — Familiar pavement (`ch8_arrival`)
 Mode: Narrative B. Objective: GET HOME.
-Scene: `neighborhood/residential_street` (proposed; Chapter 7 street is a visual continuity reference, not yet an approved Ch8 reuse).
+Scene: existing `transportation/residential_street` (direct reuse of the approved Chapter 7 street; no new art record or modification).
 
 The noise of the Exposition is finally behind you.
 
@@ -99,7 +99,7 @@ No human municipal worker, no extra portrait, no mandatory identification or che
 
 ### 08.04 — Reconditioner (`ch8_pavement_machine`)
 Mode: Focus A (proposed 564×278 opaque; verify current engine contract at art handoff).
-Scene: `neighborhood/pavement_works`; Focus: `ch8_pavement_reconditioner`.
+Scene: `neighborhood/pavement_works`; Focus: `neighborhood/pavement_reconditioner`.
 
 The machine's little metal teeth lift each slab onto a conveyor. A brush passes over it. Water spurts from two nozzles.
 
@@ -156,26 +156,36 @@ On the other side, you turn toward the shops.
 **CONTINUE TOWARD THE SHOPS.** → pending 08.07 neighborhood shops approach (safe route).
 
 ### 08.06 — Familiar neighbor (`ch8_neighbor_gate`)
-Mode: Dialogue, human neighbor portrait (proposed). Scene: `neighborhood/neighbor_garden`.
+Mode: Narrative B; familiar off-screen voice from an open window, no portrait or sprite. Scene: `neighborhood/neighbor_gate`.
+- The neighbor calls: "Oh, hello! Mind your step. They've taken the pavement away again. ... You look as though you've had a day."
+- Ask to cut through: 08.06a permission, the far garden gate is open; beware the new water-saving device.
+- Say you've lost your job (one-shot): the wireless said half a million people were being given an opportunity to enjoy more free time; sincere sympathy. No new identity detail.
+- SHOW `termination_notice` if actually possessed (once): conditional comments about the disputed or acknowledged notice; retained. Does not require telling the neighbor first. Both visible card and SHOW action use one flag.
+- Ask for bathroom (one-shot): house water is currently allocated to lawn. No toilet use or additional interior art.
+- Go around -> safe crossing. The optional garden does not gate progress.
 
-Oh, hello! Mind your step. They've taken the pavement away again.
+### 08.06b–e — Water conservation garden (`ch8_garden`, `ch8_garden_detector`, `ch8_garden_wet`, `ch8_garden_dry`)
+Main scene `neighborhood/neighbor_garden`; Focus `neighborhood/irrigation_detector`.
+- The sprinkler waters grass and the path. WATER CONSERVATION UNIT / DOMESTIC SUPPLY TEMPORARILY SUSPENDED. INSUFFICIENT MOISTURE, despite puddles.
+- Optional USE small desk plant (`desk_plant`, once): water the plant and retain it; set `ch8_plant_watered` for a potential Chapter 9 callback. No required item or route advantage.
+- Focus: the detector is sheltered beneath a deep transparent weatherproof hood. The plate itself is perfectly dry. MOISTURE DETECTOR — PROTECT FROM RAIN.
+- Optional USE yellow maintenance cloth (`park_maintenance_cloth`): wet cloth from spray, press to detector; system detects moisture, stops sprinkler. Retrieve retained cloth. Immediate dry shortcut through gate, neighbor calls out in relief. Set `ch8_garden_sensor_wet`.
+- Without item, walk through the ordinary low-pressure spray: two thoroughly watered, heavier shoes, safe. Can also turn back to crossing.
+- No contrived fatal outcome introduced here; it is a deliberately small domestic inconvenience contrasting the genuinely dangerous pavement machine. No rolls. No new item, sprite, special wet-clothing state or new machinery art variants.
+- All surviving opening routes record new `ch8_opening_route` (crossing, pavement_shortcut, garden_wet, garden_dry) without altering earlier chapter markers.
 
-[She sets down a little watering can.]
+### 08.07 — Neighborhood shops (`ch8_shops_approach`)
+Mode: Narrative B. Scene: `neighborhood/local_shops`. Conditional one-line callback based on chosen opening route, then:
+The little row of neighborhood shops comes into view.
 
-You look as though you've had a day.
+You recognize the grocer's awning, the chemist's sign and the bright red post box at the corner.
 
-Choices for next development:
-- **"CAN I CUT THROUGH YOUR GARDEN?"**
-- **"I'VE LOST MY JOB."**
-- **"HAVE YOU GOT A BATHROOM I COULD USE?"** (optional; consider whether player would rather just go home, no actual use).
-- **"NEVER MIND. I'LL GO AROUND."** → 08.05.
-Neighbor knows player as a neighbor, not by a newly invented name, family identity or job details. This is the only planned human NPC in the opening, optional and justified by personal recognition; if later development does not justify the sprite, use a familiar disembodied voice/intercom instead. Help/conversation route should be optional and converge toward shops; don't force intimate biography. Garden technology is the primary source of absurdity/potential hazard. Exact responses and garden incident follow owner review.
+Your house is on the next block.
 
-### 08.07 — Shops approach (pending)
-Convergence target only; no authored node. Continue neighborhood exploration after resolving 08.06.
+Graph currently has 15 nodes, 36 choice cards, 4 SHOW/USE mappings, 1 hidden dice check, 1 proposed fatality. All 15 nodes reachable in a structural route audit; every nonterminal node can reach the shops boundary or fatality, no unknown in-batch destinations or inventory IDs. No full canonical/runtime QA is claimed for this incomplete unregistered chapter. 08.07 is the sole temporary editorial boundary and has no choices yet.
 
 ## Open decisions and continuation
-- Working title, exact layout, neighbor name, neighborhood regulatory systems and home-front ending subject to owner review.
-- Next: resolve 08.06 conversation/shortcut, then local shops and residential services in sensible review batches. Consider a practical optional SHOW of prior dismissal paperwork or optional USE of an ordinary tool; do not require a particular item.
+- Working title, exact neighborhood layout, regulatory systems, opening risk odds and home-front ending subject to owner review. Neighbor needs no name or sprite at present.
+- Next: 08.07+ local shops and everyday services. Develop a distinct technological incident (not another exhibition booth), explore prior inventory and employment/fare flags for optional interactions, and evaluate a second plausible danger. Continue extending the editable graph.
 - Review each new incident for fatality potential and item interactions. 08-F01 and clicker-assisted loading-plate check are proposals; all safe exits remain. All surviving branches advance; hidden d6 only for risky attempts, with explicit pass/fail and persistent attempt flags when appropriate.
-- Once the opening routes and shop convergence are coherently drafted, assemble the first working chapter JSON batch on this review branch and continue editing it as new incidents are drafted. Keep the checkpoint/register synchronized, maintain clear review-only status and test routes, flags and canonical sync; no changes to main or gameplay activation.
+- Editable graph staged on this branch; extend it in place. Keep checkpoint/register synchronized. Manifest registration and full storyboard test updates are deferred until the chapter is coherently assembled (existing smoke QA has exact Chapter 7 manifest baseline). No changes to main or gameplay activation.
