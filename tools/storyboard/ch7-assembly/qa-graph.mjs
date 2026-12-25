@@ -2,6 +2,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {buildExpanded,build} from './assemble.mjs';
+import {inventorySnapshotIds} from './common.mjs';
 import {runsFor,checkpointNumbers} from './consolidate.mjs';
 import {fileURLToPath} from 'node:url';
 import {ch7NarrativeAsBound} from '../../sync/lib.mjs';
@@ -10,7 +11,8 @@ const read=p=>JSON.parse(fs.readFileSync(new URL('../../../'+p,import.meta.url),
 const asBound=ch7NarrativeAsBound(fileURLToPath(new URL('../../../',import.meta.url)));
 assert.deepEqual(asBound.problems,[],'Chapter 7 activation record');
 const chapter=JSON.parse(asBound.text), compact=chapter.nodes, nodes=buildExpanded().nodes, items=read('story/items.draft.json'), spec=read('docs/chapter-07/CH7_MECHANICS.json'), layout=read('story/storyboard-layout.json');
-const all=Object.keys(items).filter(k=>!spec.items.some(i=>i.id===k));
+const all=Object.keys(items).filter(k=>inventorySnapshotIds.includes(k)&&!spec.items.some(i=>i.id===k));
+assert.deepEqual([...new Set(chapter.nodes.ch7_arrival.effects.filter(e=>e.if?.has).map(e=>e.if.has))].sort(),[...inventorySnapshotIds].sort(),'pinned arrival tally matches locked narrative, not future chapter items');
 const actions=n=>[...n.choices.map(c=>({id:c.id,c,type:'card'})),...['show','use'].flatMap(type=>Object.entries(n[type]||{}).map(([id,c])=>({id,c,type})))];
 const adj=new Map(Object.keys(nodes).map(k=>[k,new Set()])), rev=new Map(Object.keys(nodes).map(k=>[k,new Set()]));
 for(const [id,n] of Object.entries(nodes))for(const {c} of actions(n))for(const to of [c.to,c.pass?.to,c.fail?.to].filter(Boolean)){assert(nodes[to],id+' -> '+to);adj.get(id).add(to);rev.get(to).add(id);}

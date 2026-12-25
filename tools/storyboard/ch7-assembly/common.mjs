@@ -27,10 +27,14 @@ export function checked(id,text,family,method,group,pass,fail,{kind='action',suf
   return {id,kind,text,if:{...condition,notFlag:group},effects:[S({[group]:true}),...effects],check:makeCheck(family,method,suffix),
     pass:{to:pass,...(passEffects?{effects:passEffects}:{})},fail:{to:fail,...(failEffects?{effects:failEffects}:{})}};
 }
+// Freeze the inventory catalog used to author the locked Ch7 graph. Later chapter
+// item additions must not silently rewrite a historical chapter.
+export const inventorySnapshotIds = Object.freeze(JSON.parse(fs.readFileSync(new URL('../../../docs/chapter-07/CH7_INVENTORY_SNAPSHOT_IDS.json',import.meta.url),'utf8')).itemIds);
 export function graph(){
   const nodes={},coverage={};
   const catalog=JSON.parse(fs.readFileSync(new URL('../../../story/items.draft.json',import.meta.url),'utf8'));
-  const inventorySnapshot={effects:inventoryCountEffects([...Object.keys(catalog),...spec.items.map(x=>x.id)])};
+  for(const id of inventorySnapshotIds)assert(catalog[id]||spec.items.some(x=>x.id===id),'Missing pinned Chapter 7 item: '+id);
+  const inventorySnapshot={effects:inventoryCountEffects(inventorySnapshotIds)};
   const add=(id,checkpoint,scene,text,choices,extra={})=>{
     assert(!nodes[id],'Duplicate node '+id);
     assert(id.startsWith('ch7_'),'Bad node id '+id);
