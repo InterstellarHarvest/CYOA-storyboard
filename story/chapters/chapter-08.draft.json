@@ -5,7 +5,7 @@
   "development": {
     "status": "incremental-narrative-review",
     "notForGameplay": true,
-    "reviewCheckpoint": "2026-12-24: review-only opening 08.01–08.07, one proposed fatality, four optional carried-item interaction families. 08.07 is an explicit editorial boundary; not a runtime ending. Not yet manifest-registered. All content remains reviewable."
+    "reviewCheckpoint": "2026-12-25: editable review opening 08.01–08.12 through neighborhood shops; optional account/forwarding callbacks and token retrieval, 2 proposed fatalities. 08.12 sole editorial boundary, not a runtime ending; not manifest-registered."
   },
   "nodes": {
     "ch8_arrival": {
@@ -713,8 +713,444 @@
         "You recognize the grocer's awning, the chemist's sign and the bright red post box at the corner.",
         "Your house is on the next block."
       ],
+      "choices": [
+        {
+          "id": "grocer",
+          "kind": "action",
+          "text": "EXAMINE THE AUTOMATIC GROCER.",
+          "to": "ch8_grocer"
+        },
+        {
+          "id": "post",
+          "kind": "action",
+          "text": "EXAMINE THE RED POST BOX.",
+          "to": "ch8_post_box"
+        },
+        {
+          "id": "home",
+          "kind": "action",
+          "text": "CONTINUE TOWARD HOME.",
+          "to": "ch8_next_block"
+        }
+      ],
+      "notes": "CH8 review 08.07. Shop hub; optional grocer and postal encounters; no mandatory shopping."
+    },
+    "ch8_grocer": {
+      "mode": "narrative",
+      "scene": "neighborhood/automatic_grocer",
+      "text": [
+        "The grocer's window contains an enormous bank of shelves mounted on little tracks. Behind the glass, boxes of crackers and tins of beans politely rearrange themselves.",
+        "SHOP WITHOUT CASH!\nYOUR PURCHASES CHARGED TO YOUR HOUSEHOLD ACCOUNT",
+        "A small keyboard projects from the wall. At the end of the window, an automatic bottle-return machine takes up the space where the grocer used to keep his empty crates."
+      ],
+      "choices": [
+        {
+          "id": "account",
+          "kind": "action",
+          "text": "CHECK YOUR HOUSEHOLD ACCOUNT.",
+          "to": "ch8_grocer_account",
+          "if": {
+            "notFlag": "ch8_grocer_account_checked"
+          }
+        },
+        {
+          "id": "bottles",
+          "kind": "action",
+          "text": "EXAMINE THE BOTTLE RETURN.",
+          "to": "ch8_bottle_return"
+        },
+        {
+          "id": "back",
+          "kind": "action",
+          "text": "RETURN TO THE STREET.",
+          "to": "ch8_shops_approach"
+        }
+      ],
+      "notes": "CH8 review 08.08. Unattended everyday shop. No NPC or interior required."
+    },
+    "ch8_grocer_account": {
+      "mode": "narrative",
+      "scene": "neighborhood/automatic_grocer",
+      "text": [
+        "You type in your address.",
+        "The machine whirs. A little card rises behind the glass.",
+        "ADDRESS VERIFIED",
+        {
+          "desc": "MUNICIPAL TRANSPORTATION CHARGE — PENDING",
+          "if": {
+            "flag": "ch7_bus_fare_recorded"
+          }
+        },
+        "CHANGE OF EMPLOYMENT STATUS RECEIVED\nACCOUNT PURCHASES TEMPORARILY SUSPENDED",
+        "PURCHASE WITH CASH, OR TRY AGAIN WHEN YOUR NEW STATUS HAS BEEN ESTABLISHED.",
+        "You look for the cash slot.",
+        "Above the keyboard is a notice: SHOP WITHOUT CASH!"
+      ],
+      "choices": [
+        {
+          "id": "back",
+          "kind": "action",
+          "text": "STEP AWAY FROM THE WINDOW.",
+          "to": "ch8_grocer"
+        }
+      ],
+      "notes": "CH8 review 08.09. Optional local consequence of dismissal; not a new house-access rule. Bus fare line only when earlier recorded flag exists; no amount invented. Account query once.",
+      "effects": {
+        "set": {
+          "ch8_grocer_account_checked": true
+        }
+      }
+    },
+    "ch8_bottle_return": {
+      "mode": "focus",
+      "scene": "neighborhood/automatic_grocer",
+      "focus": "neighborhood/bottle_return",
+      "text": [
+        "A large circular opening in the wall is lined with rubber fingers. Behind them, a mechanical cradle collects empty bottles.",
+        "RETURNABLE CONTAINERS ONLY\nKEEP CLEAR OF INTAKE DURING COLLECTION",
+        "A tiny metal cup beneath the opening would ordinarily dispense a refund.",
+        {
+          "desc": "You glimpse a brass token lying on an inner ledge just beyond the opening. It appears to have missed the refund cup.",
+          "if": {
+            "notFlag": "ch8_service_token_taken"
+          }
+        },
+        {
+          "desc": "The inner ledge is empty. The refund cup is also empty.",
+          "if": {
+            "flag": "ch8_service_token_taken"
+          }
+        }
+      ],
+      "choices": [
+        {
+          "id": "reach",
+          "kind": "action",
+          "text": "TRY TO REACH THE TOKEN.",
+          "to": "ch8_bottle_commit",
+          "if": {
+            "notFlag": "ch8_service_token_taken"
+          }
+        },
+        {
+          "id": "hook",
+          "text": "USE BOATHOOK.",
+          "kind": "action",
+          "if": {
+            "has": "park_boathook",
+            "notFlag": "ch8_service_token_taken"
+          },
+          "effects": {
+            "set": {
+              "ch8_service_token_taken": true,
+              "ch8_bottle_periscope_done": true
+            },
+            "give": [
+              "ch8_local_service_token"
+            ]
+          },
+          "to": "ch8_token_recovered",
+          "result": [
+            "You keep yourself outside the yellow line and guide the end of the boathook toward the token.",
+            "The hook slips through its center. You draw the token out just as the cradle begins to turn."
+          ]
+        },
+        {
+          "id": "look",
+          "text": "USE POCKET PERISCOPE.",
+          "kind": "action",
+          "if": {
+            "has": "ch7_pocket_periscope",
+            "notFlag": "ch8_bottle_periscope_done"
+          },
+          "effects": {
+            "set": {
+              "ch8_bottle_periscope_done": true,
+              "ch8_bottle_examined": true
+            }
+          },
+          "to": "ch8_bottle_return",
+          "result": [
+            "You angle the little periscope around the rim.",
+            "The token is resting beside a deep recess in the rotating cradle. You can see where it pauses momentarily before changing direction.",
+            "You have a slightly better idea of when to reach."
+          ]
+        },
+        {
+          "id": "back",
+          "kind": "action",
+          "text": "STEP AWAY FROM THE BOTTLE RETURN.",
+          "to": "ch8_grocer"
+        }
+      ],
+      "notes": "CH8 review 08.10. Optional collectible. Boathook retrieval safe; periscope inspection offers +1 on separate bare-hand risk. No required item.",
+      "use": {
+        "park_boathook": {
+          "kind": "action",
+          "if": {
+            "has": "park_boathook",
+            "notFlag": "ch8_service_token_taken"
+          },
+          "effects": {
+            "set": {
+              "ch8_service_token_taken": true,
+              "ch8_bottle_periscope_done": true
+            },
+            "give": [
+              "ch8_local_service_token"
+            ]
+          },
+          "to": "ch8_token_recovered",
+          "result": [
+            "You keep yourself outside the yellow line and guide the end of the boathook toward the token.",
+            "The hook slips through its center. You draw the token out just as the cradle begins to turn."
+          ]
+        },
+        "ch7_pocket_periscope": {
+          "kind": "action",
+          "if": {
+            "has": "ch7_pocket_periscope",
+            "notFlag": "ch8_bottle_periscope_done"
+          },
+          "effects": {
+            "set": {
+              "ch8_bottle_periscope_done": true,
+              "ch8_bottle_examined": true
+            }
+          },
+          "to": "ch8_bottle_return",
+          "result": [
+            "You angle the little periscope around the rim.",
+            "The token is resting beside a deep recess in the rotating cradle. You can see where it pauses momentarily before changing direction.",
+            "You have a slightly better idea of when to reach."
+          ]
+        }
+      }
+    },
+    "ch8_bottle_commit": {
+      "mode": "narrative",
+      "scene": "neighborhood/automatic_grocer",
+      "text": [
+        "The token is slightly too far inside for an ordinary reach. You would have to lean into the opening.",
+        "The rubber fingers twitch. A valve makes a noise rather like an enormous person clearing their throat.",
+        "The sign explicitly tells you to keep clear of the intake."
+      ],
+      "choices": [
+        {
+          "id": "reach",
+          "kind": "action",
+          "text": "REACH INSIDE.",
+          "if": {
+            "notFlag": "ch8_bottle_reach_attempted"
+          },
+          "effects": {
+            "set": {
+              "ch8_bottle_reach_attempted": true
+            }
+          },
+          "check": {
+            "id": "ch8_bottle_token_reach",
+            "sides": 6,
+            "need": 5,
+            "mods": [
+              {
+                "if": {
+                  "flag": "ch8_bottle_examined"
+                },
+                "add": 1
+              }
+            ]
+          },
+          "pass": {
+            "to": "ch8_token_recovered",
+            "effects": {
+              "set": {
+                "ch8_service_token_taken": true,
+                "ch8_bottle_periscope_done": true
+              },
+              "give": [
+                "ch8_local_service_token"
+              ]
+            },
+            "result": [
+              "You seize the token and pull yourself backward. The rubber fingers close on empty air."
+            ]
+          },
+          "fail": {
+            "to": "ch8_f02"
+          }
+        },
+        {
+          "id": "reconsider",
+          "kind": "action",
+          "text": "THINK BETTER OF IT.",
+          "to": "ch8_bottle_return"
+        }
+      ],
+      "notes": "CH8 review 08.10a. Voluntary hidden d6 need 5, +1 from periscope (2/6 or 3/6 success); explicit warning and reconsider. No mandatory risk."
+    },
+    "ch8_token_recovered": {
+      "mode": "narrative",
+      "scene": "neighborhood/automatic_grocer",
+      "text": [
+        "You examine the little brass token.",
+        "LOCAL SERVICES — ONE OPERATION\nNO CASH VALUE",
+        "You put it away. A perfectly circular piece of metal with a very limited promise attached to it may yet come in handy."
+      ],
+      "choices": [
+        {
+          "id": "back",
+          "kind": "action",
+          "text": "RETURN TO THE SHOP WINDOW.",
+          "to": "ch8_grocer"
+        }
+      ],
+      "notes": "CH8 review 08.10b. Both retrieval routes award same item once; reserve optional concrete token use at later municipal service."
+    },
+    "ch8_f02": {
+      "mode": "narrative",
+      "scene": "neighborhood/automatic_grocer",
+      "text": [
+        "The valve opens.",
+        "The bottle return discovers something considerably larger than a bottle. It makes a small adjustment.",
+        "Somewhere inside the apparatus, a token drops into the refund cup."
+      ],
+      "choices": [
+        {
+          "id": "begin_again",
+          "kind": "system",
+          "text": "BEGIN AGAIN",
+          "restart": true
+        }
+      ],
+      "notes": "CH8 review 08-F02. Proposed fatality; anonymous clothing remnant at intake, token in refund cup, no face or gore.",
+      "end": true,
+      "deathPopup": {
+        "id": "ch8_deposit_received",
+        "title": "DEPOSIT RECEIVED",
+        "description": "Your container has been accepted. No further action is required.",
+        "button": "BEGIN AGAIN",
+        "status": "draft",
+        "artRef": "neighborhood/ch8_deposit_received"
+      },
+      "endingArt": "neighborhood/ch8_deposit_received"
+    },
+    "ch8_post_box": {
+      "mode": "focus",
+      "scene": "neighborhood/local_shops",
+      "focus": "neighborhood/post_box",
+      "text": [
+        "The red post box has a perfectly ordinary letter slot.",
+        "It also has a small glass document window, a keyboard and a much smaller slot marked FOR OFFICIAL REQUESTS.",
+        "MUNICIPAL POSTAL SERVICE\nAUTOMATIC FORWARDING AND DELIVERY INQUIRIES",
+        "A notice explains that documents may be read without being posted.",
+        {
+          "desc": "A small lamp beside the document window displays FORWARDING REQUEST REGISTERED.",
+          "if": {
+            "flag": "ch8_property_forward_requested"
+          }
+        }
+      ],
+      "choices": [
+        {
+          "id": "claim",
+          "text": "SHOW EXPOSITION PROPERTY CLAIM TICKET.",
+          "kind": "action",
+          "if": {
+            "has": "property_claim_ticket",
+            "notFlag": "ch8_property_forward_requested"
+          },
+          "to": "ch8_post_forward",
+          "result": [
+            "You hold the claim ticket against the document window.",
+            "A small illuminated strip passes across the ticket."
+          ]
+        },
+        {
+          "id": "back",
+          "kind": "action",
+          "text": "STEP AWAY FROM THE POST BOX.",
+          "to": "ch8_shops_approach"
+        }
+      ],
+      "notes": "CH8 review 08.11. Existing property record only; window reads rather than confiscates claim ticket. No new human sprite.",
+      "show": {
+        "property_claim_ticket": {
+          "kind": "action",
+          "if": {
+            "has": "property_claim_ticket",
+            "notFlag": "ch8_property_forward_requested"
+          },
+          "to": "ch8_post_forward",
+          "result": [
+            "You hold the claim ticket against the document window.",
+            "A small illuminated strip passes across the ticket."
+          ]
+        }
+      }
+    },
+    "ch8_post_forward": {
+      "mode": "narrative",
+      "scene": "neighborhood/local_shops",
+      "text": [
+        "EXPOSITION PROPERTY CLAIM — DEPARTURE FIELD BLANK",
+        "A tiny lamp illuminates beneath REQUEST FORWARDING.",
+        "You could ask for anything still held for your convenience to be sent to your home."
+      ],
+      "choices": [
+        {
+          "id": "request",
+          "kind": "action",
+          "text": "REQUEST FORWARDING TO YOUR HOME.",
+          "to": "ch8_post_confirmation",
+          "if": {
+            "notFlag": "ch8_property_forward_requested"
+          },
+          "effects": {
+            "set": {
+              "ch8_property_forward_requested": true
+            }
+          }
+        },
+        {
+          "id": "decline",
+          "kind": "action",
+          "text": "KEEP THE EXISTING ARRANGEMENTS.",
+          "to": "ch8_post_box"
+        }
+      ],
+      "notes": "CH8 review 08.11a. Explicit choice; retained ticket and independent new flag. No promise of physical items or resurrection of lost property."
+    },
+    "ch8_post_confirmation": {
+      "mode": "narrative",
+      "scene": "neighborhood/local_shops",
+      "text": [
+        "You type in your home address.",
+        "The little display updates.",
+        "FORWARDING REQUEST REGISTERED\nDELIVERY SUBJECT TO PROPERTY BEING AVAILABLE.",
+        "For once, a machine has asked you where you would like something to go.",
+        "You only wish it were as easy to send yourself."
+      ],
+      "choices": [
+        {
+          "id": "back",
+          "kind": "action",
+          "text": "STEP AWAY FROM THE POST BOX.",
+          "to": "ch8_shops_approach"
+        }
+      ],
+      "notes": "CH8 review 08.11b. Future Chapter 9 callback can acknowledge request; actual returned items require continuity audit."
+    },
+    "ch8_next_block": {
+      "mode": "narrative",
+      "scene": "neighborhood/next_block",
+      "text": [
+        "You pass the end of the little row of shops and turn the corner.",
+        "Beyond the next junction, you recognize the rooflines of your own street.",
+        "You are getting closer."
+      ],
       "choices": [],
-      "notes": "CH8 review 08.07. TEMPORARY EDITORIAL BOUNDARY: shops incident to be authored next. Not a surviving ending or activated chapter; choices intentionally pending."
+      "notes": "CH8 review 08.12. TEMPORARY EDITORIAL BOUNDARY: residential junction and local services to be drafted next. Not a runtime ending."
     }
   }
 }
