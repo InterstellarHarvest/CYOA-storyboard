@@ -5,7 +5,7 @@
   "development": {
     "status": "incremental-narrative-review",
     "notForGameplay": true,
-    "reviewCheckpoint": "2026-12-25: editable review through neighborhood utility crossing 08.01–08.17; local service token now has genuine optional one-operation use; three proposed fatalities. 08.17 is sole editorial boundary, not a runtime ending; not manifest-registered."
+    "reviewCheckpoint": "2026-12-25: editable review 08.01–08.23, through residential arrival records and automatic evening bulletin delivery. Four proposed fatalities, two optional collectibles. 08.23 sole editorial boundary; not runtime ending, not manifest-registered."
   },
   "nodes": {
     "ch8_arrival": {
@@ -1635,8 +1635,633 @@
         "You recognize the little front gardens and the particular arrangement of wires above the rooftops.",
         "You have almost made it."
       ],
+      "choices": [
+        {
+          "id": "arrival",
+          "kind": "action",
+          "text": "EXAMINE THE RESIDENTIAL ARRIVAL TERMINAL.",
+          "to": "ch8_arrival_terminal"
+        },
+        {
+          "id": "continue",
+          "kind": "action",
+          "text": "CONTINUE ALONG YOUR STREET.",
+          "to": "ch8_news_distributor"
+        }
+      ],
+      "notes": "CH8 review 08.17. Own street, optional arrival-record inquiry; the actual house is still ahead."
+    },
+    "ch8_arrival_terminal": {
+      "mode": "narrative",
+      "scene": "neighborhood/arrival_terminal",
+      "text": [
+        "A small illuminated cabinet stands beside the first garden wall.",
+        "WELCOME HOME",
+        "RESIDENTIAL RETURN RECORD\nPLEASE ENSURE THAT YOUR ARRIVAL HAS BEEN RECORDED",
+        "The cabinet has a keyboard, a document-reading window and a little screen. A diagram shows a happy person standing beside an equally happy-looking house."
+      ],
+      "choices": [
+        {
+          "id": "record",
+          "kind": "action",
+          "text": "CHECK YOUR ARRIVAL RECORD.",
+          "to": "ch8_arrival_record"
+        },
+        {
+          "id": "leave",
+          "kind": "action",
+          "text": "CONTINUE ALONG YOUR STREET.",
+          "to": "ch8_news_distributor"
+        }
+      ],
+      "notes": "CH8 review 08.18. Optional, unattended municipal information terminal. It does not block the street or decide home access."
+    },
+    "ch8_arrival_record": {
+      "mode": "narrative",
+      "scene": "neighborhood/arrival_terminal",
+      "text": [
+        "You type in your home address.",
+        "A few mechanical relays click. The little screen lights up.",
+        "ADDRESS RECOGNIZED\nRESIDENTIAL ARRIVAL — COMPLETED\nPERSON: YOU — ORIGINAL",
+        "You look along the street. Your house is still ahead of you."
+      ],
+      "choices": [
+        {
+          "id": "not_arrived",
+          "kind": "action",
+          "text": "PRESS NOT YET ARRIVED.",
+          "to": "ch8_arrival_record",
+          "if": {
+            "notFlag": "ch8_arrival_not_yet_pressed"
+          },
+          "effects": {
+            "set": {
+              "ch8_arrival_not_yet_pressed": true
+            }
+          },
+          "result": [
+            "The machine pauses.",
+            "ARRIVAL STATUS IS DETERMINED FROM THE RESIDENTIAL RECORD.",
+            "The three original lines reappear."
+          ]
+        },
+        {
+          "id": "correct",
+          "kind": "action",
+          "text": "REQUEST A CORRECTION.",
+          "to": "ch8_arrival_correction",
+          "if": {
+            "notFlag": "ch8_arrival_disputed"
+          }
+        },
+        {
+          "id": "badge",
+          "text": "SHOW TEMPORARY EXAMINER BADGE.",
+          "kind": "action",
+          "if": {
+            "has": "expo_examiner_badge",
+            "notFlag": "ch8_arrival_diagnostic_seen"
+          },
+          "effects": {
+            "set": {
+              "ch8_arrival_diagnostic_seen": true
+            }
+          },
+          "to": "ch8_arrival_record",
+          "result": [
+            "The reader identifies your temporary examiner badge.",
+            "OFFICE OF UNVERIFIED CONDITIONS — INQUIRY VIEW",
+            "Three additional lines appear beneath the arrival record.",
+            "SOURCE: EXISTING RESIDENTIAL RECORD\nINDEPENDENT VERIFICATION: NOT AVAILABLE\nRECORD STATUS: COMPLETE",
+            "You study the three lines. They tell you very little about what actually happened."
+          ]
+        },
+        {
+          "id": "photo",
+          "text": "SHOW COMPLIMENTARY FAMILY PORTRAIT.",
+          "kind": "action",
+          "if": {
+            "has": "family_portrait_photo",
+            "notFlag": "ch8_showroom_photo_verified"
+          },
+          "effects": {
+            "set": {
+              "ch8_showroom_photo_verified": true
+            }
+          },
+          "to": "ch8_arrival_record",
+          "result": [
+            "You hold the complimentary family portrait against the window.",
+            "The machine examines the official stamp on the back rather than the photograph.",
+            "HOUSEHOLD RECORD — COMPLIMENTARY COPY\nSOURCE: HOUSE OF TOMORROW\nRESIDENTIAL ADDRESS: NOT PROVIDED",
+            "The reader releases the photograph.",
+            "You are relieved that someone, at least, knows where it came from."
+          ]
+        },
+        {
+          "id": "forward",
+          "kind": "action",
+          "text": "CHECK YOUR PROPERTY FORWARDING REQUEST.",
+          "to": "ch8_arrival_record",
+          "if": {
+            "flag": "ch8_property_forward_requested",
+            "notFlag": "ch8_forward_status_checked"
+          },
+          "effects": {
+            "set": {
+              "ch8_forward_status_checked": true
+            }
+          },
+          "result": [
+            "The terminal queries another department. A tiny progress lamp flickers.",
+            "FORWARDING REQUEST: REGISTERED\nDELIVERY: NOT CONFIRMED.",
+            "At least it knows something you have actually done today."
+          ]
+        },
+        {
+          "id": "leave",
+          "kind": "action",
+          "text": "CONTINUE ALONG YOUR STREET.",
+          "to": "ch8_news_distributor"
+        }
+      ],
+      "notes": "CH8 review 08.19. Optional unexplained record discrepancy echoes Chapter 3 without proving substitution/Exchange. Earlier showroom photo remains unrelated to actual household; no home access outcome fixed.",
+      "effects": {
+        "set": {
+          "ch8_arrival_record_seen": true
+        }
+      },
+      "show": {
+        "expo_examiner_badge": {
+          "kind": "action",
+          "if": {
+            "has": "expo_examiner_badge",
+            "notFlag": "ch8_arrival_diagnostic_seen"
+          },
+          "effects": {
+            "set": {
+              "ch8_arrival_diagnostic_seen": true
+            }
+          },
+          "to": "ch8_arrival_record",
+          "result": [
+            "The reader identifies your temporary examiner badge.",
+            "OFFICE OF UNVERIFIED CONDITIONS — INQUIRY VIEW",
+            "Three additional lines appear beneath the arrival record.",
+            "SOURCE: EXISTING RESIDENTIAL RECORD\nINDEPENDENT VERIFICATION: NOT AVAILABLE\nRECORD STATUS: COMPLETE",
+            "You study the three lines. They tell you very little about what actually happened."
+          ]
+        },
+        "family_portrait_photo": {
+          "kind": "action",
+          "if": {
+            "has": "family_portrait_photo",
+            "notFlag": "ch8_showroom_photo_verified"
+          },
+          "effects": {
+            "set": {
+              "ch8_showroom_photo_verified": true
+            }
+          },
+          "to": "ch8_arrival_record",
+          "result": [
+            "You hold the complimentary family portrait against the window.",
+            "The machine examines the official stamp on the back rather than the photograph.",
+            "HOUSEHOLD RECORD — COMPLIMENTARY COPY\nSOURCE: HOUSE OF TOMORROW\nRESIDENTIAL ADDRESS: NOT PROVIDED",
+            "The reader releases the photograph.",
+            "You are relieved that someone, at least, knows where it came from."
+          ]
+        }
+      }
+    },
+    "ch8_arrival_correction": {
+      "mode": "narrative",
+      "scene": "neighborhood/arrival_terminal",
+      "text": [
+        "A little prompt appears.",
+        "ARE YOU DISPUTING A COMPLETED RESIDENTIAL ARRIVAL?",
+        "You confirm.",
+        "ARRIVAL DISCREPANCY REGISTERED",
+        "The arrival record remains marked COMPLETED.",
+        "A new line beneath it reads: CORRECTION REQUESTED.",
+        "You have apparently managed to be in two administrative states at the same time."
+      ],
+      "choices": [
+        {
+          "id": "back",
+          "kind": "action",
+          "text": "RETURN TO THE ARRIVAL RECORD.",
+          "to": "ch8_arrival_record"
+        },
+        {
+          "id": "leave",
+          "kind": "action",
+          "text": "CONTINUE ALONG YOUR STREET.",
+          "to": "ch8_news_distributor"
+        }
+      ],
+      "notes": "CH8 review 08.20. Acknowledged disagreement only; no actual arrival correction or new document/item. Potential optional Chapter 9 flavor if relevant.",
+      "effects": {
+        "set": {
+          "ch8_arrival_disputed": true
+        }
+      }
+    },
+    "ch8_news_distributor": {
+      "mode": "narrative",
+      "scene": "neighborhood/newspaper_distributor",
+      "text": [
+        "A small newspaper delivery trolley has stopped at the curb.",
+        "A mechanical arm swings toward a garden wall. There is a sharp burst of mechanical activity, followed by the sound of a newspaper landing in a little wire basket.",
+        "The arm turns toward the next house.",
+        "EVENING BULLETIN\nTHE NEWS DELIVERED WHILE IT IS STILL NEWS",
+        "A notice on the side reads KEEP CLEAR OF DELIVERY ARC. Beneath the headline board, a folded complimentary sample is caught halfway out of its slot."
+      ],
+      "choices": [
+        {
+          "id": "headline",
+          "kind": "action",
+          "text": "READ THE DISPLAYED HEADLINE.",
+          "to": "ch8_news_headline"
+        },
+        {
+          "id": "sample",
+          "kind": "action",
+          "text": "EXAMINE THE JAMMED FREE SAMPLE.",
+          "to": "ch8_news_sample",
+          "if": {
+            "notFlag": "ch8_news_sample_closed"
+          }
+        },
+        {
+          "id": "continue",
+          "kind": "action",
+          "text": "WALK PAST THE DELIVERY TROLLEY.",
+          "to": "ch8_residential_houses"
+        }
+      ],
+      "notes": "CH8 review 08.21. Unattended local newspaper delivery; sample optional, safe footpath outside delivery arc. No human or new required route."
+    },
+    "ch8_news_headline": {
+      "mode": "focus",
+      "scene": "neighborhood/newspaper_distributor",
+      "focus": "neighborhood/news_headline",
+      "text": [
+        "HALF A MILLION BEGIN NEW LIFE OF LEISURE!",
+        "OUTPUT AT COMPANY FACILITIES UNCHANGED",
+        "The article describes the employees no longer required for company operations as having been released to spend more time at home.",
+        "You are beginning to take the phrase rather literally."
+      ],
+      "choices": [
+        {
+          "id": "sample",
+          "kind": "action",
+          "text": "EXAMINE THE JAMMED FREE SAMPLE.",
+          "to": "ch8_news_sample",
+          "if": {
+            "notFlag": "ch8_news_sample_closed"
+          }
+        },
+        {
+          "id": "back",
+          "kind": "action",
+          "text": "STEP AWAY FROM THE HEADLINE BOARD.",
+          "to": "ch8_news_distributor"
+        },
+        {
+          "id": "continue",
+          "kind": "action",
+          "text": "CONTINUE TOWARD HOME.",
+          "to": "ch8_residential_houses"
+        }
+      ],
+      "notes": "CH8 review 08.21a. Canonical layoff count, propagandistic wording, no date. Headline free regardless of inventory."
+    },
+    "ch8_news_sample": {
+      "mode": "focus",
+      "scene": "neighborhood/newspaper_distributor",
+      "focus": "neighborhood/news_sample",
+      "text": [
+        "A folded paper protrudes from a narrow slot marked COMPLIMENTARY COPY.",
+        "A spring clip has caught one of its corners. The little button marked SAMPLE turns ineffectively beneath your finger.",
+        "A narrow release notch is accessible on the safe side of the panel. The loose end of the paper, however, is on the other side, inside the arc of the delivery arm."
+      ],
+      "choices": [
+        {
+          "id": "screw",
+          "text": "USE FLATHEAD SCREWDRIVER.",
+          "kind": "action",
+          "if": {
+            "has": "ch7_flathead_screwdriver",
+            "notFlag": "ch8_news_sample_closed"
+          },
+          "effects": {
+            "set": {
+              "ch8_news_sample_closed": true
+            }
+          },
+          "check": {
+            "id": "ch8_news_screwdriver_card",
+            "sides": 6,
+            "need": 2
+          },
+          "pass": {
+            "to": "ch8_news_taken",
+            "effects": {
+              "give": [
+                "ch8_evening_bulletin"
+              ],
+              "set": {
+                "ch8_news_sample_taken": true
+              }
+            },
+            "result": [
+              "The small flathead screwdriver fits the narrow release notch exactly.",
+              "The little clip releases, and you draw the folded paper out of the sample slot."
+            ]
+          },
+          "fail": {
+            "to": "ch8_news_missed",
+            "result": [
+              "The clip slips back into place. Behind the panel, a roller pulls the entire sample out of reach.",
+              "You withdraw your tool."
+            ]
+          }
+        },
+        {
+          "id": "spoon",
+          "text": "USE TEASPOON.",
+          "kind": "action",
+          "if": {
+            "has": "park_teaspoon",
+            "notFlag": "ch8_news_sample_closed"
+          },
+          "effects": {
+            "set": {
+              "ch8_news_sample_closed": true
+            }
+          },
+          "check": {
+            "id": "ch8_news_spoon_card",
+            "sides": 6,
+            "need": 4
+          },
+          "pass": {
+            "to": "ch8_news_taken",
+            "effects": {
+              "give": [
+                "ch8_evening_bulletin"
+              ],
+              "set": {
+                "ch8_news_sample_taken": true
+              }
+            },
+            "result": [
+              "You slip the edge of the teaspoon beneath the release clip from the safe side of the panel.",
+              "The little clip releases, and you draw the folded paper out of the sample slot."
+            ]
+          },
+          "fail": {
+            "to": "ch8_news_missed",
+            "result": [
+              "The clip slips back into place. Behind the panel, a roller pulls the entire sample out of reach.",
+              "You withdraw your tool."
+            ]
+          }
+        },
+        {
+          "id": "reach",
+          "kind": "action",
+          "text": "PULL THE PAPER FREE BY HAND.",
+          "to": "ch8_news_commit",
+          "if": {
+            "notFlag": "ch8_news_sample_closed"
+          }
+        },
+        {
+          "id": "back",
+          "kind": "action",
+          "text": "LEAVE THE SAMPLE ALONE.",
+          "to": "ch8_news_distributor"
+        },
+        {
+          "id": "continue",
+          "kind": "action",
+          "text": "CONTINUE TOWARD HOME.",
+          "to": "ch8_residential_houses"
+        }
+      ],
+      "notes": "CH8 review 08.22. One shared sample opportunity; distinct safe-tool odds, failure withdraws sample and advances. Tools retained, no required collectible or risk.",
+      "use": {
+        "ch7_flathead_screwdriver": {
+          "kind": "action",
+          "if": {
+            "has": "ch7_flathead_screwdriver",
+            "notFlag": "ch8_news_sample_closed"
+          },
+          "effects": {
+            "set": {
+              "ch8_news_sample_closed": true
+            }
+          },
+          "check": {
+            "id": "ch8_news_screwdriver_use",
+            "sides": 6,
+            "need": 2
+          },
+          "pass": {
+            "to": "ch8_news_taken",
+            "effects": {
+              "give": [
+                "ch8_evening_bulletin"
+              ],
+              "set": {
+                "ch8_news_sample_taken": true
+              }
+            },
+            "result": [
+              "The small flathead screwdriver fits the narrow release notch exactly.",
+              "The little clip releases, and you draw the folded paper out of the sample slot."
+            ]
+          },
+          "fail": {
+            "to": "ch8_news_missed",
+            "result": [
+              "The clip slips back into place. Behind the panel, a roller pulls the entire sample out of reach.",
+              "You withdraw your tool."
+            ]
+          }
+        },
+        "park_teaspoon": {
+          "kind": "action",
+          "if": {
+            "has": "park_teaspoon",
+            "notFlag": "ch8_news_sample_closed"
+          },
+          "effects": {
+            "set": {
+              "ch8_news_sample_closed": true
+            }
+          },
+          "check": {
+            "id": "ch8_news_spoon_use",
+            "sides": 6,
+            "need": 4
+          },
+          "pass": {
+            "to": "ch8_news_taken",
+            "effects": {
+              "give": [
+                "ch8_evening_bulletin"
+              ],
+              "set": {
+                "ch8_news_sample_taken": true
+              }
+            },
+            "result": [
+              "You slip the edge of the teaspoon beneath the release clip from the safe side of the panel.",
+              "The little clip releases, and you draw the folded paper out of the sample slot."
+            ]
+          },
+          "fail": {
+            "to": "ch8_news_missed",
+            "result": [
+              "The clip slips back into place. Behind the panel, a roller pulls the entire sample out of reach.",
+              "You withdraw your tool."
+            ]
+          }
+        }
+      }
+    },
+    "ch8_news_commit": {
+      "mode": "narrative",
+      "scene": "neighborhood/newspaper_distributor",
+      "text": [
+        "You could catch the loose corner of the paper if you leaned around the side of the panel.",
+        "The delivery arm swings past with another tightly rolled newspaper.",
+        "KEEP CLEAR OF DELIVERY ARC",
+        "You have already learnt what the headline says."
+      ],
+      "choices": [
+        {
+          "id": "pull",
+          "kind": "action",
+          "text": "REACH FOR THE SAMPLE.",
+          "if": {
+            "notFlag": "ch8_news_sample_closed"
+          },
+          "effects": {
+            "set": {
+              "ch8_news_sample_closed": true
+            }
+          },
+          "check": {
+            "id": "ch8_news_bare_hand",
+            "sides": 6,
+            "need": 5
+          },
+          "pass": {
+            "to": "ch8_news_taken",
+            "effects": {
+              "give": [
+                "ch8_evening_bulletin"
+              ],
+              "set": {
+                "ch8_news_sample_taken": true
+              }
+            },
+            "result": [
+              "You seize the folded corner and pull away just before the arm passes."
+            ]
+          },
+          "fail": {
+            "to": "ch8_f04"
+          }
+        },
+        {
+          "id": "reconsider",
+          "kind": "action",
+          "text": "THINK BETTER OF IT.",
+          "to": "ch8_news_sample"
+        }
+      ],
+      "notes": "CH8 review 08.22a. Voluntary 2/6 bare-hand attempt; warning, reconsider, fatal failure. No mandatory chance."
+    },
+    "ch8_news_taken": {
+      "mode": "narrative",
+      "scene": "neighborhood/newspaper_distributor",
+      "text": [
+        "The little complimentary copy is now in your hand.",
+        "You can read the rest of the news at your leisure.",
+        "You have apparently been granted quite a lot of leisure."
+      ],
+      "choices": [
+        {
+          "id": "continue",
+          "kind": "action",
+          "text": "CONTINUE TOWARD HOME.",
+          "to": "ch8_residential_houses"
+        }
+      ],
+      "notes": "CH8 review 08.22b. One take shared across tool and bare-hand successes; prior tools retained; new readable flavor collectible optional."
+    },
+    "ch8_news_missed": {
+      "mode": "narrative",
+      "scene": "neighborhood/newspaper_distributor",
+      "text": [
+        "The slot closes with a small metallic click.",
+        "NO COMPLIMENTARY COPIES AVAILABLE",
+        "You already know most of what has happened today. In fact, you have been there for much of it."
+      ],
+      "choices": [
+        {
+          "id": "continue",
+          "kind": "action",
+          "text": "CONTINUE TOWARD HOME.",
+          "to": "ch8_residential_houses"
+        }
+      ],
+      "notes": "CH8 review 08.22c. Nonfatal tool failure moves forward; shared sample opportunity exhausted, no repeat attempt."
+    },
+    "ch8_f04": {
+      "mode": "narrative",
+      "scene": "neighborhood/newspaper_distributor",
+      "text": [
+        "Your fingers brush the paper.",
+        "The delivery arm swings toward you. It has a considerably more substantial construction than the newspapers it delivers.",
+        "You finally discover what is meant by breaking news."
+      ],
+      "choices": [
+        {
+          "id": "begin_again",
+          "kind": "system",
+          "text": "BEGIN AGAIN",
+          "restart": true
+        }
+      ],
+      "notes": "CH8 review 08-F04. Proposed impact fatality from delivery arm. Aftermath: newspaper trolley, scattered papers, anonymous clothing detail if necessary; no face/body/gore.",
+      "end": true,
+      "deathPopup": {
+        "id": "ch8_breaking_news",
+        "title": "BREAKING NEWS",
+        "description": "The evening edition has been delivered.",
+        "button": "BEGIN AGAIN",
+        "status": "draft",
+        "artRef": "neighborhood/ch8_breaking_news"
+      },
+      "endingArt": "neighborhood/ch8_breaking_news"
+    },
+    "ch8_residential_houses": {
+      "mode": "narrative",
+      "scene": "neighborhood/residential_houses",
+      "text": [
+        "You leave the delivery trolley to its work.",
+        "House after house passes on either side of you. Everything is familiar: the front paths, the hedges, the little repairs that have been made to the pavement.",
+        "You have walked this way hundreds of times without finding anything remarkable about it.",
+        "Today you are beginning to wonder how you ever managed it."
+      ],
       "choices": [],
-      "notes": "CH8 review 08.17. TEMPORARY EDITORIAL BOUNDARY: develop actual neighborhood street incident(s) next; still not at own house or final ending."
+      "notes": "CH8 review 08.23. TEMPORARY EDITORIAL BOUNDARY; develop further street/domestic service incident(s), player not yet at house. Reserve actual entry for Chapter 9."
     }
   }
 }
