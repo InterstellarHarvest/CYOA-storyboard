@@ -8,6 +8,10 @@ Base storyboard main: `b9d4a8e65bf99a760166d7c3a1d592c4b3588c5f`. Verified game 
 - The house and successful toilet use are not reached at the opening of Chapter 8. Preserve the unresolved bathroom gag. Proposed Chapter 8 ending: arrival at the player's own front door; Chapter 9 begins there. Exact ending, title, and narrative mechanisms remain proposals.
 - Narrative only: no artwork generation, engine modifications, game activation, merge or deployment.
 - Collaborate incident by incident, continuing between major owner decisions. Never label a proposal as approved.
+- Owner ruling (2026-12-24, follow-up): commit narrative progress and evolving production records to the dedicated storyboard review branch at sensible checkpoints; keep the working graph/records editable and revise them in place as decisions change. Commit before handoffs, not only at chapter completion. Stage the actual review chapter JSON as soon as a coherent graph batch is ready; keep incomplete/temporary boundaries clearly marked and never activate gameplay or deploy without approval.
+- Audit each incident for meaningful SHOW/USE interactions with inventory carried from earlier chapters, actual possession and relevant flags/marks; design no required item-dependent route and do not create filler interactions. Track consumed/retained items and alternatives.
+- Consider optional fatal outcomes at every incident where a dangerous device or action warrants one; keep fatalities surprising, fair enough to be interesting, and never make a roll or fatal hazard necessary to progress. No fixed quota. Explicitly warn/mark risky choices, use hidden d6 checks and one-attempt gates when appropriate, and track outcomes/art needs.
+- Keep human NPCs to a minimum. Prefer automated infrastructure, disembodied voices, kiosks, intercoms, signage, and existing reusable systems instead of extra human character sprites. A rare human encounter is justified only when it contributes distinct narrative value; do not replace each human with a new humanoid robot sprite. Prioritize technological dystopian absurdity over social bureaucracy. Plan artwork reuse and avoid unnecessary separate state art.
 
 ## Source and continuity review
 Read current storyboard README, canonical pipeline docs/105, story/storyboard-manifest.json, active Prologue and Chapters 1–7 (Chapter 3 reboot, not archived graph), story/items.draft.json, Chapter 7 narrative checkpoint; game README plus exploratory docs/00, docs/01 and dialogue-flow docs/45. Storyboards are authoritative; older game creative documents are exploratory, not canon. Storyboard main is the canonical creative source; do not edit generated game story.
@@ -20,7 +24,7 @@ Read current storyboard README, canonical pipeline docs/105, story/storyboard-ma
 
 ## Proposed chapter shape (not detailed graph)
 1. Familiar residential streets, mundane public maintenance: ordinary technologies used for real tasks. Some incidents are genuinely helpful.
-2. Nearby neighbor(s) and homes: an ordinary social encounter; private technology and neighborhood regulations intrude. Optional shortcut, help, or conversation rather than mandatory NPC dialogue.
+2. Nearby homes: private domestic technology intrudes; a single optional familiar human neighbor may provide contrast if the exchange earns its sprite. Prefer unattended systems and household machinery; no mandatory human dialogue.
 3. Local shops and everyday services: not demo booths. Opportunity for a brief personal-stakes thread reflecting dismissal or changed account status, if the player encounters it.
 4. A residential service disruption affects the last block; several sensible ways to get past it without mandatory inventory or dice. Concrete, distinct dilemmas instead of repeated permission desks.
 5. Final surviving routes reach the front of the actual home. Reserve entry/interior, resolution of the day's story and any final toilet payoff for Chapter 9. Endpoint remains provisional.
@@ -57,45 +61,41 @@ A folding sign reads:
 
 PEDESTRIAN IMPROVEMENTS IN PROGRESS
 
-Your pavement ends at a shallow trench. There is a pedestrian crossing behind you. Beside the works, a familiar neighbor's garden gate stands ajar. A municipal worker sits beside the machine.
+Your pavement ends at a shallow trench. There is a pedestrian crossing behind you. Beside the works, a familiar neighbor's garden gate stands ajar. The machine operates unattended. A yellow INFORMATION button sits beneath a small speaker grille.
 
 Choices:
-- **SPEAK TO THE MUNICIPAL WORKER.** → 08.03
+- **PRESS THE INFORMATION BUTTON.** → 08.03
 - **EXAMINE THE PAVEMENT RECONDITIONER.** → 08.04
 - **GO BACK TO THE CROSSING.** → 08.05 (safe)
 - **APPROACH THE NEIGHBOR'S GATE.** → 08.06 (optional neighbor route)
 
-### 08.03 — Municipal worker (`ch8_pavement_worker`)
-Mode: Dialogue, human municipal worker portrait (proposed).
+### 08.03 — Municipal information speaker (`ch8_pavement_information`)
+Mode: Narrative B, mechanical speaker voice in a quoted narrative passage; no separate character sprite/portrait required. Reuse pavement works scene.
 
-Good evening. Mind the edge.
+A tiny green lamp illuminates.
 
-[You look at the stack of immaculate paving slabs.]
-
-They're coming up beautifully, aren't they?
+"GOOD EVENING. YOUR PAVEMENT IS BEING IMPROVED."
 
 Choices:
-- **"WHEN ARE YOU PUTTING THEM BACK?"** → 08.03a
+- **"WHEN ARE YOU PUTTING IT BACK?"** → 08.03a
 - **"HOW AM I SUPPOSED TO GET PAST?"** → 08.03b
-- **LEAVE HIM TO HIS WORK.** → 08.02
+- **STEP AWAY.** → 08.02
 
-08.03a response (dialogue):
-Oh, we only take them up. The replacement crew puts them back.
+08.03a response:
+"THE PAVEMENT RECONDITIONING SERVICE DOES NOT PROVIDE PAVEMENT REPLACEMENT."
 
-[He looks at his clipboard.]
+You wait for further information.
 
-We have to finish before they can start.
+"THE PAVEMENT REPLACEMENT SERVICE WILL COMMENCE UPON COMPLETION OF PAVEMENT RECONDITIONING."
 
 Return to 08.03 inquiry choices (one-shot response recommended; allow leaving).
-08.03b response (dialogue):
-There's a crossing just behind you. Or you could ask next door if they'll let you through the garden.
+08.03b response:
+"PEDESTRIAN ACCESS IS AVAILABLE AT THE DESIGNATED CROSSING."
 
-[He gestures towards the little gate.]
+A small arrow lights up, pointing back the way you came.
 
-Sorry about the inconvenience.
-
-Choices: GO BACK TO THE CROSSING → 08.05; APPROACH THE NEIGHBOR'S GATE → 08.06; LEAVE HIM TO HIS WORK → 08.02.
-No mandatory identification; no invented access rules. No check.
+Choices: GO BACK TO THE CROSSING → 08.05; APPROACH THE NEIGHBOR'S GATE → 08.06; STEP AWAY → 08.02.
+No human municipal worker, no extra portrait, no mandatory identification or check.
 
 ### 08.04 — Reconditioner (`ch8_pavement_machine`)
 Mode: Focus A (proposed 564×278 opaque; verify current engine contract at art handoff).
@@ -113,9 +113,34 @@ STACK.
 
 There is no fourth stage.
 
-Choices: STEP BACK → 08.02; GO BACK TO THE CROSSING → 08.05; APPROACH THE NEIGHBOR'S GATE → 08.06.
+A narrow steel loading plate spans part of the trench. It is level with the pavement at the beginning of each cycle, then rises with the next slab. A warning is stamped into its edge:
 
-Inspection is optional environmental payoff and gives the same practical route options. No mandatory tool puzzle or automatic accident. More substantial hazards will occur later.
+KEEP OFF LOADING PLATE.
+
+Choices:
+- **STEP BACK.** → 08.02
+- **QUICKLY CROSS THE LOADING PLATE.** → 08.04a (risk marker; explicit commitment/reconsider)
+- **GO BACK TO THE CROSSING.** → 08.05
+- **APPROACH THE NEIGHBOR'S GATE.** → 08.06
+- USE `timing_clicker` (if possessed, once): time the reconditioner's cycle. "You press the button as the plate rises. Six seconds later, it rises again. You press the clicker a second time. Six seconds. You have finally found a use for your professional experience." Set `ch8_pavement_timed` true; retain clicker; return to Focus with +1 preparation to the optional risky crossing. No random truth or required item.
+
+08.04a — Optional risky shortcut (proposed; one hidden d6 need 4; +1 if ch8_pavement_timed; 3/6 or 4/6 passing faces).
+"You can probably cross the plate before the mechanism starts again. The sign clearly advises against it."
+Choices: **CROSS NOW.** (risk marker, single roll; no retries) / **THINK BETTER OF IT.** → 08.04.
+Pass → 08.04b:
+You hurry across the plate as it starts to tilt. Your last step lands on the far pavement. Behind you, another slab disappears into the machine.
+Choice CONTINUE TOWARD THE SHOPS → 08.07 convergence.
+Fail → 08-F01:
+The plate rises. You pass through the machine as part of its next scheduled load.
+
+The pavement comes out beautifully.
+
+Proposed death popup:
+**SURFACE RESTORED**
+Thank you for helping us maintain a uniform pavement.
+
+Proposed aftermath art: immaculate stacked slabs with a small piece of anonymous clothing caught beneath one, no visible protagonist face or gore. Use the established fatality presentation; no additional sprite or elaborate action-state sequence.
+A successful risky shortcut advances immediately; failure is terminal. Safe crossing/neighbor alternatives always remain available before commitment. Proposed check ID ch8_pavement_plate; no new engine behavior assumed. Exact words, odds and fatality title remain reviewable.
 
 ### 08.05 — A perfectly ordinary crossing (`ch8_crossing`)
 Mode: Narrative B. Scene: `neighborhood/pedestrian_crossing`.
@@ -144,7 +169,7 @@ Choices for next development:
 - **"I'VE LOST MY JOB."**
 - **"HAVE YOU GOT A BATHROOM I COULD USE?"** (optional; consider whether player would rather just go home, no actual use).
 - **"NEVER MIND. I'LL GO AROUND."** → 08.05.
-Neighbor knows player as a neighbor, not by a newly invented name, family identity or job details. Help/conversation route should be optional and converge toward shops; don't force intimate biography. Exact responses and garden incident follow owner review.
+Neighbor knows player as a neighbor, not by a newly invented name, family identity or job details. This is the only planned human NPC in the opening, optional and justified by personal recognition; if later development does not justify the sprite, use a familiar disembodied voice/intercom instead. Help/conversation route should be optional and converge toward shops; don't force intimate biography. Garden technology is the primary source of absurdity/potential hazard. Exact responses and garden incident follow owner review.
 
 ### 08.07 — Shops approach (pending)
 Convergence target only; no authored node. Continue neighborhood exploration after resolving 08.06.
@@ -152,5 +177,5 @@ Convergence target only; no authored node. Continue neighborhood exploration aft
 ## Open decisions and continuation
 - Working title, exact layout, neighbor name, neighborhood regulatory systems and home-front ending subject to owner review.
 - Next: resolve 08.06 conversation/shortcut, then local shops and residential services in sensible review batches. Consider a practical optional SHOW of prior dismissal paperwork or optional USE of an ordinary tool; do not require a particular item.
-- Track fatalities only when narratively earned; no arbitrary fatality count and none in the opening. All surviving branches advance; hidden d6 only for risky attempts, with explicit pass/fail and persistent attempt flags when appropriate.
-- When enough incidents are accepted, assemble review JSON and test routes, flags and canonical sync. Until then, checkpoint text is the review draft, not an active chapter; no manifest changes.
+- Review each new incident for fatality potential and item interactions. 08-F01 and clicker-assisted loading-plate check are proposals; all safe exits remain. All surviving branches advance; hidden d6 only for risky attempts, with explicit pass/fail and persistent attempt flags when appropriate.
+- Once the opening routes and shop convergence are coherently drafted, assemble the first working chapter JSON batch on this review branch and continue editing it as new incidents are drafted. Keep the checkpoint/register synchronized, maintain clear review-only status and test routes, flags and canonical sync; no changes to main or gameplay activation.
