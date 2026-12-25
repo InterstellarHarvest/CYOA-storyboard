@@ -29,8 +29,8 @@ Read current storyboard README, canonical pipeline docs/105, story/storyboard-ma
 4. A residential service disruption affects the last block; several sensible ways to get past it without mandatory inventory or dice. Concrete, distinct dilemmas instead of repeated permission desks.
 5. Final surviving routes reach the front of the actual home. Reserve entry/interior, resolution of the day's story and any final toilet payoff for Chapter 9. Endpoint remains provisional.
 
-## Draft review 08.01–08.12
-The editable working graph is now `story/chapters/chapter-08.draft.json` on this review branch. Its runtime-shaped node and choice text is the source of truth for this drafted batch; this checkpoint summarizes the review and production decisions. The graph is explicitly `notForGameplay: true`, not in the canonical manifest while incomplete, and ends at the 08.12 editorial boundary (not a runtime ending). The next coherent batch should extend this same JSON and keep the production records synchronized. Dialogue speech is unquoted in Dialogue mode; off-screen voices in Narrative B are quoted prose; player-spoken choice cards use kind `spoken`.
+## Draft review 08.01–08.17
+The editable working graph is now `story/chapters/chapter-08.draft.json` on this review branch. Its runtime-shaped node and choice text is the source of truth for this drafted batch; this checkpoint summarizes the review and production decisions. The graph is explicitly `notForGameplay: true`, not in the canonical manifest while incomplete, and ends at the 08.17 editorial boundary (not a runtime ending). The next coherent batch should extend this same JSON and keep the production records synchronized. Dialogue speech is unquoted in Dialogue mode; off-screen voices in Narrative B are quoted prose; player-spoken choice cards use kind `spoken`.
 
 ### 08.01 — Familiar pavement (`ch8_arrival`)
 Mode: Narrative B. Objective: GET HOME.
@@ -215,10 +215,47 @@ Mode Narrative B, proposed scene `neighborhood/next_block`.
 >
 > You are getting closer.
 
-Current graph: 25 nodes, 56 choice cards, 7 SHOW/USE mappings, 2 hidden dice checks, 2 proposed fatalities, 1 new optional collectible. All 25 nodes reachable in targeted structural audit; every nonterminal node can reach 08.12 or a fatality, no unknown in-batch destinations or item IDs. 08.12 sole temporary editorial boundary, no choices yet. Full canonical/runtime QA deferred for incomplete unregistered chapter.
+08.12 now continues directly to the municipal utility works, no temporary endpoint here.
+
+### 08.13–14 — Utility crossing and manual controls
+Main `neighborhood/utility_crossing`: actual residential road trench with brightly colored utility pipes, hinged pedestrian bridge, fixed-footway sign. No attendants. Bridge retracts repeatedly because service operations take priority; waiting one-shot demonstrates the flaw and returns to choices.
+- MUNICIPAL SERVICE CROSSING / PEDESTRIAN PRIORITY EXCEPT DURING SERVICE OPERATIONS.
+- Follow fixed footway safe, always available; inspect controls; voluntary risky run between service operations.
+- Focus `neighborhood/bridge_control`: AUTO SERVICE / PEDESTRIAN dial, token slot MANUAL PEDESTRIAN OPERATION — ONE SERVICE TOKEN, square recessed socket SELECTOR HANDLE REMOVED FOR YOUR SAFETY.
+- **Token payoff:** USE `ch8_local_service_token` when possessed. Consume one token; mark `ch8_service_token_spent`, set bridge mode token; bridge locks down for one guaranteed crossing. This is a real optional service, not an obligatory inventory gate. Arrival flavor and `ch8_utility_route=token`.
+- Alternative USE `ch6_detachable_selector_handle` if carried. Hidden d6 need 3 (4/6), one attempt across visible card and USE mapping (`ch8_bridge_handle_attempted`). Pass locks bridge manually and retains handle; fail springs back to automatic and sends player to safe fixed footway, also retains handle. No fatality for this attempt. Distinct check IDs for mirrored card/USE, same attempt flag. Pass sets bridge mode handle and eventual route handle.
+- Both manual success paths share `ch8_bridge_held` crossing narration; no new separate scene necessary. If a visual locked-down bridge state is commissioned, preserve background exactly; no artwork presently generated.
+
+### 08.15–15a — Run between service operations
+Explicit warning and reconsider, one hidden d6 check `ch8_bridge_run`, need 4 (3/6). Pass reaches far side and route bridge_run; no reward or mandatory risk. Fail -> 08-F03 falling fatality:
+> The bridge folds back toward its housing.
+>
+> For one very brief moment, you are standing on something that is now a wall.
+>
+> The space between the pipes is considerably deeper than it appeared from above.
+
+Proposed popup **NO INTERRUPTION TO SERVICES** — All municipal utilities are operating normally.
+Aftermath art: upright folded bridge, trench and an anonymous shoe or clothing remnant if necessary, no protagonist face/body/gore. Distinct fall mechanism (not automated intake or suction). Safe alternative remains visible before commitment.
+
+### 08.16–16b — Fixed footway and service indicators
+Main `neighborhood/service_footway`; actual fixed footway runs freely around end of utility trench. Guaranteed survival with no inventory, check, employment status, or new flag requirement. Also receives failed handle attempt.
+- Optional Focus `neighborhood/service_indicators`: four gauges all NORMAL: HOT WATER, COLD WATER, PUBLIC CONVENIENCES, DOMESTIC CONVENIENCES. These are the machine's claims, not proof of usable home toilet.
+- Something rattles through PUBLIC CONVENIENCES pipe; someone somewhere seems to have been successful.
+- Optional one-shot LOOK FOR PUBLIC CONVENIENCES: arrow is indicating direction of fluid flow, not the location of a restroom. No toilet or mandatory delay.
+- Follow footway around trench -> far side, route footway. No additional fatality warranted by ordinary fixed footway.
+
+### 08.17 — Your own street (`ch8_residential_lane`)
+Proposed main `neighborhood/residential_lane`. Distinct conditional flavor from token/handle/run approaches; then:
+> You pass the utility works and reach the beginning of your own street.
+>
+> You recognize the little front gardens and the particular arrangement of wires above the rooftops.
+>
+> You have almost made it.
+
+Current graph: 35 nodes, 77 choice cards, 9 SHOW/USE mappings, 4 distinct hidden-check families (5 check mappings including mirrored handle USE), 3 proposed fatalities, 1 new optional collectible with defined use. All 35 nodes reachable, every nonterminal can structurally reach 08.17 or a fatality, no unknown in-batch destinations or item IDs, direct safe no-item/no-dice path validated. Prior 25-node graph unchanged except previous editorial boundary 08.12. 08.17 is sole temporary boundary, not a runtime ending. Full canonical/runtime QA deferred.
 
 ## Open decisions and continuation
 - Working title, exact neighborhood layout, regulatory systems, opening risk odds and home-front ending subject to owner review. Neighbor needs no name or sprite at present.
-- Next: 08.12+ residential junction and services. Develop substantive public infrastructure obstacles before the player's own block, with a genuine optional payoff for the local service token, no mandatory token or unsafe action. Consider additional inherited-item callbacks and vary hazard mechanisms.
-- Review each new incident for fatality potential and item interactions. 08-F01 and 08-F02 with item-assisted optional checks are proposals; all safe exits remain. All surviving branches advance; hidden d6 only for risky attempts, with explicit pass/fail and persistent attempt flags when appropriate.
+- Next: 08.17+ the player's own residential street. Develop distinctive automated domestic services and personal-stakes discoveries before the final front-door approach; reserve actual entry, home interior and toilet resolution for Chapter 9. Continue optional inherited-item callbacks and varied hazards. Token payoff now defined and no further token-dependent progress required.
+- Review each new incident for fatality potential and item interactions. 08-F01–03 and item-assisted optional checks are proposed; all safe exits remain. All surviving branches advance; hidden d6 only for risky attempts, with explicit pass/fail and persistent attempt flags when appropriate.
 - Editable graph staged on this branch; extend it in place. Keep checkpoint/register synchronized. Manifest registration and full storyboard test updates are deferred until the chapter is coherently assembled (existing smoke QA has exact Chapter 7 manifest baseline). No changes to main or gameplay activation.
