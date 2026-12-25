@@ -1,5 +1,5 @@
 # Chapter 8 — Narrative production register
-Working title: There Goes the Neighborhood. Status: editable graph 08.01–08.12 in review (25 nodes, 56 choices, 7 SHOW/USE mappings, 2 checks, 2 proposed fatalities, 1 optional collectible). Owner ruling 2026-12-24: Chapter 8 neighborhood, Chapter 9 home/finale. See CH8_NARRATIVE_CHECKPOINT.md for text, exact proposed routes, source pins and continuation.
+Working title: There Goes the Neighborhood. Status: editable graph 08.01–08.17 in review (35 nodes, 77 choices, 9 SHOW/USE mappings, 4 check families/5 mappings, 3 proposed fatalities, 1 optional collectible with a defined use). Owner ruling 2026-12-24: Chapter 8 neighborhood, Chapter 9 home/finale. See CH8_NARRATIVE_CHECKPOINT.md for text, exact proposed routes, source pins and continuation.
 
 ## Owner production rules (2026-12-24)
 - Commit incremental narrative/graph and production-record changes on this review branch at coherent checkpoints; keep editable drafts synchronized. No main, merge, activation, or deployment without approval.
@@ -20,8 +20,12 @@ Working title: There Goes the Neighborhood. Status: editable graph 08.01–08.12
 | 08.08–09 | Automatic grocer/account | Drafted | Employment change and conditional prior bus fare; no forced purchasing or NPC |
 | 08.10–10b / 08-F02 | Bottle return/token | Drafted | Optional boathook safe retrieval, periscope +1, or bare-hand hidden d6 need 5; fail fatal; single token award |
 | 08.11–11b | Municipal post box | Drafted | Optional existing claim ticket forwarding request, retained; no guarantee of delivery |
-| 08.12 | Next block | Drafted boundary | All surviving routes converge; temporary choices pending |
-| 08.12+ | Residential junction, services and last block | Unwritten | Local service token must have optional meaningful later use |
+| 08.12 | Next block | Drafted | All surviving shop routes converge, proceed to utility crossing |
+| 08.13–14a | Utility crossing and controls | Drafted | Optional token consumed for guaranteed direct crossing; prior selector handle alternative 4/6, failure advances safely via footway |
+| 08.15–15a / 08-F03 | Risky bridge run | Drafted | Optional d6 need 4, pass far side, fail fatal; clear warning and safe alternatives |
+| 08.16–16b | Fixed footway/indicators | Drafted | Guaranteed safe no-item/no-check route; optional public-convenience pipe callback |
+| 08.17 | Own street approach | Drafted boundary | Four utility routes converge; player not at house yet |
+| 08.17+ | Residential street and last block | Unwritten | Continue actual residential technological absurdity, eventually own front door |
 | Final | Own front door | Proposed boundary | Chapter 9 begins here; not yet an active link |
 
 ## Artwork requirements (briefs only — no production)
@@ -45,9 +49,15 @@ Native main scenes 314×206, exact 4× preview; NPC portraits/opaque backgrounds
 | neighborhood/post_box | Focus A | Familiar red letter box with document window/keypad and official requests slot, clean text; use shop scene for all response beats |
 | ch8_local_service_token | Item | Transparent 96×96 slot and opaque 565×451 inspect; small round brass token with center hole and LOCAL SERVICES — ONE OPERATION / NO CASH VALUE stamping, icon not required to be legible |
 | neighborhood/next_block | Main | View beyond shop corner toward next residential junction, rooflines of actual neighborhood |
+| neighborhood/utility_crossing | Main | Residential utility trench, color-coded pipes, hinged bridge, fixed-footway direction, controls; consider exact-background lowered/locked variant only if necessary for same-scene crossing feedback |
+| neighborhood/bridge_control | Focus A | Two-position service/pedestrian dial, one-token slot, recessed square selector socket, warning labels; no NPC |
+| neighborhood/ch8_no_interruption | Death | 08-F03: upright footbridge above deep utility trench, anonymous shoe/remnant if needed; no face/body/gore |
+| neighborhood/service_footway | Main | Fixed paved way around trench, pipe inspection windows and clear passage; reused for all safe-detour beats |
+| neighborhood/service_indicators | Focus A | Four green-zone gauges for HOT WATER, COLD WATER, PUBLIC CONVENIENCES, DOMESTIC CONVENIENCES; pipe flow arrow |
+| neighborhood/residential_lane | Main | Beginning of player's own street, recognizable front gardens and residential wire arrangement; do not show actual home yet |
 | Familiar neighbor | Voice only | Quoted off-screen dialogue in Narrative B; no sprite or portrait background |
 
-No artwork generated or artwork catalog changes. Bottle token-removed variant is a later assessment, not a commissioned state; text handles all other outcomes.
+No artwork generated or artwork catalog changes. Bottle token-removed and utility bridge lowered/locked variants are later assessments, not commissioned states; text handles all other outcomes.
 
 ## Existing-item callback candidates (not approved interactions)
 Check actual `has` at use; item mark predicates only where relevant. Retain items unless explicit story consequence. No new item mandatory.
@@ -67,18 +77,19 @@ Check actual `has` at use; item mark predicates only where relevant. Retain item
 | park_teaspoon / ch7_flathead_screwdriver | Distinct practical USE opportunities if later circumstances justify |
 | park_boathook | Drafted 08.10 safe ring-token retrieval; retained, single award shared with risky path |
 | ch7_pocket_periscope | Drafted 08.10 inspection; +1 to optional bare-hand reach check; retained |
-| ch8_local_service_token (new) | Optional single award at bottle return. Reserve tangible optional use later; no mandatory puzzle |
+| ch8_local_service_token (new) | Optional single award at bottle return; drafted 08.14 consume token for guaranteed manual direct bridge operation; never mandatory |
 | ch6_concentrated_emergency_dinner / ch6_complimentary_dinner_voucher | Real food/shop or doing a favor, with suitable limitations |
-| ch6_educational_wooden_ball / ch6_detachable_selector_handle | Optional fitting/mechanical or novelty interaction if justified |
+| ch6_educational_wooden_ball | Optional fitting/mechanical or novelty interaction if justified |
+| ch6_detachable_selector_handle | Drafted 08.14 manual bridge selector USE, 4/6 success or safe footway failure; one attempt shared across card/USE; retain on both outcomes |
 | ch7_brown_fedora | Optional ownership/social callback, not guaranteed |
 | ch7_route27_timetable / ch7_single_journey_ticket | Transit artifacts, optional only; don't imply ticket remains unspent |
 | ch7_bus_deferred_fare + ch7_bus_fare_recorded | Flags, not items; drafted conditional grocer account line only if fare recorded, no amount or state change |
 
 ## Mechanics and flags
-Opening preserves all existing state. Graph defines optional USE timing_clicker (one-shot, retained) and hidden d6 ch8_pavement_plate need 4, +1 from timing, one attempt; immediate pass advances, failure fatal. Uses existing Ch7 mods format, no new engine behavior. Four nonfatal arrival route values in ch8_opening_route; prior chapter route markers unchanged. One-shot inquiries, neighbor SHOW termination_notice, USE desk_plant, USE park_maintenance_cloth use current possession predicates and persistent flags; all items retained. No mandatory item or check. Fatality considered at garden: low-pressure irrigation is a small nuisance. Shop batch adds optional `ch8_local_service_token` with shared acquisition flag (all retrieval routes retain tools), periscope knowledge only if used, one-shot hidden d6 reach need 5 +1 from periscope, one optional additional fatality. Shop account query and registered forwarding request use new flags only; no writes to inherited employment/fare/property flags. The forwarding request does not restore items. Local token must receive a concrete optional payoff later.
+Opening preserves all existing state. Graph defines optional USE timing_clicker (one-shot, retained) and hidden d6 ch8_pavement_plate need 4, +1 from timing, one attempt; immediate pass advances, failure fatal. Uses existing Ch7 mods format, no new engine behavior. Four nonfatal arrival route values in ch8_opening_route; prior chapter route markers unchanged. One-shot inquiries, neighbor SHOW termination_notice, USE desk_plant, USE park_maintenance_cloth use current possession predicates and persistent flags; all items retained. No mandatory item or check. Fatality considered at garden: low-pressure irrigation is a small nuisance. Shop batch adds optional `ch8_local_service_token` with shared acquisition flag (all retrieval routes retain tools), periscope knowledge only if used, one-shot hidden d6 reach need 5 +1 from periscope, one optional additional fatality. Shop account query and registered forwarding request use new flags only; no writes to inherited employment/fare/property flags. The forwarding request does not restore items. Local token's concrete payoff is drafted at 08.14 safe manual bridge operation (consumed, one use). Alternative selector handle is retained on both outcomes; need 3 on hidden d6, one shared attempt across mirrored card/USE check IDs (fail safe to footway). Voluntary bridge run need 4, fatal failure 08-F03, no reroll. New ch8_utility_route values token, handle, bridge_run, footway; all inherited flags and prior Chapter 8 opening route preserved. Fixed footway is always possible without any item, attempt or check.
 
 ## Validation / restrictions
 - Current storyboard/game main SHAs verified; branch created directly from current storyboard main. This is a review-only docs checkpoint following the early Chapter 7 collaboration pattern.
 - No changes to Chapters 0–7, manifest, artwork or gameplay files. Shared items registry gains one Chapter 8 draft token only; previous item records unchanged. No PR, merge, publish, or deploy.
-- Editable working graph staged at story/chapters/chapter-08.draft.json, not manifest-registered, development.notForGameplay=true, explicit 08.12 temporary editorial boundary. 25/25 nodes reachable, all in-batch references resolve, no unknown item IDs or unsupported top-level fields in targeted graph audit. Full project/runtime QA deferred until chapter assembly; existing manifest/QA unchanged. Extend in place and commit coherent batches.
+- Editable working graph staged at story/chapters/chapter-08.draft.json, not manifest-registered, development.notForGameplay=true, explicit 08.17 temporary editorial boundary. 35/35 nodes reachable; validated the direct safe, no-item, no-dice path, all in-batch references resolve, no unknown item IDs or unsupported top-level fields in targeted graph audit. Full project/runtime QA deferred until chapter assembly; existing manifest/QA unchanged. Extend in place and commit coherent batches.
 - Exact context capacity not available; checkpoint after each meaningful group, and prepare handoff before beginning a group likely to exceed context.
