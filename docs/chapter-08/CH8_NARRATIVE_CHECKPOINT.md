@@ -29,8 +29,8 @@ Read current storyboard README, canonical pipeline docs/105, story/storyboard-ma
 4. A residential service disruption affects the last block; several sensible ways to get past it without mandatory inventory or dice. Concrete, distinct dilemmas instead of repeated permission desks.
 5. Final surviving routes reach the front of the actual home. Reserve entry/interior, resolution of the day's story and any final toilet payoff for Chapter 9. Endpoint remains provisional.
 
-## Draft review 08.01–08.17
-The editable working graph is now `story/chapters/chapter-08.draft.json` on this review branch. Its runtime-shaped node and choice text is the source of truth for this drafted batch; this checkpoint summarizes the review and production decisions. The graph is explicitly `notForGameplay: true`, not in the canonical manifest while incomplete, and ends at the 08.17 editorial boundary (not a runtime ending). The next coherent batch should extend this same JSON and keep the production records synchronized. Dialogue speech is unquoted in Dialogue mode; off-screen voices in Narrative B are quoted prose; player-spoken choice cards use kind `spoken`.
+## Draft review 08.01–08.23
+The editable working graph is now `story/chapters/chapter-08.draft.json` on this review branch. Its runtime-shaped node and choice text is the source of truth for this drafted batch; this checkpoint summarizes the review and production decisions. The graph is explicitly `notForGameplay: true`, not in the canonical manifest while incomplete, and ends at the 08.23 editorial boundary (not a runtime ending). The next coherent batch should extend this same JSON and keep the production records synchronized. Dialogue speech is unquoted in Dialogue mode; off-screen voices in Narrative B are quoted prose; player-spoken choice cards use kind `spoken`.
 
 ### 08.01 — Familiar pavement (`ch8_arrival`)
 Mode: Narrative B. Objective: GET HOME.
@@ -252,10 +252,44 @@ Proposed main `neighborhood/residential_lane`. Distinct conditional flavor from 
 >
 > You have almost made it.
 
-Current graph: 35 nodes, 77 choice cards, 9 SHOW/USE mappings, 4 distinct hidden-check families (5 check mappings including mirrored handle USE), 3 proposed fatalities, 1 new optional collectible with defined use. All 35 nodes reachable, every nonterminal can structurally reach 08.17 or a fatality, no unknown in-batch destinations or item IDs, direct safe no-item/no-dice path validated. Prior 25-node graph unchanged except previous editorial boundary 08.12. 08.17 is sole temporary boundary, not a runtime ending. Full canonical/runtime QA deferred.
+08.17 now offers optional residential arrival terminal or walk past it. No gate; no actual home arrival yet.
+
+### 08.18–20 — Residential arrival record
+Main `neighborhood/arrival_terminal`: unattended cabinet by first garden wall, keyboard, document reader, little display. WELCOME HOME / RESIDENTIAL RETURN RECORD / PLEASE ENSURE THAT YOUR ARRIVAL HAS BEEN RECORDED. Player can ignore it completely.
+- Enter your actual home address (never author exact address). Screen displays ADDRESS RECOGNIZED / RESIDENTIAL ARRIVAL — COMPLETED / PERSON: YOU — ORIGINAL. Player can see house is still farther down the street. Deliberate optional echo of Chapter 3's existing record anomaly; does not prove Exchange, substitution, prediction, family identity or other final explanation.
+- INQUIRY: press NOT YET ARRIVED -> arrival status determined from residential record; one-shot. REQUEST A CORRECTION -> confirmation, ARRIVAL DISCREPANCY REGISTERED; status still completed, new CORRECTION REQUESTED line. Set `ch8_arrival_disputed` for possible Chapter 9 recognition; do not change actual house access, prior facts, or employment status.
+- SHOW `expo_examiner_badge` if held (once, retained): read-only Office of Unverified Conditions inquiry view. SOURCE: EXISTING RESIDENTIAL RECORD / INDEPENDENT VERIFICATION: NOT AVAILABLE / RECORD STATUS: COMPLETE. No definitive causal answer. `ch8_arrival_diagnostic_seen`.
+- SHOW `family_portrait_photo` if held (once, retained): reader examines stamp rather than faces. HOUSEHOLD RECORD — COMPLIMENTARY COPY / SOURCE: HOUSE OF TOMORROW / RESIDENTIAL ADDRESS: NOT PROVIDED. Confirms showroom provenance, **never** claims photograph depicts actual household. `ch8_showroom_photo_verified`.
+- If `ch8_property_forward_requested`, optional check shows FORWARDING REQUEST: REGISTERED / DELIVERY: NOT CONFIRMED. New one-shot flag `ch8_forward_status_checked`; no inventory restoration/dispatch guarantee.
+- All inquiry paths can leave toward 08.21. No fatality manufactured for a harmless informational cabinet; no separate speaker/portrait or scene state required.
+
+### 08.21–21a — Automatic evening bulletin delivery
+Main `neighborhood/newspaper_distributor`: driverless curbside trolley, mechanical arm sweeping toward garden baskets, KEEP CLEAR OF DELIVERY ARC warning. No human or mandatory newspaper reading. 
+Focus `neighborhood/news_headline`: HALF A MILLION BEGIN NEW LIFE OF LEISURE! / OUTPUT AT COMPANY FACILITIES UNCHANGED. Newspaper describes employees as released to spend more time at home. Canonical 500,000, no real date; propaganda phrasing, not genuine consent. All players can read the headline without item or risk.
+- Complimentary sample protrudes from separate jammed slot; optional examine or walk safely past marked delivery arc.
+
+### 08.22–22c — Jammed complimentary sample
+Focus `neighborhood/news_sample`: folded newspaper, sample button, trapped corner in spring clip; release notch outside delivery arc. Loose paper corner is inside the arm's path.
+- USE `ch7_flathead_screwdriver` (if held) at release notch: hidden d6 need 2 (5/6), retained. USE `park_teaspoon` at same notch: need 4 (3/6), retained. Both are safe-side operations. Fail pulls paper into machine, closes sample opportunity and advances to 08.22c (no fatality). Distinct card and USE check IDs, same shared attempt flag `ch8_news_sample_closed`. No repeat or second method after committed failure because sample is withdrawn.
+- Bare-hand route explicitly warns against leaning into delivery arc; optional reconsider. Hidden d6 need 5 (2/6), pass gets same sample, fail 08-F04. All three success methods award `ch8_evening_bulletin` once. No mandatory collectible, roll, or hazard.
+- New readable item: **EVENING BULLETIN**, folded complimentary edition, front-page mass dismissal propaganda; small print DOMESTIC SERVICES ARE PREPARING FOR AN INCREASE IN DEMAND. EXPANDED CAPACITY COMING SOON. Actual domestic problem/cause not confirmed. READ mark only; preserve item for possible practical or narrative Chapter 9 use. No required later use; headline also available free.
+- Success and nonfatal failure continue toward 08.23.
+- 08-F04: delivery arm swings while reaching into arc; impact fatality, not another suction or fall. **BREAKING NEWS** — The evening edition has been delivered. Aftermath only: unattended trolley and scattered papers, optional anonymous clothing detail, no face/body/gore.
+
+### 08.23 — Familiar houses
+Main `neighborhood/residential_houses`.
+> You leave the delivery trolley to its work.
+>
+> House after house passes on either side of you. Everything is familiar: the front paths, the hedges, the little repairs that have been made to the pavement.
+>
+> You have walked this way hundreds of times without finding anything remarkable about it.
+>
+> Today you are beginning to wonder how you ever managed it.
+
+Current graph: 46 nodes, 105 choice cards, 13 SHOW/USE mappings, 7 hidden-check families (10 check mappings including mirrored USE), 4 proposed fatalities, 2 optional collectibles. All 46 nodes structurally reachable, every nonterminal can reach 08.23 or fatality, no unknown in-batch destinations/item IDs; safe no-item/no-dice route validated. Prior 35-node graph changed only former boundary 08.17; earlier item records unchanged. 08.23 sole temporary boundary, not runtime ending. Full canonical/runtime QA deferred.
 
 ## Open decisions and continuation
 - Working title, exact neighborhood layout, regulatory systems, opening risk odds and home-front ending subject to owner review. Neighbor needs no name or sprite at present.
-- Next: 08.17+ the player's own residential street. Develop distinctive automated domestic services and personal-stakes discoveries before the final front-door approach; reserve actual entry, home interior and toilet resolution for Chapter 9. Continue optional inherited-item callbacks and varied hazards. Token payoff now defined and no further token-dependent progress required.
-- Review each new incident for fatality potential and item interactions. 08-F01–03 and item-assisted optional checks are proposed; all safe exits remain. All surviving branches advance; hidden d6 only for risky attempts, with explicit pass/fail and persistent attempt flags when appropriate.
+- Next: 08.23+ familiar houses and further automated domestic service(s), then approach the actual house. Consider a distinctive evening residential infrastructure incident (e.g. cleaning/refuse/safety/lighting) or genuinely unusual local discovery; avoid forcing another identity terminal. Reserve actual entry, interior, and toilet resolution for Chapter 9. Record optional arrival discrepancy and newspaper flags/items for later callback without deciding final explanation.
+- Review each new incident for fatality potential and item interactions. 08-F01–04 and item-assisted optional checks are proposed; all safe exits remain. All surviving branches advance; hidden d6 only for risky attempts, with explicit pass/fail and persistent attempt flags when appropriate.
 - Editable graph staged on this branch; extend it in place. Keep checkpoint/register synchronized. Manifest registration and full storyboard test updates are deferred until the chapter is coherently assembled (existing smoke QA has exact Chapter 7 manifest baseline). No changes to main or gameplay activation.
