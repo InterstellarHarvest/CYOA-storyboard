@@ -29,8 +29,8 @@ Read current storyboard README, canonical pipeline docs/105, story/storyboard-ma
 4. A residential service disruption affects the last block; several sensible ways to get past it without mandatory inventory or dice. Concrete, distinct dilemmas instead of repeated permission desks.
 5. Final surviving routes reach the front of the actual home. Reserve entry/interior, resolution of the day's story and any final toilet payoff for Chapter 9. Endpoint remains provisional.
 
-## Draft review 08.01–08.07
-The editable working graph is now `story/chapters/chapter-08.draft.json` on this review branch. Its runtime-shaped node and choice text is the source of truth for this drafted batch; this checkpoint summarizes the review and production decisions. The graph is explicitly `notForGameplay: true`, not in the canonical manifest while incomplete, and ends at the 08.07 editorial boundary (not a runtime ending). The next coherent batch should extend this same JSON and keep the production records synchronized. Dialogue speech is unquoted in Dialogue mode; off-screen voices in Narrative B are quoted prose; player-spoken choice cards use kind `spoken`.
+## Draft review 08.01–08.12
+The editable working graph is now `story/chapters/chapter-08.draft.json` on this review branch. Its runtime-shaped node and choice text is the source of truth for this drafted batch; this checkpoint summarizes the review and production decisions. The graph is explicitly `notForGameplay: true`, not in the canonical manifest while incomplete, and ends at the 08.12 editorial boundary (not a runtime ending). The next coherent batch should extend this same JSON and keep the production records synchronized. Dialogue speech is unquoted in Dialogue mode; off-screen voices in Narrative B are quoted prose; player-spoken choice cards use kind `spoken`.
 
 ### 08.01 — Familiar pavement (`ch8_arrival`)
 Mode: Narrative B. Objective: GET HOME.
@@ -153,7 +153,7 @@ You find this rather encouraging.
 
 On the other side, you turn toward the shops.
 
-**CONTINUE TOWARD THE SHOPS.** → pending 08.07 neighborhood shops approach (safe route).
+**CONTINUE TOWARD THE SHOPS.** → 08.07 neighborhood shops approach (safe route).
 
 ### 08.06 — Familiar neighbor (`ch8_neighbor_gate`)
 Mode: Narrative B; familiar off-screen voice from an open window, no portrait or sprite. Scene: `neighborhood/neighbor_gate`.
@@ -182,10 +182,43 @@ You recognize the grocer's awning, the chemist's sign and the bright red post bo
 
 Your house is on the next block.
 
-Graph currently has 15 nodes, 36 choice cards, 4 SHOW/USE mappings, 1 hidden dice check, 1 proposed fatality. All 15 nodes reachable in a structural route audit; every nonterminal node can reach the shops boundary or fatality, no unknown in-batch destinations or inventory IDs. No full canonical/runtime QA is claimed for this incomplete unregistered chapter. 08.07 is the sole temporary editorial boundary and has no choices yet.
+All four opening routes converge; optional shop hub choices now lead to 08.08 grocery window, 08.11 post box, or directly to 08.12 next block. Chemist's sign is environmental flavor for now; no chemist NPC/interior commissioned.
+
+### 08.08–09 — Automatic grocer (`ch8_grocer`, `ch8_grocer_account`)
+Main scene `neighborhood/automatic_grocer`: shop window has mechanical shelves, household-charge terminal and return machine, no humans.
+- SHOP WITHOUT CASH! / YOUR PURCHASES CHARGED TO YOUR HOUSEHOLD ACCOUNT
+- Optional one-shot account inquiry: type home address, service receives employment status change and temporarily suspends purchases pending reclassification. The machine suggests cash, but has no cash slot. This is a local shop account policy, not a decision about access to the house or the final mystery.
+- Show MUNICIPAL TRANSPORTATION CHARGE — PENDING only if inherited `ch7_bus_fare_recorded` is true; no invented amount, no state write to prior fare/termination flags.
+- No purchases required; return to hub or examine bottle return.
+
+### 08.10–10b — Bottle return and local service token
+Focus `neighborhood/bottle_return`: circular intake, rubber fingers, rotating cradle, KEEP CLEAR OF INTAKE DURING COLLECTION warning, refund cup, brass token stranded on inner ledge.
+- Token `ch8_local_service_token` (new draft item in shared item registry): small brass ring token, LOCAL SERVICES — ONE OPERATION / NO CASH VALUE. Optional future use at residential service; guarantee a genuine but nonmandatory payoff later, retain or consume when that use is specified.
+- Safe USE `park_boathook` if possessed: keep outside yellow line, retrieve token through center hole, retain tool; awards token once.
+- USE `ch7_pocket_periscope` if possessed: see timing of rotating cradle, +1 for optional bare-hand retrieval check, retain; once. No direct reward.
+- Bare-hand route: explicit risk/commitment/reconsider. Hidden d6 `ch8_bottle_token_reach`, need 5 (2/6), +1 if periscope observation (3/6). Pass retrieves same token and ends attempt, fail fatal. One attempt, no retry. All acquisition variants set `ch8_service_token_taken`; hide duplicate retrieval and periscope options after acquisition. Actual periscope flag only set if used. Token acquisition is optional; shops can be completely bypassed.
+- 08-F02 proposed popup **DEPOSIT RECEIVED** — Your container has been accepted. No further action is required. Aftermath: token in refund cup below intake, anonymous scrap of clothing if needed; no face/gore. Distinct suction/intake mechanism; no elaborate action sequence or new NPC.
+- Back to grocery window / shop hub.
+
+### 08.11–11b — Postal forwarding (`ch8_post_box`, `ch8_post_forward`, `ch8_post_confirmation`)
+Focus `neighborhood/post_box`, reuse shop-row scene: familiar red box with document window, keyboard, official request slot.
+- Sign MUNICIPAL POSTAL SERVICE / AUTOMATIC FORWARDING AND DELIVERY INQUIRIES; documents can be read without being posted.
+- Optional SHOW `property_claim_ticket` if actually possessed. The machine reads blank departure field. Player explicitly chooses request forwarding of anything **still held** toward home or keep existing arrangement.
+- Request sets `ch8_property_forward_requested` once; ticket retained; display FORWARDING REQUEST REGISTERED / DELIVERY SUBJECT TO PROPERTY BEING AVAILABLE. This does not create or restore belongings, infer which are still held, change earlier property flags, or guarantee delivery. Potential later acknowledgement (physical delivery requires separate inventory continuity audit).
+- Safe exit to shop hub; no fatality forced into informational postal action.
+
+### 08.12 — Next block (`ch8_next_block`)
+Mode Narrative B, proposed scene `neighborhood/next_block`.
+> You pass the end of the little row of shops and turn the corner.
+>
+> Beyond the next junction, you recognize the rooflines of your own street.
+>
+> You are getting closer.
+
+Current graph: 25 nodes, 56 choice cards, 7 SHOW/USE mappings, 2 hidden dice checks, 2 proposed fatalities, 1 new optional collectible. All 25 nodes reachable in targeted structural audit; every nonterminal node can reach 08.12 or a fatality, no unknown in-batch destinations or item IDs. 08.12 sole temporary editorial boundary, no choices yet. Full canonical/runtime QA deferred for incomplete unregistered chapter.
 
 ## Open decisions and continuation
 - Working title, exact neighborhood layout, regulatory systems, opening risk odds and home-front ending subject to owner review. Neighbor needs no name or sprite at present.
-- Next: 08.07+ local shops and everyday services. Develop a distinct technological incident (not another exhibition booth), explore prior inventory and employment/fare flags for optional interactions, and evaluate a second plausible danger. Continue extending the editable graph.
-- Review each new incident for fatality potential and item interactions. 08-F01 and clicker-assisted loading-plate check are proposals; all safe exits remain. All surviving branches advance; hidden d6 only for risky attempts, with explicit pass/fail and persistent attempt flags when appropriate.
+- Next: 08.12+ residential junction and services. Develop substantive public infrastructure obstacles before the player's own block, with a genuine optional payoff for the local service token, no mandatory token or unsafe action. Consider additional inherited-item callbacks and vary hazard mechanisms.
+- Review each new incident for fatality potential and item interactions. 08-F01 and 08-F02 with item-assisted optional checks are proposals; all safe exits remain. All surviving branches advance; hidden d6 only for risky attempts, with explicit pass/fail and persistent attempt flags when appropriate.
 - Editable graph staged on this branch; extend it in place. Keep checkpoint/register synchronized. Manifest registration and full storyboard test updates are deferred until the chapter is coherently assembled (existing smoke QA has exact Chapter 7 manifest baseline). No changes to main or gameplay activation.
