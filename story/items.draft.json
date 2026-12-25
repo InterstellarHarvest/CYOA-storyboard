@@ -805,5 +805,34 @@
     "description": "A SMALL BRASS TOKEN WITH A HOLE THROUGH ITS CENTER. STAMPED LOCAL SERVICES — ONE OPERATION. NO CASH VALUE.",
     "slotArt": null,
     "inspectArt": null
+  },
+  "ch8_evening_bulletin": {
+    "name": "EVENING BULLETIN",
+    "description": [
+      {
+        "if": {
+          "itemNot": [
+            "ch8_evening_bulletin",
+            "read"
+          ]
+        },
+        "text": "A TIGHTLY FOLDED COMPLIMENTARY COPY OF THE EVENING BULLETIN. THE LARGE TYPE ON THE FRONT PAGE IS DIFFICULT TO IGNORE."
+      },
+      {
+        "text": "HALF A MILLION BEGIN NEW LIFE OF LEISURE!\n\nOUTPUT AT COMPANY FACILITIES UNCHANGED. THE HALF-MILLION EMPLOYEES NO LONGER REQUIRED FOR THEIR OPERATION HAVE BEEN RELEASED TO SPEND MORE TIME AT HOME.\n\nSMALL PRINT: DOMESTIC SERVICES ARE PREPARING FOR AN INCREASE IN DEMAND. EXPANDED CAPACITY COMING SOON."
+      }
+    ],
+    "slotArt": null,
+    "inspectArt": null,
+    "read": {
+      "effects": {
+        "mark": [
+          [
+            "ch8_evening_bulletin",
+            "read"
+          ]
+        ]
+      }
+    }
   }
 }
