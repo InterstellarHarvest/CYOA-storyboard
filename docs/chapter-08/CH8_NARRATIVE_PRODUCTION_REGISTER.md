@@ -1,5 +1,5 @@
 # Chapter 8 — Narrative production register
-Working title: There Goes the Neighborhood. Status: editable graph 08.01–08.17 in review (35 nodes, 77 choices, 9 SHOW/USE mappings, 4 check families/5 mappings, 3 proposed fatalities, 1 optional collectible with a defined use). Owner ruling 2026-12-24: Chapter 8 neighborhood, Chapter 9 home/finale. See CH8_NARRATIVE_CHECKPOINT.md for text, exact proposed routes, source pins and continuation.
+Working title: There Goes the Neighborhood. Status: editable graph 08.01–08.23 in review (46 nodes, 105 choices, 13 SHOW/USE mappings, 7 check families/10 mappings, 4 proposed fatalities, 2 optional collectibles). Owner ruling 2026-12-24: Chapter 8 neighborhood, Chapter 9 home/finale. See CH8_NARRATIVE_CHECKPOINT.md for text, exact proposed routes, source pins and continuation.
 
 ## Owner production rules (2026-12-24)
 - Commit incremental narrative/graph and production-record changes on this review branch at coherent checkpoints; keep editable drafts synchronized. No main, merge, activation, or deployment without approval.
@@ -24,8 +24,12 @@ Working title: There Goes the Neighborhood. Status: editable graph 08.01–08.17
 | 08.13–14a | Utility crossing and controls | Drafted | Optional token consumed for guaranteed direct crossing; prior selector handle alternative 4/6, failure advances safely via footway |
 | 08.15–15a / 08-F03 | Risky bridge run | Drafted | Optional d6 need 4, pass far side, fail fatal; clear warning and safe alternatives |
 | 08.16–16b | Fixed footway/indicators | Drafted | Guaranteed safe no-item/no-check route; optional public-convenience pipe callback |
-| 08.17 | Own street approach | Drafted boundary | Four utility routes converge; player not at house yet |
-| 08.17+ | Residential street and last block | Unwritten | Continue actual residential technological absurdity, eventually own front door |
+| 08.17 | Own street approach | Drafted | Four utility routes converge; optional arrival terminal |
+| 08.18–20 | Residential arrival record | Drafted | Already recorded, optional correction/SHOW badge and photo, forwarding status check; ambiguous; no gate or NPC |
+| 08.21–21a | Newspaper delivery | Drafted | Free headline shows 500,000 dismissal propaganda; unattended trolley, optional sample |
+| 08.22–22c / 08-F04 | Jammed complimentary sample | Drafted | Screwdriver 5/6, spoon 3/6, either failure advances safely; bare-hand 2/6/fatal; single readable sample award |
+| 08.23 | Familiar houses | Drafted boundary | Surviving routes converge; actual home still ahead |
+| 08.23+ | Domestic services / home approach | Unwritten | Continue, then front door; actual entry/inside/ending reserved for Chapter 9 |
 | Final | Own front door | Proposed boundary | Chapter 9 begins here; not yet an active link |
 
 ## Artwork requirements (briefs only — no production)
@@ -55,9 +59,16 @@ Native main scenes 314×206, exact 4× preview; NPC portraits/opaque backgrounds
 | neighborhood/service_footway | Main | Fixed paved way around trench, pipe inspection windows and clear passage; reused for all safe-detour beats |
 | neighborhood/service_indicators | Focus A | Four green-zone gauges for HOT WATER, COLD WATER, PUBLIC CONVENIENCES, DOMESTIC CONVENIENCES; pipe flow arrow |
 | neighborhood/residential_lane | Main | Beginning of player's own street, recognizable front gardens and residential wire arrangement; do not show actual home yet |
+| neighborhood/arrival_terminal | Main | Unattended residential return cabinet by first garden wall, keyboard, reader, display, homecoming sign; reuse for all inquiries and records, no portrait |
+| neighborhood/newspaper_distributor | Main | Curbside automated delivery trolley with swinging arm, garden basket, label KEEP CLEAR OF DELIVERY ARC and sample slot; no people or moving-action art required |
+| neighborhood/news_headline | Focus A | Evening Bulletin headline board, 500,000 layoff euphemism; readable typography, no date |
+| neighborhood/news_sample | Focus A | Folded sample corner trapped by spring clip; accessible release notch; arm arc warned; assess removed state only if persistent visibility needs it |
+| neighborhood/ch8_breaking_news | Death | 08-F04: unattended trolley and scattered newspapers, anonymous clothing detail only if necessary, no protagonist face/body/gore |
+| ch8_evening_bulletin | Item | Transparent 96×96 slot and opaque 565×451 inspect; folded newspaper, large headline, slot not required legible; READ text separate |
+| neighborhood/residential_houses | Main | Familiar row of actual houses/front paths/hedges, not player's own house yet |
 | Familiar neighbor | Voice only | Quoted off-screen dialogue in Narrative B; no sprite or portrait background |
 
-No artwork generated or artwork catalog changes. Bottle token-removed and utility bridge lowered/locked variants are later assessments, not commissioned states; text handles all other outcomes.
+No artwork generated or artwork catalog changes. Bottle token-removed, utility bridge lowered/locked and newspaper sample-removed variants are later assessments, not commissioned states; text handles all other outcomes.
 
 ## Existing-item callback candidates (not approved interactions)
 Check actual `has` at use; item mark predicates only where relevant. Retain items unless explicit story consequence. No new item mandatory.
@@ -69,12 +80,14 @@ Check actual `has` at use; item mark predicates only where relevant. Retain item
 | red_stapler | Secure a mundane receipt/form rather than repeat printer sabotage |
 | rubber_band_ball | Improvised tool; possession may have changed in previous incidents |
 | property_claim_ticket | Drafted 08.11 SHOW to scan ticket, optional forwarding request of still-held property; retained; no physical delivery or missing item restored yet |
-| expo_examiner_badge | Bureaucratic status vs genuine neighborhood recognition; don't imply employment is restored |
+| expo_examiner_badge | Drafted 08.19 SHOW read-only verification/source inquiry; retained, no employment or identity resolution |
 | wc_key | Optional record contradiction; signature callback only if appropriate |
-| family_portrait_photo | Showroom photo, not player's real family; possible recognition of showroom absurdity |
+| family_portrait_photo | Drafted 08.19 SHOW: confirmer identifies official showroom provenance, no actual residence/address proof; retained |
 | wedding_ring_lot31 | Optional AS IS, WHERE IS callback; not evidence of player's marriage |
 | park_maintenance_cloth | Drafted 08.06c USE to wet dry detector plate; retain cloth, immediate dry shortcut; no check |
-| park_teaspoon / ch7_flathead_screwdriver | Distinct practical USE opportunities if later circumstances justify |
+| park_teaspoon | Drafted 08.22 USE safe-side sample release notch, need 4 (3/6), retained; failure withdraws sample and advances |
+| ch7_flathead_screwdriver | Drafted 08.22 USE safe-side release notch, need 2 (5/6), retained; failure withdraws sample and advances |
+| ch8_evening_bulletin (new) | Optional single readable sample award; public layoff story and domestic capacity notice; no mandatory future use |
 | park_boathook | Drafted 08.10 safe ring-token retrieval; retained, single award shared with risky path |
 | ch7_pocket_periscope | Drafted 08.10 inspection; +1 to optional bare-hand reach check; retained |
 | ch8_local_service_token (new) | Optional single award at bottle return; drafted 08.14 consume token for guaranteed manual direct bridge operation; never mandatory |
@@ -86,10 +99,10 @@ Check actual `has` at use; item mark predicates only where relevant. Retain item
 | ch7_bus_deferred_fare + ch7_bus_fare_recorded | Flags, not items; drafted conditional grocer account line only if fare recorded, no amount or state change |
 
 ## Mechanics and flags
-Opening preserves all existing state. Graph defines optional USE timing_clicker (one-shot, retained) and hidden d6 ch8_pavement_plate need 4, +1 from timing, one attempt; immediate pass advances, failure fatal. Uses existing Ch7 mods format, no new engine behavior. Four nonfatal arrival route values in ch8_opening_route; prior chapter route markers unchanged. One-shot inquiries, neighbor SHOW termination_notice, USE desk_plant, USE park_maintenance_cloth use current possession predicates and persistent flags; all items retained. No mandatory item or check. Fatality considered at garden: low-pressure irrigation is a small nuisance. Shop batch adds optional `ch8_local_service_token` with shared acquisition flag (all retrieval routes retain tools), periscope knowledge only if used, one-shot hidden d6 reach need 5 +1 from periscope, one optional additional fatality. Shop account query and registered forwarding request use new flags only; no writes to inherited employment/fare/property flags. The forwarding request does not restore items. Local token's concrete payoff is drafted at 08.14 safe manual bridge operation (consumed, one use). Alternative selector handle is retained on both outcomes; need 3 on hidden d6, one shared attempt across mirrored card/USE check IDs (fail safe to footway). Voluntary bridge run need 4, fatal failure 08-F03, no reroll. New ch8_utility_route values token, handle, bridge_run, footway; all inherited flags and prior Chapter 8 opening route preserved. Fixed footway is always possible without any item, attempt or check.
+Opening preserves all existing state. Graph defines optional USE timing_clicker (one-shot, retained) and hidden d6 ch8_pavement_plate need 4, +1 from timing, one attempt; immediate pass advances, failure fatal. Uses existing Ch7 mods format, no new engine behavior. Four nonfatal arrival route values in ch8_opening_route; prior chapter route markers unchanged. One-shot inquiries, neighbor SHOW termination_notice, USE desk_plant, USE park_maintenance_cloth use current possession predicates and persistent flags; all items retained. No mandatory item or check. Fatality considered at garden: low-pressure irrigation is a small nuisance. Shop batch adds optional `ch8_local_service_token` with shared acquisition flag (all retrieval routes retain tools), periscope knowledge only if used, one-shot hidden d6 reach need 5 +1 from periscope, one optional additional fatality. Shop account query and registered forwarding request use new flags only; no writes to inherited employment/fare/property flags. The forwarding request does not restore items. Local token's concrete payoff is drafted at 08.14 safe manual bridge operation (consumed, one use). Alternative selector handle is retained on both outcomes; need 3 on hidden d6, one shared attempt across mirrored card/USE check IDs (fail safe to footway). Voluntary bridge run need 4, fatal failure 08-F03, no reroll. New ch8_utility_route values token, handle, bridge_run, footway; all inherited flags and prior Chapter 8 opening route preserved. Fixed footway is always possible without any item, attempt or check. Residential arrival record is optional and does not fix identity/home-access mechanics; arrival-discrepancy/diagnostic/photo/forwarding inquiry flags are new, no modification to past facts. Newspaper sample shared attempt flag closes opportunity on committed attempt; existing tool outcomes both retain tools and advance, no retry. Bare-hand need 5, fail 08-F04; all successes award same new readable item once. Safe headline/continue routes always available.
 
 ## Validation / restrictions
 - Current storyboard/game main SHAs verified; branch created directly from current storyboard main. This is a review-only docs checkpoint following the early Chapter 7 collaboration pattern.
-- No changes to Chapters 0–7, manifest, artwork or gameplay files. Shared items registry gains one Chapter 8 draft token only; previous item records unchanged. No PR, merge, publish, or deploy.
-- Editable working graph staged at story/chapters/chapter-08.draft.json, not manifest-registered, development.notForGameplay=true, explicit 08.17 temporary editorial boundary. 35/35 nodes reachable; validated the direct safe, no-item, no-dice path, all in-batch references resolve, no unknown item IDs or unsupported top-level fields in targeted graph audit. Full project/runtime QA deferred until chapter assembly; existing manifest/QA unchanged. Extend in place and commit coherent batches.
+- No changes to Chapters 0–7, manifest, artwork or gameplay files. Shared items registry gains two Chapter 8 draft items (token and evening bulletin); earlier chapter item records unchanged. No PR, merge, publish, or deploy.
+- Editable working graph staged at story/chapters/chapter-08.draft.json, not manifest-registered, development.notForGameplay=true, explicit 08.23 temporary editorial boundary. 46/46 nodes reachable; validated the direct safe, no-item, no-dice path, all in-batch references resolve, no unknown item IDs or unsupported top-level fields in targeted graph audit. Full project/runtime QA deferred until chapter assembly; existing manifest/QA unchanged. Extend in place and commit coherent batches.
 - Exact context capacity not available; checkpoint after each meaningful group, and prepare handoff before beginning a group likely to exceed context.
