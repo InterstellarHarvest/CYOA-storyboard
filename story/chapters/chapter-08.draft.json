@@ -3,9 +3,9 @@
   "start": "ch8_arrival",
   "scene": "transportation/residential_street",
   "development": {
-    "status": "incremental-narrative-review",
+    "status": "complete-narrative-review",
     "notForGameplay": true,
-    "reviewCheckpoint": "2026-12-25: editable review 08.01–08.28 through household repair and refuse service, optional repair exchange and earlier-item callbacks. Four proposed fatalities, three optional collectibles. 08.28 sole editorial boundary; not runtime ending, not manifest-registered."
+    "reviewCheckpoint": "2026-12-25: complete editable Chapter 8 narrative draft, 08.01–08.32. Surviving review terminal at own front door; Chapter 9 entry/interior/finale reserved. Four proposed fatalities, three optional collectibles. Not manifest-registered or activated."
   },
   "nodes": {
     "ch8_arrival": {
@@ -2764,8 +2764,225 @@
         "You can see the familiar gap between the hedges farther up the street.",
         "You would very much like this to be the last machine you have to deal with today."
       ],
-      "choices": [],
-      "notes": "CH8 review 08.28. TEMPORARY EDITORIAL BOUNDARY: final residential approach still to be authored. Do not enter own house or resolve toilet until Ch9."
+      "choices": [
+        {
+          "id": "continue",
+          "kind": "action",
+          "text": "CONTINUE TOWARD YOUR HOUSE.",
+          "to": "ch8_street_lighting"
+        }
+      ],
+      "notes": "CH8 review 08.28. All surviving refuse-service routes converge; the actual home is still ahead."
+    },
+    "ch8_street_lighting": {
+      "mode": "narrative",
+      "scene": "neighborhood/street_lighting",
+      "text": [
+        "At the last bend in the pavement stands a municipal streetlamp.",
+        "It is getting dark. The lamp isn't lit.",
+        "A small control box on the side of the post bears a rather reassuring sign.",
+        "ON-DEMAND STREET LIGHTING\nLIGHT ONLY WHERE NEEDED",
+        "Below it is an illuminated arrow pointing to a hand lever. There is still enough daylight to see the pavement."
+      ],
+      "choices": [
+        {
+          "id": "examine",
+          "kind": "action",
+          "text": "EXAMINE THE LIGHTING CONTROL.",
+          "to": "ch8_lighting_control"
+        },
+        {
+          "id": "walk",
+          "kind": "action",
+          "text": "WALK CAREFULLY ALONG THE PAVEMENT.",
+          "to": "ch8_lighting_passed",
+          "effects": {
+            "set": {
+              "ch8_lighting_route": "ordinary"
+            }
+          }
+        }
+      ],
+      "notes": "CH8 review 08.29. Final brief optional residential incident; fixed unobstructed pavement in fading daylight is always safe. Unattended lamp, no NPC or identity/household record gate."
+    },
+    "ch8_lighting_control": {
+      "mode": "focus",
+      "scene": "neighborhood/street_lighting",
+      "focus": "neighborhood/lighting_control",
+      "text": [
+        "The flat end of a spring-loaded lever protrudes from the little control box. A metal guard runs beneath it.",
+        "KEEP LEVER DEPRESSED FOR DURATION OF JOURNEY",
+        "A smaller panel reads AUTOMATIC CUT-OFF AFTER ONE MINUTE.",
+        "You look at the lever. You look at the stretch of pavement it is supposed to illuminate."
+      ],
+      "choices": [
+        {
+          "id": "try",
+          "kind": "action",
+          "text": "PRESS THE LEVER DOWN.",
+          "to": "ch8_lighting_control",
+          "if": {
+            "notFlag": "ch8_lighting_tested"
+          },
+          "effects": {
+            "set": {
+              "ch8_lighting_tested": true
+            }
+          },
+          "result": [
+            "The streetlamp lights up. The pavement ahead is beautifully illuminated.",
+            "You let go of the lever.",
+            "The lamp goes out.",
+            "You will apparently have to stay here until you get home."
+          ]
+        },
+        {
+          "id": "band",
+          "text": "USE RUBBER-BAND BALL.",
+          "kind": "action",
+          "if": {
+            "has": "rubber_band_ball",
+            "notFlag": "ch8_lighting_band_used"
+          },
+          "to": "ch8_lighting_band_offer"
+        },
+        {
+          "id": "walk",
+          "kind": "action",
+          "text": "WALK CAREFULLY ALONG THE PAVEMENT.",
+          "to": "ch8_lighting_passed",
+          "effects": {
+            "set": {
+              "ch8_lighting_route": "ordinary"
+            }
+          }
+        },
+        {
+          "id": "back",
+          "kind": "action",
+          "text": "STEP AWAY FROM THE CONTROL.",
+          "to": "ch8_street_lighting"
+        }
+      ],
+      "use": {
+        "rubber_band_ball": {
+          "kind": "action",
+          "if": {
+            "has": "rubber_band_ball",
+            "notFlag": "ch8_lighting_band_used"
+          },
+          "to": "ch8_lighting_band_offer"
+        }
+      },
+      "notes": "CH8 review 08.30. Safe low-voltage user control, not an electrical cabinet. Test one-shot; no dice. Existing rubber-band ball offers a nonessential, explicit single-band use; direct pavement route remains visible."
+    },
+    "ch8_lighting_band_offer": {
+      "mode": "focus",
+      "scene": "neighborhood/street_lighting",
+      "focus": "neighborhood/lighting_control",
+      "text": [
+        "You could peel a rubber band from the outside of the ball and loop it around the end of the lever and its guard.",
+        "It would hold the lever down long enough for you to get past.",
+        "You would have to leave that one rubber band behind."
+      ],
+      "choices": [
+        {
+          "id": "band",
+          "kind": "action",
+          "text": "LEAVE ONE RUBBER BAND HOLDING THE LEVER DOWN.",
+          "to": "ch8_lighting_passed",
+          "if": {
+            "has": "rubber_band_ball",
+            "notFlag": "ch8_lighting_band_used"
+          },
+          "effects": {
+            "set": {
+              "ch8_lighting_band_used": true,
+              "ch8_lighting_route": "band"
+            }
+          },
+          "result": [
+            "You peel away one of the outer bands and loop it around the lever and the guard.",
+            "The lever stays down. The streetlamp lights up.",
+            "The rest of the rubber-band ball is still quite substantial."
+          ]
+        },
+        {
+          "id": "keep",
+          "kind": "action",
+          "text": "KEEP YOUR RUBBER BAND.",
+          "to": "ch8_lighting_control"
+        }
+      ],
+      "notes": "CH8 review 08.30a. Explicit optional sacrifice of ONE untracked outer band; existing ball retained, no dismantling or item removal. One-shot flag; lamp has independent one-minute cut-off. No permanent device change asserted."
+    },
+    "ch8_lighting_passed": {
+      "mode": "narrative",
+      "scene": "neighborhood/street_lighting",
+      "text": [
+        {
+          "desc": "The lamp illuminates the pavement all the way to the gap in the hedges. You walk on, leaving the lever depressed behind you.",
+          "if": {
+            "flagIs": [
+              "ch8_lighting_route",
+              "band"
+            ]
+          }
+        },
+        {
+          "desc": "You follow the familiar edge of the pavement in the remaining daylight. You can see well enough, and nothing prevents you from continuing.",
+          "if": {
+            "flagIs": [
+              "ch8_lighting_route",
+              "ordinary"
+            ]
+          }
+        },
+        "There it is, just beyond the bend."
+      ],
+      "choices": [
+        {
+          "id": "home",
+          "kind": "action",
+          "text": "GO TO YOUR HOUSE.",
+          "to": "ch8_front_door"
+        }
+      ],
+      "notes": "CH8 review 08.31. Both guaranteed surviving routes converge. No extra state art required; lamp operation described in text."
+    },
+    "ch8_front_door": {
+      "mode": "narrative",
+      "scene": "neighborhood/own_front_door",
+      "text": [
+        "You turn through the familiar gap in the hedges and walk up your own front path.",
+        "You are home.",
+        {
+          "desc": "You feel able, at last, to confirm the residential arrival record.",
+          "if": {
+            "flag": "ch8_arrival_record_seen"
+          }
+        },
+        {
+          "desc": "You glance at the little plant. At least one of you received some attention on the way home.",
+          "if": {
+            "has": "desk_plant",
+            "flag": "ch8_plant_watered"
+          }
+        },
+        "You stop in front of your front door.",
+        "For the first time today, the next door you need to open is your own.",
+        "END CHAPTER 8."
+      ],
+      "choices": [
+        {
+          "id": "begin_again",
+          "kind": "system",
+          "text": "BEGIN AGAIN",
+          "restart": true
+        }
+      ],
+      "end": true,
+      "notes": "CH8 review 08.32. Proposed surviving review terminal. Player stands OUTSIDE actual front door; no attempt at entry, door-lock/access decision, household occupants, interior, final explanation or toilet resolution established. BEGIN AGAIN is review-only fallback until separately authorized Ch9 linkage. Preserve all inventory, marks and flags. Own-home exterior should anchor Chapter 9 continuity."
     }
   }
 }

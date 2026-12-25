@@ -29,8 +29,8 @@ Read current storyboard README, canonical pipeline docs/105, story/storyboard-ma
 4. A residential service disruption affects the last block; several sensible ways to get past it without mandatory inventory or dice. Concrete, distinct dilemmas instead of repeated permission desks.
 5. Final surviving routes reach the front of the actual home. Reserve entry/interior, resolution of the day's story and any final toilet payoff for Chapter 9. Endpoint remains provisional.
 
-## Draft review 08.01–08.28
-The editable working graph is now `story/chapters/chapter-08.draft.json` on this review branch. Its runtime-shaped node and choice text is the source of truth for this drafted batch; this checkpoint summarizes the review and production decisions. The graph is explicitly `notForGameplay: true`, not in the canonical manifest while incomplete, and ends at the 08.28 editorial boundary (not a runtime ending). The next coherent batch should extend this same JSON and keep the production records synchronized. Dialogue speech is unquoted in Dialogue mode; off-screen voices in Narrative B are quoted prose; player-spoken choice cards use kind `spoken`.
+## Complete narrative draft review 08.01–08.32
+The editable working graph is now `story/chapters/chapter-08.draft.json` on this review branch. Its runtime-shaped node and choice text is the source of truth for this drafted batch; this checkpoint summarizes the review and production decisions. The graph remains explicitly `notForGameplay: true` and unregistered in the canonical manifest pending owner review. The former 08.28 editorial boundary now leads to the final residential approach and the single proposed surviving review terminal at 08.32. Chapter 9 is not linked. Dialogue speech is unquoted in Dialogue mode; off-screen voices in Narrative B are quoted prose; player-spoken choice cards use kind `spoken`.
 
 ### 08.01 — Familiar pavement (`ch8_arrival`)
 Mode: Narrative B. Objective: GET HOME.
@@ -320,10 +320,44 @@ Main `neighborhood/last_houses`; optional repair-exchanged and stapler-use flavo
 >
 > You would very much like this to be the last machine you have to deal with today.
 
-Current graph: 55 nodes, 129 choice cards, 18 SHOW/USE mappings, 7 hidden-check families (10 check mappings), 4 proposed fatalities, 3 optional collectibles. All 55 nodes structurally reachable; every nonterminal can reach 08.28 or a fatality, no unknown in-batch destinations/item IDs, safe no-item/no-dice route validated. Previous 46-node graph changed only former boundary 08.23; earlier item records unchanged. 08.28 sole temporary boundary, not runtime ending. Full canonical/runtime QA deferred.
+08.28 now continues to the final residential approach.
+
+### 08.29–08.31 — On-demand street lighting
+Main scene `neighborhood/street_lighting`; Focus `neighborhood/lighting_control`. Late daylight at the last bend before the familiar gap in the hedges. The player is still outside the home. One final brief, optional practical absurdity rather than another permission desk or mandatory encounter.
+
+- ON-DEMAND STREET LIGHTING / LIGHT ONLY WHERE NEEDED. A reassuring sign, unlit lamp, and ordinary spring-loaded hand lever; pavement clear and still visible. **WALK CAREFULLY ALONG THE PAVEMENT** is guaranteed safe immediately, even without items or prior flags.
+- Focus: KEEP LEVER DEPRESSED FOR DURATION OF JOURNEY / AUTOMATIC CUT-OFF AFTER ONE MINUTE. Test the lever (once, `ch8_lighting_tested`): the lamp illuminates the path while pressed; releasing the hand turns it off. “You will apparently have to stay here until you get home.”
+- Optional USE `rubber_band_ball` if actually possessed, via mirrored visible card and inventory USE. The player can peel one outer rubber band from the ball to secure the lever to its guard, keeping it depressed. Explicit confirm or keep the band; cancellation changes nothing. On confirm, retain the still-substantial ball, relinquish only one untracked band; `ch8_lighting_band_used=true`, `ch8_lighting_route=band`. Independent automatic cut-off limits operation. No further reward or item is created; no new item mark/effect type.
+- Ordinary route sets `ch8_lighting_route=ordinary`. Both routes converge at 08.31 and then the front door. No new human or mechanical character. No need for a separate lamp-lit main state unless later visual review identifies a real narrative need.
+- Fatality audit: this is a conventional low-voltage user control with no exposed mechanism and a visibly walkable pavement; deliberately no new lethal action or hidden dice, following four already proposed fatalities. The optional practical improvisation is not a risk or a necessary route.
+
+### 08.32 — Your own front door (`ch8_front_door`)
+Mode Narrative B, main `neighborhood/own_front_door`. Proposed surviving endpoint; exterior only. Exact runtime-shaped text in graph:
+
+> You turn through the familiar gap in the hedges and walk up your own front path.
+>
+> You are home.
+
+Optional conditional lines:
+- If `ch8_arrival_record_seen`: “You feel able, at last, to confirm the residential arrival record.”
+- If actual `desk_plant` possession AND `ch8_plant_watered`: “You glance at the little plant. At least one of you received some attention on the way home.”
+
+> You stop in front of your front door.
+>
+> For the first time today, the next door you need to open is your own.
+>
+> END CHAPTER 8.
+
+The player has not touched the door, attempted entry, seen the inside, established who lives there, or reached the toilet. This is the sole surviving review terminal, `end:true`, with a temporary BEGIN AGAIN fallback consistent with the previous chapter's unlinked terminal. Chapter 9 will begin at the same physical threshold and can develop whatever home-access/interior/final resolution is approved later. No Chapter 9 graph, linked chapter transition, changes to Chapter 7, or gameplay activation. All prior inventory, marks and flags remain intact except the explicitly chosen existing item exchanges/consumptions already authored in Chapter 8. Do not infer current holdings from past acquisition flags.
+
+## Completed narrative draft validation — 2026-12-25
+- Current graph: 60 nodes, 140 choice cards, 19 SHOW/USE mappings, 7 hidden-check families (10 check mappings), 4 proposed fatalities, 3 optional collectibles; 1 surviving endpoint. All 60 nodes structurally reachable and able to reach a terminal. All in-chapter targets resolve; all referenced items exist; all chapter/node/card/entry fields conform to the current sync contract; all hidden-check IDs unique.
+- Exactly the 54 nodes preceding 08.28 are unchanged from verified branch head `a6032063e446a5157e607e7a73eb11db5a0ebdf5`. 08.28's text is unchanged; its placeholder choices/notes are replaced, and five new nodes are appended. Shared item registry unchanged.
+- Exercised safe, no-item/no-dice path from chapter start to own front door, preserving sample inherited termination/fare flags. Tested new inventory USE, explicit confirm, cancellation, absence gate, one-shot gate, retained ball and other carried items, and inherited/sample Chapter 8 flags. This is a targeted authored-graph audit, not a full canonical sync/browser/gameplay QA pass.
+- Manifest and viewer test baselines remain unchanged, artwork remains briefs only, and the graph remains marked not-for-gameplay. No merge, deployment or game work.
 
 ## Open decisions and continuation
-- Working title, exact neighborhood layout, regulatory systems, opening risk odds and home-front ending subject to owner review. Neighbor needs no name or sprite at present.
-- Next: 08.28+ final residential approach. Consider a distinctive dusk street-lighting or neighborhood safety mechanism as the last substantive obstacle, then reach the actual front door as Chapter 8's surviving endpoint. Consider the exact endpoint and title for final owner review. Reserve entry, interior, final explanation and toilet resolution for Chapter 9. Preserve optional arrival-discrepancy, forwarding, plant, washer and other carried state; do not assume spent newspaper/cartridge/other items. No further arbitrary detours once home is reached.
-- Review each new incident for fatality potential and item interactions. 08-F01–04 and item-assisted optional checks are proposed; all safe exits remain. All surviving branches advance; hidden d6 only for risky attempts, with explicit pass/fail and persistent attempt flags when appropriate.
-- Editable graph staged on this branch; extend it in place. Keep checkpoint/register synchronized. Manifest registration and full storyboard test updates are deferred until the chapter is coherently assembled (existing smoke QA has exact Chapter 7 manifest baseline). No changes to main or gameplay activation.
+- Chapter 8 narrative draft is complete for owner review; title **There Goes the Neighborhood**, exact encounter text, locations, odds/fatality wording and proposed 08.32 front-door ending remain subject to approval. No proposal labeled approved.
+- Next narrative PMO work, after review: Chapter 9, the final chapter, begins outside the player's actual front door. Carry actual possession, item marks and all prior flags; in particular preserve `ch8_arrival_record_seen`, `ch8_arrival_disputed`, `ch8_arrival_diagnostic_seen`, `ch8_property_forward_requested`, `ch8_forward_status_checked`, `ch8_plant_watered`, `ch8_repair_exchange_done`, `ch8_lighting_band_used`, and the opening/utility/refuse/lighting route flags. The repair washer is an optional candidate for a real domestic repair, not a required gate. Do not presume missing property or consumed newspaper, token or cartridge is still held. A forwarding request is not proof of delivery.
+- Reserve actual entry, door-access mechanics, interior, household details, final explanation and toilet outcome for Chapter 9. Preserve the existing record anomalies without canonizing a speculative explanation. No date-specific signage, new identity or family facts.
+- Keep graph and production register editable on this review branch. Manifest registration, cross-chapter linkage, complete canonical/browser/runtime QA and artwork production/activation await separately authorized review and handoff. Do not merge or deploy.
