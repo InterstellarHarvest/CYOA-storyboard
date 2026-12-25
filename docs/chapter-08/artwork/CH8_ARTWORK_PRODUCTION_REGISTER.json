@@ -1,0 +1,440 @@
+{
+  "authority": "eb54bafb4fcac580fc1ba7519051e6a0b38f40ca",
+  "reviewOnly": true,
+  "reuse": "transportation/residential_street",
+  "records": [
+    {
+      "kind": "scenes",
+      "id": "neighborhood/pavement_works",
+      "view": "",
+      "dimensions": "314x206",
+      "nodes": [
+        "ch8_pavement_works",
+        "ch8_pavement_information",
+        "ch8_pavement_machine",
+        "ch8_pavement_commit",
+        "ch8_pavement_success",
+        "ch8_f01"
+      ],
+      "status": "planned"
+    },
+    {
+      "kind": "scenes",
+      "id": "neighborhood/pedestrian_crossing",
+      "view": "",
+      "dimensions": "314x206",
+      "nodes": [
+        "ch8_crossing"
+      ],
+      "status": "planned"
+    },
+    {
+      "kind": "scenes",
+      "id": "neighborhood/neighbor_gate",
+      "view": "",
+      "dimensions": "314x206",
+      "nodes": [
+        "ch8_neighbor_gate",
+        "ch8_neighbor_permission"
+      ],
+      "status": "planned"
+    },
+    {
+      "kind": "scenes",
+      "id": "neighborhood/neighbor_garden",
+      "view": "",
+      "dimensions": "314x206",
+      "nodes": [
+        "ch8_garden",
+        "ch8_garden_detector",
+        "ch8_garden_wet",
+        "ch8_garden_dry"
+      ],
+      "status": "planned"
+    },
+    {
+      "kind": "scenes",
+      "id": "neighborhood/local_shops",
+      "view": "",
+      "dimensions": "314x206",
+      "nodes": [
+        "ch8_shops_approach",
+        "ch8_post_box",
+        "ch8_post_forward",
+        "ch8_post_confirmation"
+      ],
+      "status": "planned"
+    },
+    {
+      "kind": "scenes",
+      "id": "neighborhood/automatic_grocer",
+      "view": "",
+      "dimensions": "314x206",
+      "nodes": [
+        "ch8_grocer",
+        "ch8_grocer_account",
+        "ch8_bottle_return",
+        "ch8_bottle_commit",
+        "ch8_token_recovered",
+        "ch8_f02"
+      ],
+      "status": "planned"
+    },
+    {
+      "kind": "scenes",
+      "id": "neighborhood/next_block",
+      "view": "",
+      "dimensions": "314x206",
+      "nodes": [
+        "ch8_next_block"
+      ],
+      "status": "planned"
+    },
+    {
+      "kind": "scenes",
+      "id": "neighborhood/utility_crossing",
+      "view": "",
+      "dimensions": "314x206",
+      "nodes": [
+        "ch8_utility_crossing",
+        "ch8_bridge_control",
+        "ch8_bridge_held",
+        "ch8_bridge_commit",
+        "ch8_bridge_ran",
+        "ch8_f03"
+      ],
+      "status": "planned"
+    },
+    {
+      "kind": "scenes",
+      "id": "neighborhood/service_footway",
+      "view": "",
+      "dimensions": "314x206",
+      "nodes": [
+        "ch8_service_footway",
+        "ch8_service_indicators",
+        "ch8_footway_exit"
+      ],
+      "status": "planned"
+    },
+    {
+      "kind": "scenes",
+      "id": "neighborhood/residential_lane",
+      "view": "",
+      "dimensions": "314x206",
+      "nodes": [
+        "ch8_residential_lane"
+      ],
+      "status": "planned"
+    },
+    {
+      "kind": "scenes",
+      "id": "neighborhood/arrival_terminal",
+      "view": "",
+      "dimensions": "314x206",
+      "nodes": [
+        "ch8_arrival_terminal",
+        "ch8_arrival_record",
+        "ch8_arrival_correction"
+      ],
+      "status": "planned"
+    },
+    {
+      "kind": "scenes",
+      "id": "neighborhood/newspaper_distributor",
+      "view": "",
+      "dimensions": "314x206",
+      "nodes": [
+        "ch8_news_distributor",
+        "ch8_news_headline",
+        "ch8_news_sample",
+        "ch8_news_commit",
+        "ch8_news_taken",
+        "ch8_news_missed",
+        "ch8_f04"
+      ],
+      "status": "planned"
+    },
+    {
+      "kind": "scenes",
+      "id": "neighborhood/residential_houses",
+      "view": "",
+      "dimensions": "314x206",
+      "nodes": [
+        "ch8_residential_houses"
+      ],
+      "status": "planned"
+    },
+    {
+      "kind": "scenes",
+      "id": "neighborhood/household_service_truck",
+      "view": "",
+      "dimensions": "314x206",
+      "nodes": [
+        "ch8_refuse_service",
+        "ch8_repair_window",
+        "ch8_repair_quote",
+        "ch8_repair_exchanged",
+        "ch8_refuse_label",
+        "ch8_refuse_paper_offer",
+        "ch8_refuse_cleared",
+        "ch8_refuse_around"
+      ],
+      "status": "planned"
+    },
+    {
+      "kind": "scenes",
+      "id": "neighborhood/last_houses",
+      "view": "",
+      "dimensions": "314x206",
+      "nodes": [
+        "ch8_last_houses"
+      ],
+      "status": "planned"
+    },
+    {
+      "kind": "scenes",
+      "id": "neighborhood/street_lighting",
+      "view": "",
+      "dimensions": "314x206",
+      "nodes": [
+        "ch8_street_lighting",
+        "ch8_lighting_control",
+        "ch8_lighting_band_offer",
+        "ch8_lighting_passed"
+      ],
+      "status": "planned"
+    },
+    {
+      "kind": "scenes",
+      "id": "neighborhood/own_front_door",
+      "view": "",
+      "dimensions": "314x206",
+      "nodes": [
+        "ch8_front_door"
+      ],
+      "status": "planned"
+    },
+    {
+      "kind": "focus",
+      "id": "neighborhood/pavement_reconditioner",
+      "view": "",
+      "dimensions": "564x278",
+      "nodes": [
+        "ch8_pavement_machine"
+      ],
+      "status": "planned"
+    },
+    {
+      "kind": "focus",
+      "id": "neighborhood/irrigation_detector",
+      "view": "",
+      "dimensions": "564x278",
+      "nodes": [
+        "ch8_garden_detector"
+      ],
+      "status": "planned"
+    },
+    {
+      "kind": "focus",
+      "id": "neighborhood/bottle_return",
+      "view": "",
+      "dimensions": "564x278",
+      "nodes": [
+        "ch8_bottle_return"
+      ],
+      "status": "planned"
+    },
+    {
+      "kind": "focus",
+      "id": "neighborhood/post_box",
+      "view": "",
+      "dimensions": "564x278",
+      "nodes": [
+        "ch8_post_box"
+      ],
+      "status": "planned"
+    },
+    {
+      "kind": "focus",
+      "id": "neighborhood/bridge_control",
+      "view": "",
+      "dimensions": "564x278",
+      "nodes": [
+        "ch8_bridge_control"
+      ],
+      "status": "planned"
+    },
+    {
+      "kind": "focus",
+      "id": "neighborhood/service_indicators",
+      "view": "",
+      "dimensions": "564x278",
+      "nodes": [
+        "ch8_service_indicators"
+      ],
+      "status": "planned"
+    },
+    {
+      "kind": "focus",
+      "id": "neighborhood/news_headline",
+      "view": "",
+      "dimensions": "564x278",
+      "nodes": [
+        "ch8_news_headline"
+      ],
+      "status": "planned"
+    },
+    {
+      "kind": "focus",
+      "id": "neighborhood/news_sample",
+      "view": "",
+      "dimensions": "564x278",
+      "nodes": [
+        "ch8_news_sample"
+      ],
+      "status": "planned"
+    },
+    {
+      "kind": "focus",
+      "id": "neighborhood/repair_exchange",
+      "view": "",
+      "dimensions": "564x278",
+      "nodes": [
+        "ch8_repair_window"
+      ],
+      "status": "planned"
+    },
+    {
+      "kind": "focus",
+      "id": "neighborhood/refuse_label",
+      "view": "",
+      "dimensions": "564x278",
+      "nodes": [
+        "ch8_refuse_label"
+      ],
+      "status": "planned"
+    },
+    {
+      "kind": "focus",
+      "id": "neighborhood/lighting_control",
+      "view": "",
+      "dimensions": "564x278",
+      "nodes": [
+        "ch8_lighting_control",
+        "ch8_lighting_band_offer"
+      ],
+      "status": "planned"
+    },
+    {
+      "kind": "items",
+      "id": "ch8_local_service_token",
+      "view": "slot",
+      "dimensions": "96x96",
+      "nodes": [
+        "ch8_bottle_return",
+        "ch8_bottle_commit",
+        "ch8_bridge_control"
+      ],
+      "status": "planned"
+    },
+    {
+      "kind": "items",
+      "id": "ch8_local_service_token",
+      "view": "inspect",
+      "dimensions": "565x451",
+      "nodes": [
+        "ch8_bottle_return",
+        "ch8_bottle_commit",
+        "ch8_bridge_control"
+      ],
+      "status": "planned"
+    },
+    {
+      "kind": "items",
+      "id": "ch8_evening_bulletin",
+      "view": "slot",
+      "dimensions": "96x96",
+      "nodes": [
+        "ch8_news_sample",
+        "ch8_news_commit",
+        "ch8_refuse_label",
+        "ch8_refuse_paper_offer"
+      ],
+      "status": "planned"
+    },
+    {
+      "kind": "items",
+      "id": "ch8_evening_bulletin",
+      "view": "inspect",
+      "dimensions": "565x451",
+      "nodes": [
+        "ch8_news_sample",
+        "ch8_news_commit",
+        "ch8_refuse_label",
+        "ch8_refuse_paper_offer"
+      ],
+      "status": "planned"
+    },
+    {
+      "kind": "items",
+      "id": "ch8_household_washer",
+      "view": "slot",
+      "dimensions": "96x96",
+      "nodes": [
+        "ch8_repair_quote"
+      ],
+      "status": "planned"
+    },
+    {
+      "kind": "items",
+      "id": "ch8_household_washer",
+      "view": "inspect",
+      "dimensions": "565x451",
+      "nodes": [
+        "ch8_repair_quote"
+      ],
+      "status": "planned"
+    },
+    {
+      "kind": "deathScreens",
+      "id": "neighborhood/ch8_surface_restored",
+      "view": "",
+      "dimensions": "314x206",
+      "nodes": [
+        "ch8_f01"
+      ],
+      "status": "planned"
+    },
+    {
+      "kind": "deathScreens",
+      "id": "neighborhood/ch8_deposit_received",
+      "view": "",
+      "dimensions": "314x206",
+      "nodes": [
+        "ch8_f02"
+      ],
+      "status": "planned"
+    },
+    {
+      "kind": "deathScreens",
+      "id": "neighborhood/ch8_no_interruption",
+      "view": "",
+      "dimensions": "314x206",
+      "nodes": [
+        "ch8_f03"
+      ],
+      "status": "planned"
+    },
+    {
+      "kind": "deathScreens",
+      "id": "neighborhood/ch8_breaking_news",
+      "view": "",
+      "dimensions": "314x206",
+      "nodes": [
+        "ch8_f04"
+      ],
+      "status": "planned"
+    }
+  ]
+}
