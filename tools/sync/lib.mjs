@@ -206,15 +206,17 @@ export function ch7NarrativeAsBound(root) {
   const gitBlobOf = (b) => crypto.createHash('sha1').update('blob ' + b.length + '\0').update(b).digest('hex');
   const current = fs.readFileSync(path.join(root, 'story/chapters/chapter-07.draft.json'));
   const act = path.join(root, CH7_ACTIVATION_RECORD);
-  if (!fs.existsSync(act)) return { blob: gitBlobOf(current), currentBlob: gitBlobOf(current), problems: [], corrections: 0, popupCorrections: 0, text: current.toString('utf8') };
-  const rec = readJson(act).chapter07 || {}, problems = [], ch = JSON.parse(current.toString('utf8'));
-  if (rec.narrativeAfter?.gitBlob !== gitBlobOf(current)) problems.push('chapter-07 is ' + gitBlobOf(current) + ', not the activated narrative ' + rec.narrativeAfter?.gitBlob + ' the activation record names');
+  // The Chapter 7 -> 8 hand-off (docs/159) sits on top of the activation: undo it first.
+  const h8 = undoTextCorrections(root, 'chapter07', 'chapter-07', current), raw = Buffer.from(h8.text, 'utf8');
+  if (!fs.existsSync(act)) return { blob: gitBlobOf(raw), currentBlob: gitBlobOf(current), problems: h8.problems, corrections: 0, popupCorrections: 0, text: h8.text };
+  const rec = readJson(act).chapter07 || {}, problems = [...h8.problems], ch = JSON.parse(h8.text);
+  if (rec.narrativeAfter?.gitBlob !== gitBlobOf(raw)) problems.push('chapter-07 is ' + gitBlobOf(raw) + ', not the activated narrative ' + rec.narrativeAfter?.gitBlob + ' the activation record names');
   // The compact authored layout is kept: every correction is one exact, unique text replacement, and its field must hold
   // exactly its recorded value. Undoing replaces each `after` text (found exactly once) by its `before` text.
   const at = (o, field) => field.split('.').reduce((x, k) => x && x[k], o);
   for (const c of rec.chapterCorrections || []) if (JSON.stringify(at(ch, c.field)) !== JSON.stringify(c.after)) problems.push('chapter-07 ' + c.field + ' is not its recorded activated value');
   for (const c of rec.popupCorrections || []) if (c.field !== 'deathPopup.status' || ch.nodes?.[c.node]?.deathPopup?.status !== c.after) problems.push('chapter-07 ' + c.node + ' deathPopup.status is not its recorded value');
-  let text = current.toString('utf8');
+  let text = h8.text;
   for (const c of rec.entryCorrections || []) if (JSON.stringify(c.field.split('.').reduce((x, k) => x && x[k], ch.nodes?.[c.node])) !== JSON.stringify(c.after)) problems.push('chapter-07 ' + c.node + ' ' + c.field + ' is not its recorded value');
   for (const r of rec.runRemovals || []) {
     const res = ch.nodes?.[r.node]?.choices?.find((x) => x.id === r.choice)?.[r.outcome]?.result;
@@ -253,6 +255,37 @@ export function ch6UndoCh7Handoff(root, raw) {
   const before = Buffer.from(JSON.stringify(ch, null, 2) + '\n');
   if (gitBlobOf(before) !== rec.narrativeBefore?.gitBlob) problems.push('undoing the Chapter 6 -> 7 hand-off gives ' + gitBlobOf(before) + ', not the recorded narrative ' + rec.narrativeBefore?.gitBlob);
   return { raw: before, problems };
+}
+
+// Chapter 8 gameplay activation (storyboard docs/159): CH8_ACTIVATION_159.json. Section `chapter08` holds the activation of
+// Chapter 8 itself, section `chapter07` the Chapter 7 -> 8 hand-off. Each correction names a field (within a node, when `node`
+// is given) that must hold exactly its recorded `after` value now, and one exact, unique text replacement that undoes it. The
+// current file must be the section's narrativeAfter, the undone file its narrativeBefore. Without the record: the file.
+export const CH8_ACTIVATION_RECORD = 'docs/chapter-08/integration/CH8_ACTIVATION_159.json';
+function undoTextCorrections(root, section, label, current) {
+  const gitBlobOf = (b) => crypto.createHash('sha1').update('blob ' + b.length + '\0').update(b).digest('hex');
+  const file = path.join(root, CH8_ACTIVATION_RECORD);
+  let text = current.toString('utf8');
+  if (!fs.existsSync(file)) return { text, problems: [], corrections: 0 };
+  const rec = readJson(file)[section] || {}, problems = [], ch = JSON.parse(text);
+  if (rec.narrativeAfter?.gitBlob !== gitBlobOf(current)) problems.push(label + ' is ' + gitBlobOf(current) + ', not the narrative ' + rec.narrativeAfter?.gitBlob + ' the Chapter 8 activation record names');
+  for (const c of rec.corrections || []) {
+    const name = label + ' ' + (c.node ? c.node + ' ' : '') + c.field;
+    const now = c.field.split('.').reduce((x, k) => x && x[k], c.node ? ch.nodes?.[c.node] : ch);
+    if (JSON.stringify(now) !== JSON.stringify(c.after)) problems.push(name + ' is not its recorded value');
+    const i = text.indexOf(c.text?.after);
+    if (!c.text || i === -1 || text.indexOf(c.text.after, i + 1) !== -1) { problems.push(name + ': its recorded text is not present exactly once'); continue; }
+    text = text.slice(0, i) + c.text.before + text.slice(i + c.text.after.length);
+  }
+  const blob = gitBlobOf(Buffer.from(text, 'utf8'));
+  if (blob !== rec.narrativeBefore?.gitBlob) problems.push('undoing the Chapter 8 activation of ' + label + ' gives ' + blob + ', not the recorded narrative ' + rec.narrativeBefore?.gitBlob);
+  return { text, problems, corrections: (rec.corrections || []).length };
+}
+// The Chapter 8 narrative its artwork was bound for (CH8_APPROVED_ART_BINDINGS.json chapterGitBlob).
+export function ch8NarrativeAsBound(root) {
+  const gitBlobOf = (b) => crypto.createHash('sha1').update('blob ' + b.length + '\0').update(b).digest('hex');
+  const current = fs.readFileSync(path.join(root, 'story/chapters/chapter-08.draft.json')), u = undoTextCorrections(root, 'chapter08', 'chapter-08', current);
+  return { ...u, blob: gitBlobOf(Buffer.from(u.text, 'utf8')), currentBlob: gitBlobOf(current) };
 }
 
 // The game build integration report (story/game-integration.json, written by the game's sync.js publish): key -> { path,
