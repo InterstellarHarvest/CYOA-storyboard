@@ -268,12 +268,13 @@ for(const ch of chapters){
     if(n.deathPopup?.artRef)assert.ok(artwork.deathScreens[n.deathPopup.artRef],'fatal popup art '+n.deathPopup.artRef);
   }
 }
-assert.deepEqual(Object.keys(layoutSource.chapters),['prologue-00','chapter-01','chapter-02','chapter-03','chapter-04','chapter-05','chapter-06','chapter-07','chapter-08'],'layout includes the Chapter 8 review draft');
-// Chapter 8 is public narrative, NOT an active gameplay chapter. All 60 nodes and their unproduced
-// artwork briefs are editable in the normal viewer. Chapter 7's runtime terminal remains untouched.
+assert.deepEqual(Object.keys(layoutSource.chapters),['prologue-00','chapter-01','chapter-02','chapter-03','chapter-04','chapter-05','chapter-06','chapter-07','chapter-08'],'layout includes Chapter 8');
+// Chapter 8 is consumed by the gameplay integration (docs/159): all 60 nodes, the owner-approved artwork and popups. Its one
+// surviving ending keeps the temporary BEGIN AGAIN: no Chapter 9 exists. tools/storyboard/qa-ch8.mjs audits it in full.
 {
  const ch8=chapters[8], ids=Object.keys(ch8.nodes), ends=Object.entries(ch8.nodes).filter(([,n])=>n.end);
- assert.equal(ch8.development.notForGameplay,true,'Chapter 8 is narrative-only');
+ assert.equal(ch8.development.notForGameplay,false,'Chapter 8 is consumed by the gameplay integration');
+ assert.deepEqual(ends.filter(([,n])=>n.deathPopup).map(([,n])=>n.deathPopup.status),Array(4).fill('owner-approved'),'the four Chapter 8 popups are owner-approved (receipt 2026-12-27)');
  assert.equal(ch8.start,'ch8_arrival');
  assert.equal(ids.length,60);
  assert.equal(Object.values(ch8.nodes).reduce((n,v)=>n+v.choices.length,0),140);
@@ -322,8 +323,9 @@ assert.equal(chapters[6].development.notForGameplay,false,'Chapter 6 is consumed
  assert.ok(ch7&&ch7.development.notForGameplay===false,'Chapter 7 is consumed by the gameplay integration');
  const arrival7=JSON.stringify(ch7.nodes.ch7_arrival.text);
  for(const r of Object.values(exits6))assert.ok(arrival7.includes('["ch6_exit_route","'+r+'"]'),'ch7_arrival has an opening variant for '+r);
- assert.ok(Object.values(ch7.nodes).every(n=>!(n.choices||[]).some(c=>c.chapter)),'no Chapter 7 runtime card leaves the chapter (Chapter 8 is storyboard review only)');
- assert.ok(Object.values(ch7.nodes).filter(n=>n.end).every(n=>n.choices.length===1&&n.choices[0].restart===true),'every Chapter 7 ending offers BEGIN AGAIN');
+ // Chapter 7 -> 8 hand-off (docs/159; game docs/117): only the one surviving ending leaves Chapter 7; its eight fatalities restart.
+ assert.deepEqual(Object.entries(ch7.nodes).filter(([,n])=>(n.choices||[]).some(c=>c.chapter)).map(([id,n])=>[id,n.choices]),[['ch7_final_exit',[{id:'continue_to_chapter_08_ch7_final_exit',kind:'continue',text:'CONTINUE',chapter:'chapter-08'}]]],'only ch7_final_exit hands off to Chapter 8, with one CONTINUE');
+ assert.ok(Object.values(ch7.nodes).filter(n=>n.end&&n.deathPopup).every(n=>n.choices.length===1&&n.choices[0].restart===true),'every Chapter 7 fatal ending offers BEGIN AGAIN');
  assert.deepEqual(Object.values(ch7.nodes).filter(n=>n.deathPopup).map(n=>n.deathPopup.status),Array(8).fill('owner-approved'),'the eight Chapter 7 popups are owner-approved (receipt 2026-12-19)');
  // Owner ruling 2026-12-09 (docs/156): the seven Chapter 6 fatal popups are owner-approved as authored.
  assert.deepEqual(Object.values(chapters[6].nodes).filter(n=>n.deathPopup).map(n=>n.deathPopup.status),Array(7).fill('owner-approved'),'the seven Chapter 6 popups are owner-approved');}
