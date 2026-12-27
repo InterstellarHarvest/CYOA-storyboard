@@ -4,8 +4,8 @@
   "scene": "transportation/residential_street",
   "development": {
     "status": "complete-narrative-review",
-    "notForGameplay": true,
-    "reviewCheckpoint": "2026-12-25: complete editable Chapter 8 narrative draft, 08.01–08.32. Surviving review terminal at own front door; Chapter 9 entry/interior/finale reserved. Four proposed fatalities, three optional collectibles. Not manifest-registered or activated."
+    "notForGameplay": false,
+    "reviewCheckpoint": "2026-12-25: complete editable Chapter 8 narrative draft, 08.01–08.32. Surviving review terminal at own front door; Chapter 9 entry/interior/finale reserved. Four proposed fatalities, three optional collectibles. Not manifest-registered or activated. 2026-12-27: notForGameplay lifted on the gameplay integration branch integration/ch08-gameplay-20261227 (docs/159; game docs/117), as for Chapters 4-7. No narrative, choice, check or image change."
   },
   "nodes": {
     "ch8_arrival": {
@@ -309,7 +309,7 @@
         "title": "SURFACE RESTORED",
         "description": "Thank you for helping us maintain a uniform pavement.",
         "button": "BEGIN AGAIN",
-        "status": "draft",
+        "status": "owner-approved",
         "artRef": "neighborhood/ch8_surface_restored"
       },
       "endingArt": "neighborhood/ch8_surface_restored"
@@ -1030,7 +1030,7 @@
         "title": "DEPOSIT RECEIVED",
         "description": "Your container has been accepted. No further action is required.",
         "button": "BEGIN AGAIN",
-        "status": "draft",
+        "status": "owner-approved",
         "artRef": "neighborhood/ch8_deposit_received"
       },
       "endingArt": "neighborhood/ch8_deposit_received"
@@ -1503,7 +1503,7 @@
         "title": "NO INTERRUPTION TO SERVICES",
         "description": "All municipal utilities are operating normally.",
         "button": "BEGIN AGAIN",
-        "status": "draft",
+        "status": "owner-approved",
         "artRef": "neighborhood/ch8_no_interruption"
       },
       "endingArt": "neighborhood/ch8_no_interruption"
@@ -2246,7 +2246,7 @@
         "title": "BREAKING NEWS",
         "description": "The evening edition has been delivered.",
         "button": "BEGIN AGAIN",
-        "status": "draft",
+        "status": "owner-approved",
         "artRef": "neighborhood/ch8_breaking_news"
       },
       "endingArt": "neighborhood/ch8_breaking_news"
