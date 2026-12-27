@@ -1,12 +1,12 @@
 # Chapter 8 artwork review
 
-All 38 new briefs have candidates. Owner review is pending for all six batches and four popup messages. No selection, game export or activation is authorized by this index.
+Nate approved all 38 briefs and four fatality messages on December 27, 2026. [Approval receipt](integration-handoff/OWNER_APPROVAL_RECEIPT.json) · [Integration handoff](integration-handoff/README.md)
 
 [Production register and SHA-256 values](CH8_ARTWORK_PRODUCTION_REGISTER.json) · [Published narrative](../../../story/chapters/chapter-08.draft.json)
 
 ## Coverage
 
-The source is eb54bafb4fcac580fc1ba7519051e6a0b38f40ca. All 60 nodes resolve to their published scene keys. The opening reuses Chapter 7 I04 unchanged. All 11 Focus A keys and four death keys match the graph. Three items have both a slot and inspection view. The register covers 39 native and preview pairs including B04a. Their local file hashes match the register. Review C02 v02, which supersedes v01. Use B04a only after the local service token has been taken.
+The source is eb54bafb4fcac580fc1ba7519051e6a0b38f40ca. All 60 nodes resolve to their published scene keys. The opening reuses Chapter 7 I04 unchanged. All 11 Focus A keys and four death keys match the graph. Three items have both a slot and inspection view. The register covers 39 native and preview pairs including B04a. Their local file hashes match the register. C02 v02 supersedes v01. Use B04a only after the local service token has been taken.
 
 ## [Batch A • Pavement and garden](review/batch-a/README.md)
 
@@ -65,6 +65,6 @@ The source is eb54bafb4fcac580fc1ba7519051e6a0b38f40ca. All 60 nodes resolve to 
 - [F03_ch8_no_interruption_v01_314x206.png](review/batch-f/F03_ch8_no_interruption_v01_314x206.png) · [2×](review/batch-f/F03_ch8_no_interruption_v01_2x.png)
 - [F04_ch8_breaking_news_v01_314x206.png](review/batch-f/F04_ch8_breaking_news_v01_314x206.png) · [2×](review/batch-f/F04_ch8_breaking_news_v01_2x.png)
 
-## Decisions still open
+## Approval scope
 
-Confirm the candidates or identify revisions by ID. E03 proposes the exterior to carry into Chapter 9. Review the four draft popup descriptions in Batch F separately from their artwork. Approval must be recorded before any selection. Gameplay integration, merge and publication require separate authorization.
+The approved artwork source is `80d03010d1e7ba8e96b6902e08ee78059e062f59`. E03 establishes the Chapter 9 exterior. Gameplay integration is authorized on review branches only. No merge or deployment is authorized.

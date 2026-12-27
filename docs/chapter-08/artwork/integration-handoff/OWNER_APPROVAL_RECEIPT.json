@@ -1,0 +1,65 @@
+{
+  "schema": "ch8-owner-approval-receipt-1",
+  "status": "approved",
+  "owner": "Nate",
+  "date": "2026-12-27",
+  "artSourceCommit": "80d03010d1e7ba8e96b6902e08ee78059e062f59",
+  "receipt": "docs/chapter-08/artwork/integration-handoff/OWNER_APPROVAL_RECEIPT.json",
+  "verbatimOwnerApproval": "Approved all",
+  "scope": "Batches A through F including revised C02 v02 and B04a, all four popup messages, E03 as Chapter 9 exterior continuity reference and gameplay integration on review branches only.",
+  "exclusions": "Superseded candidates, review previews as runtime assets, merge, deployment and Chapter 9 production.",
+  "selectionManifest": "docs/chapter-08/artwork/integration-handoff/CH8_APPROVED_ART_BINDINGS.json",
+  "selectionManifestSHA256": "6bb4a170ccb48c1c394bebb9928146845ca7cc3b4e5ffb3a939cd52913817452",
+  "registerSHA256": "7f68f78ed05c0e5ba565768f157a82529874ee8061da3469dcc6eb8942b657c3",
+  "counts": {
+    "records": 38,
+    "native": 39,
+    "previews": 39,
+    "scenes": 17,
+    "focus": 11,
+    "additionalFocusStates": 1,
+    "items": 3,
+    "itemViews": 6,
+    "fatalities": 4,
+    "nodes": 60
+  },
+  "popupCopy": [
+    {
+      "node": "ch8_f01",
+      "id": "ch8_surface_restored",
+      "title": "SURFACE RESTORED",
+      "description": "Thank you for helping us maintain a uniform pavement.",
+      "button": "BEGIN AGAIN",
+      "status": "approved",
+      "artRef": "neighborhood/ch8_surface_restored"
+    },
+    {
+      "node": "ch8_f02",
+      "id": "ch8_deposit_received",
+      "title": "DEPOSIT RECEIVED",
+      "description": "Your container has been accepted. No further action is required.",
+      "button": "BEGIN AGAIN",
+      "status": "approved",
+      "artRef": "neighborhood/ch8_deposit_received"
+    },
+    {
+      "node": "ch8_f03",
+      "id": "ch8_no_interruption",
+      "title": "NO INTERRUPTION TO SERVICES",
+      "description": "All municipal utilities are operating normally.",
+      "button": "BEGIN AGAIN",
+      "status": "approved",
+      "artRef": "neighborhood/ch8_no_interruption"
+    },
+    {
+      "node": "ch8_f04",
+      "id": "ch8_breaking_news",
+      "title": "BREAKING NEWS",
+      "description": "The evening edition has been delivered.",
+      "button": "BEGIN AGAIN",
+      "status": "approved",
+      "artRef": "neighborhood/ch8_breaking_news"
+    }
+  ],
+  "chapter9Exterior": "docs/chapter-08/artwork/review/batch-e/E03_own_front_door_v01_314x206.png"
+}

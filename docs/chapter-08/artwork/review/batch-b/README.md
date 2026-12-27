@@ -1,6 +1,6 @@
 # Chapter 8 • Batch B v01
 
-Seven unselected candidates plus one localized state for owner review. No gameplay bindings. Batch A remains pending explicit approval.
+Nate approved this batch on December 27, 2026. [Approval record](../../integration-handoff/OWNER_APPROVAL_RECEIPT.json)
 
 ![Shops and next block](street-view.png)
 
@@ -19,4 +19,4 @@ Seven unselected candidates plus one localized state for owner review. No gamepl
 
 B04a is for returning to ch8_bottle_return with ch8_service_token_taken. Only a 35×13 area at (184,138) differs. Both cups remain empty. Reserve the deposited token in the cup for F02. Keep account and postal responses in text. No portraits. B06 has binary alpha with a punched center. B07 uses the Chapter 7 inspection matte.
 
-Generated shop sheet referenced the Batch A streets and I04. Device sheet referenced the shops. Brass reference used Batch A device materials. Native reconstruction uses palette voting, manual lettering and pixel geometry for signage, aperture, post box, token and cradle. The slot is drawn independently. Run node run.cjs in source with ImageMagick 7.1.1-43. Outputs 1–7 and 4empty correspond to the list above. x denotes exact 4×. Dimensions, opacity, binary alpha and 4× channel comparisons passed. Next is Batch C starting at ch8_utility_crossing.
+Generated shop sheet referenced the Batch A streets and I04. Device sheet referenced the shops. Brass reference used Batch A device materials. Native reconstruction uses palette voting, manual lettering and pixel geometry for signage, aperture, post box, token and cradle. The slot is drawn independently. Run node run.cjs in source with ImageMagick 7.1.1-43. Outputs 1–7 and 4empty correspond to the list above. x denotes exact 4×. Dimensions, opacity, binary alpha and 4× channel comparisons passed.

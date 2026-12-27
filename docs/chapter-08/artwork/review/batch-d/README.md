@@ -1,6 +1,6 @@
 # Chapter 8 • Batch D v01
 
-Eleven candidates for review. No selections or gameplay changes.
+Nate approved this batch on December 27, 2026. [Approval record](../../integration-handoff/OWNER_APPROVAL_RECEIPT.json)
 
 ![Street scenes](streets.png)
 
@@ -26,4 +26,4 @@ Eleven candidates for review. No selections or gameplay changes.
 
 D01 and D04–05 establish the delivery arm, board, sample clip and release notch. D08–09 preserve the red masthead. The sample outcomes lead directly to the houses. No empty trolley variant. D03 and D06–07 share a left material drawer, right packet dispenser and tagged green bin. D10–11 show the washer in its packet. No extra truck states or portraits.
 
-Generated street sheet based on C03, B03 and A01. Separate object sheet based on B07. Both sheets informed the detail views. Source-derived pixel work includes native signage, wheels, mechanical details and packet markings. Both icons drawn directly at 96×96 with binary transparency. Run node run.cjs in source with ImageMagick 7.1.1-43. Outputs 1–11 match D01–D11. Suffix x denotes exact 4×. Next is Batch E at ch8_last_houses.
+Generated street sheet based on C03, B03 and A01. Separate object sheet based on B07. Both sheets informed the detail views. Source-derived pixel work includes native signage, wheels, mechanical details and packet markings. Both icons drawn directly at 96×96 with binary transparency. Run node run.cjs in source with ImageMagick 7.1.1-43. Outputs 1–11 match D01–D11. Suffix x denotes exact 4×.
