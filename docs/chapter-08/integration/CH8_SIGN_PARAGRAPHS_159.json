@@ -1,0 +1,534 @@
+{
+  "schema": "ch8-sign-paragraphs-v1",
+  "about": "Final typography correction (storyboard docs/159 section 6; game docs/117). Every standalone sign or display text of Chapter 8 starts and ends its own paragraph. Only blank lines were added at the edges of the sign runs: no word, punctuation, capital, sign line break, condition, choice or effect changed, and no narration run was touched. tools/sync/lib.mjs undoes this layer first, and rebuilds byte for byte the activated narrative that CH8_ACTIVATION_159.json names.",
+  "ruling": "Chapter 8 PMO review, 2026-12-27: approved subject to one final typography correction. Give standalone sign text its own paragraph throughout Chapter 8; leave inline references to signs within ordinary sentences alone.",
+  "chapter": "story/chapters/chapter-08.draft.json",
+  "narrativeBefore": {
+    "gitBlob": "ce58fb718a5f6297ae49488ddca47311a7bb671b",
+    "sha256": "c7bfc3bbc8287c4c6bc56470e1fa9ae0c6e9a3fcaa8ea47bcd75caaca7c3be27"
+  },
+  "narrativeAfter": {
+    "gitBlob": "6917046125d5a1146de3eb8b47d9597e70042b5a",
+    "sha256": "65e062a113156453f971a107477482f6d1b4ae25a5188afcdbbd735846dc9d01"
+  },
+  "leftAsWritten": [
+    {
+      "node": "ch8_pavement_information",
+      "why": "machine speech in quotation marks, not a sign"
+    },
+    {
+      "node": "ch8_front_door",
+      "why": "END CHAPTER 8. is the chapter-end line, as END CHAPTER 7. in Chapter 7"
+    }
+  ],
+  "signs": [
+    {
+      "node": "ch8_pavement_works",
+      "path": [
+        "text",
+        2
+      ],
+      "before": "PEDESTRIAN IMPROVEMENTS IN PROGRESS",
+      "after": "\n\nPEDESTRIAN IMPROVEMENTS IN PROGRESS\n\n"
+    },
+    {
+      "node": "ch8_pavement_machine",
+      "path": [
+        "text",
+        3
+      ],
+      "before": "REMOVE.\nCLEAN.\nSTACK.",
+      "after": "\n\nREMOVE.\nCLEAN.\nSTACK.\n\n"
+    },
+    {
+      "node": "ch8_pavement_machine",
+      "path": [
+        "text",
+        6
+      ],
+      "before": "KEEP OFF LOADING PLATE.",
+      "after": "\n\nKEEP OFF LOADING PLATE."
+    },
+    {
+      "node": "ch8_garden",
+      "path": [
+        "text",
+        1
+      ],
+      "before": "WATER CONSERVATION UNIT\nDOMESTIC SUPPLY TEMPORARILY SUSPENDED",
+      "after": "\n\nWATER CONSERVATION UNIT\nDOMESTIC SUPPLY TEMPORARILY SUSPENDED\n\n"
+    },
+    {
+      "node": "ch8_grocer",
+      "path": [
+        "text",
+        1
+      ],
+      "before": "SHOP WITHOUT CASH!\nYOUR PURCHASES CHARGED TO YOUR HOUSEHOLD ACCOUNT",
+      "after": "\n\nSHOP WITHOUT CASH!\nYOUR PURCHASES CHARGED TO YOUR HOUSEHOLD ACCOUNT\n\n"
+    },
+    {
+      "node": "ch8_grocer_account",
+      "path": [
+        "text",
+        2
+      ],
+      "before": "ADDRESS VERIFIED",
+      "after": "\n\nADDRESS VERIFIED"
+    },
+    {
+      "node": "ch8_grocer_account",
+      "path": [
+        "text",
+        3,
+        "desc"
+      ],
+      "before": "MUNICIPAL TRANSPORTATION CHARGE — PENDING",
+      "after": "\n\nMUNICIPAL TRANSPORTATION CHARGE — PENDING"
+    },
+    {
+      "node": "ch8_grocer_account",
+      "path": [
+        "text",
+        4
+      ],
+      "before": "CHANGE OF EMPLOYMENT STATUS RECEIVED\nACCOUNT PURCHASES TEMPORARILY SUSPENDED",
+      "after": "\n\nCHANGE OF EMPLOYMENT STATUS RECEIVED\nACCOUNT PURCHASES TEMPORARILY SUSPENDED"
+    },
+    {
+      "node": "ch8_grocer_account",
+      "path": [
+        "text",
+        5
+      ],
+      "before": "PURCHASE WITH CASH, OR TRY AGAIN WHEN YOUR NEW STATUS HAS BEEN ESTABLISHED.",
+      "after": "\n\nPURCHASE WITH CASH, OR TRY AGAIN WHEN YOUR NEW STATUS HAS BEEN ESTABLISHED.\n\n"
+    },
+    {
+      "node": "ch8_bottle_return",
+      "path": [
+        "text",
+        1
+      ],
+      "before": "RETURNABLE CONTAINERS ONLY\nKEEP CLEAR OF INTAKE DURING COLLECTION",
+      "after": "\n\nRETURNABLE CONTAINERS ONLY\nKEEP CLEAR OF INTAKE DURING COLLECTION\n\n"
+    },
+    {
+      "node": "ch8_token_recovered",
+      "path": [
+        "text",
+        1
+      ],
+      "before": "LOCAL SERVICES — ONE OPERATION\nNO CASH VALUE",
+      "after": "\n\nLOCAL SERVICES — ONE OPERATION\nNO CASH VALUE\n\n"
+    },
+    {
+      "node": "ch8_post_box",
+      "path": [
+        "text",
+        2
+      ],
+      "before": "MUNICIPAL POSTAL SERVICE\nAUTOMATIC FORWARDING AND DELIVERY INQUIRIES",
+      "after": "\n\nMUNICIPAL POSTAL SERVICE\nAUTOMATIC FORWARDING AND DELIVERY INQUIRIES\n\n"
+    },
+    {
+      "node": "ch8_post_forward",
+      "path": [
+        "text",
+        0
+      ],
+      "before": "EXPOSITION PROPERTY CLAIM — DEPARTURE FIELD BLANK",
+      "after": "EXPOSITION PROPERTY CLAIM — DEPARTURE FIELD BLANK\n\n"
+    },
+    {
+      "node": "ch8_post_confirmation",
+      "path": [
+        "text",
+        2
+      ],
+      "before": "FORWARDING REQUEST REGISTERED\nDELIVERY SUBJECT TO PROPERTY BEING AVAILABLE.",
+      "after": "\n\nFORWARDING REQUEST REGISTERED\nDELIVERY SUBJECT TO PROPERTY BEING AVAILABLE.\n\n"
+    },
+    {
+      "node": "ch8_utility_crossing",
+      "path": [
+        "text",
+        5
+      ],
+      "before": "MUNICIPAL SERVICE CROSSING\nPEDESTRIAN PRIORITY EXCEPT DURING SERVICE OPERATIONS",
+      "after": "\n\nMUNICIPAL SERVICE CROSSING\nPEDESTRIAN PRIORITY EXCEPT DURING SERVICE OPERATIONS\n\n"
+    },
+    {
+      "node": "ch8_utility_crossing",
+      "path": [
+        "choices",
+        0,
+        "result",
+        2
+      ],
+      "before": "SERVICE OPERATION IN PROGRESS",
+      "after": "\n\nSERVICE OPERATION IN PROGRESS\n\n"
+    },
+    {
+      "node": "ch8_bridge_control",
+      "path": [
+        "text",
+        1
+      ],
+      "before": "AUTOMATIC — SERVICE / PEDESTRIAN",
+      "after": "\n\nAUTOMATIC — SERVICE / PEDESTRIAN\n\n"
+    },
+    {
+      "node": "ch8_service_indicators",
+      "path": [
+        "text",
+        1
+      ],
+      "before": "HOT WATER — NORMAL\nCOLD WATER — NORMAL\nPUBLIC CONVENIENCES — NORMAL\nDOMESTIC CONVENIENCES — NORMAL",
+      "after": "\n\nHOT WATER — NORMAL\nCOLD WATER — NORMAL\nPUBLIC CONVENIENCES — NORMAL\nDOMESTIC CONVENIENCES — NORMAL\n\n"
+    },
+    {
+      "node": "ch8_arrival_terminal",
+      "path": [
+        "text",
+        1
+      ],
+      "before": "WELCOME HOME",
+      "after": "\n\nWELCOME HOME"
+    },
+    {
+      "node": "ch8_arrival_terminal",
+      "path": [
+        "text",
+        2
+      ],
+      "before": "RESIDENTIAL RETURN RECORD\nPLEASE ENSURE THAT YOUR ARRIVAL HAS BEEN RECORDED",
+      "after": "\n\nRESIDENTIAL RETURN RECORD\nPLEASE ENSURE THAT YOUR ARRIVAL HAS BEEN RECORDED\n\n"
+    },
+    {
+      "node": "ch8_arrival_record",
+      "path": [
+        "text",
+        2
+      ],
+      "before": "ADDRESS RECOGNIZED\nRESIDENTIAL ARRIVAL — COMPLETED\nPERSON: YOU — ORIGINAL",
+      "after": "\n\nADDRESS RECOGNIZED\nRESIDENTIAL ARRIVAL — COMPLETED\nPERSON: YOU — ORIGINAL\n\n"
+    },
+    {
+      "node": "ch8_arrival_record",
+      "path": [
+        "choices",
+        0,
+        "result",
+        1
+      ],
+      "before": "ARRIVAL STATUS IS DETERMINED FROM THE RESIDENTIAL RECORD.",
+      "after": "\n\nARRIVAL STATUS IS DETERMINED FROM THE RESIDENTIAL RECORD.\n\n"
+    },
+    {
+      "node": "ch8_arrival_record",
+      "path": [
+        "choices",
+        2,
+        "result",
+        1
+      ],
+      "before": "OFFICE OF UNVERIFIED CONDITIONS — INQUIRY VIEW",
+      "after": "\n\nOFFICE OF UNVERIFIED CONDITIONS — INQUIRY VIEW\n\n"
+    },
+    {
+      "node": "ch8_arrival_record",
+      "path": [
+        "choices",
+        2,
+        "result",
+        3
+      ],
+      "before": "SOURCE: EXISTING RESIDENTIAL RECORD\nINDEPENDENT VERIFICATION: NOT AVAILABLE\nRECORD STATUS: COMPLETE",
+      "after": "\n\nSOURCE: EXISTING RESIDENTIAL RECORD\nINDEPENDENT VERIFICATION: NOT AVAILABLE\nRECORD STATUS: COMPLETE\n\n"
+    },
+    {
+      "node": "ch8_arrival_record",
+      "path": [
+        "choices",
+        3,
+        "result",
+        2
+      ],
+      "before": "HOUSEHOLD RECORD — COMPLIMENTARY COPY\nSOURCE: HOUSE OF TOMORROW\nRESIDENTIAL ADDRESS: NOT PROVIDED",
+      "after": "\n\nHOUSEHOLD RECORD — COMPLIMENTARY COPY\nSOURCE: HOUSE OF TOMORROW\nRESIDENTIAL ADDRESS: NOT PROVIDED\n\n"
+    },
+    {
+      "node": "ch8_arrival_record",
+      "path": [
+        "choices",
+        4,
+        "result",
+        1
+      ],
+      "before": "FORWARDING REQUEST: REGISTERED\nDELIVERY: NOT CONFIRMED.",
+      "after": "\n\nFORWARDING REQUEST: REGISTERED\nDELIVERY: NOT CONFIRMED.\n\n"
+    },
+    {
+      "node": "ch8_arrival_record",
+      "path": [
+        "show",
+        "expo_examiner_badge",
+        "result",
+        1
+      ],
+      "before": "OFFICE OF UNVERIFIED CONDITIONS — INQUIRY VIEW",
+      "after": "\n\nOFFICE OF UNVERIFIED CONDITIONS — INQUIRY VIEW\n\n"
+    },
+    {
+      "node": "ch8_arrival_record",
+      "path": [
+        "show",
+        "expo_examiner_badge",
+        "result",
+        3
+      ],
+      "before": "SOURCE: EXISTING RESIDENTIAL RECORD\nINDEPENDENT VERIFICATION: NOT AVAILABLE\nRECORD STATUS: COMPLETE",
+      "after": "\n\nSOURCE: EXISTING RESIDENTIAL RECORD\nINDEPENDENT VERIFICATION: NOT AVAILABLE\nRECORD STATUS: COMPLETE\n\n"
+    },
+    {
+      "node": "ch8_arrival_record",
+      "path": [
+        "show",
+        "family_portrait_photo",
+        "result",
+        2
+      ],
+      "before": "HOUSEHOLD RECORD — COMPLIMENTARY COPY\nSOURCE: HOUSE OF TOMORROW\nRESIDENTIAL ADDRESS: NOT PROVIDED",
+      "after": "\n\nHOUSEHOLD RECORD — COMPLIMENTARY COPY\nSOURCE: HOUSE OF TOMORROW\nRESIDENTIAL ADDRESS: NOT PROVIDED\n\n"
+    },
+    {
+      "node": "ch8_arrival_correction",
+      "path": [
+        "text",
+        1
+      ],
+      "before": "ARE YOU DISPUTING A COMPLETED RESIDENTIAL ARRIVAL?",
+      "after": "\n\nARE YOU DISPUTING A COMPLETED RESIDENTIAL ARRIVAL?\n\n"
+    },
+    {
+      "node": "ch8_arrival_correction",
+      "path": [
+        "text",
+        3
+      ],
+      "before": "ARRIVAL DISCREPANCY REGISTERED",
+      "after": "\n\nARRIVAL DISCREPANCY REGISTERED\n\n"
+    },
+    {
+      "node": "ch8_news_distributor",
+      "path": [
+        "text",
+        3
+      ],
+      "before": "EVENING BULLETIN\nTHE NEWS DELIVERED WHILE IT IS STILL NEWS",
+      "after": "\n\nEVENING BULLETIN\nTHE NEWS DELIVERED WHILE IT IS STILL NEWS\n\n"
+    },
+    {
+      "node": "ch8_news_headline",
+      "path": [
+        "text",
+        1
+      ],
+      "before": "OUTPUT AT COMPANY FACILITIES UNCHANGED",
+      "after": "\n\nOUTPUT AT COMPANY FACILITIES UNCHANGED\n\n"
+    },
+    {
+      "node": "ch8_news_commit",
+      "path": [
+        "text",
+        2
+      ],
+      "before": "KEEP CLEAR OF DELIVERY ARC",
+      "after": "\n\nKEEP CLEAR OF DELIVERY ARC\n\n"
+    },
+    {
+      "node": "ch8_news_missed",
+      "path": [
+        "text",
+        1
+      ],
+      "before": "NO COMPLIMENTARY COPIES AVAILABLE",
+      "after": "\n\nNO COMPLIMENTARY COPIES AVAILABLE\n\n"
+    },
+    {
+      "node": "ch8_refuse_service",
+      "path": [
+        "text",
+        1
+      ],
+      "before": "COMBINED HOUSEHOLD REFUSE AND REPAIR SERVICE\nNOTHING WASTED",
+      "after": "\n\nCOMBINED HOUSEHOLD REFUSE AND REPAIR SERVICE\nNOTHING WASTED\n\n"
+    },
+    {
+      "node": "ch8_repair_window",
+      "path": [
+        "text",
+        1
+      ],
+      "before": "HOUSEHOLD REPAIR EXCHANGE\nDAMAGED ARTICLES ACCEPTED FOR RECOVERABLE MATERIAL",
+      "after": "\n\nHOUSEHOLD REPAIR EXCHANGE\nDAMAGED ARTICLES ACCEPTED FOR RECOVERABLE MATERIAL"
+    },
+    {
+      "node": "ch8_repair_window",
+      "path": [
+        "text",
+        2
+      ],
+      "before": "STANDARD REPLACEMENT COMPONENTS ISSUED SUBJECT TO MATERIAL VALUE",
+      "after": "\n\nSTANDARD REPLACEMENT COMPONENTS ISSUED SUBJECT TO MATERIAL VALUE\n\n"
+    },
+    {
+      "node": "ch8_repair_window",
+      "path": [
+        "choices",
+        1,
+        "result",
+        1
+      ],
+      "before": "ARTICLE TYPE: OFFICE EQUIPMENT\nOWNERSHIP: NOT ESTABLISHED\nREPAIR: NOT INDICATED",
+      "after": "\n\nARTICLE TYPE: OFFICE EQUIPMENT\nOWNERSHIP: NOT ESTABLISHED\nREPAIR: NOT INDICATED\n\n"
+    },
+    {
+      "node": "ch8_repair_window",
+      "path": [
+        "show",
+        "red_stapler",
+        "result",
+        1
+      ],
+      "before": "ARTICLE TYPE: OFFICE EQUIPMENT\nOWNERSHIP: NOT ESTABLISHED\nREPAIR: NOT INDICATED",
+      "after": "\n\nARTICLE TYPE: OFFICE EQUIPMENT\nOWNERSHIP: NOT ESTABLISHED\nREPAIR: NOT INDICATED\n\n"
+    },
+    {
+      "node": "ch8_repair_quote",
+      "path": [
+        "text",
+        1
+      ],
+      "before": "ORIGINAL ARTICLE: UNRECOGNIZABLE\nRECOVERABLE MATERIAL: SUFFICIENT",
+      "after": "\n\nORIGINAL ARTICLE: UNRECOGNIZABLE\nRECOVERABLE MATERIAL: SUFFICIENT"
+    },
+    {
+      "node": "ch8_repair_quote",
+      "path": [
+        "text",
+        2
+      ],
+      "before": "ONE STANDARD HOUSEHOLD REPAIR COMPONENT AVAILABLE",
+      "after": "\n\nONE STANDARD HOUSEHOLD REPAIR COMPONENT AVAILABLE\n\n"
+    },
+    {
+      "node": "ch8_repair_exchanged",
+      "path": [
+        "text",
+        2
+      ],
+      "before": "STANDARD HOUSEHOLD REPAIR COMPONENT — RUBBER SEALING WASHER",
+      "after": "\n\nSTANDARD HOUSEHOLD REPAIR COMPONENT — RUBBER SEALING WASHER\n\n"
+    },
+    {
+      "node": "ch8_repair_exchanged",
+      "path": [
+        "text",
+        4
+      ],
+      "before": "REPAIR SUCCESSFULLY COMPLETED",
+      "after": "\n\nREPAIR SUCCESSFULLY COMPLETED\n\n"
+    },
+    {
+      "node": "ch8_refuse_label",
+      "path": [
+        "text",
+        3
+      ],
+      "before": "COLLECT",
+      "after": "\n\nCOLLECT"
+    },
+    {
+      "node": "ch8_refuse_label",
+      "path": [
+        "text",
+        4
+      ],
+      "before": "RETURN TO HOUSEHOLD",
+      "after": "\n\nRETURN TO HOUSEHOLD"
+    },
+    {
+      "node": "ch8_refuse_label",
+      "path": [
+        "text",
+        5
+      ],
+      "before": "COLLECT",
+      "after": "\n\nCOLLECT\n\n"
+    },
+    {
+      "node": "ch8_refuse_label",
+      "path": [
+        "choices",
+        0,
+        "result",
+        2
+      ],
+      "before": "RETURN TO HOUSEHOLD",
+      "after": "\n\nRETURN TO HOUSEHOLD\n\n"
+    },
+    {
+      "node": "ch8_refuse_label",
+      "path": [
+        "choices",
+        1,
+        "result",
+        2
+      ],
+      "before": "COLLECTION INSTRUCTIONS CONFIRMED",
+      "after": "\n\nCOLLECTION INSTRUCTIONS CONFIRMED\n\n"
+    },
+    {
+      "node": "ch8_refuse_label",
+      "path": [
+        "use",
+        "red_stapler",
+        "result",
+        2
+      ],
+      "before": "COLLECTION INSTRUCTIONS CONFIRMED",
+      "after": "\n\nCOLLECTION INSTRUCTIONS CONFIRMED\n\n"
+    },
+    {
+      "node": "ch8_refuse_paper_offer",
+      "path": [
+        "choices",
+        0,
+        "result",
+        2
+      ],
+      "before": "COLLECTION INSTRUCTIONS CONFIRMED",
+      "after": "\n\nCOLLECTION INSTRUCTIONS CONFIRMED\n\n"
+    },
+    {
+      "node": "ch8_street_lighting",
+      "path": [
+        "text",
+        3
+      ],
+      "before": "ON-DEMAND STREET LIGHTING\nLIGHT ONLY WHERE NEEDED",
+      "after": "\n\nON-DEMAND STREET LIGHTING\nLIGHT ONLY WHERE NEEDED\n\n"
+    },
+    {
+      "node": "ch8_lighting_control",
+      "path": [
+        "text",
+        1
+      ],
+      "before": "KEEP LEVER DEPRESSED FOR DURATION OF JOURNEY",
+      "after": "\n\nKEEP LEVER DEPRESSED FOR DURATION OF JOURNEY\n\n"
+    }
+  ]
+}

@@ -11,11 +11,13 @@
 // 3 graph        60 nodes, 140 cards, 19 SHOW / USE entries, 10 checks; every reachable state (every choice, item, die face)
 //                explored from an empty and a full inventory: nothing unreachable, no dead end, no duplicate or impossible
 //                give / take, each check rolled once, only the four authored items ever leave the inventory
+// 4 signs        every standalone sign (a run in capitals only) is its own paragraph, apart from the runs before and after it,
+//                whatever conditional runs are shown; the changes are exactly CH8_SIGN_PARAGRAPHS_159.json: blank lines only
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
-import { readJson, artRecords, checkContract, ch8NarrativeAsBound, ch7NarrativeAsBound, gameIntegration, CH8_ACTIVATION_RECORD } from '../sync/lib.mjs';
+import { readJson, artRecords, checkContract, ch8NarrativeAsBound, ch8UndoSignParagraphs, ch7NarrativeAsBound, gameIntegration, CH8_ACTIVATION_RECORD } from '../sync/lib.mjs';
 import { buildInstall, PROPOSAL } from '../sync/ch8-art-integration.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
@@ -134,6 +136,27 @@ ok(same([...given].sort(), own.slice().sort()), 'given: ' + [...given]);
 // The routes are the flags' own values (they are written, never read: collected from the effects).
 const values = {}; JSON.stringify(N, (k, v) => { if (k === 'set') for (const [f, x] of Object.entries(v)) if (/_route$/.test(f)) (values[f] = values[f] || new Set()).add(x); return v; });
 ok(same(Object.fromEntries(Object.entries(values).map(([k, v]) => [k, [...v].sort()])), { ch8_opening_route: ['crossing', 'garden_dry', 'garden_wet', 'pavement_shortcut'], ch8_utility_route: ['bridge_run', 'footway', 'handle', 'token'], ch8_refuse_route: ['around', 'bulletin', 'cartridge', 'stapler'], ch8_lighting_route: ['band', 'ordinary'] }), 'route values');
+
+// 4. Signs -----------------------------------------------------------------------------------------------------------------
+g = 'signs';
+const undone = ch8UndoSignParagraphs(ROOT, fs.readFileSync(R('story/chapters/chapter-08.draft.json')));
+ok(undone.problems.length === 0 && undone.signs.length === 53, 'sign record: ' + undone.signs.length + ' ' + undone.problems.join('; '));
+const val = (r) => (typeof r === 'string' ? r : r.desc), isSign = (s) => /[A-Z]/.test(s) && !/[a-z]/.test(s);
+// Not signs: machine speech, in quotation marks, and the chapter-end line (as Chapter 7's).
+const notSign = (s) => s.startsWith('"') || s === 'END CHAPTER 8.';
+let signs = 0;
+const passage = (a, at) => { if (!Array.isArray(a)) return;
+  const cond = a.map((r, i) => (r.if ? i : -1)).filter((i) => i >= 0);
+  a.forEach((r) => { if (isSign(val(r)) && !notSign(val(r))) signs++; });
+  for (let m = 0; m < 1 << cond.length; m++) {
+    const shown = a.filter((r, i) => !cond.includes(i) || (m >> cond.indexOf(i)) & 1).map(val);
+    shown.forEach((s, i) => { if (!isSign(s) || notSign(s)) return;
+      ok(i === 0 || /\n$/.test(shown[i - 1]) || /^\n/.test(s), at + ': "' + s.trim() + '" shares a paragraph with the text before it');
+      ok(i === shown.length - 1 || /\n$/.test(s) || /^\n/.test(shown[i + 1]), at + ': "' + s.trim() + '" shares a paragraph with the text after it'); });
+  } };
+const results = (e, at) => { passage(e.result, at); for (const k of ['pass', 'fail']) if (e[k]) passage(e[k].result, at + ' ' + k); };
+for (const id of ids) { passage(N[id].text, id); for (const a of acts(N[id])) results(a.c, id + '/' + a.v + ' ' + a.k); }
+ok(signs === 54, 'standalone signs: ' + signs);
 
 console.log('Chapter 8 QA: ' + (fail ? fail + ' FAILED; ' : '') + Object.entries(group).map(([k, v]) => k + ' ' + v).join(', ') + ' passed (39 approved files; ' + seen.size + ' distinct states, ' + used.size + ' cards and gestures, 10 checks; kit of ' + KIT.size + ' earlier items)');
 process.exitCode = fail ? 1 : 0;

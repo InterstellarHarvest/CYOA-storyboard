@@ -284,8 +284,28 @@ function undoTextCorrections(root, section, label, current) {
 // The Chapter 8 narrative its artwork was bound for (CH8_APPROVED_ART_BINDINGS.json chapterGitBlob).
 export function ch8NarrativeAsBound(root) {
   const gitBlobOf = (b) => crypto.createHash('sha1').update('blob ' + b.length + '\0').update(b).digest('hex');
-  const current = fs.readFileSync(path.join(root, 'story/chapters/chapter-08.draft.json')), u = undoTextCorrections(root, 'chapter08', 'chapter-08', current);
-  return { ...u, blob: gitBlobOf(Buffer.from(u.text, 'utf8')), currentBlob: gitBlobOf(current) };
+  const current = fs.readFileSync(path.join(root, 'story/chapters/chapter-08.draft.json')), p = ch8UndoSignParagraphs(root, current), u = undoTextCorrections(root, 'chapter08', 'chapter-08', p.raw);
+  return { ...u, problems: [...p.problems, ...u.problems], blob: gitBlobOf(Buffer.from(u.text, 'utf8')), currentBlob: gitBlobOf(current) };
+}
+// The sign paragraphs (docs/159 section 6): CH8_SIGN_PARAGRAPHS_159.json, on top of the activation, undone first. Each recorded
+// run must hold exactly its `after` text, which is its `before` text with blank lines at the edges and nothing else. The
+// current file must be the record's narrativeAfter, the undone file its narrativeBefore. Without the record: the file unchanged.
+export const CH8_SIGN_PARAGRAPHS_RECORD = 'docs/chapter-08/integration/CH8_SIGN_PARAGRAPHS_159.json';
+export function ch8UndoSignParagraphs(root, raw) {
+  const gitBlobOf = (b) => crypto.createHash('sha1').update('blob ' + b.length + '\0').update(b).digest('hex');
+  const file = path.join(root, CH8_SIGN_PARAGRAPHS_RECORD);
+  if (!fs.existsSync(file)) return { raw, problems: [], signs: [] };
+  const rec = readJson(file), problems = [], ch = JSON.parse(raw.toString('utf8'));
+  if (rec.narrativeAfter?.gitBlob !== gitBlobOf(raw)) problems.push('chapter-08 is ' + gitBlobOf(raw) + ', not the narrative ' + rec.narrativeAfter?.gitBlob + ' the sign paragraph record names');
+  for (const s of rec.signs || []) {
+    const keys = s.path.slice(), last = keys.pop(), host = keys.reduce((x, k) => x && x[k], ch.nodes?.[s.node]), name = 'chapter-08 ' + s.node + ' ' + s.path.join('.');
+    if (!host || host[last] !== s.after) { problems.push(name + ' is not its recorded sign paragraph'); continue; }
+    if (s.after === s.before || s.after.replace(/^\n\n|\n\n$/g, '') !== s.before) problems.push(name + ' changes more than the blank lines around the sign');
+    host[last] = s.before;
+  }
+  const before = Buffer.from(JSON.stringify(ch, null, 2) + '\n');
+  if (gitBlobOf(before) !== rec.narrativeBefore?.gitBlob) problems.push('undoing the sign paragraphs gives ' + gitBlobOf(before) + ', not the recorded narrative ' + rec.narrativeBefore?.gitBlob);
+  return { raw: before, problems, signs: rec.signs || [] };
 }
 
 // The game build integration report (story/game-integration.json, written by the game's sync.js publish): key -> { path,
