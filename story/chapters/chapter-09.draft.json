@@ -1,0 +1,134 @@
+{
+  "title": "Home, Sweet Home",
+  "start": "ch9_front_door",
+  "scene": "neighborhood/own_front_door",
+  "development": {
+    "status": "in-progress-narrative-review",
+    "notForGameplay": true,
+    "reviewCheckpoint": "2026-12-28: opening direction accepted; 09.01–09.04 proposed hall/notice and temporary bathroom-door review boundary. Unregistered, not linked, no final ending or gameplay activation."
+  },
+  "nodes": {
+    "ch9_front_door": {
+      "mode": "narrative",
+      "scene": "neighborhood/own_front_door",
+      "objective": "GET TO YOUR BATHROOM",
+      "text": [
+        "The outside light is on.",
+        "You recognize the little scratches around the letter slot and the worn brass of the door handle.",
+        "After everything you have been through today, there is something enormously reassuring about knowing what is on the other side of a door."
+      ],
+      "choices": [
+        {
+          "id": "try_door",
+          "kind": "action",
+          "text": "TRY THE DOOR.",
+          "to": "ch9_entry"
+        }
+      ],
+      "notes": "CH9 review 09.01. Owner accepted ordinary door entry. Existing E03 exterior reused exactly. No state effects, new key, check, or occupant assumption."
+    },
+    "ch9_entry": {
+      "mode": "narrative",
+      "scene": "home/entrance_hall",
+      "text": [
+        "You turn the brass knob.",
+        "It turns.",
+        "You open the door.",
+        "You wait for something to ask you a question.",
+        "Nothing does."
+      ],
+      "choices": [
+        {
+          "id": "enter",
+          "kind": "action",
+          "text": "STEP INSIDE.",
+          "to": "ch9_hall"
+        }
+      ],
+      "notes": "CH9 review 09.02. Proposed interior threshold view (new brief only, not registered); no family facts or explanation for unlocked door. Entry is guaranteed."
+    },
+    "ch9_hall": {
+      "mode": "narrative",
+      "scene": "home/entrance_hall",
+      "text": [
+        "The floorboard just inside the door creaks in exactly the same place it always does.",
+        "There is a little pile of post on the floor. A cream envelope with a red stripe lies on top. It is addressed to THE RESIDENT.",
+        "You know exactly where the bathroom is."
+      ],
+      "choices": [
+        {
+          "id": "bathroom",
+          "kind": "action",
+          "text": "GO STRAIGHT TO THE BATHROOM.",
+          "to": "ch9_bathroom_door"
+        },
+        {
+          "id": "post",
+          "kind": "action",
+          "text": "EXAMINE THE ENVELOPE.",
+          "to": "ch9_hall_notice",
+          "if": {
+            "notFlag": "ch9_hall_notice_read"
+          }
+        }
+      ],
+      "notes": "CH9 review 09.03. Proposal: familiar hallway, ordinary letter on doormat. No new device, occupant, delivery proof, inventory effect, or required notice. All routes proceed to bathroom door. Later consider optional domestic branches arising from the obstruction itself."
+    },
+    "ch9_hall_notice": {
+      "mode": "narrative",
+      "scene": "home/entrance_hall",
+      "text": [
+        "You pick up the envelope and unfold the slip inside.",
+        "\n\nDOMESTIC SERVICES\nCHANGE OF HOUSEHOLD CONSUMPTION PROFILE\n\n",
+        "EMPLOYMENT STATUS: NON-EMPLOYEE\nANTICIPATED TIME AT HOME: INCREASED\nREVISED DOMESTIC SERVICE ALLOCATION: PENDING",
+        "You look at the bottom of the slip.",
+        "\n\nRESIDENTIAL ARRIVAL: COMPLETE\n\n",
+        {
+          "desc": "You recognize the wording from the residential arrival terminal farther down your street.",
+          "if": {
+            "flag": "ch8_arrival_record_seen"
+          }
+        },
+        {
+          "desc": "Apparently the requested correction has not yet reached your letter box.",
+          "if": {
+            "flag": "ch8_arrival_disputed"
+          }
+        },
+        "You have hardly had time to get your coat off."
+      ],
+      "effects": {
+        "set": {
+          "ch9_hall_notice_read": true
+        }
+      },
+      "choices": [
+        {
+          "id": "leave_letter",
+          "kind": "action",
+          "text": "PUT THE LETTER DOWN AND GO TO THE BATHROOM.",
+          "to": "ch9_bathroom_door"
+        }
+      ],
+      "notes": "CH9 review 09.03a. Draft printed notice only, not an inventory item; no account/utility changes or resolution of record anomalies. Prior arrival inquiry/dispute callbacks are conditional; all notice wording is a service's assertion. Leave letter in hall."
+    },
+    "ch9_bathroom_door": {
+      "mode": "narrative",
+      "scene": "home/entrance_hall",
+      "text": [
+        "You leave the front door behind and head down the familiar hallway.",
+        "There is the bathroom door."
+      ],
+      "choices": [
+        {
+          "id": "review_restart",
+          "kind": "system",
+          "text": "BEGIN AGAIN",
+          "restart": true
+        }
+      ],
+      "end": true,
+      "notes": "CH9 review 09.04 temporary editorial boundary only. Not an ending, not a death, no attempt to enter bathroom or resolution. No link from Chapter 8. Continue designing bathroom entry and obstacle before expanding optional domestic routes."
+    }
+  }
+}
