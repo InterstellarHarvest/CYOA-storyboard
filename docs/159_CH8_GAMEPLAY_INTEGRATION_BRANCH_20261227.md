@@ -68,3 +68,42 @@ The owner's ruling: give standalone sign text its own paragraph throughout Chapt
 - **Left as written:** inline mentions of a sign within a sentence; machine speech in quotation marks (`ch8_pavement_information`); the END CHAPTER 8. line, which matches Chapter 7's.
 - **Record:** `docs/chapter-08/integration/CH8_SIGN_PARAGRAPHS_159.json` lists each run before and after. `tools/sync/lib.mjs` undoes it first, then the activation, and rebuilds the approved narrative (`53f53f68`) byte for byte.
 - **QA:** `qa-ch8.mjs` checks that all 54 standalone signs are separate paragraphs, whichever conditional text is shown. A deliberately merged sign fails it.
+
+## 7. Merge and integration-status reconciliation (2026-12-27)
+
+**Authorization:** on 2026-12-27 the owner approved merging PR #100 and game PR #55, publishing the storyboard and deploying Chapter 8 to the public game. The reconciliation PRs are prepared for **separate approval**. **Not authorized:** merging this reconciliation, or Chapter 9.
+
+- **PR #100** was merged normally as storyboard `main` **`4e59bec00ab594b3275c7eeb5f0c156dd3a38a82`** (parents `eb54bafb` + `ff6fcfdb`). Pages run 52205691149 published it. The live story files and all 39 Chapter 8 images match the merge commit byte for byte.
+- **Game PR #55** was re-pinned to `4e59bec` (revision stamps only; content `4f7d5842133c` unchanged) and merged normally as game `main` **`d109b73e4e6179db25985f2e2aa453bb18a13b1b`** (parents `b7a1d00` + `a756cbe`). All 13 CI jobs passed on `a756cbe`, and the merge has the same tree.
+
+Reconciliation branch `integration/ch08-art-reconciliation-20261227` (from `4e59bec`; Chapter 7 precedent, docs/158 section 6):
+
+| Commit | What |
+|---|---|
+| `4acf0d6` | **Step A.** `assetPath` = `suggestedFilename` for exactly the 38 Chapter 8 records, each verified byte for byte against the merged game's installed file. The previews move out of `pending-integration/` through `register-art`: 38 R100 renames. |
+| `2ba2486` | **Deaths.** The four fatal popups' `selectedSource` is the merged game file (`main`, git blob, SHA-256). The death export is regenerated; only those four entries change. |
+| `aff01d1` | **Publish.** Written by the game's `sync.js publish` from merged game `main` `d109b73`: the 38 approved records become `integrated` and no other record changes. `story/game-integration.json` names `d109b73`, storyboard `4e59bec`, content `4f7d5842133c`: 612 images + 96 conditional references. |
+| `4479bcd` | **Death export statuses.** The four Chapter 8 statuses become `integrated`. |
+| `e59a585` | **Manifest destinations.** `ch8-art-integration.mjs --apply`: the 38 destinations follow the moved previews; `--check` passes. |
+| `8c953a4` | **Chapter 6 inventory register.** `integratedByGame` becomes `d109b73`, the build the report now names. Each of the nine demands is in that report at its SHA-256. |
+
+No PNG, chapter file or layout changed. B04a, the emptied bottle return, stays a conditional reference and is not an art record. `qa-ch8` needed no change, because it already accepts exactly two states: approved with no path, or integrated as the game report proves. Three negative controls each fail both `qa-ch8` and check-canon: a wrong SHA-256 in the report, a record missing from the report, and an approved record with a path.
+
+**Verification** at `8c953a4` (local, every `storyboard-review.yml` step, 26/26, Chromium + Firefox):
+
+| Suite | Result |
+|---|---|
+| check-canon | OK (game build `d109b73`, storyboard `4e59bec`, 612 images; 583 integrated, 28 approved, 31 reused) |
+| `qa-ch8` | activation 17, artwork 361, graph 212, signs 124 |
+| `ch8-art-integration --check`, `ch7-art-integration --check`, `ch6-art-integration --check` | OK |
+| `qa-ch7-artwork`, `qa-ch6-artwork`, `qa-ch6-inventory`, Chapter 5 suites | pass |
+| qa-sync, the Chapter 3 guards, qa-smoke | pass |
+| death export | 41 entries |
+| qa-browser, qa-timeline, qa-ch5-browser | 30/30, 136/136, 28/28 |
+| qa-ch6-artwork-browser, qa-artwork-preview | 22/22, 64/64 |
+| art-lab pages-site, art-lab browser | 70, 106 |
+
+**After the owner approves:**
+
+1. Merge this PR normally. Its `main` publishes the reconciled storyboard to Pages.
+2. Re-pin the game reconciliation PR to the merge commit (game docs/117 section 13), rerun its checks and merge it. That redeploys the public game with the same story and images.
