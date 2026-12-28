@@ -70,10 +70,10 @@ async function run(name, base) {
   await page.goto(url);
   await ready(page, 29);
   const options = await page.evaluate(() => Array.from(document.querySelectorAll('#chapterSelect option')).map((o) => [o.value, o.textContent]));
-  check(b, 'header dropdown: all nine manifest chapters including Chapter 8 narrative draft, in order', JSON.stringify(options) === JSON.stringify([['0', 'Prologue — The Last Good Day'], ['1', 'Chapter 1 — House of Tomorrow'], ['2', 'Chapter 2 — Biology Park'], ['3', "Chapter 3 — The People's Pavilion"], ['4', 'Chapter 4 — Something Old, Something Sold'], ['5', 'Chapter 5 — For Your Protection'], ['6', 'Chapter 6 — At Your Service'], ['7', 'Chapter 7 — Going Nowhere'], ['8', 'Chapter 8 — There Goes the Neighborhood']]), options);
+  check(b, 'header dropdown: all nine manifest chapters, in order', JSON.stringify(options) === JSON.stringify([['0', 'Prologue — The Last Good Day'], ['1', 'Chapter 1 — House of Tomorrow'], ['2', 'Chapter 2 — Biology Park'], ['3', "Chapter 3 — The People's Pavilion"], ['4', 'Chapter 4 — Something Old, Something Sold'], ['5', 'Chapter 5 — For Your Protection'], ['6', 'Chapter 6 — At Your Service'], ['7', 'Chapter 7 — Going Nowhere'], ['8', 'Chapter 8 — There Goes the Neighborhood']]), options);
   await choose(page, 8, 60);
   const ch8Heading = await page.textContent('#chapterTitle');
-  check(b, 'Chapter 8 opens all 60 narrative-only nodes including the front door', ch8Heading.includes('Chapter 8') && ch8Heading.includes('draft') && await page.evaluate(() => Array.from(document.querySelectorAll('#nodes .node')).some(n => n.firstChild.textContent === 'ch8_front_door')), ch8Heading);
+  check(b, 'Chapter 8 opens all 60 nodes including the front door', ch8Heading.includes('Chapter 8') && ch8Heading.includes('draft') && await page.evaluate(() => Array.from(document.querySelectorAll('#nodes .node')).some(n => n.firstChild.textContent === 'ch8_front_door')), ch8Heading);
   await choose(page, 6, 174);
   const ch6Heading = await page.textContent('#chapterTitle');
   check(b, 'Chapter 6 opens all 174 narrative draft nodes (170 + the four inventory-enhancement nodes, docs/157)', ch6Heading.includes('Chapter 6') && ch6Heading.includes('draft'), ch6Heading);

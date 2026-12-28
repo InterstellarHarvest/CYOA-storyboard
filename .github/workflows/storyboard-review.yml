@@ -45,6 +45,10 @@ jobs:
         run: node tools/sync/ch7-art-integration.mjs --check
       - name: Chapter 7 artwork QA (manifest and narrative pin, register coverage, byte-exact installation, record schema, node resolution, state disjointness, conditional proposal and region composites; docs/158)
         run: node tools/storyboard/qa-ch7-artwork.mjs
+      - name: Chapter 8 artwork installation equals a fresh build from the owner-approved bindings (docs/159)
+        run: node tools/sync/ch8-art-integration.mjs --check
+      - name: Chapter 8 activation, artwork and graph QA (approved narrative rebuilt, 39 files byte-exact, every reachable state, card, gesture and die face; docs/159)
+        run: node tools/storyboard/qa-ch8.mjs
       - name: Sync tool self-test (register-art refusals, status never lowered, regression detection)
         run: node tools/sync/qa-sync.mjs
       - name: Pages Batch D staging guard (23 approved-source references; only the recorded Paper Emergency v03 -> v04 replacement, with its preserved v03 copy)
