@@ -4,15 +4,15 @@
   "game": {
     "repo": "InterstellarHarvest/out-of-order",
     "branch": "main",
-    "commit": "0d1011b67dd4edbe7c254b481d29244ce8200c05"
+    "commit": "d109b73e4e6179db25985f2e2aa453bb18a13b1b"
   },
   "storyboard": {
     "repo": "InterstellarHarvest/CYOA-storyboard",
-    "revision": "424c22ae80f4845f43cfab55528da92b74133ef1"
+    "revision": "4e59bec00ab594b3275c7eeb5f0c156dd3a38a82"
   },
   "build": {
     "channel": "preview",
-    "contentHash": "f8690faf22d9a2ce4f9f4a30588b411142db0d0d0a5a63a27e5fbe11f46b05f3",
+    "contentHash": "4f7d5842133c0d08b32e8df3a05e840fd12d79ab6809cf96928dc0e590aeb6a9",
     "chapters": [
       "prologue-00",
       "chapter-01",
@@ -21,7 +21,8 @@
       "chapter-04",
       "chapter-05",
       "chapter-06",
-      "chapter-07"
+      "chapter-07",
+      "chapter-08"
     ]
   },
   "images": [
@@ -125,6 +126,30 @@
       "key": "deathScreens:house_of_tomorrow/rest_assured",
       "path": "art/deaths/rest_assured_voluntary.png",
       "sha256": "7f469efa40548568af5dfe3c11602b9c6293282d9574caa5f36fc37113e72d9c",
+      "kind": "death-screen"
+    },
+    {
+      "key": "deathScreens:neighborhood/ch8_breaking_news",
+      "path": "art/deaths/ch8_breaking_news.png",
+      "sha256": "03dafe868e18e8969953ab034388b2fc1bd93d9277ff6d79d2d47c2d6e87034f",
+      "kind": "death-screen"
+    },
+    {
+      "key": "deathScreens:neighborhood/ch8_deposit_received",
+      "path": "art/deaths/ch8_deposit_received.png",
+      "sha256": "7d49b124e8449a874f08397242c319158b6803ea83fc64c99461904bb63da252",
+      "kind": "death-screen"
+    },
+    {
+      "key": "deathScreens:neighborhood/ch8_no_interruption",
+      "path": "art/deaths/ch8_no_interruption.png",
+      "sha256": "9124063f49d2b9d3d8cf8a0081d4c3b9249000cb54802e82f5ec77037ba63bc4",
+      "kind": "death-screen"
+    },
+    {
+      "key": "deathScreens:neighborhood/ch8_surface_restored",
+      "path": "art/deaths/ch8_surface_restored.png",
+      "sha256": "758725c5bc7219e5266137b2b24c6c8bd3f34da2bf117e360456ee39f6b16e02",
       "kind": "death-screen"
     },
     {
@@ -410,6 +435,72 @@
       "kind": "focus"
     },
     {
+      "key": "focus:neighborhood/bottle_return",
+      "path": "art/focus/neighborhood/bottle_return.png",
+      "sha256": "5d3a4a8fe61ec958552bc44dec708e178da00cecc801c52af591805d055c82e5",
+      "kind": "focus"
+    },
+    {
+      "key": "focus:neighborhood/bridge_control",
+      "path": "art/focus/neighborhood/bridge_control.png",
+      "sha256": "99a050d28e193df89949c6355912b63475d2c9b246dec7d40768c9f77e5de88a",
+      "kind": "focus"
+    },
+    {
+      "key": "focus:neighborhood/irrigation_detector",
+      "path": "art/focus/neighborhood/irrigation_detector.png",
+      "sha256": "1fd4a0727b43517361be850c24f96218e933ef53f887f7dab39658c61ab633ff",
+      "kind": "focus"
+    },
+    {
+      "key": "focus:neighborhood/lighting_control",
+      "path": "art/focus/neighborhood/lighting_control.png",
+      "sha256": "582d0e550aa70e8a1496ab78001e547475b482d805832081a888b5fa48ed5295",
+      "kind": "focus"
+    },
+    {
+      "key": "focus:neighborhood/news_headline",
+      "path": "art/focus/neighborhood/news_headline.png",
+      "sha256": "b532dd7647f0e04a3e8aabb522ab1e053cd1d378bb232b19fe9321cd1ef4fb55",
+      "kind": "focus"
+    },
+    {
+      "key": "focus:neighborhood/news_sample",
+      "path": "art/focus/neighborhood/news_sample.png",
+      "sha256": "13756be12bcfaaa66ac34244d57ebeef3b7fd19a9b0a97cfcc1a89d8b9366b96",
+      "kind": "focus"
+    },
+    {
+      "key": "focus:neighborhood/pavement_reconditioner",
+      "path": "art/focus/neighborhood/pavement_reconditioner.png",
+      "sha256": "bec3d2754f24185ef9b4bab25cfc44de36f2676e37fe4d2d2c8eae82f494b76d",
+      "kind": "focus"
+    },
+    {
+      "key": "focus:neighborhood/post_box",
+      "path": "art/focus/neighborhood/post_box.png",
+      "sha256": "e9fb1a64441ac06543019409e34b80b47b7c3db8a6e9c35ee2e002bc9e2836fd",
+      "kind": "focus"
+    },
+    {
+      "key": "focus:neighborhood/refuse_label",
+      "path": "art/focus/neighborhood/refuse_label.png",
+      "sha256": "fe3a3a3475caeb2415d6befdd88a98c0541952473d11c73ff72a2352f0382bf1",
+      "kind": "focus"
+    },
+    {
+      "key": "focus:neighborhood/repair_exchange",
+      "path": "art/focus/neighborhood/repair_exchange.png",
+      "sha256": "cfa9cc3c91c546b9a1f3f4ea9f1366d162b58e9483d301d5a92b4f7acfe6b0a4",
+      "kind": "focus"
+    },
+    {
+      "key": "focus:neighborhood/service_indicators",
+      "path": "art/focus/neighborhood/service_indicators.png",
+      "sha256": "e86c4ef0a5777c912a5ffd1c526c8a825685f1efbb708fd469bfacea2456d804",
+      "kind": "focus"
+    },
+    {
       "key": "focus:transportation/car_toilet/convenience",
       "path": "art/focus/transportation/car_toilet/convenience.png",
       "sha256": "fbd7c884e131574c7d98030d2123c201122334ff47a1569a5f3b4b84757c6a41",
@@ -617,6 +708,42 @@
       "key": "items:ch7_single_journey_ticket#slot",
       "path": "art/items/transportation/ch7_single_journey_ticket_slot.png",
       "sha256": "24025fa61d0a171dd1688081144750820e3068425cbd30db53ca918389445b36",
+      "kind": "item-slot"
+    },
+    {
+      "key": "items:ch8_evening_bulletin#inspect",
+      "path": "art/items/neighborhood/ch8_evening_bulletin_inspect.png",
+      "sha256": "7d19c34b6c78a86be8a26aace32e8b33494ebf0e940b45636c7b9dd5a3af64e7",
+      "kind": "item-inspect"
+    },
+    {
+      "key": "items:ch8_evening_bulletin#slot",
+      "path": "art/items/neighborhood/ch8_evening_bulletin_slot.png",
+      "sha256": "e62b6b62c9b11a9d64aa4a79ffe5acb89fac4129693b1ebcb301fafd0c2ef384",
+      "kind": "item-slot"
+    },
+    {
+      "key": "items:ch8_household_washer#inspect",
+      "path": "art/items/neighborhood/ch8_household_washer_inspect.png",
+      "sha256": "a96c29d10dbb4ed84dd8f3aa2cb60235a079b52834c247bb487f2f85416d9fad",
+      "kind": "item-inspect"
+    },
+    {
+      "key": "items:ch8_household_washer#slot",
+      "path": "art/items/neighborhood/ch8_household_washer_slot.png",
+      "sha256": "b2691ee17762f05d85c7512b6ae946e6f2738e0db19a41e14d440eb4cba750e5",
+      "kind": "item-slot"
+    },
+    {
+      "key": "items:ch8_local_service_token#inspect",
+      "path": "art/items/neighborhood/ch8_local_service_token_inspect.png",
+      "sha256": "692c35387934e55a37d476f8dee9dd45293a41d51b16b71ed735bd0ca1f5bb56",
+      "kind": "item-inspect"
+    },
+    {
+      "key": "items:ch8_local_service_token#slot",
+      "path": "art/items/neighborhood/ch8_local_service_token_slot.png",
+      "sha256": "0a312c82a9d7049a5703025af613df1891d5a0721409997e1c205a3902641151",
       "kind": "item-slot"
     },
     {
@@ -2138,6 +2265,108 @@
       "kind": "scene-overlay"
     },
     {
+      "key": "scenes:neighborhood/arrival_terminal",
+      "path": "art/scenes/neighborhood/arrival_terminal.png",
+      "sha256": "4158003a1d495b5a29b510a65f3377270e1e1a373eb6e08f3f115f9fe512d180",
+      "kind": "scene"
+    },
+    {
+      "key": "scenes:neighborhood/automatic_grocer",
+      "path": "art/scenes/neighborhood/automatic_grocer.png",
+      "sha256": "dac54d3f01d339faed1d81615995d82d6e4ce7d1dff9615d1c6133f5a2421baf",
+      "kind": "scene"
+    },
+    {
+      "key": "scenes:neighborhood/household_service_truck",
+      "path": "art/scenes/neighborhood/household_service_truck.png",
+      "sha256": "3c101690f357dfe4437def466393ad02799764c17c6b5cf45fa80a491c5e1347",
+      "kind": "scene"
+    },
+    {
+      "key": "scenes:neighborhood/last_houses",
+      "path": "art/scenes/neighborhood/last_houses.png",
+      "sha256": "ea96185e68ac8825019799299589bfd63a2d12ca79e80f9a528d2fed81f41fd2",
+      "kind": "scene"
+    },
+    {
+      "key": "scenes:neighborhood/local_shops",
+      "path": "art/scenes/neighborhood/local_shops.png",
+      "sha256": "5ce7a239d4338b196d7d1346af736d6396721582689fc7c1d3397db5a8ca1399",
+      "kind": "scene"
+    },
+    {
+      "key": "scenes:neighborhood/neighbor_garden",
+      "path": "art/scenes/neighborhood/neighbor_garden.png",
+      "sha256": "d8db8b3230d01965399b571190deb2fc4cad217c67a59707a604cfc962318fb1",
+      "kind": "scene"
+    },
+    {
+      "key": "scenes:neighborhood/neighbor_gate",
+      "path": "art/scenes/neighborhood/neighbor_gate.png",
+      "sha256": "06a602af533b690e5eded13299b84966ee28fbe1dbf64feb7c135fb26a25d35e",
+      "kind": "scene"
+    },
+    {
+      "key": "scenes:neighborhood/newspaper_distributor",
+      "path": "art/scenes/neighborhood/newspaper_distributor.png",
+      "sha256": "d0343f66812f815e962922b5ea0ea62149bd2f479099f808ad9901313c34bbc5",
+      "kind": "scene"
+    },
+    {
+      "key": "scenes:neighborhood/next_block",
+      "path": "art/scenes/neighborhood/next_block.png",
+      "sha256": "7da5ac2f51ea773626220fde4305e6649a5df096e9ca33fdc71c4df89fbe7567",
+      "kind": "scene"
+    },
+    {
+      "key": "scenes:neighborhood/own_front_door",
+      "path": "art/scenes/neighborhood/own_front_door.png",
+      "sha256": "f650100fd1b02258d15db04b40edcffb332422afadd386afdb195a387aff4b72",
+      "kind": "scene"
+    },
+    {
+      "key": "scenes:neighborhood/pavement_works",
+      "path": "art/scenes/neighborhood/pavement_works.png",
+      "sha256": "0deccde40b47d12113c3eaef41361f34505ccec711d29049d5e62119dcb61d67",
+      "kind": "scene"
+    },
+    {
+      "key": "scenes:neighborhood/pedestrian_crossing",
+      "path": "art/scenes/neighborhood/pedestrian_crossing.png",
+      "sha256": "f6c75dd2364e80dd0cc6df9e755b938204db1736a66fc7777d8d081008d8fe8c",
+      "kind": "scene"
+    },
+    {
+      "key": "scenes:neighborhood/residential_houses",
+      "path": "art/scenes/neighborhood/residential_houses.png",
+      "sha256": "39a062c71ce254b2415b321612d7855fbad7c7b3be4d65656128309dc2638e7d",
+      "kind": "scene"
+    },
+    {
+      "key": "scenes:neighborhood/residential_lane",
+      "path": "art/scenes/neighborhood/residential_lane.png",
+      "sha256": "6dc8ae290bb01cf6e020b93c618aba61cb9c89e6408c2c41a0c75a9deb7ded5a",
+      "kind": "scene"
+    },
+    {
+      "key": "scenes:neighborhood/service_footway",
+      "path": "art/scenes/neighborhood/service_footway.png",
+      "sha256": "fad04a2b371257b895c336581da6ce27b7b86950c453bc2814540bc93bf85729",
+      "kind": "scene"
+    },
+    {
+      "key": "scenes:neighborhood/street_lighting",
+      "path": "art/scenes/neighborhood/street_lighting.png",
+      "sha256": "0b22992c16344b684fd6eccae00636acb851714ed0d54695e5785084fb0edc45",
+      "kind": "scene"
+    },
+    {
+      "key": "scenes:neighborhood/utility_crossing",
+      "path": "art/scenes/neighborhood/utility_crossing.png",
+      "sha256": "0f1f9e00dd4ab9a572b779a9a2045f6c9d9c728490a5b26e0494b7324d469143",
+      "kind": "scene"
+    },
+    {
       "key": "scenes:pavilion_reboot/arrival",
       "path": "art/scenes/pavilion_reboot/arrival.png",
       "sha256": "37d0b189fda18ad6659b0fae1f214145acd4ec67595c5e5a520917d6a7cbd478",
@@ -3536,6 +3765,12 @@
       "sha256": "afc5ba21cf2b472a762538ee9bbeb8ae571f64e27815d36a3849fd9ba5dd6846",
       "kind": "focus-reference",
       "dispatch": "art/grand_bellevue.conditional-art.json"
+    },
+    {
+      "path": "art/focus/neighborhood/bottle_return/states/bottle_return_empty.png",
+      "sha256": "1dbc4d0f3c6a63916586b4ec3644968e6517e94c776f524a4b959acedb5e9c22",
+      "kind": "focus-reference",
+      "dispatch": "art/neighborhood.conditional-art.json"
     },
     {
       "path": "art/portraits/grand_bellevue/backgrounds/states/boiler_inspection_hold_close.png",
