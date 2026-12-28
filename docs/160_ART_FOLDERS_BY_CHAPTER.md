@@ -37,8 +37,10 @@ Approval receipts, registers and earlier documents keep the old names. They desc
 
 ## 3. Reviewed game build
 
-@@GAMEBUILD@@
+The published report (`story/game-integration.json`) is game commit `dbc7fd41` on `agent/art-chapter-folders-20261227`, content `6917da6d3c78` (main: `4f7d5842133c`). It consumed `2854ba6a`, the first commit here. The commits after it change only that report, its stamps and this record, so `story/` as the game reads it is the same.
 
 ## 4. Validation
 
-@@VALIDATION@@
+All 26 steps of the storyboard review run pass locally at the published report: canon check, sync self-test, Chapter 5 to 8 suites, the installation manifests rebuilt and compared, death export, viewer, timeline (136), artwork preview (64), Chapter 6 artwork in the browser (22) and the Prologue art lab.
+
+All 615 moved preview files are pure renames in git (100% identical).
