@@ -27,6 +27,7 @@ import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { register, previewPath } from './register-art.mjs';
 import { artRecords, decodePng, readJson, writeJson, ch7NarrativeAsBound, gameIntegration } from './lib.mjs';
+import { artNow } from './art-layout.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const R = (p) => path.join(ROOT, p);
@@ -125,8 +126,8 @@ export function buildInstall() {
   const sceneIds = new Set(B.scenes.map((s) => s.id));
   const pathOf = {}; // scene/state key -> suggestedFilename (reuse resolves to its target)
   for (const sc of B.scenes) {
-    pathOf['scenes:' + sc.id] = 'art/scenes/transportation/' + leaf(sc.id) + '.png';
-    for (const st of sc.states || []) pathOf['scenes:' + sc.id + '#states:' + st.id] = 'art/scenes/transportation/states/' + leaf(sc.id) + '_' + st.id + '.png';
+    pathOf['scenes:' + sc.id] = artNow('art/scenes/transportation/' + leaf(sc.id) + '.png');
+    for (const st of sc.states || []) pathOf['scenes:' + sc.id + '#states:' + st.id] = artNow('art/scenes/transportation/states/' + leaf(sc.id) + '_' + st.id + '.png');
   }
   const target = (ref) => { const k = 'scenes:' + ref.replace('#', '#'); if (!pathOf[k]) problems.push('reuse target ' + ref + ' is not a plan record'); return k; };
   for (const sc of B.scenes) if (sc.reuseOf) pathOf['scenes:' + sc.id] = pathOf[target(sc.reuseOf)];
@@ -148,7 +149,7 @@ export function buildInstall() {
       const ps = src(sc.portraitBackground.file, 'scenes:' + sc.id + '#portraitBackground');
       if (ps) {
         rec.portraitBackground = { title: sc.portraitBackground.title, kind: 'portrait-background', status: 'not-started', dimensions: '564x278', assetPath: null,
-          suggestedFilename: 'art/scenes/transportation/' + leaf(sc.id) + '_portrait_background.png', prompt: prompt(ps, '564x278 opaque', '1x'),
+          suggestedFilename: artNow('art/scenes/transportation/' + leaf(sc.id) + '_portrait_background.png'), prompt: prompt(ps, '564x278 opaque', '1x'),
           notes: 'OWNER-APPROVED CHAPTER 7 SELECTION — ' + provenance(ps) + ' Independently authored opaque conversation background behind the separate binary-alpha NPC foreground; the review composite is not installed.' };
         entries.push({ key: 'scenes:' + sc.id + '#portraitBackground', s: ps, what: 'portrait-background' });
       }
@@ -175,7 +176,7 @@ export function buildInstall() {
     if (!B.scenes.find((x) => x.id === p.backgroundScene)?.portraitBackground) problems.push(p.key + ': background scene has no portraitBackground');
     const elsewhere = nodes.filter((id) => chapter.nodes[id].scene !== p.backgroundScene);
     records.portraits[p.key] = { title: p.title, kind: 'portrait', status: 'not-started', dimensions: '564x278', assetPath: null,
-      suggestedFilename: 'art/portraits/transportation/' + speaker + '.png', foregroundFormat: 'transparent-rgba-png', portraitBackgroundScene: p.backgroundScene,
+      suggestedFilename: artNow('art/portraits/transportation/' + speaker + '.png'), foregroundFormat: 'transparent-rgba-png', portraitBackgroundScene: p.backgroundScene,
       prompt: prompt(s, '564x278 transparent RGBA, hard 0/255 alpha', '1x'),
       notes: 'OWNER-APPROVED CHAPTER 7 SELECTION — ' + provenance(s) + ' Shown over scenes:' + p.backgroundScene + '#portraitBackground. Dialogue nodes (' + nodes.length + '): ' + nodes.join(', ') + '.'
         + (elsewhere.length ? ' The conversation also continues in ' + [...new Set(elsewhere.map((id) => chapter.nodes[id].scene))].join(', ') + ' (' + elsewhere.join(', ') + ') over the same approved background: the only one selected for this speaker.' : '') };
@@ -190,7 +191,7 @@ export function buildInstall() {
       if (!s) continue;
       for (const id of nodes) if (chapter.nodes[id].scene !== scene) problems.push(p.key + ': ' + id + ' is in ' + chapter.nodes[id].scene + ', which has no view');
       views[scene] = { title: v.title, kind: 'portrait-view', status: 'not-started', dimensions: '564x278', assetPath: null,
-        suggestedFilename: 'art/portraits/transportation/' + speaker + '_' + leaf(scene) + '.png', prompt: prompt(s, '564x278 opaque complete conversation view', '1x'),
+        suggestedFilename: artNow('art/portraits/transportation/' + speaker + '_' + leaf(scene) + '.png'), prompt: prompt(s, '564x278 opaque complete conversation view', '1x'),
         notes: 'OWNER-APPROVED CHAPTER 7 SELECTION — ' + provenance(s) + ' Dialogue nodes (' + nodes.length + '): ' + nodes.join(', ') + '.' };
       entries.push({ key: 'portraits:' + p.key + '#views:' + scene, s, what: 'portrait-view' });
     }
@@ -204,7 +205,7 @@ export function buildInstall() {
     const nodes = nodesOf(chapter, (n) => n.mode === 'focus' && n.focus === f.id);
     if (!nodes.length) problems.push('focus ' + f.id + ' is not shown by any node');
     records.focus[f.id] = { title: f.title, kind: 'focus', status: 'not-started', dimensions: '564x278', assetPath: null,
-      suggestedFilename: 'art/focus/' + f.id + '.png', prompt: prompt(s, '564x278 opaque', '1x'),
+      suggestedFilename: artNow('art/focus/' + f.id + '.png'), prompt: prompt(s, '564x278 opaque', '1x'),
       notes: 'OWNER-APPROVED CHAPTER 7 SELECTION — ' + provenance(s) + ' Focus node: ' + nodes.join(', ') + '. This image is the default. Registry dimensions corrected from the obsolete 565x451 placeholder to the Focus A runtime size 564x278 (game/js/stage.js ART_SPEC; storyboard docs/108; Chapter 6 focus policy).'
         + (f.references || []).map((r) => ' APPROVED / PRESERVED alternate ' + r.id + ' (no artwork key; game-owned, ' + PROPOSAL + '): ' + (r.unbound ? 'UNBOUND — ' + r.unbound : 'bound.')).join('') };
     entries.push({ key: 'focus:' + f.id, s, what: 'focus' });
@@ -216,7 +217,7 @@ export function buildInstall() {
       const s = src(file, 'items:' + it.id + '#' + v);
       if (!s) continue;
       rec[v] = { title: it.name + ' — ' + v.toUpperCase(), kind, status: 'not-started', dimensions: size, assetPath: null,
-        suggestedFilename: 'art/items/transportation/' + it.id + '_' + v + '.png', prompt: prompt(s, fmt, '1x'), notes: 'OWNER-APPROVED CHAPTER 7 SELECTION — ' + provenance(s) };
+        suggestedFilename: artNow('art/items/transportation/' + it.id + '_' + v + '.png'), prompt: prompt(s, fmt, '1x'), notes: 'OWNER-APPROVED CHAPTER 7 SELECTION — ' + provenance(s) };
       entries.push({ key: 'items:' + it.id + '#' + v, s, what: kind });
     }
     records.items[it.id] = rec;
@@ -226,7 +227,7 @@ export function buildInstall() {
     if (!s) continue;
     if (!n || n.endingArt !== d.id || n.deathPopup?.artRef !== d.id) problems.push(d.id + ': node ' + d.node + ' does not name this ending art');
     records.deathScreens[d.id] = { title: d.title, kind: 'death-screen', status: 'not-started', dimensions: '314x206', assetPath: null,
-      suggestedFilename: 'art/deaths/' + leaf(d.id) + '.png', prompt: prompt(s, '314x206 opaque', '2x (the approved death-popup illustration scale)'),
+      suggestedFilename: artNow('art/deaths/' + leaf(d.id) + '.png'), prompt: prompt(s, '314x206 opaque', '2x (the approved death-popup illustration scale)'),
       notes: 'OWNER-APPROVED CHAPTER 7 SELECTION — ' + provenance(s) + ' Fatal node ' + d.node + ' (deathPopup "' + (n?.deathPopup?.title || '') + '"); no baked popup, no protagonist face.',
       selectedSource: { repository: B.sourceRepo, branch: B.sourceRef, path: s.rel, gitBlob: s.blob, sha256: s.sha256, dimensions: '314x206' } };
     entries.push({ key: 'deathScreens:' + d.id, s, what: 'death-screen' });
@@ -236,7 +237,7 @@ export function buildInstall() {
   for (const r of refs) {
     r.s = src(r.file, 'reference ' + r.id);
     r.dest = B.conditionalReferenceDir + (r.surface === 'focus' ? r.base.split('/').slice(1).join('/') + '/' : leaf(r.base) + '/') + r.id + '.png';
-    r.path = r.surface === 'focus' ? 'art/focus/' + r.base + '/states/' + r.id + '.png' : 'art/scenes/transportation/conditional/' + r.id + '.png';
+    r.path = artNow(r.surface === 'focus' ? 'art/focus/' + r.base + '/states/' + r.id + '.png' : 'art/scenes/transportation/conditional/' + r.id + '.png');
     if (!sceneIds.has(r.base) && r.surface === 'scene') problems.push(r.id + ': base ' + r.base + ' is not a plan scene');
   }
   // Reconciliation (Chapter 6 precedent, docs/156 section 7): a record the game build integration report proves is built

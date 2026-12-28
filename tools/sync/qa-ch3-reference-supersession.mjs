@@ -78,7 +78,7 @@ assert.equal(digest(v03), S.historicalSha256); assert.equal(digest(v04), S.curre
 // build (after the integration-status reconciliation), and notes naming both hashes. Both states are built explicitly,
 // whatever the repository holds now.
 {
-  const PATH = 'art/scenes/pavilion_reboot/paper_emergency.png', PREVIEW = 'assets/selected/' + PATH;
+  const PATH = 'art/scenes/Ch3_the_peoples_pavilion/restroom/paper_emergency.png', PREVIEW = 'assets/selected/' + PATH;
   const GAME = { repo: 'InterstellarHarvest/out-of-order', branch: 'agent/example', commit: 'c'.repeat(40) };
   const state = (status, assetPath) => { const a = clone(art); a.scenes[S.record].status = status; a.scenes[S.record].assetPath = assetPath; return a; };
   const report = (images, game = GAME) => Buffer.from(JSON.stringify({ schema: 'cyoa-game-integration-v1', game, images }));
@@ -96,7 +96,7 @@ assert.equal(digest(v03), S.historicalSha256); assert.equal(digest(v04), S.curre
   refused(integrated({ images: used(S.historicalSha256) }), /did not use exactly/); ok('integrated by a build that used v03 bytes fails');
   refused(integrated({ images: used(S.currentSha256, 'art/scenes/other.png') }), /did not use exactly/); ok('integrated at another path than the game used fails');
   refused(integrated({ images: used().concat(used(S.historicalSha256)) }), /did not use exactly/); ok('a report listing the record twice fails');
-  refused(integrated({ a: state('integrated', 'art/scenes/pavilion_reboot/elsewhere.png'), images: used(S.currentSha256, 'art/scenes/pavilion_reboot/elsewhere.png') }), /exactly its suggestedFilename/);
+  refused(integrated({ a: state('integrated', 'art/scenes/Ch3_the_peoples_pavilion/restroom/elsewhere.png'), images: used(S.currentSha256, 'art/scenes/Ch3_the_peoples_pavilion/restroom/elsewhere.png') }), /exactly its suggestedFilename/);
   ok('integrated at a path other than its suggestedFilename fails');
   refused(integrated({ game: { ...GAME, repo: 'InterstellarHarvest/CYOA' }, p: moved({ ...GAME, repo: 'InterstellarHarvest/CYOA' }) }), /must name InterstellarHarvest\/out-of-order/);
   ok('a report from another repository fails');
