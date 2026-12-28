@@ -1,0 +1,23 @@
+# Chapter 9 — Narrative production register
+
+Working title: Home, Sweet Home (proposal). Status: initial creative direction / 09.01–09.02 opening pending owner feedback. No approved Chapter 9 graph or ending. Branch `narrative/ch09-finale-review-20261228` from verified storyboard main.
+
+| Scope | Concept | Status |
+| --- | --- | --- |
+| 09.01–09.02 | Actual front door, ordinary entry | Proposed in checkpoint; direct E03 closed exterior reuse; no item or roll |
+| Hall | Domestic arrival and notice already delivered | Candidate; no occupant identity, no identity gate |
+| Living room | Familiar belongings, employment/household status | Candidate |
+| Kitchen | Everyday food and account/utility problem | Candidate |
+| Utility cupboard | Manual remedies and safe no-item alternate | Candidate |
+| Bathroom | Ordinary toilet, last obstacle from household services | Candidate |
+| Resolution | Success vs unexplained completion/denial vs ellipsis vs surviving frustration | Owner decision required; not finalized |
+| Fatalities | Clothes press, utility pressure test, alternate space-saving furniture | Candidate only; choose distinct justified optional incidents, no quota |
+
+## Continuity / state
+All held inventory, marks and inherited flags preserved on entry, no effects. Initial audit: CH9_CONTINUITY_AUDIT.md. No current inventory count inferred from stale Ch7 tally. Do not claim old Chapter 3 items are actually obtainable in active reboot or player currently has anything. No actual household role, occupant or family determined. Ch8 forwarding is request only; never duplicate, restore, or invent delivery using the request flag. Check actual possession and explicit item marks in drafted interactions. Every optional USE/SHOW requires an independent zero-item, zero-roll surviving completion route. Track consumption, retention and shared attempts across cards and USE/SHOW.
+
+## Visual / scope
+Reuse existing approved E03 `neighborhood/own_front_door` exactly; no new art generated or selected. Potential four to five interior main scenes, limited focus close-ups only where a useful device/mechanism is visible, state variants only when necessary; no NPC portrait commissioned. Current size contracts in docs/105 and Ch8 handoff. No death imagery or popup copy approved. No canonical chapter graph, manifest, catalog, earlier chapter, engine, activation or deployment changes in this initial planning checkpoint.
+
+## Validation
+Both repository heads confirmed at handoff and current report content hash prefix matches. Required handoff files read (fallback CH8_ARTWORK_PMO_HANDOFF.md in chapter directory). Chapter 7 large graph reconstructed from line ranges and parsed; parent chapter JSONs parsed. A proposal only: graph/QA validation will begin with first coherent authored batch. Keep actual graph synchronized with approved decisions, never finalize terminal/merge/deploy before Nate authorizes.
