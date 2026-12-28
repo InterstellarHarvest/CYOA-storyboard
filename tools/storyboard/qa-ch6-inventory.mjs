@@ -37,6 +37,7 @@ import { fileURLToPath } from 'node:url';
 import zlib from 'node:zlib';
 import crypto from 'node:crypto';
 import { ch6NarrativeAsBound, CH6_ENHANCEMENT_RECORD, gameIntegration } from '../sync/lib.mjs';
+import { artNow } from '../sync/art-layout.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const J = (p) => JSON.parse(fs.readFileSync(path.join(ROOT, p), 'utf8'));
@@ -148,7 +149,7 @@ const cardInto = (node, target) => N[node].choices.filter((c) => [c.to, c.pass?.
       const r = a?.[side], k = 'items:' + id + '#' + side, d = REG.demands.find((x) => x.key === k), p = preview.images[k];
       const pending = 'assets/selected/pending-integration/items/' + id + '/' + side + '.png';
       const integrated = r?.status === 'integrated';
-      ok(r && r.dimensions === dim && r.kind === 'item-' + side && r.suggestedFilename === 'art/items/catering/' + id + '_' + side + '.png'
+      ok(r && r.dimensions === dim && r.kind === 'item-' + side && r.suggestedFilename === 'art/items/Ch6_at_your_service/' + id + '_' + side + '.png'
         && ((r.status === 'approved' && r.assetPath === null)
           || (integrated && r.assetPath === r.suggestedFilename && INTEG.byKey.get(k)?.path === r.assetPath && INTEG.byKey.get(k)?.sha256 === approvedSha(r))),
         id + ' ' + side + ': at its catering path, ' + dim + '; approved with no path, or integrated at it as the game report proves');
@@ -160,7 +161,7 @@ const cardInto = (node, target) => N[node].choices.filter((c) => [c.to, c.pass?.
           && p.source.repo === INTEG.game?.repo && p.source.commit === INTEG.game?.commit && p.source.path === r.suggestedFilename
         : p.file === pending && p.source.path === d.selection.file && p.source.commit === d.selection.commit),
         k + ': registered byte-for-byte (register-art.mjs); provenance = the review commit, or once integrated the game build at its production path');
-      ok(d.gamePath === r.suggestedFilename, k + ': register gamePath = suggestedFilename');
+      ok(artNow(d.gamePath) === r.suggestedFilename, k + ': register gamePath = suggestedFilename (docs/160: the register keeps the path before the move)');
       if (integrated) ok(d.integratedByGame === INTEG.game?.commit, k + ': register integratedByGame = the game build of story/game-integration.json');
     }
   }

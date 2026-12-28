@@ -60,6 +60,14 @@
     if (!/^art\/[a-zA-Z0-9._/-]+$/.test(name) || name.includes("..")) throw new Error("Unsafe art asset path");
     return name;
   }
+  // docs/160: production art now sits in chapter and location folders; the lab's pinned copies keep the names they were
+  // reviewed with. The catalogue's paths are read through that list once, when it loads.
+  function reviewedPaths(value, reviewedAs) {
+    if (typeof value === "string") return reviewedAs[value] || value;
+    if (Array.isArray(value)) return value.map(v => reviewedPaths(v, reviewedAs));
+    if (value && typeof value === "object") return Object.fromEntries(Object.entries(value).map(([k, v]) => [k, reviewedPaths(v, reviewedAs)]));
+    return value;
+  }
   function asset(record, fallback) {
     if (fallback) return "assets/approved/" + safe(fallback);
     if (!record || !record.assetPath) return null;
@@ -672,6 +680,7 @@
       ].map(url=>fetch(url,{cache:"no-cache"})));
       if (responses.some(r=>!r.ok)) throw new Error("Cannot read public artwork, layout or font metadata");
       [data.catalog,data.index,data.controls,data.layout,data.fonts,data.exposition] = await Promise.all(responses.map(r=>r.json()));
+      data.catalog = reviewedPaths(data.catalog, data.index.catalogPaths?.reviewedAs || {});
       if (data.exposition.schema !== "cyoa-exposition-v03-public-review-v1" ||
           data.exposition.scenes.length !== 4 ||
           data.exposition.ownerVisualApproval !== "approved" ||

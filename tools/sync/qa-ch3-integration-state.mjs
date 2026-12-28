@@ -30,7 +30,7 @@ const previews = JSON.parse(R('story/artwork-preview.json')).images;
 const firstSha = (rec) => { const m = /SHA-256[^0-9a-f]{0,3}([0-9a-f]{64})/.exec(String(rec.notes || '')); return m && m[1]; };
 
 // The 29 Chapter 3 selections: every record whose production file belongs to the Pavilion reboot.
-const ch3 = artRecords(art).filter((e) => e.record && /^art\/(scenes|portraits)\/pavilion_reboot\//.test(e.record.suggestedFilename || ''));
+const ch3 = artRecords(art).filter((e) => e.record && /^art\/(scenes|portraits)\/Ch3_the_peoples_pavilion\//.test(e.record.suggestedFilename || ''));
 assert.equal(ch3.length, 29, '29 Chapter 3 selections (14 scenes, 8 conversation backgrounds, 7 poses)');
 ok('the registry holds exactly 29 Chapter 3 selections');
 

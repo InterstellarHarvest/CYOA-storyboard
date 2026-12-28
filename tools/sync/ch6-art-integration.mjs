@@ -25,6 +25,7 @@ import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { register, previewPath } from './register-art.mjs';
 import { artRecords, decodePng, readJson, writeJson, ch6NarrativeAsBound, gameIntegration } from './lib.mjs';
+import { artNow } from './art-layout.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const R = (p) => path.join(ROOT, p);
@@ -103,7 +104,7 @@ export function buildInstall() {
     const s = src(sc.file, 'scenes:' + sc.id);
     const nodes = nodesOf(chapter, (n) => n.scene === sc.id);
     const rec = { title: sc.title, kind: 'scene', status: 'not-started', dimensions: '314x206', assetPath: null,
-      suggestedFilename: 'art/scenes/catering/' + leaf(sc.id) + '.png', prompt: prompt(sc.register, '314x206 opaque', '4x'),
+      suggestedFilename: artNow('art/scenes/catering/' + leaf(sc.id) + '.png'), prompt: prompt(sc.register, '314x206 opaque', '4x'),
       notes: 'OWNER-APPROVED CHAPTER 6 SELECTION — ' + provenance(s, sc.register) + ' Nodes (' + nodes.length + '): ' + nodes.join(', ') + '.'
         + (sc.baseDecision ? ' ' + sc.baseDecision : '')
         + (sc.states ? ' Conditional states, in priority order (at most one shows; proved by tools/storyboard/qa-ch6-artwork.mjs): ' + sc.states.map((x) => x.id).join(' > ') + '; otherwise this default.' : '')
@@ -114,7 +115,7 @@ export function buildInstall() {
     if (sc.portraitBackground) {
       const p = sc.portraitBackground, ps = src(p.file, 'scenes:' + sc.id + '#portraitBackground');
       rec.portraitBackground = { title: p.title, kind: 'portrait-background', status: 'not-started', dimensions: '564x278', assetPath: null,
-        suggestedFilename: 'art/scenes/catering/' + leaf(sc.id) + '_portrait_background.png', prompt: prompt(p.register + ' background', '564x278 opaque', '1x'),
+        suggestedFilename: artNow('art/scenes/catering/' + leaf(sc.id) + '_portrait_background.png'), prompt: prompt(p.register + ' background', '564x278 opaque', '1x'),
         notes: 'OWNER-APPROVED CHAPTER 6 SELECTION — ' + provenance(ps, p.register + ' background') + ' Independently authored opaque conversation background behind the separate binary-alpha NPC foreground; the review composite is not installed.' };
       entries.push({ key: 'scenes:' + sc.id + '#portraitBackground', s: ps, what: 'portrait-background' });
     }
@@ -126,7 +127,7 @@ export function buildInstall() {
         if (st.if) selection.if = st.if;
         entries.push({ key: 'scenes:' + sc.id + '#states:' + st.id, s: ss, what: 'scene-state' });
         return { id: st.id, title: st.title, kind: 'scene-state', status: 'not-started', dimensions: '314x206', layer: 'replace', selection, assetPath: null,
-          suggestedFilename: 'art/scenes/catering/states/' + leaf(sc.id) + '_' + st.id + '.png', prompt: prompt(st.register, '314x206 opaque replacement of the whole scene', '4x'),
+          suggestedFilename: artNow('art/scenes/catering/states/' + leaf(sc.id) + '_' + st.id + '.png'), prompt: prompt(st.register, '314x206 opaque replacement of the whole scene', '4x'),
           notes: 'OWNER-APPROVED CHAPTER 6 SELECTION — ' + provenance(ss, st.register) + ' Register variant: ' + st.registerVariant + '. Priority ' + (i + 1) + ' of ' + sc.states.length + '. ' + st.decision };
       });
     }
@@ -138,7 +139,7 @@ export function buildInstall() {
     if (!B.scenes.find((x) => x.id === p.backgroundScene)?.portraitBackground) problems.push(p.key + ': background scene has no portraitBackground');
     for (const id of nodes) if (chapter.nodes[id].scene !== p.backgroundScene) problems.push(p.key + ': ' + id + ' is in ' + chapter.nodes[id].scene + ', not ' + p.backgroundScene);
     records.portraits[p.key] = { title: p.title, kind: 'portrait', status: 'not-started', dimensions: '564x278', assetPath: null,
-      suggestedFilename: 'art/portraits/catering/' + speaker + '.png', foregroundFormat: 'transparent-rgba-png', portraitBackgroundScene: p.backgroundScene,
+      suggestedFilename: artNow('art/portraits/catering/' + speaker + '.png'), foregroundFormat: 'transparent-rgba-png', portraitBackgroundScene: p.backgroundScene,
       prompt: prompt(p.register + ' foreground', '564x278 transparent RGBA, hard 0/255 alpha', '1x'),
       notes: 'OWNER-APPROVED CHAPTER 6 SELECTION — ' + provenance(s, p.register + ' foreground') + ' Shown over scenes:' + p.backgroundScene + '#portraitBackground. Dialogue nodes (' + nodes.length + '): ' + nodes.join(', ') + '.' };
     entries.push({ key: 'portraits:' + p.key, s, what: 'portrait' });
@@ -149,7 +150,7 @@ export function buildInstall() {
     if (!nodes.length) problems.push('focus ' + f.id + ' is not shown by any node');
     const bound = (f.references || []).filter((r) => !r.unbound), unbound = (f.references || []).filter((r) => r.unbound);
     records.focus[f.id] = { title: f.title, kind: 'focus', status: 'not-started', dimensions: '564x278', assetPath: null,
-      suggestedFilename: 'art/focus/' + f.id + '.png', prompt: prompt(f.register, '564x278 opaque', '1x'),
+      suggestedFilename: artNow('art/focus/' + f.id + '.png'), prompt: prompt(f.register, '564x278 opaque', '1x'),
       notes: 'OWNER-APPROVED CHAPTER 6 SELECTION — ' + provenance(s, f.register) + ' Focus node: ' + nodes.join(', ') + '. This image is the default.'
         + (bound.length ? ' APPROVED / PRESERVED conditional alternates (no artwork key; game-owned binding, ' + PROPOSAL + '): ' + bound.map((r) => r.id + ' when ' + JSON.stringify(r.if)).join('; ') + '.' : '')
         + (unbound.length ? ' APPROVED / PRESERVED, intentionally UNBOUND: ' + unbound.map((r) => r.id).join(', ') + ' — ' + unbound[0].unbound : '')
@@ -166,7 +167,7 @@ export function buildInstall() {
     const s = src(d.file, 'deathScreens:' + d.id), n = chapter.nodes[d.node];
     if (!n || n.endingArt !== d.id || n.deathPopup?.artRef !== d.id) problems.push(d.id + ': node ' + d.node + ' does not name this ending art');
     records.deathScreens[d.id] = { title: d.title, kind: 'death-screen', status: 'not-started', dimensions: '314x206', assetPath: null,
-      suggestedFilename: 'art/deaths/' + leaf(d.id) + '.png', prompt: prompt(d.register, '314x206 opaque', '2x (the approved death-popup illustration scale)'),
+      suggestedFilename: artNow('art/deaths/' + leaf(d.id) + '.png'), prompt: prompt(d.register, '314x206 opaque', '2x (the approved death-popup illustration scale)'),
       notes: 'OWNER-APPROVED CHAPTER 6 SELECTION — ' + provenance(s, d.register) + ' Fatal node ' + d.node + ' (deathPopup "' + (n?.deathPopup?.title || '') + '"). Chapter 6 is consumed by the gameplay integration (docs/156); its owner-approved popup is in the death-popup export.',
       selectedSource: { repository: B.sourceRepo, branch: B.sourceRef, path: s.rel, gitBlob: s.blob, sha256: s.sha256, dimensions: '314x206' } };
     entries.push({ key: 'deathScreens:' + d.id, s, what: 'death-screen' });

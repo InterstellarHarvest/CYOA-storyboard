@@ -57,7 +57,11 @@ for(const row of controls.files){
   if(iconFiles.has(path.basename(row.path)))assert.deepEqual([bytes.readUInt32BE(16),bytes.readUInt32BE(20)],[96,96],"glyph size "+row.path);
 }
 
-const art=JSON.parse(fs.readFileSync(path.join(root,"story/artwork.draft.json"),"utf8"));
+// The catalogue's production paths, read as the lab reads them: by the name its pinned copy was reviewed with (docs/160).
+const reviewedAs=idx.catalogPaths.reviewedAs;
+const layoutMap=new Map(JSON.parse(fs.readFileSync(path.join(root,"tools/sync/art-layout-map.json"),"utf8")).moved.map(m=>[m.to,m.from]));
+for(const [now,was] of Object.entries(reviewedAs))assert.equal(layoutMap.get(now),was,"reviewed name agrees with the art layout map "+now);
+const art=JSON.parse(fs.readFileSync(path.join(root,"story/artwork.draft.json"),"utf8"),(k,v)=>typeof v==="string"&&Object.hasOwn(reviewedAs,v)?reviewedAs[v]:v);
 // This lab audits the PINNED Prologue assets, not the entire shared chapter catalog.
 // Later chapters may add hundreds of prompts, scenes, and items without changing this audit.
 const prologue=JSON.parse(fs.readFileSync(path.join(root,"story/chapters/prologue-00.draft.json"),"utf8"));

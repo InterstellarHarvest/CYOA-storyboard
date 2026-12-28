@@ -142,7 +142,7 @@ async function run(name, base) {
   }
   // The 29 Chapter 3 selections (game docs/104): listed all together under the filter their canonical status names,
   // Approved before the integration-status reconciliation, Integrated after it, never split and never both.
-  const ch3Keys = CATALOG_REFS.filter((x) => /^art\/(scenes|portraits)\/pavilion_reboot\//.test(x.record.suggestedFilename || '')).map((x) => x.key);
+  const ch3Keys = CATALOG_REFS.filter((x) => /^art\/(scenes|portraits)\/Ch3_the_peoples_pavilion\//.test(x.record.suggestedFilename || '')).map((x) => x.key);
   const ch3Status = [...new Set(ch3Keys.map((k) => statusOf(CATALOG_REFS.find((x) => x.key === k).record)))];
   const ch3Filter = ch3Status.length === 1 && { integrated: 'Integrated', approved: 'Approved' }[ch3Status[0]];
   check(b, 'the 29 Chapter 3 selections are listed together under ' + ch3Filter + ' (their canonical status) and under no other selected filter',
@@ -188,7 +188,7 @@ async function run(name, base) {
   await openArt('GROUNDSKEEPER MACHINE - IDLE');
   f = await figures();
   check(b, 'groundskeeper: portrait background + transparent foreground composite (564x278, same box)',
-    f.length === 2 && f[0].imgs.length === 2 && /groundskeeper\/portraitBackground|portraits\/groundskeeper\/groundskeeper_background\.png/.test(f[0].imgs[0].src) && f[0].imgs.every((i) => i.nw === 564 && i.nh === 278) && sameBox(f[0].imgs), f);
+    f.length === 2 && f[0].imgs.length === 2 && /groundskeeper\/portraitBackground|scenes\/Ch2_biology_park\/planting\/groundskeeper_background\.png/.test(f[0].imgs[0].src) && f[0].imgs.every((i) => i.nw === 564 && i.nh === 278) && sameBox(f[0].imgs), f);
   await page.screenshot({ path: path.join(OUT, b + '_3_npc_composite.png') });
   await openArt('TERMINATION DRONE — CLOSED SLOT');
   f = await figures();
@@ -221,7 +221,7 @@ async function run(name, base) {
   // Gameplay PMO assigns its production path (docs/105) the viewer names that path; integrated art stays under Selected.
   await openArt('FORMAL ENTRANCE', 'Selected');
   const ch2 = await page.textContent('#details');
-  check(b, 'selected Biology Park art is visible and needs no regeneration (approved, or its production path)', /Selected and approved|art\/scenes\/biology_park\/formal_entrance\.png/.test(ch2) && !/Not generated/.test(ch2) && (await figures()).length === 1, ch2.slice(0, 400));
+  check(b, 'selected Biology Park art is visible and needs no regeneration (approved, or its production path)', /Selected and approved|art\/scenes\/Ch2_biology_park\/entrance\/formal_entrance\.png/.test(ch2) && !/Not generated/.test(ch2) && (await figures()).length === 1, ch2.slice(0, 400));
 
   // 10. Items: slot (transparent, checkerboard) + inspect.
   await page.click('#showItems');

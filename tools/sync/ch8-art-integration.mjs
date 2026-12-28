@@ -23,6 +23,7 @@ import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { register, previewPath } from './register-art.mjs';
 import { decodePng, readJson, writeJson, ch8NarrativeAsBound, gameIntegration } from './lib.mjs';
+import { artNow } from './art-layout.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const R = (p) => path.join(ROOT, p);
@@ -71,17 +72,17 @@ export function buildInstall() {
     if (s.blob !== a.gitBlob) problems.push(key + ': git blob ' + s.blob + ' != approved ' + a.gitBlob);
     if (png.width + 'x' + png.height !== a.dimensions) problems.push(key + ': ' + png.width + 'x' + png.height + ' != approved ' + a.dimensions);
     for (const n of a.nodes) if (!chapter.nodes[n]) problems.push(key + ': unknown node ' + n);
-    if (alternateOf(a)) { refs.push({ ...ALTERNATE, s, dest: REF_DIR + 'bottle_return/' + ALTERNATE.id + '.png', path: 'art/focus/' + ALTERNATE.base + '/states/' + ALTERNATE.id + '.png' }); continue; }
+    if (alternateOf(a)) { refs.push({ ...ALTERNATE, s, dest: REF_DIR + 'bottle_return/' + ALTERNATE.id + '.png', path: artNow('art/focus/' + ALTERNATE.base + '/states/' + ALTERNATE.id + '.png') }); continue; }
     const [kind, native, scale] = FORM[a.view || a.kind];
     const old = a.view ? art.items[a.key]?.[a.view] : art[a.kind]?.[a.key];
-    if (!old || old.kind !== kind || old.suggestedFilename !== a.suggestedFilename || old.dimensions !== a.dimensions) problems.push(key + ': the published brief is missing or names another kind, size or file');
+    if (!old || old.kind !== kind || old.suggestedFilename !== artNow(a.suggestedFilename) || old.dimensions !== a.dimensions) problems.push(key + ': the published brief is missing or names another kind, size or file');
     const uses = Object.entries(chapter.nodes).filter(([, n]) => (a.kind === 'scenes' ? n.scene : a.kind === 'focus' ? n.focus : a.kind === 'deathScreens' ? n.endingArt : null) === a.key).map(([id]) => id);
     if (a.kind !== 'items' && JSON.stringify(uses.slice().sort()) !== JSON.stringify(a.nodes.slice().sort())) {
       const missing = a.nodes.filter((n) => !uses.includes(n)), extra = uses.filter((n) => !a.nodes.includes(n));
       problems.push(key + ': bound nodes differ from the graph (missing ' + missing.join() + '; extra ' + extra.join() + ')');
     }
     if (a.kind === 'items' && !items[a.key]) problems.push(key + ': no such item');
-    const rec = { title: old?.title, kind, status: 'not-started', dimensions: a.dimensions, assetPath: null, suggestedFilename: a.suggestedFilename,
+    const rec = { title: old?.title, kind, status: 'not-started', dimensions: a.dimensions, assetPath: null, suggestedFilename: artNow(a.suggestedFilename),
       prompt: 'Exact owner-approved Chapter 8 ' + label(a) + '; do not regenerate, redraw, resample or re-encode. Native ' + native + ', displayed at exactly ' + scale + ' nearest-neighbour. Binding: ' + BINDINGS + '.',
       notes: 'OWNER-APPROVED CHAPTER 8 SELECTION — SHA-256 ' + s.sha256 + '. Owner-approved ' + label(a) + ' (' + BINDINGS + '; approval receipt OWNER_APPROVAL_RECEIPT.json, 2026-12-27); exact bytes from '
         + REPO + '@' + s.commit + ':' + s.rel + ' (git blob ' + s.blob + '). Its production path and integration status follow the canonical pipeline (docs/105; game docs/117, storyboard docs/159).'
@@ -100,7 +101,7 @@ export function buildInstall() {
   // The popup copy of the receipt is the authored copy, word for word (only the status word differs).
   for (const p of receipt.popupCopy) { const d = chapter.nodes[p.node]?.deathPopup || {}; for (const k of ['id', 'title', 'description', 'button', 'artRef']) if (d[k] !== p[k]) problems.push(p.node + ' popup ' + k + ' is not the approved copy'); }
   const st = art.scenes[B.reuse.key];
-  if (chapter.nodes[B.reuse.node]?.scene !== B.reuse.key || st?.assetPath !== B.reuse.assetPath || !['integrated', 'reused'].includes(st?.status) || !(st.notes || '').includes(B.reuse.sha256)) problems.push('the Chapter 7 street is not reused as approved');
+  if (chapter.nodes[B.reuse.node]?.scene !== B.reuse.key || st?.assetPath !== artNow(B.reuse.assetPath) || !['integrated', 'reused'].includes(st?.status) || !(st.notes || '').includes(B.reuse.sha256)) problems.push('the Chapter 7 street is not reused as approved');
   // Reconciliation (Chapter 7 precedent, docs/158 section 6): a record the game build integration report proves is built at
   // its production path. Until then every record stays approved with no path.
   const integ = gameIntegration(ROOT);

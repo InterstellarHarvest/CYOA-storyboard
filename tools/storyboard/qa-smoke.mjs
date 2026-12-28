@@ -7,6 +7,7 @@ import path from 'node:path';
 import vm from 'node:vm';
 import {createHash} from 'node:crypto';
 import {fileURLToPath} from 'node:url';
+import { artNow } from '../sync/art-layout.mjs';
 
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const html=fs.readFileSync(path.join(root,'tools/storyboard/index.html'),'utf8');
@@ -85,7 +86,7 @@ for(const [name,hash] of Object.entries(batch2SelectedHashes)){
   // stays recorded in the record's notes. The bytes (sha256 above) never change.
   if(record.status==='integrated'){assert.ok(['InterstellarHarvest/CYOA','InterstellarHarvest/out-of-order'].includes(preview.source.repo),'integrated preview cites the game build (repository renamed 2026-11-19): '+id);assert.equal(preview.source.path,record.assetPath,'integrated preview cites the production path: '+id);assert.ok(record.notes.includes('ed098eee6999b25d44a6b4db2ad7605e430d88c6'),'owner approval commit kept in notes: '+id);}
   else assert.equal(preview.source.commit,'ed098eee6999b25d44a6b4db2ad7605e430d88c6','exact owner approval commit: '+id);
-  if(record.status==='approved'&&record.assetPath!==null)assert.equal(record.assetPath,'art/scenes/'+id+'.png','an approved record carries only the production path assigned at integration (docs/105): '+id);
+  if(record.status==='approved'&&record.assetPath!==null)assert.equal(record.assetPath,artNow('art/scenes/'+id+'.png'),'an approved record carries only the production path assigned at integration (docs/105): '+id);
   if(record.assetPath!==null)assert.equal(preview.file,'assets/selected/'+record.assetPath,'the preview mirrors the production path: '+id);
 }
 // New batches can be generated without changing a fixed count in this test.
@@ -109,10 +110,10 @@ assert.ok(productionRecords.filter(r=>r.status==='integrated').length>=46+restAs
 assert.ok(productionRecords.filter(r=>['approved','integrated'].includes(r.status)).length>=54+Object.keys(batch2SelectedHashes).length,'legacy selections and seven Batch2 selections remain selected');
 assert.ok(productionRecords.filter(r=>['not-started','generated'].includes(r.status)).every(r=>r.assetPath==null),'unfinished or unselected records never invent production paths');
 assert.ok(['approved','integrated'].includes(artwork.scenes['biology_park/conveniences_bureau']?.status),'Chapter 2 Bureau artwork already selected');
-assert.ok([null,'art/scenes/biology_park/conveniences_bureau.png'].includes(artwork.scenes['biology_park/conveniences_bureau']?.assetPath),'Chapter 2 Bureau has no production path, or exactly the one assigned at integration (docs/105)');
-if(artwork.scenes['biology_park/conveniences_bureau']?.status==='integrated')assert.equal(artwork.scenes['biology_park/conveniences_bureau'].assetPath,'art/scenes/biology_park/conveniences_bureau.png','integrated Bureau art names its production path');
+assert.ok([null,'art/scenes/Ch2_biology_park/entrance/conveniences_bureau.png'].includes(artwork.scenes['biology_park/conveniences_bureau']?.assetPath),'Chapter 2 Bureau has no production path, or exactly the one assigned at integration (docs/105)');
+if(artwork.scenes['biology_park/conveniences_bureau']?.status==='integrated')assert.equal(artwork.scenes['biology_park/conveniences_bureau'].assetPath,'art/scenes/Ch2_biology_park/entrance/conveniences_bureau.png','integrated Bureau art names its production path');
 assert.equal(artwork.scenes['house_of_tomorrow/arrival']?.status,'integrated','Chapter 1 arrival artwork is already used in review game');
-assert.equal(artwork.scenes['house_of_tomorrow/arrival']?.assetPath,'art/scenes/house_of_tomorrow/arrival.png','selected Chapter 1 arrival production path');
+assert.equal(artwork.scenes['house_of_tomorrow/arrival']?.assetPath,'art/scenes/Ch1_house_of_tomorrow/foyer/arrival.png','selected Chapter 1 arrival production path');
 for(const record of productionRecords){
   if(record.status==='integrated')assert.ok(record.assetPath?.endsWith('.png')
       || Object.values(record.views||{}).some(v=>v.assetPath?.endsWith('.png'))
@@ -162,7 +163,7 @@ assert.equal(artwork.portraits['house:idle'].status,'integrated','opaque House i
 // docs/107 Batch B: lounge + dining views were BRIEFS (not-started, no image) until selected; owner-approved v02 selections 2026-11-18 (sha-pinned in artwork-preview.json).
 const houseBriefViews=['house_of_tomorrow/lounge','house_of_tomorrow/dining'];
 assert.ok(Object.entries(artwork.portraits['house:idle'].views).every(([k,v])=>houseBriefViews.includes(k)||(v.status==='integrated'&&v.assetPath)),'House conversation views selected');
-for(const k of houseBriefViews){const v=artwork.portraits['house:idle'].views[k];assert.ok(v&&(v.status==='not-started'?v.assetPath===null:(['approved','integrated'].includes(v.status)&&v.assetPath==='art/portraits/house/'+k.split('/')[1]+'_conversation.png')),'House '+k+' view is a brief until selected, then carries its production path');}
+for(const k of houseBriefViews){const v=artwork.portraits['house:idle'].views[k];assert.ok(v&&(v.status==='not-started'?v.assetPath===null:(['approved','integrated'].includes(v.status)&&v.assetPath==='art/portraits/Ch1_house_of_tomorrow/house/'+k.split('/')[1]+'_conversation.png')),'House '+k+' view is a brief until selected, then carries its production path');}
 assert.equal(artwork.focus['house_of_tomorrow/portrait_gallery/album'].status,'integrated','family album selected');
 assert.ok(artwork.focus['house_of_tomorrow/portrait_gallery/album'].pages.every(p=>p.status==='integrated'&&p.assetPath),'three selected album pages');
 assert.ok(artwork.scenes['house_of_tomorrow/storage'].states.every(v=>v.status==='integrated'&&v.assetPath),'all used House storage variants');

@@ -111,7 +111,7 @@ node tools/story-import/import.js                       # preview build
 
 To integrate approved art:
 
-1. Copy the selected PNG byte-exact to a production `art/` path in the game.
+1. Copy the selected PNG byte-exact to a production `art/` path in the game: `art/<type>/ChN_<title>/<location or character>/<image>.png` (docs/160).
 2. Set that `assetPath` here (the public catalog) in a normal commit.
 3. Pull the new revision.
 

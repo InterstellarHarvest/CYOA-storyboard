@@ -186,7 +186,7 @@ const firstSha = (r) => (/SHA-256[^0-9a-f]{0,3}([0-9a-f]{64})/.exec(String(r.not
 const stateOk = (key, r) => (r.status === 'approved' && r.assetPath === null)
   || (r.status === 'integrated' && r.assetPath === r.suggestedFilename && INTEG.byKey.get(key)?.path === r.assetPath && INTEG.byKey.get(key)?.sha256 === firstSha(r));
 const checkRecord = (key, r, kind, dims) => {
-  ok(r && r.kind === kind && r.dimensions === dims && stateOk(key, r) && /^art\/[a-z0-9_./-]+\.png$/.test(r.suggestedFilename || ''), key + ': ' + kind + ' ' + dims + ', approved with no path or integrated at its suggestedFilename (game report), production-style suggestedFilename');
+  ok(r && r.kind === kind && r.dimensions === dims && stateOk(key, r) && /^art\/[A-Za-z0-9_./-]+\.png$/.test(r.suggestedFilename || ''), key + ': ' + kind + ' ' + dims + ', approved with no path or integrated at its suggestedFilename (game report), production-style suggestedFilename');
   ok(r && firstSha(r) === preview[key]?.sha256, key + ': notes name the approved SHA-256 first (game approvedSha rule)');
 };
 for (const sc of B.scenes) {
