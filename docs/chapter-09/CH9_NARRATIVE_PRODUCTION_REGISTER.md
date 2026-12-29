@@ -24,3 +24,16 @@ Both repository heads confirmed at handoff and current report content hash prefi
 
 ## First editable batch — 2026-12-28
 - Nate OK'd proposed ordinary entry and chapter structure; exact opening authored, pending continued review. Hall/notice proposed, not separately approved. 09.01–09.04 (`story/chapters/chapter-09.draft.json`), five nodes, six choice cards, no fatal/check/item changes, one read-only flag `ch9_hall_notice_read`. Doorstep reuses E03; candidate `home/entrance_hall` reused for interior/threshold, no catalog registration or artwork. Read notice or bypass; both reach the temporary editorial boundary at bathroom door, not the finale. Contract and structural target audit pass. No manifest registration, earlier chapter link or runtime changes. Next: bathroom approach, establish concrete reason to investigate utility services, and design safe no-item route before drafting optional incidents.
+
+## 2026-12-29 — welcome bath draft
+
+| Beat | Draft and dependencies |
+| --- | --- |
+| 09.04–05a | Open door, wet bathroom, optional lid. New proposed home/bathroom scene. |
+| 09.06–06a | Examine taps and pull plug. Actual park_boathook via card or USE saves soaking sleeve, retained. ch9_hook_used and ch9_plug_tried. |
+| 09.07–07a | home/utility_cupboard, optional roll sets ch9_roll_read. Conditional ch8_arrival_record_seen and ch9_hall_notice_read. |
+| 09.08–08a | home/service_clock Focus A. ch9_finished_tried closes FINISHED. Free refusal always available. |
+| 09.09–09a | ch9_bath_route wet or personal for free, manual consumes one held ch8_local_service_token on confirmation and sets ch9_token_spent. Cancel preserves inventory and allows reconsideration. Both card and USE supported. |
+| 09.10 | ch9_bath_stopped, temporary review stop ch9_drain. No fatality or dice warranted by these household controls. Later voluntary hazards remain open. |
+
+16 nodes, 27 cards including temporary restart, two USE entries. Targeted graph traversal with four starting inventories covered 540 distinct node/state combinations including 200 terminal combinations, all nodes and three outcomes. Checked contract fields, item IDs, boathook retention and token consumption. No runtime or browser QA. No artwork registered.
