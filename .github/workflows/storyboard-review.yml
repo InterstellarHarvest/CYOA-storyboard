@@ -49,6 +49,8 @@ jobs:
         run: node tools/sync/ch8-art-integration.mjs --check
       - name: Chapter 8 activation, artwork and graph QA (approved narrative rebuilt, 39 files byte-exact, every reachable state, card, gesture and die face; docs/159)
         run: node tools/storyboard/qa-ch8.mjs
+      - name: Chapter 9 narrative review, conditional endings and all authored routes (not gameplay)
+        run: node tools/storyboard/qa-ch9-narrative.mjs
       - name: Sync tool self-test (register-art refusals, status never lowered, regression detection)
         run: node tools/sync/qa-sync.mjs
       - name: Pages Batch D staging guard (23 approved-source references; only the recorded Paper Emergency v03 -> v04 replacement, with its preserved v03 copy)
