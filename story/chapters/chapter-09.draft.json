@@ -5,7 +5,7 @@
   "development": {
     "status": "in-progress-narrative-review",
     "notForGameplay": true,
-    "reviewCheckpoint": "2026-12-28: opening direction accepted; 09.01–09.04 proposed hall/notice and temporary bathroom-door review boundary. Unregistered, not linked, no final ending or gameplay activation."
+    "reviewCheckpoint": "2026-12-29. Review through 09.10. Temporary pause after the water recedes. Ending open. No activation."
   },
   "nodes": {
     "ch9_front_door": {
@@ -121,14 +121,406 @@
       ],
       "choices": [
         {
+          "id": "open",
+          "kind": "action",
+          "text": "OPEN THE BATHROOM DOOR.",
+          "to": "ch9_bathroom"
+        }
+      ],
+      "notes": "CH9 review 09.04. Both hall routes converge here."
+    },
+    "ch9_bathroom": {
+      "mode": "narrative",
+      "scene": "home/bathroom",
+      "text": [
+        "You open the door.",
+        "There is your toothbrush in the chipped blue mug. There is the little patch of wall you missed when you painted behind the radiator.",
+        "There is your toilet.",
+        "A small yellow duck floats past it.",
+        "You look down.",
+        "The water is just coming over the tops of your shoes."
+      ],
+      "choices": [
+        {
+          "id": "toilet",
+          "kind": "action",
+          "text": "LIFT THE TOILET LID.",
+          "to": "ch9_lid"
+        },
+        {
+          "id": "bath",
+          "kind": "action",
+          "text": "LOOK AT THE BATH.",
+          "to": "ch9_bath"
+        },
+        {
+          "id": "cupboard",
+          "kind": "action",
+          "text": "GO TO THE UTILITY CUPBOARD.",
+          "to": "ch9_cupboard"
+        }
+      ],
+      "notes": "CH9 review 09.05. Ordinary bathroom. Shallow water, overflowing tub, floating bath toy. Keep lid down in base view. No occupant implied.",
+      "objective": "FIND OUT WHERE THE WATER IS COMING FROM"
+    },
+    "ch9_lid": {
+      "mode": "narrative",
+      "scene": "home/bathroom",
+      "text": [
+        "You lift the lid.",
+        "The bowl is full to the brim. A little wave breaks over the edge and runs down the side.",
+        "You lower the lid very gently."
+      ],
+      "choices": [
+        {
+          "id": "bath",
+          "kind": "action",
+          "text": "LOOK AT THE BATH.",
+          "to": "ch9_bath"
+        },
+        {
+          "id": "cupboard",
+          "kind": "action",
+          "text": "CHECK THE UTILITY CUPBOARD.",
+          "to": "ch9_cupboard"
+        }
+      ],
+      "notes": "CH9 review 09.05a. Explicit reason an ordinary toilet cannot presently be used. No check."
+    },
+    "ch9_bath": {
+      "mode": "narrative",
+      "scene": "home/bathroom",
+      "text": [
+        "Both taps are running. The bath is overflowing. You turn the taps off.",
+        "Two little brass collars turn them on again.",
+        "The plug chain hangs over the far end of the bath. Somewhere in the hall a bell gives a single, apologetic ding."
+      ],
+      "choices": [
+        {
+          "id": "reach",
+          "kind": "action",
+          "text": "WALK ROUND AND PULL THE PLUG.",
+          "to": "ch9_plug"
+        },
+        {
+          "id": "hook",
+          "text": "USE THE BOATHOOK.",
+          "kind": "action",
+          "if": {
+            "has": "park_boathook",
+            "notFlag": "ch9_hook_used"
+          },
+          "to": "ch9_plug",
+          "effects": {
+            "set": {
+              "ch9_hook_used": true
+            }
+          }
+        },
+        {
+          "id": "cupboard",
+          "kind": "action",
+          "text": "FOLLOW THE SOUND TO THE UTILITY CUPBOARD.",
+          "to": "ch9_cupboard"
+        }
+      ],
+      "notes": "CH9 review 09.06. Voluntary dry reach from beside bath with retained boathook avoids a soaked sleeve. Same plug response. No risky footing check.",
+      "use": {
+        "park_boathook": {
+          "kind": "action",
+          "if": {
+            "has": "park_boathook",
+            "notFlag": "ch9_hook_used"
+          },
+          "to": "ch9_plug",
+          "effects": {
+            "set": {
+              "ch9_hook_used": true
+            }
+          }
+        }
+      }
+    },
+    "ch9_plug": {
+      "mode": "narrative",
+      "scene": "home/bathroom",
+      "text": [
+        {
+          "if": {
+            "flag": "ch9_hook_used"
+          },
+          "desc": "You catch the chain with the boathook and lift the plug clear."
+        },
+        {
+          "if": {
+            "notFlag": "ch9_hook_used"
+          },
+          "desc": "You reach across the bath. Your sleeve goes in up to the elbow before you get hold of the chain."
+        },
+        "The bath gives a tremendous gulp.",
+        "Behind you, the toilet burps.",
+        "You put the plug back.",
+        "The bell in the utility cupboard rings again."
+      ],
+      "choices": [
+        {
+          "id": "cupboard",
+          "kind": "action",
+          "text": "OPEN THE UTILITY CUPBOARD.",
+          "to": "ch9_cupboard"
+        }
+      ],
+      "notes": "CH9 review 09.06a. Shared waste line backs up. No repeated attempts.",
+      "effects": {
+        "set": {
+          "ch9_plug_tried": true
+        }
+      }
+    },
+    "ch9_cupboard": {
+      "mode": "narrative",
+      "scene": "home/utility_cupboard",
+      "text": [
+        "You open the cupboard in the hall. The ironing board falls out. You catch it in the usual place.",
+        "Behind it, a roll of paper is spilling from the domestic service clock. Every few inches it says the same thing.",
+        "\n\nWELCOME HOME\nYOUR BATH IS READY\n\n",
+        {
+          "if": {
+            "flag": "ch8_arrival_record_seen"
+          },
+          "desc": "You remember standing at the end of the street, reading that you were already home."
+        },
+        "You gather up several yards of welcome."
+      ],
+      "choices": [
+        {
+          "id": "clock",
+          "kind": "action",
+          "text": "EXAMINE THE SERVICE CLOCK.",
+          "to": "ch9_clock"
+        },
+        {
+          "id": "first",
+          "kind": "action",
+          "text": "FIND THE BEGINNING OF THE ROLL.",
+          "to": "ch9_roll",
+          "if": {
+            "notFlag": "ch9_roll_read"
+          },
+          "effects": {
+            "set": {
+              "ch9_roll_read": true
+            }
+          }
+        }
+      ],
+      "notes": "CH9 review 09.07. Paper is scenery. No forwarding implied. No unnecessary hazard from ironing board.",
+      "objective": "STOP THE AUTOMATIC BATH"
+    },
+    "ch9_roll": {
+      "mode": "narrative",
+      "scene": "home/utility_cupboard",
+      "text": [
+        "\n\nEMPLOYMENT CHANGE RECEIVED\nLEISURE SERVICE COMMENCED\n\n",
+        {
+          "if": {
+            "flag": "ch9_hall_notice_read"
+          },
+          "desc": "So this is what they can do while your allocation is pending."
+        },
+        "\n\nRESIDENTIAL ARRIVAL RECORDED\nCOMPLIMENTARY BATH DRAWN\n\n",
+        "The next entry is in red.",
+        "\n\nBATH COOLING\nHOT WATER ADDED\n\n",
+        "So is the next one.",
+        "You let the rest of the roll fall back onto the floor."
+      ],
+      "choices": [
+        {
+          "id": "clock",
+          "kind": "action",
+          "text": "EXAMINE THE SERVICE CLOCK.",
+          "to": "ch9_clock"
+        }
+      ],
+      "notes": "CH9 review 09.07a. Optional causal detail. Arrival source remains unknown. Dismissal applies on all routes."
+    },
+    "ch9_clock": {
+      "mode": "focus",
+      "scene": "home/utility_cupboard",
+      "text": [
+        "The service clock has closed the waste outlet to keep your bath full. You trace the lines on the little diagram inside the cover. The bath, the floor drain and the toilet all empty through the same valve.",
+        "Two ivory buttons sit beneath the dial.",
+        "\n\nBATH FINISHED     BATH NOT REQUIRED\n\n",
+        "Beside them is a brass slot.",
+        "\n\nLOCAL SERVICES\nONE MANUAL OPERATION\n\n"
+      ],
+      "choices": [
+        {
+          "id": "done",
+          "kind": "action",
+          "text": "PRESS BATH FINISHED.",
+          "to": "ch9_finished",
+          "if": {
+            "notFlag": "ch9_finished_tried"
+          },
+          "effects": {
+            "set": {
+              "ch9_finished_tried": true
+            }
+          }
+        },
+        {
+          "id": "decline",
+          "kind": "action",
+          "text": "PRESS BATH NOT REQUIRED.",
+          "to": "ch9_decline"
+        },
+        {
+          "id": "token",
+          "text": "USE LOCAL SERVICE TOKEN.",
+          "kind": "action",
+          "if": {
+            "has": "ch8_local_service_token",
+            "notFlag": "ch9_token_spent"
+          },
+          "to": "ch9_token_offer"
+        }
+      ],
+      "notes": "CH9 review 09.08. Focus A. Safe item-free refusal always visible. One attempt at FINISHED. Mechanical clock is outside bathroom.",
+      "focus": "home/service_clock",
+      "use": {
+        "ch8_local_service_token": {
+          "kind": "action",
+          "if": {
+            "has": "ch8_local_service_token",
+            "notFlag": "ch9_token_spent"
+          },
+          "to": "ch9_token_offer"
+        }
+      }
+    },
+    "ch9_finished": {
+      "mode": "focus",
+      "scene": "home/utility_cupboard",
+      "text": [
+        "The bell rings.",
+        "\n\nNO BATHER DETECTED\nPLEASE GET IN FIRST\n\n",
+        "You have a fairly good idea what will happen to the water if you do."
+      ],
+      "choices": [
+        {
+          "id": "back",
+          "kind": "action",
+          "text": "LOOK AT THE OTHER CONTROLS.",
+          "to": "ch9_clock"
+        }
+      ],
+      "notes": "CH9 review 09.08a. No forced hazard or repeated button.",
+      "focus": "home/service_clock"
+    },
+    "ch9_decline": {
+      "mode": "narrative",
+      "scene": "home/utility_cupboard",
+      "text": [
+        "A little card slides out.",
+        "\n\nREASON FOR DECLINING COMPLIMENTARY BATH\n\n",
+        "There is a pencil on a chain. You pull the card toward it."
+      ],
+      "choices": [
+        {
+          "id": "wet",
+          "kind": "action",
+          "text": "WRITE “ALREADY WET.”",
+          "to": "ch9_drain",
+          "effects": {
+            "set": {
+              "ch9_bath_route": "wet"
+            }
+          },
+          "result": [
+            "The card disappears into the clock.",
+            "\n\nEQUIVALENT BENEFIT RECEIVED\n\n"
+          ]
+        },
+        {
+          "id": "private",
+          "kind": "action",
+          "text": "WRITE “PERSONAL.”",
+          "to": "ch9_drain",
+          "effects": {
+            "set": {
+              "ch9_bath_route": "personal"
+            }
+          },
+          "result": [
+            "The clock punches a small round hole through the word and returns the card.",
+            "\n\nREASON WITHHELD AT YOUR REQUEST\n\n"
+          ]
+        }
+      ],
+      "notes": "CH9 review 09.09. Physical echo of Prologue pencil. Both choices safe. No collectible."
+    },
+    "ch9_token_offer": {
+      "mode": "narrative",
+      "scene": "home/utility_cupboard",
+      "text": [
+        "The diagram shows one manual operation that shuts both taps and opens the outlet. The slot has no coin return."
+      ],
+      "choices": [
+        {
+          "id": "spend",
+          "kind": "action",
+          "text": "SPEND THE TOKEN TO DRAIN THE BATHROOM.",
+          "to": "ch9_drain",
+          "if": {
+            "has": "ch8_local_service_token",
+            "notFlag": "ch9_token_spent"
+          },
+          "effects": {
+            "take": [
+              "ch8_local_service_token"
+            ],
+            "set": {
+              "ch9_token_spent": true,
+              "ch9_bath_route": "manual"
+            }
+          },
+          "result": [
+            "The token drops. The dial goes straight to OFF."
+          ]
+        },
+        {
+          "id": "keep",
+          "kind": "action",
+          "text": "KEEP THE TOKEN.",
+          "to": "ch9_clock"
+        }
+      ],
+      "notes": "CH9 review 09.09a. Confirmation only consumes held token. Preserve Ch8 flags."
+    },
+    "ch9_drain": {
+      "mode": "narrative",
+      "scene": "home/utility_cupboard",
+      "text": [
+        "The sound of running water stops.",
+        "There is a long, low rumble beneath the floorboards. It travels the length of the hall and disappears under the front door.",
+        "From the bathroom comes the faint, unmistakable squeak of a rubber duck."
+      ],
+      "choices": [
+        {
           "id": "review_restart",
           "kind": "system",
           "text": "BEGIN AGAIN",
           "restart": true
         }
       ],
+      "notes": "CH9 review 09.10. Temporary review boundary only. Check bathroom next. No toilet use, service guarantee, household decision or ending.",
       "end": true,
-      "notes": "CH9 review 09.04 temporary editorial boundary only. Not an ending, not a death, no attempt to enter bathroom or resolution. No link from Chapter 8. Continue designing bathroom entry and obstacle before expanding optional domestic routes."
+      "effects": {
+        "set": {
+          "ch9_bath_stopped": true
+        }
+      }
     }
   }
 }
