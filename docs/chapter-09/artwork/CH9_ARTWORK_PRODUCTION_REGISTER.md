@@ -1,6 +1,6 @@
 # Chapter 9 — Home, Sweet Home · Artwork production register
 
-Opened 2026-12-29 on `art/ch09-home-sweet-home-review-20261229` from published storyboard main `03637a888f7dd0204185fa6ee7cd720c1feae805`. Review only. All 12 briefs remain unselected. No source PNGs, hashes or owner decisions yet. No narrative, catalog, activation, game or publishing changes.
+Opened 2026-12-29 on `art/ch09-home-sweet-home-review-20261229` from published storyboard main `03637a888f7dd0204185fa6ee7cd720c1feae805`. Review only. All 12 briefs remain unselected. See candidate log below for PNGs and decisions. No narrative, catalog, activation, game or publishing changes.
 
 ## Fixed reference
 
@@ -26,7 +26,7 @@ Focus rows overlay the corresponding scene. The fatality row identifies the afte
 
 | ID | Record | Node keys | Future path | Review |
 | --- | --- | --- | --- | --- |
-| A01 | scenes:home/entrance_hall | ch9_entry, ch9_hall, ch9_hall_notice, ch9_bathroom_door, ch9_post_boundary, ch9_ending_private | art/scenes/Ch9_home_sweet_home/entrance_hall/entrance_hall.png | Planned |
+| A01 | scenes:home/entrance_hall | ch9_entry, ch9_hall, ch9_hall_notice, ch9_bathroom_door, ch9_post_boundary, ch9_ending_private | art/scenes/Ch9_home_sweet_home/entrance_hall/entrance_hall.png | v01 pending |
 | A02 | scenes:home/bathroom | ch9_bathroom, ch9_lid, ch9_bath, ch9_plug, ch9_ending_frustrated | art/scenes/Ch9_home_sweet_home/bathroom/bathroom.png | Planned |
 | A03 | scenes:home/utility_cupboard | ch9_cupboard, ch9_roll, ch9_clock, ch9_finished, ch9_decline, ch9_token_offer, ch9_drain, ch9_post_clock, ch9_capsule_returned, ch9_capsule_read, ch9_home_claim_offer, ch9_home_parcel_intact, ch9_home_parcel_broken, ch9_post_clear, ch9_final_clock | art/scenes/Ch9_home_sweet_home/utility_cupboard/utility_cupboard.png | Planned |
 | B01 | focus:home/service_clock | ch9_clock, ch9_finished | art/focus/Ch9_home_sweet_home/utility_cupboard/service_clock.png | Planned |
@@ -46,3 +46,19 @@ Focus rows overlay the corresponding scene. The fatality row identifies the afte
 - C reuses A01 with bathroom door closed. Preserve six seconds of silence and ambiguity. D reuses A02 flooded. No ending overlays. No inventory, portrait or route-specific additions.
 - D02 image and popup need separate owner approval. Preserve draft **SIGNED FOR** / **Your delivery has reached the correct address.** / **BEGIN AGAIN** outside the image.
 - Gameplay PMO must add `Ch9_home_sweet_home` to the chapters list in storyboard `tools/sync/art-layout-map.json` and matching game `art/layout-map.json` together. Keep E03 in Chapter 8. Leave both maps unchanged during review and preserve `notForGameplay: true`.
+
+## A01 · v01 · Pending owner review
+
+[Native](review/batch-a/Ch9_home_sweet_home/entrance_hall/A01_entrance_hall_v01_314x206.png) · [4×](review/batch-a/Ch9_home_sweet_home/entrance_hall/A01_entrance_hall_v01_4x.png)
+
+Source-derived. Generated 1536×1024 reference, resampled and sharpened, palette reduced without dithering. Native-grid cleanup and reconstruction of slot, fluted glass, vents, central floor seams, blooms, duct ribs and envelope stripe. Opaque 314×206, 128 colors. Compared at native and 1256×824 against Chapter 2 for shape clarity. Identical decoded RGB hashes for preview and nearest-neighbor expansion. Interior latch left as viewed from inside. The duct enters the right-hand cupboard above the double louvers. Keep this orientation for A03.
+
+- Reference SHA-256 67133015048d01099f57cbb2494ea47e254ffedc7a5d27ff60d7de38b0e722bd
+- Native SHA-256 37bfe070087c57bd2c0d878712b3e3b1444b4c84df08ed2ecdbf7fcd03f0cf3a
+- Preview SHA-256 9a167a1dcea9153fa24b94b2a0aa0a8ee2d05ef1baa7ef57da6e47eb7ada72e7
+
+### Chapter 2 comparison
+
+![Hall](review/batch-a/Ch9_home_sweet_home/entrance_hall/A01_entrance_hall_v01_314x206.png)
+![Bureau](../../../assets/selected/art/scenes/Ch2_biology_park/entrance/conveniences_bureau.png)
+![Tower](../../../assets/selected/art/scenes/Ch2_biology_park/control_tower/control_tower.png)
