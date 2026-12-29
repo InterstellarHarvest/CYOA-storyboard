@@ -27,7 +27,7 @@ Focus rows overlay the corresponding scene. The fatality row identifies the afte
 | ID | Record | Node keys | Future path | Review |
 | --- | --- | --- | --- | --- |
 | A01 | scenes:home/entrance_hall | ch9_entry, ch9_hall, ch9_hall_notice, ch9_bathroom_door, ch9_post_boundary, ch9_ending_private | art/scenes/Ch9_home_sweet_home/entrance_hall/entrance_hall.png | v02 approved |
-| A02 | scenes:home/bathroom | ch9_bathroom, ch9_lid, ch9_bath, ch9_plug, ch9_ending_frustrated | art/scenes/Ch9_home_sweet_home/bathroom/bathroom.png | Planned |
+| A02 | scenes:home/bathroom | ch9_bathroom, ch9_lid, ch9_bath, ch9_plug, ch9_ending_frustrated | art/scenes/Ch9_home_sweet_home/bathroom/bathroom.png | v01 pending |
 | A03 | scenes:home/utility_cupboard | ch9_cupboard, ch9_roll, ch9_clock, ch9_finished, ch9_decline, ch9_token_offer, ch9_drain, ch9_post_clock, ch9_capsule_returned, ch9_capsule_read, ch9_home_claim_offer, ch9_home_parcel_intact, ch9_home_parcel_broken, ch9_post_clear, ch9_final_clock | art/scenes/Ch9_home_sweet_home/utility_cupboard/utility_cupboard.png | Planned |
 | B01 | focus:home/service_clock | ch9_clock, ch9_finished | art/focus/Ch9_home_sweet_home/utility_cupboard/service_clock.png | Planned |
 | B02 | scenes:home/bathroom#states:capsule | ch9_capsule, ch9_capsule_focus, ch9_capsule_commit | art/scenes/Ch9_home_sweet_home/bathroom/bathroom_capsule.png | Planned |
@@ -67,7 +67,21 @@ Owner requested correction to the right duct entry only. Edited reference and lo
 - Native SHA-256 fe131f22dec1a5225fbf2731ec05e9675cb66ee488198a604551c3f5e877fbd7
 - Preview SHA-256 25cddf421942cfe2e5aef0af0b55e732c963e6f30fd04c214902fa8b8f4ac54f
 
+## A02 · v01 · Pending owner review
+
+[Native](review/batch-a/Ch9_home_sweet_home/bathroom/A02_bathroom_flooded_v01_314x206.png) · [4×](review/batch-a/Ch9_home_sweet_home/bathroom/A02_bathroom_flooded_v01_4x.png) · [Reference](review/batch-a/Ch9_home_sweet_home/bathroom/source/A02_bathroom_flooded_v01_reference.png)
+
+Generated reference, source-derived 314×206 interpretation with undithered palette reduction, cluster cleanup and native reconstruction of the fluted window, brass collars, chainside rim, submerged plug chain, supply riser, cup, duck face and ripples. The plug stays underwater until the player pulls the chain. Opaque, 144 colors. Native and exact 1256×824 review against A01 and Chapter 2. Nearest-neighbor expansion matches preview pixel for pixel.
+
+Keep this flooded image for ending D. For B02 and C01 preserve the camera, ductwork, tile seams, light, radiator and sink. Native coordinates measured from upper left. Lid spans x145–199 around y98–123. Keep the valve and glass cup at x215–223, y73–94. Stop both taps and overflow, drain to wet checkerboard and move the duck from the foreground to the gap beneath the radiator between x240 and x281. Compare unchanged regions to this native master. No variant generated yet.
+
+- Reference SHA-256 db1e0e2a1ce609985f95a0b33ea0eff38070d03ac4bab3c9011dba2c2520255f
+- Native SHA-256 8c19dc045f7796b846702e693b5a76779993e07ffe95b89e0a2a8674606020ae
+- Preview SHA-256 e49295921f94e793ce14067f8f41e8ad17a323047a2be4c5f6d454a8f9dd6b45
+
 ### Chapter 2 comparison
+
+![Flooded bathroom](review/batch-a/Ch9_home_sweet_home/bathroom/A02_bathroom_flooded_v01_314x206.png)
 
 ![Hall](review/batch-a/Ch9_home_sweet_home/entrance_hall/A01_entrance_hall_v02_314x206.png)
 ![Bureau](../../../assets/selected/art/scenes/Ch2_biology_park/entrance/conveniences_bureau.png)
