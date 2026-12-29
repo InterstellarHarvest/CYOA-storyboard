@@ -32,7 +32,7 @@ Focus rows overlay the corresponding scene. The fatality row identifies the afte
 | B01 | focus:home/service_clock | ch9_clock, ch9_finished | art/focus/Ch9_home_sweet_home/utility_cupboard/service_clock.png | v01 approved |
 | B02 | scenes:home/bathroom#states:capsule | ch9_capsule, ch9_capsule_focus, ch9_capsule_commit | art/scenes/Ch9_home_sweet_home/bathroom/bathroom_capsule.png | v02 approved (static PNG) |
 | B03 | focus:home/property_capsule | ch9_capsule_focus | art/focus/Ch9_home_sweet_home/bathroom/property_capsule.png | v01 approved |
-| B04 | focus:home/service_clock_post | ch9_post_clock | art/focus/Ch9_home_sweet_home/utility_cupboard/service_clock_post.png | Planned |
+| B04 | focus:home/service_clock_post | ch9_post_clock | art/focus/Ch9_home_sweet_home/utility_cupboard/service_clock_post.png | v01 pending |
 | C01 | scenes:home/bathroom#states:clear | ch9_cistern_empty, ch9_refill_focus, ch9_refill_repaired, ch9_refill_manual, ch9_jug_refill, ch9_cistern_ready | art/scenes/Ch9_home_sweet_home/bathroom/bathroom_clear.png | Planned |
 | C02 | focus:home/cistern_refill_attachment | ch9_refill_focus | art/focus/Ch9_home_sweet_home/bathroom/cistern_refill_attachment.png | Planned |
 | C03 | scenes:home/kitchen | ch9_kitchen, ch9_kitchen_plant, ch9_kitchen_bulletin | art/scenes/Ch9_home_sweet_home/kitchen/kitchen.png | Planned |
@@ -41,7 +41,7 @@ Focus rows overlay the corresponding scene. The fatality row identifies the afte
 
 ## Review and continuation
 
-- A01 v02 and A02 v01 approved. A03 v01 approved. Batch A complete. B01 v01 approved. B02 v02 static PNG approved. GIF is reference only. B03 v01 approved. Continue with B04. Keep versioned sources under docs/chapter-09/artwork/review/batch-a/Ch9_home_sweet_home/ by location. Record method, version, native and preview links, SHA-256, dimensions, opacity, palette count, visual checks and owner decision per candidate. Retain superseded versions.
+- A01 v02 and A02 v01 approved. A03 v01 approved. Batch A complete. B01 v01 approved. B02 v02 static PNG approved. GIF is reference only. B03 v01 approved. B04 v01 awaiting owner review. Next is C01. Keep versioned sources under docs/chapter-09/artwork/review/batch-a/Ch9_home_sweet_home/ by location. Record method, version, native and preview links, SHA-256, dimensions, opacity, palette count, visual checks and owner decision per candidate. Retain superseded versions.
 - Reinterpret detailed references on the native grid. Inspect opaque 314×206 scenes at native and exact nearest-neighbor 1256×824 beside Chapter 2 examples. Check spacing, reflection shapes, lettering and material separation. No simulated tiny lettering. Review Focus A independently at 564×278 with a 4× diagnostic. Review death artwork at 314×206 and 628×412 with a 4× diagnostic.
 - C reuses A01 with bathroom door closed. Preserve six seconds of silence and ambiguity. D reuses A02 flooded. No ending overlays. No inventory, portrait or route-specific additions.
 - D02 image and popup need separate owner approval. Preserve draft **SIGNED FOR** / **Your delivery has reached the correct address.** / **BEGIN AGAIN** outside the image.
@@ -152,6 +152,20 @@ Opaque 564×278, 129 colors. Checked warning and stamp at native and 4×. Decode
 - Diagnostic SHA-256 d900f15d4b19466b8fc4129f4a6618e72ac4341644cc03f5fe5949dadb84b29a
 
 ![Document cylinder](review/batch-b/Ch9_home_sweet_home/bathroom/B03_property_capsule_v01_564x278.png)
+
+## B04 · v01 · Pending owner review
+
+[Native Focus A](review/batch-b/Ch9_home_sweet_home/utility_cupboard/B04_service_clock_post_v01_564x278.png) · [4× diagnostic](review/batch-b/Ch9_home_sweet_home/utility_cupboard/B04_service_clock_post_v01_4x.png) · [Reference](review/batch-b/Ch9_home_sweet_home/utility_cupboard/source/B04_service_clock_post_v01_reference.png)
+
+Static ch9_post_clock face. B01 v01 verified by SHA-256. Generated layout reference followed by a native redraw of the diagram on the exact approved clock. One red arrow points toward the bathroom and the red lamp beside the toilet is shown illuminated. Parcel hatch inactive. Keep both bath keys unchanged. The redirect result remains in narration.
+
+Opaque 564×278, 167 colors. Exactly 6,095 pixels differ from B01, all within the diagram x35–181 y78–232. Checked lettering at 1× and 4×. Decoded 2256×1112 diagnostic matches the exact nearest-neighbor expansion.
+
+- Reference SHA-256 440b4c2c11a6c2cf59eaef726b32344dd100607d17a7f4b2d8e6db6c0faa2d20
+- Native SHA-256 7e9158ca624ab69c8456e92213af672bf7bd717759a7aeef5c62d8d3dd5b1ff7
+- Diagnostic SHA-256 8110146b3eeb86160074edd4c6e70e8628430a92e1b0c21aa15e1cdaef7e493e
+
+![Pneumatic post](review/batch-b/Ch9_home_sweet_home/utility_cupboard/B04_service_clock_post_v01_564x278.png)
 
 ### Chapter 2 comparison
 
