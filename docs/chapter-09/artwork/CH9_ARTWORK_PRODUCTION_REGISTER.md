@@ -1,6 +1,6 @@
 # Chapter 9 — Home, Sweet Home · Artwork production register
 
-Opened 2026-12-29 on `art/ch09-home-sweet-home-review-20261229` from published storyboard main `03637a888f7dd0204185fa6ee7cd720c1feae805`. Review only. All three Batch A scenes have owner approval for later integration. Canonical selections remain untouched. See candidate log below for PNGs and decisions. No narrative, catalog, activation, game or publishing changes.
+Opened 2026-12-29 on `art/ch09-home-sweet-home-review-20261229` from published storyboard main `03637a888f7dd0204185fa6ee7cd720c1feae805`. **Closed 2026-12-29. Nate approved all 12 native PNGs and separately approved the SIGNED FOR popup.** Four environments, two bathroom replacements, five Focus A images and one fatality. No outstanding artwork decisions. Integration remains pending. Canonical selections remain untouched. See candidate log below for PNGs and decisions. No narrative, catalog, activation, game or publishing changes.
 
 ## Fixed reference
 
@@ -12,7 +12,7 @@ Use Terry Gilliam’s Brazil as the visual reference for the entire interior, in
 
 Use tobacco brown, nicotine ochre, bruised olive, oxidized copper and near-black petrol shadows. Small pools of amber light compete with sickly green service light. Save clean yellow for the duck. Use oblique wide-angle views, close foreground shapes and bulky ducts with believable routes through patched plaster. Domestic details should show care and years of use. Group pipes into clear silhouettes at native size. Keep important objects and the closed bathroom door legible.
 
-## Batch A · Proposed staging
+## Batch A · Original staging notes
 
 1. **Hall.** Oblique view from the hall wall. Crop the inner face of the red-brown front door into the near edge, with the brass knob on the viewer's left when facing it from inside and the letter slot centered below. Cream envelope with red stripe on a small pile of post on the mat. A worn board leads toward the closed bathroom door. Show enough of the adjacent cupboard trim to match A03. A dim amber wall lamp picks out worn patterned wallpaper and rubbed wood. A fat ribbed duct runs horizontally into a vertical bolted flange in the right wall above the cupboard. Keep the far door plain and still. Leave the act of entering to the prose. No occupants, family pictures or access terminal.
 2. **Bathroom.** Look slightly down from the threshold. Greenish light catches discolored tile, exposed pipe elbows and a boxed-in service run that steals space above the tub. Tub along the left wall, both taps running through small brass collars, chain at the far end. Ordinary closed toilet right of center with visible supply fitting and space above the bowl. Chipped blue mug and toothbrush on basin edge. Radiator with missed paint patch and room for the stranded duck beneath. Float the duck against a simple reflection in shallow water. Establish dry fixture geometry underneath the flood. Preserve camera, tile lines, lighting and fixture pixels across B02 and C01. Compare differences outside water, taps, reflections, duck, lid and cylinder masks.
@@ -37,14 +37,17 @@ Focus rows overlay the corresponding scene. The fatality row identifies the afte
 | C02 | focus:home/cistern_refill_attachment | ch9_refill_focus | art/focus/Ch9_home_sweet_home/bathroom/cistern_refill_attachment.png | v01 approved |
 | C03 | scenes:home/kitchen | ch9_kitchen, ch9_kitchen_plant, ch9_kitchen_bulletin | art/scenes/Ch9_home_sweet_home/kitchen/kitchen.png | v01 approved |
 | D01 | focus:home/service_clock_final | ch9_final_clock | art/focus/Ch9_home_sweet_home/utility_cupboard/service_clock_final.png | v01 approved |
-| D02 | deathScreens:home/ch9_signed_for | ch9_f01 | art/deaths/Ch9_home_sweet_home/ch9_signed_for.png | v01 pending |
+| D02 | deathScreens:home/ch9_signed_for | ch9_f01 | art/deaths/Ch9_home_sweet_home/ch9_signed_for.png | v01 approved |
 
-## Review and continuation
+## Final approval receipt · 2026-12-29
 
-- A01 v02 and A02 v01 approved. A03 v01 approved. Batch A complete. B01 v01 approved. B02 v02 static PNG approved. GIF is reference only. B03 v01 approved. B04 v01 approved. Batch B complete. C01 v02 approved. C02 v01 approved. C03 v01 approved. Batch C complete. D01 v01 approved. D02 v01 and SIGNED FOR popup wording await separate approval. Keep versioned sources under docs/chapter-09/artwork/review/batch-a/Ch9_home_sweet_home/ by location. Record method, version, native and preview links, SHA-256, dimensions, opacity, palette count, visual checks and owner decision per candidate. Retain superseded versions.
+Nate approved D02 v01 and its exact popup separately in the same instruction, completing batches A–D. The coverage table identifies the final versions. Retain earlier iterations, source references and the B02 GIF for review history only. Use the upright B02 v02 static PNG. The two cylinder descriptions still need narrative owner review before integration.
+
+Rechecked the 12 selected PNGs against the SHA-256 values below at `a5619958a0131058f3e72cb8645ac2de48aebfae`. All are opaque and match native dimensions. All 13 previews decode to exact nearest-neighbor expansions. The existing E03 selected file still matches its approved hash.
+
 - Reinterpret detailed references on the native grid. Inspect opaque 314×206 scenes at native and exact nearest-neighbor 1256×824 beside Chapter 2 examples. Check spacing, reflection shapes, lettering and material separation. No simulated tiny lettering. Review Focus A independently at 564×278 with a 4× diagnostic. Review death artwork at 314×206 and 628×412 with a 4× diagnostic.
 - C reuses A01 with bathroom door closed. Preserve six seconds of silence and ambiguity. D reuses A02 flooded. No ending overlays. No inventory, portrait or route-specific additions.
-- D02 image and popup need separate owner approval. Preserve draft **SIGNED FOR** / **Your delivery has reached the correct address.** / **BEGIN AGAIN** outside the image.
+- D02 v01 image approved. Popup text separately approved. Preserve **SIGNED FOR** / **Your delivery has reached the correct address.** / **BEGIN AGAIN** outside the image.
 - Gameplay PMO must add `Ch9_home_sweet_home` to the chapters list in storyboard `tools/sync/art-layout-map.json` and matching game `art/layout-map.json` together. Keep E03 in Chapter 8. Leave both maps unchanged during review and preserve `notForGameplay: true`.
 
 ## A01 · v01 · Superseded after duct feedback
@@ -235,11 +238,11 @@ Opaque 564×278, 171 colors. Checked at native size and 4×. Against B01, 7,389 
 
 ![Final clock](review/batch-d/Ch9_home_sweet_home/utility_cupboard/D01_service_clock_final_v01_564x278.png)
 
-## D02 · v01 · Pending owner review
+## D02 · v01 · Owner approved 2026-12-29
 
 [Native](review/batch-d/Ch9_home_sweet_home/deaths/D02_signed_for_v01_314x206.png) · [2× review](review/batch-d/Ch9_home_sweet_home/deaths/D02_signed_for_v01_2x.png) · [4× diagnostic](review/batch-d/Ch9_home_sweet_home/deaths/D02_signed_for_v01_4x.png) · [Reference](review/batch-d/Ch9_home_sweet_home/deaths/source/D02_signed_for_v01_reference.png)
 
-ch9_f01 only. Looking up past the familiar sconce, ribbed duct and window, the B03 cylinder is embedded in the ceiling. The pink slip hangs from the hatch. No occupant, gore or popup in the image. Draft popup pending independent approval in the register above.
+ch9_f01 only. Looking up past the familiar sconce, ribbed duct and window, the B03 cylinder is embedded in the ceiling. The pink slip hangs from the hatch. No occupant, gore or popup in the image. Nate approved the popup wording independently of the artwork. The canonical draft status remains unchanged until integration.
 
 Generated reference using B02 v02 and B03 v01. Reduced to 314×206 with palette control, native cluster cleanup, pixel lettering on the red band and detail work on plaster cracks and paper edge. Opaque 137 colors. Decoded 628×412 and 1256×824 previews match nearest-neighbor expansions.
 
