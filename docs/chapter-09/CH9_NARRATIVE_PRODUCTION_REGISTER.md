@@ -37,3 +37,16 @@ Both repository heads confirmed at handoff and current report content hash prefi
 | 09.10 | ch9_bath_stopped, temporary review stop ch9_drain. No fatality or dice warranted by these household controls. Later voluntary hazards remain open. |
 
 16 nodes, 27 cards including temporary restart, two USE entries. Targeted graph traversal with four starting inventories covered 540 distinct node/state combinations including 200 terminal combinations, all nodes and three outcomes. Checked contract fields, item IDs, boathook retention and token consumption. No runtime or browser QA. No artwork registered.
+
+## 2026-12-29 — pneumatic post draft
+
+| Beat | Draft and dependencies |
+| --- | --- |
+| 09.11–12 | Drained wet-floor bathroom and Exposition document capsule. Proposed main view variant and Focus home/property_capsule. Timing clicker retained; ch9_capsule_timed one-shot. |
+| 09.12a / 09-F01 | Voluntary reach after warning. Hidden d6 need 4, +1 timing, ch9_capsule_attempted. Pass clears cylinder; fail proposed SIGNED FOR popup, no protagonist face/gore. |
+| 09.13–13a | Same service clock and utility cupboard, separate post indicator focus home/service_clock_post only if visually needed. Free redirect to household parcel hatch or return document; ch9_capsule_route and ch9_capsule_cleared. No need for extra action art. |
+| 09.14–15 | Optional document reading and SHOW actual valid forwarded property claim. Eligibility based on original deposit and forwarding, prior Ch5 resolution, actual ticket. Explicit accept/keep. On redemption only, take ticket, clear folded-ticket hat state if applicable, set ch9_home_claim_resolved; d6 need 3. No fatal claim outcome. |
+| 09.16a/b | Intact or broken delivery through ordinary parcel hatch. Shared exact inventory rules as Ch5, exclude retained and any actually held original; one grant only. Broken bits if not currently held, or leave. ch9_home_parcel_result, ch9_home_parcel_collected. |
+| 09.17–18 | All surviving routes converge at familiar bathroom door. Editorial stop, not game ending. |
+
+28 nodes, 47 cards including temporary/fatal restart cards, 4 USE/SHOW mappings, two new hidden d6 checks, one proposed death popup. Targeted simulation checked 16 starting scenarios, 17,010 reachable node/state combinations and 4,736 terminal state combinations (including 656 optional fatal states), with both check branches. All nodes/targets/contract fields/item refs valid, unique check IDs; every reachable state has a path to a terminal, every starting scenario a surviving route. Tested actual claim/gating, no duplicate grants, lost retained articles never restored, cancel preserves ticket, empty inventory success and earlier tool/token states. This is graph/condition validation, not runtime/browser QA. No additional art registered, no activation.
