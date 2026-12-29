@@ -5,7 +5,7 @@
   "development": {
     "status": "in-progress-narrative-review",
     "notForGameplay": true,
-    "reviewCheckpoint": "2026-12-29. Review through 09.10. Temporary pause after the water recedes. Ending open. No activation."
+    "reviewCheckpoint": "2026-12-29. Review through 09.18: bath drain, pneumatic document diversion and optional forwarded claim collection. Temporary bathroom approach boundary. Finale open, unregistered and not for gameplay."
   },
   "nodes": {
     "ch9_front_door": {
@@ -508,19 +508,672 @@
       ],
       "choices": [
         {
+          "id": "return",
+          "kind": "action",
+          "text": "GO BACK TO THE BATHROOM.",
+          "to": "ch9_capsule"
+        }
+      ],
+      "notes": "CH9 review 09.10. All bath stop routes join here. Water drains; no toilet use yet.",
+      "effects": {
+        "set": {
+          "ch9_bath_stopped": true
+        }
+      }
+    },
+    "ch9_capsule": {
+      "mode": "narrative",
+      "scene": "home/bathroom",
+      "text": [
+        "The water has gone. Your little yellow duck lies on its side beneath the radiator.",
+        "You lift the toilet lid again.",
+        "The bowl gives a polite cough.",
+        "A metal cylinder rises from the opening and lodges across the bowl. You recognize the Exposition emblem stamped on the end.",
+        "A little red band appears around its cap.",
+        "\n\nPNEUMATIC PROPERTY SERVICE\nDOCUMENTS ONLY\nKEEP CLEAR DURING DELIVERY\n\n",
+        "Something thumps beneath the floor. The cylinder moves a fraction of an inch."
+      ],
+      "choices": [
+        {
+          "id": "inspect",
+          "kind": "action",
+          "text": "EXAMINE THE CYLINDER.",
+          "to": "ch9_capsule_focus"
+        },
+        {
+          "id": "clock",
+          "kind": "action",
+          "text": "GO BACK TO THE SERVICE CLOCK.",
+          "to": "ch9_post_clock"
+        }
+      ],
+      "notes": "CH9 review 09.11. Draft main bathroom variant: wet floor without standing water; ordinary toilet occupied by small document capsule, not a full parcel. Existing Exposition emblem. No specific property state inferred.",
+      "objective": "CLEAR THE TOILET"
+    },
+    "ch9_capsule_focus": {
+      "mode": "focus",
+      "scene": "home/bathroom",
+      "text": [
+        "A folded pink slip is visible through the little window in the cylinder.",
+        "It is caught across the white porcelain. The pipe below it keeps producing short, regular thumps.",
+        "The red band remains visible.",
+        "\n\nKEEP CLEAR DURING DELIVERY\n\n"
+      ],
+      "choices": [
+        {
+          "id": "reach",
+          "kind": "action",
+          "text": "TRY TO PULL IT FREE.",
+          "to": "ch9_capsule_commit",
+          "if": {
+            "notFlag": "ch9_capsule_attempted"
+          }
+        },
+        {
+          "id": "time",
+          "text": "USE APPLAUSE TIMING CLICKER.",
+          "kind": "action",
+          "if": {
+            "has": "timing_clicker",
+            "notFlag": "ch9_capsule_timed"
+          },
+          "to": "ch9_capsule_focus",
+          "effects": {
+            "set": {
+              "ch9_capsule_timed": true
+            }
+          },
+          "result": [
+            "You start the clicker at the next thump.",
+            "The needle completes one circuit. Another thump. Exactly six seconds.",
+            "You have a rather good idea when the next one is coming."
+          ]
+        },
+        {
+          "id": "back",
+          "kind": "action",
+          "text": "GO BACK TO THE SERVICE CLOCK.",
+          "to": "ch9_post_clock"
+        }
+      ],
+      "notes": "CH9 review 09.12. Candidate Focus A. Six-second clicker use retained; one preparation only. Explicit warning. No need to inspect or roll.",
+      "focus": "home/property_capsule",
+      "use": {
+        "timing_clicker": {
+          "kind": "action",
+          "if": {
+            "has": "timing_clicker",
+            "notFlag": "ch9_capsule_timed"
+          },
+          "to": "ch9_capsule_focus",
+          "effects": {
+            "set": {
+              "ch9_capsule_timed": true
+            }
+          },
+          "result": [
+            "You start the clicker at the next thump.",
+            "The needle completes one circuit. Another thump. Exactly six seconds.",
+            "You have a rather good idea when the next one is coming."
+          ]
+        }
+      }
+    },
+    "ch9_capsule_commit": {
+      "mode": "narrative",
+      "scene": "home/bathroom",
+      "text": [
+        "You would have to reach across the bowl to get a good grip.",
+        "The cylinder gives a little jump.",
+        "You could try to get it loose between thumps."
+      ],
+      "choices": [
+        {
+          "id": "pull",
+          "kind": "action",
+          "text": "PULL THE CYLINDER OUT.",
+          "if": {
+            "notFlag": "ch9_capsule_attempted"
+          },
+          "effects": {
+            "set": {
+              "ch9_capsule_attempted": true
+            }
+          },
+          "check": {
+            "id": "ch9_capsule_pull",
+            "sides": 6,
+            "need": 4,
+            "mods": [
+              {
+                "if": {
+                  "flag": "ch9_capsule_timed"
+                },
+                "add": 1
+              }
+            ]
+          },
+          "pass": {
+            "to": "ch9_capsule_read",
+            "effects": {
+              "set": {
+                "ch9_capsule_route": "hand",
+                "ch9_capsule_cleared": true
+              }
+            },
+            "result": [
+              "You free the cylinder just as the next thump arrives. A puff of air blows your sleeve back.",
+              "The red band disappears. You take the cylinder to the utility cupboard."
+            ]
+          },
+          "fail": {
+            "to": "ch9_f01"
+          }
+        },
+        {
+          "id": "reconsider",
+          "kind": "action",
+          "text": "THINK BETTER OF IT.",
+          "to": "ch9_post_clock"
+        }
+      ],
+      "notes": "CH9 review 09.12a. Optional fatal hidden d6 need 4, +1 for measured cycle; 3/6 or 4/6 success. One commitment. Safe bypass. No item removal."
+    },
+    "ch9_f01": {
+      "mode": "narrative",
+      "scene": "home/bathroom",
+      "text": [
+        "You get a firm grip on the cylinder.",
+        "The pneumatic service makes one final attempt to deliver it.",
+        "The cylinder shoots straight upward. You are directly in its path.",
+        "The next thing the service records is a successful delivery."
+      ],
+      "choices": [
+        {
+          "id": "begin_again",
+          "kind": "system",
+          "text": "BEGIN AGAIN",
+          "restart": true
+        }
+      ],
+      "notes": "CH9 review 09-F01 proposed. Pressure launch of document carrier, not a suction/intake death. Candidate aftermath art: ordinary bathroom, cylinder embedded in ceiling with pink slip unrolled, anonymous shoe at edge, no face/body/gore. Popup and art awaiting owner approval.",
+      "end": true,
+      "deathPopup": {
+        "id": "ch9_signed_for",
+        "title": "SIGNED FOR",
+        "description": "Your delivery has reached the correct address.",
+        "button": "BEGIN AGAIN",
+        "status": "draft",
+        "artRef": "home/ch9_signed_for"
+      },
+      "endingArt": "home/ch9_signed_for"
+    },
+    "ch9_post_clock": {
+      "mode": "focus",
+      "scene": "home/utility_cupboard",
+      "text": [
+        "The little diagram inside the service clock has changed.",
+        "\n\nPNEUMATIC POST\nAVAILABLE OUTLET: BATHROOM\n\n",
+        "Below the diagram, a tiny red lamp flashes beside the outline of a toilet.",
+        "At the foot of the cupboard is the ordinary household parcel hatch. You look at the little arrow on the clock. It is pointing in quite the wrong direction."
+      ],
+      "choices": [
+        {
+          "id": "redirect",
+          "kind": "action",
+          "text": "REDIRECT POST TO THE PARCEL HATCH.",
+          "to": "ch9_capsule_read",
+          "effects": {
+            "set": {
+              "ch9_capsule_route": "redirect",
+              "ch9_capsule_cleared": true
+            }
+          },
+          "result": [
+            "The little arrow turns toward the parcel hatch.",
+            "A thump travels away from the bathroom. The document cylinder rolls into the hatch and comes to rest."
+          ]
+        },
+        {
+          "id": "return_post",
+          "kind": "action",
+          "text": "RETURN THE DOCUMENT TO SENDER.",
+          "to": "ch9_capsule_returned",
+          "effects": {
+            "set": {
+              "ch9_capsule_route": "returned",
+              "ch9_capsule_cleared": true
+            }
+          }
+        }
+      ],
+      "notes": "CH9 review 09.13. Reuse utility cupboard/clock focus where appropriate; parcel hatch is a separate low domestic delivery compartment, not a toilet modification. Two safe no-item options; return is document only, does not cancel/destroy outstanding goods. Same clock cabinet and control positions, distinct post-indicator face state; draw only if later needed.",
+      "focus": "home/service_clock_post"
+    },
+    "ch9_capsule_returned": {
+      "mode": "narrative",
+      "scene": "home/utility_cupboard",
+      "text": [
+        "You hear the cylinder rattling away under the floorboards.",
+        "\n\nDOCUMENT RETURNED\nRECEIPT OF RETURN TO FOLLOW\n\n",
+        "You decide you can probably manage without the receipt."
+      ],
+      "choices": [
+        {
+          "id": "continue",
+          "kind": "action",
+          "text": "LEAVE THE CUPBOARD.",
+          "to": "ch9_post_clear"
+        }
+      ],
+      "notes": "CH9 review 09.13a. No actual property claim changes; bypass all optional forwarding."
+    },
+    "ch9_capsule_read": {
+      "mode": "narrative",
+      "scene": "home/utility_cupboard",
+      "text": [
+        "The metal cylinder opens like a pencil case. You take out the pink slip.",
+        "\n\nEXPOSITION PROPERTY SERVICE\nRESIDENTIAL ADDRESS: RECOGNIZED\n\n",
+        {
+          "if": {
+            "flag": "ch8_property_forward_requested"
+          },
+          "desc": "\n\nFORWARDING REQUEST: REGISTERED.\n\n"
+        },
+        {
+          "if": {
+            "notFlag": "ch8_property_forward_requested"
+          },
+          "desc": "\n\nFORWARDING REQUEST: NOT REGISTERED.\n\n"
+        },
+        {
+          "if": {
+            "flag": "ch9_forward_claimable"
+          },
+          "desc": "An additional line offers to transmit an original claim ticket through the household service clock. Any outstanding property will be delivered to the parcel hatch."
+        },
+        "At the bottom of the slip is an acknowledgement that this slip has been delivered."
+      ],
+      "choices": [
+        {
+          "id": "claim",
+          "text": "SHOW EXPOSITION PROPERTY CLAIM TICKET.",
+          "kind": "action",
+          "if": {
+            "has": "property_claim_ticket",
+            "flag": "ch9_forward_claimable",
+            "notFlag": "ch5_property_claim_resolved"
+          },
+          "to": "ch9_home_claim_offer"
+        },
+        {
+          "id": "leave",
+          "kind": "action",
+          "text": "PUT THE SLIP DOWN AND LEAVE.",
+          "to": "ch9_post_clear"
+        }
+      ],
+      "notes": "CH9 review 09.14. Document is scenery only. Conditional forwarding eligibility derived on entry from original ticket, original deposit record, Ch8 forwarding request, and unresolved Ch5 claim. No automatic award, no duplicate or claim status write.",
+      "effects": [
+        {
+          "set": {
+            "ch9_forward_claimable": false
+          }
+        },
+        {
+          "if": {
+            "flag": "ch8_property_forward_requested",
+            "has": "property_claim_ticket",
+            "notFlag": "ch5_property_claim_resolved",
+            "flagIs": [
+              "property_record",
+              "stored_all"
+            ]
+          },
+          "set": {
+            "ch9_forward_claimable": true
+          }
+        },
+        {
+          "if": {
+            "flag": "ch8_property_forward_requested",
+            "has": "property_claim_ticket",
+            "notFlag": "ch5_property_claim_resolved",
+            "flagIs": [
+              "property_record",
+              "stored_three"
+            ]
+          },
+          "set": {
+            "ch9_forward_claimable": true
+          }
+        }
+      ],
+      "show": {
+        "property_claim_ticket": {
+          "kind": "action",
+          "if": {
+            "has": "property_claim_ticket",
+            "flag": "ch9_forward_claimable",
+            "notFlag": "ch5_property_claim_resolved"
+          },
+          "to": "ch9_home_claim_offer"
+        }
+      }
+    },
+    "ch9_home_claim_offer": {
+      "mode": "narrative",
+      "scene": "home/utility_cupboard",
+      "text": [
+        "A little document slot opens in the service clock.",
+        "\n\nORIGINAL CLAIM TICKET REQUIRED\nFORWARDED PROPERTY\nCONDITION NOT GUARANTEED\n\n",
+        {
+          "if": {
+            "flag": "ch5_hat_folded",
+            "flagIs": [
+              "ch5_hat_paper",
+              "property_claim_ticket"
+            ]
+          },
+          "desc": "The ticket is still folded into a paper hat. You would have to unfold it to feed it into the slot."
+        },
+        "The machine waits. The parcel hatch is large enough to accept a consignment of personal possessions."
+      ],
+      "choices": [
+        {
+          "id": "redeem",
+          "kind": "action",
+          "text": "REDEEM YOUR CLAIM TICKET.",
+          "if": {
+            "has": "property_claim_ticket",
+            "flag": "ch9_forward_claimable",
+            "notFlag": "ch5_property_claim_resolved"
+          },
+          "effects": [
+            {
+              "if": {
+                "flag": "ch5_hat_folded",
+                "flagIs": [
+                  "ch5_hat_paper",
+                  "property_claim_ticket"
+                ]
+              },
+              "set": {
+                "ch5_hat_folded": false,
+                "ch5_hat_paper": false,
+                "ch9_ticket_unfolded": true
+              }
+            },
+            {
+              "take": [
+                "property_claim_ticket"
+              ],
+              "set": {
+                "ch9_home_claim_resolved": true,
+                "ch9_forward_claimable": false
+              }
+            }
+          ],
+          "check": {
+            "id": "ch9_forwarded_parcel",
+            "sides": 6,
+            "need": 3
+          },
+          "pass": {
+            "to": "ch9_home_parcel_intact",
+            "effects": {
+              "set": {
+                "ch9_home_parcel_result": "intact"
+              }
+            }
+          },
+          "fail": {
+            "to": "ch9_home_parcel_broken",
+            "effects": {
+              "set": {
+                "ch9_home_parcel_result": "broken"
+              }
+            }
+          },
+          "result": [
+            {
+              "if": {
+                "flag": "ch9_ticket_unfolded"
+              },
+              "desc": "You unfold the little paper hat and smooth it flat."
+            }
+          ]
+        },
+        {
+          "id": "keep",
+          "kind": "action",
+          "text": "KEEP THE TICKET FOR NOW.",
+          "to": "ch9_post_clear"
+        }
+      ],
+      "notes": "CH9 review 09.15. Explicit optional redemption. Ticket consumed before one hidden d6 (same need 3 as Ch5). Folded-hat flags cleared on committed redemption only. No rewinding Ch5 claim history. No fatal or mandatory roll."
+    },
+    "ch9_home_parcel_intact": {
+      "mode": "narrative",
+      "scene": "home/utility_cupboard",
+      "text": [
+        "The ticket disappears into the slot.",
+        "There is a great clatter somewhere under the hall. The parcel hatch opens.",
+        "Inside is a shallow carrier containing the articles you left at the Exposition's property counter. The little numbered tags are still attached.",
+        "You had begun to think you would never see them again."
+      ],
+      "choices": [
+        {
+          "id": "collect",
+          "kind": "action",
+          "text": "COLLECT YOUR RETURNED BELONGINGS.",
+          "to": "ch9_post_clear",
+          "effects": [
+            {
+              "set": {
+                "ch9_return_timing_clicker": true,
+                "ch9_return_desk_plant": true,
+                "ch9_return_red_stapler": true,
+                "ch9_return_rubber_band_ball": true
+              }
+            },
+            {
+              "if": {
+                "flagIs": [
+                  "retained_item",
+                  "timing_clicker"
+                ]
+              },
+              "set": {
+                "ch9_return_timing_clicker": false
+              }
+            },
+            {
+              "if": {
+                "flagIs": [
+                  "retained_item",
+                  "desk_plant"
+                ]
+              },
+              "set": {
+                "ch9_return_desk_plant": false
+              }
+            },
+            {
+              "if": {
+                "flagIs": [
+                  "retained_item",
+                  "red_stapler"
+                ]
+              },
+              "set": {
+                "ch9_return_red_stapler": false
+              }
+            },
+            {
+              "if": {
+                "flagIs": [
+                  "retained_item",
+                  "rubber_band_ball"
+                ]
+              },
+              "set": {
+                "ch9_return_rubber_band_ball": false
+              }
+            },
+            {
+              "if": {
+                "flag": "ch9_return_timing_clicker",
+                "lacks": "timing_clicker"
+              },
+              "give": [
+                "timing_clicker"
+              ]
+            },
+            {
+              "if": {
+                "flag": "ch9_return_desk_plant",
+                "lacks": "desk_plant"
+              },
+              "give": [
+                "desk_plant"
+              ]
+            },
+            {
+              "if": {
+                "flag": "ch9_return_red_stapler",
+                "lacks": "red_stapler"
+              },
+              "give": [
+                "red_stapler"
+              ]
+            },
+            {
+              "if": {
+                "flag": "ch9_return_rubber_band_ball",
+                "lacks": "rubber_band_ball"
+              },
+              "give": [
+                "rubber_band_ball"
+              ]
+            },
+            {
+              "set": {
+                "ch9_home_parcel_collected": true,
+                "ch9_return_timing_clicker": false,
+                "ch9_return_desk_plant": false,
+                "ch9_return_red_stapler": false,
+                "ch9_return_rubber_band_ball": false
+              }
+            }
+          ]
+        }
+      ],
+      "notes": "CH9 review 09.16a. Exactly one collection, only originals deposited, minus retained_item, and never duplicate actual held objects. Helper flags cleared after grant. No packaging award."
+    },
+    "ch9_home_parcel_broken": {
+      "mode": "narrative",
+      "scene": "home/utility_cupboard",
+      "text": [
+        "The ticket disappears into the slot.",
+        "There is a great clatter somewhere under the hall. A second clatter follows it.",
+        "The parcel hatch opens.",
+        "Inside the carrier is a dreadful assortment of bent metal, cracked plastic and things you have no desire to identify.",
+        "\n\nPROPERTY RETURN: COMPLETE\n\n",
+        "The little intake tags look almost new."
+      ],
+      "choices": [
+        {
+          "id": "collect",
+          "kind": "action",
+          "text": "TAKE THE PILE OF BROKEN BITS.",
+          "to": "ch9_post_clear",
+          "effects": [
+            {
+              "if": {
+                "lacks": "broken_property_bits"
+              },
+              "give": [
+                "broken_property_bits"
+              ]
+            },
+            {
+              "set": {
+                "ch9_home_parcel_collected": true
+              }
+            }
+          ]
+        },
+        {
+          "id": "leave",
+          "kind": "action",
+          "text": "LEAVE THE REMAINS IN THE HATCH.",
+          "to": "ch9_post_clear",
+          "effects": {
+            "set": {
+              "ch9_home_parcel_collected": false
+            }
+          }
+        }
+      ],
+      "notes": "CH9 review 09.16b. No original items restored, held belongings unchanged. Optional single broken_property_bits grant if absent. Leaving is allowed. No further attempt."
+    },
+    "ch9_post_clear": {
+      "mode": "narrative",
+      "scene": "home/utility_cupboard",
+      "text": [
+        "The service clock is quiet for a moment.",
+        {
+          "if": {
+            "flag": "ch9_home_parcel_collected",
+            "flagIs": [
+              "ch9_home_parcel_result",
+              "intact"
+            ]
+          },
+          "desc": "You look at the little collection of things you have finally got back. All that trouble simply to bring your own belongings home."
+        },
+        {
+          "if": {
+            "flag": "ch9_home_parcel_collected",
+            "flagIs": [
+              "ch9_home_parcel_result",
+              "broken"
+            ]
+          },
+          "desc": "You have considerably more belongings than you had a moment ago. None of them is of much use."
+        },
+        "You can hear nothing running in the bathroom.",
+        "You set off down the hall again."
+      ],
+      "choices": [
+        {
+          "id": "continue",
+          "kind": "action",
+          "text": "RETURN TO THE BATHROOM.",
+          "to": "ch9_post_boundary"
+        }
+      ],
+      "notes": "CH9 review 09.17. All surviving paths join. No new property facts on no-claim routes."
+    },
+    "ch9_post_boundary": {
+      "mode": "narrative",
+      "scene": "home/entrance_hall",
+      "text": [
+        "You stop outside the bathroom.",
+        "Surely, by now, there can be very little left to go wrong."
+      ],
+      "choices": [
+        {
           "id": "review_restart",
           "kind": "system",
           "text": "BEGIN AGAIN",
           "restart": true
         }
       ],
-      "notes": "CH9 review 09.10. Temporary review boundary only. Check bathroom next. No toilet use, service guarantee, household decision or ending.",
+      "notes": "CH9 review 09.18. Temporary editorial boundary. Neither successful nor unsuccessful relief established. Further incident/finale decision needed. No approved ending.",
       "end": true,
-      "effects": {
-        "set": {
-          "ch9_bath_stopped": true
-        }
-      }
+      "objective": "GET TO YOUR BATHROOM"
     }
   }
 }
