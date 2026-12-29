@@ -5,7 +5,7 @@
   "development": {
     "status": "in-progress-narrative-review",
     "notForGameplay": true,
-    "reviewCheckpoint": "2026-12-29. Review through 09.18: bath drain, pneumatic document diversion and optional forwarded claim collection. Temporary bathroom approach boundary. Finale open, unregistered and not for gameplay."
+    "reviewCheckpoint": "2026-12-29. Review through 09.24: final refill attachment, optional repair/tool routes and ordinary kitchen jug bypass, plant and Bulletin callbacks. Temporary pre-finale boundary; ending remains owner-gated. Unregistered and not for gameplay."
   },
   "nodes": {
     "ch9_front_door": {
@@ -1165,15 +1165,449 @@
       ],
       "choices": [
         {
+          "id": "open",
+          "kind": "action",
+          "text": "OPEN THE BATHROOM DOOR.",
+          "to": "ch9_cistern_empty"
+        }
+      ],
+      "notes": "CH9 review 09.18. Former editorial boundary; now opens to the final proposed domestic obstruction.",
+      "objective": "GET TO YOUR BATHROOM"
+    },
+    "ch9_cistern_empty": {
+      "mode": "narrative",
+      "scene": "home/bathroom",
+      "text": [
+        "The cylinder is gone. The water in the bowl is back to its usual level.",
+        "You lift the lid of the cistern.",
+        "It is empty.",
+        "A little brass attachment on the water pipe has collected a teaspoonful of water in its glass cup. It has shut the supply to the cistern to prevent any more wastage.",
+        "\n\nAUTOMATIC REFILL SUSPENDED\nWATER LOSS DETECTED\n\n",
+        "You can still fill the cistern yourself. It is the same ordinary cistern it has always been."
+      ],
+      "choices": [
+        {
+          "id": "inspect",
+          "kind": "action",
+          "text": "EXAMINE THE REFILL ATTACHMENT.",
+          "to": "ch9_refill_focus"
+        },
+        {
+          "id": "jug",
+          "kind": "action",
+          "text": "FETCH A JUG OF WATER FROM THE KITCHEN.",
+          "to": "ch9_kitchen"
+        }
+      ],
+      "notes": "CH9 review 09.19. Proposed ordinary toilet cistern, separate upstream service attachment isolated by its own small leak; waste outlet remains open, kitchen tap independent. Bowl clear. No relief yet. Reuse bathroom base with dry/wet floor as appropriate, no capsule, cistern lid lifted only if artwork stage needs it.",
+      "objective": "GET WATER INTO THE CISTERN"
+    },
+    "ch9_refill_focus": {
+      "mode": "focus",
+      "scene": "home/bathroom",
+      "text": [
+        "The small refill attachment is in its shut-off position. A flattened black seal is visible behind the little service cap.",
+        "There is a recessed manual selector with a slotted center and two locating notches. Somebody has made a very impressive piece of equipment to do away with a ballcock.",
+        "\n\nREPAIR OR OPERATE MANUALLY\n\n",
+        {
+          "if": {
+            "flag": "ch9_refill_screw_attempted"
+          },
+          "desc": "You are not going to get the selector to stay over with the screwdriver."
+        },
+        "You could dispense with the whole arrangement and fetch water from the kitchen."
+      ],
+      "choices": [
+        {
+          "id": "washer",
+          "kind": "action",
+          "text": "USE THE RUBBER SEALING WASHER.",
+          "to": "ch9_refill_repaired",
+          "if": {
+            "has": "ch8_household_washer",
+            "notFlag": "ch9_washer_installed"
+          },
+          "effects": {
+            "take": [
+              "ch8_household_washer"
+            ],
+            "set": {
+              "ch9_washer_installed": true,
+              "ch9_refill_route": "repaired"
+            }
+          }
+        },
+        {
+          "id": "handle",
+          "kind": "action",
+          "text": "USE DETACHABLE SELECTOR HANDLE.",
+          "to": "ch9_refill_manual",
+          "if": {
+            "has": "ch6_detachable_selector_handle"
+          },
+          "effects": {
+            "set": {
+              "ch9_refill_route": "handle"
+            }
+          }
+        },
+        {
+          "id": "screw",
+          "kind": "action",
+          "text": "TRY THE FLATHEAD SCREWDRIVER.",
+          "if": {
+            "has": "ch7_flathead_screwdriver",
+            "notFlag": "ch9_refill_screw_attempted"
+          },
+          "effects": {
+            "set": {
+              "ch9_refill_screw_attempted": true
+            }
+          },
+          "check": {
+            "id": "ch9_refill_screw_turn",
+            "sides": 6,
+            "need": 4
+          },
+          "pass": {
+            "to": "ch9_refill_manual",
+            "effects": {
+              "set": {
+                "ch9_refill_route": "screwdriver"
+              }
+            },
+            "result": [
+              "The little selector moves. You can feel it click into the manual position."
+            ]
+          },
+          "fail": {
+            "to": "ch9_refill_focus",
+            "result": [
+              "The screwdriver slips. The selector springs back. You decide not to try that again."
+            ]
+          }
+        },
+        {
+          "id": "jug",
+          "kind": "action",
+          "text": "FETCH A JUG OF WATER FROM THE KITCHEN.",
+          "to": "ch9_kitchen"
+        }
+      ],
+      "notes": "CH9 review 09.20. Focus A on isolated low-pressure fictional attachment; standard Ch8 household seal fits. Ch6 detachable selector handle matches the two notches (common service fitting); screwdriver can turn the slotted center, hidden d6 need 4, one attempt, harmless fail, no changes on failure except attempt. Washer consumed only upon explicit USE; both tools retained. No lethal hazard warranted. Kitchen always available.",
+      "focus": "home/cistern_refill_attachment",
+      "use": {
+        "ch8_household_washer": {
+          "kind": "action",
+          "to": "ch9_refill_repaired",
+          "if": {
+            "has": "ch8_household_washer",
+            "notFlag": "ch9_washer_installed"
+          },
+          "effects": {
+            "take": [
+              "ch8_household_washer"
+            ],
+            "set": {
+              "ch9_washer_installed": true,
+              "ch9_refill_route": "repaired"
+            }
+          }
+        },
+        "ch6_detachable_selector_handle": {
+          "kind": "action",
+          "to": "ch9_refill_manual",
+          "if": {
+            "has": "ch6_detachable_selector_handle"
+          },
+          "effects": {
+            "set": {
+              "ch9_refill_route": "handle"
+            }
+          }
+        },
+        "ch7_flathead_screwdriver": {
+          "kind": "action",
+          "if": {
+            "has": "ch7_flathead_screwdriver",
+            "notFlag": "ch9_refill_screw_attempted"
+          },
+          "effects": {
+            "set": {
+              "ch9_refill_screw_attempted": true
+            }
+          },
+          "check": {
+            "id": "ch9_refill_screw_turn",
+            "sides": 6,
+            "need": 4
+          },
+          "pass": {
+            "to": "ch9_refill_manual",
+            "effects": {
+              "set": {
+                "ch9_refill_route": "screwdriver"
+              }
+            },
+            "result": [
+              "The little selector moves. You can feel it click into the manual position."
+            ]
+          },
+          "fail": {
+            "to": "ch9_refill_focus",
+            "result": [
+              "The screwdriver slips. The selector springs back. You decide not to try that again."
+            ]
+          }
+        }
+      }
+    },
+    "ch9_refill_repaired": {
+      "mode": "narrative",
+      "scene": "home/bathroom",
+      "text": [
+        "The little sealing washer fits.",
+        "The drip stops. The attachment admits water to the cistern.",
+        "\n\nAUTOMATIC REFILL RESTORED\nREPAIR SUCCESSFULLY COMPLETED\n\n",
+        "For once, that appears to be exactly what has happened."
+      ],
+      "choices": [
+        {
+          "id": "continue",
+          "kind": "action",
+          "text": "WAIT FOR THE CISTERN TO FILL.",
+          "to": "ch9_cistern_ready"
+        }
+      ],
+      "notes": "CH9 review 09.21a. Actual washer installed, Ch8 exchange history unchanged; repair route permanent for this chapter. No further machine intervention."
+    },
+    "ch9_refill_manual": {
+      "mode": "narrative",
+      "scene": "home/bathroom",
+      "text": [
+        {
+          "if": {
+            "flagIs": [
+              "ch9_refill_route",
+              "handle"
+            ]
+          },
+          "desc": "The detachable handle fits the two notches. You turn the selector and take the handle off again."
+        },
+        "The attachment lets a little stream through to the cistern.",
+        "\n\nMANUAL REFILL\nONE OPERATION ONLY\n\n",
+        "One will do very nicely."
+      ],
+      "choices": [
+        {
+          "id": "continue",
+          "kind": "action",
+          "text": "WAIT FOR THE CISTERN TO FILL.",
+          "to": "ch9_cistern_ready"
+        }
+      ],
+      "notes": "CH9 review 09.21b. Both retained-tool routes use the one-operation bypass without claiming the leak has been repaired; refill stops after cistern full."
+    },
+    "ch9_kitchen": {
+      "mode": "narrative",
+      "scene": "home/kitchen",
+      "text": [
+        "You go to the kitchen.",
+        "The handle is still missing from the drawer you have been meaning to mend. You reach into the cupboard above it and take out a jug.",
+        "The kitchen tap runs perfectly well.",
+        {
+          "if": {
+            "has": "desk_plant",
+            "notFlag": "ch9_plant_home"
+          },
+          "desc": "There is a good spot for a plant on the windowsill."
+        },
+        {
+          "if": {
+            "has": "ch6_concentrated_emergency_dinner"
+          },
+          "desc": "You remember the emergency dinner. You have another emergency to attend to first."
+        }
+      ],
+      "choices": [
+        {
+          "id": "fill",
+          "kind": "action",
+          "text": "FILL THE JUG AND GO BACK TO THE BATHROOM.",
+          "to": "ch9_jug_refill",
+          "effects": {
+            "set": {
+              "ch9_refill_route": "jug"
+            }
+          }
+        },
+        {
+          "id": "plant",
+          "kind": "action",
+          "text": "PUT YOUR DESK PLANT ON THE WINDOWSILL.",
+          "to": "ch9_kitchen_plant",
+          "if": {
+            "has": "desk_plant",
+            "notFlag": "ch9_plant_home"
+          },
+          "effects": {
+            "take": [
+              "desk_plant"
+            ],
+            "set": {
+              "ch9_plant_home": true
+            }
+          }
+        },
+        {
+          "id": "bulletin",
+          "kind": "action",
+          "text": "LOOK AT THE EVENING BULLETIN.",
+          "to": "ch9_kitchen_bulletin",
+          "if": {
+            "has": "ch8_evening_bulletin",
+            "notFlag": "ch9_bulletin_revisited"
+          },
+          "effects": {
+            "set": {
+              "ch9_bulletin_revisited": true
+            }
+          }
+        }
+      ],
+      "notes": "CH9 review 09.22. One proposed ordinary kitchen main scene. Jug locally used scenery only; no inventory award or later carry. Optional plant placement and Bulletin callback; no meal or household role established. Player can skip both.",
+      "use": {
+        "desk_plant": {
+          "kind": "action",
+          "to": "ch9_kitchen_plant",
+          "if": {
+            "has": "desk_plant",
+            "notFlag": "ch9_plant_home"
+          },
+          "effects": {
+            "take": [
+              "desk_plant"
+            ],
+            "set": {
+              "ch9_plant_home": true
+            }
+          }
+        }
+      },
+      "show": {
+        "ch8_evening_bulletin": {
+          "kind": "action",
+          "to": "ch9_kitchen_bulletin",
+          "if": {
+            "has": "ch8_evening_bulletin",
+            "notFlag": "ch9_bulletin_revisited"
+          },
+          "effects": {
+            "set": {
+              "ch9_bulletin_revisited": true
+            }
+          }
+        }
+      }
+    },
+    "ch9_kitchen_plant": {
+      "mode": "narrative",
+      "scene": "home/kitchen",
+      "text": [
+        "You set the little pot on the sill.",
+        {
+          "if": {
+            "flag": "plant_named"
+          },
+          "desc": "You address it by the name you gave it at the Exposition. No machine asks you to register it."
+        },
+        {
+          "if": {
+            "notFlag": "plant_named"
+          },
+          "desc": "It has come a remarkably long way from a desk to a windowsill."
+        },
+        {
+          "if": {
+            "flag": "ch8_plant_watered"
+          },
+          "desc": "The soil is still damp from its watering down the street."
+        },
+        "You leave it on the sill."
+      ],
+      "choices": [
+        {
+          "id": "continue",
+          "kind": "action",
+          "text": "BACK TO THE JUG.",
+          "to": "ch9_kitchen"
+        }
+      ],
+      "notes": "CH9 review 09.22a. Explicit voluntary placement: take desk_plant and set ch9_plant_home; preserve plant_named, plant_registered_as_resident, ch8_plant_watered; not disposal, no claim about household members. No new art beyond optional plant-on-sill detail if warranted. Placement is permanent within current graph; owner review required."
+    },
+    "ch9_kitchen_bulletin": {
+      "mode": "narrative",
+      "scene": "home/kitchen",
+      "text": [
+        "You look again at the headline.",
+        "\n\nHALF A MILLION BEGIN NEW LIFE OF LEISURE!\n\n",
+        "You look at the jug.",
+        "You never knew leisure could be such hard work."
+      ],
+      "choices": [
+        {
+          "id": "continue",
+          "kind": "action",
+          "text": "BACK TO THE JUG.",
+          "to": "ch9_kitchen"
+        }
+      ],
+      "notes": "CH9 review 09.22b. Exact Ch8 headline callback, actual possession only; retained Bulletin, no registry mark or other flag altered."
+    },
+    "ch9_jug_refill": {
+      "mode": "narrative",
+      "scene": "home/bathroom",
+      "text": [
+        "You carry the jug back to the bathroom.",
+        "It takes several trips before the cistern is full.",
+        "The brass attachment is still telling you that it cannot supply any water.",
+        "You put the jug beside the bath."
+      ],
+      "choices": [
+        {
+          "id": "continue",
+          "kind": "action",
+          "text": "REPLACE THE CISTERN LID.",
+          "to": "ch9_cistern_ready"
+        }
+      ],
+      "notes": "CH9 review 09.23. Guaranteed no-item no-roll route using normal household kitchen tap. Cistern filled manually; no inventory jug, no automatic repair claim. No extra carry scene."
+    },
+    "ch9_cistern_ready": {
+      "mode": "narrative",
+      "scene": "home/bathroom",
+      "text": [
+        "The cistern is full. The bowl is clear. The floor is wet, but the water is no longer rising.",
+        "You make sure the cistern lid is back in place.",
+        "You look at your toilet.",
+        "It looks like a toilet."
+      ],
+      "choices": [
+        {
           "id": "review_restart",
           "kind": "system",
           "text": "BEGIN AGAIN",
           "restart": true
         }
       ],
-      "notes": "CH9 review 09.18. Temporary editorial boundary. Neither successful nor unsuccessful relief established. Further incident/finale decision needed. No approved ending.",
+      "notes": "CH9 review 09.24. Temporary editorial boundary, not ending. All surviving routes reach a physically usable ordinary toilet. No use, flush, satisfaction, ending or family outcome written. Final resolution reserved for owner approval.",
       "end": true,
-      "objective": "GET TO YOUR BATHROOM"
+      "objective": "GET TO YOUR BATHROOM",
+      "effects": {
+        "set": {
+          "ch9_cistern_ready": true
+        }
+      }
     }
   }
 }

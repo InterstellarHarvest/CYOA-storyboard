@@ -50,3 +50,17 @@ Both repository heads confirmed at handoff and current report content hash prefi
 | 09.17–18 | All surviving routes converge at familiar bathroom door. Editorial stop, not game ending. |
 
 28 nodes, 47 cards including temporary/fatal restart cards, 4 USE/SHOW mappings, two new hidden d6 checks, one proposed death popup. Targeted simulation checked 16 starting scenarios, 17,010 reachable node/state combinations and 4,736 terminal state combinations (including 656 optional fatal states), with both check branches. All nodes/targets/contract fields/item refs valid, unique check IDs; every reachable state has a path to a terminal, every starting scenario a surviving route. Tested actual claim/gating, no duplicate grants, lost retained articles never restored, cancel preserves ticket, empty inventory success and earlier tool/token states. This is graph/condition validation, not runtime/browser QA. No additional art registered, no activation.
+
+
+## 2026-12-29 — final refill incident (draft), 09.18–09.24
+
+| Beat | Draft and dependencies |
+| --- | --- |
+| 09.18–19 | Open bathroom again; ordinary cistern empty, leaking automatic fill attachment isolated. Clear bowl, house tap independent. |
+| 09.20 | New proposed Focus A `home/cistern_refill_attachment`. Conditional USE and equivalent cards for standard Ch8 washer (consumed), Ch6 selector handle (retained), Ch7 screwdriver (retained; hidden d6 need 4, one attempt, nonfatal). Always offer kitchen bypass. |
+| 09.21a/b | Successful seal repair or one manual mechanical refill; preserve earlier flags and distinguish `ch9_refill_route=repaired/handle/screwdriver`. |
+| 09.22 | Proposed `home/kitchen`, familiar ordinary details and normal working tap, no new household circumstances or human NPC. Actual dinner item conditional text only. |
+| 09.22a/b | Optional explicit plant placement on sill (actual held `desk_plant` taken; `ch9_plant_home` true, original name/watering flags retained) or one-time Bulletin headline revisit (`ch9_bulletin_revisited`, retained). Both skip freely. |
+| 09.23–24 | Local jug scenery, `ch9_refill_route=jug`, all four routes meet at `ch9_cistern_ready`, full cistern and clear bowl. Temporary editorial stop; no player relief or final resolution. |
+
+37 nodes, 62 cards (including temporary/fatal restart), 9 USE/SHOW mappings, 3 hidden d6 checks total, one previously proposed fatality. Targeted structural audit checked all graph targets, canonical item references, card/mapping parity, unique choice check IDs and unchanged pre-09.18 nodes. New-batch state traversal ran 128 starting scenarios at 09.18 (six optional items in every possession combination, both name states), 2,544 reachable node/state combinations, 688 terminal states, all ten nodes in the batch and four refill routes; all reachable states can reach the pre-finale boundary. Verified empty inventory route, failed screwdriver fallback, washer and plant removal only on committed choice, Bulletin/handle/screwdriver/dinner retention, and preservation of inherited flags across all terminal states. This is targeted narrative graph simulation, not engine integration/runtime/browser QA. No art generated/registered. Next decision: Nate picks ultimate resolution A–D in checkpoint, including whether to permit a final personal belongings epilogue. Earlier approval has not determined the ending.
