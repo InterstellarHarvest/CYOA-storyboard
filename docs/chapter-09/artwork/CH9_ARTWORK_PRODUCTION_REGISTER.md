@@ -33,7 +33,7 @@ Focus rows overlay the corresponding scene. The fatality row identifies the afte
 | B02 | scenes:home/bathroom#states:capsule | ch9_capsule, ch9_capsule_focus, ch9_capsule_commit | art/scenes/Ch9_home_sweet_home/bathroom/bathroom_capsule.png | v02 approved (static PNG) |
 | B03 | focus:home/property_capsule | ch9_capsule_focus | art/focus/Ch9_home_sweet_home/bathroom/property_capsule.png | v01 approved |
 | B04 | focus:home/service_clock_post | ch9_post_clock | art/focus/Ch9_home_sweet_home/utility_cupboard/service_clock_post.png | v01 approved |
-| C01 | scenes:home/bathroom#states:clear | ch9_cistern_empty, ch9_refill_focus, ch9_refill_repaired, ch9_refill_manual, ch9_jug_refill, ch9_cistern_ready | art/scenes/Ch9_home_sweet_home/bathroom/bathroom_clear.png | v01 pending |
+| C01 | scenes:home/bathroom#states:clear | ch9_cistern_empty, ch9_refill_focus, ch9_refill_repaired, ch9_refill_manual, ch9_jug_refill, ch9_cistern_ready | art/scenes/Ch9_home_sweet_home/bathroom/bathroom_clear.png | v02 pending |
 | C02 | focus:home/cistern_refill_attachment | ch9_refill_focus | art/focus/Ch9_home_sweet_home/bathroom/cistern_refill_attachment.png | Planned |
 | C03 | scenes:home/kitchen | ch9_kitchen, ch9_kitchen_plant, ch9_kitchen_bulletin | art/scenes/Ch9_home_sweet_home/kitchen/kitchen.png | Planned |
 | D01 | focus:home/service_clock_final | ch9_final_clock | art/focus/Ch9_home_sweet_home/utility_cupboard/service_clock_final.png | Planned |
@@ -41,7 +41,7 @@ Focus rows overlay the corresponding scene. The fatality row identifies the afte
 
 ## Review and continuation
 
-- A01 v02 and A02 v01 approved. A03 v01 approved. Batch A complete. B01 v01 approved. B02 v02 static PNG approved. GIF is reference only. B03 v01 approved. B04 v01 approved. Batch B complete. C01 v01 awaiting owner review. Next is C02. Keep versioned sources under docs/chapter-09/artwork/review/batch-a/Ch9_home_sweet_home/ by location. Record method, version, native and preview links, SHA-256, dimensions, opacity, palette count, visual checks and owner decision per candidate. Retain superseded versions.
+- A01 v02 and A02 v01 approved. A03 v01 approved. Batch A complete. B01 v01 approved. B02 v02 static PNG approved. GIF is reference only. B03 v01 approved. B04 v01 approved. Batch B complete. C01 v02 awaiting owner review. Next is C02. Keep versioned sources under docs/chapter-09/artwork/review/batch-a/Ch9_home_sweet_home/ by location. Record method, version, native and preview links, SHA-256, dimensions, opacity, palette count, visual checks and owner decision per candidate. Retain superseded versions.
 - Reinterpret detailed references on the native grid. Inspect opaque 314×206 scenes at native and exact nearest-neighbor 1256×824 beside Chapter 2 examples. Check spacing, reflection shapes, lettering and material separation. No simulated tiny lettering. Review Focus A independently at 564×278 with a 4× diagnostic. Review death artwork at 314×206 and 628×412 with a 4× diagnostic.
 - C reuses A01 with bathroom door closed. Preserve six seconds of silence and ambiguity. D reuses A02 flooded. No ending overlays. No inventory, portrait or route-specific additions.
 - D02 image and popup need separate owner approval. Preserve draft **SIGNED FOR** / **Your delivery has reached the correct address.** / **BEGIN AGAIN** outside the image.
@@ -167,7 +167,7 @@ Opaque 564×278, 167 colors. Exactly 6,095 pixels differ from B01, all within th
 
 ![Pneumatic post](review/batch-b/Ch9_home_sweet_home/utility_cupboard/B04_service_clock_post_v01_564x278.png)
 
-## C01 · v01 · Pending owner review
+## C01 · v01 · Superseded after softness feedback
 
 [Native](review/batch-c/Ch9_home_sweet_home/bathroom/C01_bathroom_clear_v01_314x206.png) · [4× preview](review/batch-c/Ch9_home_sweet_home/bathroom/C01_bathroom_clear_v01_4x.png) · [Reference](review/batch-c/Ch9_home_sweet_home/bathroom/source/C01_bathroom_clear_v01_reference.png)
 
@@ -180,6 +180,18 @@ Use the same cleared state for all six listed nodes. Keep the cistern lid handli
 - Preview SHA-256 22d50dfa04fdf6e6447623e11995b8f51fdc8266eca7f3a3751604ebccf86721
 
 ![Cleared bathroom](review/batch-c/Ch9_home_sweet_home/bathroom/C01_bathroom_clear_v01_314x206.png)
+
+## C01 · v02 · Pending owner review
+
+[Native](review/batch-c/Ch9_home_sweet_home/bathroom/C01_bathroom_clear_v02_314x206.png) · [4× preview](review/batch-c/Ch9_home_sweet_home/bathroom/C01_bathroom_clear_v02_4x.png) · [v01 left and v02 right](review/batch-c/Ch9_home_sweet_home/bathroom/C01_comparison.png)
+
+Owner flagged softness. Used a generated cropped reference study and reconstructed the exposed interior at native resolution on v01 with stepped porcelain shading, a darker seat shadow and defined waterline. 481 pixels changed from v01. Compared with approved B02 v02, 637 pixels differ, all inside x154–190 and y91–119. No sharpening across the rest of the scene. Opaque 314×206, 156 colors. Checked native and 4× with exact RGB match for nearest-neighbor expansion.
+
+- Reference SHA-256 1ca1b3b916d1b28d415bf802e487964e7399010a66a60fa906173de0e366d561
+- Native SHA-256 1737b3ba9f84ca4525fb9ae68b03d7ee016c370f3d49d7a4c6045554370ce03c
+- Preview SHA-256 e0159cad81989dac3cee5c75eec8d0998da2028eb1a02ccca2a7ec144797df0c
+
+![Revised cleared bathroom](review/batch-c/Ch9_home_sweet_home/bathroom/C01_bathroom_clear_v02_314x206.png)
 
 ### Chapter 2 comparison
 
