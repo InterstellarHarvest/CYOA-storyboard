@@ -37,11 +37,11 @@ Focus rows overlay the corresponding scene. The fatality row identifies the afte
 | C02 | focus:home/cistern_refill_attachment | ch9_refill_focus | art/focus/Ch9_home_sweet_home/bathroom/cistern_refill_attachment.png | v01 approved |
 | C03 | scenes:home/kitchen | ch9_kitchen, ch9_kitchen_plant, ch9_kitchen_bulletin | art/scenes/Ch9_home_sweet_home/kitchen/kitchen.png | v01 approved |
 | D01 | focus:home/service_clock_final | ch9_final_clock | art/focus/Ch9_home_sweet_home/utility_cupboard/service_clock_final.png | v01 approved |
-| D02 | deathScreens:home/ch9_signed_for | ch9_f01 | art/deaths/Ch9_home_sweet_home/ch9_signed_for.png | Planned |
+| D02 | deathScreens:home/ch9_signed_for | ch9_f01 | art/deaths/Ch9_home_sweet_home/ch9_signed_for.png | v01 pending |
 
 ## Review and continuation
 
-- A01 v02 and A02 v01 approved. A03 v01 approved. Batch A complete. B01 v01 approved. B02 v02 static PNG approved. GIF is reference only. B03 v01 approved. B04 v01 approved. Batch B complete. C01 v02 approved. C02 v01 approved. C03 v01 approved. Batch C complete. D01 v01 approved. Continue with D02. Keep versioned sources under docs/chapter-09/artwork/review/batch-a/Ch9_home_sweet_home/ by location. Record method, version, native and preview links, SHA-256, dimensions, opacity, palette count, visual checks and owner decision per candidate. Retain superseded versions.
+- A01 v02 and A02 v01 approved. A03 v01 approved. Batch A complete. B01 v01 approved. B02 v02 static PNG approved. GIF is reference only. B03 v01 approved. B04 v01 approved. Batch B complete. C01 v02 approved. C02 v01 approved. C03 v01 approved. Batch C complete. D01 v01 approved. D02 v01 and SIGNED FOR popup wording await separate approval. Keep versioned sources under docs/chapter-09/artwork/review/batch-a/Ch9_home_sweet_home/ by location. Record method, version, native and preview links, SHA-256, dimensions, opacity, palette count, visual checks and owner decision per candidate. Retain superseded versions.
 - Reinterpret detailed references on the native grid. Inspect opaque 314×206 scenes at native and exact nearest-neighbor 1256×824 beside Chapter 2 examples. Check spacing, reflection shapes, lettering and material separation. No simulated tiny lettering. Review Focus A independently at 564×278 with a 4× diagnostic. Review death artwork at 314×206 and 628×412 with a 4× diagnostic.
 - C reuses A01 with bathroom door closed. Preserve six seconds of silence and ambiguity. D reuses A02 flooded. No ending overlays. No inventory, portrait or route-specific additions.
 - D02 image and popup need separate owner approval. Preserve draft **SIGNED FOR** / **Your delivery has reached the correct address.** / **BEGIN AGAIN** outside the image.
@@ -234,6 +234,21 @@ Opaque 564×278, 171 colors. Checked at native size and 4×. Against B01, 7,389 
 - Diagnostic SHA-256 2d7e663c64ef31fac59717234944915f0705b4911ae2cf4effec4809593c8c96
 
 ![Final clock](review/batch-d/Ch9_home_sweet_home/utility_cupboard/D01_service_clock_final_v01_564x278.png)
+
+## D02 · v01 · Pending owner review
+
+[Native](review/batch-d/Ch9_home_sweet_home/deaths/D02_signed_for_v01_314x206.png) · [2× review](review/batch-d/Ch9_home_sweet_home/deaths/D02_signed_for_v01_2x.png) · [4× diagnostic](review/batch-d/Ch9_home_sweet_home/deaths/D02_signed_for_v01_4x.png) · [Reference](review/batch-d/Ch9_home_sweet_home/deaths/source/D02_signed_for_v01_reference.png)
+
+ch9_f01 only. Looking up past the familiar sconce, ribbed duct and window, the B03 cylinder is embedded in the ceiling. The pink slip hangs from the hatch. No occupant, gore or popup in the image. Draft popup pending independent approval in the register above.
+
+Generated reference using B02 v02 and B03 v01. Reduced to 314×206 with palette control, native cluster cleanup, pixel lettering on the red band and detail work on plaster cracks and paper edge. Opaque 137 colors. Decoded 628×412 and 1256×824 previews match nearest-neighbor expansions.
+
+- Reference SHA-256 9a5d44359daf7954c722240641dcda0e2b501dddbbb1d7734589d8b761a5073b
+- Native SHA-256 0339b47c3eecb0360cd43951f32b2e8e682811fb4f018aab0a44eba8aaeb0d08
+- 2× SHA-256 060e7ac5666cd79c7c02fc3bde96d589bb23fbc662c17a641c2ab449e3383570
+- Diagnostic SHA-256 3d6eadfb9737c5bceb28c52d7bcb533e518fe21e734d1c1528f825825cd7fec6
+
+![Aftermath](review/batch-d/Ch9_home_sweet_home/deaths/D02_signed_for_v01_314x206.png)
 
 ### Chapter 2 comparison
 
