@@ -30,7 +30,7 @@ Focus rows overlay the corresponding scene. The fatality row identifies the afte
 | A02 | scenes:home/bathroom | ch9_bathroom, ch9_lid, ch9_bath, ch9_plug, ch9_ending_frustrated | art/scenes/Ch9_home_sweet_home/bathroom/bathroom.png | v01 approved |
 | A03 | scenes:home/utility_cupboard | ch9_cupboard, ch9_roll, ch9_clock, ch9_finished, ch9_decline, ch9_token_offer, ch9_drain, ch9_post_clock, ch9_capsule_returned, ch9_capsule_read, ch9_home_claim_offer, ch9_home_parcel_intact, ch9_home_parcel_broken, ch9_post_clear, ch9_final_clock | art/scenes/Ch9_home_sweet_home/utility_cupboard/utility_cupboard.png | v01 approved |
 | B01 | focus:home/service_clock | ch9_clock, ch9_finished | art/focus/Ch9_home_sweet_home/utility_cupboard/service_clock.png | v01 approved |
-| B02 | scenes:home/bathroom#states:capsule | ch9_capsule, ch9_capsule_focus, ch9_capsule_commit | art/scenes/Ch9_home_sweet_home/bathroom/bathroom_capsule.png | Planned |
+| B02 | scenes:home/bathroom#states:capsule | ch9_capsule, ch9_capsule_focus, ch9_capsule_commit | art/scenes/Ch9_home_sweet_home/bathroom/bathroom_capsule.png | v01 pending |
 | B03 | focus:home/property_capsule | ch9_capsule_focus | art/focus/Ch9_home_sweet_home/bathroom/property_capsule.png | Planned |
 | B04 | focus:home/service_clock_post | ch9_post_clock | art/focus/Ch9_home_sweet_home/utility_cupboard/service_clock_post.png | Planned |
 | C01 | scenes:home/bathroom#states:clear | ch9_cistern_empty, ch9_refill_focus, ch9_refill_repaired, ch9_refill_manual, ch9_jug_refill, ch9_cistern_ready | art/scenes/Ch9_home_sweet_home/bathroom/bathroom_clear.png | Planned |
@@ -41,7 +41,7 @@ Focus rows overlay the corresponding scene. The fatality row identifies the afte
 
 ## Review and continuation
 
-- A01 v02 and A02 v01 approved. A03 v01 approved. Batch A complete. B01 v01 approved. Continue with B02. Keep versioned sources under docs/chapter-09/artwork/review/batch-a/Ch9_home_sweet_home/ by location. Record method, version, native and preview links, SHA-256, dimensions, opacity, palette count, visual checks and owner decision per candidate. Retain superseded versions.
+- A01 v02 and A02 v01 approved. A03 v01 approved. Batch A complete. B01 v01 approved. B02 v01 submitted for review. Next is B03. Keep versioned sources under docs/chapter-09/artwork/review/batch-a/Ch9_home_sweet_home/ by location. Record method, version, native and preview links, SHA-256, dimensions, opacity, palette count, visual checks and owner decision per candidate. Retain superseded versions.
 - Reinterpret detailed references on the native grid. Inspect opaque 314×206 scenes at native and exact nearest-neighbor 1256×824 beside Chapter 2 examples. Check spacing, reflection shapes, lettering and material separation. No simulated tiny lettering. Review Focus A independently at 564×278 with a 4× diagnostic. Review death artwork at 314×206 and 628×412 with a 4× diagnostic.
 - C reuses A01 with bathroom door closed. Preserve six seconds of silence and ambiguity. D reuses A02 flooded. No ending overlays. No inventory, portrait or route-specific additions.
 - D02 image and popup need separate owner approval. Preserve draft **SIGNED FOR** / **Your delivery has reached the correct address.** / **BEGIN AGAIN** outside the image.
@@ -73,7 +73,7 @@ Owner requested correction to the right duct entry only. Edited reference and lo
 
 Generated reference, source-derived 314×206 interpretation with undithered palette reduction, cluster cleanup and native reconstruction of the fluted window, brass collars, chainside rim, submerged plug chain, supply riser, cup, duck face and ripples. The plug stays underwater until the player pulls the chain. Opaque, 144 colors. Native and exact 1256×824 review against A01 and Chapter 2. Nearest-neighbor expansion matches preview pixel for pixel.
 
-Keep this flooded image for ending D. For B02 and C01 preserve the camera, ductwork, tile seams, light, radiator and sink. Native coordinates measured from upper left. Lid spans x145–199 around y98–123. Keep the valve and glass cup at x215–223, y73–94. Stop both taps and overflow, drain to wet checkerboard and move the duck from the foreground to the gap beneath the radiator between x240 and x281. Compare unchanged regions to this native master. No variant generated yet.
+Keep this flooded image for ending D. For B02 and C01 preserve the camera, ductwork, tile seams, light, radiator and sink. Native coordinates measured from upper left. Lid spans x145–199 around y98–123. Keep the valve and glass cup at x215–223, y73–94. Stop both taps and overflow, drain to wet checkerboard and move the duck from the foreground to the gap beneath the radiator between x240 and x281. Compare unchanged regions to this native master. B02 v01 uses this master.
 
 - Reference SHA-256 db1e0e2a1ce609985f95a0b33ea0eff38070d03ac4bab3c9011dba2c2520255f
 - Native SHA-256 8c19dc045f7796b846702e693b5a76779993e07ffe95b89e0a2a8674606020ae
@@ -109,6 +109,20 @@ For B04 and D01 start from this native master after approval. Keep the housing, 
 
 ![Welcome bath clock](review/batch-b/Ch9_home_sweet_home/utility_cupboard/B01_service_clock_v01_564x278.png)
 ![Chapter 8 bridge control](../../../assets/selected/art/focus/Ch8_there_goes_the_neighborhood/utility_crossing/bridge_control.png)
+
+## B02 · v01 · Pending owner review
+
+[Native](review/batch-b/Ch9_home_sweet_home/bathroom/B02_bathroom_capsule_v01_314x206.png) · [4×](review/batch-b/Ch9_home_sweet_home/bathroom/B02_bathroom_capsule_v01_4x.png) · [Reference](review/batch-b/Ch9_home_sweet_home/bathroom/source/B02_bathroom_capsule_v01_reference.png)
+
+A02 v01 base verified by SHA-256. Generated edit reference, composited locally at native size with palette matching, redrawn metal cylinder, cap, window and wet highlights. Opaque 314×206, 169 colors. Native and 1256×824 inspection. Decoded RGB hash matches nearest-neighbor expansion. Difference check against A02 found 5,990 changed pixels at the bath and taps, 10,146 on the floor including the duck and 2,414 at the raised lid, seat and cylinder. Zero differences outside these masks.
+
+Use only on ch9_capsule, ch9_capsule_focus and ch9_capsule_commit. Preserve A02 for ending D. For B03 keep the right cap slightly lower, red band at right, pink folded slip in the central window facing the viewer. Save the emblem and KEEP CLEAR lettering for close inspection. For C01 retain the drained room, the duck on its side under the radiator and raised lid. Change only the cylinder area and exposed bowl.
+
+- Reference SHA-256 8bdb3e940d82b327f309c8d71962ba3725e9691b3dde15f4bd97d55f9dd4971a
+- Native SHA-256 d78361d2cae65776ef993fb363355951e7812ee818bbd908695d4bc207487d37
+- Preview SHA-256 30cc1a9f63caa159bdcb887947b09dfbd4821bdcecced6d532633d13f8cabc97
+
+![Capsule state](review/batch-b/Ch9_home_sweet_home/bathroom/B02_bathroom_capsule_v01_314x206.png)
 
 ### Chapter 2 comparison
 
