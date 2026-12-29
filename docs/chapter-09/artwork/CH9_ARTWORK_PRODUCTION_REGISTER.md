@@ -1,0 +1,42 @@
+# Chapter 9 — Home, Sweet Home · Artwork production register
+
+Opened 2026-12-29 on `art/ch09-home-sweet-home-review-20261229` from published storyboard main `03637a888f7dd0204185fa6ee7cd720c1feae805`. Review only. All 12 briefs remain unselected. No source PNGs, hashes or owner decisions yet. No narrative, catalog, activation, game or publishing changes.
+
+## Fixed reference
+
+ch9_front_door uses scenes:neighborhood/own_front_door directly. Chapter 8 E03 v01 source and selected PNG compared byte-for-byte. SHA-256 `f650100fd1b02258d15db04b40edcffb332422afadd386afdb195a387aff4b72`. Keep art/scenes/Ch8_there_goes_the_neighborhood/own_street/own_front_door.png unchanged. [Approved binding](../../chapter-08/artwork/integration-handoff/CH8_APPROVED_ART_BINDINGS.json).
+
+## Batch A · Proposed staging
+
+1. **Hall.** Oblique view from the hall wall. Crop the inner face of the red-brown front door into the near edge, with the brass knob on the viewer's left when facing it from inside and the letter slot centered below. Cream envelope with red stripe on a small pile of post on the mat. A worn board leads toward the closed bathroom door. Show enough of the adjacent cupboard trim to match A03. Warm lamplight, rubbed wood, quiet painted walls. Leave the act of entering to the prose. No occupants, family pictures or access terminal.
+2. **Bathroom.** Look slightly down from the threshold. Tub along the left wall, both taps running through small brass collars, chain at the far end. Ordinary closed toilet right of center with visible supply fitting and space above the bowl. Chipped blue mug and toothbrush on basin edge. Radiator with missed paint patch and room for the stranded duck beneath. Float the duck against a simple reflection in shallow water. Establish dry fixture geometry underneath the flood. Preserve camera, tile lines, lighting and fixture pixels across B02 and C01. Compare differences outside water, taps, reflections, duck, lid and cylinder masks.
+3. **Utility cupboard.** Match hall casing and floorboards. Lean the folding ironing board toward the viewer at one side. Let the service clock's paper curl onto the floor clear of the low parcel hatch. Fix dial, cover diagram, twin ivory buttons, brass token slot, document slot, indicator and profile window positions for three Focus views. Leave parcel contents and roll copy to narration.
+
+Use Chapter 8 last houses and E03 for dusk and materials, Chapter 2 Public Conveniences Bureau and Environmental Control Tower for perspective, stepped lighting and cluster density. Chapter 1 showroom bathroom supplies a porcelain reference. Keep the domestic room worn and small.
+
+## Coverage
+
+Focus rows overlay the corresponding scene. The fatality row identifies the aftermath only. Paths are catalog suggestions for later integration.
+
+| ID | Record | Node keys | Future path | Review |
+| --- | --- | --- | --- | --- |
+| A01 | scenes:home/entrance_hall | ch9_entry, ch9_hall, ch9_hall_notice, ch9_bathroom_door, ch9_post_boundary, ch9_ending_private | art/scenes/Ch9_home_sweet_home/entrance_hall/entrance_hall.png | Planned |
+| A02 | scenes:home/bathroom | ch9_bathroom, ch9_lid, ch9_bath, ch9_plug, ch9_ending_frustrated | art/scenes/Ch9_home_sweet_home/bathroom/bathroom.png | Planned |
+| A03 | scenes:home/utility_cupboard | ch9_cupboard, ch9_roll, ch9_clock, ch9_finished, ch9_decline, ch9_token_offer, ch9_drain, ch9_post_clock, ch9_capsule_returned, ch9_capsule_read, ch9_home_claim_offer, ch9_home_parcel_intact, ch9_home_parcel_broken, ch9_post_clear, ch9_final_clock | art/scenes/Ch9_home_sweet_home/utility_cupboard/utility_cupboard.png | Planned |
+| B01 | focus:home/service_clock | ch9_clock, ch9_finished | art/focus/Ch9_home_sweet_home/utility_cupboard/service_clock.png | Planned |
+| B02 | scenes:home/bathroom#states:capsule | ch9_capsule, ch9_capsule_focus, ch9_capsule_commit | art/scenes/Ch9_home_sweet_home/bathroom/bathroom_capsule.png | Planned |
+| B03 | focus:home/property_capsule | ch9_capsule_focus | art/focus/Ch9_home_sweet_home/bathroom/property_capsule.png | Planned |
+| B04 | focus:home/service_clock_post | ch9_post_clock | art/focus/Ch9_home_sweet_home/utility_cupboard/service_clock_post.png | Planned |
+| C01 | scenes:home/bathroom#states:clear | ch9_cistern_empty, ch9_refill_focus, ch9_refill_repaired, ch9_refill_manual, ch9_jug_refill, ch9_cistern_ready | art/scenes/Ch9_home_sweet_home/bathroom/bathroom_clear.png | Planned |
+| C02 | focus:home/cistern_refill_attachment | ch9_refill_focus | art/focus/Ch9_home_sweet_home/bathroom/cistern_refill_attachment.png | Planned |
+| C03 | scenes:home/kitchen | ch9_kitchen, ch9_kitchen_plant, ch9_kitchen_bulletin | art/scenes/Ch9_home_sweet_home/kitchen/kitchen.png | Planned |
+| D01 | focus:home/service_clock_final | ch9_final_clock | art/focus/Ch9_home_sweet_home/utility_cupboard/service_clock_final.png | Planned |
+| D02 | deathScreens:home/ch9_signed_for | ch9_f01 | art/deaths/Ch9_home_sweet_home/ch9_signed_for.png | Planned |
+
+## Review and continuation
+
+- Begin A01, then A02 and A03. Establish all three before close-ups or state variants. Keep versioned sources under docs/chapter-09/artwork/review/batch-a/Ch9_home_sweet_home/ by location. Record method, version, native and preview links, SHA-256, dimensions, opacity, palette count, visual checks and owner decision per candidate. Retain superseded versions.
+- Reinterpret detailed references on the native grid. Inspect opaque 314×206 scenes at native and exact nearest-neighbor 1256×824 beside Chapter 2 examples. Check spacing, reflection shapes, lettering and material separation. No simulated tiny lettering. Review Focus A independently at 564×278 with a 4× diagnostic. Review death artwork at 314×206 and 628×412 with a 4× diagnostic.
+- C reuses A01 with bathroom door closed. Preserve six seconds of silence and ambiguity. D reuses A02 flooded. No ending overlays. No inventory, portrait or route-specific additions.
+- D02 image and popup need separate owner approval. Preserve draft **SIGNED FOR** / **Your delivery has reached the correct address.** / **BEGIN AGAIN** outside the image.
+- Gameplay PMO must add `Ch9_home_sweet_home` to the chapters list in storyboard `tools/sync/art-layout-map.json` and matching game `art/layout-map.json` together. Keep E03 in Chapter 8. Leave both maps unchanged during review and preserve `notForGameplay: true`.
