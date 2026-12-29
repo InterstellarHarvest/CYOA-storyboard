@@ -3,9 +3,9 @@
   "start": "ch9_front_door",
   "scene": "neighborhood/own_front_door",
   "development": {
-    "status": "in-progress-narrative-review",
+    "status": "complete-narrative-review",
     "notForGameplay": true,
-    "reviewCheckpoint": "2026-12-29. Owner directed two surviving resolutions C (good, ambiguous privacy, conditional unlock) and D (bad, frustration). Draft fork through 09.26; proposed ch8_arrival_disputed gate and exact texts await Nate review. Unregistered, not for gameplay."
+    "reviewCheckpoint": "2026-12-29. Nate approved the two surviving endings and the exclusive ch8_arrival_disputed unlock. Complete 09.01–09.26 narrative prepared for storyboard-only review; notForGameplay remains true. No runtime handoff, activation or deployment."
   },
   "nodes": {
     "ch9_front_door": {
@@ -1602,7 +1602,7 @@
           "to": "ch9_final_clock"
         }
       ],
-      "notes": "CH9 review 09.24 continued. All refill routes prepare a physically usable toilet. Service clock now threatens to change the shared outlet again. No toilet use established. Proposed ending fork follows, pending Nate's approval of unlock and wording.",
+      "notes": "CH9 review 09.24 continued. All refill routes prepare a physically usable toilet. Service clock now threatens to change the shared outlet again. No toilet use established. Owner-approved ending fork follows.",
       "objective": "GET TO YOUR BATHROOM",
       "effects": {
         "set": {
@@ -1675,7 +1675,7 @@
           ]
         }
       ],
-      "notes": "CH9 review 09.25. Owner directs two surviving endings, conditional good choice C, automatic bad D otherwise. Proposed exclusive eligibility is the existing Ch8 confirmed correction request ch8_arrival_disputed (not merely seen, NOT YET, badge or a collectible). No new correction request at home, no hidden roll. Bad choice available regardless of eligibility. Suspension pauses automated control, leaves already-open waste outlet in place and does not cancel ordinary manual household functions; no administrative arrival correction or proof of identity. Reuse the existing service clock focus framing with changed notice/indicator, not a new location.",
+      "notes": "CH9 review 09.25. Owner directs two surviving endings, conditional good choice C, automatic bad D otherwise. Owner-approved exclusive eligibility is the existing Ch8 confirmed correction request ch8_arrival_disputed (not merely seen, NOT YET, badge or a collectible). No new correction request at home, no hidden roll. Bad choice available regardless of eligibility. Suspension pauses automated control, leaves already-open waste outlet in place and does not cancel ordinary manual household functions; no administrative arrival correction or proof of identity. Reuse the existing service clock focus framing with changed notice/indicator, not a new location.",
       "objective": "KEEP THE BATHROOM AVAILABLE"
     },
     "ch9_ending_private": {
@@ -1697,7 +1697,7 @@
         }
       ],
       "end": true,
-      "notes": "CH9 review 09.26-G, proposed good surviving ending C: private ambiguous ellipsis; no flush, explicit relief, satisfaction certification, new interruption or post-ending epilogue. Hallway view of ordinary bathroom door closed; reuse same hall perspective, no player body or new character. End/fade treatment reserved for later Artwork/Gameplay PMO. This is a review draft, not final approval."
+      "notes": "CH9 review 09.26-G. Owner-approved good surviving ending C: private ambiguous ellipsis; no flush, explicit relief, satisfaction certification, new interruption or post-ending epilogue. Hallway view of ordinary bathroom door closed; reuse the hall perspective, no player body or new character. End/fade treatment reserved for later Artwork/Gameplay PMO."
     },
     "ch9_ending_frustrated": {
       "mode": "narrative",
@@ -1720,7 +1720,7 @@
         }
       ],
       "end": true,
-      "notes": "CH9 review 09.26-B, proposed bad surviving ending D. Automatic cleaning closes the established shared waste outlet and makes the bath overflow/toilet fill again. Same bathroom art as initial flooded state where feasible, no player body required; implication of seated protagonist only in text. No fatality/restart loop required to conclude, BEGIN AGAIN is normal optional restart. All ACCEPT choices lead here, even with good unlock. Explicit continuing frustration, no toilet use. Proposed wording/mechanism pending Nate review."
+      "notes": "CH9 review 09.26-B. Owner-approved bad surviving ending D. Automatic cleaning closes the established shared waste outlet and makes the bath overflow/toilet fill again. Same bathroom art as initial flooded state where feasible, no player body required; implication of seated protagonist only in text. BEGIN AGAIN is normal optional restart. All ACCEPT choices lead here, even with good unlock. Explicit continuing frustration, no toilet use."
     }
   }
 }

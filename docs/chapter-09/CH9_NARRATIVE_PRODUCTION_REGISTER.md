@@ -77,3 +77,18 @@ Both repository heads confirmed at handoff and current report content hash prefi
 | 09-F01 | Existing proposed SIGNED FOR fatality unchanged; not counted as a surviving ending. |
 
 40 nodes, 66 cards, 9 USE/SHOW mappings, 3 hidden d6 checks, two surviving terminal outcomes and one proposed fatal terminal. Only 09.24 and the three new finale nodes changed in the graph. Targeted full-draft graph simulation from start: 22 initial state scenarios (68,040 distinct reachable node/state combinations; 3,776 good, 7,552 bad and 848 fatal terminal state combinations); all 40 nodes, all four refill routes, all branches of checks; no errors or deadlocks. The good terminal was never available without the dispute flag, including badge/photo/NOT YET scenarios. Every disputed starting scenario can reach both C and D; every undisputed scenario can reach D; empty inventory is sufficient when eligible for C. Accept always leads to D. Inherited dispute flag unchanged. Narrative condition/graph audit only, not engine/browser integration QA. Nate's C/D direction recorded; exclusive gate and precise wording remain review proposals. No art or earlier chapter changes, no registration or deployment.
+
+
+## 2026-12-29 — owner-approved finale and completed storyboard publication package
+
+Nate accepted the exact proposed two surviving outcomes and earlier dispute unlock; the existing source at `ch8_arrival_correction` is the only eligibility. The 40-node narrative draft and terminal text are preserved, only approval metadata/ending notes updated. Optional SIGNED FOR remains a draft art/popup review item. No further narrative or ending expansion was added; in particular no post-ending epilogue that undermines C, no invented family, and no optional collectible needed for either ending.
+
+| Area | Prepared scope |
+| --- | --- |
+| Manifest | Tenth chapter, Chapter 9 — Home, Sweet Home; draft, notForGameplay=true. No earlier graph or runtime link changed. |
+| Timeline | Five incidents covering every one of the 40 nodes exactly once. |
+| Art | 12 new not-started briefs: 4 main, 2 bathroom states, 5 Focus A, 1 fatality; existing approved E03 directly reused. No new inventory art, portraits, selected assets or PNGs. |
+| QA | Existing viewer smoke and browser baseline updated only for Chapter 9, plus dedicated persistent state/contract audit wired into review workflow. |
+| Handoff | CH9_ARTWORK_PMO_HANDOFF.md, canonical catalog references and production batches. |
+
+Verified locally on reconstructed text-only checkout: full dependency-free viewer smoke (PASS); dedicated Chapter 9 narrative QA (22 scenarios, 68,040 distinct states, 3,776 good, 7,552 bad, 848 fatal, 40/40 nodes, 4 refill routes, 66 cards, 9 gesture mappings, 3 checks); unchanged death export (41 existing records); browser QA source syntax. No current full-checkout PNG/canonical drift QA or real Chromium/Firefox run; direct Git clone failed TLS certificate verification. Full review CI required before merge. Publication staged but not live. No merge, deploy, game modification or art generation.
