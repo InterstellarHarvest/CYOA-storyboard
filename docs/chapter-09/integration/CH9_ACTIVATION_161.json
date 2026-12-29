@@ -16,8 +16,8 @@
       "sha256": "fc831e3ceda58cdeda50c2de8e100da60887ba6a330eced129d96d18f4c45c9b"
     },
     "narrativeAfter": {
-      "gitBlob": "d1551fc46fb6c8dadde81de3223e9101e248e480",
-      "sha256": "5de7b5d95825dab0776d69bbc87f0547ed4857488edf667057364da2d5dad161"
+      "gitBlob": "c273e71981175c7d6907f5fcbfed62fce0480e6a",
+      "sha256": "2c2c2abd7f669edb4b5dfa27155796f3b34cd28d3a1a9cff594d2699026b6480"
     },
     "corrections": [
       {
@@ -82,6 +82,17 @@
         "text": {
           "before": "review 09-F01 proposed. Pressure launch of document carrier, not a suction/intake death. Candidate aftermath art: ordinary bathroom, cylinder embedded in ceiling with pink slip unrolled, anonymous shoe at edge, no face/body/gore. Popup and art awaiting owner approval",
           "after": "09-F01. Pressure launch of the document carrier. Nate approved D02 v01 and popup copy on 2026-12-29"
+        }
+      },
+      {
+        "ruling": "Sign paragraph (the owner's Chapter 8 typography ruling of 2026-12-27, docs/159 section 6: a standalone sign is its own paragraph). The three status lines of the household notice ended without a blank line, so the last of them ran into the narration after it. Two line breaks are added at the end of the sign; no word, capital, punctuation mark or line break inside it changes. It was the only one of the chapter's 32 signs not already set apart.",
+        "node": "ch9_hall_notice",
+        "field": "text.2",
+        "before": "EMPLOYMENT STATUS: NON-EMPLOYEE\nANTICIPATED TIME AT HOME: INCREASED\nREVISED DOMESTIC SERVICE ALLOCATION: PENDING",
+        "after": "EMPLOYMENT STATUS: NON-EMPLOYEE\nANTICIPATED TIME AT HOME: INCREASED\nREVISED DOMESTIC SERVICE ALLOCATION: PENDING\n\n",
+        "text": {
+          "before": "        \"EMPLOYMENT STATUS: NON-EMPLOYEE\\nANTICIPATED TIME AT HOME: INCREASED\\nREVISED DOMESTIC SERVICE ALLOCATION: PENDING\",\n",
+          "after": "        \"EMPLOYMENT STATUS: NON-EMPLOYEE\\nANTICIPATED TIME AT HOME: INCREASED\\nREVISED DOMESTIC SERVICE ALLOCATION: PENDING\\n\\n\",\n"
         }
       },
       {
