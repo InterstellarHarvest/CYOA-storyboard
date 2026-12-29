@@ -1,0 +1,188 @@
+{
+  "schema": "ch9-installation-manifest-v1",
+  "about": "Storyboard-only proof that every installed Chapter 9 image is the exact owner-approved native PNG of the approved bindings. Written by tools/sync/ch9-art-integration.mjs; re-checked by tools/storyboard/qa-ch9.mjs.",
+  "bindings": "docs/chapter-09/artwork/integration-handoff/CH9_APPROVED_ART_BINDINGS.json",
+  "bindingsSHA256": "19e54b76ee7c6de8d9d2db33102f20d69727829c0aa010d6ee91406bb00ff56a",
+  "records": [
+    {
+      "key": "scenes:home/entrance_hall",
+      "id": "A01",
+      "version": "v02",
+      "kind": "scene",
+      "source": "docs/chapter-09/artwork/review/batch-a/Ch9_home_sweet_home/entrance_hall/A01_entrance_hall_v02_314x206.png",
+      "sourceCommit": "7c962bab316323578413bd485829f8c8086c7815",
+      "sourceGitBlob": "b3c2c03cfe285d13619589f0222f1ba93fbe4fea",
+      "sha256": "fe131f22dec1a5225fbf2731ec05e9675cb66ee488198a604551c3f5e877fbd7",
+      "size": [
+        314,
+        206
+      ],
+      "destination": "assets/selected/pending-integration/scenes/home/entrance_hall.png"
+    },
+    {
+      "key": "scenes:home/bathroom",
+      "id": "A02",
+      "version": "v01",
+      "kind": "scene",
+      "source": "docs/chapter-09/artwork/review/batch-a/Ch9_home_sweet_home/bathroom/A02_bathroom_flooded_v01_314x206.png",
+      "sourceCommit": "85b597fcd2ef58fea1a98e04d48c3be968c69ffa",
+      "sourceGitBlob": "bc6bc1603f78b86af5508bd9172d8fe40b35ff00",
+      "sha256": "8c19dc045f7796b846702e693b5a76779993e07ffe95b89e0a2a8674606020ae",
+      "size": [
+        314,
+        206
+      ],
+      "destination": "assets/selected/pending-integration/scenes/home/bathroom.png"
+    },
+    {
+      "key": "scenes:home/utility_cupboard",
+      "id": "A03",
+      "version": "v01",
+      "kind": "scene",
+      "source": "docs/chapter-09/artwork/review/batch-a/Ch9_home_sweet_home/utility_cupboard/A03_utility_cupboard_v01_314x206.png",
+      "sourceCommit": "324440e26cdecc5271cbd5f66b5daf53fd3250de",
+      "sourceGitBlob": "7bd77b8391ff89a136449544720913f648333334",
+      "sha256": "63fb7e8005654a68c105d149df5f3428bbc117e000d1d38ace29c971cd13bb77",
+      "size": [
+        314,
+        206
+      ],
+      "destination": "assets/selected/pending-integration/scenes/home/utility_cupboard.png"
+    },
+    {
+      "key": "focus:home/service_clock",
+      "id": "B01",
+      "version": "v01",
+      "kind": "focus",
+      "source": "docs/chapter-09/artwork/review/batch-b/Ch9_home_sweet_home/utility_cupboard/B01_service_clock_v01_564x278.png",
+      "sourceCommit": "9ad591aed8caff43ec2bafb1f02db79e990dec49",
+      "sourceGitBlob": "0379b5d07efbba179900a021ff68991e8137a803",
+      "sha256": "dc5cd7bf28cf35a39d61d92b90c6a1002f06d2f6c8d9589078d4d8231b98428b",
+      "size": [
+        564,
+        278
+      ],
+      "destination": "assets/selected/pending-integration/focus/home/service_clock.png"
+    },
+    {
+      "key": "scenes:home/bathroom#states:capsule",
+      "id": "B02",
+      "version": "v02",
+      "kind": "scene-state",
+      "source": "docs/chapter-09/artwork/review/batch-b/Ch9_home_sweet_home/bathroom/B02_bathroom_capsule_v02_314x206.png",
+      "sourceCommit": "7801e3b22b32c264bed0aed9702184fd475fafd7",
+      "sourceGitBlob": "45392734ce732217bd1f06da437e25377ac0bc95",
+      "sha256": "3afa9d790ef85b2fb25ab2b1f18359151c9bae6d6da9f6897afcdd4b8f8f0fed",
+      "size": [
+        314,
+        206
+      ],
+      "destination": "assets/selected/pending-integration/scenes/home/bathroom/states/capsule.png"
+    },
+    {
+      "key": "focus:home/property_capsule",
+      "id": "B03",
+      "version": "v01",
+      "kind": "focus",
+      "source": "docs/chapter-09/artwork/review/batch-b/Ch9_home_sweet_home/bathroom/B03_property_capsule_v01_564x278.png",
+      "sourceCommit": "43a5d7988df7d81d2b4b7942734583ee6dc42b24",
+      "sourceGitBlob": "53ec78728cbc6034dc2497b951c7f9dabcf5d305",
+      "sha256": "abe3a9a1ba63684a1c08283e92ca4f9eceef257e00c2ad5088f19db5218b74ea",
+      "size": [
+        564,
+        278
+      ],
+      "destination": "assets/selected/pending-integration/focus/home/property_capsule.png"
+    },
+    {
+      "key": "focus:home/service_clock_post",
+      "id": "B04",
+      "version": "v01",
+      "kind": "focus",
+      "source": "docs/chapter-09/artwork/review/batch-b/Ch9_home_sweet_home/utility_cupboard/B04_service_clock_post_v01_564x278.png",
+      "sourceCommit": "eeb34610b86abd5391053da5f8dbabc2a67575f7",
+      "sourceGitBlob": "8a5d9501f1de9777fb9ef02390d5ce820bebe72c",
+      "sha256": "7e9158ca624ab69c8456e92213af672bf7bd717759a7aeef5c62d8d3dd5b1ff7",
+      "size": [
+        564,
+        278
+      ],
+      "destination": "assets/selected/pending-integration/focus/home/service_clock_post.png"
+    },
+    {
+      "key": "scenes:home/bathroom#states:clear",
+      "id": "C01",
+      "version": "v02",
+      "kind": "scene-state",
+      "source": "docs/chapter-09/artwork/review/batch-c/Ch9_home_sweet_home/bathroom/C01_bathroom_clear_v02_314x206.png",
+      "sourceCommit": "704104858075935a7d42b16aedc29313c46afdb8",
+      "sourceGitBlob": "44f629fc14ed8ea12930c14f66dfba772ef3d80e",
+      "sha256": "1737b3ba9f84ca4525fb9ae68b03d7ee016c370f3d49d7a4c6045554370ce03c",
+      "size": [
+        314,
+        206
+      ],
+      "destination": "assets/selected/pending-integration/scenes/home/bathroom/states/clear.png"
+    },
+    {
+      "key": "focus:home/cistern_refill_attachment",
+      "id": "C02",
+      "version": "v01",
+      "kind": "focus",
+      "source": "docs/chapter-09/artwork/review/batch-c/Ch9_home_sweet_home/bathroom/C02_cistern_refill_v01_564x278.png",
+      "sourceCommit": "fb481c012685c534d3350522156a287362b08163",
+      "sourceGitBlob": "6476fad7536ec741f10980d974ab06e050c0f6e6",
+      "sha256": "f279e22c13dd3a9ee2344c9906371dd3fdae2e3729a79b974a2ffb533161d845",
+      "size": [
+        564,
+        278
+      ],
+      "destination": "assets/selected/pending-integration/focus/home/cistern_refill_attachment.png"
+    },
+    {
+      "key": "scenes:home/kitchen",
+      "id": "C03",
+      "version": "v01",
+      "kind": "scene",
+      "source": "docs/chapter-09/artwork/review/batch-c/Ch9_home_sweet_home/kitchen/C03_kitchen_v01_314x206.png",
+      "sourceCommit": "7d2634eda8929efbe5f3aeea6d7ab9e43bf0ff60",
+      "sourceGitBlob": "837db93eafdd9660ecdda6060a44394b071dc709",
+      "sha256": "c2a9e851c8b10a5e053db0642341cdb7d4a877afa2c91ae57db04128ba004813",
+      "size": [
+        314,
+        206
+      ],
+      "destination": "assets/selected/pending-integration/scenes/home/kitchen.png"
+    },
+    {
+      "key": "focus:home/service_clock_final",
+      "id": "D01",
+      "version": "v01",
+      "kind": "focus",
+      "source": "docs/chapter-09/artwork/review/batch-d/Ch9_home_sweet_home/utility_cupboard/D01_service_clock_final_v01_564x278.png",
+      "sourceCommit": "33cac1564676b72fa7d0957c00d22f613be5ded0",
+      "sourceGitBlob": "70075c892914a648e5f28d7aa8225b500d3f6a90",
+      "sha256": "80c7b1d32ec79f85521750b01b1ee9371ed694a772f98f04c3ead9ec980a61ab",
+      "size": [
+        564,
+        278
+      ],
+      "destination": "assets/selected/pending-integration/focus/home/service_clock_final.png"
+    },
+    {
+      "key": "deathScreens:home/ch9_signed_for",
+      "id": "D02",
+      "version": "v01",
+      "kind": "death-screen",
+      "source": "docs/chapter-09/artwork/review/batch-d/Ch9_home_sweet_home/deaths/D02_signed_for_v01_314x206.png",
+      "sourceCommit": "a5619958a0131058f3e72cb8645ac2de48aebfae",
+      "sourceGitBlob": "825a3c59b310b2a54391338e0c7ec9cf9cc45a85",
+      "sha256": "0339b47c3eecb0360cd43951f32b2e8e682811fb4f018aab0a44eba8aaeb0d08",
+      "size": [
+        314,
+        206
+      ],
+      "destination": "assets/selected/pending-integration/deathScreens/home/ch9_signed_for.png"
+    }
+  ]
+}
