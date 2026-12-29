@@ -28,7 +28,7 @@ Focus rows overlay the corresponding scene. The fatality row identifies the afte
 | --- | --- | --- | --- | --- |
 | A01 | scenes:home/entrance_hall | ch9_entry, ch9_hall, ch9_hall_notice, ch9_bathroom_door, ch9_post_boundary, ch9_ending_private | art/scenes/Ch9_home_sweet_home/entrance_hall/entrance_hall.png | v02 approved |
 | A02 | scenes:home/bathroom | ch9_bathroom, ch9_lid, ch9_bath, ch9_plug, ch9_ending_frustrated | art/scenes/Ch9_home_sweet_home/bathroom/bathroom.png | v01 approved |
-| A03 | scenes:home/utility_cupboard | ch9_cupboard, ch9_roll, ch9_clock, ch9_finished, ch9_decline, ch9_token_offer, ch9_drain, ch9_post_clock, ch9_capsule_returned, ch9_capsule_read, ch9_home_claim_offer, ch9_home_parcel_intact, ch9_home_parcel_broken, ch9_post_clear, ch9_final_clock | art/scenes/Ch9_home_sweet_home/utility_cupboard/utility_cupboard.png | Planned |
+| A03 | scenes:home/utility_cupboard | ch9_cupboard, ch9_roll, ch9_clock, ch9_finished, ch9_decline, ch9_token_offer, ch9_drain, ch9_post_clock, ch9_capsule_returned, ch9_capsule_read, ch9_home_claim_offer, ch9_home_parcel_intact, ch9_home_parcel_broken, ch9_post_clear, ch9_final_clock | art/scenes/Ch9_home_sweet_home/utility_cupboard/utility_cupboard.png | v01 pending |
 | B01 | focus:home/service_clock | ch9_clock, ch9_finished | art/focus/Ch9_home_sweet_home/utility_cupboard/service_clock.png | Planned |
 | B02 | scenes:home/bathroom#states:capsule | ch9_capsule, ch9_capsule_focus, ch9_capsule_commit | art/scenes/Ch9_home_sweet_home/bathroom/bathroom_capsule.png | Planned |
 | B03 | focus:home/property_capsule | ch9_capsule_focus | art/focus/Ch9_home_sweet_home/bathroom/property_capsule.png | Planned |
@@ -41,7 +41,7 @@ Focus rows overlay the corresponding scene. The fatality row identifies the afte
 
 ## Review and continuation
 
-- Continue with A03 using approved A01 v02 and A02 v01. Establish all three before close-ups or state variants. Keep versioned sources under docs/chapter-09/artwork/review/batch-a/Ch9_home_sweet_home/ by location. Record method, version, native and preview links, SHA-256, dimensions, opacity, palette count, visual checks and owner decision per candidate. Retain superseded versions.
+- A01 v02 and A02 v01 approved. A03 v01 submitted for review. Next after approval is B01. Keep versioned sources under docs/chapter-09/artwork/review/batch-a/Ch9_home_sweet_home/ by location. Record method, version, native and preview links, SHA-256, dimensions, opacity, palette count, visual checks and owner decision per candidate. Retain superseded versions.
 - Reinterpret detailed references on the native grid. Inspect opaque 314×206 scenes at native and exact nearest-neighbor 1256×824 beside Chapter 2 examples. Check spacing, reflection shapes, lettering and material separation. No simulated tiny lettering. Review Focus A independently at 564×278 with a 4× diagnostic. Review death artwork at 314×206 and 628×412 with a 4× diagnostic.
 - C reuses A01 with bathroom door closed. Preserve six seconds of silence and ambiguity. D reuses A02 flooded. No ending overlays. No inventory, portrait or route-specific additions.
 - D02 image and popup need separate owner approval. Preserve draft **SIGNED FOR** / **Your delivery has reached the correct address.** / **BEGIN AGAIN** outside the image.
@@ -79,7 +79,23 @@ Keep this flooded image for ending D. For B02 and C01 preserve the camera, ductw
 - Native SHA-256 8c19dc045f7796b846702e693b5a76779993e07ffe95b89e0a2a8674606020ae
 - Preview SHA-256 e49295921f94e793ce14067f8f41e8ad17a323047a2be4c5f6d454a8f9dd6b45
 
+## A03 · v01 · Pending owner review
+
+[Native](review/batch-a/Ch9_home_sweet_home/utility_cupboard/A03_utility_cupboard_v01_314x206.png) · [4×](review/batch-a/Ch9_home_sweet_home/utility_cupboard/A03_utility_cupboard_v01_4x.png) · [Reference](review/batch-a/Ch9_home_sweet_home/utility_cupboard/source/A03_utility_cupboard_v01_reference.png)
+
+Source-derived from generated 1536×1024 illustration. Resampled with controlled sharpening, undithered color reduction and cluster cleanup. Rebuilt dial, hands, diagram, controls, document intake, hardware and two banks of five louvers on the native grid. Opaque, 134 colors, 314×206. Checked shape separation against Chapter 2 and A01 at native and exact 4×. Decoded RGB hash matches the native expansion. Keep the right hinge and wood trim. The wall flange is above the crop. Paper stays clear of the low hatch. No variable parcel contents or tiny text.
+
+**Clock continuity for B01, B04 and D01**
+
+Draw independent 564×278 views with one fixed camera. Native landmarks below use the scene's top left as origin. The open cover on the left holds the diagram (x126–152, y46–84). The dial is centered at (195,51), bell above right. Red lamp (175,78), narrow profile window (183–208,76–81), twin ivory buttons (176–190 and 193–207,85–93), vertical brass slot (213–218,81–94). Paper exits below left, document intake below right (201–222,100–103). Reserve readable BATH FINISHED and BATH NOT REQUIRED labels for the close-up. Keep conditional profile prose in narration.
+
+- Reference SHA-256 729dd2e295f36103c59c63005f5ebe5d60912e3897a9190c38662b40ef0257af
+- Native SHA-256 63fb7e8005654a68c105d149df5f3428bbc117e000d1d38ace29c971cd13bb77
+- Preview SHA-256 20322c812c362bec6043ed81b4053df6a3092395ead80c6994c2259172020b74
+
 ### Chapter 2 comparison
+
+![Utility cupboard](review/batch-a/Ch9_home_sweet_home/utility_cupboard/A03_utility_cupboard_v01_314x206.png)
 
 ![Flooded bathroom](review/batch-a/Ch9_home_sweet_home/bathroom/A02_bathroom_flooded_v01_314x206.png)
 
