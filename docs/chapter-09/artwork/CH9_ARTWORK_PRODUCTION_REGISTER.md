@@ -1,6 +1,6 @@
 # Chapter 9 — Home, Sweet Home · Artwork production register
 
-Opened 2026-12-29 on `art/ch09-home-sweet-home-review-20261229` from published storyboard main `03637a888f7dd0204185fa6ee7cd720c1feae805`. Review only. A01 v02 has owner approval for later integration. Canonical selections remain untouched. See candidate log below for PNGs and decisions. No narrative, catalog, activation, game or publishing changes.
+Opened 2026-12-29 on `art/ch09-home-sweet-home-review-20261229` from published storyboard main `03637a888f7dd0204185fa6ee7cd720c1feae805`. Review only. A01 v02 and A02 v01 have owner approval for later integration. Canonical selections remain untouched. See candidate log below for PNGs and decisions. No narrative, catalog, activation, game or publishing changes.
 
 ## Fixed reference
 
@@ -27,7 +27,7 @@ Focus rows overlay the corresponding scene. The fatality row identifies the afte
 | ID | Record | Node keys | Future path | Review |
 | --- | --- | --- | --- | --- |
 | A01 | scenes:home/entrance_hall | ch9_entry, ch9_hall, ch9_hall_notice, ch9_bathroom_door, ch9_post_boundary, ch9_ending_private | art/scenes/Ch9_home_sweet_home/entrance_hall/entrance_hall.png | v02 approved |
-| A02 | scenes:home/bathroom | ch9_bathroom, ch9_lid, ch9_bath, ch9_plug, ch9_ending_frustrated | art/scenes/Ch9_home_sweet_home/bathroom/bathroom.png | v01 pending |
+| A02 | scenes:home/bathroom | ch9_bathroom, ch9_lid, ch9_bath, ch9_plug, ch9_ending_frustrated | art/scenes/Ch9_home_sweet_home/bathroom/bathroom.png | v01 approved |
 | A03 | scenes:home/utility_cupboard | ch9_cupboard, ch9_roll, ch9_clock, ch9_finished, ch9_decline, ch9_token_offer, ch9_drain, ch9_post_clock, ch9_capsule_returned, ch9_capsule_read, ch9_home_claim_offer, ch9_home_parcel_intact, ch9_home_parcel_broken, ch9_post_clear, ch9_final_clock | art/scenes/Ch9_home_sweet_home/utility_cupboard/utility_cupboard.png | Planned |
 | B01 | focus:home/service_clock | ch9_clock, ch9_finished | art/focus/Ch9_home_sweet_home/utility_cupboard/service_clock.png | Planned |
 | B02 | scenes:home/bathroom#states:capsule | ch9_capsule, ch9_capsule_focus, ch9_capsule_commit | art/scenes/Ch9_home_sweet_home/bathroom/bathroom_capsule.png | Planned |
@@ -41,7 +41,7 @@ Focus rows overlay the corresponding scene. The fatality row identifies the afte
 
 ## Review and continuation
 
-- Continue with A02 and A03 using approved A01 v02. Establish all three before close-ups or state variants. Keep versioned sources under docs/chapter-09/artwork/review/batch-a/Ch9_home_sweet_home/ by location. Record method, version, native and preview links, SHA-256, dimensions, opacity, palette count, visual checks and owner decision per candidate. Retain superseded versions.
+- Continue with A03 using approved A01 v02 and A02 v01. Establish all three before close-ups or state variants. Keep versioned sources under docs/chapter-09/artwork/review/batch-a/Ch9_home_sweet_home/ by location. Record method, version, native and preview links, SHA-256, dimensions, opacity, palette count, visual checks and owner decision per candidate. Retain superseded versions.
 - Reinterpret detailed references on the native grid. Inspect opaque 314×206 scenes at native and exact nearest-neighbor 1256×824 beside Chapter 2 examples. Check spacing, reflection shapes, lettering and material separation. No simulated tiny lettering. Review Focus A independently at 564×278 with a 4× diagnostic. Review death artwork at 314×206 and 628×412 with a 4× diagnostic.
 - C reuses A01 with bathroom door closed. Preserve six seconds of silence and ambiguity. D reuses A02 flooded. No ending overlays. No inventory, portrait or route-specific additions.
 - D02 image and popup need separate owner approval. Preserve draft **SIGNED FOR** / **Your delivery has reached the correct address.** / **BEGIN AGAIN** outside the image.
@@ -67,7 +67,7 @@ Owner requested correction to the right duct entry only. Edited reference and lo
 - Native SHA-256 fe131f22dec1a5225fbf2731ec05e9675cb66ee488198a604551c3f5e877fbd7
 - Preview SHA-256 25cddf421942cfe2e5aef0af0b55e732c963e6f30fd04c214902fa8b8f4ac54f
 
-## A02 · v01 · Pending owner review
+## A02 · v01 · Owner approved 2026-12-29
 
 [Native](review/batch-a/Ch9_home_sweet_home/bathroom/A02_bathroom_flooded_v01_314x206.png) · [4×](review/batch-a/Ch9_home_sweet_home/bathroom/A02_bathroom_flooded_v01_4x.png) · [Reference](review/batch-a/Ch9_home_sweet_home/bathroom/source/A02_bathroom_flooded_v01_reference.png)
 
