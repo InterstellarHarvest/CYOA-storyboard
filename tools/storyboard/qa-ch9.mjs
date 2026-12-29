@@ -56,7 +56,7 @@ for (const p of B.popupCopy) { const d = N[p.node]?.deathPopup;
 ok(same(B.popupCopy.map((p) => [p.node, p.title, p.description, p.button]), [[FATAL, 'SIGNED FOR', 'Your delivery has reached the correct address.', 'BEGIN AGAIN']]), 'the bindings approve the one popup, word for word');
 for (const id of ids) for (const k of Object.keys(N[id])) ok(contract.runtimeFields.node.includes(k) || contract.storyboardOnlyFields.node.includes(k), id + ' field ' + k + ' is not declared in the sync contract');
 
-// 2. Rulings ---------------------------------------------------------------------------------------------------------------
+// 2. Rulings (and, from the Chapter 8 typography ruling, one sign paragraph) ---------------------------------------------------------------------------------------------------------------
 g = 'rulings';
 const approved = JSON.parse(b9.text), now = JSON.parse(JSON.stringify(chapter));
 const WORDS = [['ch9_capsule', 3, 'lodges across the bowl', 'lodges upright in the bowl'], ['ch9_capsule_focus', 1, 'caught across the white porcelain', 'caught upright in the white porcelain']];
@@ -71,6 +71,10 @@ ok(same(ids.filter((id) => N[id].hold !== undefined), [GOOD]), 'only ending C ho
 { const t = N[GOOD].text, at = t.indexOf(N[GOOD].hold.after);
   ok(N[GOOD].mode === 'narrative' && t.every((p) => typeof p === 'string') && at !== -1 && t.lastIndexOf(N[GOOD].hold.after) === at && at < t.length - 1, 'the hold follows one plain paragraph of the ending, and text follows it'); }
 ok(contract.runtimeFields.node.at(-1) === 'hold' && act.contract.added === 'hold', 'the sync contract declares the hold');
+// The sign paragraph: blank lines at the end of one sign, nothing else.
+{ const a = approved.nodes.ch9_hall_notice.text[2], n = N.ch9_hall_notice.text[2];
+  ok(n === a + '\n\n' && !/\n$/.test(a), 'the household notice\'s status lines gain only the blank line after them');
+  now.nodes.ch9_hall_notice.text[2] = a; }
 delete now.nodes[GOOD].hold; now.nodes[FATAL].deathPopup.status = 'draft';
 // The two importer-contract corrections: the USE gesture's own check id, and the redeem result inside both outcomes.
 { const use = now.nodes.ch9_refill_focus.use.ch7_flathead_screwdriver, card = N.ch9_refill_focus.choices.find((c) => c.id === 'screw'), redeem = now.nodes.ch9_home_claim_offer.choices[0];
@@ -81,7 +85,7 @@ delete now.nodes[GOOD].hold; now.nodes[FATAL].deathPopup.status = 'draft';
   for (const k of ['pass', 'fail']) redeem[k] = Object.fromEntries(Object.keys(approved.nodes.ch9_home_claim_offer.choices[0][k]).map((x) => [x, redeem[k][x]]));
   now.nodes.ch9_home_claim_offer.choices[0] = Object.fromEntries(Object.keys(approved.nodes.ch9_home_claim_offer.choices[0]).map((x) => [x, redeem[x]])); } now.nodes[FATAL].notes = approved.nodes[FATAL].notes; now.development = approved.development;
 ok(same(now, approved), 'the chapter differs from the approved narrative in more than the recorded corrections');
-ok(act.chapter09.corrections.length === 9 && same(act.chapter09.corrections.map((c) => (c.node || '') + ':' + c.field), [':development.notForGameplay', ':development.reviewCheckpoint', 'ch9_capsule:text.3', 'ch9_capsule_focus:text.1', FATAL + ':deathPopup.status', FATAL + ':notes', 'ch9_refill_focus:use.ch7_flathead_screwdriver.check.id', 'ch9_home_claim_offer:choices.0', GOOD + ':hold']), 'the activation record lists exactly the nine corrections');
+ok(act.chapter09.corrections.length === 10 && same(act.chapter09.corrections.map((c) => (c.node || '') + ':' + c.field), [':development.notForGameplay', ':development.reviewCheckpoint', 'ch9_capsule:text.3', 'ch9_capsule_focus:text.1', FATAL + ':deathPopup.status', FATAL + ':notes', 'ch9_hall_notice:text.2', 'ch9_refill_focus:use.ch7_flathead_screwdriver.check.id', 'ch9_home_claim_offer:choices.0', GOOD + ':hold']), 'the activation record lists exactly the ten corrections');
 { const cks = []; JSON.stringify(N, (k, v) => { if (k === 'check' && v && v.id) cks.push(v.id); return v; });
   ok(same(cks.sort(), ['ch9_capsule_pull', 'ch9_forwarded_parcel', 'ch9_refill_screw_turn', 'ch9_refill_screw_turn_use']) , 'three hidden checks, and the screwdriver\'s USE twin: ' + cks); }
 ok(act.publishedBefore.pullRequest === 104 && act.chapter09.corrections.filter((c) => /PR #104/.test(c.ruling)).map((c) => c.field).join() === 'deathPopup.status,notes', 'the two changes storyboard PR #104 published are named as such');
@@ -89,6 +93,20 @@ ok(act.chapter08.corrections.length === 2 && same(act.chapter08.corrections.map(
 const bath = art.scenes['home/bathroom'], capsule = bath.states.find((s) => s.id === 'capsule'), clear = bath.states.find((s) => s.id === 'clear');
 ok(act.catalog.record === 'scenes:home/bathroom#states:capsule' && same(capsule.selection, { at: act.catalog.after }) && capsule.notes.includes(CH9_ACTIVATION_RECORD) && !clear.notes.includes('ruling') && same(act.catalog.after, act.catalog.before.concat('chapter-09:' + FATAL)), 'the capsule state gains exactly the fatal node');
 ok(same(B.assets.find((a) => a.state === 'capsule').nodes.map((n) => 'chapter-09:' + n).sort(), act.catalog.before.slice().sort()), 'the ruling starts from the bound capsule nodes');
+
+// Every standalone sign (a run in capitals only) is its own paragraph, whichever conditional runs are shown (the Chapter 8 rule).
+{ const val = (r) => (typeof r === 'string' ? r : r.desc), isSign = (s) => /[A-Z]/.test(s) && !/[a-z]/.test(s) && s.trim()[0] !== '"'; let signs = 0;
+  const passage = (a, at) => { if (!Array.isArray(a)) return;
+    const cond = a.map((r, i) => (r.if ? i : -1)).filter((i) => i >= 0);
+    a.forEach((r) => { if (isSign(val(r))) signs++; });
+    for (let m = 0; m < 1 << cond.length; m++) {
+      const shown = a.filter((r, i) => !cond.includes(i) || (m >> cond.indexOf(i)) & 1).map(val);
+      shown.forEach((s, i) => { if (!isSign(s)) return;
+        ok(i === 0 || /\n$/.test(shown[i - 1]) || /^\n/.test(s), at + ': "' + s.trim() + '" shares a paragraph with the text before it');
+        ok(i === shown.length - 1 || /\n$/.test(s) || /^\n/.test(shown[i + 1]), at + ': "' + s.trim() + '" shares a paragraph with the text after it'); });
+    } };
+  for (const id of ids) { passage(N[id].text, id); for (const e of [...N[id].choices, ...Object.values(N[id].show || {}), ...Object.values(N[id].use || {})]) { passage(e.result, id + '/' + (e.id || 'gesture')); for (const k of ['pass', 'fail']) if (e[k]) passage(e[k].result, id + '/' + (e.id || 'gesture') + ' ' + k); } }
+  ok(signs === 32, 'standalone signs: ' + signs); }
 
 // 3. Endings ---------------------------------------------------------------------------------------------------------------
 g = 'endings';
@@ -140,5 +158,5 @@ ok(same(shown('ch9_cistern_ready'), { scene: 'home/bathroom', state: 'clear' }) 
 const door = art.scenes[B.reuse.key], dp = preview['scenes:' + B.reuse.key];
 ok(same(ids.filter((id) => N[id].scene === B.reuse.key), [B.reuse.node]) && door.status === 'integrated' && door.assetPath === B.reuse.assetPath && dp?.sha256 === B.reuse.sha256 && sha256(fs.readFileSync(R(dp.file))) === B.reuse.sha256, 'only the opening reuses the Chapter 8 front door, byte for byte');
 
-console.log('Chapter 9 QA: ' + (fail ? fail + ' FAILED; ' : '') + Object.entries(group).map(([k, v]) => k + ' ' + v).join(', ') + ' passed (12 approved files over 40 nodes; 2 cylinder words, 1 hold, 1 state node, 2 importer-contract corrections recorded)');
+console.log('Chapter 9 QA: ' + (fail ? fail + ' FAILED; ' : '') + Object.entries(group).map(([k, v]) => k + ' ' + v).join(', ') + ' passed (12 approved files over 40 nodes; 2 cylinder words, 1 hold, 1 state node, 1 sign paragraph, 2 importer-contract corrections recorded)');
 process.exitCode = fail ? 1 : 0;
