@@ -31,7 +31,7 @@ Focus rows overlay the corresponding scene. The fatality row identifies the afte
 | A03 | scenes:home/utility_cupboard | ch9_cupboard, ch9_roll, ch9_clock, ch9_finished, ch9_decline, ch9_token_offer, ch9_drain, ch9_post_clock, ch9_capsule_returned, ch9_capsule_read, ch9_home_claim_offer, ch9_home_parcel_intact, ch9_home_parcel_broken, ch9_post_clear, ch9_final_clock | art/scenes/Ch9_home_sweet_home/utility_cupboard/utility_cupboard.png | v01 approved |
 | B01 | focus:home/service_clock | ch9_clock, ch9_finished | art/focus/Ch9_home_sweet_home/utility_cupboard/service_clock.png | v01 approved |
 | B02 | scenes:home/bathroom#states:capsule | ch9_capsule, ch9_capsule_focus, ch9_capsule_commit | art/scenes/Ch9_home_sweet_home/bathroom/bathroom_capsule.png | v02 approved (static PNG) |
-| B03 | focus:home/property_capsule | ch9_capsule_focus | art/focus/Ch9_home_sweet_home/bathroom/property_capsule.png | Planned |
+| B03 | focus:home/property_capsule | ch9_capsule_focus | art/focus/Ch9_home_sweet_home/bathroom/property_capsule.png | v01 pending |
 | B04 | focus:home/service_clock_post | ch9_post_clock | art/focus/Ch9_home_sweet_home/utility_cupboard/service_clock_post.png | Planned |
 | C01 | scenes:home/bathroom#states:clear | ch9_cistern_empty, ch9_refill_focus, ch9_refill_repaired, ch9_refill_manual, ch9_jug_refill, ch9_cistern_ready | art/scenes/Ch9_home_sweet_home/bathroom/bathroom_clear.png | Planned |
 | C02 | focus:home/cistern_refill_attachment | ch9_refill_focus | art/focus/Ch9_home_sweet_home/bathroom/cistern_refill_attachment.png | Planned |
@@ -41,7 +41,7 @@ Focus rows overlay the corresponding scene. The fatality row identifies the afte
 
 ## Review and continuation
 
-- A01 v02 and A02 v01 approved. A03 v01 approved. Batch A complete. B01 v01 approved. B02 v02 static PNG approved. GIF is reference only. Continue with B03. Keep versioned sources under docs/chapter-09/artwork/review/batch-a/Ch9_home_sweet_home/ by location. Record method, version, native and preview links, SHA-256, dimensions, opacity, palette count, visual checks and owner decision per candidate. Retain superseded versions.
+- A01 v02 and A02 v01 approved. A03 v01 approved. Batch A complete. B01 v01 approved. B02 v02 static PNG approved. GIF is reference only. B03 v01 awaiting owner review. Next is B04. Keep versioned sources under docs/chapter-09/artwork/review/batch-a/Ch9_home_sweet_home/ by location. Record method, version, native and preview links, SHA-256, dimensions, opacity, palette count, visual checks and owner decision per candidate. Retain superseded versions.
 - Reinterpret detailed references on the native grid. Inspect opaque 314×206 scenes at native and exact nearest-neighbor 1256×824 beside Chapter 2 examples. Check spacing, reflection shapes, lettering and material separation. No simulated tiny lettering. Review Focus A independently at 564×278 with a 4× diagnostic. Review death artwork at 314×206 and 628×412 with a 4× diagnostic.
 - C reuses A01 with bathroom door closed. Preserve six seconds of silence and ambiguity. D reuses A02 flooded. No ending overlays. No inventory, portrait or route-specific additions.
 - D02 image and popup need separate owner approval. Preserve draft **SIGNED FOR** / **Your delivery has reached the correct address.** / **BEGIN AGAIN** outside the image.
@@ -138,6 +138,20 @@ Continuity issue for narrative owner before integration. ch9_capsule and ch9_cap
 - Reference SHA-256 4404e5fae19df5ee7305b371da022543f3843ec2b4eb2531c0b8fdf39bd9679d
 
 ![Upright state](review/batch-b/Ch9_home_sweet_home/bathroom/B02_bathroom_capsule_v02_314x206.png)
+
+## B03 · v01 · Pending owner review
+
+[Native Focus A](review/batch-b/Ch9_home_sweet_home/bathroom/B03_property_capsule_v01_564x278.png) · [4× diagnostic](review/batch-b/Ch9_home_sweet_home/bathroom/B03_property_capsule_v01_4x.png) · [Reference](review/batch-b/Ch9_home_sweet_home/bathroom/source/B03_property_capsule_v01_reference.png)
+
+Static close-up composed from B02 v02. Generated reference, source-derived native treatment, reduced palette, cluster cleanup, redrawn KEEP CLEAR letters and adapted tower stamp from the approved Prologue property_claim_ticket_inspect.png. Cap up, folded pink slip behind glass, base submerged. The owner-approved upright orientation supersedes the initial art brief. Narrative discrepancy remains flagged under B02. No gameplay motion.
+ 
+Opaque 564×278, 129 colors. Checked warning and stamp at native and 4×. Decoded 2256×1112 diagnostic matches nearest-neighbor expansion exactly.
+
+- Reference SHA-256 afb5131923529450d3e127f1f974b5131791b074be1083aa777e0d5f40503eb9
+- Native SHA-256 abe3a9a1ba63684a1c08283e92ca4f9eceef257e00c2ad5088f19db5218b74ea
+- Diagnostic SHA-256 d900f15d4b19466b8fc4129f4a6618e72ac4341644cc03f5fe5949dadb84b29a
+
+![Document cylinder](review/batch-b/Ch9_home_sweet_home/bathroom/B03_property_capsule_v01_564x278.png)
 
 ### Chapter 2 comparison
 
