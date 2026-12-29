@@ -14,9 +14,9 @@ Use tobacco brown, nicotine ochre, bruised olive, oxidized copper and near-black
 
 ## Batch A · Proposed staging
 
-1. **Hall.** Oblique view from the hall wall. Crop the inner face of the red-brown front door into the near edge, with the brass knob on the viewer's left when facing it from inside and the letter slot centered below. Cream envelope with red stripe on a small pile of post on the mat. A worn board leads toward the closed bathroom door. Show enough of the adjacent cupboard trim to match A03. A dim amber wall lamp picks out worn patterned wallpaper and rubbed wood. A fat ribbed duct drops awkwardly around the original picture rail, then disappears above the cupboard. Keep the far door plain and still. Leave the act of entering to the prose. No occupants, family pictures or access terminal.
+1. **Hall.** Oblique view from the hall wall. Crop the inner face of the red-brown front door into the near edge, with the brass knob on the viewer's left when facing it from inside and the letter slot centered below. Cream envelope with red stripe on a small pile of post on the mat. A worn board leads toward the closed bathroom door. Show enough of the adjacent cupboard trim to match A03. A dim amber wall lamp picks out worn patterned wallpaper and rubbed wood. A fat ribbed duct runs horizontally into a vertical bolted flange in the right wall above the cupboard. Keep the far door plain and still. Leave the act of entering to the prose. No occupants, family pictures or access terminal.
 2. **Bathroom.** Look slightly down from the threshold. Greenish light catches discolored tile, exposed pipe elbows and a boxed-in service run that steals space above the tub. Tub along the left wall, both taps running through small brass collars, chain at the far end. Ordinary closed toilet right of center with visible supply fitting and space above the bowl. Chipped blue mug and toothbrush on basin edge. Radiator with missed paint patch and room for the stranded duck beneath. Float the duck against a simple reflection in shallow water. Establish dry fixture geometry underneath the flood. Preserve camera, tile lines, lighting and fixture pixels across B02 and C01. Compare differences outside water, taps, reflections, duck, lid and cylinder masks.
-3. **Utility cupboard.** Match hall casing and floorboards. Bring the hall duct through the same lintel into a tangle of fabric-wrapped leads and tarnished pipework behind a dark Bakelite clock. The ironing board barely fits anymore. Lean the folding ironing board toward the viewer at one side. Let the service clock's paper curl onto the floor clear of the low parcel hatch. Fix dial, cover diagram, twin ivory buttons, brass token slot, document slot, indicator and profile window positions for three Focus views. Leave parcel contents and roll copy to narration.
+3. **Utility cupboard.** Match hall casing and floorboards. Route the duct behind the wall above the cupboard, clear of the lintel, into a tangle of fabric-wrapped leads and tarnished pipework behind a dark Bakelite clock. The ironing board barely fits anymore. Lean the folding ironing board toward the viewer at one side. Let the service clock's paper curl onto the floor clear of the low parcel hatch. Fix dial, cover diagram, twin ivory buttons, brass token slot, document slot, indicator and profile window positions for three Focus views. Leave parcel contents and roll copy to narration.
 
 Use Chapter 8 last houses and E03 for dusk and materials, Chapter 2 Public Conveniences Bureau and Environmental Control Tower for perspective, stepped lighting and cluster density. Compare directly with the Chapter 1 showroom bathroom to check the reversal in color, light and use of space.
 
@@ -26,7 +26,7 @@ Focus rows overlay the corresponding scene. The fatality row identifies the afte
 
 | ID | Record | Node keys | Future path | Review |
 | --- | --- | --- | --- | --- |
-| A01 | scenes:home/entrance_hall | ch9_entry, ch9_hall, ch9_hall_notice, ch9_bathroom_door, ch9_post_boundary, ch9_ending_private | art/scenes/Ch9_home_sweet_home/entrance_hall/entrance_hall.png | v01 pending |
+| A01 | scenes:home/entrance_hall | ch9_entry, ch9_hall, ch9_hall_notice, ch9_bathroom_door, ch9_post_boundary, ch9_ending_private | art/scenes/Ch9_home_sweet_home/entrance_hall/entrance_hall.png | v02 pending |
 | A02 | scenes:home/bathroom | ch9_bathroom, ch9_lid, ch9_bath, ch9_plug, ch9_ending_frustrated | art/scenes/Ch9_home_sweet_home/bathroom/bathroom.png | Planned |
 | A03 | scenes:home/utility_cupboard | ch9_cupboard, ch9_roll, ch9_clock, ch9_finished, ch9_decline, ch9_token_offer, ch9_drain, ch9_post_clock, ch9_capsule_returned, ch9_capsule_read, ch9_home_claim_offer, ch9_home_parcel_intact, ch9_home_parcel_broken, ch9_post_clear, ch9_final_clock | art/scenes/Ch9_home_sweet_home/utility_cupboard/utility_cupboard.png | Planned |
 | B01 | focus:home/service_clock | ch9_clock, ch9_finished | art/focus/Ch9_home_sweet_home/utility_cupboard/service_clock.png | Planned |
@@ -47,18 +47,28 @@ Focus rows overlay the corresponding scene. The fatality row identifies the afte
 - D02 image and popup need separate owner approval. Preserve draft **SIGNED FOR** / **Your delivery has reached the correct address.** / **BEGIN AGAIN** outside the image.
 - Gameplay PMO must add `Ch9_home_sweet_home` to the chapters list in storyboard `tools/sync/art-layout-map.json` and matching game `art/layout-map.json` together. Keep E03 in Chapter 8. Leave both maps unchanged during review and preserve `notForGameplay: true`.
 
-## A01 · v01 · Pending owner review
+## A01 · v01 · Superseded after duct feedback
 
 [Native](review/batch-a/Ch9_home_sweet_home/entrance_hall/A01_entrance_hall_v01_314x206.png) · [4×](review/batch-a/Ch9_home_sweet_home/entrance_hall/A01_entrance_hall_v01_4x.png)
 
-Source-derived. Generated 1536×1024 reference, resampled and sharpened, palette reduced without dithering. Native-grid cleanup and reconstruction of slot, fluted glass, vents, central floor seams, blooms, duct ribs and envelope stripe. Opaque 314×206, 128 colors. Compared at native and 1256×824 against Chapter 2 for shape clarity. Identical decoded RGB hashes for preview and nearest-neighbor expansion. Interior latch left as viewed from inside. The duct enters the right-hand cupboard above the double louvers. Keep this orientation for A03.
+Source-derived. Generated 1536×1024 reference, resampled and sharpened, palette reduced without dithering. Native-grid cleanup and reconstruction of slot, fluted glass, vents, central floor seams, blooms, duct ribs and envelope stripe. Opaque 314×206, 128 colors. Compared at native and 1256×824 against Chapter 2 for shape clarity. Identical decoded RGB hashes for preview and nearest-neighbor expansion. Interior latch left as viewed from inside. The duct enters the right-hand cupboard above the double louvers. Use v02 for A03 continuity.
 
 - Reference SHA-256 67133015048d01099f57cbb2494ea47e254ffedc7a5d27ff60d7de38b0e722bd
 - Native SHA-256 37bfe070087c57bd2c0d878712b3e3b1444b4c84df08ed2ecdbf7fcd03f0cf3a
 - Preview SHA-256 9a167a1dcea9153fa24b94b2a0aa0a8ee2d05ef1baa7ef57da6e47eb7ada72e7
 
+## A01 · v02 · Pending owner review
+
+[Native](review/batch-a/Ch9_home_sweet_home/entrance_hall/A01_entrance_hall_v02_314x206.png) · [4×](review/batch-a/Ch9_home_sweet_home/entrance_hall/A01_entrance_hall_v02_4x.png)
+
+Owner requested correction to the right duct entry only. Edited reference and local native-grid composite with repeated v01 rib geometry and redrawn cupboard trim. Duct meets a vertical bolted flange in the wall above the cupboard. Leave wallpaper between flange and trim in A03. Verified 4,652 changed pixels within x232–301, y2–92 only. Opaque 314×206, 129 colors. Identical decoded RGB hashes at exact 4×.
+
+- Reference SHA-256 c2a4b36ef23151171a2a29e0723d5227cdabbf5f94f323dc2b04a0ac8c312458
+- Native SHA-256 fe131f22dec1a5225fbf2731ec05e9675cb66ee488198a604551c3f5e877fbd7
+- Preview SHA-256 25cddf421942cfe2e5aef0af0b55e732c963e6f30fd04c214902fa8b8f4ac54f
+
 ### Chapter 2 comparison
 
-![Hall](review/batch-a/Ch9_home_sweet_home/entrance_hall/A01_entrance_hall_v01_314x206.png)
+![Hall](review/batch-a/Ch9_home_sweet_home/entrance_hall/A01_entrance_hall_v02_314x206.png)
 ![Bureau](../../../assets/selected/art/scenes/Ch2_biology_park/entrance/conveniences_bureau.png)
 ![Tower](../../../assets/selected/art/scenes/Ch2_biology_park/control_tower/control_tower.png)
