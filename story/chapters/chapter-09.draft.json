@@ -5,7 +5,7 @@
   "development": {
     "status": "in-progress-narrative-review",
     "notForGameplay": true,
-    "reviewCheckpoint": "2026-12-29. Review through 09.24: final refill attachment, optional repair/tool routes and ordinary kitchen jug bypass, plant and Bulletin callbacks. Temporary pre-finale boundary; ending remains owner-gated. Unregistered and not for gameplay."
+    "reviewCheckpoint": "2026-12-29. Owner directed two surviving resolutions C (good, ambiguous privacy, conditional unlock) and D (bad, frustration). Draft fork through 09.26; proposed ch8_arrival_disputed gate and exact texts await Nate review. Unregistered, not for gameplay."
   },
   "nodes": {
     "ch9_front_door": {
@@ -1590,24 +1590,137 @@
         "The cistern is full. The bowl is clear. The floor is wet, but the water is no longer rising.",
         "You make sure the cistern lid is back in place.",
         "You look at your toilet.",
-        "It looks like a toilet."
+        "It looks like a toilet.",
+        "Then the service clock rings in the cupboard. The pipes beneath the bath give an ominous little thump.",
+        "You recognize the sound of the waste valve beginning to move."
       ],
       "choices": [
         {
-          "id": "review_restart",
-          "kind": "system",
-          "text": "BEGIN AGAIN",
-          "restart": true
+          "id": "clock",
+          "kind": "action",
+          "text": "CHECK THE SERVICE CLOCK BEFORE IT STARTS AGAIN.",
+          "to": "ch9_final_clock"
         }
       ],
-      "notes": "CH9 review 09.24. Temporary editorial boundary, not ending. All surviving routes reach a physically usable ordinary toilet. No use, flush, satisfaction, ending or family outcome written. Final resolution reserved for owner approval.",
-      "end": true,
+      "notes": "CH9 review 09.24 continued. All refill routes prepare a physically usable toilet. Service clock now threatens to change the shared outlet again. No toilet use established. Proposed ending fork follows, pending Nate's approval of unlock and wording.",
       "objective": "GET TO YOUR BATHROOM",
       "effects": {
         "set": {
           "ch9_cistern_ready": true
         }
       }
+    },
+    "ch9_final_clock": {
+      "mode": "focus",
+      "scene": "home/utility_cupboard",
+      "focus": "home/service_clock_final",
+      "text": [
+        "A fresh notice has appeared in the window of the service clock.",
+        "\n\nREVISED DOMESTIC SERVICE PROFILE\nEMPLOYMENT STATUS: NON-EMPLOYEE\nRESIDENTIAL ARRIVAL: COMPLETE\n\n",
+        "The clock is waiting for the arrival record to be accepted before it puts the revised profile into effect.",
+        {
+          "if": {
+            "flag": "ch8_arrival_disputed"
+          },
+          "desc": "Beneath the notice is the additional line you remember from the terminal down the street."
+        },
+        {
+          "if": {
+            "flag": "ch8_arrival_disputed"
+          },
+          "desc": "\n\nCORRECTION REQUESTED\nAUTOMATIC SERVICES MAY BE SUSPENDED PENDING CORRECTION\n\n"
+        },
+        {
+          "if": {
+            "notFlag": "ch8_arrival_disputed"
+          },
+          "desc": "A small printed instruction says you may suspend automatic services only while an arrival discrepancy is being investigated. No discrepancy is registered."
+        },
+        "You look at the little indicator for the waste outlet. It is trembling."
+      ],
+      "choices": [
+        {
+          "id": "suspend",
+          "kind": "action",
+          "text": "SUSPEND AUTOMATIC SERVICES PENDING CORRECTION.",
+          "to": "ch9_ending_private",
+          "if": {
+            "flag": "ch8_arrival_disputed"
+          },
+          "effects": {
+            "set": {
+              "ch9_ending": "private",
+              "ch9_automatic_services_suspended": true
+            }
+          },
+          "result": [
+            "\n\nAUTOMATIC SERVICES SUSPENDED\nMANUAL HOUSEHOLD OPERATIONS AVAILABLE\n\n",
+            "The indicator stops moving. The waste outlet stays open. For the first time, the service clock goes completely quiet."
+          ]
+        },
+        {
+          "id": "accept",
+          "kind": "action",
+          "text": "ACCEPT THE RECORDED ARRIVAL.",
+          "to": "ch9_ending_frustrated",
+          "effects": {
+            "set": {
+              "ch9_ending": "frustrated"
+            }
+          },
+          "result": [
+            "The clock rings a little bell and prints a fresh allocation slip.",
+            "\n\nTODAY'S LEISURE ALLOCATION: COMPLETE\nBATHROOM CLOSED FOR AUTOMATIC CLEANING\n\n",
+            "The indicator moves all the way to CLOSED. The familiar rumble begins beneath the floor."
+          ]
+        }
+      ],
+      "notes": "CH9 review 09.25. Owner directs two surviving endings, conditional good choice C, automatic bad D otherwise. Proposed exclusive eligibility is the existing Ch8 confirmed correction request ch8_arrival_disputed (not merely seen, NOT YET, badge or a collectible). No new correction request at home, no hidden roll. Bad choice available regardless of eligibility. Suspension pauses automated control, leaves already-open waste outlet in place and does not cancel ordinary manual household functions; no administrative arrival correction or proof of identity. Reuse the existing service clock focus framing with changed notice/indicator, not a new location.",
+      "objective": "KEEP THE BATHROOM AVAILABLE"
+    },
+    "ch9_ending_private": {
+      "mode": "narrative",
+      "scene": "home/entrance_hall",
+      "text": [
+        "You go back to the bathroom.",
+        "You step inside and close the door behind you.",
+        "Six seconds pass.",
+        "No bells. No instructions.",
+        "Nobody applauds."
+      ],
+      "choices": [
+        {
+          "id": "begin_again",
+          "kind": "system",
+          "text": "BEGIN AGAIN",
+          "restart": true
+        }
+      ],
+      "end": true,
+      "notes": "CH9 review 09.26-G, proposed good surviving ending C: private ambiguous ellipsis; no flush, explicit relief, satisfaction certification, new interruption or post-ending epilogue. Hallway view of ordinary bathroom door closed; reuse same hall perspective, no player body or new character. End/fade treatment reserved for later Artwork/Gameplay PMO. This is a review draft, not final approval."
+    },
+    "ch9_ending_frustrated": {
+      "mode": "narrative",
+      "scene": "home/bathroom",
+      "text": [
+        "You get back to the bathroom just as the brass collars turn the bath taps on.",
+        "A wave rises in the toilet bowl. It reaches the rim.",
+        "You put the lid down.",
+        "You read the last line of the allocation slip.",
+        "\n\nALTERNATIVE SANITARY FACILITIES AVAILABLE\nAT YOUR PLACE OF EMPLOYMENT\n\n",
+        "You sit on the edge of the bath.",
+        "You no longer have a place of employment."
+      ],
+      "choices": [
+        {
+          "id": "begin_again",
+          "kind": "system",
+          "text": "BEGIN AGAIN",
+          "restart": true
+        }
+      ],
+      "end": true,
+      "notes": "CH9 review 09.26-B, proposed bad surviving ending D. Automatic cleaning closes the established shared waste outlet and makes the bath overflow/toilet fill again. Same bathroom art as initial flooded state where feasible, no player body required; implication of seated protagonist only in text. No fatality/restart loop required to conclude, BEGIN AGAIN is normal optional restart. All ACCEPT choices lead here, even with good unlock. Explicit continuing frustration, no toilet use. Proposed wording/mechanism pending Nate review."
     }
   }
 }
