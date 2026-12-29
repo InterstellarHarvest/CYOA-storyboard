@@ -1,5 +1,6 @@
 #!/usr/bin/env node
-// Chapter 9 storyboard publication guard. No runtime activation.
+// Chapter 9 authored-graph audit: every route, item rule, check and the two conditional endings. Since the gameplay activation
+// (docs/161) the chapter is consumed by the game; tools/storyboard/qa-ch9.mjs audits the activation and the artwork.
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -10,7 +11,7 @@ const ch=read('story/chapters/chapter-09.draft.json'), N=ch.nodes;
 const ch8=read('story/chapters/chapter-08.draft.json'), items=read('story/items.draft.json');
 const contract=read('story/sync-contract.json');
 const art=read('story/artwork.draft.json'), layout=read('story/storyboard-layout.json');
-assert.equal(ch.development.notForGameplay,true);
+assert.equal(ch.development.notForGameplay,false);
 assert.equal(ch.start,'ch9_front_door');
 assert.equal(N[ch.start].scene,ch8.nodes.ch8_front_door.scene);
 assert.equal(ch8.nodes.ch8_arrival_correction.effects.set.ch8_arrival_disputed,true);
@@ -27,7 +28,7 @@ const allIds=Object.keys(N);
 assert.deepEqual(layout.chapters['chapter-09'].timeline.incidents.flatMap(i=>i.nodes).sort(),allIds.slice().sort());
 const allowed=(level,obj)=>Object.keys(obj).forEach(key=>assert.ok([...contract.runtimeFields[level],...(contract.storyboardOnlyFields[level]||[])].includes(key),level+' field '+key));
 allowed('chapter',ch);
-const subs=new Set(),checkIDs=new Set();
+const subs=new Set(),checkIDs=new Set(),gestureCheckIDs=new Set();
 function scan(value){
  if(!value||typeof value!=='object')return;
  if(Array.isArray(value)){value.forEach(scan);return;}
@@ -50,7 +51,10 @@ for(const [id,n] of Object.entries(N)){
  }
  for(const verb of ['use','show'])for(const [item,entry] of Object.entries(n[verb]||{})){
   allowed('entry',entry);assert.ok(items[item],id+' existing '+verb+' item '+item);
-  assert.ok(n.choices.some(c=>JSON.stringify(Object.fromEntries(Object.entries(c).filter(([k])=>!['id','text'].includes(k))))===JSON.stringify(entry)),id+' card/gesture parity '+item);
+  // A gesture's check has its own id (one roll each, the Chapter 8 form); everything else equals its card.
+  const twin=x=>JSON.stringify(Object.fromEntries(Object.entries(x).filter(([k])=>!['id','text'].includes(k))),(k,v)=>k==='check'&&v?{...v,id:undefined}:v);
+  assert.ok(n.choices.some(c=>twin(c)===twin(entry)),id+' card/gesture parity '+item);
+  if(entry.check){assert.ok(!checkIDs.has(entry.check.id)&&!gestureCheckIDs.has(entry.check.id),'one check ID per gesture');gestureCheckIDs.add(entry.check.id);}
   subs.add(id+':'+verb+':'+item);
  }
 }
