@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Chapter 9 narrative-only publication guard. No runtime activation or artwork selection.
+// Chapter 9 storyboard publication guard. No runtime activation.
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -20,7 +20,7 @@ assert.equal(N.ch9_final_clock.choices[0].to,'ch9_ending_private');
 assert.equal(N.ch9_final_clock.choices[1].if,undefined);
 assert.equal(N.ch9_final_clock.choices[1].to,'ch9_ending_frustrated');
 assert.equal(N.ch9_f01.deathPopup.artRef,'home/ch9_signed_for');
-assert.equal(N.ch9_f01.deathPopup.status,'draft');
+assert.deepEqual(N.ch9_f01.deathPopup,{"id":"ch9_signed_for","title":"SIGNED FOR","description":"Your delivery has reached the correct address.","button":"BEGIN AGAIN","status":"owner-approved","artRef":"home/ch9_signed_for"});
 assert.equal(Object.keys(N).length,40);
 assert.equal(Object.values(N).reduce((s,n)=>s+n.choices.length,0),66);
 const allIds=Object.keys(N);
