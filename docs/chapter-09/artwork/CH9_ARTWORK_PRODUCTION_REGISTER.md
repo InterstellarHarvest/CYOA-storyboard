@@ -35,13 +35,13 @@ Focus rows overlay the corresponding scene. The fatality row identifies the afte
 | B04 | focus:home/service_clock_post | ch9_post_clock | art/focus/Ch9_home_sweet_home/utility_cupboard/service_clock_post.png | v01 approved |
 | C01 | scenes:home/bathroom#states:clear | ch9_cistern_empty, ch9_refill_focus, ch9_refill_repaired, ch9_refill_manual, ch9_jug_refill, ch9_cistern_ready | art/scenes/Ch9_home_sweet_home/bathroom/bathroom_clear.png | v02 approved |
 | C02 | focus:home/cistern_refill_attachment | ch9_refill_focus | art/focus/Ch9_home_sweet_home/bathroom/cistern_refill_attachment.png | v01 approved |
-| C03 | scenes:home/kitchen | ch9_kitchen, ch9_kitchen_plant, ch9_kitchen_bulletin | art/scenes/Ch9_home_sweet_home/kitchen/kitchen.png | Planned |
+| C03 | scenes:home/kitchen | ch9_kitchen, ch9_kitchen_plant, ch9_kitchen_bulletin | art/scenes/Ch9_home_sweet_home/kitchen/kitchen.png | v01 pending |
 | D01 | focus:home/service_clock_final | ch9_final_clock | art/focus/Ch9_home_sweet_home/utility_cupboard/service_clock_final.png | Planned |
 | D02 | deathScreens:home/ch9_signed_for | ch9_f01 | art/deaths/Ch9_home_sweet_home/ch9_signed_for.png | Planned |
 
 ## Review and continuation
 
-- A01 v02 and A02 v01 approved. A03 v01 approved. Batch A complete. B01 v01 approved. B02 v02 static PNG approved. GIF is reference only. B03 v01 approved. B04 v01 approved. Batch B complete. C01 v02 approved. C02 v01 approved. Continue with C03. Keep versioned sources under docs/chapter-09/artwork/review/batch-a/Ch9_home_sweet_home/ by location. Record method, version, native and preview links, SHA-256, dimensions, opacity, palette count, visual checks and owner decision per candidate. Retain superseded versions.
+- A01 v02 and A02 v01 approved. A03 v01 approved. Batch A complete. B01 v01 approved. B02 v02 static PNG approved. GIF is reference only. B03 v01 approved. B04 v01 approved. Batch B complete. C01 v02 approved. C02 v01 approved. C03 v01 awaiting owner review. Next is D01. Keep versioned sources under docs/chapter-09/artwork/review/batch-a/Ch9_home_sweet_home/ by location. Record method, version, native and preview links, SHA-256, dimensions, opacity, palette count, visual checks and owner decision per candidate. Retain superseded versions.
 - Reinterpret detailed references on the native grid. Inspect opaque 314×206 scenes at native and exact nearest-neighbor 1256×824 beside Chapter 2 examples. Check spacing, reflection shapes, lettering and material separation. No simulated tiny lettering. Review Focus A independently at 564×278 with a 4× diagnostic. Review death artwork at 314×206 and 628×412 with a 4× diagnostic.
 - C reuses A01 with bathroom door closed. Preserve six seconds of silence and ambiguity. D reuses A02 flooded. No ending overlays. No inventory, portrait or route-specific additions.
 - D02 image and popup need separate owner approval. Preserve draft **SIGNED FOR** / **Your delivery has reached the correct address.** / **BEGIN AGAIN** outside the image.
@@ -206,6 +206,20 @@ Opaque 564×278, 164 colors. Inspected at native and 4×. Decoded 2256×1112 dia
 - Diagnostic SHA-256 0395fb7efcfedf5415cb4e18b7398e8927abe3119526b120a6cd4bd684df806e
 
 ![Cistern refill attachment](review/batch-c/Ch9_home_sweet_home/bathroom/C02_cistern_refill_v01_564x278.png)
+
+## C03 · v01 · Pending owner review
+
+[Native](review/batch-c/Ch9_home_sweet_home/kitchen/C03_kitchen_v01_314x206.png) · [4× preview](review/batch-c/Ch9_home_sweet_home/kitchen/C03_kitchen_v01_4x.png) · [Reference](review/batch-c/Ch9_home_sweet_home/kitchen/source/C03_kitchen_v01_reference.png)
+
+Shared kitchen for ch9_kitchen, ch9_kitchen_plant and ch9_kitchen_bulletin. Warm lamp, patterned walls and ductwork continue A01. The jug sits in the open cupboard above the drawer with two bare mounting holes aligned to the brass pulls below. Working tap, clear sill and dusk rooftops. Leave optional plant placement and bulletin reading in narration. No inventory or household assumptions.
+
+Generated reference, source-derived palette reduction and cluster cleanup with native refinements to the drawer hardware, pitcher, plate rims, tap stream, copper lines and checked fabric. Opaque 314×206, 160 colors. Inspected at native and 4×. Decoded 1256×824 preview matches nearest-neighbor expansion exactly.
+
+- Reference SHA-256 872af06b7b5c4761fb562d2cfc9c0542b27b0cfee779b517f20bc18ee94fc4e1
+- Native SHA-256 c2a9e851c8b10a5e053db0642341cdb7d4a877afa2c91ae57db04128ba004813
+- Preview SHA-256 62f86a8e0053071982bcf3f13b70a37b3147737673f507341e0cc1f4e521453c
+
+![Kitchen](review/batch-c/Ch9_home_sweet_home/kitchen/C03_kitchen_v01_314x206.png)
 
 ### Chapter 2 comparison
 
