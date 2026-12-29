@@ -296,7 +296,7 @@ assert.deepEqual(Object.keys(layoutSource.chapters),['prologue-00','chapter-01',
  assert.equal(Object.keys(artwork.deathScreens).filter(k=>k.startsWith('neighborhood/')).length,4);
  assert.equal(Object.keys(items).filter(k=>k.startsWith('ch8_')).length,3);
 }
-// Chapter 9 narrative publication only. The gameplay integration must not consume this chapter yet.
+// Chapter 9 illustrated storyboard publication. The gameplay integration must not consume this chapter yet.
 {
  const ch9=chapters[9], ids=Object.keys(ch9.nodes), ends=Object.entries(ch9.nodes).filter(([,n])=>n.end);
  assert.equal(ch9.development.notForGameplay,true,'Chapter 9 is explicitly excluded from gameplay');
@@ -323,7 +323,7 @@ assert.deepEqual(Object.keys(layoutSource.chapters),['prologue-00','chapter-01',
  const deaths=Object.entries(artwork.deathScreens).filter(([k])=>k.startsWith('home/')).map(([,r])=>r);
  assert.equal(main.length,4); assert.equal(main.flatMap(r=>r.states||[]).length,2);
  assert.equal(focus.length,5); assert.equal(deaths.length,1);
- assert.ok([...main,...main.flatMap(r=>r.states||[]),...focus,...deaths].every(r=>r.status==='not-started'&&r.assetPath===null),'all 12 Chapter 9 art briefs are unselected');
+ assert.ok([...main,...main.flatMap(r=>r.states||[]),...focus,...deaths].every(r=>r.status==='approved'&&r.assetPath===null),'all 12 Chapter 9 images are approved with production paths reserved for gameplay integration');
  assert.ok(!Object.keys(items).some(k=>k.startsWith('ch9_')),'no new Chapter 9 inventory items');
 }
 assert.equal(chapters[6].development.notForGameplay,false,'Chapter 6 is consumed by the gameplay integration (docs/156; Chapter 4 and 5 precedents docs/154, docs/155)');

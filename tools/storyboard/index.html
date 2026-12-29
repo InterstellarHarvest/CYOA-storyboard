@@ -1358,7 +1358,8 @@
      if(d.subtitle)preview.append(el("div","death-subtitle",d.subtitle));
      preview.append(el("div","death-subtitle",d.description||"End of this route."));
      preview.append(el("div","death-button",d.button||"BEGIN AGAIN"));
-     const label=d.status==="owner-approved"?"FATAL STORY APPROVED · ILLUSTRATION PENDING"
+     const label=d.status==="owner-approved"&&shot?"FATAL STORY AND ILLUSTRATION APPROVED"
+       : d.status==="owner-approved"?"FATAL STORY APPROVED · ILLUSTRATION PENDING"
        : d.status==="proposed"?"PROPOSED FATAL CONCEPT · OWNER REVIEW REQUIRED"
        : art?.status==="approved"?"EXISTING APPROVED ART · POPUP COPY DRAFT"
        : "ESTABLISHED FATAL ENDING · POPUP COPY AND ART FOR REVIEW";
