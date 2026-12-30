@@ -1,0 +1,254 @@
+{
+  "source": "story/items.draft.json",
+  "slotKey": "Compiled slot image, strip order varies by route.",
+  "items": [
+    {
+      "id": "acting_director_badge",
+      "name": "ACTING DIRECTOR OF VEGETATION CREDENTIAL",
+      "acquisition": "gardener_promotion after inspection and accepting office",
+      "slot": "art/items/Ch2_biology_park/acting_director_badge_slot.png",
+      "inspectArt": "art/items/Ch2_biology_park/acting_director_badge_inspect.png",
+      "description": "An emergency appointment card naming you ACTING DIRECTOR OF VEGETATION. Its issuing office is a gardening machine. That makes it no less valid.",
+      "read": {
+        "effects": {
+          "mark": [
+            [
+              "acting_director_badge",
+              "read"
+            ]
+          ]
+        }
+      },
+      "changes": "Retain. Enables countermand, credential appeal and planting override.",
+      "references": [
+        "2/gardener_promotion",
+        "2/park_junction",
+        "2/tower_archive",
+        "2/appeal_docket",
+        "2/planting_active",
+        "4/hotel_auction_chair_lot31",
+        "5/control_hut",
+        "6/ch6_food_presenter",
+        "7/ch7_arrival",
+        "7/ch7_pneumatic_weigh",
+        "7/ch7_pneumatic_loading",
+        "7/ch7_baggage_attendant"
+      ]
+    },
+    {
+      "id": "certified_seed_canister",
+      "name": "CERTIFIED BOTANICAL SEED CANISTER",
+      "acquisition": "courier_assignment after taking courier role",
+      "slot": "art/items/Ch2_biology_park/certified_seed_canister_slot.png",
+      "inspectArt": "art/items/Ch2_biology_park/certified_seed_canister_inspect.png",
+      "description": "A dull metal case with a sealed packet of viable seeds from Botanical Specimen 001. KEEP SEALED. DESTINATION: OUTSIDE APPROVED GROWING AREA.",
+      "read": {
+        "effects": {
+          "mark": [
+            [
+              "certified_seed_canister",
+              "read"
+            ]
+          ]
+        }
+      },
+      "changes": "customs_checkpoint keeps only if carried. Surrender and destruction attempt both take it, including rupture.",
+      "references": [
+        "2/courier_assignment",
+        "2/customs_checkpoint",
+        "6/ch6_food_presenter",
+        "7/ch7_arrival",
+        "7/ch7_pneumatic_weigh",
+        "7/ch7_pneumatic_loading",
+        "7/ch7_baggage_attendant"
+      ]
+    },
+    {
+      "id": "botanical_antidote_public",
+      "name": "PUBLIC BOTANICAL ANTIDOTE",
+      "acquisition": "Close public_kit_focus or public_kit_read_focus without use",
+      "slot": "art/items/Ch2_biology_park/botanical_antidote_public_slot.png",
+      "inspectArt": "art/items/Ch2_biology_park/botanical_antidote_public_inspect.png",
+      "description": [
+        {
+          "if": {
+            "itemNot": [
+              "botanical_antidote_public",
+              "read"
+            ]
+          },
+          "text": "A chunky glass-vial botanical exposure injector from the first-aid box. The printed handling label is folded beneath a metal clip."
+        },
+        {
+          "text": "The injector is labelled EXPERIMENTAL BOTANICAL EXPOSURE ANTIDOTE. EXPIRED 1977. Its age means the dose may not work. A successful dose fully cures spore and thorn infections; a failed dose changes nothing."
+        }
+      ],
+      "read": {
+        "effects": {
+          "mark": [
+            [
+              "botanical_antidote_public",
+              "read"
+            ]
+          ]
+        }
+      },
+      "changes": "USE at public_exit_staging removes this dose on either outcome. Direct treatment never adds a pocket dose. Leaving untreated can carry it forward.",
+      "references": [
+        "2/public_exit_staging",
+        "2/public_kit_focus",
+        "2/public_kit_read_focus",
+        "7/ch7_arrival",
+        "7/ch7_pneumatic_weigh",
+        "7/ch7_pneumatic_loading",
+        "7/ch7_baggage_attendant"
+      ]
+    },
+    {
+      "id": "botanical_antidote_maintenance",
+      "name": "MAINTENANCE BOTANICAL ANTIDOTE",
+      "acquisition": "Close maintenance_kit_focus or maintenance_kit_read_focus without use",
+      "slot": "art/items/Ch2_biology_park/botanical_antidote_maintenance_slot.png",
+      "inspectArt": "art/items/Ch2_biology_park/botanical_antidote_maintenance_inspect.png",
+      "description": [
+        {
+          "if": {
+            "itemNot": [
+              "botanical_antidote_maintenance",
+              "read"
+            ]
+          },
+          "text": "A chunky glass-vial botanical exposure injector from the industrial decontamination locker. The printed handling label is folded beneath a metal clip."
+        },
+        {
+          "text": "The injector is labelled EXPERIMENTAL BOTANICAL EXPOSURE ANTIDOTE. EXPIRED 1969. Its age means the dose may not work. A successful dose fully cures spore and thorn infections; a failed dose changes nothing."
+        }
+      ],
+      "read": {
+        "effects": {
+          "mark": [
+            [
+              "botanical_antidote_maintenance",
+              "read"
+            ]
+          ]
+        }
+      },
+      "changes": "USE at maintenance_exit_staging removes this dose on either outcome. Direct treatment never adds a pocket dose. Leaving untreated can carry it forward.",
+      "references": [
+        "2/maintenance_exit_staging",
+        "2/maintenance_kit_focus",
+        "2/maintenance_kit_read_focus",
+        "7/ch7_arrival",
+        "7/ch7_pneumatic_weigh",
+        "7/ch7_pneumatic_loading",
+        "7/ch7_baggage_attendant"
+      ]
+    },
+    {
+      "id": "botanical_antidote_customs",
+      "name": "CUSTOMS BOTANICAL ANTIDOTE",
+      "acquisition": "Close customs_kit_focus or customs_kit_read_focus without use",
+      "slot": "art/items/Ch2_biology_park/botanical_antidote_customs_slot.png",
+      "inspectArt": "art/items/Ch2_biology_park/botanical_antidote_customs_inspect.png",
+      "description": [
+        {
+          "if": {
+            "itemNot": [
+              "botanical_antidote_customs",
+              "read"
+            ]
+          },
+          "text": "A chunky glass-vial botanical exposure injector from the agricultural exposure dispenser. The printed handling label is folded beneath a metal clip."
+        },
+        {
+          "text": "The injector is labelled EXPERIMENTAL BOTANICAL EXPOSURE ANTIDOTE. EXPIRED 1981. Its age means the dose may not work. A successful dose fully cures spore and thorn infections; a failed dose changes nothing."
+        }
+      ],
+      "read": {
+        "effects": {
+          "mark": [
+            [
+              "botanical_antidote_customs",
+              "read"
+            ]
+          ]
+        }
+      },
+      "changes": "USE at customs_exit removes this dose on either outcome. Direct treatment never adds a pocket dose. Leaving untreated can carry it forward.",
+      "references": [
+        "2/customs_exit",
+        "2/customs_kit_focus",
+        "2/customs_kit_read_focus",
+        "7/ch7_arrival",
+        "7/ch7_pneumatic_weigh",
+        "7/ch7_pneumatic_loading",
+        "7/ch7_baggage_attendant"
+      ]
+    },
+    {
+      "id": "pavilion_temporary_staff_pass",
+      "name": "TEMPORARY STAFF PASS",
+      "acquisition": "unauthorized_presenter when challenging the presenter, retained on either resolution",
+      "slot": "art/items/Ch3_the_peoples_pavilion/pavilion_temporary_staff_pass_slot.png",
+      "inspectArt": "art/items/Ch3_the_peoples_pavilion/pavilion_temporary_staff_pass_inspect.png",
+      "description": "A PRINTED CARD FROM THE PEOPLE'S PAVILION: TEMPORARY STAFF. DEPARTMENT: HUMAN PRESENTATION. VALID UNTIL CORRECTED.",
+      "read": {
+        "effects": {
+          "mark": [
+            [
+              "pavilion_temporary_staff_pass",
+              "read"
+            ]
+          ]
+        }
+      },
+      "changes": "Retain. Identity check certifies the presenter, not the player.",
+      "references": [
+        "3/unauthorized_presenter",
+        "4/hotel_auction_chair_lot31",
+        "4/hotel_collection_stairs",
+        "4/hotel_boiler_pressure_intro",
+        "5/fence_building_approach",
+        "5/control_hut",
+        "6/ch6_backstage_passage",
+        "6/ch6_delivery_intake",
+        "6/ch6_dispatch_loading",
+        "7/ch7_arrival",
+        "7/ch7_pneumatic_weigh",
+        "7/ch7_pneumatic_loading",
+        "7/ch7_central_parcel",
+        "7/ch7_baggage_attendant",
+        "7/ch7_baggage_loading"
+      ]
+    }
+  ],
+  "unobtainable": [
+    "pavilion_approved_departure_authorization",
+    "pavilion_certified_record_discrepancy",
+    "pavilion_presentation_service_authorization",
+    "pavilion_representation_diagnostic_record",
+    "pavilion_broadcast_override_sequence",
+    "certificate_fulfilled_requirements",
+    "pavilion_discrepancy_receipt",
+    "pavilion_original_appearance_order",
+    "pavilion_proof_of_life",
+    "pavilion_duplicate_routing_tag",
+    "pavilion_empty_claimant_photo",
+    "pavilion_unapproved_exposure",
+    "pavilion_source_contribution_receipt",
+    "pavilion_household_routing_strip",
+    "pavilion_registration_provenance_strip",
+    "pavilion_satisfaction_certificate"
+  ],
+  "classification": "16 legacy Pavilion placeholders, no award on active route. References in later item counts are not acquisitions. Review cross-chapter context in F.",
+  "carryIn": {
+    "wc_key": "attendant_refusal SHOW with or without prior READ, returned. No new mark.",
+    "family_portrait_photo": "presenter_verification SHOW leads to backstage with photo retained.",
+    "red_stapler": "Feeder always consumes. Registration sacrifices. Tape loop retains on pass and failure. record_choices USE consumes.",
+    "timing_clicker": "Wedge in translator consumes. Retained clicker aids locomotion leap and changes success copy.",
+    "rubber_band_ball": "Consumed by translator feed.",
+    "expo_examiner_badge": "Appeal when no Director badge. Equipment protection if not already registered. Retained."
+  },
+  "nonItems": "Wristband is a flag. Station ticket is swallowed. Receipt and fastest visitor ribbon remain narrative props. No new inventory slot."
+}
