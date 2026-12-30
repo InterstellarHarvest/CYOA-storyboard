@@ -15,7 +15,7 @@ CHANGES-D.json (4a28dc3a) uses zero-based text offsets, @choice IDs and all for 
 - FR34 · End JUST DESSERTS narration on “PERFECT RESULTS EVERY TIME.” Keep the popup and the display-toilet echo of “Nobody applauds.” Ending C remains protected.
 - FR35 · Preserve ch7_pneumatic_loading on actual boarding. After tightening or securing keep the result and use “The lid is still open.” Check both orders, cancellation and reselection using actual restraint and belongings flags. At ch7_mono_assembly retain the first concrete-floor discovery. On inspection returns retain the existing equipment placard alone. Test periscope, help, connections, STOP, exit, resume and fresh ride. ch7_mono_stationary_known is set on entry, so it cannot by itself distinguish the reveal. Prefer return-edge copy. Never suppress the result that prompted a return.
 
-## ED023–030 · pending Nate
+## ED023–030 · approved in full by Nate, December 30
 
 Exact current and replacement spans, triggers and source files in CHANGES-D.json. Preserve every unmentioned line, inventory action, check, result and outcome.
 
