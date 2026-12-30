@@ -1,0 +1,525 @@
+{
+  "items": [
+    {
+      "id": "lot_53_dispute_ticket",
+      "name": "LOT 53 DISPUTE TICKET",
+      "slotArt": "art/items/Ch4_something_old_something_sold/lot_53_dispute_ticket_slot.png",
+      "inspectArt": "art/items/Ch4_something_old_something_sold/lot_53_dispute_ticket_inspect.png",
+      "description": "A RED CARBON-COPY TICKET FOR LOT 53. REASON: LACK OF PRIVACY — CUSTOMER PRESENT. THE CLERK HAS STAMPED IT HOLD FOR INSPECTION. IT ENTITLES YOU TO INSPECT THE DISPUTED MERCHANDISE BEFORE IT LEAVES THE HOTEL, BUT IT DOES NOT CANCEL THE SALE.",
+      "read": {
+        "effects": {
+          "mark": [
+            [
+              "lot_53_dispute_ticket",
+              "read"
+            ]
+          ]
+        }
+      },
+      "route": "hotel_auction_dispute_ticket after written objection. Hold only, not cancellation. Boiler hold retains. Fold, cover or show retains. Bin FEED destroys.",
+      "explicitReferences": [
+        "4/hotel_auction_dispute_ticket",
+        "4/hotel_boiler_pressure_intro",
+        "5/ch5_pav_hat_gesture",
+        "5/ch5_pav_hat_options",
+        "5/ch5_pav_hat_paper",
+        "5/ch5_pav_hat_success",
+        "5/ch5_rest_lens",
+        "5/ch5_bin_inspect",
+        "5/ch5_bin_spoon",
+        "5/ch5_bin_show",
+        "7/ch7_arrival",
+        "7/ch7_pneumatic_weigh",
+        "7/ch7_pneumatic_loading",
+        "7/ch7_baggage_attendant"
+      ]
+    },
+    {
+      "id": "wedding_ring_lot31",
+      "name": "WEDDING RING",
+      "slotArt": "art/items/Ch4_something_old_something_sold/wedding_ring_lot31_slot.png",
+      "inspectArt": "art/items/Ch4_something_old_something_sold/wedding_ring_lot31_inspect.png",
+      "description": [
+        {
+          "if": {
+            "itemNot": [
+              "wedding_ring_lot31",
+              "read"
+            ]
+          },
+          "text": "A SMALL SILVER WEDDING BAND FREED FROM LOT 31'S UPHOLSTERY. A SHORT PALE BLUE RIBBON STILL CLINGS TO IT. TINY LETTERS ARE ENGRAVED INSIDE, TOO SMALL TO READ AT A GLANCE."
+        },
+        {
+          "text": "YOU TURN THE SILVER BAND BETWEEN YOUR FINGERS. A SMALL STRAND OF BLUE RIBBON HANGS FROM IT.\n\nINSIDE, BENEATH A TINY MAKER'S MARK, YOU CAN FINALLY MAKE OUT THE ENGRAVING:\n\nAS IS, WHERE IS.\n\nTHE STANDARD TERMS OF AN AUCTION.\n\nAS WEDDING PROMISES GO, YOU'VE HEARD WORSE."
+        }
+      ],
+      "read": {
+        "effects": {
+          "mark": [
+            [
+              "wedding_ring_lot31",
+              "read"
+            ]
+          ],
+          "set": {
+            "ch4_ring_inscription_read": true
+          }
+        }
+      },
+      "route": "hotel_ring_retrieved or collection porter or stapler recovery. SHOW retains. Only placing in bride’s hand removes. Inspect inscription or READ enables groom exchange.",
+      "explicitReferences": [
+        "4/hotel_ring_retrieved",
+        "4/hotel_ring_in_pocket",
+        "4/hotel_ring_show_bride",
+        "4/hotel_bride_ring_handover",
+        "4/hotel_collection_ring_porter_recovery",
+        "4/hotel_collection_ring_stapler_recovery",
+        "4/hotel_collection_ring_in_pocket",
+        "4/hotel_boiler_groom_encounter",
+        "4/hotel_bridal_door_focus",
+        "4/hotel_bridal_emergency_override",
+        "4/hotel_ring_inspect_inscription",
+        "4/hotel_bridal_door_options",
+        "6/ch6_banquet_reception",
+        "7/ch7_arrival",
+        "7/ch7_pneumatic_weigh",
+        "7/ch7_pneumatic_loading",
+        "7/ch7_baggage_attendant"
+      ]
+    },
+    {
+      "id": "park_maintenance_cloth",
+      "name": "YELLOW MAINTENANCE CLOTH",
+      "description": "A YELLOW MAINTENANCE CLOTH FROM THE PARK KEEPER'S HUT. AN ORDINARY, ABSORBENT CLOTH.",
+      "slotArt": "art/items/Ch5_for_your_protection/park_maintenance_cloth_slot.png",
+      "inspectArt": "art/items/Ch5_for_your_protection/park_maintenance_cloth_inspect.png",
+      "route": "ch5_keep_conversation on accepting cloth. Lens retains. Boat borrows until mandatory recovery.",
+      "explicitReferences": [
+        "5/ch5_rest_lens",
+        "5/ch5_keep_conversation",
+        "5/ch5_lake_boat_countermeasures",
+        "5/ch5_lake_cloth_crossing",
+        "6/ch6_wc_compromise",
+        "6/ch6_wc_wash_elsewhere",
+        "6/ch6_dispatch_self_commit",
+        "7/ch7_arrival",
+        "7/ch7_pneumatic_weigh",
+        "7/ch7_pneumatic_loading",
+        "7/ch7_baggage_attendant",
+        "8/ch8_garden_detector"
+      ]
+    },
+    {
+      "id": "park_teaspoon",
+      "name": "TEASPOON",
+      "description": "AN ORDINARY SMALL METAL TEASPOON FROM THE SECURITY BIN'S RECOVERED CONTRABAND TRAY.",
+      "slotArt": "art/items/Ch5_for_your_protection/park_teaspoon_slot.png",
+      "inspectArt": "art/items/Ch5_for_your_protection/park_teaspoon_inspect.png",
+      "route": "ch5_bin_spoon only after taking. Gate cover retains.",
+      "explicitReferences": [
+        "5/ch5_bin_spoon",
+        "5/ch5_gate_approach",
+        "5/ch5_gate_post",
+        "6/ch6_refill_table",
+        "6/ch6_dispatch_address",
+        "7/ch7_arrival",
+        "7/ch7_board_selector",
+        "7/ch7_pneumatic_weigh",
+        "7/ch7_pneumatic_loading",
+        "7/ch7_pneumatic_arrival",
+        "7/ch7_baggage_attendant",
+        "8/ch8_news_sample"
+      ]
+    },
+    {
+      "id": "park_boathook",
+      "name": "BOATHOOK",
+      "description": "A LONG WOODEN BOATHOOK FROM THE BOATHOUSE MANUAL CABINET. USEFUL FOR REACHING THINGS SLIGHTLY TOO FAR AWAY.",
+      "slotArt": "art/items/Ch5_for_your_protection/park_boathook_slot.png",
+      "inspectArt": "art/items/Ch5_for_your_protection/park_boathook_inspect.png",
+      "route": "ch5_boathouse_cabinet_boathook after manual ratchet. Emergency loop retains.",
+      "explicitReferences": [
+        "5/ch5_boathouse_cabinet",
+        "5/ch5_grounds_walkway_belt",
+        "6/ch6_pudding_rescue",
+        "6/ch6_pressure_cabinet",
+        "6/ch6_dispatch_unwrapped",
+        "7/ch7_arrival",
+        "7/ch7_business_hat",
+        "7/ch7_mono_door",
+        "7/ch7_pneumatic_weigh",
+        "7/ch7_pneumatic_loading",
+        "7/ch7_baggage_attendant",
+        "7/ch7_baggage_wrap",
+        "8/ch8_bottle_return",
+        "9/ch9_bath"
+      ]
+    },
+    {
+      "id": "broken_property_bits",
+      "name": "PILE OF BROKEN BITS",
+      "description": "A HANDFUL OF BENT METAL, CRACKED PLASTIC AND UNRECOGNISABLE FRAGMENTS. NOTHING IS IN WORKING ORDER.",
+      "slotArt": "art/items/Ch5_for_your_protection/broken_property_bits_slot.png",
+      "inspectArt": "art/items/Ch5_for_your_protection/broken_property_bits_inspect.png",
+      "route": "Collect only from broken return capsule. Originals remain lost.",
+      "explicitReferences": [
+        "5/ch5_station_broken",
+        "6/ch6_food_analyser",
+        "7/ch7_arrival",
+        "7/ch7_pneumatic_weigh",
+        "7/ch7_pneumatic_loading",
+        "7/ch7_baggage_attendant",
+        "8/ch8_repair_window",
+        "8/ch8_repair_quote",
+        "9/ch9_home_parcel_broken"
+      ]
+    },
+    {
+      "id": "ch5_foam_release_cartridge",
+      "name": "FOAM-RELEASE CARTRIDGE",
+      "slotArt": "art/items/Ch5_for_your_protection/ch5_foam_release_cartridge_slot.png",
+      "inspectArt": "art/items/Ch5_for_your_protection/ch5_foam_release_cartridge_inspect.png",
+      "description": "A COMPACT POCKET APPLICATOR FROM THE PARK SERVICE DEPOT. ITS PICTOGRAM SHOWS A SPRAY TURNING SECURITY FOAM INTO A PUDDLE. ONE CHARGE. THE SEAL IS INTACT.",
+      "read": {
+        "effects": {
+          "mark": [
+            [
+              "ch5_foam_release_cartridge",
+              "read"
+            ]
+          ]
+        }
+      },
+      "route": "Take at depot after either arrival. One use at hatch removes. Can carry forward.",
+      "explicitReferences": [
+        "5/depot_offer",
+        "5/take_cartridge",
+        "5/service_gate_exit",
+        "5/ch5_grounds_underside",
+        "5/ch5_grounds_hatch_release",
+        "6/ch6_food_dinner_commit",
+        "7/ch7_arrival",
+        "7/ch7_pneumatic_weigh",
+        "7/ch7_pneumatic_loading",
+        "7/ch7_baggage_attendant",
+        "8/ch8_refuse_label"
+      ]
+    }
+  ],
+  "deaths": [
+    {
+      "node": "fatal_stall_final_occupancy",
+      "source": "story/chapters/chapter-04.wip.json",
+      "incoming": [
+        {
+          "node": "hotel_stall_lot_claimed",
+          "card": "JUMP AND GRAB THE RISING STALL BEFORE IT DISAPPEARS.",
+          "check": "ch4_stall_crane_grip"
+        }
+      ],
+      "id": "ch4_final_occupancy",
+      "title": "FINAL OCCUPANCY",
+      "description": "The collection crew reports that Lot Fifty-Three has suffered considerable damage during removal. The associated toilet is declared beyond repair. Your restroom visit is recorded as COMPLETED. The auctioneer considers this an excellent example of customer satisfaction.",
+      "button": "BEGIN AGAIN",
+      "status": "owner-approved",
+      "artRef": "grand_bellevue/final_occupancy",
+      "assessment": "Crane height and grip establish risk. FR74 locked."
+    },
+    {
+      "node": "fatal_boiler_pressed_and_steamed",
+      "source": "story/chapters/chapter-04.wip.json",
+      "incoming": [
+        {
+          "node": "hotel_boiler_pressure_intro",
+          "card": "VOLUNTEER TO OPERATE THE PRESSURE-RELIEF WHEEL.",
+          "check": "ch4_boiler_steam_relief_survival"
+        }
+      ],
+      "id": "ch4_pressed_and_steamed",
+      "title": "PRESSED AND STEAMED",
+      "description": "The emergency pressure test has passed. Your formalwear has never looked better. Unfortunately, its former occupant is unavailable for comment.",
+      "button": "BEGIN AGAIN",
+      "status": "owner-approved",
+      "artRef": "grand_bellevue/pressed_and_steamed",
+      "assessment": "Red gauge, high-pressure warning and engineer’s distance support the press joke."
+    },
+    {
+      "node": "fatal_lot61_folded",
+      "source": "story/chapters/chapter-04.wip.json",
+      "incoming": [
+        {
+          "node": "hotel_lot61_pod_auction",
+          "card": "ENTER THE EMERGENCY CONVENIENCE POD AND TRY TO USE IT.",
+          "check": "ch4_pod_packing_escape"
+        }
+      ],
+      "id": "ch4_folded_for_convenience",
+      "title": "FOLDED FOR CONVENIENCE",
+      "description": "Lot Sixty-One has been successfully reduced to its transport dimensions. The collection crew reports that the unit is somewhat heavier than the manufacturer's specifications suggest. The auction clerk adds a note to the manifest: CONTENTS INCLUDED. No further inspection is deemed necessary.",
+      "button": "BEGIN AGAIN",
+      "status": "owner-approved",
+      "artRef": "grand_bellevue/folded_for_convenience",
+      "assessment": "Packing warning and decline present. FR74 locked."
+    },
+    {
+      "node": "fatal_bridal_made_to_measure",
+      "source": "story/chapters/chapter-04.wip.json",
+      "incoming": [
+        {
+          "node": "hotel_bridal_gown_try",
+          "card": "CONTINUE",
+          "check": "ch4_bridal_autofit_survival"
+        }
+      ],
+      "id": "ch4_made_to_measure",
+      "title": "MADE TO MEASURE",
+      "description": "The AutoFit system guarantees a perfect silhouette. Breathing room is available at additional cost.",
+      "button": "BEGIN AGAIN",
+      "status": "owner-approved",
+      "artRef": "grand_bellevue/made_to_measure",
+      "assessment": "Danger begins at TRY ON, before checked CONTINUE. Keep motor, safety label and manual slack."
+    },
+    {
+      "node": "ch5_open_fatal_well_grounded",
+      "source": "story/chapters/chapter-05.draft.json",
+      "incoming": [
+        {
+          "node": "ch5_open_shrub_discovery",
+          "card": "URINATE ON THE SHRUB.",
+          "check": null
+        },
+        {
+          "node": "ch5_open_squirrels",
+          "card": "URINATE ON THE SHRUB.",
+          "check": null
+        }
+      ],
+      "id": "ch5_well_grounded",
+      "title": "DON’T WHIZ ON THE ELECTRIC FENCE!",
+      "description": "The park's new security installation records one successfully neutralized intrusion. The landscaping remains undamaged.",
+      "button": "BEGIN AGAIN",
+      "status": "owner-approved",
+      "artRef": "security_park/dont_whiz",
+      "assessment": "Both shrub choices follow singed squirrels and exposed wire."
+    },
+    {
+      "node": "ch5_rest_fatal_squeaky_clean",
+      "source": "story/chapters/chapter-05.draft.json",
+      "incoming": [
+        {
+          "node": "ch5_restroom_door",
+          "card": "SLIP UNDER THE SHUTTER BEFORE IT CLOSES.",
+          "check": null
+        }
+      ],
+      "id": "ch5_squeaky_clean",
+      "title": "SQUEAKY CLEAN",
+      "description": "The facilities pass their hygiene inspection. No trace of the previous occupant remains.",
+      "button": "BEGIN AGAIN",
+      "status": "owner-approved",
+      "artRef": "security_park/squeaky_clean",
+      "assessment": "Descending shutter and water hiss suffice even without cabinet instructions."
+    },
+    {
+      "node": "ch5_robot_read_only",
+      "source": "story/chapters/chapter-05.draft.json",
+      "incoming": [
+        {
+          "node": "ch5_robot_pickup",
+          "card": "STRUGGLE FREE OF ITS GRIP.",
+          "check": "ch5_robot_struggle"
+        },
+        {
+          "node": "ch5_robot_pickup",
+          "card": "JAM THE STAPLER INTO ITS NECK CIRCUITS AND STRUGGLE FREE.",
+          "check": "ch5_robot_struggle_stapler"
+        }
+      ],
+      "id": "ch5_read_only",
+      "title": "READ ONLY",
+      "description": "Your feedback has been received. Unfortunately, the Public Protector is unable to learn from this experience.",
+      "button": "BEGIN AGAIN",
+      "status": "owner-approved",
+      "artRef": "security_park/read_only",
+      "assessment": "Technician warns against struggling. Both methods share read-only failure."
+    },
+    {
+      "node": "ch5_lake_fatal_clear_the_deck",
+      "source": "story/chapters/chapter-05.draft.json",
+      "incoming": [
+        {
+          "node": "ch5_lake_boat_countermeasures",
+          "card": "TAKE CONTROL OF THE WHEEL AND STEER FOR THE BOATHOUSE.",
+          "check": "ch5_lake_steer"
+        }
+      ],
+      "id": "ch5_clear_the_deck",
+      "title": "CLEAR THE DECK",
+      "description": "The intruder has been successfully repelled. The demonstration craft is no longer accepting passengers.",
+      "button": "BEGIN AGAIN",
+      "status": "owner-approved",
+      "artRef": "security_park/clear_the_deck",
+      "assessment": "Charges and tracking camera precede override."
+    },
+    {
+      "node": "ch5_lake_fatal_bycatch",
+      "source": "story/chapters/chapter-05.draft.json",
+      "incoming": [
+        {
+          "node": "ch5_lake_boat_countermeasures",
+          "card": "JUMP OVERBOARD AND SWIM FOR THE FAR BANK.",
+          "check": "ch5_lake_swim"
+        }
+      ],
+      "id": "ch5_bycatch",
+      "title": "BYCATCH",
+      "description": "The swimmer-retention system has recovered one unauthorised occupant. Recovery does not include resuscitation.",
+      "button": "BEGIN AGAIN",
+      "status": "owner-approved",
+      "artRef": "security_park/bycatch",
+      "assessment": "Unwinding stern net precedes jump."
+    },
+    {
+      "node": "ch5_boathouse_fatal_under_cover",
+      "source": "story/chapters/chapter-05.draft.json",
+      "incoming": [
+        {
+          "node": "ch5_boathouse_storage_active",
+          "card": "FOLLOW THE YELLOW STRIP ALONG THE WALL.",
+          "check": "ch5_boathouse_load_strip"
+        }
+      ],
+      "id": "ch5_under_cover",
+      "title": "UNDER COVER",
+      "description": "The hull remains undamaged. The storage system reports no missing equipment.",
+      "button": "BEGIN AGAIN",
+      "status": "owner-approved",
+      "artRef": "security_park/under_cover",
+      "assessment": "Load-travel warning supports danger. Preserve ratchet escape."
+    },
+    {
+      "node": "ch5_bin_fatal_nothing_to_hide",
+      "source": "story/chapters/chapter-05.draft.json",
+      "incoming": [
+        {
+          "node": "ch5_bin_recess",
+          "card": "TRY TO USE THE BIN AS A TOILET.",
+          "check": null
+        }
+      ],
+      "id": "ch5_nothing_to_hide",
+      "title": "NOTHING TO HIDE",
+      "description": "Your request has been processed in strict confidence. A complete recording remains available for inspection.",
+      "button": "BEGIN AGAIN",
+      "status": "owner-approved",
+      "artRef": "security_park/nothing_to_hide",
+      "assessment": "Bin plaque is optional, the label mentions waste disposal and using it as a toilet is explicit. Preserve surprise."
+    },
+    {
+      "node": "ch5_gate_fatal_closed_to_the_public",
+      "source": "story/chapters/chapter-05.draft.json",
+      "incoming": [
+        {
+          "node": "ch5_gate_approach",
+          "card": "STEP THROUGH AS THE GATE OPENS.",
+          "check": "ch5_gate_timing"
+        },
+        {
+          "node": "ch5_gate_approach",
+          "card": "CLIMB OVER THE GATE INSTEAD.",
+          "check": "ch5_gate_climb"
+        }
+      ],
+      "id": "ch5_closed_to_the_public",
+      "title": "CLOSED TO THE PUBLIC",
+      "description": "The welcoming function reports one visitor admitted. The security function reports one intrusion prevented. Both tests have passed.",
+      "button": "BEGIN AGAIN",
+      "status": "owner-approved",
+      "artRef": "security_park/closed_to_the_public",
+      "assessment": "Twig and anti-climb show both hazards. FR26 adds return."
+    },
+    {
+      "node": "fatal_perimeter_complete",
+      "source": "story/chapters/chapter-05.draft.json",
+      "incoming": [
+        {
+          "node": "fence_arrival",
+          "card": "CLIMB WHILE THE PANELS ARE STILL LOW.",
+          "check": "ch5_later_fence_climb"
+        },
+        {
+          "node": "fence_release",
+          "card": "HOLD THE LEVER DOWN AND SQUEEZE THROUGH.",
+          "check": "ch5_later_fence_release"
+        }
+      ],
+      "id": "ch5_later_perimeter_complete",
+      "title": "PERIMETER COMPLETE",
+      "description": "INSTALLATION COMPLETE. NO PERSONNEL REQUIRED.",
+      "status": "owner-approved",
+      "artRef": "security_park/perimeter_complete",
+      "button": "BEGIN AGAIN",
+      "assessment": "Rising sections and spring return precede the two approaches."
+    },
+    {
+      "node": "fatal_please_remain_dispersed",
+      "source": "story/chapters/chapter-05.draft.json",
+      "incoming": [
+        {
+          "node": "foam_arrival",
+          "card": "USE THE GROWING FOAM TO GET OVER THE NEIGHBOURING WALL.",
+          "check": "ch5_later_foam_climb"
+        }
+      ],
+      "id": "ch5_later_please_remain_dispersed",
+      "title": "PLEASE REMAIN DISPERSED",
+      "description": "The crust closes around your shoulders. THANK YOU FOR YOUR COOPERATION.",
+      "status": "owner-approved",
+      "artRef": "security_park/please_remain_dispersed",
+      "button": "BEGIN AGAIN",
+      "assessment": "Fatal climb repeats the closing text in popup. ED022 pending."
+    },
+    {
+      "node": "ch5_grounds_fatal_padded",
+      "source": "story/chapters/chapter-05.draft.json",
+      "incoming": [
+        {
+          "node": "ch5_grounds_lane_reset",
+          "card": "CROSS THE LANE WHILE THE ARM RESETS.",
+          "check": "ch5_intrusion_lane"
+        }
+      ],
+      "id": "ch5_padded_for_your_protection",
+      "title": "PADDED FOR YOUR PROTECTION",
+      "description": "The padding prevents damage to the demonstration equipment.",
+      "button": "BEGIN AGAIN",
+      "status": "owner-approved",
+      "artRef": "security_park/padded_for_your_protection",
+      "assessment": "Dummy fracture establishes impact. Exterior path safe."
+    },
+    {
+      "node": "ch5_grounds_fatal_off_target",
+      "source": "story/chapters/chapter-05.draft.json",
+      "incoming": [
+        {
+          "node": "ch5_grounds_evacuation_apron",
+          "card": "SIT DOWN AND PULL THE RELEASE LEVER.",
+          "check": "ch5_evacuation_launch"
+        },
+        {
+          "node": "ch5_grounds_spring_adjuster",
+          "card": "SET THE STOP TO PASSENGER AND LAUNCH.",
+          "check": "ch5_evacuation_launch_passenger"
+        }
+      ],
+      "id": "ch5_off_target",
+      "title": "OFF TARGET",
+      "description": "The evacuation succeeds. The landing is outside the equipment's remit.",
+      "button": "BEGIN AGAIN",
+      "status": "owner-approved",
+      "artRef": "security_park/off_target",
+      "assessment": "Both launches explicit. Sandbag and safety plate justify improved setting without guarantees."
+    }
+  ],
+  "scope": "Inventory source story/items.draft.json, compiled slot art. References are leads for F. Fatality bodies here are baseline only. Verify staging, art and popup fit in both browsers."
+}
