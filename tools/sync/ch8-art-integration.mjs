@@ -111,7 +111,7 @@ export function buildInstall() {
     const u = integ.byKey.get(e.key);
     if (!u || u.path !== e.rec.suggestedFilename || u.sha256 !== e.s.sha256) continue;
     e.rec.assetPath = e.rec.suggestedFilename; e.reconciled = true;
-    if (e.what === 'death-screen') e.rec.selectedSource = { repository: integ.game.repo, branch: integ.game.branch, path: e.rec.assetPath, gitBlob: e.s.blob, sha256: e.s.sha256, dimensions: '314x206' };
+    if (e.what === 'death-screen') e.rec.selectedSource = { repository: integ.game.repo, branch: 'main' /* game main holds this file; a review build changes nothing here (as Chapter 9) */, path: e.rec.assetPath, gitBlob: e.s.blob, sha256: e.s.sha256, dimensions: '314x206' };
   }
   const proposal = {
     schema: 'cyoa-conditional-art-v1',

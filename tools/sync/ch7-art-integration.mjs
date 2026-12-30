@@ -252,7 +252,7 @@ export function buildInstall() {
     const r = recAt(e.key), u = integ.byKey.get(e.key);
     if (!r || !u || u.path !== r.suggestedFilename || u.sha256 !== e.s.sha256) continue;
     r.assetPath = r.suggestedFilename;
-    if (r.kind === 'death-screen') r.selectedSource = { repository: integ.game.repo, branch: integ.game.branch, path: r.assetPath, gitBlob: e.s.blob, sha256: e.s.sha256, dimensions: '314x206' };
+    if (r.kind === 'death-screen') r.selectedSource = { repository: integ.game.repo, branch: 'main' /* game main holds this file; a review build changes nothing here (as Chapter 9) */, path: r.assetPath, gitBlob: e.s.blob, sha256: e.s.sha256, dimensions: '314x206' };
     reconciled.add(e.key);
   }
   const previewOf = (key) => { const r = recAt(key); return previewPath({ key, path: reconciled.has(key) ? r.assetPath : null }); };
