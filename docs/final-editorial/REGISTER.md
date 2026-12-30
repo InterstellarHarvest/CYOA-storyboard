@@ -24,7 +24,7 @@ E | story/chapters/chapter-08.draft.json | 60 | 4 | 7 | 4
 E | story/chapters/chapter-09.draft.json | 40 | 1 | 3 | 1
 All | 10 chapters | 954 | 42 | 124 | 50
 
-A approved in BATCH-A.md at a6a12a30. Nate accepted ED001–ED006 in full. B reviewed in BATCH-B.md at a88fc5ba. Nate approved ED007–ED014 at c1d86073. See INVENTORY-B.json at 43fdcfd3 and COVERAGE.csv at dce0fd02. C reviewed in BATCH-C.md at fb747b99. Nate approved ED015–022 in full (52584d9f, 80dbc566). See CHANGES-C.json (9721445c), AUDIT-C.json (a9882c3b) and COVERAGE.csv (60baff4b). D reviewed in BATCH-D.md (1c9b0f86), CHANGES-D.json (4a28dc3a), AUDIT-D.json (f0232d5d) and COVERAGE.csv (9a7ada11). Nate approved ED023–030 in full (fff6b3f9, d402355a). E reviewed in BATCH-E.md (e40267f4), CHANGES-E.json (362615d8), AUDIT-E.json (24da0c48) and COVERAGE.csv (9ca42e39). ED031–038 pending. All 954 nodes source reviewed. F reconciles all 52 item definitions, cross-chapter callbacks, case files, fatalities, accepted copy and handoff. Counts are definitions, not browser coverage. Each check counts once if either immediate outcome targets a deathPopup node.
+A approved in BATCH-A.md at a6a12a30. Nate accepted ED001–ED006 in full. B reviewed in BATCH-B.md at a88fc5ba. Nate approved ED007–ED014 at c1d86073. See INVENTORY-B.json at 43fdcfd3 and COVERAGE.csv at dce0fd02. C reviewed in BATCH-C.md at fb747b99. Nate approved ED015–022 in full (52584d9f, 80dbc566). See CHANGES-C.json (9721445c), AUDIT-C.json (a9882c3b) and COVERAGE.csv (60baff4b). D reviewed in BATCH-D.md (1c9b0f86), CHANGES-D.json (4a28dc3a), AUDIT-D.json (f0232d5d) and COVERAGE.csv (9a7ada11). Nate approved ED023–030 in full (fff6b3f9, d402355a). E reviewed in BATCH-E.md (e40267f4), CHANGES-E.json (362615d8), AUDIT-E.json (24da0c48) and COVERAGE.csv (9ca42e39). Nate approved ED031–038 in full (77e364f1, db2fc6c8). All 954 nodes source reviewed. F reconciled all 52 item definitions, cross-chapter callbacks, case files, fatalities, accepted copy and handoff. The table counts card definitions. Each counts once if either immediate outcome targets a deathPopup node. Independent inventory checks add 23 definitions and four direct fatal checks. See CHECKS-F.json.
 
 ## Approved release work carried forward
 
@@ -78,3 +78,18 @@ Keep titles, illustrations, typography and controls. Verify both in Chromium and
 ## Workflow
 
 P0 blocks release, P1 important before release, P2 recommended, P3 optional, Deferred for later. Keep all changes on editorial/final-release-polish-20261230 as documentation. Record wording, conditions, tests and decisions in the batch files. Use Git history for each decision revision. No live changes or integration authorization.
+
+## Batch F · owner checkpoint
+
+Approved scope is 38 ED and 30 FR decisions through E. Eight additional proposals ED039–046 await Nate in CHANGES-F.json (47dea3bf) and BATCH-F.md (554ffd23). No executable changes. Previous commits above are historical. Read the files together at this checkpoint.
+
+| Deliverable | File | Commit |
+|---|---|---|
+| Approved index with 158 rows and 128 targets | MANIFEST.json plus BATCH-A through BATCH-E | 72b84e8d |
+| Node and conditional coverage | COVERAGE.csv and VARIANTS-F.json | 9ca42e39 and ca9d6509 |
+| Possession and callback tests | INVENTORY-F.md and INVENTORY-F.json | a8dd5f0d and ac5ec30e |
+| Popup wording and risk paths | FATALITIES-F.md and CHECKS-F.json | c83ca7d4 and a8f5fa58 |
+| Outstanding findings and deferred review | BATCH-F.md | 554ffd23 |
+| Draft integration brief and regression checklist | CLAUDE-HANDOFF.md | 8f4749af |
+
+ED022 approved wording confirmed in CHANGES-C.json at 8cfb801e and BATCH-C.md at 609c7f8e. No browser certification. Reconcile owner decisions before releasing the integration prompt.
