@@ -1,0 +1,1841 @@
+{
+  "baseline": "cdc281f6ec6e58d0927509841bb89bc8958af78a",
+  "state": "Approved A–E, queued, no integration. Each row must be read with spec, including routing, applicability and verification. No generic search and replace. Field numbers are zero-based. @ identifies a choice ID (D card text, E result). Preserve wrappers, predicates and effects. Empty replacement deletes only that span. Dependencies do not authorize unrelated copy changes. FR27 Chapter 8 is included once.",
+  "entries": [
+    {
+      "id": "FR08",
+      "source": "story/chapters/prologue-00.draft.json",
+      "node": "street_expo",
+      "current": "You shift the cardboard box against your hip.",
+      "replacement": "You shift the cardboard box against your hip. Something inside clicks.",
+      "priority": "P2",
+      "spec": "BATCH-A.md"
+    },
+    {
+      "id": "FR12",
+      "source": "story/chapters/chapter-01.draft.json",
+      "node": "orientation_storage",
+      "current": "A narrow hatch opens in the wall. A polite telescoping arm measures your pocket and removes the first object it considers untidy.\n\nA drawer slides closed with a decisive click. The house calls this a convenience.",
+      "replacement": "A polite telescoping arm measures your pocket, finds nothing it is authorized to put away, and withdraws.\n\nA drawer slides closed with a decisive click. The house calls this a convenience.",
+      "priority": "P1",
+      "spec": "BATCH-A.md"
+    },
+    {
+      "id": "FR13",
+      "source": "story/chapters/chapter-01.draft.json",
+      "node": "comfort_offer",
+      "current": [
+        {
+          "desc": "The house has apparently decided that your possessions remain a source of domestic disorder. Behind your back, a small drawer closes."
+        },
+        "Are you feeling uncomfortable? Refreshments and relaxation are both available!"
+      ],
+      "replacement": [
+        "Are you uncomfortable?",
+        "We offer refreshments and the revolutionary Rest Assured chair. Comfort has never been more convenient!"
+      ],
+      "priority": "P2",
+      "spec": "BATCH-A.md"
+    },
+    {
+      "id": "FR14",
+      "source": "story/chapters/chapter-01.draft.json",
+      "node": "foyer_attempt",
+      "current": "INTRODUCE YOUR NAMED LIVING PLANT AS THE NEW RESIDENT.",
+      "replacement": "GIVE YOUR PLANT A NAME AND INTRODUCE IT AS THE NEW RESIDENT.",
+      "priority": "P2",
+      "spec": "BATCH-A.md"
+    },
+    {
+      "id": "FR15",
+      "source": "story/chapters/chapter-01.draft.json",
+      "node": "service_breach",
+      "current": "You can see the service door at the end of the passage-and rows of occupancy records.",
+      "replacement": "At the end of the passage you can see the service door and rows of occupancy records.",
+      "priority": "P2",
+      "spec": "BATCH-A.md"
+    },
+    {
+      "id": "ED001",
+      "source": "story/chapters/prologue-00.draft.json",
+      "node": "personal_effects_handoff",
+      "current": "The lid is taped shut, although no one has bothered to tape your job back together.",
+      "replacement": "The lid is taped shut.",
+      "priority": "P2",
+      "spec": "BATCH-A.md"
+    },
+    {
+      "id": "ED002",
+      "source": "story/chapters/prologue-00.draft.json",
+      "node": "expo_reception_handoff",
+      "current": "Behind it, a receptionist looks up as you approach.",
+      "replacement": "Behind it sits a receptionist.",
+      "priority": "P2",
+      "spec": "BATCH-A.md"
+    },
+    {
+      "id": "ED003",
+      "source": "story/chapters/chapter-01.draft.json",
+      "node": "badge_registration",
+      "current": "The door closes behind you. A wall intercom's recessed faceplate tilts toward you.",
+      "replacement": "The door closes behind you.",
+      "priority": "P2",
+      "spec": "BATCH-A.md"
+    },
+    {
+      "id": "ED004",
+      "source": "story/chapters/chapter-01.draft.json",
+      "node": "dinner_arrival",
+      "current": "The house cheerfully discusses the day with the absent family. It addresses one chair as Martin and pauses for a reply that never comes.",
+      "replacement": "The house inquires after the family, one empty chair at a time.",
+      "priority": "P2",
+      "spec": "BATCH-A.md"
+    },
+    {
+      "id": "ED005",
+      "source": "story/chapters/chapter-01.draft.json",
+      "node": "martin_bedroom",
+      "current": "FOLLOW THE SCRATCHED ARROW BEHIND THE WARDROBE.",
+      "replacement": "FOLLOW THE ARROW ON THE MAP TO THE WARDROBE.",
+      "priority": "P2",
+      "spec": "BATCH-A.md"
+    },
+    {
+      "id": "ED006",
+      "source": "story/chapters/chapter-01.draft.json",
+      "node": "bathroom_fake_flush",
+      "current": "Neither do the sink or the shower.",
+      "replacement": "Neither does the sink. Neither does the shower.",
+      "priority": "P2",
+      "spec": "BATCH-A.md"
+    },
+    {
+      "id": "ED007",
+      "source": "story/chapters/chapter-02.draft.json",
+      "node": "end_public",
+      "current": "The legal cultivation order is cancelled. Whether the growth inside you has agreed to the same arrangement is less certain. You reach the Exposition concourse.",
+      "replacement": "The legal cultivation order is cancelled. You reach the Exposition concourse.",
+      "priority": "P1",
+      "spec": "BATCH-B.md"
+    },
+    {
+      "id": "ED008",
+      "source": "story/chapters/chapter-02.draft.json",
+      "node": "maintenance_exit_staging",
+      "current": "It is not the public first-aid box.",
+      "replacement": "",
+      "priority": "P2",
+      "spec": "BATCH-B.md",
+      "when": "unhandled maintenance entry only. Handled return replaces the full original paragraph."
+    },
+    {
+      "id": "ED009",
+      "source": "story/chapters/chapter-02.draft.json",
+      "node": "gardener_choices",
+      "current": "The machine presents a soil bin, a feeder full of seedlings, and a small inspection window. Its planting arms already measure the room.",
+      "replacement": "The machine presents a soil hopper, a feeder full of seedlings, and a small inspection window. The packing arms make a practice stroke. The floor shakes.",
+      "priority": "P1",
+      "spec": "BATCH-B.md"
+    },
+    {
+      "id": "ED010",
+      "source": "story/chapters/chapter-02.draft.json",
+      "node": "gardener_review",
+      "current": "The machine seems delighted by both numbers.",
+      "replacement": "The machine seems delighted by both.",
+      "priority": "P2",
+      "spec": "BATCH-B.md"
+    },
+    {
+      "id": "ED011",
+      "source": "story/chapters/chapter-02.draft.json",
+      "node": "spore_garden",
+      "current": "A dead ventilation fan wears a sign: RESPIRATORY EXPOSURE ADVISORY.",
+      "replacement": "A motionless ventilation fan wears a sign: RESPIRATORY EXPOSURE ADVISORY.",
+      "priority": "P2",
+      "spec": "BATCH-B.md"
+    },
+    {
+      "id": "ED012",
+      "source": "story/chapters/chapter-03.reboot-candidate.json",
+      "node": "photo_verification",
+      "current": "Three empty chairs surround a fourth containing only your lap and torso. Your head is outside the frame.",
+      "replacement": "Three empty chairs fill the picture. At the right edge, your shoes are plainly visible. Your head is not.",
+      "priority": "P2",
+      "spec": "BATCH-B.md"
+    },
+    {
+      "id": "ED013",
+      "source": "story/chapters/chapter-03.reboot-candidate.json",
+      "node": "authentic_urgency_reply",
+      "current": "The visitor eventually leaves the audience.",
+      "replacement": "The audience now consists of one empty seat.",
+      "priority": "P2",
+      "spec": "BATCH-B.md"
+    },
+    {
+      "id": "ED014",
+      "source": "story/chapters/chapter-03.reboot-candidate.json",
+      "node": "door_reverse_end",
+      "current": "The ribbon is not a useful item.",
+      "replacement": "",
+      "priority": "P2",
+      "spec": "BATCH-B.md"
+    },
+    {
+      "id": "FR16",
+      "source": "story/chapters/chapter-02.draft.json",
+      "node": "public_kit_read_focus",
+      "current": "ANTIDOTE FOR EXPERIMENTAL BOTANICAL EXPOSURE. EXPIRATION: 1977.",
+      "replacement": "ANTIDOTE FOR EXPERIMENTAL BOTANICAL EXPOSURE. EXPIRATION STATUS: LONG OVERDUE.",
+      "spec": "BATCH-B.md",
+      "priority": "P1"
+    },
+    {
+      "id": "FR16",
+      "source": "story/items.draft.json",
+      "node": "botanical_antidote_public",
+      "field": "description.1.text",
+      "current": "EXPIRED 1977.",
+      "replacement": "EXPIRED DECADES AGO.",
+      "spec": "BATCH-B.md",
+      "priority": "P1"
+    },
+    {
+      "id": "FR17",
+      "source": "story/chapters/chapter-02.draft.json",
+      "node": "public_kit_read_focus",
+      "current": "The quality of this supply is uncertain; the infection may be too well established for it to work.",
+      "replacement": "If anything has taken root, it may be too well established for the medicine to work.",
+      "spec": "BATCH-B.md",
+      "priority": "P2"
+    },
+    {
+      "id": "FR17",
+      "source": "story/chapters/chapter-02.draft.json",
+      "node": "public_exit_staging",
+      "field": "use.botanical_antidote_public.pass",
+      "current": "The injector clicks and empties. The unsettling biological sensations fade. An indicator confirms complete reversal of botanical contamination.",
+      "replacement": "The injector clicks. You feel exactly as you did before, only punctured.",
+      "when": "clean before dose only",
+      "spec": "BATCH-B.md",
+      "priority": "P2"
+    },
+    {
+      "id": "FR17",
+      "source": "story/chapters/chapter-02.draft.json",
+      "node": "public_exit_staging",
+      "field": "use.botanical_antidote_public.fail",
+      "current": "The expired medicine has no effect. The troubling biological signs remain exactly as they were.",
+      "replacement": "The injector clicks. You feel exactly as you did before, only punctured.",
+      "when": "clean before dose only",
+      "spec": "BATCH-B.md",
+      "priority": "P2"
+    },
+    {
+      "id": "ED008",
+      "source": "story/chapters/chapter-02.draft.json",
+      "node": "public_exit_staging",
+      "current": "A personnel exit leads back toward the main Exposition. Beside the steel door hangs a closed first-aid box with a botanical exposure pictogram. The seal on its hinged lid looks old.",
+      "replacement": "The personnel exit leads back to the main Exposition.",
+      "when": "public_kit_handled on direct return",
+      "spec": "BATCH-B.md",
+      "priority": "P2"
+    },
+    {
+      "id": "FR16",
+      "source": "story/chapters/chapter-02.draft.json",
+      "node": "maintenance_kit_read_focus",
+      "current": "ANTIDOTE FOR EXPERIMENTAL BOTANICAL EXPOSURE. EXPIRATION: 1969.",
+      "replacement": "ANTIDOTE FOR EXPERIMENTAL BOTANICAL EXPOSURE. EXPIRATION STATUS: LONG OVERDUE.",
+      "spec": "BATCH-B.md",
+      "priority": "P1"
+    },
+    {
+      "id": "FR16",
+      "source": "story/items.draft.json",
+      "node": "botanical_antidote_maintenance",
+      "field": "description.1.text",
+      "current": "EXPIRED 1969.",
+      "replacement": "EXPIRED DECADES AGO.",
+      "spec": "BATCH-B.md",
+      "priority": "P1"
+    },
+    {
+      "id": "FR17",
+      "source": "story/chapters/chapter-02.draft.json",
+      "node": "maintenance_kit_read_focus",
+      "current": "The quality of this supply is uncertain; the infection may be too well established for it to work.",
+      "replacement": "If anything has taken root, it may be too well established for the medicine to work.",
+      "spec": "BATCH-B.md",
+      "priority": "P2"
+    },
+    {
+      "id": "FR17",
+      "source": "story/chapters/chapter-02.draft.json",
+      "node": "maintenance_exit_staging",
+      "field": "use.botanical_antidote_maintenance.pass",
+      "current": "The injector clicks and empties. The unsettling biological sensations fade. An indicator confirms complete reversal of botanical contamination.",
+      "replacement": "The injector clicks. You feel exactly as you did before, only punctured.",
+      "when": "clean before dose only",
+      "spec": "BATCH-B.md",
+      "priority": "P2"
+    },
+    {
+      "id": "FR17",
+      "source": "story/chapters/chapter-02.draft.json",
+      "node": "maintenance_exit_staging",
+      "field": "use.botanical_antidote_maintenance.fail",
+      "current": "The expired medicine has no effect. The troubling biological signs remain exactly as they were.",
+      "replacement": "The injector clicks. You feel exactly as you did before, only punctured.",
+      "when": "clean before dose only",
+      "spec": "BATCH-B.md",
+      "priority": "P2"
+    },
+    {
+      "id": "ED008",
+      "source": "story/chapters/chapter-02.draft.json",
+      "node": "maintenance_exit_staging",
+      "current": "The maintenance exit is an unadorned steel door. Next to it sits an industrial decontamination locker, long neglected but still sealed. It is not the public first-aid box.",
+      "replacement": "The steel maintenance door leads out of Biology Park.",
+      "when": "maintenance_kit_handled on direct return",
+      "spec": "BATCH-B.md",
+      "priority": "P2"
+    },
+    {
+      "id": "FR16",
+      "source": "story/chapters/chapter-02.draft.json",
+      "node": "customs_kit_read_focus",
+      "current": "ANTIDOTE FOR EXPERIMENTAL BOTANICAL EXPOSURE. EXPIRATION: 1981.",
+      "replacement": "ANTIDOTE FOR EXPERIMENTAL BOTANICAL EXPOSURE. EXPIRATION STATUS: LONG OVERDUE.",
+      "spec": "BATCH-B.md",
+      "priority": "P1"
+    },
+    {
+      "id": "FR16",
+      "source": "story/items.draft.json",
+      "node": "botanical_antidote_customs",
+      "field": "description.1.text",
+      "current": "EXPIRED 1981.",
+      "replacement": "EXPIRED DECADES AGO.",
+      "spec": "BATCH-B.md",
+      "priority": "P1"
+    },
+    {
+      "id": "FR17",
+      "source": "story/chapters/chapter-02.draft.json",
+      "node": "customs_kit_read_focus",
+      "current": "The quality of this supply is uncertain; the infection may be too well established for it to work.",
+      "replacement": "If anything has taken root, it may be too well established for the medicine to work.",
+      "spec": "BATCH-B.md",
+      "priority": "P2"
+    },
+    {
+      "id": "FR17",
+      "source": "story/chapters/chapter-02.draft.json",
+      "node": "customs_exit",
+      "field": "use.botanical_antidote_customs.pass",
+      "current": "The injector clicks and empties. The unsettling biological sensations fade. An indicator confirms complete reversal of botanical contamination.",
+      "replacement": "The injector clicks. You feel exactly as you did before, only punctured.",
+      "when": "clean before dose only",
+      "spec": "BATCH-B.md",
+      "priority": "P2"
+    },
+    {
+      "id": "FR17",
+      "source": "story/chapters/chapter-02.draft.json",
+      "node": "customs_exit",
+      "field": "use.botanical_antidote_customs.fail",
+      "current": "The expired medicine has no effect. The troubling biological signs remain exactly as they were.",
+      "replacement": "The injector clicks. You feel exactly as you did before, only punctured.",
+      "when": "clean before dose only",
+      "spec": "BATCH-B.md",
+      "priority": "P2"
+    },
+    {
+      "id": "ED008",
+      "source": "story/chapters/chapter-02.draft.json",
+      "node": "customs_exit",
+      "current": "Agricultural Customs has cleared your departure. Beside the shipment gate stands an inspection alcove with a small botanical-exposure treatment dispenser. You are free to pass, but the dispenser is optional.",
+      "replacement": "Agricultural Customs has cleared your departure. The shipment gate is open.",
+      "when": "customs_kit_handled on direct return",
+      "spec": "BATCH-B.md",
+      "priority": "P2"
+    },
+    {
+      "id": "FR18",
+      "source": "story/chapters/chapter-03.reboot-candidate.json",
+      "node": "attendant_greeting",
+      "current": "Good morning! Welcome to the People's Pavilion.",
+      "replacement": "Welcome to the People's Pavilion!",
+      "spec": "BATCH-B.md",
+      "priority": "P2"
+    },
+    {
+      "id": "FR19",
+      "source": "story/chapters/chapter-03.reboot-candidate.json",
+      "node": "backstage_exit",
+      "current": "Then you remember what happened the last several times you tried to get into that bathroom.",
+      "replacement": "Then you remember that, according to the man at the door, you've already been.",
+      "spec": "BATCH-B.md",
+      "priority": "P2"
+    },
+    {
+      "id": "FR20",
+      "source": "story/chapters/chapter-03.reboot-candidate.json",
+      "node": "backstage_exit",
+      "current": "CHAPTER 3 COMPLETE.",
+      "replacement": "",
+      "spec": "BATCH-B.md",
+      "priority": "P2"
+    },
+    {
+      "id": "FR20",
+      "source": "story/chapters/chapter-03.reboot-candidate.json",
+      "node": "locomotion_fail",
+      "current": "CHAPTER 3 COMPLETE - PERFECTLY SAFE.",
+      "replacement": "PERFECTLY SAFE.",
+      "spec": "BATCH-B.md",
+      "priority": "P2"
+    },
+    {
+      "id": "FR20",
+      "source": "story/chapters/chapter-03.reboot-candidate.json",
+      "node": "paper_problem_end",
+      "current": "CHAPTER 3 COMPLETE - PAPER EMERGENCY.",
+      "replacement": "PAPER EMERGENCY.",
+      "spec": "BATCH-B.md",
+      "priority": "P2"
+    },
+    {
+      "id": "FR20",
+      "source": "story/chapters/chapter-03.reboot-candidate.json",
+      "node": "door_dash_fail",
+      "current": "CHAPTER 3 COMPLETE - PLEASE LEAVE.",
+      "replacement": "PLEASE LEAVE.",
+      "spec": "BATCH-B.md",
+      "priority": "P2"
+    },
+    {
+      "id": "FR20",
+      "source": "story/chapters/chapter-03.reboot-candidate.json",
+      "node": "door_reverse_end",
+      "current": "CHAPTER 3 COMPLETE - NEW FACILITY RECORD.",
+      "replacement": "NEW FACILITY RECORD.",
+      "spec": "BATCH-B.md",
+      "priority": "P2"
+    },
+    {
+      "id": "FR24",
+      "source": "story/chapters/chapter-04.wip.json",
+      "node": "hotel_chair_ring_focus",
+      "current": "The carved wooden arm of Lot Thirty-One fills your view.\n\nA row of small brass tacks secures the dark red upholstery to the frame. One tack has worked loose.\n\nJust beyond it, something silver catches the light.\n\nYou lean closer.\n\nA ring.\n\nA short length of pale blue ribbon is tangled around the band, trapping it between the wooden frame and a fold of fabric. Tiny letters are engraved along the inside, but you cannot make them out from this angle.\n\nThe ring is caught firmly enough that it won't simply fall out.\n\nThe chair shifts slightly as one of the porters adjusts its position. The ring slips a fraction deeper into the upholstery.\n\nYou need to decide what to do before the chair is taken away.",
+      "replacement": "A brass tack has worked loose on the carved arm of Lot Thirty-One. A pale blue ribbon is caught in the stitching.\n\nTied to it is a silver wedding ring. The engraving is too small to read.\n\nA porter shifts his grip. The ring slips deeper into the gap between the upholstery and the wooden frame.",
+      "spec": "BATCH-C.md",
+      "priority": "P2"
+    },
+    {
+      "id": "FR25",
+      "source": "story/chapters/chapter-05.draft.json",
+      "node": "ch5_pav_hat_fold",
+      "current": "USE A DIFFERENT DOCUMENT.",
+      "replacement": "BACK TO YOUR PAPERWORK.",
+      "spec": "BATCH-C.md",
+      "priority": "P2"
+    },
+    {
+      "id": "FR74",
+      "source": "story/chapters/chapter-04.wip.json",
+      "node": "fatal_stall_final_occupancy",
+      "current": "The collection crew reports that Lot Fifty-Three has suffered considerable damage during removal. The associated toilet is declared beyond repair. Your restroom visit is recorded as COMPLETED. The auctioneer considers this an excellent example of customer satisfaction.",
+      "replacement": "Lot Fifty-Three is damaged beyond repair. Your restroom visit is recorded as COMPLETED. The auctioneer reports excellent customer satisfaction.",
+      "spec": "BATCH-C.md",
+      "priority": "P1",
+      "field": "deathPopup.description"
+    },
+    {
+      "id": "FR74",
+      "source": "story/chapters/chapter-04.wip.json",
+      "node": "fatal_lot61_folded",
+      "current": "Lot Sixty-One has been successfully reduced to its transport dimensions. The collection crew reports that the unit is somewhat heavier than the manufacturer's specifications suggest. The auction clerk adds a note to the manifest: CONTENTS INCLUDED. No further inspection is deemed necessary.",
+      "replacement": "Lot Sixty-One has been reduced to its transport dimensions. The unit is somewhat heavier than specified. The auction clerk amends the manifest: CONTENTS INCLUDED.",
+      "spec": "BATCH-C.md",
+      "priority": "P1",
+      "field": "deathPopup.description"
+    },
+    {
+      "id": "FR27",
+      "source": "story/chapters/chapter-04.wip.json",
+      "node": "hotel_service_park_exit",
+      "current": "END CHAPTER 4.",
+      "replacement": "",
+      "instruction": "Remove trailing standalone line or run and redundant paragraph break only.",
+      "spec": "BATCH-C.md",
+      "priority": "P2"
+    },
+    {
+      "id": "FR27",
+      "source": "story/chapters/chapter-04.wip.json",
+      "node": "hotel_bridal_corridor_park_exit",
+      "current": "END CHAPTER 4.",
+      "replacement": "",
+      "instruction": "Remove trailing standalone line or run and redundant paragraph break only.",
+      "spec": "BATCH-C.md",
+      "priority": "P2"
+    },
+    {
+      "id": "FR27",
+      "source": "story/chapters/chapter-04.wip.json",
+      "node": "hotel_bridal_lavatory_park_exit",
+      "current": "END CHAPTER 4.",
+      "replacement": "",
+      "instruction": "Remove trailing standalone line or run and redundant paragraph break only.",
+      "spec": "BATCH-C.md",
+      "priority": "P2"
+    },
+    {
+      "id": "FR27",
+      "source": "story/chapters/chapter-05.draft.json",
+      "node": "service_gate_exit",
+      "current": "END CHAPTER 5.",
+      "replacement": "",
+      "instruction": "Remove trailing standalone line or run and redundant paragraph break only.",
+      "spec": "BATCH-C.md",
+      "priority": "P2"
+    },
+    {
+      "id": "FR27",
+      "source": "story/chapters/chapter-05.draft.json",
+      "node": "dispatch_gate_exit",
+      "current": "END CHAPTER 5.",
+      "replacement": "",
+      "instruction": "Remove trailing standalone line or run and redundant paragraph break only.",
+      "spec": "BATCH-C.md",
+      "priority": "P2"
+    },
+    {
+      "id": "FR27",
+      "source": "story/chapters/chapter-05.draft.json",
+      "node": "ch5_grounds_towpath_exit",
+      "current": "END CHAPTER 5.",
+      "replacement": "",
+      "instruction": "Remove trailing standalone line or run and redundant paragraph break only.",
+      "spec": "BATCH-C.md",
+      "priority": "P2"
+    },
+    {
+      "id": "FR27",
+      "source": "story/chapters/chapter-05.draft.json",
+      "node": "ch5_grounds_service_road",
+      "current": "END CHAPTER 5.",
+      "replacement": "",
+      "instruction": "Remove trailing standalone line or run and redundant paragraph break only.",
+      "spec": "BATCH-C.md",
+      "priority": "P2"
+    },
+    {
+      "id": "FR27",
+      "source": "story/chapters/chapter-06.draft.json",
+      "node": "ch6_exit_public_walkway",
+      "current": "END CHAPTER 6.",
+      "replacement": "",
+      "instruction": "Remove trailing standalone line or run and redundant paragraph break only.",
+      "spec": "BATCH-C.md",
+      "priority": "P2"
+    },
+    {
+      "id": "FR27",
+      "source": "story/chapters/chapter-06.draft.json",
+      "node": "ch6_exit_exhibition_side",
+      "current": "END CHAPTER 6.",
+      "replacement": "",
+      "instruction": "Remove trailing standalone line or run and redundant paragraph break only.",
+      "spec": "BATCH-C.md",
+      "priority": "P2"
+    },
+    {
+      "id": "FR27",
+      "source": "story/chapters/chapter-06.draft.json",
+      "node": "ch6_exit_staff_passage",
+      "current": "END CHAPTER 6.",
+      "replacement": "",
+      "instruction": "Remove trailing standalone line or run and redundant paragraph break only.",
+      "spec": "BATCH-C.md",
+      "priority": "P2"
+    },
+    {
+      "id": "FR27",
+      "source": "story/chapters/chapter-06.draft.json",
+      "node": "ch6_exit_dispatch_road",
+      "current": "END CHAPTER 6.",
+      "replacement": "",
+      "instruction": "Remove trailing standalone line or run and redundant paragraph break only.",
+      "spec": "BATCH-C.md",
+      "priority": "P2"
+    },
+    {
+      "id": "FR27",
+      "source": "story/chapters/chapter-07.draft.json",
+      "node": "ch7_final_exit",
+      "current": "END CHAPTER 7.",
+      "replacement": "",
+      "instruction": "Remove trailing standalone line or run and redundant paragraph break only.",
+      "spec": "BATCH-C.md",
+      "priority": "P2"
+    },
+    {
+      "id": "FR27",
+      "source": "story/chapters/chapter-08.draft.json",
+      "node": "ch8_front_door",
+      "current": "END CHAPTER 8.",
+      "replacement": "",
+      "instruction": "Remove trailing standalone line or run and redundant paragraph break only.",
+      "spec": "BATCH-C.md",
+      "priority": "P2",
+      "field": "6"
+    },
+    {
+      "id": "ED015",
+      "status": "Approved by Nate",
+      "priority": "P2",
+      "chapter": 4,
+      "source": "story/chapters/chapter-04.wip.json",
+      "node": "hotel_auctioneer_restroom_inventory",
+      "current": "HAVE YOU SOLD ALL THE RESTROOMS, OR IS THERE ONE LEFT?",
+      "replacement": "",
+      "instruction": "Delete only the destination player run. The spoken card already asks this. Keep the approach and auctioneer reply.",
+      "fields": [
+        "nodes.hotel_auctioneer_restroom_inventory.text.1.say"
+      ],
+      "spec": "BATCH-C.md"
+    },
+    {
+      "id": "ED015",
+      "status": "Approved by Nate",
+      "priority": "P2",
+      "chapter": 4,
+      "source": "story/chapters/chapter-04.wip.json",
+      "node": "hotel_bride_ring_bathroom",
+      "current": "I STILL NEED A BATHROOM. CAN YOU HELP ME?",
+      "replacement": "",
+      "instruction": "Remove opening player run after spoken bride_ask_lavatory. Keep her directions.",
+      "fields": [
+        "nodes.hotel_bride_ring_bathroom.text.0.say"
+      ],
+      "spec": "BATCH-C.md"
+    },
+    {
+      "id": "ED015",
+      "status": "Approved by Nate",
+      "priority": "P2",
+      "chapter": 4,
+      "source": "story/chapters/chapter-04.wip.json",
+      "node": "hotel_groom_show_ring",
+      "current": "ASK HOW TO REACH THE BRIDAL LAVATORY.",
+      "replacement": "HOW DO I REACH THE BRIDAL DRESSING ROOM?",
+      "instruction": "Make ring_groom_get_directions a direct spoken question like groom_ask_directions.",
+      "fields": [
+        "nodes.hotel_groom_show_ring.choices.0.text"
+      ],
+      "spec": "BATCH-C.md"
+    },
+    {
+      "id": "ED015",
+      "status": "Approved by Nate",
+      "priority": "P2",
+      "chapter": 4,
+      "source": "story/chapters/chapter-04.wip.json",
+      "node": "hotel_groom_directions_to_lavatory",
+      "current": "HOW DO I GET TO THE BRIDAL DRESSING ROOM?",
+      "replacement": "",
+      "instruction": "Remove opening player run on both spoken entries. Start with the groom answering.",
+      "fields": [
+        "nodes.hotel_groom_directions_to_lavatory.text.0.say"
+      ],
+      "spec": "BATCH-C.md"
+    },
+    {
+      "id": "ED015",
+      "status": "Approved by Nate",
+      "priority": "P2",
+      "chapter": 4,
+      "source": "story/chapters/chapter-04.wip.json",
+      "node": "hotel_auction_reopen_53",
+      "current": "The porter ushers you toward the podium. ",
+      "replacement": "",
+      "instruction": "Cut duplicate movement already shown at hotel_stall_porter_protest. Keep the delighted auctioneer.",
+      "fields": [
+        "nodes.hotel_auction_reopen_53.text.0.desc"
+      ],
+      "spec": "BATCH-C.md"
+    },
+    {
+      "id": "ED016",
+      "status": "Approved by Nate",
+      "priority": "P2",
+      "chapter": 4,
+      "source": "story/chapters/chapter-04.wip.json",
+      "node": "hotel_commodore_bixby",
+      "current": "the stolen valve wheel",
+      "replacement": "the brass shutoff wheel",
+      "instruction": "Bixby paid twelve. Check direct, receipt and dispute approaches.",
+      "fields": [
+        "nodes.hotel_commodore_bixby.text.0.desc"
+      ],
+      "spec": "BATCH-C.md"
+    },
+    {
+      "id": "ED016",
+      "status": "Approved by Nate",
+      "priority": "P2",
+      "chapter": 4,
+      "source": "story/chapters/chapter-04.wip.json",
+      "node": "hotel_isolator_entire",
+      "current": "You pull down the MAIN lever.",
+      "replacement": "You pull down the ENTIRE HOTEL lever.",
+      "instruction": "Match the engraved label at hotel_isolator_panel.",
+      "fields": [
+        "nodes.hotel_isolator_entire.text"
+      ],
+      "spec": "BATCH-C.md"
+    },
+    {
+      "id": "ED017",
+      "status": "Approved by Nate",
+      "priority": "P1",
+      "chapter": 4,
+      "source": "story/chapters/chapter-04.wip.json",
+      "node": "hotel_stall_public_corridor_walk",
+      "current": "One guest glances toward the disappearing toilet.",
+      "replacement": "One guest looks up at the rising partitions.",
+      "instruction": "Walk-away route. Only the enclosure goes up. Compare stall, mezzanine and fatal drop.",
+      "fields": [
+        "nodes.hotel_stall_public_corridor_walk.text.1.desc"
+      ],
+      "spec": "BATCH-C.md"
+    },
+    {
+      "id": "ED018",
+      "status": "Approved by Nate",
+      "priority": "P2",
+      "chapter": 4,
+      "source": "story/chapters/chapter-04.wip.json",
+      "node": "hotel_chair_staff_escort",
+      "current": "You point to the authorization for a service inspection. The porter reads it again.",
+      "replacement": "You point to the department printed on the pass.",
+      "instruction": "The Pavilion pass carries no inspection authorization. Keep the porter’s acceptance and recognition.",
+      "fields": [
+        "nodes.hotel_chair_staff_escort.text.2.desc"
+      ],
+      "spec": "BATCH-C.md"
+    },
+    {
+      "id": "ED018",
+      "status": "Approved by Nate",
+      "priority": "P2",
+      "chapter": 4,
+      "source": "story/chapters/chapter-04.wip.json",
+      "node": "hotel_chair_staff_escort",
+      "current": "One service inspection. Doesn't say what sort.",
+      "replacement": "Human Presentation. Well, we could use another human.",
+      "instruction": "Check the strap handoff and later recognition. No new pass or state.",
+      "fields": [
+        "nodes.hotel_chair_staff_escort.text.3"
+      ],
+      "spec": "BATCH-C.md"
+    },
+    {
+      "id": "ED019",
+      "status": "Approved by Nate",
+      "priority": "P2",
+      "chapter": 4,
+      "source": "story/chapters/chapter-04.wip.json",
+      "node": "hotel_bridal_corridor_exit",
+      "current": "TRY THE STAFF LAVATORY AGAIN.",
+      "replacement": "TRY THE STAFF LAVATORY.",
+      "instruction": "Neutral across first and repeat approaches. Test direct wedding arrival and a previous staff lavatory visit. Keep provisional identity and fee.",
+      "fields": [
+        "nodes.hotel_bridal_corridor_exit.choices.0.text"
+      ],
+      "spec": "BATCH-C.md"
+    },
+    {
+      "id": "ED019",
+      "status": "Approved by Nate",
+      "priority": "P2",
+      "chapter": 4,
+      "source": "story/chapters/chapter-04.wip.json",
+      "node": "hotel_staff_lavatory_move_boxes",
+      "current": "RETURN TO THE BOILER ROOM AND TRY ANOTHER TOILET.",
+      "replacement": "TRY THE ENGINEERS’ LAVATORY.",
+      "instruction": "Neutral across first and repeat approaches. Test direct wedding arrival and a previous staff lavatory visit. Keep provisional identity and fee.",
+      "fields": [
+        "nodes.hotel_staff_lavatory_move_boxes.choices.2.text"
+      ],
+      "spec": "BATCH-C.md"
+    },
+    {
+      "id": "ED019",
+      "status": "Approved by Nate",
+      "priority": "P2",
+      "chapter": 4,
+      "source": "story/chapters/chapter-04.wip.json",
+      "node": "hotel_staff_lavatory_temporary_use_permit",
+      "current": "LEAVE THE PAPERWORK BEHIND AND RETURN TO THE BOILER ROOM.",
+      "replacement": "LEAVE THE PAPERWORK AND HEAD FOR THE BOILER ROOM.",
+      "instruction": "Neutral across first and repeat approaches. Test direct wedding arrival and a previous staff lavatory visit. Keep provisional identity and fee.",
+      "fields": [
+        "nodes.hotel_staff_lavatory_temporary_use_permit.choices.1.text"
+      ],
+      "spec": "BATCH-C.md"
+    },
+    {
+      "id": "ED019",
+      "status": "Approved by Nate",
+      "priority": "P2",
+      "chapter": 4,
+      "source": "story/chapters/chapter-04.wip.json",
+      "node": "hotel_bridal_autofit_survived",
+      "current": "For the first time since entering the hotel, a bathroom door actually opens for you.",
+      "replacement": "The door opens for the bride.",
+      "instruction": "Neutral across first and repeat approaches. Test direct wedding arrival and a previous staff lavatory visit. Keep provisional identity and fee.",
+      "fields": [
+        "nodes.hotel_bridal_autofit_survived.text.16.desc"
+      ],
+      "spec": "BATCH-C.md"
+    },
+    {
+      "id": "ED020",
+      "status": "Approved by Nate",
+      "priority": "P1",
+      "chapter": 5,
+      "source": "story/chapters/chapter-05.draft.json",
+      "node": "fence_building_trapped_occupant",
+      "current": "The fence came up through the floor. Don't switch it back on.",
+      "replacement": "The fence came up through the floor. I’d rather it didn’t come any farther.",
+      "instruction": "Use replacement only when ch5_later_fence is active (pass or cable). Keep original after motor STOP. Verify old saves.",
+      "fields": [
+        "nodes.fence_building_trapped_occupant.text.7.say"
+      ],
+      "spec": "BATCH-C.md"
+    },
+    {
+      "id": "ED020",
+      "status": "Approved by Nate",
+      "priority": "P1",
+      "chapter": 5,
+      "source": "story/chapters/chapter-05.draft.json",
+      "node": "fence_building_trapped_occupant",
+      "current": "RETURN TO THE CONTROLS AND FIND A WAY TO LOWER THE FENCE.",
+      "replacement": "FIND A WAY TO LOWER THE FENCE FROM THE SERVICE ROOM.",
+      "instruction": "Neutral card across local stop, reader and cable.",
+      "fields": [
+        "nodes.fence_building_trapped_occupant.choices.1.text"
+      ],
+      "spec": "BATCH-C.md"
+    },
+    {
+      "id": "ED020",
+      "status": "Approved by Nate",
+      "priority": "P1",
+      "chapter": 5,
+      "source": "story/chapters/chapter-05.draft.json",
+      "node": "rescue_retract",
+      "current": "Back in the service room, you find a handwheel beneath the control board.",
+      "replacement": "In the service room, you find a handwheel beneath the control board.",
+      "instruction": "No prior entry required. Keep manual retraction and clock punchline.",
+      "fields": [
+        "nodes.rescue_retract.text.0"
+      ],
+      "spec": "BATCH-C.md"
+    },
+    {
+      "id": "ED021",
+      "status": "Approved by Nate",
+      "priority": "P2",
+      "chapter": 5,
+      "source": "story/chapters/chapter-05.draft.json",
+      "node": "shutdown_staff",
+      "current": "Gate, left turn, rear door. I'll deal with this.",
+      "replacement": "Gate, left turn, rear door. Leave the key on the hook. I'll deal with this.",
+      "instruction": "Staff-pass route. The later hook reference now has a spoken instruction. Keep key as prop.",
+      "fields": [
+        "nodes.shutdown_staff.text.3.say"
+      ],
+      "spec": "BATCH-C.md"
+    },
+    {
+      "id": "ED022",
+      "status": "Approved by Nate",
+      "priority": "P2",
+      "chapter": 5,
+      "source": "story/chapters/chapter-05.draft.json",
+      "node": "fatal_please_remain_dispersed",
+      "current": "The crust closes around your shoulders. THANK YOU FOR YOUR COOPERATION.",
+      "replacement": "The path will reopen in ten minutes. Please allow twenty-four hours for the pedestrian to set.",
+      "instruction": "Popup body only, approved by Nate. Preserve the narration, title, controls and illustration. Check exported copy, line fit and controls in both browsers.",
+      "fields": [
+        "nodes.fatal_please_remain_dispersed.deathPopup.description"
+      ],
+      "spec": "BATCH-C.md"
+    },
+    {
+      "id": "FR61",
+      "source": "story/chapters/chapter-07.draft.json",
+      "node": "ch7_automobile",
+      "field": "0",
+      "current": "A cream-colored automobile",
+      "replacement": "A red automobile",
+      "when": "both entries",
+      "spec": "BATCH-D.md",
+      "priority": "P2"
+    },
+    {
+      "id": "FR33",
+      "source": "story/chapters/chapter-06.draft.json",
+      "node": "ch6_scullery_tray",
+      "field": "@clicker",
+      "current": "TIME THE TRAY'S JOURNEY WITH YOUR APPLAUSE TIMING CLICKER.",
+      "replacement": "USE THE CLICKER TO TIME YOUR RIDE ON THE TRAY.",
+      "when": "card only",
+      "spec": "BATCH-D.md",
+      "priority": "P1"
+    },
+    {
+      "id": "FR33",
+      "source": "story/chapters/chapter-06.draft.json",
+      "node": "ch6_food_dinner_commit",
+      "field": "@clicker",
+      "current": "TIME THE DEMONSTRATION WITH YOUR APPLAUSE TIMING CLICKER.",
+      "replacement": "USE THE CLICKER TO FINISH THE WAFER BEFORE THE BELL.",
+      "when": "card only",
+      "spec": "BATCH-D.md",
+      "priority": "P1"
+    },
+    {
+      "id": "FR33",
+      "source": "story/chapters/chapter-06.draft.json",
+      "node": "ch6_tray_race",
+      "field": "@race_clicker",
+      "current": "TIME THE SERVING ARMS WITH YOUR APPLAUSE TIMING CLICKER.",
+      "replacement": "TIME YOUR DASH WITH THE CLICKER.",
+      "when": "card only",
+      "spec": "BATCH-D.md",
+      "priority": "P1"
+    },
+    {
+      "id": "FR34",
+      "source": "story/chapters/chapter-06.draft.json",
+      "node": "ch6_pudding_fatal",
+      "field": "2",
+      "current": "Nobody applauds.",
+      "replacement": "",
+      "when": "remove final paragraph only",
+      "spec": "BATCH-D.md",
+      "priority": "P2"
+    },
+    {
+      "id": "FR29",
+      "source": "story/chapters/chapter-07.draft.json",
+      "node": "ch7_car_door",
+      "field": "@toilet",
+      "current": "SIT ON THE TOILET-EQUIPPED BENCH.",
+      "replacement": "SIT ON THE BENCH WITH THE CONTROL PANEL.",
+      "when": "before discovery",
+      "spec": "BATCH-D.md",
+      "priority": "P2"
+    },
+    {
+      "id": "FR29",
+      "source": "story/chapters/chapter-07.draft.json",
+      "node": "ch7_car_door",
+      "field": "@opposite",
+      "current": "SIT OPPOSITE.",
+      "replacement": "SIT ON THE OPPOSITE BENCH.",
+      "when": "before discovery",
+      "spec": "BATCH-D.md",
+      "priority": "P2"
+    },
+    {
+      "id": "FR29",
+      "source": "story/chapters/chapter-07.draft.json",
+      "node": "ch7_car_interior",
+      "field": "@cushion",
+      "current": "LIFT THE TOILET CUSHION.",
+      "replacement": "LIFT THE CUSHION ABOVE THE CONTROL PANEL.",
+      "when": "before discovery",
+      "spec": "BATCH-D.md",
+      "priority": "P2"
+    },
+    {
+      "id": "FR29",
+      "source": "story/chapters/chapter-07.draft.json",
+      "node": "ch7_car_chauffeur",
+      "field": "@toilet",
+      "current": "HOW DO I USE THE TOILET?",
+      "replacement": "WHAT DOES THE PANEL ON THE BENCH DO?",
+      "when": "before discovery",
+      "spec": "BATCH-D.md",
+      "priority": "P2"
+    },
+    {
+      "id": "FR29",
+      "source": "story/chapters/chapter-07.draft.json",
+      "node": "ch7_car_chauffeur_inner",
+      "field": "@toilet",
+      "current": "HOW DO I USE THE TOILET?",
+      "replacement": "WHAT DOES THE PANEL ON THE BENCH DO?",
+      "when": "before discovery",
+      "spec": "BATCH-D.md",
+      "priority": "P2"
+    },
+    {
+      "id": "FR29",
+      "source": "story/chapters/chapter-07.draft.json",
+      "node": "ch7_car_privacy",
+      "field": "0",
+      "current": "the toilet-equipped bench",
+      "replacement": "the bench with the control panel",
+      "when": "before discovery",
+      "spec": "BATCH-D.md",
+      "priority": "P2"
+    },
+    {
+      "id": "ED023",
+      "source": "story/chapters/chapter-06.draft.json",
+      "node": "ch6_food_dinner_watch",
+      "field": "0",
+      "current": "You stand behind the line.\n\nThe demonstrator starts the timer. The nozzle descends and the little cube swells into an enormous mound of something resembling mashed potatoes.\n\nIt continues swelling until the plate disappears.",
+      "replacement": "You step back behind the line.\n\nThe nozzle descends. The little cube swells into an enormous mound of something resembling mashed potatoes.\n\nIt continues swelling until the plate disappears.",
+      "when": "challenge.retreat only",
+      "spec": "BATCH-D.md",
+      "priority": "P2"
+    },
+    {
+      "id": "ED023",
+      "source": "story/chapters/chapter-06.draft.json",
+      "node": "ch6_food_dinner_watch",
+      "field": "0",
+      "current": "You stand behind the line.\n\nThe demonstrator starts the timer. The nozzle descends and the little cube swells into an enormous mound of something resembling mashed potatoes.\n\nIt continues swelling until the plate disappears.",
+      "replacement": "You step back behind the line.\n\nThe dinner keeps growing. There goes the plate.",
+      "when": "commit.retreat only. Keep focus.watch intact.",
+      "spec": "BATCH-D.md",
+      "priority": "P2"
+    },
+    {
+      "id": "ED024",
+      "source": "story/chapters/chapter-06.draft.json",
+      "node": "ch6_pudding_rescue",
+      "field": "2",
+      "current": "You take hold of the platter's handle.",
+      "replacement": "You reach for the platter's handle.",
+      "when": "before hand, hook or retreat",
+      "spec": "BATCH-D.md",
+      "priority": "P2"
+    },
+    {
+      "id": "ED025",
+      "source": "story/chapters/chapter-06.draft.json",
+      "node": "ch6_dispatch_unwrapped",
+      "field": "0",
+      "current": "You have spent most of the day refusing bread rolls. It seems odd that this particular one should present such a challenge.",
+      "replacement": "You don't particularly want a bread roll. You want to get to it before they wrap it.",
+      "when": "all entries",
+      "spec": "BATCH-D.md",
+      "priority": "P2"
+    },
+    {
+      "id": "ED026",
+      "source": "story/chapters/chapter-06.draft.json",
+      "node": "ch6_food_vegetation",
+      "field": "2",
+      "current": "He indicates a little green spot in the display cube.",
+      "replacement": "He points to a speck of green on the plate.",
+      "when": "ch6_food_dinner_finished only, preserve desc",
+      "spec": "BATCH-D.md",
+      "priority": "P2"
+    },
+    {
+      "id": "ED027",
+      "source": "story/chapters/chapter-07.draft.json",
+      "node": "ch7_pneumatic_verify",
+      "field": "3",
+      "current": "You remember what the attendant said about the Central Parcel Office not being authorized to receive living contents.",
+      "replacement": "You had rather hoped to be delivered to a house.",
+      "when": "nonpriority and !ch7_pneumatic_central_seen only. Keep memory if seen.",
+      "spec": "BATCH-D.md",
+      "priority": "P2"
+    },
+    {
+      "id": "ED028",
+      "source": "story/chapters/chapter-07.draft.json",
+      "node": "ch7_pneumatic_returned",
+      "field": "@automatic",
+      "current": "YOU SAID IT WOULD OPEN AUTOMATICALLY.",
+      "replacement": "ISN'T IT SUPPOSED TO OPEN AUTOMATICALLY?",
+      "when": "!ch7_pneumatic_how_out_asked only. Keep availability and reply.",
+      "spec": "BATCH-D.md",
+      "priority": "P2"
+    },
+    {
+      "id": "ED029",
+      "source": "story/chapters/chapter-07.draft.json",
+      "node": "ch7_car_toilet_motion",
+      "field": "@purge",
+      "current": "SIT DOWN ON THE TOILET.",
+      "replacement": "START TO SIT DOWN ON THE TOILET.",
+      "when": "purge only, retain warning and final sit",
+      "spec": "BATCH-D.md",
+      "priority": "P2"
+    },
+    {
+      "id": "ED030",
+      "source": "story/chapters/chapter-07.draft.json",
+      "node": "ch7_mono_depart",
+      "field": "all",
+      "current": [
+        "You climb the staircase. The carriage door slides open. There is nobody else aboard. You step inside. The door closes.",
+        {
+          "who": "ch7_monorail_announcement",
+          "say": "Welcome aboard the Monorail of Tomorrow! Your personalized journey is about to commence. Please make yourself comfortable while we take care of everything else."
+        },
+        "The compartment vibrates gently.",
+        {
+          "who": "ch7_monorail_announcement",
+          "say": "We are now departing."
+        },
+        "The platform seems to slip away. You feel yourself pressed gently into the seat. For the first time today, you feel as though things might finally be going your way.",
+        {
+          "desc": "The familiar city skyline emerges beyond the window.",
+          "if": {
+            "flagIs": [
+              "ch7_mono_destination",
+              "city"
+            ]
+          }
+        },
+        {
+          "desc": "The scenery gives way to neat lawns and residential streets.",
+          "if": {
+            "flagIs": [
+              "ch7_mono_destination",
+              "residential"
+            ]
+          }
+        },
+        {
+          "desc": "An elevated railway and covered walkways appear in the distance.",
+          "if": {
+            "flagIs": [
+              "ch7_mono_destination",
+              "exchange"
+            ]
+          }
+        },
+        {
+          "desc": "The windows reveal an orderly stretch of riverside parkland.",
+          "if": {
+            "flagIs": [
+              "ch7_mono_destination",
+              "riverside"
+            ]
+          }
+        }
+      ],
+      "replacement": "The compartment vibrates gently.",
+      "when": "self-return after indicator or compartment only",
+      "spec": "BATCH-D.md",
+      "priority": "P2"
+    },
+    {
+      "id": "ED030",
+      "source": "story/chapters/chapter-07.draft.json",
+      "node": "ch7_car_first_road",
+      "field": "all",
+      "current": [
+        "The salesman waves. The automobile begins moving.",
+        {
+          "who": "ch7_automatic_chauffeur",
+          "say": "We are now demonstrating our Ideal Road Surface."
+        },
+        "The absence of discomfort is quite impressive.",
+        {
+          "desc": "AVAILABLE IN MOTION illuminates in green.",
+          "if": {
+            "notFlag": "ch7_car_toilet_disabled"
+          }
+        },
+        {
+          "who": "ch7_automatic_chauffeur",
+          "say": "Welcome to the wonderful world of automatic motoring!",
+          "if": {
+            "flag": "ch7_car_entertainment_on"
+          }
+        }
+      ],
+      "replacement": "The automobile glides along the Ideal Road Surface.",
+      "when": "self-return after close or open only",
+      "spec": "BATCH-D.md",
+      "priority": "P2"
+    },
+    {
+      "id": "ED030",
+      "source": "story/chapters/chapter-07.draft.json",
+      "node": "ch7_pneumatic_returned",
+      "field": "all",
+      "current": [
+        "After another thoroughly unpleasant journey, the capsule comes to rest. You hear someone press a button outside. The lid opens. The dispatch attendant peers down at you.",
+        {
+          "who": "ch7_pneumatic_attendant",
+          "say": "Ah! You're back! Unfortunately, the intended recipient was unavailable to accept delivery."
+        },
+        "You stare at him."
+      ],
+      "replacement": "The attendant waits for you to get out.",
+      "when": "self-return after recipient or automatic only",
+      "spec": "BATCH-D.md",
+      "priority": "P2"
+    },
+    {
+      "id": "ED030",
+      "source": "story/chapters/chapter-07.draft.json",
+      "node": "ch7_residential_collection",
+      "field": "all",
+      "current": [
+        "You climb out of the capsule into a small municipal building lined with parcel lockers. Beyond the glass doors, you can see houses, parked cars and neatly trimmed hedges.",
+        "Actual houses. Not demonstration houses.",
+        {
+          "who": "ch7_pneumatic_announcement",
+          "say": "Welcome to your designated Residential Collection Point. We hope your contents have arrived in satisfactory condition."
+        },
+        "You straighten your clothes. For the first time since entering the World of Transportation, you appear to have been transported somewhere useful."
+      ],
+      "replacement": "The glass doors lead out to the street.",
+      "when": "self-return after map only",
+      "spec": "BATCH-D.md",
+      "priority": "P2"
+    },
+    {
+      "id": "FR36",
+      "source": "story/chapters/chapter-08.draft.json",
+      "node": "ch8_residential_lane",
+      "field": "5",
+      "current": "You have almost made it.",
+      "replacement": "At the first garden wall, a little cabinet welcomes you home. You can see your house farther down the street.",
+      "when": "all approaches. See street art. No reward hint.",
+      "spec": "BATCH-E.md",
+      "priority": "P2"
+    },
+    {
+      "id": "FR37",
+      "source": "story/chapters/chapter-08.draft.json",
+      "node": "ch8_residential_lane",
+      "field": "1",
+      "current": {
+        "desc": "You are rather pleased that a piece of equipment intended for one cabinet has found a second use.",
+        "if": {
+          "flagIs": [
+            "ch8_utility_route",
+            "handle"
+          ]
+        }
+      },
+      "replacement": "You are rather pleased you kept the handle.",
+      "when": "keep handle route predicate",
+      "spec": "BATCH-E.md",
+      "priority": "P2"
+    },
+    {
+      "id": "FR38",
+      "source": "story/chapters/chapter-08.draft.json",
+      "node": "ch8_news_commit",
+      "field": "3",
+      "current": "You have already learnt what the headline says.",
+      "replacement": "The headline is free.",
+      "when": "all routes after warning",
+      "spec": "BATCH-E.md",
+      "priority": "P2"
+    },
+    {
+      "id": "FR39",
+      "source": "story/chapters/chapter-08.draft.json",
+      "node": "ch8_neighbor_gate",
+      "field": "all",
+      "current": [
+        "A familiar voice calls from an open window beside the garden gate.",
+        "\"Oh, hello! Mind your step. They've taken the pavement away again.\"",
+        "\"You look as though you've had a day.\""
+      ],
+      "replacement": "The garden gate is still ajar.",
+      "when": "after answers, notice card or SHOW and garden.back. Keep results.",
+      "spec": "BATCH-E.md",
+      "priority": "P2"
+    },
+    {
+      "id": "FR39",
+      "source": "story/chapters/chapter-08.draft.json",
+      "node": "ch8_arrival_record",
+      "field": "all",
+      "current": [
+        "You type in your home address.",
+        "A few mechanical relays click. The little screen lights up.",
+        "\n\nADDRESS RECOGNIZED\nRESIDENTIAL ARRIVAL — COMPLETED\nPERSON: YOU — ORIGINAL\n\n",
+        "You look along the street. Your house is still ahead of you."
+      ],
+      "replacement": "ADDRESS RECOGNIZED\nRESIDENTIAL ARRIVAL — COMPLETED\nPERSON: YOU — ORIGINAL",
+      "when": "returns only, including SHOW and correction.back. Append CORRECTION REQUESTED on its own line whenever ch8_arrival_disputed. Preserve answers.",
+      "spec": "BATCH-E.md",
+      "priority": "P2"
+    },
+    {
+      "id": "FR39",
+      "source": "story/chapters/chapter-08.draft.json",
+      "node": "ch8_arrival_record",
+      "field": "@not_arrived",
+      "current": [
+        "The machine pauses.",
+        "\n\nARRIVAL STATUS IS DETERMINED FROM THE RESIDENTIAL RECORD.\n\n",
+        "The three original lines reappear."
+      ],
+      "replacement": "The machine pauses.\n\nARRIVAL STATUS IS DETERMINED FROM THE RESIDENTIAL RECORD.",
+      "when": "drop redundant final sentence before actual redisplay",
+      "spec": "BATCH-E.md",
+      "priority": "P2"
+    },
+    {
+      "id": "FR39",
+      "source": "story/chapters/chapter-08.draft.json",
+      "node": "ch8_refuse_label",
+      "field": "all",
+      "current": [
+        "A folded paper collection tag hangs from the bin on a wire clip. One face reads COLLECT. The other reads RETURN TO HOUSEHOLD.",
+        "The fold has come loose. A draught from the truck opens it, then closes it again.",
+        "A little scanner passes over the tag.",
+        "\n\nCOLLECT",
+        "\n\nRETURN TO HOUSEHOLD",
+        "\n\nCOLLECT\n\n",
+        "A nozzle deposits another dollop of foam beside the wheel."
+      ],
+      "replacement": "The loose tag flutters in the draught from the truck.",
+      "when": "after fold or declining backing. Keep result, route choices and foam.",
+      "spec": "BATCH-E.md",
+      "priority": "P2"
+    },
+    {
+      "id": "FR39",
+      "source": "story/chapters/chapter-08.draft.json",
+      "node": "ch8_lighting_control",
+      "field": "all",
+      "current": [
+        "The flat end of a spring-loaded lever protrudes from the little control box. A metal guard runs beneath it.",
+        "\n\nKEEP LEVER DEPRESSED FOR DURATION OF JOURNEY\n\n",
+        "A smaller panel reads AUTOMATIC CUT-OFF AFTER ONE MINUTE.",
+        "You look at the lever. You look at the stretch of pavement it is supposed to illuminate."
+      ],
+      "replacement": "KEEP LEVER DEPRESSED FOR DURATION OF JOURNEY",
+      "when": "after try or declining band. Preserve test result and daylight option.",
+      "spec": "BATCH-E.md",
+      "priority": "P2"
+    },
+    {
+      "id": "FR39",
+      "source": "story/chapters/chapter-09.draft.json",
+      "node": "ch9_clock",
+      "field": "all",
+      "current": [
+        "The service clock has closed the waste outlet to keep your bath full. You trace the lines on the little diagram inside the cover. The bath, the floor drain and the toilet all empty through the same valve.",
+        "Two ivory buttons sit beneath the dial.",
+        "\n\nBATH FINISHED     BATH NOT REQUIRED\n\n",
+        "Beside them is a brass slot.",
+        "\n\nLOCAL SERVICES\nONE MANUAL OPERATION\n\n"
+      ],
+      "replacement": "BATH FINISHED     BATH NOT REQUIRED\n\nLOCAL SERVICES\nONE MANUAL OPERATION",
+      "when": "on finished.back or token_offer.keep only. Keep actual labels and eligible actions.",
+      "spec": "BATCH-E.md",
+      "priority": "P2"
+    },
+    {
+      "id": "FR40",
+      "source": "story/chapters/chapter-09.draft.json",
+      "node": "ch9_capsule",
+      "field": "1",
+      "current": "You lift the toilet lid again.",
+      "replacement": "You lift the toilet lid.",
+      "when": "all approaches",
+      "spec": "BATCH-E.md",
+      "priority": "P2"
+    },
+    {
+      "id": "ED031",
+      "source": "story/chapters/chapter-08.draft.json",
+      "node": "ch8_neighbor_gate",
+      "field": "@lost_job",
+      "current": [
+        "There is a brief pause.",
+        "\"Oh, I'm sorry. The wireless said half a million people were being given an opportunity to enjoy more free time. I didn't realize you were one of them.\"",
+        "You don't find yourself feeling particularly free."
+      ],
+      "replacement": "There is a brief pause.\n\n\"Oh, I'm sorry. The wireless said half a million people were being given an opportunity to enjoy more free time. It sounded much nicer on the wireless.\"\n\nYou don't find yourself feeling particularly free.",
+      "when": "only after ch8_neighbor_notice_shown, either status. Keep first disclosure otherwise.",
+      "spec": "BATCH-E.md",
+      "priority": "P2"
+    },
+    {
+      "id": "ED032",
+      "source": "story/chapters/chapter-08.draft.json",
+      "node": "ch8_shops_approach",
+      "field": "all",
+      "current": [
+        {
+          "desc": "You leave the neighbor's garden with two thoroughly watered shoes.",
+          "if": {
+            "flagIs": [
+              "ch8_opening_route",
+              "garden_wet"
+            ]
+          }
+        },
+        {
+          "desc": "You leave the neighbor's garden with a sense of having been useful to somebody.",
+          "if": {
+            "flagIs": [
+              "ch8_opening_route",
+              "garden_dry"
+            ]
+          }
+        },
+        {
+          "desc": "You are rather pleased to be walking on ordinary, stationary paving slabs again.",
+          "if": {
+            "flagIs": [
+              "ch8_opening_route",
+              "pavement_shortcut"
+            ]
+          }
+        },
+        "The little row of neighborhood shops comes into view.",
+        "You recognize the grocer's awning, the chemist's sign and the bright red post box at the corner.",
+        "Your house is on the next block."
+      ],
+      "replacement": "You are back outside the shops. Your house is on the next block.",
+      "when": "grocer.back, post_box.back, post_confirmation.back only. Preserve all four first approaches.",
+      "spec": "BATCH-E.md",
+      "priority": "P2"
+    },
+    {
+      "id": "ED033",
+      "source": "story/chapters/chapter-08.draft.json",
+      "node": "ch8_utility_crossing",
+      "field": "0",
+      "current": "When you round the corner, you discover that someone has dug a trench across the street.",
+      "replacement": "Someone has dug a trench across the street.",
+      "when": "fresh approach from next_block only",
+      "spec": "BATCH-E.md",
+      "priority": "P2"
+    },
+    {
+      "id": "ED033",
+      "source": "story/chapters/chapter-08.draft.json",
+      "node": "ch8_utility_crossing",
+      "field": "all",
+      "current": [
+        "When you round the corner, you discover that someone has dug a trench across the street.",
+        "A magnificent assortment of pipes occupies it. Several are painted the cheerful colors you associate with domestic services.",
+        "A small metal pedestrian bridge has been installed over the trench. It lowers into position as you approach.",
+        "A green lamp briefly illuminates.",
+        "The bridge folds up again.",
+        "\n\nMUNICIPAL SERVICE CROSSING\nPEDESTRIAN PRIORITY EXCEPT DURING SERVICE OPERATIONS\n\n",
+        "A sign beside the railing points to a fixed footway around the end of the trench."
+      ],
+      "replacement": "The bridge continues to rise and fall. The sign points to the fixed footway around the end of the trench.",
+      "when": "after wait, bridge_control.back or bridge_commit.reconsider. Preserve wait result and full commitment warning.",
+      "spec": "BATCH-E.md",
+      "priority": "P2"
+    },
+    {
+      "id": "ED034",
+      "source": "story/chapters/chapter-08.draft.json",
+      "node": "ch8_news_taken",
+      "field": "1",
+      "current": "You can read the rest of the news at your leisure.",
+      "replacement": "You can read the news at your leisure.",
+      "when": "all successful routes. Preserve leisure payoff.",
+      "spec": "BATCH-E.md",
+      "priority": "P2"
+    },
+    {
+      "id": "ED034",
+      "source": "story/chapters/chapter-09.draft.json",
+      "node": "ch9_kitchen_bulletin",
+      "field": "0",
+      "current": "You look again at the headline.",
+      "replacement": "You look at the headline.",
+      "when": "card and SHOW. Preserve headline, jug and leisure payoff.",
+      "spec": "BATCH-E.md",
+      "priority": "P2"
+    },
+    {
+      "id": "ED035",
+      "source": "story/chapters/chapter-08.draft.json",
+      "node": "ch8_f04",
+      "field": "1-2",
+      "current": [
+        "The delivery arm swings toward you. It has a considerably more substantial construction than the newspapers it delivers.",
+        "You finally discover what is meant by breaking news."
+      ],
+      "replacement": "The delivery arm catches you under the chin.\n\nThe newspaper lands neatly in the basket.",
+      "when": "retain first sentence and entire BREAKING NEWS popup",
+      "spec": "BATCH-E.md",
+      "priority": "P2"
+    },
+    {
+      "id": "ED036",
+      "source": "story/chapters/chapter-08.draft.json",
+      "node": "ch8_last_houses",
+      "field": "0",
+      "current": {
+        "desc": "You have come home with a little fewer broken things than you started with.",
+        "if": {
+          "flag": "ch8_repair_exchange_done"
+        }
+      },
+      "replacement": "Whatever it was, it's a washer now.",
+      "when": "ch8_repair_exchange_done only",
+      "spec": "BATCH-E.md",
+      "priority": "P2"
+    },
+    {
+      "id": "ED036",
+      "source": "story/chapters/chapter-08.draft.json",
+      "node": "ch8_last_houses",
+      "field": "1",
+      "current": {
+        "desc": "You are pleased that something from your former desk has finally performed its original function.",
+        "if": {
+          "flagIs": [
+            "ch8_refuse_route",
+            "stapler"
+          ]
+        }
+      },
+      "replacement": "",
+      "when": "remove second stapler observation only. Keep stapler action payoff.",
+      "spec": "BATCH-E.md",
+      "priority": "P2"
+    },
+    {
+      "id": "ED037",
+      "source": "story/chapters/chapter-09.draft.json",
+      "node": "ch9_capsule_focus",
+      "field": "1",
+      "current": "It is caught upright in the white porcelain. The pipe below it keeps producing short, regular thumps.",
+      "replacement": "The cylinder is wedged upright in the bowl. The pipe below it keeps producing short, regular thumps.",
+      "when": "all visits. Keep red band, warning and timing.",
+      "spec": "BATCH-E.md",
+      "priority": "P2"
+    },
+    {
+      "id": "ED038",
+      "source": "story/chapters/chapter-09.draft.json",
+      "node": "ch9_kitchen",
+      "field": "1",
+      "current": "The handle is still missing from the drawer you have been meaning to mend. You reach into the cupboard above it and take out a jug.",
+      "replacement": "The handle is still missing from the drawer you have been meaning to mend. In the cupboard above it is a jug.",
+      "when": "first entry only. Jug stays visible until fill.",
+      "spec": "BATCH-E.md",
+      "priority": "P2"
+    },
+    {
+      "id": "ED038",
+      "source": "story/chapters/chapter-09.draft.json",
+      "node": "ch9_kitchen",
+      "field": "all",
+      "current": [
+        "You go to the kitchen.",
+        "The handle is still missing from the drawer you have been meaning to mend. You reach into the cupboard above it and take out a jug.",
+        "The kitchen tap runs perfectly well.",
+        {
+          "if": {
+            "has": "desk_plant",
+            "notFlag": "ch9_plant_home"
+          },
+          "desc": "There is a good spot for a plant on the windowsill."
+        },
+        {
+          "if": {
+            "has": "ch6_concentrated_emergency_dinner"
+          },
+          "desc": "You remember the emergency dinner. You have another emergency to attend to first."
+        }
+      ],
+      "replacement": "You turn back to the jug.",
+      "when": "after kitchen_plant.continue or kitchen_bulletin.continue only. Retain all remaining choices and item predicates.",
+      "spec": "BATCH-E.md",
+      "priority": "P2"
+    },
+    {
+      "id": "FR23",
+      "source": "story/chapters/chapter-04.wip.json",
+      "node": "hotel_seashell_room",
+      "instruction": "Route or dependency. Apply the named batch specification only.",
+      "spec": "BATCH-C.md",
+      "priority": "P1"
+    },
+    {
+      "id": "FR23",
+      "source": "story/chapters/chapter-04.wip.json",
+      "node": "hotel_seashell_inspect",
+      "instruction": "Route or dependency. Apply the named batch specification only.",
+      "spec": "BATCH-C.md",
+      "priority": "P1"
+    },
+    {
+      "id": "FR23",
+      "source": "story/chapters/chapter-04.wip.json",
+      "node": "hotel_seashell_first_attempt",
+      "instruction": "Route or dependency. Apply the named batch specification only.",
+      "spec": "BATCH-C.md",
+      "priority": "P1"
+    },
+    {
+      "id": "FR23",
+      "source": "story/chapters/chapter-04.wip.json",
+      "node": "hotel_seashell_instructions",
+      "instruction": "Route or dependency. Apply the named batch specification only.",
+      "spec": "BATCH-C.md",
+      "priority": "P1"
+    },
+    {
+      "id": "FR23",
+      "source": "story/chapters/chapter-04.wip.json",
+      "node": "hotel_seashell_complaint",
+      "instruction": "Route or dependency. Apply the named batch specification only.",
+      "spec": "BATCH-C.md",
+      "priority": "P1"
+    },
+    {
+      "id": "FR23",
+      "source": "story/chapters/chapter-04.wip.json",
+      "node": "hotel_seashell_second_attempt",
+      "instruction": "Route or dependency. Apply the named batch specification only.",
+      "spec": "BATCH-C.md",
+      "priority": "P1"
+    },
+    {
+      "id": "FR23",
+      "source": "story/chapters/chapter-04.wip.json",
+      "node": "hotel_seashell_assessment_appeal",
+      "instruction": "Route or dependency. Apply the named batch specification only.",
+      "spec": "BATCH-C.md",
+      "priority": "P1"
+    },
+    {
+      "id": "FR23",
+      "source": "story/chapters/chapter-04.wip.json",
+      "node": "hotel_bridal_lavatory_park_exit",
+      "instruction": "Route or dependency. Apply the named batch specification only.",
+      "spec": "BATCH-C.md",
+      "priority": "P1"
+    },
+    {
+      "id": "FR26",
+      "source": "story/chapters/chapter-05.draft.json",
+      "node": "ch5_gate_post",
+      "instruction": "Route or dependency. Apply the named batch specification only.",
+      "spec": "BATCH-C.md",
+      "priority": "P2"
+    },
+    {
+      "id": "FR26",
+      "source": "story/chapters/chapter-05.draft.json",
+      "node": "ch5_gate_approach",
+      "instruction": "Route or dependency. Apply the named batch specification only.",
+      "spec": "BATCH-C.md",
+      "priority": "P2"
+    },
+    {
+      "id": "FR26",
+      "source": "story/chapters/chapter-05.draft.json",
+      "node": "ch5_bin_inspect",
+      "instruction": "Route or dependency. Apply the named batch specification only.",
+      "spec": "BATCH-C.md",
+      "priority": "P2"
+    },
+    {
+      "id": "FR28",
+      "source": "story/chapters/chapter-06.draft.json",
+      "node": "ch6_pressure_cabinet",
+      "instruction": "Route or dependency. Apply the named batch specification only.",
+      "spec": "BATCH-D.md",
+      "priority": "P2"
+    },
+    {
+      "id": "FR28",
+      "source": "story/chapters/chapter-06.draft.json",
+      "node": "ch6_wc_repaired",
+      "instruction": "Route or dependency. Apply the named batch specification only.",
+      "spec": "BATCH-D.md",
+      "priority": "P2"
+    },
+    {
+      "id": "FR29",
+      "source": "story/chapters/chapter-07.draft.json",
+      "node": "ch7_car_door",
+      "instruction": "Route or dependency. Apply the named batch specification only.",
+      "spec": "BATCH-D.md",
+      "priority": "P2"
+    },
+    {
+      "id": "FR29",
+      "source": "story/chapters/chapter-07.draft.json",
+      "node": "ch7_car_chauffeur",
+      "instruction": "Route or dependency. Apply the named batch specification only.",
+      "spec": "BATCH-D.md",
+      "priority": "P2"
+    },
+    {
+      "id": "FR29",
+      "source": "story/chapters/chapter-07.draft.json",
+      "node": "ch7_car_chauffeur_inner",
+      "instruction": "Route or dependency. Apply the named batch specification only.",
+      "spec": "BATCH-D.md",
+      "priority": "P2"
+    },
+    {
+      "id": "FR29",
+      "source": "story/chapters/chapter-07.draft.json",
+      "node": "ch7_car_board_opposite",
+      "instruction": "Route or dependency. Apply the named batch specification only.",
+      "spec": "BATCH-D.md",
+      "priority": "P2"
+    },
+    {
+      "id": "FR29",
+      "source": "story/chapters/chapter-07.draft.json",
+      "node": "ch7_car_board_toilet",
+      "instruction": "Route or dependency. Apply the named batch specification only.",
+      "spec": "BATCH-D.md",
+      "priority": "P2"
+    },
+    {
+      "id": "FR29",
+      "source": "story/chapters/chapter-07.draft.json",
+      "node": "ch7_car_salesman",
+      "instruction": "Route or dependency. Apply the named batch specification only.",
+      "spec": "BATCH-D.md",
+      "priority": "P2"
+    },
+    {
+      "id": "FR29",
+      "source": "story/chapters/chapter-07.draft.json",
+      "node": "ch7_car_toilet",
+      "instruction": "Route or dependency. Apply the named batch specification only.",
+      "spec": "BATCH-D.md",
+      "priority": "P2"
+    },
+    {
+      "id": "FR30",
+      "source": "story/chapters/chapter-07.draft.json",
+      "node": "ch7_car_toilet",
+      "instruction": "Route or dependency. Apply the named batch specification only.",
+      "spec": "BATCH-D.md",
+      "priority": "P2"
+    },
+    {
+      "id": "FR30",
+      "source": "story/chapters/chapter-07.draft.json",
+      "node": "ch7_car_door",
+      "instruction": "Route or dependency. Apply the named batch specification only.",
+      "spec": "BATCH-D.md",
+      "priority": "P2"
+    },
+    {
+      "id": "FR30",
+      "source": "story/chapters/chapter-07.draft.json",
+      "node": "ch7_car_mode",
+      "instruction": "Route or dependency. Apply the named batch specification only.",
+      "spec": "BATCH-D.md",
+      "priority": "P2"
+    },
+    {
+      "id": "FR30",
+      "source": "story/chapters/chapter-07.draft.json",
+      "node": "ch7_car_underseat",
+      "instruction": "Route or dependency. Apply the named batch specification only.",
+      "spec": "BATCH-D.md",
+      "priority": "P2"
+    },
+    {
+      "id": "FR30",
+      "source": "story/chapters/chapter-07.draft.json",
+      "node": "ch7_car_selector",
+      "instruction": "Route or dependency. Apply the named batch specification only.",
+      "spec": "BATCH-D.md",
+      "priority": "P2"
+    },
+    {
+      "id": "FR31",
+      "source": "story/chapters/chapter-07.draft.json",
+      "node": "ch7_car_feedback",
+      "instruction": "Route or dependency. Apply the named batch specification only.",
+      "spec": "BATCH-D.md",
+      "priority": "P2"
+    },
+    {
+      "id": "FR31",
+      "source": "story/chapters/chapter-07.draft.json",
+      "node": "ch7_taxi_home",
+      "instruction": "Route or dependency. Apply the named batch specification only.",
+      "spec": "BATCH-D.md",
+      "priority": "P2"
+    },
+    {
+      "id": "FR31",
+      "source": "story/chapters/chapter-07.draft.json",
+      "node": "ch7_taxi_destination_confirm",
+      "instruction": "Route or dependency. Apply the named batch specification only.",
+      "spec": "BATCH-D.md",
+      "priority": "P2"
+    },
+    {
+      "id": "FR31",
+      "source": "story/chapters/chapter-07.draft.json",
+      "node": "ch7_taxi_ready",
+      "instruction": "Route or dependency. Apply the named batch specification only.",
+      "spec": "BATCH-D.md",
+      "priority": "P2"
+    },
+    {
+      "id": "FR32",
+      "source": "story/chapters/chapter-07.draft.json",
+      "node": "ch7_car_feedback",
+      "instruction": "Route or dependency. Apply the named batch specification only.",
+      "spec": "BATCH-D.md",
+      "priority": "P2"
+    },
+    {
+      "id": "FR32",
+      "source": "story/chapters/chapter-07.draft.json",
+      "node": "ch7_taxi",
+      "instruction": "Route or dependency. Apply the named batch specification only.",
+      "spec": "BATCH-D.md",
+      "priority": "P2"
+    },
+    {
+      "id": "FR35",
+      "source": "story/chapters/chapter-07.draft.json",
+      "node": "ch7_pneumatic_loading",
+      "instruction": "Route or dependency. Apply the named batch specification only.",
+      "spec": "BATCH-D.md",
+      "priority": "P2"
+    },
+    {
+      "id": "FR35",
+      "source": "story/chapters/chapter-07.draft.json",
+      "node": "ch7_mono_assembly",
+      "instruction": "Route or dependency. Apply the named batch specification only.",
+      "spec": "BATCH-D.md",
+      "priority": "P2"
+    }
+  ]
+}
