@@ -1606,7 +1606,7 @@
           "ch4_ring_slipped_inside_chair": true
         }
       },
-      "text": "You catch the ribbon between your fingers. It seems loose enough. You give it a careful tug.\n\nPing.\n\nThe brass upholstery tack snaps free. The ring slips from the ribbon, strikes the wooden frame, and disappears into the narrow cavity beneath the armrest.\n\nYou hear it rattle downward. Then silence.\n\nYou try to reach into the gap, but your fingers cannot get past the chair's internal supports. Before you can attempt anything else, the porters begin moving the chair.\n\nOne porter calls to the other to watch the arms. The buyer wants the chair in its original condition.\n\nThe chair is lifted onto its trolley. Somewhere inside the upholstery, the wedding ring is still rattling.\n\nYou watch Lot Thirty-One roll toward the collection entrance. The ring isn't lost forever, but you're going to have to follow the chair to retrieve it.",
+      "text": "You catch the ribbon between your fingers. It seems loose enough. You give it a careful tug.\n\nPing.\n\nThe brass upholstery tack snaps free. The ring and its ribbon slip through your fingers, strike the wooden frame and disappear into the narrow cavity beneath the armrest.\n\nYou hear it rattle downward. Then silence.\n\nYou try to reach into the gap, but your fingers cannot get past the chair's internal supports. Before you can attempt anything else, the porters begin moving the chair.\n\nOne porter calls to the other to watch the arms. The buyer wants the chair in its original condition.\n\nThe chair is lifted onto its trolley. Somewhere inside the upholstery, the wedding ring is still rattling.\n\nYou watch Lot Thirty-One roll toward the collection entrance. The ring isn't lost forever, but you're going to have to follow the chair to retrieve it.",
       "choices": [
         {
           "id": "ring_follow_after_fail",
@@ -2379,22 +2379,37 @@
       },
       "text": [
         {
-          "desc": "You open the staff lavatory. An actual toilet sits beneath a mountain of boxes marked WEDDING FAVORS."
+          "if": {
+            "flag": "ch4_lot58_toilet_sold_separately"
+          },
+          "text": [
+            {
+              "desc": "The assistant is still sorting the wedding favors."
+            },
+            "Have you tried the organizer?"
+          ]
         },
         {
-          "desc": "An assistant is stacking place cards on the cistern."
-        },
-        "Oh! Are you here for the favors?",
-        {
-          "say": "NO. THE TOILET.",
-          "who": "you"
-        },
-        "The room was sold to us as overflow storage. The auctioneer called it a convenience facility.",
-        {
-          "desc": "You look at the boxes. They are very convenient for someone else."
-        },
-        "There’s another lavatory off the bridal dressing room upstairs. The organizer has the key.",
-        "Please don’t disturb the boxes. They’re sorted by table number."
+          "text": [
+            {
+              "desc": "You open the staff lavatory. An actual toilet sits beneath a mountain of boxes marked WEDDING FAVORS."
+            },
+            {
+              "desc": "An assistant is stacking place cards on the cistern."
+            },
+            "Oh! Are you here for the favors?",
+            {
+              "say": "NO. THE TOILET.",
+              "who": "you"
+            },
+            "The room was sold to us as overflow storage. The auctioneer called it a convenience facility.",
+            {
+              "desc": "You look at the boxes. They are very convenient for someone else."
+            },
+            "There’s another lavatory off the bridal dressing room upstairs. The organizer has the key.",
+            "Please don’t disturb the boxes. They’re sorted by table number."
+          ]
+        }
       ],
       "choices": [
         {
@@ -2422,41 +2437,66 @@
       "scene": "grand_bellevue/staff_lavatory",
       "speaker": "hotel_wedding_assistant",
       "pose": "apologetic",
-      "effects": {
-        "set": {
-          "ch4_lot58_toilet_sold_separately": true
+      "effects": [
+        {
+          "if": {
+            "flag": "ch4_lot58_toilet_sold_separately"
+          },
+          "set": {
+            "ch4_lot58_asked_again": true
+          }
+        },
+        {
+          "set": {
+            "ch4_lot58_toilet_sold_separately": true
+          }
         }
-      },
+      ],
       "text": [
         {
-          "desc": "The assistant looks sympathetic."
+          "if": {
+            "flag": "ch4_lot58_asked_again"
+          },
+          "text": [
+            {
+              "desc": "The assistant moves the box a few inches."
+            },
+            "It's still sold."
+          ]
         },
-        "Oh! Of course. Just a moment.",
         {
-          "desc": "She begins removing boxes. You help clear a space around the toilet. For the first time in what feels like hours, you can actually see the seat."
-        },
-        "There! That should—",
-        {
-          "desc": "She stops. A red ribbon is stretched across the toilet lid. Attached to it is an auction tag: LOT 58 — STAFF TOILET. SOLD — COLLECTION AFTER CEREMONY. DO NOT TEST."
-        },
-        {
-          "desc": "The assistant stares at it."
-        },
-        "Oh, dear.",
-        {
-          "desc": "She reads the tag again."
-        },
-        "He sold the room to us for storage and the toilet to somebody else.",
-        {
-          "desc": "She looks genuinely embarrassed."
-        },
-        "I'm terribly sorry. The buyer apparently insists on receiving it in its original condition.",
-        {
-          "desc": "She carefully replaces one of the boxes."
-        },
-        "I really think you should find the wedding organizer.",
-        {
-          "desc": "You look at the toilet. It looks perfectly functional. That somehow makes everything worse."
+          "text": [
+            {
+              "desc": "The assistant looks sympathetic."
+            },
+            "Oh! Of course. Just a moment.",
+            {
+              "desc": "She begins removing boxes. You help clear a space around the toilet. For the first time in what feels like hours, you can actually see the seat."
+            },
+            "There! That should—",
+            {
+              "desc": "She stops. A red ribbon is stretched across the toilet lid. Attached to it is an auction tag: LOT 58 — STAFF TOILET. SOLD — COLLECTION AFTER CEREMONY. DO NOT TEST."
+            },
+            {
+              "desc": "The assistant stares at it."
+            },
+            "Oh, dear.",
+            {
+              "desc": "She reads the tag again."
+            },
+            "He sold the room to us for storage and the toilet to somebody else.",
+            {
+              "desc": "She looks genuinely embarrassed."
+            },
+            "I'm terribly sorry. The buyer apparently insists on receiving it in its original condition.",
+            {
+              "desc": "She carefully replaces one of the boxes."
+            },
+            "I really think you should find the wedding organizer.",
+            {
+              "desc": "You look at the toilet. It looks perfectly functional. That somehow makes everything worse."
+            }
+          ]
         }
       ],
       "choices": [
@@ -2546,30 +2586,61 @@
       },
       "text": [
         {
-          "desc": "The boiler room is sweltering. A pressure gauge trembles in the red. Beside it stands a chained door marked ENGINEERS' LAVATORY."
-        },
-        "Closed until we complete the emergency pressure test.",
-        {
-          "say": "THERE'S A TOILET IN THERE?",
-          "who": "you"
-        },
-        "Allegedly.",
-        {
-          "desc": "He points toward a large brass wheel."
-        },
-        "Regulations require an independent volunteer to operate that while I certify the results.",
-        {
-          "desc": "The warning plate reads HIGH-PRESSURE STEAM. The engineer is standing remarkably far away."
+          "if": {
+            "flag": "ch4_boiler_pressure_relieved",
+            "flagIs": [
+              "ch4_boiler_inspection_hold",
+              true
+            ]
+          },
+          "text": [
+            {
+              "desc": "The door beyond it still reads SANITATION CLEARANCE PENDING."
+            }
+          ]
         },
         {
-          "say": "AND THEN I CAN USE THE TOILET?",
-          "who": "you"
+          "if": {
+            "flag": "ch4_boiler_pressure_relieved"
+          },
+          "text": [
+            {
+              "desc": "The pressure gauge is still in the green. The passage is open."
+            },
+            {
+              "desc": "The door beyond it still reads SANITATION CLEARANCE PENDING."
+            }
+          ]
         },
-        "Then you can apply.",
         {
-          "desc": "Somebody coughs behind Boiler Three."
-        },
-        "Gentleman in a wedding suit wouldn't volunteer either. Said he was under enough pressure already."
+          "text": [
+            {
+              "desc": "The boiler room is sweltering. A pressure gauge trembles in the red. Beside it stands a chained door marked ENGINEERS' LAVATORY."
+            },
+            "Closed until we complete the emergency pressure test.",
+            {
+              "say": "THERE'S A TOILET IN THERE?",
+              "who": "you"
+            },
+            "Allegedly.",
+            {
+              "desc": "He points toward a large brass wheel."
+            },
+            "Regulations require an independent volunteer to operate that while I certify the results.",
+            {
+              "desc": "The warning plate reads HIGH-PRESSURE STEAM. The engineer is standing remarkably far away."
+            },
+            {
+              "say": "AND THEN I CAN USE THE TOILET?",
+              "who": "you"
+            },
+            "Then you can apply.",
+            {
+              "desc": "Somebody coughs behind Boiler Three."
+            },
+            "Gentleman in a wedding suit wouldn't volunteer either. Said he was under enough pressure already."
+          ]
+        }
       ],
       "choices": [
         {
