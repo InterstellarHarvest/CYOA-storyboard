@@ -13,7 +13,7 @@
 //   story/artwork-preview.json + assets/selected/**   via tools/sync/register-art.mjs (byte-exact)
 //   docs/artwork-history/final-release-2026-12-30/**  the 14 superseded originals, byte-exact
 //   tools/prologue-art-lab/assets/approved/conditional-production-references/final-release/**   the 6 conditional images
-//   docs/final-release/FINAL_RELEASE_CONDITIONAL_ART_162.json   when they show (the game adds these entries verbatim)
+//   docs/final-release/FINAL_RELEASE_CONDITIONAL_ART_162.json   when they show (the game installs it verbatim)
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
@@ -32,7 +32,7 @@ const walk = (dir) => (fs.existsSync(R(dir)) ? fs.readdirSync(R(dir), { recursiv
 export function buildProposal(rec) {
   return {
     schema: 'cyoa-conditional-art-v1',
-    status: 'PROPOSAL — storyboard-only. The Gameplay PMO owns conditional art (game issue #27; docs/152 section 4); the game adds these entries to art/transportation.conditional-art.json and art/neighborhood.conditional-art.json (game docs/121).',
+    status: 'PROPOSAL — storyboard-only. The Gameplay PMO owns conditional art (game issue #27; docs/152 section 4); the game installs it as art/final_release.conditional-art.json (game docs/121).',
     about: 'The six approved conditional images of the final release corrections (docs/162) and when each shows. An entry with a region draws only that rectangle, at the same place, over the scene. The conditions of transportation/auto_approach are those of transportation/lost_property. Written by tools/sync/final-release-art.mjs.',
     references: rec.conditional.references.map((r) => ({ id: r.id, surface: r.surface, base: r.base, path: r.path, sha256: r.sha256, source: r.source })),
     states: rec.conditional.states
