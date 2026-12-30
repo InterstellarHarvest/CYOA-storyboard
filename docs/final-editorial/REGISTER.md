@@ -24,11 +24,11 @@ E | story/chapters/chapter-08.draft.json | 60 | 4 | 7 | 4
 E | story/chapters/chapter-09.draft.json | 40 | 1 | 3 | 1
 All | 10 chapters | 954 | 42 | 124 | 50
 
-A reviewed at source, decisions in BATCH-A.md. B–E indexed only. F reconciles all 52 item definitions, cross-chapter callbacks, case files, fatalities, accepted copy and handoff. Counts are definitions, not browser coverage. Each check counts once if either immediate outcome targets a deathPopup node.
+A approved in BATCH-A.md at a6a12a30. Nate accepted ED001–ED006 in full. B reviewed in BATCH-B.md at a88fc5ba. ED007–ED014 pending. See INVENTORY-B.json at 43fdcfd3 and COVERAGE.csv at dce0fd02. 198 of 954 nodes reviewed. C–E indexed only. F reconciles all 52 item definitions, cross-chapter callbacks, case files, fatalities, accepted copy and handoff. Counts are definitions, not browser coverage. Each check counts once if either immediate outcome targets a deathPopup node.
 
 ## Approved release work carried forward
 
-These rows preserve the release register's source findings and ownership. Queued for editorial specification by batch. Do not seek renewed approval. New ED rows remain proposals until Nate rules.
+These rows preserve the release register's source findings and ownership. Queued for editorial specification by batch. Do not seek renewed approval. New ED rows remain proposals until Nate rules. The batch files are the decision register for individual ED records.
 
 ID | Severity | Evidence | Direction | Decision | Owner | Origin
 ---|---|---|---|---|---|---
