@@ -22,14 +22,19 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
+import { beforeEditorial, EDITORIAL_RECORD } from '../sync/lib.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const CH = 'story/chapters/chapter-05.draft.json';
 const MANIFEST = 'docs/chapter-05/integration/CH5_UNREACHABLE_REMOVAL_155.json';
 const man = JSON.parse(fs.readFileSync(path.join(ROOT, MANIFEST), 'utf8'));
-const cur = JSON.parse(fs.readFileSync(path.join(ROOT, CH), 'utf8'));
 let fails = 0, oks = 0;
 const ok = (c, m) => { if (c) oks++; else { fails++; console.log('  x ' + m); } };
+// The editorial revision (docs/162) sits on top of everything below and is undone first, byte for byte. Its own additions to
+// this chapter are proved at the end.
+const today = JSON.parse(fs.readFileSync(path.join(ROOT, CH), 'utf8')), ed = beforeEditorial(ROOT, CH);
+ok(ed.problems.length === 0, ed.problems.join('; '));
+const cur = JSON.parse(ed.raw);
 
 // 0. Later corrections (the ch5_rest_lens arrival-flag move, also Nate's ruling 2026-12-04), undone first: the chapter
 //    before them is exactly the post-removal chapter (its pinned SHA-256). Each correction is proved below.
@@ -130,5 +135,12 @@ ok(Object.keys(cur.nodes).length === 181, '181 nodes');
 // Player choice cards: not BEGIN AGAIN (restart) and not the Chapter 5 -> 6 hand-off CONTINUE that replaced four of them (docs/156).
 const cards = Object.values(cur.nodes).reduce((a, n) => a + (n.choices || []).filter((c) => !c.restart && !c.chapter).length, 0);
 ok(cards === man.choicesAfter && man.choicesAfter === 294, 'player choice cards ' + cards + ', expected 294');
+// The editorial revision: the same nodes, no removed card or run back, and exactly two more cards, the FR26 return to the bin.
+if (fs.existsSync(path.join(ROOT, EDITORIAL_RECORD))) {
+  const idOf = (ch) => Object.entries(ch.nodes).flatMap(([id, n]) => (n.choices || []).map((c) => id + '/' + c.id)), was = idOf(cur), now = idOf(today);
+  ok(JSON.stringify(Object.keys(today.nodes)) === JSON.stringify(Object.keys(cur.nodes)), 'the editorial revision keeps the 181 nodes');
+  ok(was.every((x) => now.includes(x)) && JSON.stringify(now.filter((x) => !was.includes(x)).sort()) === JSON.stringify(['ch5_gate_approach/examine_bin_first', 'ch5_gate_post/examine_bin_first']), 'the editorial revision adds exactly the two return-to-the-bin cards');
+  ok(man.removed.every((r) => !(today.nodes[r.node][r.list] || []).some((x) => JSON.stringify(x) === JSON.stringify(r.element))), 'no removed card or run is back');
+}
 console.log('Chapter 5 unreachable-content removal: ' + (fails ? 'FAIL' : 'PASS') + ' (' + oks + ' checks, ' + fails + ' failed; 6 choices + 2 runs, each structurally unreachable; nothing else changed)');
 process.exitCode = fails ? 1 : 0;

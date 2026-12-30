@@ -8,6 +8,7 @@ import vm from 'node:vm';
 import {createHash} from 'node:crypto';
 import {fileURLToPath} from 'node:url';
 import { artNow } from '../sync/art-layout.mjs';
+import {beforeEditorial} from '../sync/lib.mjs';
 
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const html=fs.readFileSync(path.join(root,'tools/storyboard/index.html'),'utf8');
@@ -208,8 +209,9 @@ assert.deepEqual(manifest.chapters.map(c=>[c.id,c.title,c.status]),[
 // d0591d6 adds only Nate's approved Temporary Staff Pass grant at unauthorized_presenter (docs/153). 36a72dc (game issue #27) replaces
 // only the seven endings' BEGIN AGAIN cards with the CONTINUE hand-off into Chapter 4 that records ch3_exit_route.
 assert.equal(manifest.chapters[3].file,'chapters/chapter-03.reboot-candidate.json','Chapter 3 reads the approved reboot file');
-{const raw=fs.readFileSync(path.join(root,'story',manifest.chapters[3].file));
- assert.equal(createHash('sha1').update('blob '+raw.length+'\0').update(raw).digest('hex'),'36a72dc0065f5288444bc6b517931561798f1c55','active Chapter 3 is the locked approved narrative');}
+// The editorial revision (docs/162) sits on top: its recorded hunks undone, the locked narrative is rebuilt byte for byte.
+{const {raw,problems}=beforeEditorial(root,'story/'+manifest.chapters[3].file);assert.deepEqual(problems,[]);
+ assert.equal(createHash('sha1').update('blob '+raw.length+'\0').update(raw).digest('hex'),'36a72dc0065f5288444bc6b517931561798f1c55','active Chapter 3 is the locked approved narrative plus the recorded editorial revision');}
 const archivedChapter3=fs.readFileSync(path.join(root,'story/archives/chapter-03-pre-reboot-20261118.json'));
 assert.equal(createHash('sha256').update(archivedChapter3).digest('hex'),'02beb009b667f6930408850db91ca078262df6807ecc7236d044a3a4dc0dcbe1','legacy Chapter 3 narrative is preserved byte-for-byte in the reboot archive');
 const chapters=manifest.chapters.map(c=>JSON.parse(fs.readFileSync(path.join(root,'story',c.file),'utf8')));

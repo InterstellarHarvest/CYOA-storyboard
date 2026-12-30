@@ -100,7 +100,7 @@ async function run(name, base) {
   check(b, 'fatal inspector: popup title, beat and artwork identifier', fatalText.includes(N[fatalIds[0]].deathPopup.title) && fatalText.includes(N[fatalIds[0]].deathPopup.artRef) && /fatal terminal/i.test(fatalText), fatalText.slice(0, 400));
   await shot('2_fatal_inspector');
   const termText = await clickCard(terminalIds[0]);
-  check(b, 'nonfatal terminal inspector shows END CHAPTER 5 and only the CONTINUE into Chapter 6', termText.includes('END CHAPTER 5.') && termText.includes('CONTINUE') && termText.includes('Chapter 6 — At Your Service (chapter-06)') && !termText.includes('BEGIN AGAIN'), termText.slice(-400));
+  check(b, 'nonfatal terminal inspector shows its narration with no chapter label (docs/162) and only the CONTINUE into Chapter 6', !termText.includes('END CHAPTER') && termText.includes('Beyond the park, a public footway leads towards the neighbouring buildings.') && termText.includes('CONTINUE') && termText.includes('Chapter 6 — At Your Service (chapter-06)') && !termText.includes('BEGIN AGAIN'), termText.slice(-400));
   await shot('3_terminal_inspector');
   if (gated) {
     const t = await clickCard(gated[0]);
