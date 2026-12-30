@@ -28,7 +28,7 @@
 | BOATHOOK | ch5_boathouse_cabinet | — | 0 | 8 | Keep the hook after retrieval attempts. Preserve the platform rail, bottle ledge and bath chain. |
 | PILE OF BROKEN BITS | ch5_station_broken | — | 1 | 1 | Broken returns in the park may buy the washer. Home breakage comes too late for that exchange. |
 | FOAM-RELEASE CARTRIDGE | take_cartridge | yes | 0 | 2 | One discharge only across the park, exhibition dinner and refuse foam. Check both card and USE. |
-| EDUCATIONAL WOODEN BALL | ch6_digestive_ball | — | 0 | 1 | Distinct from the rubber-band ball. Check launch and later recovery at the automobile exhibition. |
+| EDUCATIONAL WOODEN BALL | ch6_digestive_ball | — | 0 | 1 | Distinct from the rubber-band ball. Check launch and later recovery at Lost Property. |
 | CONCENTRATED EMERGENCY DINNER | ch6_food_emergency_dinner | yes | 0 | 0 | Keep the kitchen recollection. No eating action needed. |
 | DETACHABLE SELECTOR HANDLE | ch6_pressure_handle_keep | — | 0 | 4 | After restoring the washer, optional pocketing enables car, bridge and cistern. Retain after both bridge outcomes. |
 | COMPLIMENTARY DINNER VOUCHER | ch6_banquet_voucher | yes | 1 | 0 | Show for refreshments. No invented payoff. |
