@@ -13,7 +13,7 @@ Manifest fields use zero-based text positions, inclusive ranges, all for a node 
 - FR39 keeps the neighbor's answers, the collector's failed fold, the lamp's excellent “stay here until you get home” line and NO BATHER DETECTED. Keep the card and inventory versions aligned. Show the record itself after NOT YET, badge, portrait, forwarding status and correction. Retain CORRECTION REQUESTED below the three lines after a dispute, including when NOT YET is pressed later. Never infer a dispute from the record being viewed. ch8_arrival_record_seen is set during entry, so avoid using that alone to suppress first address entry. Keep the clock diagram on first approach and both labels on returns. Preserve the unspent token if declined.
 - FR40 removes “again” on every route to the cylinder. Verify direct cupboard, bath, plug with or without hook and prior lid inspection.
 
-## New decisions · pending Nate
+## ED031–038 · approved in full by Nate on December 30
 
 1. ED031. The neighbor can read the termination notice before the player tells them about the job. Change just that later reply after either version of the notice. Preserve the first disclosure and wireless language.
 2. ED032. Keep the soaked shoes or dry garden exit on first arrival only. The grocer and both postal exits return to the shops.
