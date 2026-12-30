@@ -1,6 +1,6 @@
 # Batch A · The Last Good Day and House of Tomorrow
 
-Register b6640758b3063632992387cadffa5e2ba63e7549, coverage 26e91b08e5d70e5dde73183672d84f2600b8f944, inventory 3a64f4fb0bb9cefc0a67b4bf437a21ba919a9014. Editorial documentation only. Sources at cdc281f6ec6e58d0927509841bb89bc8958af78a. FR rows approved by Nate, queued for Claude. ED rows await Nate, no implementation. Each replacement is limited to the quoted span or specified branch. Check generated text, Notes, keyboard and normal/accelerated presentation in both browsers after integration.
+Register b6640758b3063632992387cadffa5e2ba63e7549, coverage 26e91b08e5d70e5dde73183672d84f2600b8f944, inventory 3a64f4fb0bb9cefc0a67b4bf437a21ba919a9014. Editorial documentation only. Sources at cdc281f6ec6e58d0927509841bb89bc8958af78a. FR rows approved by Nate, queued for Claude. Nate approved ED001–ED006 exactly as recorded at dae22ee9 on 30 December 2026. Queued for Claude. Each replacement is limited to the quoted span or specified branch. Check generated text, Notes, keyboard and normal/accelerated presentation in both browsers after integration.
 
 ## FR08 · P2 · Prologue · Approved
 
@@ -76,7 +76,7 @@ Replacement
 
 Prose. Repair broken join on both successful chair escapes. Preserve records and direct exit.
 
-## ED001 · P2 · Prologue · Proposed
+## ED001 · P2 · Prologue · Approved
 
 `story/chapters/prologue-00.draft.json` → `nodes.personal_effects_handoff`
 
@@ -90,7 +90,7 @@ Replacement
 
 All dismissal paths. Cut the narrator’s pun. The box already waiting with your name on it does the work. Preserve the separate paragraph before the street clue.
 
-## ED002 · P2 · Prologue · Proposed
+## ED002 · P2 · Prologue · Approved
 
 `story/chapters/prologue-00.draft.json` → `nodes.expo_reception_handoff`
 
@@ -104,7 +104,7 @@ Replacement
 
 All property paths. Give the look up to reception_opening, where the squared cards are visible in all three variants. Keep the last line about directions.
 
-## ED003 · P2 · Chapter 1 · Proposed
+## ED003 · P2 · Chapter 1 · Approved
 
 `story/chapters/chapter-01.draft.json` → `nodes.badge_registration`
 
@@ -118,7 +118,7 @@ Replacement
 
 All arrival paths. Let the door close on its own beat. Keep the moving grille and green indicator at welcome_home. Verify transition to dialogue.
 
-## ED004 · P2 · Chapter 1 · Proposed
+## ED004 · P2 · Chapter 1 · Approved
 
 `story/chapters/chapter-01.draft.json` → `nodes.dinner_arrival`
 
@@ -132,7 +132,7 @@ Replacement
 
 Second description run, every dinner entry. The existing line declares silence before the question and the player can answer. Keep the spoken question, spoken reply, empty settings and bedtime identity ruling. Check transcript order.
 
-## ED005 · P2 · Chapter 1 · Proposed
+## ED005 · P2 · Chapter 1 · Approved
 
 `story/chapters/chapter-01.draft.json` → `nodes.martin_bedroom`
 
@@ -146,7 +146,7 @@ Replacement
 
 Action card. The map has the arrow. The scratches are behind the baseboard. Test both bedroom entries, hatch and front-door alternatives.
 
-## ED006 · P2 · Chapter 1 · Proposed
+## ED006 · P2 · Chapter 1 · Approved
 
 `story/chapters/chapter-01.draft.json` → `nodes.bathroom_fake_flush`
 
@@ -173,4 +173,4 @@ All 29 + 36 nodes read including conditional branches, results, objectives, Focu
 
 ## Continuation
 
-Record Nate’s ED decisions verbatim. Next B reviews 99 Biology Park nodes and 34 active Pavilion nodes including FR16–20. Use REGISTER.md for authority, COVERAGE.csv for status and INVENTORY-A.json for continuity. Keep FR11 open, FR21 hidden and FR74 exact. F still owes full semantic inventory and fatality comparison, approved change manifest, verification checklist and Claude prompt.
+ Next B reviews 99 Biology Park nodes and 34 active Pavilion nodes including FR16–20. Use REGISTER.md for authority, COVERAGE.csv for status and INVENTORY-A.json for continuity. Keep FR11 open, FR21 hidden and FR74 exact. F still owes full semantic inventory and fatality comparison, approved change manifest, verification checklist and Claude prompt.
