@@ -121,3 +121,13 @@ No PNG, chapter file or layout changed. The two bathroom states keep their node 
 | death export | 42 entries |
 
 **After this merge:** the game reconciliation PR re-pins to the merge commit, drops `pendingArtBindings` and marks `art/home.provenance.json` RECONCILED (game docs/119 section 13). That redeploys the public game with the same story and images.
+
+## 8. Closeout (2026-12-30)
+
+- **This repository:** reconciliation PR #106 merged normally as `main` **`fa13b6e2a8a315a0915fd75d422d6d09ba74f7e9`** (parents `d2776ee` + `d387ca5`); its CI passed, and Pages run 52672418175 published it. This section is a documents-only change on top; it publishes nothing.
+- **Game:** reconciliation PR #59 merged as game `main` `7c857d18fd2dc973dbf57e3f91c5dab9e6b8c96c` (CI run 52683154934, 15 of 15 jobs) and was deployed by Pages run 52699829068. It pins `fa13b6e2`, has no pending art binding, and its content is still `32f44aeb1bb0`.
+- **Live storyboard, checked against `fa13b6e2`** in Chromium and Firefox: 39 of 39 checked files identical; ten chapters; all 40 Chapter 9 nodes with decoded artwork; the 12 Chapter 9 records `integrated`, their 12 previews hashing to the approved files; both bathroom states; the six-second hold shown on ending C; the SIGNED FOR popup approved with its illustration; the front door (`f650100f…`) unchanged; no error or failed request.
+- **Live game:** every published file identical to `7c857d18`; the Chapter 9 browser suite 476/476 in each browser on the public site; saves written by the previous public build load in every chapter (game docs/119 section 14).
+- **Kept:** the artwork, narrative and integration branches on the remote, and every approval record.
+
+Chapters from the Prologue to Chapter 9 are published here and playable in the public game. Final release preparation is a separate phase and has not started.
