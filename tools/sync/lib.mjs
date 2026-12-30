@@ -334,3 +334,68 @@ export function gameIntegration(root) {
   for (const i of rep.images || []) byKey.set(i.key, byKey.has(i.key) ? null : { path: i.path, sha256: i.sha256 });
   return { game: rep.game || null, byKey };
 }
+
+// The final release artwork corrections (storyboard docs/162): FINAL_RELEASE_ART_162.json records every change they made to the
+// artwork catalog (new approved bytes, three added records, one narrowed selection) and to Chapter 3 (one pose key).
+// beforeFinalReleaseArt gives the catalog, previews and game report as they stood before it, so the earlier chapter proofs keep
+// proving, unchanged, exactly the pictures that were approved then; `file(rel)` maps a superseded preview to its kept original.
+// Every recorded field must hold exactly its recorded value now, and every kept original its recorded bytes; the production
+// path, status and build follow the canonical pipeline (docs/105), so only those may move. Without the record: the files.
+export const FINAL_RELEASE_ART_RECORD = 'docs/final-release/FINAL_RELEASE_ART_162.json';
+export function beforeFinalReleaseArt(root) {
+  const S = (p) => path.join(root, p), same = (a, b) => JSON.stringify(a) === JSON.stringify(b), clone = (x) => JSON.parse(JSON.stringify(x));
+  const art = readJson(S('story/artwork.draft.json')), preview = readJson(S('story/artwork-preview.json')).images, integ = gameIntegration(root);
+  const kept = new Map(), file = (rel) => kept.get(rel) || rel, problems = [], live = clone(art);
+  if (!fs.existsSync(S(FINAL_RELEASE_ART_RECORD))) return { rec: null, art, live, preview, integ, file, problems, keys: new Set() };
+  const rec = readJson(S(FINAL_RELEASE_ART_RECORD)), byKey = () => new Map(artRecords(art).map((e) => [e.key, e]));
+  const at = byKey();
+  // A death screen's selectedSource names the build's branch, which moves from review to main; its bytes and path may not.
+  const norm = (c, v) => (c.field === 'selectedSource' ? { ...v, branch: null } : v);
+  for (const a of rec.additions) {
+    const e = at.get(a.key), p = preview[a.key], u = integ.byKey.get(a.key);
+    if (!e || !same({ ...e.record, status: null }, { ...a.record, status: null }) || !SELECTED.includes(e.record.status)) problems.push(a.key + ' is not its recorded addition');
+    if (!p || p.sha256 !== a.sha256 || sha256(fs.readFileSync(S(p.file))) !== a.sha256) problems.push(a.key + ': its preview is not the approved bytes');
+    if (u && (u.sha256 !== a.sha256 || u.path !== a.path)) problems.push(a.key + ': the game build uses other bytes or another path');
+    delete preview[a.key]; integ.byKey.delete(a.key);
+    const [group, rest] = [a.key.slice(0, a.key.indexOf(':')), a.key.slice(a.key.indexOf(':') + 1)], [id, v] = rest.split('#');
+    if (!v) delete art[group][id];
+    else { const host = art[group][id]; host.states = (host.states || []).filter((s) => 'states:' + s.id !== v); if (!host.states.length) delete host.states; }
+  }
+  for (const c of rec.selections) {
+    const r = at.get(c.key)?.record;
+    if (!r || !same(r[c.field], c.after)) problems.push(c.key + ' ' + c.field + ' is not its recorded value');
+    if (r) r[c.field] = c.before;
+  }
+  for (const x of rec.replacements) {
+    const r = at.get(x.key)?.record, p = preview[x.key], u = integ.byKey.get(x.key);
+    if (!r || !p) { problems.push(x.key + ': no such record or preview'); continue; }
+    if (r.assetPath !== x.path || !SELECTED.includes(r.status)) problems.push(x.key + ' is not selected at ' + x.path);
+    for (const c of x.changes) { if (!same(norm(c, r[c.field]), norm(c, c.after))) problems.push(x.key + ' ' + c.field + ' is not its recorded value'); if (c.before === null) delete r[c.field]; else r[c.field] = c.before; }
+    if (p.sha256 !== x.after.sha256 || sha256(fs.readFileSync(S(p.file))) !== x.after.sha256) problems.push(x.key + ': its preview is not the approved correction');
+    if (!fs.existsSync(S(x.before.file)) || sha256(fs.readFileSync(S(x.before.file))) !== x.before.sha256) problems.push(x.key + ': its superseded original is not kept at ' + x.before.file);
+    if (u && u.path !== x.path) problems.push(x.key + ': the game build uses it at another path');
+    r.status = x.before.status; p.sha256 = x.before.sha256; kept.set(p.file, x.before.file);
+    // Until a build uses the correction, its preview cites the approved package; before it, the build that used the original.
+    if (u && p.source.commit === x.after.source.commit) p.source = { repo: integ.game.repo, ref: integ.game.branch, commit: integ.game.commit, path: x.path };
+    if (u) integ.byKey.set(x.key, { path: x.path, sha256: x.before.sha256 });
+  }
+  return { rec, art, live, preview, integ, file, problems, keys: new Set([...rec.replacements, ...rec.additions, ...rec.selections].map((x) => x.key)) };
+}
+// Put the recorded corrections back on a catalog rebuilt from the earlier approvals: every recorded record keeps its live value.
+export function restoreFinalReleaseArt(root, art) {
+  const b = beforeFinalReleaseArt(root);
+  if (!b.rec) return art;
+  const live = new Map(artRecords(b.live).map((e) => [e.key, e.record])), now = new Map(artRecords(art).map((e) => [e.key, e.record]));
+  for (const x of [...b.rec.replacements, ...b.rec.selections]) { const r = now.get(x.key); for (const k of Object.keys(r)) delete r[k]; Object.assign(r, live.get(x.key)); }
+  for (const group of new Set(b.rec.additions.map((a) => a.key.slice(0, a.key.indexOf(':'))))) {
+    for (const [id, r] of Object.entries(b.live[group])) if (r.states && art[group][id]) art[group][id].states = r.states.map((s) => now.get(group + ':' + id + '#states:' + s.id) || s);
+    if (Object.keys(b.live[group]).some((id) => !art[group][id])) art[group] = Object.fromEntries([...Object.keys(b.live[group]), ...Object.keys(art[group]).filter((id) => !b.live[group][id])].map((id) => [id, art[group][id] || b.live[group][id]]));
+  }
+  return art;
+}
+// The Chapter 3 narrative before the FR48 pose key (docs/162): the locked approved reboot, byte for byte.
+export function ch3NarrativeAsBound(root) {
+  const gitBlobOf = (b) => crypto.createHash('sha1').update('blob ' + b.length + '\0').update(b).digest('hex');
+  const current = fs.readFileSync(path.join(root, 'story/chapters/chapter-03.reboot-candidate.json')), u = undoTextCorrections(root, 'chapter03', 'chapter-03', current, FINAL_RELEASE_ART_RECORD, 'final release artwork correction');
+  return { ...u, blob: gitBlobOf(Buffer.from(u.text, 'utf8')), currentBlob: gitBlobOf(current) };
+}

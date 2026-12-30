@@ -22,10 +22,12 @@ import crypto from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { register, previewPath } from './register-art.mjs';
-import { decodePng, readJson, writeJson, ch8NarrativeAsBound, gameIntegration } from './lib.mjs';
+import { decodePng, readJson, writeJson, ch8NarrativeAsBound, beforeFinalReleaseArt, restoreFinalReleaseArt } from './lib.mjs';
 import { artNow } from './art-layout.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
+// The final release corrections (docs/162) sit on top: this tool proves, and rebuilds, the catalog as approved before them.
+const earlier = () => beforeFinalReleaseArt(ROOT);
 const R = (p) => path.join(ROOT, p);
 const HANDOFF = 'docs/chapter-08/artwork/integration-handoff/';
 const BINDINGS = HANDOFF + 'CH8_APPROVED_ART_BINDINGS.json';
@@ -60,7 +62,7 @@ export function buildInstall() {
   const bound = ch8NarrativeAsBound(ROOT);
   problems.push(...bound.problems);
   if (bound.blob !== B.chapterGitBlob) problems.push('chapter-08 narrative (activation undone) is ' + bound.blob + ', not the bound narrative ' + B.chapterGitBlob);
-  const chapter = readJson(R('story/chapters/chapter-08.draft.json')), items = readJson(R('story/items.draft.json')), art = readJson(R('story/artwork.draft.json'));
+  const chapter = readJson(R('story/chapters/chapter-08.draft.json')), items = readJson(R('story/items.draft.json')), art = earlier().art;
   const records = { scenes: {}, focus: {}, items: {}, deathScreens: {} };
   const label = (a) => path.basename(a.sourcePath, '.png');
   const alternateOf = (a) => a.kind === 'focus' && a.key === ALTERNATE.base && a.when === ALTERNATE.flag && !a.suggestedFilename;
@@ -104,7 +106,7 @@ export function buildInstall() {
   if (chapter.nodes[B.reuse.node]?.scene !== B.reuse.key || st?.assetPath !== artNow(B.reuse.assetPath) || !['integrated', 'reused'].includes(st?.status) || !(st.notes || '').includes(B.reuse.sha256)) problems.push('the Chapter 7 street is not reused as approved');
   // Reconciliation (Chapter 7 precedent, docs/158 section 6): a record the game build integration report proves is built at
   // its production path. Until then every record stays approved with no path.
-  const integ = gameIntegration(ROOT);
+  const integ = earlier().integ;
   for (const e of entries) {
     const u = integ.byKey.get(e.key);
     if (!u || u.path !== e.rec.suggestedFilename || u.sha256 !== e.s.sha256) continue;
@@ -133,10 +135,10 @@ function run(mode) {
   if (problems.length) { problems.forEach((p) => console.log('  x ' + p)); console.log('RESULT: REFUSED - ' + problems.length + ' problem(s); nothing written.'); return 1; }
   const summary = entries.length + ' records + ' + refs.length + ' conditional reference (39 approved native files)';
   if (mode === 'dry') { console.log('RESULT: DRY RUN OK — ' + summary + '; nothing written'); return 0; }
-  const art = readJson(R('story/artwork.draft.json'));
+  const art = earlier().art;
   const each = (f) => { for (const g of Object.keys(records)) for (const [id, rec] of Object.entries(records[g])) if (g === 'items') for (const [v, r] of Object.entries(rec)) f(g + ':' + id + '#' + v, art.items[id], v, r); else f(g + ':' + id, art[g], id, rec); };
   if (mode === 'check') {
-    const errs = [], prev = readJson(R('story/artwork-preview.json')).images, norm = (x) => JSON.stringify(x, (k, v) => (k === 'status' ? undefined : v));
+    const errs = [], prev = earlier().preview, norm = (x) => JSON.stringify(x, (k, v) => (k === 'status' ? undefined : v));
     each((key, host, k, rec) => { if (norm(host?.[k]) !== norm(rec)) errs.push(key + ' differs from a fresh build'); });
     manifest.records.forEach((m) => { const p = prev[m.key]; if (!p || p.sha256 !== m.sha256 || p.file !== m.destination) errs.push(m.key + ' preview missing or different'); });
     for (const r of refs) if (!fs.existsSync(R(r.dest)) || sha256(fs.readFileSync(R(r.dest))) !== r.s.sha256) errs.push('reference ' + r.dest + ' missing or different');
@@ -147,7 +149,7 @@ function run(mode) {
   }
   const RANK = { 'not-started': 0, prompted: 1, generated: 2, approved: 3, integrated: 4, reused: 4 };
   each((key, host, k, rec) => { if ((RANK[host[k]?.status] ?? 0) > 0) rec.status = host[k].status; host[k] = rec; });
-  writeJson(R('story/artwork.draft.json'), art);
+  writeJson(R('story/artwork.draft.json'), restoreFinalReleaseArt(ROOT, art));
   const r = register(entries.filter((e) => !e.reconciled).map((e) => ({ key: e.key, file: R(e.s.rel), status: 'approved', source: { repo: REPO, ref: REF, commit: e.s.commit, path: e.s.rel } })));
   if (!r.ok) { r.errors.forEach((m) => console.log('  x ' + m)); console.log('RESULT: REGISTRATION REFUSED'); return 1; }
   for (const ref of refs) { fs.mkdirSync(path.dirname(R(ref.dest)), { recursive: true }); fs.writeFileSync(R(ref.dest), ref.s.buf); }

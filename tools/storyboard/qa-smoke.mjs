@@ -8,6 +8,7 @@ import vm from 'node:vm';
 import {createHash} from 'node:crypto';
 import {fileURLToPath} from 'node:url';
 import { artNow } from '../sync/art-layout.mjs';
+import { artRecords, beforeFinalReleaseArt, ch3NarrativeAsBound } from '../sync/lib.mjs';
 
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const html=fs.readFileSync(path.join(root,'tools/storyboard/index.html'),'utf8');
@@ -23,13 +24,14 @@ assert.equal(manifest.artwork,'artwork.draft.json');
 assert.equal(artwork.scenes['workplace/corridor'].portraitBackground.dimensions,'564x278','corridor paired portrait background dimensions');
 assert.equal(artwork.scenes['workplace/corridor'].portraitBackground.status,'integrated','corridor paired portrait background integrated');
 assert.equal(artwork.scenes['exposition/reception'].portraitBackground.status,'reused','approved reception background reuse');
-const productionRecords=[
+const recordsOf=(artwork)=>[
   ...Object.values(artwork.scenes).flatMap(scene=>[scene,...(scene.portraitBackground?[scene.portraitBackground]:[])]),
   ...Object.values(artwork.portraits),
   ...Object.values(artwork.items).flatMap(variants=>Object.values(variants)),
   ...Object.values(artwork.focus||{}),
   ...Object.values(artwork.deathScreens||{})
 ];
+const productionRecords=recordsOf(artwork);
 // Baseline 171 (docs/106), plus the approved CH3 reboot's 14 scenes, 8 closer
 // portrait backgrounds and 7 foreground poses. The 65 retired records remain
 // present for history but must never count as active Chapter 3 production.
@@ -99,9 +101,16 @@ for(const record of productionRecords.filter(r=>r.status==='generated')){
 // Keep the original nine reused records intact while admitting those aliases;
 // check-canon and the B31/B32 art audits pin their exact selected sources.
 // Chapter 7 reuses three approved scenes under other scene ids (information desk, sidewalks, pneumatic receiving).
-assert.equal(productionRecords.filter(r=>r.status==='reused').length,9+17+3,'nine pre-Chapter 5 reuses, seventeen intentional Chapter 5 scene aliases and three Chapter 7 scene reuses');
+// The final release corrections (docs/162) sit on top, each recorded with its earlier value: the reuses and the original Rest
+// Assured selection are proved below them. Five reuses got a picture of their own: the facilities key slot and four park scenes.
+const finalRelease=beforeFinalReleaseArt(root),reusedKeys=(a)=>artRecords(a).filter((e)=>e.record.status==='reused').map((e)=>e.key);
+assert.deepEqual(finalRelease.problems,[],'final release artwork record');
+{const now=reusedKeys(artwork),was=reusedKeys(finalRelease.art);
+ assert.deepEqual(was.filter(k=>!now.includes(k)).sort(),['items:wc_key#slot','scenes:security_park/boathouse_collection_bay','scenes:security_park/boathouse_storage_cage','scenes:security_park/control_cabinet','scenes:security_park/fence_mechanism'],'exactly five reuses have a corrected picture of their own');
+ assert.deepEqual(now.filter(k=>!was.includes(k)),['scenes:house_of_tomorrow/public_exit#states:named_plant_pedestal'],'the one new reuse is the pedestal layer over the public exit');}
+assert.equal(recordsOf(finalRelease.art).filter(r=>r.status==='reused').length,9+17+3,'nine pre-Chapter 5 reuses, seventeen intentional Chapter 5 scene aliases and three Chapter 7 scene reuses');
 assert.deepEqual(Object.entries(artwork.scenes).filter(([id,r])=>id.startsWith('transportation/')&&r.status==='reused').map(([id])=>id).sort(),['transportation/information_desk','transportation/pneumatic_receiving','transportation/sidewalks'],'Chapter 7 has exactly three scene reuses');
-assert.equal(Object.entries(artwork.scenes).filter(([id,r])=>id.startsWith('security_park/')&&r.status==='reused').length,17,'Chapter 5 has exactly seventeen intentional scene aliases');
+assert.equal(Object.entries(finalRelease.art.scenes).filter(([id,r])=>id.startsWith('security_park/')&&r.status==='reused').length,17,'Chapter 5 has exactly seventeen intentional scene aliases');
 assert.deepEqual(['wedding_entry','refreshment_table','bridal_corridor','freight_lift'].map(k=>artwork.scenes['grand_bellevue/'+k]?.status),['reused','reused','reused','reused'],'Chapter 4 C3 reuse keys are registered reused');
 assert.equal(artwork.deathScreens['house_of_tomorrow/rest_assured_voluntary'],undefined,'one shared Rest Assured death record (owner ruling docs/104), no per-cause duplicate');
 assert.ok(['approved','integrated'].includes(artwork.deathScreens['house_of_tomorrow/rest_assured']?.status),'owner-approved Rest Assured death screen is selected, never pending');
@@ -155,7 +164,7 @@ assert.equal(Object.keys(artwork.deathScreens).filter(k=>!k.startsWith('grand_be
      &&used.length===1&&used[0].path===r.assetPath&&used[0].sha256===named,k+': the game integration report used exactly its approved bytes at that path');}}
 assert.deepEqual(Object.keys(artwork.deathScreens).filter(k=>k.startsWith('grand_bellevue/')).sort(),[...ch4DeathScreens].sort(),'Chapter 4 death art is exactly the four owner-approved fatal aftermaths');
 assert.ok(['approved','integrated'].includes(artwork.deathScreens['house_of_tomorrow/rest_assured'].status),'selected Rest Assured picture is already approved (integrated once the game reports it)');
-assert.equal(artwork.deathScreens['house_of_tomorrow/rest_assured'].selectedSource.sha256,
+assert.equal(finalRelease.art.deathScreens['house_of_tomorrow/rest_assured'].selectedSource.sha256,
   '7f469efa40548568af5dfe3c11602b9c6293282d9574caa5f36fc37113e72d9c','exact original owner-selected Rest Assured art SHA');
 for(const rec of Object.values(artwork.deathScreens))assert.equal(rec.dimensions,'314x206','all death-popup artworks share the approved A1 illustration format');
 
@@ -208,8 +217,10 @@ assert.deepEqual(manifest.chapters.map(c=>[c.id,c.title,c.status]),[
 // d0591d6 adds only Nate's approved Temporary Staff Pass grant at unauthorized_presenter (docs/153). 36a72dc (game issue #27) replaces
 // only the seven endings' BEGIN AGAIN cards with the CONTINUE hand-off into Chapter 4 that records ch3_exit_route.
 assert.equal(manifest.chapters[3].file,'chapters/chapter-03.reboot-candidate.json','Chapter 3 reads the approved reboot file');
-{const raw=fs.readFileSync(path.join(root,'story',manifest.chapters[3].file));
- assert.equal(createHash('sha1').update('blob '+raw.length+'\0').update(raw).digest('hex'),'36a72dc0065f5288444bc6b517931561798f1c55','active Chapter 3 is the locked approved narrative');}
+// docs/162 (FR48) changes one pose key on top of it, attendant_honest quiet -> quiet_printer; undoing that recorded change gives 36a72dc.
+{const c3=ch3NarrativeAsBound(root);
+ assert.deepEqual(c3.problems,[],'the Chapter 3 pose correction is exactly the recorded one');
+ assert.equal(c3.blob,'36a72dc0065f5288444bc6b517931561798f1c55','active Chapter 3 is the locked approved narrative');}
 const archivedChapter3=fs.readFileSync(path.join(root,'story/archives/chapter-03-pre-reboot-20261118.json'));
 assert.equal(createHash('sha256').update(archivedChapter3).digest('hex'),'02beb009b667f6930408850db91ca078262df6807ecc7236d044a3a4dc0dcbe1','legacy Chapter 3 narrative is preserved byte-for-byte in the reboot archive');
 const chapters=manifest.chapters.map(c=>JSON.parse(fs.readFileSync(path.join(root,'story',c.file),'utf8')));

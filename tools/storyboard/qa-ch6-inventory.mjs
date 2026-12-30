@@ -36,7 +36,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import zlib from 'node:zlib';
 import crypto from 'node:crypto';
-import { ch6NarrativeAsBound, CH6_ENHANCEMENT_RECORD, gameIntegration } from '../sync/lib.mjs';
+import { ch6NarrativeAsBound, CH6_ENHANCEMENT_RECORD, beforeFinalReleaseArt } from '../sync/lib.mjs';
 import { artNow } from '../sync/art-layout.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
@@ -45,11 +45,13 @@ let passed = 0; const failures = [];
 const ok = (c, m) => { if (c) passed++; else failures.push(m); return !!c; };
 
 const ch = J('story/chapters/chapter-06.draft.json'), N = ch.nodes, ids = Object.keys(N);
-const items = J('story/items.draft.json'), art = J('story/artwork.draft.json');
+// The final release corrections (docs/162) sit on top: this suite proves the pictures as approved before them, exactly.
+const FR = beforeFinalReleaseArt(ROOT);
+const items = J('story/items.draft.json'), art = FR.art;
 const rec = J(CH6_ENHANCEMENT_RECORD);
-const REG = J('docs/chapter-06/artwork/CH6_INVENTORY_ARTWORK_REGISTER_157.json'), preview = J('story/artwork-preview.json');
+const REG = J('docs/chapter-06/artwork/CH6_INVENTORY_ARTWORK_REGISTER_157.json'), preview = { images: FR.preview };
 const sha = (b) => crypto.createHash('sha256').update(b).digest('hex');
-const INTEG = gameIntegration(ROOT);
+const INTEG = FR.integ;
 const approvedSha = (r) => (/SHA-256[^0-9a-f]{0,3}([0-9a-f]{64})/.exec(String(r?.notes || '')) || [])[1] || null;
 // 8-bit RGB / RGBA non-interlaced PNG -> RGB bytes (enough for the approved Focus frames).
 function decodeRgb(buf) {
@@ -156,7 +158,7 @@ const cardInto = (node, target) => N[node].choices.filter((c) => [c.to, c.pass?.
       if (!ok(d && d.status === 'approved' && /^[0-9a-f]{64}$/.test(d.sha256 || '') && d.selection?.file, k + ': register demand approved with its selection')) continue;
       const review = fs.readFileSync(path.join(ROOT, d.selection.file));
       ok(sha(review) === d.sha256 && approvedSha(r) === d.sha256, k + ': the selected review PNG, the register and the first SHA-256 of the record notes agree');
-      ok(p && p.sha256 === d.sha256 && sha(fs.readFileSync(path.join(ROOT, p.file))) === d.sha256 && (integrated
+      ok(p && p.sha256 === d.sha256 && sha(fs.readFileSync(path.join(ROOT, FR.file(p.file)))) === d.sha256 && (integrated
         ? p.file === 'assets/selected/' + r.suggestedFilename && !fs.existsSync(path.join(ROOT, pending))
           && p.source.repo === INTEG.game?.repo && p.source.commit === INTEG.game?.commit && p.source.path === r.suggestedFilename
         : p.file === pending && p.source.path === d.selection.file && p.source.commit === d.selection.commit),

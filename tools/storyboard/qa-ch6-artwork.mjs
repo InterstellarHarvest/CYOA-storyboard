@@ -26,7 +26,7 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { abstractStates, holds, randomPlays, decodeRGBA as rgba } from './ch6-art-model.mjs';
-import { ch6NarrativeAsBound, gameIntegration } from '../sync/lib.mjs';
+import { ch6NarrativeAsBound, beforeFinalReleaseArt } from '../sync/lib.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const R = (p) => path.join(ROOT, p);
@@ -42,12 +42,14 @@ const ok = (c, msg) => { if (c) passed++; else failures.push(msg); return !!c; }
 const B = J('docs/chapter-06/artwork/CH6_CANONICAL_BINDINGS_20261209.json');
 const reg = J(B.register);
 const M = J('docs/chapter-06/artwork/CH6_INSTALLATION_MANIFEST_20261209.json');
-const art = J('story/artwork.draft.json');
-const preview = J('story/artwork-preview.json').images;
+// The final release corrections (docs/162) sit on top: this suite proves the pictures as approved before them, exactly.
+const FR = beforeFinalReleaseArt(ROOT);
+const art = FR.art, preview = FR.preview;
+ok(!FR.problems.length, 'final release artwork record: ' + FR.problems.join('; '));
 const chRaw = fs.readFileSync(R('story/chapters/chapter-06.draft.json'));
 const ch = JSON.parse(chRaw.toString('utf8'));
 const N = ch.nodes, nodeIds = Object.keys(N);
-const INTEG = gameIntegration(ROOT);
+const INTEG = FR.integ;
 const SELECTED = (r) => r && ['approved', 'integrated'].includes(r.status);
 
 // H (first): the narrative is the one the art was produced and bound for.
@@ -122,7 +124,7 @@ for (const f of superseded) ok(!Object.values(preview).some((p) => p.source?.pat
 
 // ---- B: hash chain ------------------------------------------------------------------------------------------
 for (const r of installed) {
-  const src = fs.readFileSync(R(r.source)), dst = fs.existsSync(R(r.destination)) ? fs.readFileSync(R(r.destination)) : null;
+  const src = fs.readFileSync(R(r.source)), dst = fs.existsSync(R(r.destination)) ? fs.readFileSync(R(FR.file(r.destination))) : null;
   ok(sha256(src) === r.sha256 && gitBlob(src) === r.sourceGitBlob, r.source + ': source bytes match the manifest');
   ok(dst && sha256(dst) === r.sha256 && Buffer.compare(src, dst) === 0, r.destination + ': destination is byte-identical to its source');
   if (!r.ref) {
