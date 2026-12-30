@@ -1,6 +1,6 @@
 {
   "baseline": "cdc281f6ec6e58d0927509841bb89bc8958af78a",
-  "state": "Approved A–E, queued, no integration. Each row must be read with spec, including routing, applicability and verification. No generic search and replace. Field numbers are zero-based. @ identifies a choice ID (D card text, E result). Preserve wrappers, predicates and effects. Empty replacement deletes only that span. Dependencies do not authorize unrelated copy changes. FR27 Chapter 8 is included once.",
+  "state": "Approved A–F, queued, no integration. Each row must be read with spec, including routing, applicability and verification. No generic search and replace. Field numbers are zero-based. @ identifies a choice ID (D card text, E result). Preserve wrappers, predicates and effects. Empty replacement deletes only that span. Dependencies do not authorize unrelated copy changes. FR27 Chapter 8 is included once.",
   "entries": [
     {
       "id": "FR08",
@@ -1836,6 +1836,208 @@
       "instruction": "Route or dependency. Apply the named batch specification only.",
       "spec": "BATCH-D.md",
       "priority": "P2"
+    },
+    {
+      "id": "ED039",
+      "priority": "P2",
+      "source": "story/chapters/chapter-04.wip.json",
+      "node": "hotel_ring_slips",
+      "field": "text",
+      "current": "The ring slips from the ribbon, strikes the wooden frame, and disappears into the narrow cavity beneath the armrest.",
+      "replacement": "The ring and its ribbon slip through your fingers, strike the wooden frame and disappear into the narrow cavity beneath the armrest.",
+      "when": "failed initial retrieval only. Preserve FR24, later focus, READ and handover.",
+      "spec": "BATCH-F.md"
+    },
+    {
+      "id": "ED040",
+      "priority": "P1",
+      "source": "story/chapters/chapter-04.wip.json",
+      "node": "hotel_boiler_pressure_intro",
+      "field": "text",
+      "current": [
+        {
+          "desc": "The boiler room is sweltering. A pressure gauge trembles in the red. Beside it stands a chained door marked ENGINEERS' LAVATORY."
+        },
+        "Closed until we complete the emergency pressure test.",
+        {
+          "say": "THERE'S A TOILET IN THERE?",
+          "who": "you"
+        },
+        "Allegedly.",
+        {
+          "desc": "He points toward a large brass wheel."
+        },
+        "Regulations require an independent volunteer to operate that while I certify the results.",
+        {
+          "desc": "The warning plate reads HIGH-PRESSURE STEAM. The engineer is standing remarkably far away."
+        },
+        {
+          "say": "AND THEN I CAN USE THE TOILET?",
+          "who": "you"
+        },
+        "Then you can apply.",
+        {
+          "desc": "Somebody coughs behind Boiler Three."
+        },
+        "Gentleman in a wedding suit wouldn't volunteer either. Said he was under enough pressure already."
+      ],
+      "replacement": [
+        {
+          "desc": "The pressure gauge is still in the green. The passage is open."
+        },
+        {
+          "desc": "The door beyond it still reads SANITATION CLEARANCE PENDING."
+        }
+      ],
+      "when": "Only when ch4_boiler_pressure_relieved is true. If also on inspection hold show only the second description. Preserve first encounter, hazard warning on untried routes, spent check, choices and actual outcomes.",
+      "spec": "BATCH-F.md"
+    },
+    {
+      "id": "ED041",
+      "priority": "P2",
+      "source": "story/chapters/chapter-04.wip.json",
+      "node": "hotel_staff_lavatory_storage",
+      "field": "text",
+      "current": [
+        {
+          "desc": "You open the staff lavatory. An actual toilet sits beneath a mountain of boxes marked WEDDING FAVORS."
+        },
+        {
+          "desc": "An assistant is stacking place cards on the cistern."
+        },
+        "Oh! Are you here for the favors?",
+        {
+          "say": "NO. THE TOILET.",
+          "who": "you"
+        },
+        "The room was sold to us as overflow storage. The auctioneer called it a convenience facility.",
+        {
+          "desc": "You look at the boxes. They are very convenient for someone else."
+        },
+        "There’s another lavatory off the bridal dressing room upstairs. The organizer has the key.",
+        "Please don’t disturb the boxes. They’re sorted by table number."
+      ],
+      "replacement": [
+        {
+          "desc": "The assistant is still sorting the wedding favors."
+        },
+        "Have you tried the organizer?"
+      ],
+      "when": "only after ch4_lot58_toilet_sold_separately. Preserve original first visit.",
+      "spec": "BATCH-F.md"
+    },
+    {
+      "id": "ED041",
+      "priority": "P2",
+      "source": "story/chapters/chapter-04.wip.json",
+      "node": "hotel_staff_lavatory_move_boxes",
+      "field": "text",
+      "current": [
+        {
+          "desc": "The assistant looks sympathetic."
+        },
+        "Oh! Of course. Just a moment.",
+        {
+          "desc": "She begins removing boxes. You help clear a space around the toilet. For the first time in what feels like hours, you can actually see the seat."
+        },
+        "There! That should—",
+        {
+          "desc": "She stops. A red ribbon is stretched across the toilet lid. Attached to it is an auction tag: LOT 58 — STAFF TOILET. SOLD — COLLECTION AFTER CEREMONY. DO NOT TEST."
+        },
+        {
+          "desc": "The assistant stares at it."
+        },
+        "Oh, dear.",
+        {
+          "desc": "She reads the tag again."
+        },
+        "He sold the room to us for storage and the toilet to somebody else.",
+        {
+          "desc": "She looks genuinely embarrassed."
+        },
+        "I'm terribly sorry. The buyer apparently insists on receiving it in its original condition.",
+        {
+          "desc": "She carefully replaces one of the boxes."
+        },
+        "I really think you should find the wedding organizer.",
+        {
+          "desc": "You look at the toilet. It looks perfectly functional. That somehow makes everything worse."
+        }
+      ],
+      "replacement": [
+        {
+          "desc": "The assistant moves the box a few inches."
+        },
+        "It's still sold."
+      ],
+      "when": "repeat requests only. Determine prior sale knowledge before this node sets it. Preserve ED019 action wording and all destinations.",
+      "spec": "BATCH-F.md"
+    },
+    {
+      "id": "ED042",
+      "priority": "P2",
+      "source": "story/chapters/chapter-05.draft.json",
+      "node": "ch5_pav_rep_escort_demo",
+      "field": "choices.follow_timing_clicker.text",
+      "current": "TIME THE SWEEP WITH YOUR APPLAUSE TIMING CLICKER.",
+      "replacement": "USE THE CLICKER TO FOLLOW HIM ACROSS THE LAWN.",
+      "when": "card only. Keep nonfatal pond outcome, modifier and cabinet option.",
+      "spec": "BATCH-F.md"
+    },
+    {
+      "id": "ED043",
+      "priority": "P2",
+      "source": "story/chapters/chapter-06.draft.json",
+      "node": "ch6_food_dinner_foam",
+      "field": "text.0",
+      "current": "You recognize the expansion medium from the park.",
+      "replacement": "The label said the cartridge would work.",
+      "when": "both entries. The nozzle states compatibility, even if the player never saw the park discharge.",
+      "spec": "BATCH-F.md"
+    },
+    {
+      "id": "ED044",
+      "priority": "P1",
+      "source": "story/chapters/chapter-07.draft.json",
+      "node": "ch7_car_automatic",
+      "field": "choices.handle.text",
+      "current": "USE DETACHABLE SELECTOR HANDLE.",
+      "replacement": "USE THE HANDLE TO SWITCH TO MANUAL.",
+      "when": "emergency only. Keep parked selector card and inventory USE availability.",
+      "spec": "BATCH-F.md"
+    },
+    {
+      "id": "ED045",
+      "priority": "P2",
+      "source": "story/chapters/chapter-07.draft.json",
+      "node": "ch7_taxi_neck",
+      "field": "choices.periscope.result and use.ch7_pocket_periscope.result",
+      "current": "You extend the little periscope behind his head. For once, you have found a practical application for something you picked up today.",
+      "replacement": "You extend the little periscope behind his head.",
+      "when": "both surfaces. Retain instructions, six-second beat and preparation effects.",
+      "spec": "BATCH-F.md"
+    },
+    {
+      "id": "ED045",
+      "priority": "P2",
+      "source": "story/chapters/chapter-08.draft.json",
+      "node": "ch8_pavement_machine",
+      "field": "choices.time_cycle.result and use.timing_clicker.result",
+      "current": "You have finally found a use for your professional experience.",
+      "replacement": "You still have the knack.",
+      "when": "both surfaces. Retain instructions, six-second beat and preparation effects.",
+      "spec": "BATCH-F.md"
+    },
+    {
+      "id": "ED046",
+      "priority": "P2",
+      "source": "story/chapters/chapter-07.draft.json",
+      "node": "ch7_pneumatic_destination_dispatch",
+      "field": "text.0",
+      "current": "You emerge at your assigned receiving terminal.",
+      "replacement": "You look over the rim of the capsule.",
+      "when": "authorized destinations only. Preserve Central Parcel Office and both physical exits.",
+      "spec": "BATCH-F.md"
     }
   ]
 }
