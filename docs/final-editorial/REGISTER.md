@@ -24,7 +24,7 @@ E | story/chapters/chapter-08.draft.json | 60 | 4 | 7 | 4
 E | story/chapters/chapter-09.draft.json | 40 | 1 | 3 | 1
 All | 10 chapters | 954 | 42 | 124 | 50
 
-A approved in BATCH-A.md at a6a12a30. Nate accepted ED001–ED006 in full. B reviewed in BATCH-B.md at a88fc5ba. ED007–ED014 pending. See INVENTORY-B.json at 43fdcfd3 and COVERAGE.csv at dce0fd02. 198 of 954 nodes reviewed. C–E indexed only. F reconciles all 52 item definitions, cross-chapter callbacks, case files, fatalities, accepted copy and handoff. Counts are definitions, not browser coverage. Each check counts once if either immediate outcome targets a deathPopup node.
+A approved in BATCH-A.md at a6a12a30. Nate accepted ED001–ED006 in full. B reviewed in BATCH-B.md at a88fc5ba. Nate approved ED007–ED014 at c1d86073. See INVENTORY-B.json at 43fdcfd3 and COVERAGE.csv at dce0fd02. C reviewed in BATCH-C.md at fb747b99. ED015–022 pending. See CHANGES-C.json (9721445c), AUDIT-C.json (a9882c3b) and COVERAGE.csv (60baff4b). 499 of 954 nodes reviewed. D–E indexed only. F reconciles all 52 item definitions, cross-chapter callbacks, case files, fatalities, accepted copy and handoff. Counts are definitions, not browser coverage. Each check counts once if either immediate outcome targets a deathPopup node.
 
 ## Approved release work carried forward
 
