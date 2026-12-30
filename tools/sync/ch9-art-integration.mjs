@@ -4,6 +4,9 @@
 //   node tools/sync/ch9-art-integration.mjs            dry run: validate and report, write nothing
 //   node tools/sync/ch9-art-integration.mjs --apply    install (idempotent; a second run changes nothing)
 //   node tools/sync/ch9-art-integration.mjs --check    exit 1 unless the committed installation equals a fresh one
+//   node tools/sync/ch9-art-integration.mjs --apply --game <game checkout>    reconciliation step A (docs/161 section 7): each
+//                                  record whose approved bytes are installed in the merged game at its suggested path gets that
+//                                  path, and its preview moves out of pending-integration/
 //
 // Source of truth: docs/chapter-09/artwork/integration-handoff/CH9_APPROVED_ART_BINDINGS.json, the owner's approved selection
 // of 2026-12-29 (its own SHA-256 is pinned by the activation record, CH9_ACTIVATION_161.json).
@@ -33,6 +36,10 @@ const REPO = 'InterstellarHarvest/CYOA-storyboard', REF = 'art/ch09-home-sweet-h
 const sha256 = (b) => crypto.createHash('sha256').update(b).digest('hex');
 const gitBlob = (b) => crypto.createHash('sha1').update('blob ' + b.length + '\0').update(b).digest('hex');
 const MODE = process.argv.includes('--apply') ? 'apply' : process.argv.includes('--check') ? 'check' : 'dry';
+// Reconciliation step A: the merged game checkout whose installed files prove each production path (never needed afterwards:
+// the game build integration report then proves the same).
+const GAME = process.argv.includes('--game') ? path.resolve(process.argv[process.argv.indexOf('--game') + 1]) : null;
+const GAME_REPO = 'InterstellarHarvest/out-of-order';
 const KIND = { scenes: 'scene', state: 'scene-state', focus: 'focus', deathScreens: 'death-screen' };
 export const keyOf = (a) => a.kind + ':' + a.key + (a.state ? '#states:' + a.state : '');
 // A record's current approved selection is the first SHA-256 its notes name (the game importer's own rule).
@@ -100,10 +107,12 @@ export function buildInstall() {
     if (a.kind === 'deathScreens' && (uses.length !== 1 || chapter.nodes[uses[0]].deathPopup?.artRef !== a.key)) problems.push(key + ': no fatal node names this ending art');
     // Reconciliation (Chapter 7 and 8 precedent): a record the game build integration report proves is built at its production
     // path. Until then every record stays approved with no path.
-    const u = integ.byKey.get(key), reconciled = !!u && u.path === a.suggestedFilename && u.sha256 === a.sha256;
+    const u = integ.byKey.get(key), installed = GAME && fs.existsSync(path.join(GAME, a.suggestedFilename)) ? fs.readFileSync(path.join(GAME, a.suggestedFilename)) : null;
+    if (GAME && (!installed || sha256(installed) !== a.sha256 || gitBlob(installed) !== a.gitBlob)) problems.push(key + ': the game checkout does not hold the approved bytes at ' + a.suggestedFilename);
+    const reconciled = (!!u && u.path === a.suggestedFilename && u.sha256 === a.sha256) || (!!installed && sha256(installed) === a.sha256) || (!GAME && live?.assetPath === a.suggestedFilename && ['approved', 'integrated'].includes(live?.status) && preview[key]?.file === 'assets/selected/' + a.suggestedFilename);
     want.assetPath = reconciled ? a.suggestedFilename : null;
     if (a.kind === 'deathScreens') want.selectedSource = reconciled
-      ? { repository: integ.game.repo, branch: integ.game.branch, path: a.suggestedFilename, gitBlob: s.blob, sha256: s.sha256, dimensions: '314x206' }
+      ? { repository: (integ.game && integ.game.repo) || GAME_REPO, branch: 'main', path: a.suggestedFilename, gitBlob: s.blob, sha256: s.sha256, dimensions: '314x206' }
       : { repository: REPO, branch: REF, path: s.rel, gitBlob: s.blob, sha256: s.sha256, dimensions: '314x206' };
     const destination = previewPath({ key, path: want.assetPath });
     entries.push({ key, a, s, what: kind, want, reconciled, destination });
@@ -158,6 +167,8 @@ function run(mode) {
     const r = register(moved.map((e) => ({ key: e.key, file: R(e.s.rel), status: 'approved', source: { repo: REPO, ref: REF, commit: e.s.commit, path: e.s.rel } })));
     if (!r.ok) { r.errors.forEach((m) => console.log('  x ' + m)); console.log('RESULT: REGISTRATION REFUSED'); return 1; }
   }
+  // A preview that moved leaves no copy behind in pending-integration/.
+  for (const e of moved) { const old = previewPath({ key: e.key, path: null }); if (old !== e.destination && fs.existsSync(R(old))) fs.unlinkSync(R(old)); }
   writeJson(R(MANIFEST), manifest);
   console.log('RESULT: installed ' + summary + '; ' + todo.length + ' record change(s). Next: node tools/sync/check-canon.mjs && node tools/storyboard/qa-ch9.mjs');
   return 0;
