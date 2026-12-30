@@ -28,7 +28,7 @@ A approved in BATCH-A.md at a6a12a30. Nate accepted ED001–ED006 in full. B rev
 
 ## Approved release work carried forward
 
-These rows preserve the release register's source findings and ownership. Queued for editorial specification by batch. Do not seek renewed approval. New ED rows remain proposals until Nate rules. The batch files are the decision register for individual ED records.
+These rows preserve the release register's source findings and ownership. The six batch specifications are complete. ED001–046 are approved. Do not seek renewed approval. The batch files are the decision register for individual ED records.
 
 ID | Severity | Evidence | Direction | Decision | Owner | Origin
 ---|---|---|---|---|---|---
