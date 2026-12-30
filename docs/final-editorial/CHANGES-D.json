@@ -1,0 +1,297 @@
+{
+  "baseline": "cdc281f6ec6e58d0927509841bb89bc8958af78a",
+  "approved": [
+    {
+      "id": "FR61",
+      "source": "story/chapters/chapter-07.draft.json",
+      "node": "ch7_automobile",
+      "field": "0",
+      "current": "A cream-colored automobile",
+      "replacement": "A red automobile",
+      "when": "both entries"
+    },
+    {
+      "id": "FR33",
+      "source": "story/chapters/chapter-06.draft.json",
+      "node": "ch6_scullery_tray",
+      "field": "@clicker",
+      "current": "TIME THE TRAY'S JOURNEY WITH YOUR APPLAUSE TIMING CLICKER.",
+      "replacement": "USE THE CLICKER TO TIME YOUR RIDE ON THE TRAY.",
+      "when": "card only"
+    },
+    {
+      "id": "FR33",
+      "source": "story/chapters/chapter-06.draft.json",
+      "node": "ch6_food_dinner_commit",
+      "field": "@clicker",
+      "current": "TIME THE DEMONSTRATION WITH YOUR APPLAUSE TIMING CLICKER.",
+      "replacement": "USE THE CLICKER TO FINISH THE WAFER BEFORE THE BELL.",
+      "when": "card only"
+    },
+    {
+      "id": "FR33",
+      "source": "story/chapters/chapter-06.draft.json",
+      "node": "ch6_tray_race",
+      "field": "@race_clicker",
+      "current": "TIME THE SERVING ARMS WITH YOUR APPLAUSE TIMING CLICKER.",
+      "replacement": "TIME YOUR DASH WITH THE CLICKER.",
+      "when": "card only"
+    },
+    {
+      "id": "FR34",
+      "source": "story/chapters/chapter-06.draft.json",
+      "node": "ch6_pudding_fatal",
+      "field": "2",
+      "current": "Nobody applauds.",
+      "replacement": "",
+      "when": "remove final paragraph only"
+    },
+    {
+      "id": "FR29",
+      "source": "story/chapters/chapter-07.draft.json",
+      "node": "ch7_car_door",
+      "field": "@toilet",
+      "current": "SIT ON THE TOILET-EQUIPPED BENCH.",
+      "replacement": "SIT ON THE BENCH WITH THE CONTROL PANEL.",
+      "when": "before discovery"
+    },
+    {
+      "id": "FR29",
+      "source": "story/chapters/chapter-07.draft.json",
+      "node": "ch7_car_door",
+      "field": "@opposite",
+      "current": "SIT OPPOSITE.",
+      "replacement": "SIT ON THE OPPOSITE BENCH.",
+      "when": "before discovery"
+    },
+    {
+      "id": "FR29",
+      "source": "story/chapters/chapter-07.draft.json",
+      "node": "ch7_car_interior",
+      "field": "@cushion",
+      "current": "LIFT THE TOILET CUSHION.",
+      "replacement": "LIFT THE CUSHION ABOVE THE CONTROL PANEL.",
+      "when": "before discovery"
+    },
+    {
+      "id": "FR29",
+      "source": "story/chapters/chapter-07.draft.json",
+      "node": "ch7_car_chauffeur",
+      "field": "@toilet",
+      "current": "HOW DO I USE THE TOILET?",
+      "replacement": "WHAT DOES THE PANEL ON THE BENCH DO?",
+      "when": "before discovery"
+    },
+    {
+      "id": "FR29",
+      "source": "story/chapters/chapter-07.draft.json",
+      "node": "ch7_car_chauffeur_inner",
+      "field": "@toilet",
+      "current": "HOW DO I USE THE TOILET?",
+      "replacement": "WHAT DOES THE PANEL ON THE BENCH DO?",
+      "when": "before discovery"
+    },
+    {
+      "id": "FR29",
+      "source": "story/chapters/chapter-07.draft.json",
+      "node": "ch7_car_privacy",
+      "field": "0",
+      "current": "the toilet-equipped bench",
+      "replacement": "the bench with the control panel",
+      "when": "before discovery"
+    }
+  ],
+  "proposed": [
+    {
+      "id": "ED023",
+      "source": "story/chapters/chapter-06.draft.json",
+      "node": "ch6_food_dinner_watch",
+      "field": "0",
+      "current": "You stand behind the line.\n\nThe demonstrator starts the timer. The nozzle descends and the little cube swells into an enormous mound of something resembling mashed potatoes.\n\nIt continues swelling until the plate disappears.",
+      "replacement": "You step back behind the line.\n\nThe nozzle descends. The little cube swells into an enormous mound of something resembling mashed potatoes.\n\nIt continues swelling until the plate disappears.",
+      "when": "challenge.retreat only"
+    },
+    {
+      "id": "ED023",
+      "source": "story/chapters/chapter-06.draft.json",
+      "node": "ch6_food_dinner_watch",
+      "field": "0",
+      "current": "You stand behind the line.\n\nThe demonstrator starts the timer. The nozzle descends and the little cube swells into an enormous mound of something resembling mashed potatoes.\n\nIt continues swelling until the plate disappears.",
+      "replacement": "You step back behind the line.\n\nThe dinner keeps growing. There goes the plate.",
+      "when": "commit.retreat only. Keep focus.watch intact."
+    },
+    {
+      "id": "ED024",
+      "source": "story/chapters/chapter-06.draft.json",
+      "node": "ch6_pudding_rescue",
+      "field": "2",
+      "current": "You take hold of the platter's handle.",
+      "replacement": "You reach for the platter's handle.",
+      "when": "before hand, hook or retreat"
+    },
+    {
+      "id": "ED025",
+      "source": "story/chapters/chapter-06.draft.json",
+      "node": "ch6_dispatch_unwrapped",
+      "field": "0",
+      "current": "You have spent most of the day refusing bread rolls. It seems odd that this particular one should present such a challenge.",
+      "replacement": "You don't particularly want a bread roll. You want to get to it before they wrap it.",
+      "when": "all entries"
+    },
+    {
+      "id": "ED026",
+      "source": "story/chapters/chapter-06.draft.json",
+      "node": "ch6_food_vegetation",
+      "field": "2",
+      "current": "He indicates a little green spot in the display cube.",
+      "replacement": "He points to a speck of green on the plate.",
+      "when": "ch6_food_dinner_finished only, preserve desc"
+    },
+    {
+      "id": "ED027",
+      "source": "story/chapters/chapter-07.draft.json",
+      "node": "ch7_pneumatic_verify",
+      "field": "3",
+      "current": "You remember what the attendant said about the Central Parcel Office not being authorized to receive living contents.",
+      "replacement": "You had rather hoped to be delivered to a house.",
+      "when": "nonpriority and !ch7_pneumatic_central_seen only. Keep memory if seen."
+    },
+    {
+      "id": "ED028",
+      "source": "story/chapters/chapter-07.draft.json",
+      "node": "ch7_pneumatic_returned",
+      "field": "@automatic",
+      "current": "YOU SAID IT WOULD OPEN AUTOMATICALLY.",
+      "replacement": "ISN'T IT SUPPOSED TO OPEN AUTOMATICALLY?",
+      "when": "!ch7_pneumatic_how_out_asked only. Keep availability and reply."
+    },
+    {
+      "id": "ED029",
+      "source": "story/chapters/chapter-07.draft.json",
+      "node": "ch7_car_toilet_motion",
+      "field": "@purge",
+      "current": "SIT DOWN ON THE TOILET.",
+      "replacement": "START TO SIT DOWN ON THE TOILET.",
+      "when": "purge only, retain warning and final sit"
+    },
+    {
+      "id": "ED030",
+      "source": "story/chapters/chapter-07.draft.json",
+      "node": "ch7_mono_depart",
+      "field": "all",
+      "current": [
+        "You climb the staircase. The carriage door slides open. There is nobody else aboard. You step inside. The door closes.",
+        {
+          "who": "ch7_monorail_announcement",
+          "say": "Welcome aboard the Monorail of Tomorrow! Your personalized journey is about to commence. Please make yourself comfortable while we take care of everything else."
+        },
+        "The compartment vibrates gently.",
+        {
+          "who": "ch7_monorail_announcement",
+          "say": "We are now departing."
+        },
+        "The platform seems to slip away. You feel yourself pressed gently into the seat. For the first time today, you feel as though things might finally be going your way.",
+        {
+          "desc": "The familiar city skyline emerges beyond the window.",
+          "if": {
+            "flagIs": [
+              "ch7_mono_destination",
+              "city"
+            ]
+          }
+        },
+        {
+          "desc": "The scenery gives way to neat lawns and residential streets.",
+          "if": {
+            "flagIs": [
+              "ch7_mono_destination",
+              "residential"
+            ]
+          }
+        },
+        {
+          "desc": "An elevated railway and covered walkways appear in the distance.",
+          "if": {
+            "flagIs": [
+              "ch7_mono_destination",
+              "exchange"
+            ]
+          }
+        },
+        {
+          "desc": "The windows reveal an orderly stretch of riverside parkland.",
+          "if": {
+            "flagIs": [
+              "ch7_mono_destination",
+              "riverside"
+            ]
+          }
+        }
+      ],
+      "replacement": "The compartment vibrates gently.",
+      "when": "self-return after indicator or compartment only"
+    },
+    {
+      "id": "ED030",
+      "source": "story/chapters/chapter-07.draft.json",
+      "node": "ch7_car_first_road",
+      "field": "all",
+      "current": [
+        "The salesman waves. The automobile begins moving.",
+        {
+          "who": "ch7_automatic_chauffeur",
+          "say": "We are now demonstrating our Ideal Road Surface."
+        },
+        "The absence of discomfort is quite impressive.",
+        {
+          "desc": "AVAILABLE IN MOTION illuminates in green.",
+          "if": {
+            "notFlag": "ch7_car_toilet_disabled"
+          }
+        },
+        {
+          "who": "ch7_automatic_chauffeur",
+          "say": "Welcome to the wonderful world of automatic motoring!",
+          "if": {
+            "flag": "ch7_car_entertainment_on"
+          }
+        }
+      ],
+      "replacement": "The automobile glides along the Ideal Road Surface.",
+      "when": "self-return after close or open only"
+    },
+    {
+      "id": "ED030",
+      "source": "story/chapters/chapter-07.draft.json",
+      "node": "ch7_pneumatic_returned",
+      "field": "all",
+      "current": [
+        "After another thoroughly unpleasant journey, the capsule comes to rest. You hear someone press a button outside. The lid opens. The dispatch attendant peers down at you.",
+        {
+          "who": "ch7_pneumatic_attendant",
+          "say": "Ah! You're back! Unfortunately, the intended recipient was unavailable to accept delivery."
+        },
+        "You stare at him."
+      ],
+      "replacement": "The attendant waits for you to get out.",
+      "when": "self-return after recipient or automatic only"
+    },
+    {
+      "id": "ED030",
+      "source": "story/chapters/chapter-07.draft.json",
+      "node": "ch7_residential_collection",
+      "field": "all",
+      "current": [
+        "You climb out of the capsule into a small municipal building lined with parcel lockers. Beyond the glass doors, you can see houses, parked cars and neatly trimmed hedges.",
+        "Actual houses. Not demonstration houses.",
+        {
+          "who": "ch7_pneumatic_announcement",
+          "say": "Welcome to your designated Residential Collection Point. We hope your contents have arrived in satisfactory condition."
+        },
+        "You straighten your clothes. For the first time since entering the World of Transportation, you appear to have been transported somewhere useful."
+      ],
+      "replacement": "The glass doors lead out to the street.",
+      "when": "self-return after map only"
+    }
+  ]
+}
