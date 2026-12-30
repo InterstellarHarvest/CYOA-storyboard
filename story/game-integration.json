@@ -3,16 +3,16 @@
   "about": "Storyboard-only. Written by the game repository (tools/story-sync/sync.js publish): the exact images one game build uses. The public check requires every `integrated` art record to appear here with the same SHA-256.",
   "game": {
     "repo": "InterstellarHarvest/out-of-order",
-    "branch": "agent/art-chapter-folders-20261227",
-    "commit": "dbc7fd41037493ab9e935a6444b6f0d88b6b3f24"
+    "branch": "main",
+    "commit": "272fc6a4a38eab6905a3f0e609ee01707851b8be"
   },
   "storyboard": {
     "repo": "InterstellarHarvest/CYOA-storyboard",
-    "revision": "2854ba6a6a7c36b20ce33f5084da685ad58cd3cb"
+    "revision": "d2776eef7552d324ced51dccc6af7058e1f8c122"
   },
   "build": {
     "channel": "preview",
-    "contentHash": "6917da6d3c78ac26b40543ade4fb91ab7b95c22c9d3a83544ce04a9fa159416c",
+    "contentHash": "32f44aeb1bb0b85201f095d75de64947128b34a9fc093ff16d583e39966c6180",
     "chapters": [
       "prologue-00",
       "chapter-01",
@@ -22,7 +22,8 @@
       "chapter-05",
       "chapter-06",
       "chapter-07",
-      "chapter-08"
+      "chapter-08",
+      "chapter-09"
     ]
   },
   "images": [
@@ -120,6 +121,12 @@
       "key": "deathScreens:grand_bellevue/pressed_and_steamed",
       "path": "art/deaths/Ch4_something_old_something_sold/pressed_and_steamed.png",
       "sha256": "f0cb0816a5639977634ef21b7d1d57ccfa136c5ef575aa2bb9fd006fc8097e56",
+      "kind": "death-screen"
+    },
+    {
+      "key": "deathScreens:home/ch9_signed_for",
+      "path": "art/deaths/Ch9_home_sweet_home/ch9_signed_for.png",
+      "sha256": "0339b47c3eecb0360cd43951f32b2e8e682811fb4f018aab0a44eba8aaeb0d08",
       "kind": "death-screen"
     },
     {
@@ -414,6 +421,36 @@
       "key": "focus:grand_bellevue/three_seashells",
       "path": "art/focus/Ch4_something_old_something_sold/bridal_suite/three_seashells.png",
       "sha256": "70f35ae3853883b4fe15293ae5e6fd5ede1e721ab54946d2bc7499ce94ac04c6",
+      "kind": "focus"
+    },
+    {
+      "key": "focus:home/cistern_refill_attachment",
+      "path": "art/focus/Ch9_home_sweet_home/bathroom/cistern_refill_attachment.png",
+      "sha256": "f279e22c13dd3a9ee2344c9906371dd3fdae2e3729a79b974a2ffb533161d845",
+      "kind": "focus"
+    },
+    {
+      "key": "focus:home/property_capsule",
+      "path": "art/focus/Ch9_home_sweet_home/bathroom/property_capsule.png",
+      "sha256": "abe3a9a1ba63684a1c08283e92ca4f9eceef257e00c2ad5088f19db5218b74ea",
+      "kind": "focus"
+    },
+    {
+      "key": "focus:home/service_clock",
+      "path": "art/focus/Ch9_home_sweet_home/utility_cupboard/service_clock.png",
+      "sha256": "dc5cd7bf28cf35a39d61d92b90c6a1002f06d2f6c8d9589078d4d8231b98428b",
+      "kind": "focus"
+    },
+    {
+      "key": "focus:home/service_clock_final",
+      "path": "art/focus/Ch9_home_sweet_home/utility_cupboard/service_clock_final.png",
+      "sha256": "80c7b1d32ec79f85521750b01b1ee9371ed694a772f98f04c3ead9ec980a61ab",
+      "kind": "focus"
+    },
+    {
+      "key": "focus:home/service_clock_post",
+      "path": "art/focus/Ch9_home_sweet_home/utility_cupboard/service_clock_post.png",
+      "sha256": "7e9158ca624ab69c8456e92213af672bf7bd717759a7aeef5c62d8d3dd5b1ff7",
       "kind": "focus"
     },
     {
@@ -2137,6 +2174,42 @@
       "path": "art/scenes/Ch4_something_old_something_sold/ballroom/wedding_entry_continuity_20261202_quiet.png",
       "sha256": "8a9319c2d4509a2839f57d04e2e706ccddfce9f49aaae515b26d0a7beb5effb6",
       "kind": "scene-replace"
+    },
+    {
+      "key": "scenes:home/bathroom",
+      "path": "art/scenes/Ch9_home_sweet_home/bathroom/bathroom.png",
+      "sha256": "8c19dc045f7796b846702e693b5a76779993e07ffe95b89e0a2a8674606020ae",
+      "kind": "scene"
+    },
+    {
+      "key": "scenes:home/bathroom#states:capsule",
+      "path": "art/scenes/Ch9_home_sweet_home/bathroom/bathroom_capsule.png",
+      "sha256": "3afa9d790ef85b2fb25ab2b1f18359151c9bae6d6da9f6897afcdd4b8f8f0fed",
+      "kind": "scene-replace"
+    },
+    {
+      "key": "scenes:home/bathroom#states:clear",
+      "path": "art/scenes/Ch9_home_sweet_home/bathroom/bathroom_clear.png",
+      "sha256": "1737b3ba9f84ca4525fb9ae68b03d7ee016c370f3d49d7a4c6045554370ce03c",
+      "kind": "scene-replace"
+    },
+    {
+      "key": "scenes:home/entrance_hall",
+      "path": "art/scenes/Ch9_home_sweet_home/entrance_hall/entrance_hall.png",
+      "sha256": "fe131f22dec1a5225fbf2731ec05e9675cb66ee488198a604551c3f5e877fbd7",
+      "kind": "scene"
+    },
+    {
+      "key": "scenes:home/kitchen",
+      "path": "art/scenes/Ch9_home_sweet_home/kitchen/kitchen.png",
+      "sha256": "c2a9e851c8b10a5e053db0642341cdb7d4a877afa2c91ae57db04128ba004813",
+      "kind": "scene"
+    },
+    {
+      "key": "scenes:home/utility_cupboard",
+      "path": "art/scenes/Ch9_home_sweet_home/utility_cupboard/utility_cupboard.png",
+      "sha256": "63fb7e8005654a68c105d149df5f3428bbc117e000d1d38ace29c971cd13bb77",
+      "kind": "scene"
     },
     {
       "key": "scenes:house_of_tomorrow/arrival",
