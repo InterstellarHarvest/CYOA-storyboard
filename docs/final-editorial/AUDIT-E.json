@@ -1,0 +1,1849 @@
+{
+  "baseline": "cdc281f6ec6e58d0927509841bb89bc8958af78a",
+  "items": {
+    "ch8_local_service_token": {
+      "name": "LOCAL SERVICE TOKEN",
+      "slotArt": "art/items/Ch8_there_goes_the_neighborhood/ch8_local_service_token_slot.png",
+      "inspectArt": "art/items/Ch8_there_goes_the_neighborhood/ch8_local_service_token_inspect.png",
+      "description": "A SMALL BRASS TOKEN WITH A HOLE THROUGH ITS CENTER. STAMPED LOCAL SERVICES — ONE OPERATION. NO CASH VALUE."
+    },
+    "ch8_evening_bulletin": {
+      "name": "EVENING BULLETIN",
+      "slotArt": "art/items/Ch8_there_goes_the_neighborhood/ch8_evening_bulletin_slot.png",
+      "inspectArt": "art/items/Ch8_there_goes_the_neighborhood/ch8_evening_bulletin_inspect.png",
+      "description": [
+        {
+          "if": {
+            "itemNot": [
+              "ch8_evening_bulletin",
+              "read"
+            ]
+          },
+          "text": "A TIGHTLY FOLDED COMPLIMENTARY COPY OF THE EVENING BULLETIN. THE LARGE TYPE ON THE FRONT PAGE IS DIFFICULT TO IGNORE."
+        },
+        {
+          "text": "HALF A MILLION BEGIN NEW LIFE OF LEISURE!\n\nOUTPUT AT COMPANY FACILITIES UNCHANGED. THE HALF-MILLION EMPLOYEES NO LONGER REQUIRED FOR THEIR OPERATION HAVE BEEN RELEASED TO SPEND MORE TIME AT HOME.\n\nSMALL PRINT: DOMESTIC SERVICES ARE PREPARING FOR AN INCREASE IN DEMAND. EXPANDED CAPACITY COMING SOON."
+        }
+      ],
+      "read": {
+        "effects": {
+          "mark": [
+            [
+              "ch8_evening_bulletin",
+              "read"
+            ]
+          ]
+        }
+      }
+    },
+    "ch8_household_washer": {
+      "name": "HOUSEHOLD REPAIR WASHER",
+      "slotArt": "art/items/Ch8_there_goes_the_neighborhood/ch8_household_washer_slot.png",
+      "inspectArt": "art/items/Ch8_there_goes_the_neighborhood/ch8_household_washer_inspect.png",
+      "description": "A SMALL RUBBER SEALING WASHER IN A PAPER PACKET. STANDARD HOUSEHOLD REPAIR COMPONENT. THE PACKET CLAIMS IT FITS MOST APPLICATIONS. THE WORD MOST APPEARS TO BE DOING CONSIDERABLE WORK."
+    }
+  },
+  "interactions": [
+    {
+      "node": "ch8_pavement_machine",
+      "verb": "use",
+      "item": "timing_clicker",
+      "if": {
+        "has": "timing_clicker",
+        "notFlag": "ch8_pavement_timed"
+      },
+      "to": "ch8_pavement_machine"
+    },
+    {
+      "node": "ch8_neighbor_gate",
+      "verb": "show",
+      "item": "termination_notice",
+      "if": {
+        "has": "termination_notice",
+        "notFlag": "ch8_neighbor_notice_shown"
+      },
+      "to": "ch8_neighbor_gate"
+    },
+    {
+      "node": "ch8_garden",
+      "verb": "use",
+      "item": "desk_plant",
+      "if": {
+        "has": "desk_plant",
+        "notFlag": "ch8_plant_watered"
+      },
+      "to": "ch8_garden"
+    },
+    {
+      "node": "ch8_garden_detector",
+      "verb": "use",
+      "item": "park_maintenance_cloth",
+      "if": {
+        "has": "park_maintenance_cloth",
+        "notFlag": "ch8_garden_sensor_wet"
+      },
+      "to": "ch8_garden_dry"
+    },
+    {
+      "node": "ch8_bottle_return",
+      "verb": "use",
+      "item": "park_boathook",
+      "if": {
+        "has": "park_boathook",
+        "notFlag": "ch8_service_token_taken"
+      },
+      "to": "ch8_token_recovered"
+    },
+    {
+      "node": "ch8_bottle_return",
+      "verb": "use",
+      "item": "ch7_pocket_periscope",
+      "if": {
+        "has": "ch7_pocket_periscope",
+        "notFlag": "ch8_bottle_periscope_done"
+      },
+      "to": "ch8_bottle_return"
+    },
+    {
+      "node": "ch8_post_box",
+      "verb": "show",
+      "item": "property_claim_ticket",
+      "if": {
+        "has": "property_claim_ticket",
+        "notFlag": "ch8_property_forward_requested"
+      },
+      "to": "ch8_post_forward"
+    },
+    {
+      "node": "ch8_bridge_control",
+      "verb": "use",
+      "item": "ch8_local_service_token",
+      "if": {
+        "has": "ch8_local_service_token",
+        "notFlag": "ch8_service_token_spent"
+      },
+      "to": "ch8_bridge_held"
+    },
+    {
+      "node": "ch8_bridge_control",
+      "verb": "use",
+      "item": "ch6_detachable_selector_handle",
+      "if": {
+        "has": "ch6_detachable_selector_handle",
+        "notFlag": "ch8_bridge_handle_attempted"
+      },
+      "check": "ch8_bridge_handle_use"
+    },
+    {
+      "node": "ch8_arrival_record",
+      "verb": "show",
+      "item": "expo_examiner_badge",
+      "if": {
+        "has": "expo_examiner_badge",
+        "notFlag": "ch8_arrival_diagnostic_seen"
+      },
+      "to": "ch8_arrival_record"
+    },
+    {
+      "node": "ch8_arrival_record",
+      "verb": "show",
+      "item": "family_portrait_photo",
+      "if": {
+        "has": "family_portrait_photo",
+        "notFlag": "ch8_showroom_photo_verified"
+      },
+      "to": "ch8_arrival_record"
+    },
+    {
+      "node": "ch8_news_sample",
+      "verb": "use",
+      "item": "ch7_flathead_screwdriver",
+      "if": {
+        "has": "ch7_flathead_screwdriver",
+        "notFlag": "ch8_news_sample_closed"
+      },
+      "check": "ch8_news_screwdriver_use"
+    },
+    {
+      "node": "ch8_news_sample",
+      "verb": "use",
+      "item": "park_teaspoon",
+      "if": {
+        "has": "park_teaspoon",
+        "notFlag": "ch8_news_sample_closed"
+      },
+      "check": "ch8_news_spoon_use"
+    },
+    {
+      "node": "ch8_repair_window",
+      "verb": "show",
+      "item": "broken_property_bits",
+      "if": {
+        "has": "broken_property_bits",
+        "notFlag": "ch8_repair_exchange_done"
+      },
+      "to": "ch8_repair_quote"
+    },
+    {
+      "node": "ch8_repair_window",
+      "verb": "show",
+      "item": "red_stapler",
+      "if": {
+        "has": "red_stapler",
+        "notFlag": "ch8_stapler_origin_checked"
+      },
+      "to": "ch8_repair_window"
+    },
+    {
+      "node": "ch8_refuse_label",
+      "verb": "use",
+      "item": "red_stapler",
+      "if": {
+        "has": "red_stapler",
+        "notFlag": "ch8_refuse_label_fixed"
+      },
+      "to": "ch8_refuse_cleared"
+    },
+    {
+      "node": "ch8_refuse_label",
+      "verb": "use",
+      "item": "ch5_foam_release_cartridge",
+      "if": {
+        "has": "ch5_foam_release_cartridge",
+        "notFlag": "ch8_refuse_foam_cleared"
+      },
+      "to": "ch8_refuse_cleared"
+    },
+    {
+      "node": "ch8_refuse_label",
+      "verb": "use",
+      "item": "ch8_evening_bulletin",
+      "if": {
+        "has": "ch8_evening_bulletin",
+        "notFlag": "ch8_refuse_label_fixed"
+      },
+      "to": "ch8_refuse_paper_offer"
+    },
+    {
+      "node": "ch8_lighting_control",
+      "verb": "use",
+      "item": "rubber_band_ball",
+      "if": {
+        "has": "rubber_band_ball",
+        "notFlag": "ch8_lighting_band_used"
+      },
+      "to": "ch8_lighting_band_offer"
+    },
+    {
+      "node": "ch9_bath",
+      "verb": "use",
+      "item": "park_boathook",
+      "if": {
+        "has": "park_boathook",
+        "notFlag": "ch9_hook_used"
+      },
+      "to": "ch9_plug"
+    },
+    {
+      "node": "ch9_clock",
+      "verb": "use",
+      "item": "ch8_local_service_token",
+      "if": {
+        "has": "ch8_local_service_token",
+        "notFlag": "ch9_token_spent"
+      },
+      "to": "ch9_token_offer"
+    },
+    {
+      "node": "ch9_capsule_focus",
+      "verb": "use",
+      "item": "timing_clicker",
+      "if": {
+        "has": "timing_clicker",
+        "notFlag": "ch9_capsule_timed"
+      },
+      "to": "ch9_capsule_focus"
+    },
+    {
+      "node": "ch9_capsule_read",
+      "verb": "show",
+      "item": "property_claim_ticket",
+      "if": {
+        "has": "property_claim_ticket",
+        "flag": "ch9_forward_claimable",
+        "notFlag": "ch5_property_claim_resolved"
+      },
+      "to": "ch9_home_claim_offer"
+    },
+    {
+      "node": "ch9_refill_focus",
+      "verb": "use",
+      "item": "ch8_household_washer",
+      "if": {
+        "has": "ch8_household_washer",
+        "notFlag": "ch9_washer_installed"
+      },
+      "to": "ch9_refill_repaired"
+    },
+    {
+      "node": "ch9_refill_focus",
+      "verb": "use",
+      "item": "ch6_detachable_selector_handle",
+      "if": {
+        "has": "ch6_detachable_selector_handle"
+      },
+      "to": "ch9_refill_manual"
+    },
+    {
+      "node": "ch9_refill_focus",
+      "verb": "use",
+      "item": "ch7_flathead_screwdriver",
+      "if": {
+        "has": "ch7_flathead_screwdriver",
+        "notFlag": "ch9_refill_screw_attempted"
+      },
+      "check": "ch9_refill_screw_turn_use"
+    },
+    {
+      "node": "ch9_kitchen",
+      "verb": "show",
+      "item": "ch8_evening_bulletin",
+      "if": {
+        "has": "ch8_evening_bulletin",
+        "notFlag": "ch9_bulletin_revisited"
+      },
+      "to": "ch9_kitchen_bulletin"
+    },
+    {
+      "node": "ch9_kitchen",
+      "verb": "use",
+      "item": "desk_plant",
+      "if": {
+        "has": "desk_plant",
+        "notFlag": "ch9_plant_home"
+      },
+      "to": "ch9_kitchen_plant"
+    }
+  ],
+  "fatalities": [
+    {
+      "node": "ch8_f01",
+      "id": "ch8_surface_restored",
+      "title": "SURFACE RESTORED",
+      "description": "Thank you for helping us maintain a uniform pavement.",
+      "button": "BEGIN AGAIN",
+      "status": "owner-approved",
+      "artRef": "neighborhood/ch8_surface_restored",
+      "decision": "retain"
+    },
+    {
+      "node": "ch8_f02",
+      "id": "ch8_deposit_received",
+      "title": "DEPOSIT RECEIVED",
+      "description": "Your container has been accepted. No further action is required.",
+      "button": "BEGIN AGAIN",
+      "status": "owner-approved",
+      "artRef": "neighborhood/ch8_deposit_received",
+      "decision": "retain"
+    },
+    {
+      "node": "ch8_f03",
+      "id": "ch8_no_interruption",
+      "title": "NO INTERRUPTION TO SERVICES",
+      "description": "All municipal utilities are operating normally.",
+      "button": "BEGIN AGAIN",
+      "status": "owner-approved",
+      "artRef": "neighborhood/ch8_no_interruption",
+      "decision": "retain"
+    },
+    {
+      "node": "ch8_f04",
+      "id": "ch8_breaking_news",
+      "title": "BREAKING NEWS",
+      "description": "The evening edition has been delivered.",
+      "button": "BEGIN AGAIN",
+      "status": "owner-approved",
+      "artRef": "neighborhood/ch8_breaking_news",
+      "decision": "ED035 pending narration only"
+    },
+    {
+      "node": "ch9_f01",
+      "id": "ch9_signed_for",
+      "title": "SIGNED FOR",
+      "description": "Your delivery has reached the correct address.",
+      "button": "BEGIN AGAIN",
+      "status": "owner-approved",
+      "artRef": "home/ch9_signed_for",
+      "decision": "retain"
+    }
+  ],
+  "rolls": [
+    {
+      "node": "ch8_pavement_commit",
+      "check": {
+        "id": "ch8_pavement_plate",
+        "sides": 6,
+        "need": 4,
+        "mods": [
+          {
+            "if": {
+              "flag": "ch8_pavement_timed"
+            },
+            "add": 1
+          }
+        ]
+      },
+      "pass": "ch8_pavement_success",
+      "fail": "ch8_f01"
+    },
+    {
+      "node": "ch8_bottle_commit",
+      "check": {
+        "id": "ch8_bottle_token_reach",
+        "sides": 6,
+        "need": 5,
+        "mods": [
+          {
+            "if": {
+              "flag": "ch8_bottle_examined"
+            },
+            "add": 1
+          }
+        ]
+      },
+      "pass": "ch8_token_recovered",
+      "fail": "ch8_f02"
+    },
+    {
+      "node": "ch8_bridge_control",
+      "check": {
+        "id": "ch8_bridge_handle_card",
+        "sides": 6,
+        "need": 3
+      },
+      "pass": "ch8_bridge_held",
+      "fail": "ch8_service_footway"
+    },
+    {
+      "node": "ch8_bridge_control",
+      "check": {
+        "id": "ch8_bridge_handle_use",
+        "sides": 6,
+        "need": 3
+      },
+      "pass": "ch8_bridge_held",
+      "fail": "ch8_service_footway"
+    },
+    {
+      "node": "ch8_bridge_commit",
+      "check": {
+        "id": "ch8_bridge_run",
+        "sides": 6,
+        "need": 4
+      },
+      "pass": "ch8_bridge_ran",
+      "fail": "ch8_f03"
+    },
+    {
+      "node": "ch8_news_sample",
+      "check": {
+        "id": "ch8_news_screwdriver_card",
+        "sides": 6,
+        "need": 2
+      },
+      "pass": "ch8_news_taken",
+      "fail": "ch8_news_missed"
+    },
+    {
+      "node": "ch8_news_sample",
+      "check": {
+        "id": "ch8_news_spoon_card",
+        "sides": 6,
+        "need": 4
+      },
+      "pass": "ch8_news_taken",
+      "fail": "ch8_news_missed"
+    },
+    {
+      "node": "ch8_news_sample",
+      "check": {
+        "id": "ch8_news_screwdriver_use",
+        "sides": 6,
+        "need": 2
+      },
+      "pass": "ch8_news_taken",
+      "fail": "ch8_news_missed"
+    },
+    {
+      "node": "ch8_news_sample",
+      "check": {
+        "id": "ch8_news_spoon_use",
+        "sides": 6,
+        "need": 4
+      },
+      "pass": "ch8_news_taken",
+      "fail": "ch8_news_missed"
+    },
+    {
+      "node": "ch8_news_commit",
+      "check": {
+        "id": "ch8_news_bare_hand",
+        "sides": 6,
+        "need": 5
+      },
+      "pass": "ch8_news_taken",
+      "fail": "ch8_f04"
+    },
+    {
+      "node": "ch9_capsule_commit",
+      "check": {
+        "id": "ch9_capsule_pull",
+        "sides": 6,
+        "need": 4,
+        "mods": [
+          {
+            "if": {
+              "flag": "ch9_capsule_timed"
+            },
+            "add": 1
+          }
+        ]
+      },
+      "pass": "ch9_capsule_read",
+      "fail": "ch9_f01"
+    },
+    {
+      "node": "ch9_home_claim_offer",
+      "check": {
+        "id": "ch9_forwarded_parcel",
+        "sides": 6,
+        "need": 3
+      },
+      "pass": "ch9_home_parcel_intact",
+      "fail": "ch9_home_parcel_broken"
+    },
+    {
+      "node": "ch9_refill_focus",
+      "check": {
+        "id": "ch9_refill_screw_turn",
+        "sides": 6,
+        "need": 4
+      },
+      "pass": "ch9_refill_manual",
+      "fail": "ch9_refill_focus"
+    },
+    {
+      "node": "ch9_refill_focus",
+      "check": {
+        "id": "ch9_refill_screw_turn_use",
+        "sides": 6,
+        "need": 4
+      },
+      "pass": "ch9_refill_manual",
+      "fail": "ch9_refill_focus"
+    }
+  ],
+  "protected": {
+    "ch9_final_clock": {
+      "mode": "focus",
+      "scene": "home/utility_cupboard",
+      "focus": "home/service_clock_final",
+      "objective": "KEEP THE BATHROOM AVAILABLE",
+      "text": [
+        "A fresh notice has appeared in the window of the service clock.",
+        "\n\nREVISED DOMESTIC SERVICE PROFILE\nEMPLOYMENT STATUS: NON-EMPLOYEE\nRESIDENTIAL ARRIVAL: COMPLETE\n\n",
+        "The clock is waiting for the arrival record to be accepted before it puts the revised profile into effect.",
+        {
+          "if": {
+            "flag": "ch8_arrival_disputed"
+          },
+          "desc": "Beneath the notice is the additional line you remember from the terminal down the street."
+        },
+        {
+          "if": {
+            "flag": "ch8_arrival_disputed"
+          },
+          "desc": "\n\nCORRECTION REQUESTED\nAUTOMATIC SERVICES MAY BE SUSPENDED PENDING CORRECTION\n\n"
+        },
+        {
+          "if": {
+            "notFlag": "ch8_arrival_disputed"
+          },
+          "desc": "A small printed instruction says you may suspend automatic services only while an arrival discrepancy is being investigated. No discrepancy is registered."
+        },
+        "You look at the little indicator for the waste outlet. It is trembling."
+      ],
+      "choices": [
+        {
+          "id": "suspend",
+          "kind": "action",
+          "text": "SUSPEND AUTOMATIC SERVICES PENDING CORRECTION.",
+          "to": "ch9_ending_private",
+          "if": {
+            "flag": "ch8_arrival_disputed"
+          },
+          "effects": {
+            "set": {
+              "ch9_ending": "private",
+              "ch9_automatic_services_suspended": true
+            }
+          },
+          "result": [
+            "\n\nAUTOMATIC SERVICES SUSPENDED\nMANUAL HOUSEHOLD OPERATIONS AVAILABLE\n\n",
+            "The indicator stops moving. The waste outlet stays open. For the first time, the service clock goes completely quiet."
+          ]
+        },
+        {
+          "id": "accept",
+          "kind": "action",
+          "text": "ACCEPT THE RECORDED ARRIVAL.",
+          "to": "ch9_ending_frustrated",
+          "effects": {
+            "set": {
+              "ch9_ending": "frustrated"
+            }
+          },
+          "result": [
+            "The clock rings a little bell and prints a fresh allocation slip.",
+            "\n\nTODAY'S LEISURE ALLOCATION: COMPLETE\nBATHROOM CLOSED FOR AUTOMATIC CLEANING\n\n",
+            "The indicator moves all the way to CLOSED. The familiar rumble begins beneath the floor."
+          ]
+        }
+      ]
+    },
+    "ch9_ending_private": {
+      "mode": "narrative",
+      "scene": "home/entrance_hall",
+      "text": [
+        "You go back to the bathroom.",
+        "You step inside and close the door behind you.",
+        "Six seconds pass.",
+        "No bells. No instructions.",
+        "Nobody applauds."
+      ],
+      "choices": [
+        {
+          "id": "begin_again",
+          "kind": "system",
+          "text": "BEGIN AGAIN",
+          "restart": true
+        }
+      ],
+      "end": true,
+      "hold": {
+        "after": "Six seconds pass.",
+        "ms": 6000
+      }
+    },
+    "ch9_ending_frustrated": {
+      "mode": "narrative",
+      "scene": "home/bathroom",
+      "text": [
+        "You get back to the bathroom just as the brass collars turn the bath taps on.",
+        "A wave rises in the toilet bowl. It reaches the rim.",
+        "You put the lid down.",
+        "You read the last line of the allocation slip.",
+        "\n\nALTERNATIVE SANITARY FACILITIES AVAILABLE\nAT YOUR PLACE OF EMPLOYMENT\n\n",
+        "You sit on the edge of the bath.",
+        "You no longer have a place of employment."
+      ],
+      "choices": [
+        {
+          "id": "begin_again",
+          "kind": "system",
+          "text": "BEGIN AGAIN",
+          "restart": true
+        }
+      ],
+      "end": true
+    }
+  },
+  "gates": [
+    "ch8_arrival_correction"
+  ],
+  "variants": {
+    "ch8_pavement_information": [
+      [
+        "ch8_pavement_information.choices.0",
+        {
+          "notFlag": "ch8_pavement_replacement_asked"
+        }
+      ],
+      [
+        "ch8_pavement_information.choices.1",
+        {
+          "notFlag": "ch8_pavement_access_asked"
+        }
+      ],
+      [
+        "ch8_pavement_information.choices.2",
+        {
+          "flag": "ch8_pavement_access_asked"
+        }
+      ],
+      [
+        "ch8_pavement_information.choices.3",
+        {
+          "flag": "ch8_pavement_access_asked"
+        }
+      ]
+    ],
+    "ch8_pavement_machine": [
+      [
+        "ch8_pavement_machine.choices.4",
+        {
+          "has": "timing_clicker",
+          "notFlag": "ch8_pavement_timed"
+        }
+      ],
+      [
+        "ch8_pavement_machine.use.timing_clicker",
+        {
+          "has": "timing_clicker",
+          "notFlag": "ch8_pavement_timed"
+        }
+      ]
+    ],
+    "ch8_pavement_commit": [
+      [
+        "ch8_pavement_commit.choices.0",
+        {
+          "notFlag": "ch8_pavement_attempted"
+        }
+      ],
+      [
+        "ch8_pavement_commit.choices.0.check.mods.0",
+        {
+          "flag": "ch8_pavement_timed"
+        }
+      ]
+    ],
+    "ch8_neighbor_gate": [
+      [
+        "ch8_neighbor_gate.choices.1",
+        {
+          "notFlag": "ch8_neighbor_told_job"
+        }
+      ],
+      [
+        "ch8_neighbor_gate.choices.2",
+        {
+          "notFlag": "ch8_neighbor_bathroom_asked"
+        }
+      ],
+      [
+        "ch8_neighbor_gate.choices.3",
+        {
+          "has": "termination_notice",
+          "notFlag": "ch8_neighbor_notice_shown"
+        }
+      ],
+      [
+        "ch8_neighbor_gate.choices.3.result.1",
+        {
+          "flagIs": [
+            "termination_status",
+            "disputed"
+          ]
+        }
+      ],
+      [
+        "ch8_neighbor_gate.choices.3.result.2",
+        {
+          "flagIs": [
+            "termination_status",
+            "acknowledged"
+          ]
+        }
+      ],
+      [
+        "ch8_neighbor_gate.show.termination_notice",
+        {
+          "has": "termination_notice",
+          "notFlag": "ch8_neighbor_notice_shown"
+        }
+      ],
+      [
+        "ch8_neighbor_gate.show.termination_notice.result.1",
+        {
+          "flagIs": [
+            "termination_status",
+            "disputed"
+          ]
+        }
+      ],
+      [
+        "ch8_neighbor_gate.show.termination_notice.result.2",
+        {
+          "flagIs": [
+            "termination_status",
+            "acknowledged"
+          ]
+        }
+      ]
+    ],
+    "ch8_garden": [
+      [
+        "ch8_garden.choices.2",
+        {
+          "has": "desk_plant",
+          "notFlag": "ch8_plant_watered"
+        }
+      ],
+      [
+        "ch8_garden.use.desk_plant",
+        {
+          "has": "desk_plant",
+          "notFlag": "ch8_plant_watered"
+        }
+      ]
+    ],
+    "ch8_garden_detector": [
+      [
+        "ch8_garden_detector.choices.0",
+        {
+          "has": "park_maintenance_cloth",
+          "notFlag": "ch8_garden_sensor_wet"
+        }
+      ],
+      [
+        "ch8_garden_detector.use.park_maintenance_cloth",
+        {
+          "has": "park_maintenance_cloth",
+          "notFlag": "ch8_garden_sensor_wet"
+        }
+      ]
+    ],
+    "ch8_shops_approach": [
+      [
+        "ch8_shops_approach.text.0",
+        {
+          "flagIs": [
+            "ch8_opening_route",
+            "garden_wet"
+          ]
+        }
+      ],
+      [
+        "ch8_shops_approach.text.1",
+        {
+          "flagIs": [
+            "ch8_opening_route",
+            "garden_dry"
+          ]
+        }
+      ],
+      [
+        "ch8_shops_approach.text.2",
+        {
+          "flagIs": [
+            "ch8_opening_route",
+            "pavement_shortcut"
+          ]
+        }
+      ]
+    ],
+    "ch8_grocer": [
+      [
+        "ch8_grocer.choices.0",
+        {
+          "notFlag": "ch8_grocer_account_checked"
+        }
+      ]
+    ],
+    "ch8_grocer_account": [
+      [
+        "ch8_grocer_account.text.3",
+        {
+          "flag": "ch7_bus_fare_recorded"
+        }
+      ]
+    ],
+    "ch8_bottle_return": [
+      [
+        "ch8_bottle_return.text.3",
+        {
+          "notFlag": "ch8_service_token_taken"
+        }
+      ],
+      [
+        "ch8_bottle_return.text.4",
+        {
+          "flag": "ch8_service_token_taken"
+        }
+      ],
+      [
+        "ch8_bottle_return.choices.0",
+        {
+          "notFlag": "ch8_service_token_taken"
+        }
+      ],
+      [
+        "ch8_bottle_return.choices.1",
+        {
+          "has": "park_boathook",
+          "notFlag": "ch8_service_token_taken"
+        }
+      ],
+      [
+        "ch8_bottle_return.choices.2",
+        {
+          "has": "ch7_pocket_periscope",
+          "notFlag": "ch8_bottle_periscope_done"
+        }
+      ],
+      [
+        "ch8_bottle_return.use.park_boathook",
+        {
+          "has": "park_boathook",
+          "notFlag": "ch8_service_token_taken"
+        }
+      ],
+      [
+        "ch8_bottle_return.use.ch7_pocket_periscope",
+        {
+          "has": "ch7_pocket_periscope",
+          "notFlag": "ch8_bottle_periscope_done"
+        }
+      ]
+    ],
+    "ch8_bottle_commit": [
+      [
+        "ch8_bottle_commit.choices.0",
+        {
+          "notFlag": "ch8_bottle_reach_attempted"
+        }
+      ],
+      [
+        "ch8_bottle_commit.choices.0.check.mods.0",
+        {
+          "flag": "ch8_bottle_examined"
+        }
+      ]
+    ],
+    "ch8_post_box": [
+      [
+        "ch8_post_box.text.4",
+        {
+          "flag": "ch8_property_forward_requested"
+        }
+      ],
+      [
+        "ch8_post_box.choices.0",
+        {
+          "has": "property_claim_ticket",
+          "notFlag": "ch8_property_forward_requested"
+        }
+      ],
+      [
+        "ch8_post_box.show.property_claim_ticket",
+        {
+          "has": "property_claim_ticket",
+          "notFlag": "ch8_property_forward_requested"
+        }
+      ]
+    ],
+    "ch8_post_forward": [
+      [
+        "ch8_post_forward.choices.0",
+        {
+          "notFlag": "ch8_property_forward_requested"
+        }
+      ]
+    ],
+    "ch8_utility_crossing": [
+      [
+        "ch8_utility_crossing.choices.0",
+        {
+          "notFlag": "ch8_bridge_waited"
+        }
+      ]
+    ],
+    "ch8_bridge_control": [
+      [
+        "ch8_bridge_control.choices.0",
+        {
+          "has": "ch8_local_service_token",
+          "notFlag": "ch8_service_token_spent"
+        }
+      ],
+      [
+        "ch8_bridge_control.choices.1",
+        {
+          "has": "ch6_detachable_selector_handle",
+          "notFlag": "ch8_bridge_handle_attempted"
+        }
+      ],
+      [
+        "ch8_bridge_control.use.ch8_local_service_token",
+        {
+          "has": "ch8_local_service_token",
+          "notFlag": "ch8_service_token_spent"
+        }
+      ],
+      [
+        "ch8_bridge_control.use.ch6_detachable_selector_handle",
+        {
+          "has": "ch6_detachable_selector_handle",
+          "notFlag": "ch8_bridge_handle_attempted"
+        }
+      ]
+    ],
+    "ch8_bridge_held": [
+      [
+        "ch8_bridge_held.choices.0.effects.0",
+        {
+          "flagIs": [
+            "ch8_bridge_mode",
+            "token"
+          ]
+        }
+      ],
+      [
+        "ch8_bridge_held.choices.0.effects.1",
+        {
+          "flagIs": [
+            "ch8_bridge_mode",
+            "handle"
+          ]
+        }
+      ]
+    ],
+    "ch8_bridge_commit": [
+      [
+        "ch8_bridge_commit.choices.0",
+        {
+          "notFlag": "ch8_bridge_run_attempted"
+        }
+      ]
+    ],
+    "ch8_service_indicators": [
+      [
+        "ch8_service_indicators.choices.0",
+        {
+          "notFlag": "ch8_convenience_pipe_checked"
+        }
+      ]
+    ],
+    "ch8_residential_lane": [
+      [
+        "ch8_residential_lane.text.0",
+        {
+          "flagIs": [
+            "ch8_utility_route",
+            "token"
+          ]
+        }
+      ],
+      [
+        "ch8_residential_lane.text.1",
+        {
+          "flagIs": [
+            "ch8_utility_route",
+            "handle"
+          ]
+        }
+      ],
+      [
+        "ch8_residential_lane.text.2",
+        {
+          "flagIs": [
+            "ch8_utility_route",
+            "bridge_run"
+          ]
+        }
+      ]
+    ],
+    "ch8_arrival_record": [
+      [
+        "ch8_arrival_record.choices.0",
+        {
+          "notFlag": "ch8_arrival_not_yet_pressed"
+        }
+      ],
+      [
+        "ch8_arrival_record.choices.1",
+        {
+          "notFlag": "ch8_arrival_disputed"
+        }
+      ],
+      [
+        "ch8_arrival_record.choices.2",
+        {
+          "has": "expo_examiner_badge",
+          "notFlag": "ch8_arrival_diagnostic_seen"
+        }
+      ],
+      [
+        "ch8_arrival_record.choices.3",
+        {
+          "has": "family_portrait_photo",
+          "notFlag": "ch8_showroom_photo_verified"
+        }
+      ],
+      [
+        "ch8_arrival_record.choices.4",
+        {
+          "flag": "ch8_property_forward_requested",
+          "notFlag": "ch8_forward_status_checked"
+        }
+      ],
+      [
+        "ch8_arrival_record.show.expo_examiner_badge",
+        {
+          "has": "expo_examiner_badge",
+          "notFlag": "ch8_arrival_diagnostic_seen"
+        }
+      ],
+      [
+        "ch8_arrival_record.show.family_portrait_photo",
+        {
+          "has": "family_portrait_photo",
+          "notFlag": "ch8_showroom_photo_verified"
+        }
+      ]
+    ],
+    "ch8_news_distributor": [
+      [
+        "ch8_news_distributor.choices.1",
+        {
+          "notFlag": "ch8_news_sample_closed"
+        }
+      ]
+    ],
+    "ch8_news_headline": [
+      [
+        "ch8_news_headline.choices.0",
+        {
+          "notFlag": "ch8_news_sample_closed"
+        }
+      ]
+    ],
+    "ch8_news_sample": [
+      [
+        "ch8_news_sample.choices.0",
+        {
+          "has": "ch7_flathead_screwdriver",
+          "notFlag": "ch8_news_sample_closed"
+        }
+      ],
+      [
+        "ch8_news_sample.choices.1",
+        {
+          "has": "park_teaspoon",
+          "notFlag": "ch8_news_sample_closed"
+        }
+      ],
+      [
+        "ch8_news_sample.choices.2",
+        {
+          "notFlag": "ch8_news_sample_closed"
+        }
+      ],
+      [
+        "ch8_news_sample.use.ch7_flathead_screwdriver",
+        {
+          "has": "ch7_flathead_screwdriver",
+          "notFlag": "ch8_news_sample_closed"
+        }
+      ],
+      [
+        "ch8_news_sample.use.park_teaspoon",
+        {
+          "has": "park_teaspoon",
+          "notFlag": "ch8_news_sample_closed"
+        }
+      ]
+    ],
+    "ch8_news_commit": [
+      [
+        "ch8_news_commit.choices.0",
+        {
+          "notFlag": "ch8_news_sample_closed"
+        }
+      ]
+    ],
+    "ch8_repair_window": [
+      [
+        "ch8_repair_window.choices.0",
+        {
+          "has": "broken_property_bits",
+          "notFlag": "ch8_repair_exchange_done"
+        }
+      ],
+      [
+        "ch8_repair_window.choices.1",
+        {
+          "has": "red_stapler",
+          "notFlag": "ch8_stapler_origin_checked"
+        }
+      ],
+      [
+        "ch8_repair_window.show.broken_property_bits",
+        {
+          "has": "broken_property_bits",
+          "notFlag": "ch8_repair_exchange_done"
+        }
+      ],
+      [
+        "ch8_repair_window.show.red_stapler",
+        {
+          "has": "red_stapler",
+          "notFlag": "ch8_stapler_origin_checked"
+        }
+      ]
+    ],
+    "ch8_repair_quote": [
+      [
+        "ch8_repair_quote.choices.0",
+        {
+          "has": "broken_property_bits",
+          "notFlag": "ch8_repair_exchange_done"
+        }
+      ]
+    ],
+    "ch8_refuse_label": [
+      [
+        "ch8_refuse_label.choices.0",
+        {
+          "notFlag": "ch8_refuse_fold_tried"
+        }
+      ],
+      [
+        "ch8_refuse_label.choices.1",
+        {
+          "has": "red_stapler",
+          "notFlag": "ch8_refuse_label_fixed"
+        }
+      ],
+      [
+        "ch8_refuse_label.choices.2",
+        {
+          "has": "ch5_foam_release_cartridge",
+          "notFlag": "ch8_refuse_foam_cleared"
+        }
+      ],
+      [
+        "ch8_refuse_label.choices.3",
+        {
+          "has": "ch8_evening_bulletin",
+          "notFlag": "ch8_refuse_label_fixed"
+        }
+      ],
+      [
+        "ch8_refuse_label.use.red_stapler",
+        {
+          "has": "red_stapler",
+          "notFlag": "ch8_refuse_label_fixed"
+        }
+      ],
+      [
+        "ch8_refuse_label.use.ch5_foam_release_cartridge",
+        {
+          "has": "ch5_foam_release_cartridge",
+          "notFlag": "ch8_refuse_foam_cleared"
+        }
+      ],
+      [
+        "ch8_refuse_label.use.ch8_evening_bulletin",
+        {
+          "has": "ch8_evening_bulletin",
+          "notFlag": "ch8_refuse_label_fixed"
+        }
+      ]
+    ],
+    "ch8_refuse_paper_offer": [
+      [
+        "ch8_refuse_paper_offer.choices.0",
+        {
+          "has": "ch8_evening_bulletin",
+          "notFlag": "ch8_refuse_label_fixed"
+        }
+      ]
+    ],
+    "ch8_refuse_cleared": [
+      [
+        "ch8_refuse_cleared.text.0",
+        {
+          "flag": "ch8_refuse_label_fixed"
+        }
+      ],
+      [
+        "ch8_refuse_cleared.text.1",
+        {
+          "flag": "ch8_refuse_foam_cleared"
+        }
+      ]
+    ],
+    "ch8_last_houses": [
+      [
+        "ch8_last_houses.text.0",
+        {
+          "flag": "ch8_repair_exchange_done"
+        }
+      ],
+      [
+        "ch8_last_houses.text.1",
+        {
+          "flagIs": [
+            "ch8_refuse_route",
+            "stapler"
+          ]
+        }
+      ]
+    ],
+    "ch8_lighting_control": [
+      [
+        "ch8_lighting_control.choices.0",
+        {
+          "notFlag": "ch8_lighting_tested"
+        }
+      ],
+      [
+        "ch8_lighting_control.choices.1",
+        {
+          "has": "rubber_band_ball",
+          "notFlag": "ch8_lighting_band_used"
+        }
+      ],
+      [
+        "ch8_lighting_control.use.rubber_band_ball",
+        {
+          "has": "rubber_band_ball",
+          "notFlag": "ch8_lighting_band_used"
+        }
+      ]
+    ],
+    "ch8_lighting_band_offer": [
+      [
+        "ch8_lighting_band_offer.choices.0",
+        {
+          "has": "rubber_band_ball",
+          "notFlag": "ch8_lighting_band_used"
+        }
+      ]
+    ],
+    "ch8_lighting_passed": [
+      [
+        "ch8_lighting_passed.text.0",
+        {
+          "flagIs": [
+            "ch8_lighting_route",
+            "band"
+          ]
+        }
+      ],
+      [
+        "ch8_lighting_passed.text.1",
+        {
+          "flagIs": [
+            "ch8_lighting_route",
+            "ordinary"
+          ]
+        }
+      ]
+    ],
+    "ch8_front_door": [
+      [
+        "ch8_front_door.text.2",
+        {
+          "flag": "ch8_arrival_record_seen"
+        }
+      ],
+      [
+        "ch8_front_door.text.3",
+        {
+          "has": "desk_plant",
+          "flag": "ch8_plant_watered"
+        }
+      ]
+    ],
+    "ch9_hall": [
+      [
+        "ch9_hall.choices.1",
+        {
+          "notFlag": "ch9_hall_notice_read"
+        }
+      ]
+    ],
+    "ch9_hall_notice": [
+      [
+        "ch9_hall_notice.text.5",
+        {
+          "flag": "ch8_arrival_record_seen"
+        }
+      ],
+      [
+        "ch9_hall_notice.text.6",
+        {
+          "flag": "ch8_arrival_disputed"
+        }
+      ]
+    ],
+    "ch9_bath": [
+      [
+        "ch9_bath.choices.1",
+        {
+          "has": "park_boathook",
+          "notFlag": "ch9_hook_used"
+        }
+      ],
+      [
+        "ch9_bath.use.park_boathook",
+        {
+          "has": "park_boathook",
+          "notFlag": "ch9_hook_used"
+        }
+      ]
+    ],
+    "ch9_plug": [
+      [
+        "ch9_plug.text.0",
+        {
+          "flag": "ch9_hook_used"
+        }
+      ],
+      [
+        "ch9_plug.text.1",
+        {
+          "notFlag": "ch9_hook_used"
+        }
+      ]
+    ],
+    "ch9_cupboard": [
+      [
+        "ch9_cupboard.text.3",
+        {
+          "flag": "ch8_arrival_record_seen"
+        }
+      ],
+      [
+        "ch9_cupboard.choices.1",
+        {
+          "notFlag": "ch9_roll_read"
+        }
+      ]
+    ],
+    "ch9_roll": [
+      [
+        "ch9_roll.text.1",
+        {
+          "flag": "ch9_hall_notice_read"
+        }
+      ]
+    ],
+    "ch9_clock": [
+      [
+        "ch9_clock.choices.0",
+        {
+          "notFlag": "ch9_finished_tried"
+        }
+      ],
+      [
+        "ch9_clock.choices.2",
+        {
+          "has": "ch8_local_service_token",
+          "notFlag": "ch9_token_spent"
+        }
+      ],
+      [
+        "ch9_clock.use.ch8_local_service_token",
+        {
+          "has": "ch8_local_service_token",
+          "notFlag": "ch9_token_spent"
+        }
+      ]
+    ],
+    "ch9_token_offer": [
+      [
+        "ch9_token_offer.choices.0",
+        {
+          "has": "ch8_local_service_token",
+          "notFlag": "ch9_token_spent"
+        }
+      ]
+    ],
+    "ch9_capsule_focus": [
+      [
+        "ch9_capsule_focus.choices.0",
+        {
+          "notFlag": "ch9_capsule_attempted"
+        }
+      ],
+      [
+        "ch9_capsule_focus.choices.1",
+        {
+          "has": "timing_clicker",
+          "notFlag": "ch9_capsule_timed"
+        }
+      ],
+      [
+        "ch9_capsule_focus.use.timing_clicker",
+        {
+          "has": "timing_clicker",
+          "notFlag": "ch9_capsule_timed"
+        }
+      ]
+    ],
+    "ch9_capsule_commit": [
+      [
+        "ch9_capsule_commit.choices.0",
+        {
+          "notFlag": "ch9_capsule_attempted"
+        }
+      ],
+      [
+        "ch9_capsule_commit.choices.0.check.mods.0",
+        {
+          "flag": "ch9_capsule_timed"
+        }
+      ]
+    ],
+    "ch9_capsule_read": [
+      [
+        "ch9_capsule_read.effects.1",
+        {
+          "flag": "ch8_property_forward_requested",
+          "has": "property_claim_ticket",
+          "notFlag": "ch5_property_claim_resolved",
+          "flagIs": [
+            "property_record",
+            "stored_all"
+          ]
+        }
+      ],
+      [
+        "ch9_capsule_read.effects.2",
+        {
+          "flag": "ch8_property_forward_requested",
+          "has": "property_claim_ticket",
+          "notFlag": "ch5_property_claim_resolved",
+          "flagIs": [
+            "property_record",
+            "stored_three"
+          ]
+        }
+      ],
+      [
+        "ch9_capsule_read.text.2",
+        {
+          "flag": "ch8_property_forward_requested"
+        }
+      ],
+      [
+        "ch9_capsule_read.text.3",
+        {
+          "notFlag": "ch8_property_forward_requested"
+        }
+      ],
+      [
+        "ch9_capsule_read.text.4",
+        {
+          "flag": "ch9_forward_claimable"
+        }
+      ],
+      [
+        "ch9_capsule_read.choices.0",
+        {
+          "has": "property_claim_ticket",
+          "flag": "ch9_forward_claimable",
+          "notFlag": "ch5_property_claim_resolved"
+        }
+      ],
+      [
+        "ch9_capsule_read.show.property_claim_ticket",
+        {
+          "has": "property_claim_ticket",
+          "flag": "ch9_forward_claimable",
+          "notFlag": "ch5_property_claim_resolved"
+        }
+      ]
+    ],
+    "ch9_home_claim_offer": [
+      [
+        "ch9_home_claim_offer.text.2",
+        {
+          "flag": "ch5_hat_folded",
+          "flagIs": [
+            "ch5_hat_paper",
+            "property_claim_ticket"
+          ]
+        }
+      ],
+      [
+        "ch9_home_claim_offer.choices.0",
+        {
+          "has": "property_claim_ticket",
+          "flag": "ch9_forward_claimable",
+          "notFlag": "ch5_property_claim_resolved"
+        }
+      ],
+      [
+        "ch9_home_claim_offer.choices.0.effects.0",
+        {
+          "flag": "ch5_hat_folded",
+          "flagIs": [
+            "ch5_hat_paper",
+            "property_claim_ticket"
+          ]
+        }
+      ],
+      [
+        "ch9_home_claim_offer.choices.0.pass.result.0",
+        {
+          "flag": "ch9_ticket_unfolded"
+        }
+      ],
+      [
+        "ch9_home_claim_offer.choices.0.fail.result.0",
+        {
+          "flag": "ch9_ticket_unfolded"
+        }
+      ]
+    ],
+    "ch9_home_parcel_intact": [
+      [
+        "ch9_home_parcel_intact.choices.0.effects.1",
+        {
+          "flagIs": [
+            "retained_item",
+            "timing_clicker"
+          ]
+        }
+      ],
+      [
+        "ch9_home_parcel_intact.choices.0.effects.2",
+        {
+          "flagIs": [
+            "retained_item",
+            "desk_plant"
+          ]
+        }
+      ],
+      [
+        "ch9_home_parcel_intact.choices.0.effects.3",
+        {
+          "flagIs": [
+            "retained_item",
+            "red_stapler"
+          ]
+        }
+      ],
+      [
+        "ch9_home_parcel_intact.choices.0.effects.4",
+        {
+          "flagIs": [
+            "retained_item",
+            "rubber_band_ball"
+          ]
+        }
+      ],
+      [
+        "ch9_home_parcel_intact.choices.0.effects.5",
+        {
+          "flag": "ch9_return_timing_clicker",
+          "lacks": "timing_clicker"
+        }
+      ],
+      [
+        "ch9_home_parcel_intact.choices.0.effects.6",
+        {
+          "flag": "ch9_return_desk_plant",
+          "lacks": "desk_plant"
+        }
+      ],
+      [
+        "ch9_home_parcel_intact.choices.0.effects.7",
+        {
+          "flag": "ch9_return_red_stapler",
+          "lacks": "red_stapler"
+        }
+      ],
+      [
+        "ch9_home_parcel_intact.choices.0.effects.8",
+        {
+          "flag": "ch9_return_rubber_band_ball",
+          "lacks": "rubber_band_ball"
+        }
+      ]
+    ],
+    "ch9_home_parcel_broken": [
+      [
+        "ch9_home_parcel_broken.choices.0.effects.0",
+        {
+          "lacks": "broken_property_bits"
+        }
+      ]
+    ],
+    "ch9_post_clear": [
+      [
+        "ch9_post_clear.text.1",
+        {
+          "flag": "ch9_home_parcel_collected",
+          "flagIs": [
+            "ch9_home_parcel_result",
+            "intact"
+          ]
+        }
+      ],
+      [
+        "ch9_post_clear.text.2",
+        {
+          "flag": "ch9_home_parcel_collected",
+          "flagIs": [
+            "ch9_home_parcel_result",
+            "broken"
+          ]
+        }
+      ]
+    ],
+    "ch9_refill_focus": [
+      [
+        "ch9_refill_focus.text.3",
+        {
+          "flag": "ch9_refill_screw_attempted"
+        }
+      ],
+      [
+        "ch9_refill_focus.choices.0",
+        {
+          "has": "ch8_household_washer",
+          "notFlag": "ch9_washer_installed"
+        }
+      ],
+      [
+        "ch9_refill_focus.choices.1",
+        {
+          "has": "ch6_detachable_selector_handle"
+        }
+      ],
+      [
+        "ch9_refill_focus.choices.2",
+        {
+          "has": "ch7_flathead_screwdriver",
+          "notFlag": "ch9_refill_screw_attempted"
+        }
+      ],
+      [
+        "ch9_refill_focus.use.ch8_household_washer",
+        {
+          "has": "ch8_household_washer",
+          "notFlag": "ch9_washer_installed"
+        }
+      ],
+      [
+        "ch9_refill_focus.use.ch6_detachable_selector_handle",
+        {
+          "has": "ch6_detachable_selector_handle"
+        }
+      ],
+      [
+        "ch9_refill_focus.use.ch7_flathead_screwdriver",
+        {
+          "has": "ch7_flathead_screwdriver",
+          "notFlag": "ch9_refill_screw_attempted"
+        }
+      ]
+    ],
+    "ch9_refill_manual": [
+      [
+        "ch9_refill_manual.text.0",
+        {
+          "flagIs": [
+            "ch9_refill_route",
+            "handle"
+          ]
+        }
+      ]
+    ],
+    "ch9_kitchen": [
+      [
+        "ch9_kitchen.text.3",
+        {
+          "has": "desk_plant",
+          "notFlag": "ch9_plant_home"
+        }
+      ],
+      [
+        "ch9_kitchen.text.4",
+        {
+          "has": "ch6_concentrated_emergency_dinner"
+        }
+      ],
+      [
+        "ch9_kitchen.choices.1",
+        {
+          "has": "desk_plant",
+          "notFlag": "ch9_plant_home"
+        }
+      ],
+      [
+        "ch9_kitchen.choices.2",
+        {
+          "has": "ch8_evening_bulletin",
+          "notFlag": "ch9_bulletin_revisited"
+        }
+      ],
+      [
+        "ch9_kitchen.show.ch8_evening_bulletin",
+        {
+          "has": "ch8_evening_bulletin",
+          "notFlag": "ch9_bulletin_revisited"
+        }
+      ],
+      [
+        "ch9_kitchen.use.desk_plant",
+        {
+          "has": "desk_plant",
+          "notFlag": "ch9_plant_home"
+        }
+      ]
+    ],
+    "ch9_kitchen_plant": [
+      [
+        "ch9_kitchen_plant.text.1",
+        {
+          "flag": "plant_named"
+        }
+      ],
+      [
+        "ch9_kitchen_plant.text.2",
+        {
+          "notFlag": "plant_named"
+        }
+      ],
+      [
+        "ch9_kitchen_plant.text.3",
+        {
+          "flag": "ch8_plant_watered"
+        }
+      ]
+    ],
+    "ch9_final_clock": [
+      [
+        "ch9_final_clock.text.3",
+        {
+          "flag": "ch8_arrival_disputed"
+        }
+      ],
+      [
+        "ch9_final_clock.text.4",
+        {
+          "flag": "ch8_arrival_disputed"
+        }
+      ],
+      [
+        "ch9_final_clock.text.5",
+        {
+          "notFlag": "ch8_arrival_disputed"
+        }
+      ],
+      [
+        "ch9_final_clock.choices.0",
+        {
+          "flag": "ch8_arrival_disputed"
+        }
+      ]
+    ]
+  }
+}
