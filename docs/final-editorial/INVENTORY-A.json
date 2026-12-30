@@ -1,0 +1,447 @@
+{
+  "source": "story/items.draft.json",
+  "scope": "Batch A. Slot art identifies item, not fixed position. Explicit key references are discovery aids. Later semantic callbacks pending B-F. No node-local USE in A. See BATCH-A.md for losses and SHOW.",
+  "items": [
+    {
+      "id": "termination_notice",
+      "name": "TERMINATION NOTICE",
+      "acquisition": "Sign or dispute, never decline",
+      "slot": "art/items/Ch0_the_last_good_day/termination_notice_slot.png",
+      "inspectArt": "art/items/Ch0_the_last_good_day/termination_notice_inspect.png",
+      "description": [
+        {
+          "if": {
+            "item": [
+              "termination_notice",
+              "signed"
+            ]
+          },
+          "text": "YOUR PINK CARBON COPY OF A TERMINATION NOTICE. YOUR SIGNATURE IS LEGIBLE, EVEN THROUGH THE SMUDGE. THE FORM STATES THAT RECEIPT DOES NOT MEAN AGREEMENT."
+        },
+        {
+          "if": {
+            "item": [
+              "termination_notice",
+              "under_review"
+            ]
+          },
+          "text": "A PINK CARBON COPY MARKED REVIEW REQUESTED. IT CONFIRMS THAT AN OBJECTION WAS RECEIVED, NOT THAT YOUR JOB IS RESTORED."
+        },
+        {
+          "text": "A PINK TRIPLICATE TERMINATION FORM. THE PAPER IS THIN AND RATHER PROUD OF ITSELF."
+        }
+      ],
+      "read": {
+        "effects": {
+          "mark": [
+            [
+              "termination_notice",
+              "read"
+            ]
+          ]
+        }
+      },
+      "explicitReferences": [
+        "0/drone_presents_notice",
+        "0/reception_opening",
+        "5/ch5_pav_hat_gesture",
+        "5/ch5_pav_hat_options",
+        "5/ch5_pav_hat_paper",
+        "5/ch5_pav_hat_success",
+        "5/ch5_rest_lens",
+        "5/ch5_bin_inspect",
+        "5/ch5_bin_spoon",
+        "7/ch7_arrival",
+        "7/ch7_information",
+        "7/ch7_pneumatic_weigh",
+        "7/ch7_pneumatic_loading",
+        "7/ch7_baggage_attendant",
+        "8/ch8_neighbor_gate"
+      ]
+    },
+    {
+      "id": "timing_clicker",
+      "name": "APPLAUSE TIMING CLICKER",
+      "acquisition": "Inspect sealed box",
+      "slot": "art/items/Ch1_house_of_tomorrow/applause_timing_clicker_slot.png",
+      "inspectArt": "art/items/Ch1_house_of_tomorrow/applause_timing_clicker_inspect.png",
+      "description": "A PALM-SIZED TIMING CLICKER WITH A BAKELITE BUTTON AND A SIX-SECOND DIAL. YOU USED IT TO SET THE LENGTH OF THE COMPANY'S APPLAUSE. IT STILL WORKS.",
+      "read": {
+        "effects": {
+          "mark": [
+            [
+              "timing_clicker",
+              "read"
+            ]
+          ]
+        }
+      },
+      "explicitReferences": [
+        "0/expo_property_counter",
+        "0/expo_choose_one",
+        "0/expo_kept_one",
+        "1/orientation_storage",
+        "1/comfort_offer",
+        "1/storage_cabinet",
+        "2/translator_controls",
+        "2/sabotage_clicker_stalled",
+        "3/human_locomotion",
+        "3/locomotion_pass",
+        "5/ch5_pav_rep_escort_demo",
+        "5/ch5_station_intact",
+        "6/ch6_tray_race",
+        "6/ch6_food_dinner_commit",
+        "6/ch6_scullery_tray",
+        "7/ch7_arrival",
+        "7/ch7_exec_preparation",
+        "7/ch7_manual_reverse",
+        "7/ch7_pneumatic_weigh",
+        "7/ch7_pneumatic_loading",
+        "7/ch7_baggage_attendant",
+        "8/ch8_pavement_machine",
+        "9/ch9_capsule_focus",
+        "9/ch9_home_parcel_intact"
+      ]
+    },
+    {
+      "id": "desk_plant",
+      "name": "SMALL DESK PLANT",
+      "acquisition": "Inspect sealed box",
+      "slot": "art/items/Ch1_house_of_tomorrow/small_desk_plant_slot.png",
+      "inspectArt": "art/items/Ch1_house_of_tomorrow/small_desk_plant_inspect.png",
+      "description": "A SMALL GREEN DESK PLANT IN A WHITE PLASTIC POT. A PENCIL LINE MARKS THE RECOMMENDED WATER LEVEL. NOBODY APPEARS TO HAVE OBSERVED IT.",
+      "read": {
+        "effects": {
+          "mark": [
+            [
+              "desk_plant",
+              "read"
+            ]
+          ]
+        }
+      },
+      "explicitReferences": [
+        "0/expo_property_counter",
+        "0/expo_choose_one",
+        "0/expo_kept_one",
+        "1/orientation_storage",
+        "1/comfort_offer",
+        "1/storage_cabinet",
+        "1/foyer_attempt",
+        "1/plant_adoption",
+        "5/ch5_station_intact",
+        "6/ch6_beverage_rep",
+        "7/ch7_arrival",
+        "7/ch7_pneumatic_weigh",
+        "7/ch7_pneumatic_loading",
+        "7/ch7_baggage_attendant",
+        "8/ch8_garden",
+        "8/ch8_front_door",
+        "9/ch9_home_parcel_intact",
+        "9/ch9_kitchen"
+      ]
+    },
+    {
+      "id": "effects_box_full",
+      "name": "PERSONAL EFFECTS BOX",
+      "acquisition": "Take box at workplace exit",
+      "slot": "art/items/Ch0_the_last_good_day/effects_box_full_slot.png",
+      "inspectArt": "art/items/Ch0_the_last_good_day/effects_box_full_inspect.png",
+      "description": "A SMALL, SEALED CARDBOARD BOX WITH YOUR NAME WRITTEN ON THE SIDE. IT RATTLES SLIGHTLY WHEN MOVED.",
+      "inspect": {
+        "effects": [
+          {
+            "take": [
+              "effects_box_full"
+            ]
+          },
+          {
+            "give": [
+              "effects_box_empty",
+              "timing_clicker",
+              "desk_plant",
+              "red_stapler",
+              "rubber_band_ball"
+            ]
+          },
+          {
+            "set": {
+              "box_unpacked": true
+            }
+          }
+        ],
+        "once": true
+      },
+      "explicitReferences": [
+        "0/personal_effects_handoff",
+        "0/expo_container_check",
+        "7/ch7_arrival",
+        "7/ch7_pneumatic_weigh",
+        "7/ch7_pneumatic_loading",
+        "7/ch7_baggage_attendant"
+      ]
+    },
+    {
+      "id": "effects_box_empty",
+      "name": "EMPTY PERSONAL EFFECTS BOX",
+      "acquisition": "Inspect sealed box",
+      "slot": "art/items/Ch0_the_last_good_day/effects_box_empty_slot.png",
+      "inspectArt": "art/items/Ch0_the_last_good_day/effects_box_empty_inspect.png",
+      "description": "THE SAME CARDBOARD BOX, NOW EMPTY. A STRIP OF TAPE HANGS FROM ONE FLAP. IT IS STILL TECHNICALLY PERSONAL PROPERTY.",
+      "explicitReferences": [
+        "0/expo_container_check",
+        "7/ch7_arrival",
+        "7/ch7_pneumatic_weigh",
+        "7/ch7_pneumatic_loading",
+        "7/ch7_baggage_attendant"
+      ]
+    },
+    {
+      "id": "red_stapler",
+      "name": "RED SWANGLINE STAPLER",
+      "acquisition": "Inspect sealed box",
+      "slot": "art/items/Ch1_house_of_tomorrow/red_swangline_stapler_slot.png",
+      "inspectArt": "art/items/Ch1_house_of_tomorrow/red_swangline_stapler_inspect.png",
+      "description": "A HEAVY RED METAL DESK STAPLER. SWANGLINE IS PRINTED IN SILVER LETTERS ON THE SIDE. NO ONE EVER AGREED WHETHER IT BELONGED TO YOU OR THE OFFICE.",
+      "read": {
+        "effects": {
+          "mark": [
+            [
+              "red_stapler",
+              "read"
+            ]
+          ]
+        }
+      },
+      "explicitReferences": [
+        "0/expo_property_counter",
+        "0/expo_choose_one",
+        "0/expo_kept_one",
+        "1/orientation_storage",
+        "1/comfort_offer",
+        "1/storage_cabinet",
+        "1/chair_locked",
+        "2/gardener_choices",
+        "2/planting_active",
+        "2/reclassification_stapler",
+        "2/translator_controls",
+        "3/record_choices",
+        "4/hotel_auction_chair_lot31",
+        "4/hotel_collection_ring_focus",
+        "5/ch5_pav_demo_mode",
+        "5/ch5_robot_pickup",
+        "5/ch5_station_intact",
+        "6/ch6_refill_table",
+        "7/ch7_arrival",
+        "7/ch7_pneumatic_weigh",
+        "7/ch7_pneumatic_loading",
+        "7/ch7_baggage_attendant",
+        "8/ch8_repair_window",
+        "8/ch8_refuse_label",
+        "9/ch9_home_parcel_intact"
+      ]
+    },
+    {
+      "id": "rubber_band_ball",
+      "name": "RUBBER-BAND BALL",
+      "acquisition": "Inspect sealed box",
+      "slot": "art/items/Ch1_house_of_tomorrow/rubber_band_ball_slot.png",
+      "inspectArt": "art/items/Ch1_house_of_tomorrow/rubber_band_ball_inspect.png",
+      "description": "A DENSE BALL OF OFFICE RUBBER BANDS, WOUND OVER MANY YEARS. YOU CAN'T TELL WHAT ALL THOSE BANDS ARE WOUND AROUND.",
+      "read": {
+        "effects": {
+          "mark": [
+            [
+              "rubber_band_ball",
+              "read"
+            ]
+          ]
+        }
+      },
+      "explicitReferences": [
+        "0/expo_property_counter",
+        "0/expo_choose_one",
+        "1/orientation_storage",
+        "1/comfort_offer",
+        "1/storage_cabinet",
+        "2/translator_controls",
+        "2/sabotage_rubber_stalled",
+        "4/hotel_commodore_bixby",
+        "5/ch5_yard_handler",
+        "5/ch5_yard_lead",
+        "5/ch5_station_intact",
+        "5/fence_release",
+        "6/ch6_food_analyser",
+        "7/ch7_arrival",
+        "7/ch7_exec_preparation",
+        "7/ch7_pneumatic_weigh",
+        "7/ch7_pneumatic_loading",
+        "7/ch7_baggage_attendant",
+        "8/ch8_lighting_control",
+        "8/ch8_lighting_band_offer",
+        "9/ch9_home_parcel_intact"
+      ]
+    },
+    {
+      "id": "property_claim_ticket",
+      "name": "EXPOSITION PROPERTY CLAIM TICKET",
+      "acquisition": "Deposit three or four, never donate or discard sealed",
+      "slot": "art/items/Ch0_the_last_good_day/property_claim_ticket_slot.png",
+      "inspectArt": "art/items/Ch0_the_last_good_day/property_claim_ticket_inspect.png",
+      "description": [
+        {
+          "if": {
+            "flagIs": [
+              "property_record",
+              "stored_all"
+            ]
+          },
+          "text": "AN EXPOSITION OF EVERYTHING PROPERTY CLAIM TICKET. FOUR PERSONAL ARTICLES ARE LISTED AS HELD FOR YOUR CONVENIENCE. COLLECTION: ON DEPARTURE. THE DEPARTURE FIELD IS BLANK."
+        },
+        {
+          "text": "AN EXPOSITION OF EVERYTHING PROPERTY CLAIM TICKET. THREE PERSONAL ARTICLES ARE LISTED AS HELD FOR YOUR CONVENIENCE. COLLECTION: ON DEPARTURE. THE DEPARTURE FIELD IS BLANK."
+        }
+      ],
+      "read": {
+        "effects": {
+          "mark": [
+            [
+              "property_claim_ticket",
+              "read"
+            ]
+          ]
+        }
+      },
+      "explicitReferences": [
+        "0/expo_property_counter",
+        "0/expo_choose_one",
+        "0/reception_opening",
+        "5/ch5_pav_hat_gesture",
+        "5/ch5_pav_hat_options",
+        "5/ch5_pav_hat_paper",
+        "5/ch5_pav_hat_success",
+        "5/ch5_rest_lens",
+        "5/ch5_bin_inspect",
+        "5/ch5_bin_spoon",
+        "5/ch5_bin_show",
+        "5/ch5_property_station",
+        "7/ch7_arrival",
+        "7/ch7_pneumatic_weigh",
+        "7/ch7_pneumatic_loading",
+        "7/ch7_baggage_attendant",
+        "8/ch8_post_box",
+        "9/ch9_capsule_read",
+        "9/ch9_home_claim_offer"
+      ]
+    },
+    {
+      "id": "expo_examiner_badge",
+      "name": "TEMPORARY EXAMINER BADGE",
+      "acquisition": "All four reception approaches",
+      "slot": "art/items/Ch0_the_last_good_day/expo_examiner_badge_slot.png",
+      "inspectArt": "art/items/Ch0_the_last_good_day/expo_examiner_badge_inspect.png",
+      "description": "A PALE BLUE EXPOSITION BADGE EMBOSSED WITH YOUR NAME. BELOW IT: TEMPORARY EXAMINER, OFFICE OF UNVERIFIED CONDITIONS. NO EXPIRATION DATE IS PRINTED.",
+      "read": {
+        "effects": {
+          "mark": [
+            [
+              "expo_examiner_badge",
+              "read"
+            ]
+          ]
+        }
+      },
+      "explicitReferences": [
+        "0/reception_badge_issued",
+        "2/appeal_docket",
+        "2/planting_active",
+        "4/hotel_auction_chair_lot31",
+        "5/ch5_pav_rep_footprints",
+        "5/ch5_pav_rep_hub",
+        "5/ch5_pav_rep_refusal",
+        "5/dispatch_yard",
+        "6/ch6_wc_explain",
+        "6/ch6_wc_compromise",
+        "6/ch6_wc_rule",
+        "6/ch6_wc_cloth",
+        "6/ch6_backstage_passage",
+        "7/ch7_arrival",
+        "7/ch7_pneumatic_weigh",
+        "7/ch7_pneumatic_loading",
+        "7/ch7_baggage_attendant",
+        "8/ch8_arrival_record"
+      ]
+    },
+    {
+      "id": "wc_key",
+      "name": "FACILITIES KEY",
+      "acquisition": "All three appointment responses",
+      "slot": "art/items/Ch0_the_last_good_day/bathroom_pass_slot.png",
+      "inspectArt": "art/items/Ch0_the_last_good_day/bathroom_pass_inspect.png",
+      "description": [
+        {
+          "if": {
+            "itemNot": [
+              "wc_key",
+              "read"
+            ]
+          },
+          "text": "A SMALL KEY ON A WORN FOB, WITH A PAPER TAG TIED THROUGH THE RING. THE TAG HAS BEEN FILLED IN."
+        },
+        {
+          "text": "THE TAG READS:\n\nISSUED TO: EXAMINER, OFFICE OF UNVERIFIED CONDITIONS.\nRETURNED: TODAY, 4:52.\nSIGNED: (A SIGNATURE IN WHAT IS PLAINLY YOUR OWN HANDWRITING.)"
+        }
+      ],
+      "read": {
+        "effects": {
+          "mark": [
+            [
+              "wc_key",
+              "read"
+            ]
+          ]
+        }
+      },
+      "explicitReferences": [
+        "0/reception_directions",
+        "3/attendant_refusal",
+        "4/hotel_restroom_plumber",
+        "6/ch6_wc_revisit",
+        "7/ch7_arrival",
+        "7/ch7_cabinet_locked_view",
+        "7/ch7_pneumatic_weigh",
+        "7/ch7_pneumatic_loading",
+        "7/ch7_baggage_attendant"
+      ]
+    },
+    {
+      "id": "family_portrait_photo",
+      "name": "COMPLIMENTARY FAMILY PORTRAIT",
+      "acquisition": "Automatic at portrait_print",
+      "slot": "art/items/Ch1_house_of_tomorrow/family_portrait_photo_slot.png",
+      "inspectArt": "art/items/Ch1_house_of_tomorrow/family_portrait_photo_inspect.png",
+      "description": "A STIFF SHOWROOM PHOTOGRAPH OF THREE EMPTY CHAIRS. THE CROOKED CAMERA CATCHES PART OF A FOURTH CHAIR AT THE RIGHT EDGE, WITH PART OF YOUR SHIRT, LAP, LEGS AND FORWARD-FACING SHOES. YOUR HEAD IS OUT OF FRAME. THE BACK IS STAMPED OFFICIAL HOUSEHOLD RECORD - COMPLIMENTARY COPY.",
+      "read": {
+        "effects": {
+          "mark": [
+            [
+              "family_portrait_photo",
+              "read"
+            ]
+          ]
+        }
+      },
+      "explicitReferences": [
+        "1/portrait_print",
+        "3/presenter_verification",
+        "5/ch5_rest_lens",
+        "6/ch6_banquet_reception",
+        "7/ch7_arrival",
+        "7/ch7_pneumatic_weigh",
+        "7/ch7_pneumatic_loading",
+        "7/ch7_baggage_attendant",
+        "8/ch8_arrival_record"
+      ]
+    }
+  ]
+}
