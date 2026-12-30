@@ -1,0 +1,349 @@
+{
+  "schema": "ch9-activation-corrections-v1",
+  "about": "Chapter 9 gameplay activation (storyboard docs/161; game docs/119). Undoing the chapter09 corrections rebuilds, byte for byte, the narrative the Chapter 9 artwork was bound for (CH9_APPROVED_ART_BINDINGS.json chapterGitBlob; tools/sync/lib.mjs ch9NarrativeAsBound). Undoing the chapter08 corrections rebuilds the Chapter 8 file of storyboard main, so every Chapter 8 proof keeps holding (lib.mjs ch8NarrativeAsBound undoes this layer first). Three owner rulings of 2026-12-29 are recorded here: two words in two cylinder lines, the six-second hold of ending C, and the bathroom picture kept behind the fatal ending (catalog, below).",
+  "approvedBindings": "docs/chapter-09/artwork/integration-handoff/CH9_APPROVED_ART_BINDINGS.json",
+  "approvedBindingsSHA256": "19e54b76ee7c6de8d9d2db33102f20d69727829c0aa010d6ee91406bb00ff56a",
+  "publishedBefore": {
+    "pullRequest": 104,
+    "commit": "3c353c1d41f82877ab9c9a9ae10bc3b96f88465a",
+    "main": "ef2e7cd09e93ca6b10500a3185adbff51e84e60f",
+    "about": "Storyboard main already registers the 12 approved images (approved, no production path, previews under assets/selected/pending-integration/) and approves the SIGNED FOR popup. This branch keeps those records as published; it adds only what follows."
+  },
+  "chapter09": {
+    "chapter": "story/chapters/chapter-09.draft.json",
+    "narrativeBefore": {
+      "gitBlob": "e46b2bafae03857ef550e08ba308d355c392b763",
+      "sha256": "fc831e3ceda58cdeda50c2de8e100da60887ba6a330eced129d96d18f4c45c9b"
+    },
+    "narrativeAfter": {
+      "gitBlob": "c273e71981175c7d6907f5fcbfed62fce0480e6a",
+      "sha256": "2c2c2abd7f669edb4b5dfa27155796f3b34cd28d3a1a9cff594d2699026b6480"
+    },
+    "corrections": [
+      {
+        "ruling": "Owner authorization 2026-12-29 (Gameplay PMO brief; docs/chapter-09/artwork/integration-handoff/CH9_APPROVED_ART_BINDINGS.json; storyboard docs/161, game docs/119): the gameplay integration consumes Chapter 9, as Chapters 4-8.",
+        "field": "development.notForGameplay",
+        "before": true,
+        "after": false,
+        "text": {
+          "before": "    \"notForGameplay\": true,\n",
+          "after": "    \"notForGameplay\": false,\n"
+        }
+      },
+      {
+        "ruling": "The review checkpoint records the activation. Chapter metadata only.",
+        "field": "development.reviewCheckpoint",
+        "before": "2026-12-29. Nate approved the two surviving endings and the exclusive ch8_arrival_disputed unlock. Complete 09.01–09.26 narrative prepared for storyboard-only review; notForGameplay remains true. No runtime handoff, activation or deployment.",
+        "after": "2026-12-29. Nate approved the two surviving endings and the exclusive ch8_arrival_disputed unlock. Complete 09.01–09.26 narrative prepared for storyboard-only review; notForGameplay remains true. No runtime handoff, activation or deployment. 2026-12-29: notForGameplay lifted on the gameplay integration branch integration/ch09-gameplay-20261229 (docs/161; game docs/119), as for Chapters 4-8. Owner rulings of the same day: the cylinder stands upright in two lines (the approved B02 v02 and B03 artwork), ending C holds for six seconds after \"Six seconds pass.\", and the fatal node keeps the drained bathroom. No other narrative, choice, check or image change.",
+        "text": {
+          "before": "    \"reviewCheckpoint\": \"2026-12-29. Nate approved the two surviving endings and the exclusive ch8_arrival_disputed unlock. Complete 09.01–09.26 narrative prepared for storyboard-only review; notForGameplay remains true. No runtime handoff, activation or deployment.\"\n",
+          "after": "    \"reviewCheckpoint\": \"2026-12-29. Nate approved the two surviving endings and the exclusive ch8_arrival_disputed unlock. Complete 09.01–09.26 narrative prepared for storyboard-only review; notForGameplay remains true. No runtime handoff, activation or deployment. 2026-12-29: notForGameplay lifted on the gameplay integration branch integration/ch09-gameplay-20261229 (docs/161; game docs/119), as for Chapters 4-8. Owner rulings of the same day: the cylinder stands upright in two lines (the approved B02 v02 and B03 artwork), ending C holds for six seconds after \\\"Six seconds pass.\\\", and the fatal node keeps the drained bathroom. No other narrative, choice, check or image change.\"\n"
+        }
+      },
+      {
+        "ruling": "Owner ruling 2026-12-29 (asked by the Gameplay PMO before any prose changed): the approved B02 v02 picture shows the cylinder upright in the bowl water, so \"across\" becomes \"upright in\". Two words; nothing else in the line.",
+        "node": "ch9_capsule",
+        "field": "text.3",
+        "before": "A metal cylinder rises from the opening and lodges across the bowl. You recognize the Exposition emblem stamped on the end.",
+        "after": "A metal cylinder rises from the opening and lodges upright in the bowl. You recognize the Exposition emblem stamped on the end.",
+        "text": {
+          "before": "        \"A metal cylinder rises from the opening and lodges across the bowl. You recognize the Exposition emblem stamped on the end.\",\n",
+          "after": "        \"A metal cylinder rises from the opening and lodges upright in the bowl. You recognize the Exposition emblem stamped on the end.\",\n"
+        }
+      },
+      {
+        "ruling": "Owner ruling 2026-12-29, as above, for the close-up (approved B03 v01): \"across\" becomes \"upright in\". Two words; nothing else in the line.",
+        "node": "ch9_capsule_focus",
+        "field": "text.1",
+        "before": "It is caught across the white porcelain. The pipe below it keeps producing short, regular thumps.",
+        "after": "It is caught upright in the white porcelain. The pipe below it keeps producing short, regular thumps.",
+        "text": {
+          "before": "        \"It is caught across the white porcelain. The pipe below it keeps producing short, regular thumps.\",\n",
+          "after": "        \"It is caught upright in the white porcelain. The pipe below it keeps producing short, regular thumps.\",\n"
+        }
+      },
+      {
+        "ruling": "Published before this branch by storyboard PR #104 (3c353c1d, main ef2e7cd0): the popup copy is approved verbatim (bindings popupCopy: SIGNED FOR / Your delivery has reached the correct address. / BEGIN AGAIN). Only the status changes, to the Chapters 1-8 value that marks a popup readyForGameplay. Listed here so that undoing this record still rebuilds the narrative the artwork was bound for.",
+        "node": "ch9_f01",
+        "field": "deathPopup.status",
+        "before": "draft",
+        "after": "owner-approved",
+        "text": {
+          "before": "draft",
+          "after": "owner-approved"
+        }
+      },
+      {
+        "ruling": "Published before this branch by storyboard PR #104 (3c353c1d): storyboard-only note recording the approval.",
+        "node": "ch9_f01",
+        "field": "notes",
+        "before": "CH9 review 09-F01 proposed. Pressure launch of document carrier, not a suction/intake death. Candidate aftermath art: ordinary bathroom, cylinder embedded in ceiling with pink slip unrolled, anonymous shoe at edge, no face/body/gore. Popup and art awaiting owner approval.",
+        "after": "CH9 09-F01. Pressure launch of the document carrier. Nate approved D02 v01 and popup copy on 2026-12-29.",
+        "text": {
+          "before": "review 09-F01 proposed. Pressure launch of document carrier, not a suction/intake death. Candidate aftermath art: ordinary bathroom, cylinder embedded in ceiling with pink slip unrolled, anonymous shoe at edge, no face/body/gore. Popup and art awaiting owner approval",
+          "after": "09-F01. Pressure launch of the document carrier. Nate approved D02 v01 and popup copy on 2026-12-29"
+        }
+      },
+      {
+        "ruling": "Sign paragraph (the owner's Chapter 8 typography ruling of 2026-12-27, docs/159 section 6: a standalone sign is its own paragraph). The three status lines of the household notice ended without a blank line, so the last of them ran into the narration after it. Two line breaks are added at the end of the sign; no word, capital, punctuation mark or line break inside it changes. It was the only one of the chapter's 32 signs not already set apart.",
+        "node": "ch9_hall_notice",
+        "field": "text.2",
+        "before": "EMPLOYMENT STATUS: NON-EMPLOYEE\nANTICIPATED TIME AT HOME: INCREASED\nREVISED DOMESTIC SERVICE ALLOCATION: PENDING",
+        "after": "EMPLOYMENT STATUS: NON-EMPLOYEE\nANTICIPATED TIME AT HOME: INCREASED\nREVISED DOMESTIC SERVICE ALLOCATION: PENDING\n\n",
+        "text": {
+          "before": "        \"EMPLOYMENT STATUS: NON-EMPLOYEE\\nANTICIPATED TIME AT HOME: INCREASED\\nREVISED DOMESTIC SERVICE ALLOCATION: PENDING\",\n",
+          "after": "        \"EMPLOYMENT STATUS: NON-EMPLOYEE\\nANTICIPATED TIME AT HOME: INCREASED\\nREVISED DOMESTIC SERVICE ALLOCATION: PENDING\\n\\n\",\n"
+        }
+      },
+      {
+        "ruling": "Game importer contract (game docs/119 section 3), found by the first validating build; no word, condition, effect, target or roll changes. A check id belongs to one card or gesture (the Chapter 8 form: ch8_bridge_handle_card / _use). The USE FLATHEAD SCREWDRIVER gesture shared its card's id; it gets its own. Only one of the two can ever be rolled, because both set ch9_refill_screw_attempted first.",
+        "node": "ch9_refill_focus",
+        "field": "use.ch7_flathead_screwdriver.check.id",
+        "before": "ch9_refill_screw_turn",
+        "after": "ch9_refill_screw_turn_use",
+        "text": {
+          "before": "          \"kind\": \"action\",\n          \"if\": {\n            \"has\": \"ch7_flathead_screwdriver\",\n            \"notFlag\": \"ch9_refill_screw_attempted\"\n          },\n          \"effects\": {\n            \"set\": {\n              \"ch9_refill_screw_attempted\": true\n            }\n          },\n          \"check\": {\n            \"id\": \"ch9_refill_screw_turn\",\n            \"sides\": 6,\n            \"need\": 4\n          },\n          \"pass\": {\n            \"to\": \"ch9_refill_manual\",\n            \"effects\": {\n              \"set\": {\n                \"ch9_refill_route\": \"screwdriver\"\n              }\n            },\n            \"result\": [\n",
+          "after": "          \"kind\": \"action\",\n          \"if\": {\n            \"has\": \"ch7_flathead_screwdriver\",\n            \"notFlag\": \"ch9_refill_screw_attempted\"\n          },\n          \"effects\": {\n            \"set\": {\n              \"ch9_refill_screw_attempted\": true\n            }\n          },\n          \"check\": {\n            \"id\": \"ch9_refill_screw_turn_use\",\n            \"sides\": 6,\n            \"need\": 4\n          },\n          \"pass\": {\n            \"to\": \"ch9_refill_manual\",\n            \"effects\": {\n              \"set\": {\n                \"ch9_refill_route\": \"screwdriver\"\n              }\n            },\n            \"result\": [\n"
+        }
+      },
+      {
+        "ruling": "Game importer contract (game docs/119 section 3), found by the first validating build; no word, condition, effect, target or roll changes. A choice with a check carries its result inside pass and fail. REDEEM YOUR CLAIM TICKET had its one conditional result line (the unfolded paper hat) beside the check; the same line now sits in both outcomes, so it is shown exactly when it was.",
+        "node": "ch9_home_claim_offer",
+        "field": "choices.0",
+        "before": {
+          "id": "redeem",
+          "kind": "action",
+          "text": "REDEEM YOUR CLAIM TICKET.",
+          "if": {
+            "has": "property_claim_ticket",
+            "flag": "ch9_forward_claimable",
+            "notFlag": "ch5_property_claim_resolved"
+          },
+          "effects": [
+            {
+              "if": {
+                "flag": "ch5_hat_folded",
+                "flagIs": [
+                  "ch5_hat_paper",
+                  "property_claim_ticket"
+                ]
+              },
+              "set": {
+                "ch5_hat_folded": false,
+                "ch5_hat_paper": false,
+                "ch9_ticket_unfolded": true
+              }
+            },
+            {
+              "take": [
+                "property_claim_ticket"
+              ],
+              "set": {
+                "ch9_home_claim_resolved": true,
+                "ch9_forward_claimable": false
+              }
+            }
+          ],
+          "check": {
+            "id": "ch9_forwarded_parcel",
+            "sides": 6,
+            "need": 3
+          },
+          "pass": {
+            "to": "ch9_home_parcel_intact",
+            "effects": {
+              "set": {
+                "ch9_home_parcel_result": "intact"
+              }
+            }
+          },
+          "fail": {
+            "to": "ch9_home_parcel_broken",
+            "effects": {
+              "set": {
+                "ch9_home_parcel_result": "broken"
+              }
+            }
+          },
+          "result": [
+            {
+              "if": {
+                "flag": "ch9_ticket_unfolded"
+              },
+              "desc": "You unfold the little paper hat and smooth it flat."
+            }
+          ]
+        },
+        "after": {
+          "id": "redeem",
+          "kind": "action",
+          "text": "REDEEM YOUR CLAIM TICKET.",
+          "if": {
+            "has": "property_claim_ticket",
+            "flag": "ch9_forward_claimable",
+            "notFlag": "ch5_property_claim_resolved"
+          },
+          "effects": [
+            {
+              "if": {
+                "flag": "ch5_hat_folded",
+                "flagIs": [
+                  "ch5_hat_paper",
+                  "property_claim_ticket"
+                ]
+              },
+              "set": {
+                "ch5_hat_folded": false,
+                "ch5_hat_paper": false,
+                "ch9_ticket_unfolded": true
+              }
+            },
+            {
+              "take": [
+                "property_claim_ticket"
+              ],
+              "set": {
+                "ch9_home_claim_resolved": true,
+                "ch9_forward_claimable": false
+              }
+            }
+          ],
+          "check": {
+            "id": "ch9_forwarded_parcel",
+            "sides": 6,
+            "need": 3
+          },
+          "pass": {
+            "to": "ch9_home_parcel_intact",
+            "effects": {
+              "set": {
+                "ch9_home_parcel_result": "intact"
+              }
+            },
+            "result": [
+              {
+                "if": {
+                  "flag": "ch9_ticket_unfolded"
+                },
+                "desc": "You unfold the little paper hat and smooth it flat."
+              }
+            ]
+          },
+          "fail": {
+            "to": "ch9_home_parcel_broken",
+            "effects": {
+              "set": {
+                "ch9_home_parcel_result": "broken"
+              }
+            },
+            "result": [
+              {
+                "if": {
+                  "flag": "ch9_ticket_unfolded"
+                },
+                "desc": "You unfold the little paper hat and smooth it flat."
+              }
+            ]
+          }
+        },
+        "text": {
+          "before": "\n          },\n          \"fail\": {\n            \"to\": \"ch9_home_parcel_broken\",\n            \"effects\": {\n              \"set\": {\n                \"ch9_home_parcel_result\": \"broken\"\n              }\n            }\n          },\n          \"result\": [\n            {\n              \"if\": {\n                \"flag\": \"ch9_ticket_unfolded\"\n              },\n              \"desc\": \"You unfold the little paper hat and smooth it flat.\"\n            }\n          ]",
+          "after": ",\n            \"result\": [\n              {\n                \"if\": {\n                  \"flag\": \"ch9_ticket_unfolded\"\n                },\n                \"desc\": \"You unfold the little paper hat and smooth it flat.\"\n              }\n            ]\n          },\n          \"fail\": {\n            \"to\": \"ch9_home_parcel_broken\",\n            \"effects\": {\n              \"set\": {\n                \"ch9_home_parcel_result\": \"broken\"\n              }\n            },\n            \"result\": [\n              {\n                \"if\": {\n                  \"flag\": \"ch9_ticket_unfolded\"\n                },\n                \"desc\": \"You unfold the little paper hat and smooth it flat.\"\n              }\n            ]\n          }"
+        }
+      },
+      {
+        "ruling": "Owner ruling 2026-12-29: ending C presents its six seconds of silence as a real six-second hold. After the line \"Six seconds pass.\" has been typed, the presentation stays still for 6000 ms before the text that follows it. A presentation field (story/sync-contract.json runtimeFields.node `hold`); no word of the ending changes.",
+        "node": "ch9_ending_private",
+        "field": "hold",
+        "after": {
+          "after": "Six seconds pass.",
+          "ms": 6000
+        },
+        "text": {
+          "before": "      \"notes\": \"CH9 review 09.26-G. Owner-approved good surviving ending C: private ambiguous ellipsis; no flush, explicit relief, satisfaction certification, new interruption or post-ending epilogue. Hallway view of ordinary bathroom door closed; reuse the hall perspective, no player body or new character. End/fade treatment reserved for later Artwork/Gameplay PMO.\"\n",
+          "after": "      \"notes\": \"CH9 review 09.26-G. Owner-approved good surviving ending C: private ambiguous ellipsis; no flush, explicit relief, satisfaction certification, new interruption or post-ending epilogue. Hallway view of ordinary bathroom door closed; reuse the hall perspective, no player body or new character. End/fade treatment reserved for later Artwork/Gameplay PMO.\",\n      \"hold\": {\n        \"after\": \"Six seconds pass.\",\n        \"ms\": 6000\n      }\n"
+        }
+      }
+    ]
+  },
+  "chapter08": {
+    "chapter": "story/chapters/chapter-08.draft.json",
+    "narrativeBefore": {
+      "gitBlob": "6917046125d5a1146de3eb8b47d9597e70042b5a",
+      "sha256": "65e062a113156453f971a107477482f6d1b4ae25a5188afcdbbd735846dc9d01"
+    },
+    "narrativeAfter": {
+      "gitBlob": "aed4aab310e01e3170b2909c393901db17b4ff65",
+      "sha256": "1409f95e0797f87b3f462fc33e45e059e2a615a2ef9e382bb0ed52d4f5f57bf6"
+    },
+    "corrections": [
+      {
+        "ruling": "Owner authorization 2026-12-29 (Gameplay PMO brief; docs/chapter-09/artwork/integration-handoff/CH9_APPROVED_ART_BINDINGS.json; storyboard docs/161, game docs/119): the front door continues into Chapter 9 (the Chapter 6 -> 7 and 7 -> 8 precedent). Narration unchanged, including END CHAPTER 8.",
+        "node": "ch8_front_door",
+        "field": "choices",
+        "before": [
+          {
+            "id": "begin_again",
+            "kind": "system",
+            "text": "BEGIN AGAIN",
+            "restart": true
+          }
+        ],
+        "after": [
+          {
+            "id": "continue_to_chapter_09_ch8_front_door",
+            "kind": "continue",
+            "text": "CONTINUE",
+            "chapter": "chapter-09"
+          }
+        ],
+        "text": {
+          "before": "      ],\n      \"choices\": [\n        {\n          \"id\": \"begin_again\",\n          \"kind\": \"system\",\n          \"text\": \"BEGIN AGAIN\",\n          \"restart\": true\n        }\n      ],\n      \"end\": true,\n",
+          "after": "      ],\n      \"choices\": [\n        {\n          \"id\": \"continue_to_chapter_09_ch8_front_door\",\n          \"kind\": \"continue\",\n          \"text\": \"CONTINUE\",\n          \"chapter\": \"chapter-09\"\n        }\n      ],\n      \"end\": true,\n"
+        }
+      },
+      {
+        "ruling": "Storyboard-only note: the hand-off now exists.",
+        "node": "ch8_front_door",
+        "field": "notes",
+        "before": "CH8 review 08.32. Proposed surviving review terminal. Player stands OUTSIDE actual front door; no attempt at entry, door-lock/access decision, household occupants, interior, final explanation or toilet resolution established. BEGIN AGAIN is review-only fallback until separately authorized Ch9 linkage. Preserve all inventory, marks and flags. Own-home exterior should anchor Chapter 9 continuity.",
+        "after": "CH8 review 08.32. Proposed surviving review terminal. Player stands OUTSIDE actual front door; no attempt at entry, door-lock/access decision, household occupants, interior, final explanation or toilet resolution established. Hands off to Chapter 9 (Home, Sweet Home) with one CONTINUE card (docs/161); Chapter 9 opens at this same closed door. Preserve all inventory, marks and flags. Own-home exterior should anchor Chapter 9 continuity.",
+        "text": {
+          "before": "BEGIN AGAIN is review-only fallback until separately authorized Ch9 linkage",
+          "after": "Hands off to Chapter 9 (Home, Sweet Home) with one CONTINUE card (docs/161); Chapter 9 opens at this same closed door"
+        }
+      }
+    ]
+  },
+  "catalog": {
+    "file": "story/artwork.draft.json",
+    "ruling": "Owner ruling 2026-12-29: the fatal node ch9_f01 keeps the drained bathroom with the cylinder (approved B02 v02) behind its text and popup. Its scene record had no state there, so the flooded base would have returned after the bath had drained. One node is added to the capsule state; no pixel, path or other selection changes.",
+    "record": "scenes:home/bathroom#states:capsule",
+    "field": "selection.at",
+    "before": [
+      "chapter-09:ch9_capsule",
+      "chapter-09:ch9_capsule_focus",
+      "chapter-09:ch9_capsule_commit"
+    ],
+    "after": [
+      "chapter-09:ch9_capsule",
+      "chapter-09:ch9_capsule_focus",
+      "chapter-09:ch9_capsule_commit",
+      "chapter-09:ch9_f01"
+    ]
+  },
+  "contract": {
+    "file": "story/sync-contract.json",
+    "field": "runtimeFields.node",
+    "added": "hold",
+    "ruling": "The six-second hold is a runtime presentation field; the game importer declares the same field (tools/story-import/convert.js NODE_KEYS)."
+  },
+  "keptBeginAgain": {
+    "about": "The game has no Chapter 10: all three Chapter 9 endings keep their authored BEGIN AGAIN. The fatal ending opens its popup; the two surviving endings never do.",
+    "endings": [
+      "ch9_f01",
+      "ch9_ending_private",
+      "ch9_ending_frustrated"
+    ]
+  }
+}

@@ -1336,6 +1336,7 @@
    if(node.speaker||node.pose)pane.append(el("p","meta",["Speaker: "+(node.speaker||"—"),"Pose: "+(node.pose||"—")].join(" · ")));
    if(node.objective)labeled(pane,"Objective",textOf(node.objective));
    labeled(pane,"Actual script",textOf(node.text));
+   if(node.hold)labeled(pane,"Presentation hold","After \u201c"+node.hold.after+"\u201d the screen stays still for "+(node.hold.ms/1000)+" seconds before the text that follows.");
    if(node.notes)labeled(pane,"Authoring notes (not imported into the game)",textOf(node.notes));
    if(node.deathPopup){
      const d=node.deathPopup,preview=el("section","death-preview"),art=state.artwork?.deathScreens?.[d.artRef];

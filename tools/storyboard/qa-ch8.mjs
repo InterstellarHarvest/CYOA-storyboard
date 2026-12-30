@@ -5,7 +5,8 @@
 //   node tools/storyboard/qa-ch8.mjs
 //
 // 1 activation   undoing CH8_ACTIVATION_159.json rebuilds, byte for byte, the narrative the owner approved and the artwork was
-//                bound for; Chapter 7 hands off once, into Chapter 8; every Chapter 8 ending keeps BEGIN AGAIN (no Chapter 9)
+//                bound for; Chapter 7 hands off once, into Chapter 8; the four fatal endings keep BEGIN AGAIN and the front door hands
+//                off once, into Chapter 9 (docs/161)
 // 2 artwork      the 39 approved native files installed exactly once, byte for byte, at native size and alpha contract; each
 //                record approved with no production path, or integrated as the game report proves; every node resolves its art
 // 3 graph        60 nodes, 140 cards, 19 SHOW / USE entries, 10 checks; every reachable state (every choice, item, die face)
@@ -17,7 +18,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
-import { readJson, artRecords, checkContract, ch8NarrativeAsBound, ch8UndoSignParagraphs, ch7NarrativeAsBound, gameIntegration, CH8_ACTIVATION_RECORD } from '../sync/lib.mjs';
+import { readJson, artRecords, checkContract, ch8NarrativeAsBound, ch8UndoSignParagraphs, ch8UndoCh9Handoff, ch7NarrativeAsBound, gameIntegration, CH8_ACTIVATION_RECORD } from '../sync/lib.mjs';
 import { buildInstall, PROPOSAL } from '../sync/ch8-art-integration.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
@@ -38,9 +39,10 @@ const b8 = ch8NarrativeAsBound(ROOT), b7 = ch7NarrativeAsBound(ROOT), ch7 = read
 ok(b8.problems.length === 0 && b8.blob === B.chapterGitBlob, 'the approved narrative is not rebuilt: ' + b8.blob + ' ' + b8.problems.join('; '));
 ok(b7.problems.length === 0, 'the Chapter 7 narrative is not rebuilt: ' + b7.problems.join('; '));
 ok(chapter.development.notForGameplay === false, 'Chapter 8 is consumed by the gameplay integration');
-ok(ids.every((id) => N[id].choices.every((c) => !c.chapter)), 'a Chapter 8 card leaves the chapter (Chapter 9 does not exist)');
+ok(same(ids.filter((id) => N[id].choices.some((c) => c.chapter)).map((id) => [id, N[id].choices]), [[EXIT, [{ id: 'continue_to_chapter_09_ch8_front_door', kind: 'continue', text: 'CONTINUE', chapter: 'chapter-09' }]]]), 'only the front door leaves Chapter 8, with one CONTINUE into Chapter 9 (docs/161)');
 ok(same(ids.filter((id) => N[id].end), FATAL.slice(0, 3).concat(FATAL[3], EXIT).sort((a, b) => ids.indexOf(a) - ids.indexOf(b))), 'the endings are the four fatalities and the front door');
-for (const id of FATAL.concat(EXIT)) ok(same(N[id].choices, [{ id: 'begin_again', kind: 'system', text: 'BEGIN AGAIN', restart: true }]) && act.keptBeginAgain.endings.includes(id), id + ' keeps BEGIN AGAIN');
+for (const id of FATAL) ok(same(N[id].choices, [{ id: 'begin_again', kind: 'system', text: 'BEGIN AGAIN', restart: true }]) && act.keptBeginAgain.endings.includes(id), id + ' keeps BEGIN AGAIN');
+ok(readJson(R('docs/chapter-09/integration/CH9_ACTIVATION_161.json')).chapter08.corrections.some((c) => c.node === EXIT && c.field === 'choices' && same(c.after, N[EXIT].choices)), 'the front door hand-off is the recorded Chapter 9 activation');
 ok(same(Object.entries(ch7.nodes).filter(([, n]) => n.choices.some((c) => c.chapter)).map(([id, n]) => [id, n.choices]), [['ch7_final_exit', [{ id: 'continue_to_chapter_08_ch7_final_exit', kind: 'continue', text: 'CONTINUE', chapter: 'chapter-08' }]]]), 'only ch7_final_exit leaves Chapter 7, with one CONTINUE');
 for (const p of receipt.popupCopy) { const d = N[p.node]?.deathPopup;
   ok(d && ['id', 'title', 'description', 'button', 'artRef'].every((k) => d[k] === p[k]) && p.status === 'approved' && d.status === 'owner-approved' && N[p.node].endingArt === p.artRef, p.node + ' popup is not the approved copy'); }
@@ -75,7 +77,7 @@ ok(same(ids.filter((id) => N[id].scene === 'transportation/residential_street'),
 
 // 3. Graph -----------------------------------------------------------------------------------------------------------------
 g = 'graph';
-const acts = (n) => [...n.choices.filter((c) => !c.restart).map((c) => ({ k: c.id, c, v: 'card' })), ...['show', 'use'].flatMap((v) => Object.entries(n[v] || {}).map(([k, c]) => ({ k, c, v })))];
+const acts = (n) => [...n.choices.filter((c) => !c.restart && !c.chapter).map((c) => ({ k: c.id, c, v: 'card' })), ...['show', 'use'].flatMap((v) => Object.entries(n[v] || {}).map(([k, c]) => ({ k, c, v })))];
 ok(ids.length === 60 && ids.reduce((s, id) => s + N[id].choices.length, 0) === 140, 'counts');
 ok(ids.reduce((s, id) => s + acts(N[id]).filter((a) => a.v !== 'card').length, 0) === 19, 'SHOW / USE entries');
 const targets = (c) => [c.to, c.pass?.to, c.fail?.to].filter(Boolean);
@@ -139,7 +141,7 @@ ok(same(Object.fromEntries(Object.entries(values).map(([k, v]) => [k, [...v].sor
 
 // 4. Signs -----------------------------------------------------------------------------------------------------------------
 g = 'signs';
-const undone = ch8UndoSignParagraphs(ROOT, fs.readFileSync(R('story/chapters/chapter-08.draft.json')));
+const undone = ch8UndoSignParagraphs(ROOT, ch8UndoCh9Handoff(ROOT, fs.readFileSync(R('story/chapters/chapter-08.draft.json'))).raw);
 ok(undone.problems.length === 0 && undone.signs.length === 53, 'sign record: ' + undone.signs.length + ' ' + undone.problems.join('; '));
 const val = (r) => (typeof r === 'string' ? r : r.desc), isSign = (s) => /[A-Z]/.test(s) && !/[a-z]/.test(s);
 // Not signs: machine speech, in quotation marks, and the chapter-end line (as Chapter 7's).

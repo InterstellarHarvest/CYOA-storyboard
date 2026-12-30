@@ -272,7 +272,7 @@ for(const ch of chapters){
 }
 assert.deepEqual(Object.keys(layoutSource.chapters),['prologue-00','chapter-01','chapter-02','chapter-03','chapter-04','chapter-05','chapter-06','chapter-07','chapter-08','chapter-09'],'layout includes Chapter 9');
 // Chapter 8 is consumed by the gameplay integration (docs/159): all 60 nodes, the owner-approved artwork and popups. Its one
-// surviving ending keeps the temporary BEGIN AGAIN: Chapter 9 is narrative-review only. tools/storyboard/qa-ch8.mjs audits it in full.
+// surviving ending, the front door, hands off to Chapter 9 with one CONTINUE (docs/161). tools/storyboard/qa-ch8.mjs audits it in full.
 {
  const ch8=chapters[8], ids=Object.keys(ch8.nodes), ends=Object.entries(ch8.nodes).filter(([,n])=>n.end);
  assert.equal(ch8.development.notForGameplay,false,'Chapter 8 is consumed by the gameplay integration');
@@ -283,8 +283,8 @@ assert.deepEqual(Object.keys(layoutSource.chapters),['prologue-00','chapter-01',
  assert.deepEqual(layoutSource.chapters['chapter-08'].timeline.incidents.flatMap(i=>i.nodes).sort(),ids.slice().sort(),'Chapter 8 timeline covers every node once');
  assert.deepEqual(ends.filter(([,n])=>!n.deathPopup).map(([id])=>id),['ch8_front_door'],'single surviving endpoint outside home');
  assert.deepEqual(ends.filter(([,n])=>n.deathPopup).map(([id])=>id),fatalIds['chapter-08']);
- assert.ok(ends.every(([,n])=>n.choices.length===1&&n.choices[0].restart===true),'all review terminals retain restart; no Ch9 runtime transition');
- assert.ok(Object.values(ch8.nodes).every(n=>n.choices.every(c=>!c.chapter)),'no Chapter 8 runtime handoff');
+ assert.ok(ends.filter(([,n])=>n.deathPopup).every(([,n])=>n.choices.length===1&&n.choices[0].restart===true),'the four fatal endings retain restart');
+ assert.deepEqual(Object.entries(ch8.nodes).filter(([,n])=>n.choices.some(c=>c.chapter)).map(([id,n])=>[id,n.choices]),[['ch8_front_door',[{id:'continue_to_chapter_09_ch8_front_door',kind:'continue',text:'CONTINUE',chapter:'chapter-09'}]]],'only the front door leaves Chapter 8, with one CONTINUE into Chapter 9 (docs/161)');
  for(const n of Object.values(ch8.nodes)){
    assert.ok(artwork.scenes[n.scene],'Ch8 scene brief '+n.scene);
    if(n.focus)assert.ok(artwork.focus[n.focus],'Ch8 focus brief '+n.focus);
@@ -296,10 +296,14 @@ assert.deepEqual(Object.keys(layoutSource.chapters),['prologue-00','chapter-01',
  assert.equal(Object.keys(artwork.deathScreens).filter(k=>k.startsWith('neighborhood/')).length,4);
  assert.equal(Object.keys(items).filter(k=>k.startsWith('ch8_')).length,3);
 }
-// Chapter 9 illustrated storyboard publication. The gameplay integration must not consume this chapter yet.
+// Chapter 9 is consumed by the gameplay integration (docs/161): all 40 nodes, the 12 owner-approved images and the SIGNED FOR
+// popup. The game ends here, so all three endings keep BEGIN AGAIN. tools/storyboard/qa-ch9.mjs audits it in full.
 {
  const ch9=chapters[9], ids=Object.keys(ch9.nodes), ends=Object.entries(ch9.nodes).filter(([,n])=>n.end);
- assert.equal(ch9.development.notForGameplay,true,'Chapter 9 is explicitly excluded from gameplay');
+ assert.equal(ch9.development.notForGameplay,false,'Chapter 9 is consumed by the gameplay integration');
+ assert.deepEqual(ends.filter(([,n])=>n.deathPopup).map(([,n])=>n.deathPopup.status),['owner-approved'],'the SIGNED FOR popup is owner-approved (2026-12-29)');
+ assert.deepEqual(ch9.nodes.ch9_ending_private.hold,{after:'Six seconds pass.',ms:6000},'ending C holds for six seconds after "Six seconds pass."');
+ assert.deepEqual(Object.entries(ch9.nodes).filter(([,n])=>n.hold).map(([id])=>id),['ch9_ending_private'],'only ending C holds');
  assert.equal(ch9.start,'ch9_front_door');
  assert.equal(ids.length,40);
  assert.equal(Object.values(ch9.nodes).reduce((a,n)=>a+n.choices.length,0),66);
@@ -323,7 +327,7 @@ assert.deepEqual(Object.keys(layoutSource.chapters),['prologue-00','chapter-01',
  const deaths=Object.entries(artwork.deathScreens).filter(([k])=>k.startsWith('home/')).map(([,r])=>r);
  assert.equal(main.length,4); assert.equal(main.flatMap(r=>r.states||[]).length,2);
  assert.equal(focus.length,5); assert.equal(deaths.length,1);
- assert.ok([...main,...main.flatMap(r=>r.states||[]),...focus,...deaths].every(r=>r.status==='approved'&&r.assetPath===null),'all 12 Chapter 9 images are approved with production paths reserved for gameplay integration');
+ assert.ok([...main,...main.flatMap(r=>r.states||[]),...focus,...deaths].every(r=>(r.status==='approved'&&r.assetPath===null)||(r.status==='integrated'&&r.assetPath===r.suggestedFilename)),'all 12 Chapter 9 images are owner-approved selections (approved with no path, or integrated)');
  assert.ok(!Object.keys(items).some(k=>k.startsWith('ch9_')),'no new Chapter 9 inventory items');
 }
 assert.equal(chapters[6].development.notForGameplay,false,'Chapter 6 is consumed by the gameplay integration (docs/156; Chapter 4 and 5 precedents docs/154, docs/155)');

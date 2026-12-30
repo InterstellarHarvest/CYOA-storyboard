@@ -4,8 +4,8 @@
   "scene": "neighborhood/own_front_door",
   "development": {
     "status": "complete-narrative-review",
-    "notForGameplay": true,
-    "reviewCheckpoint": "2026-12-29. Nate approved the two surviving endings and the exclusive ch8_arrival_disputed unlock. Complete 09.01–09.26 narrative prepared for storyboard-only review; notForGameplay remains true. No runtime handoff, activation or deployment."
+    "notForGameplay": false,
+    "reviewCheckpoint": "2026-12-29. Nate approved the two surviving endings and the exclusive ch8_arrival_disputed unlock. Complete 09.01–09.26 narrative prepared for storyboard-only review; notForGameplay remains true. No runtime handoff, activation or deployment. 2026-12-29: notForGameplay lifted on the gameplay integration branch integration/ch09-gameplay-20261229 (docs/161; game docs/119), as for Chapters 4-8. Owner rulings of the same day: the cylinder stands upright in two lines (the approved B02 v02 and B03 artwork), ending C holds for six seconds after \"Six seconds pass.\", and the fatal node keeps the drained bathroom. No other narrative, choice, check or image change."
   },
   "nodes": {
     "ch9_front_door": {
@@ -80,7 +80,7 @@
       "text": [
         "You pick up the envelope and unfold the slip inside.",
         "\n\nDOMESTIC SERVICES\nCHANGE OF HOUSEHOLD CONSUMPTION PROFILE\n\n",
-        "EMPLOYMENT STATUS: NON-EMPLOYEE\nANTICIPATED TIME AT HOME: INCREASED\nREVISED DOMESTIC SERVICE ALLOCATION: PENDING",
+        "EMPLOYMENT STATUS: NON-EMPLOYEE\nANTICIPATED TIME AT HOME: INCREASED\nREVISED DOMESTIC SERVICE ALLOCATION: PENDING\n\n",
         "You look at the bottom of the slip.",
         "\n\nRESIDENTIAL ARRIVAL: COMPLETE\n\n",
         {
@@ -528,7 +528,7 @@
         "The water has gone. Your little yellow duck lies on its side beneath the radiator.",
         "You lift the toilet lid again.",
         "The bowl gives a polite cough.",
-        "A metal cylinder rises from the opening and lodges across the bowl. You recognize the Exposition emblem stamped on the end.",
+        "A metal cylinder rises from the opening and lodges upright in the bowl. You recognize the Exposition emblem stamped on the end.",
         "A little red band appears around its cap.",
         "\n\nPNEUMATIC PROPERTY SERVICE\nDOCUMENTS ONLY\nKEEP CLEAR DURING DELIVERY\n\n",
         "Something thumps beneath the floor. The cylinder moves a fraction of an inch."
@@ -555,7 +555,7 @@
       "scene": "home/bathroom",
       "text": [
         "A folded pink slip is visible through the little window in the cylinder.",
-        "It is caught across the white porcelain. The pipe below it keeps producing short, regular thumps.",
+        "It is caught upright in the white porcelain. The pipe below it keeps producing short, regular thumps.",
         "The red band remains visible.",
         "\n\nKEEP CLEAR DURING DELIVERY\n\n"
       ],
@@ -925,7 +925,15 @@
               "set": {
                 "ch9_home_parcel_result": "intact"
               }
-            }
+            },
+            "result": [
+              {
+                "if": {
+                  "flag": "ch9_ticket_unfolded"
+                },
+                "desc": "You unfold the little paper hat and smooth it flat."
+              }
+            ]
           },
           "fail": {
             "to": "ch9_home_parcel_broken",
@@ -933,16 +941,16 @@
               "set": {
                 "ch9_home_parcel_result": "broken"
               }
-            }
-          },
-          "result": [
-            {
-              "if": {
-                "flag": "ch9_ticket_unfolded"
-              },
-              "desc": "You unfold the little paper hat and smooth it flat."
-            }
-          ]
+            },
+            "result": [
+              {
+                "if": {
+                  "flag": "ch9_ticket_unfolded"
+                },
+                "desc": "You unfold the little paper hat and smooth it flat."
+              }
+            ]
+          }
         },
         {
           "id": "keep",
@@ -1338,7 +1346,7 @@
             }
           },
           "check": {
-            "id": "ch9_refill_screw_turn",
+            "id": "ch9_refill_screw_turn_use",
             "sides": 6,
             "need": 4
           },
@@ -1697,7 +1705,11 @@
         }
       ],
       "end": true,
-      "notes": "CH9 review 09.26-G. Owner-approved good surviving ending C: private ambiguous ellipsis; no flush, explicit relief, satisfaction certification, new interruption or post-ending epilogue. Hallway view of ordinary bathroom door closed; reuse the hall perspective, no player body or new character. End/fade treatment reserved for later Artwork/Gameplay PMO."
+      "notes": "CH9 review 09.26-G. Owner-approved good surviving ending C: private ambiguous ellipsis; no flush, explicit relief, satisfaction certification, new interruption or post-ending epilogue. Hallway view of ordinary bathroom door closed; reuse the hall perspective, no player body or new character. End/fade treatment reserved for later Artwork/Gameplay PMO.",
+      "hold": {
+        "after": "Six seconds pass.",
+        "ms": 6000
+      }
     },
     "ch9_ending_frustrated": {
       "mode": "narrative",
