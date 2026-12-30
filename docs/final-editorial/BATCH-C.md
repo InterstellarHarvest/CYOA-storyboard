@@ -174,7 +174,7 @@ Current — The crust closes around your shoulders. THANK YOU FOR YOUR COOPERATI
 
 Approved — The path will reopen in ten minutes. Please allow twenty-four hours for the pedestrian to set.
 
-Popup body only, pending creative approval. Preserve the narration, title, controls and illustration. Check exported copy, line fit and controls in both browsers.
+Popup body only, approved by Nate. Preserve the narration, title, controls and illustration. Check exported copy, line fit and controls in both browsers.
 
 ## Evidence and handoff
 
