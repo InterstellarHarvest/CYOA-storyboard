@@ -79,17 +79,22 @@ Keep titles, illustrations, typography and controls. Verify both in Chromium and
 
 P0 blocks release, P1 important before release, P2 recommended, P3 optional, Deferred for later. Keep all changes on editorial/final-release-polish-20261230 as documentation. Record wording, conditions, tests and decisions in the batch files. Use Git history for each decision revision. No live changes or integration authorization.
 
-## Batch F · owner checkpoint
+## Final editorial handoff · December 30, 2026
 
-Approved scope is 38 ED and 30 FR decisions through E. Eight additional proposals ED039–046 await Nate in CHANGES-F.json (47dea3bf) and BATCH-F.md (554ffd23). No executable changes. Previous commits above are historical. Read the files together at this checkpoint.
+Nate approved ED039–046 in full at a7580a97, with no exceptions. All 46 editorial decisions and 30 release corrections are approved for Claude's review-branch work. The implementation and verification columns in DECISIONS.csv are for the downstream report. No game content has been activated. Keep artwork and technical branches separate.
 
-| Deliverable | File | Commit |
+| Deliverable | File | Revision |
 |---|---|---|
-| Approved index with 158 rows and 128 targets | MANIFEST.json plus BATCH-A through BATCH-E | 72b84e8d |
+| Decision checklist | DECISIONS.csv | 2928474a |
+| 168 spans and dependencies across 134 nodes and three item definitions | MANIFEST.json plus BATCH-A through BATCH-F | a4b712d2 |
 | Node and conditional coverage | COVERAGE.csv and VARIANTS-F.json | 9ca42e39 and ca9d6509 |
 | Possession and callback tests | INVENTORY-F.md and INVENTORY-F.json | a8dd5f0d and ac5ec30e |
 | Popup wording and risk paths | FATALITIES-F.md and CHECKS-F.json | c83ca7d4 and a8f5fa58 |
-| Outstanding findings and deferred review | BATCH-F.md | 554ffd23 |
-| Draft integration brief and regression checklist | CLAUDE-HANDOFF.md | 8f4749af |
+| Final decisions and deferred review | BATCH-F.md and CHANGES-F.json | ab4996bf and a7580a97 |
+| Claude Code brief and regression checklist | CLAUDE-HANDOFF.md | 59c0eb50 |
 
-ED022 approved wording confirmed in CHANGES-C.json at 8cfb801e and BATCH-C.md at 609c7f8e. No browser certification. Reconcile owner decisions before releasing the integration prompt.
+Read this directory at a single commit. Earlier references record the review history. Current approvals supersede earlier proposal labels. ED022 is approved in CHANGES-C.json at 8cfb801e and BATCH-C.md at 609c7f8e. The sole Chapter 8 FR27 removal appears in both C and E specifications and is counted once in the manifest.
+
+## Acceptance boundary
+
+Review work is ready for Claude Code. The Final Release PMO should reconcile both implementation branches against the decision checklist, require browser evidence, and resolve any collision with concurrent work before authorizing release actions. FR11 remains an uncoached comprehension check. FR21 preserves hidden checks. Neither adds a new prose decision. No browser certification, merge, deployment or release is claimed.
