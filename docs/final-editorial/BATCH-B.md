@@ -41,7 +41,7 @@ Source `story/chapters/chapter-03.reboot-candidate.json`. Prose only. No changes
 
 Leave presenter_help_end and attendant_honest_end untouched. Test all seven flags through hotel_entry_dispatch. FR21 hidden checks stand. FR22 remains Claude's separate accelerated dialogue overflow investigation.
 
-## New proposals · awaiting Nate
+## ED007–ED014 · approved by Nate on 30 December 2026 as written at a88fc5ba, queued for Claude
 
 ### ED007 · P1 · 2/end_public
 
@@ -51,7 +51,7 @@ Current
 
 > The legal cultivation order is cancelled. Whether the growth inside you has agreed to the same arrangement is less certain. You reach the Exposition concourse.
 
-Proposed
+Approved replacement
 
 > The legal cultivation order is cancelled. You reach the Exposition concourse.
 
@@ -85,7 +85,7 @@ Current
 
 > The machine presents a soil bin, a feeder full of seedlings, and a small inspection window. Its planting arms already measure the room.
 
-Proposed
+Approved replacement
 
 > The machine presents a soil hopper, a feeder full of seedlings, and a small inspection window. The packing arms make a practice stroke. The floor shakes.
 
@@ -99,7 +99,7 @@ Current
 
 > The machine seems delighted by both numbers.
 
-Proposed
+Approved replacement
 
 > The machine seems delighted by both.
 
@@ -113,7 +113,7 @@ Current
 
 > A dead ventilation fan wears a sign: RESPIRATORY EXPOSURE ADVISORY.
 
-Proposed
+Approved replacement
 
 > A motionless ventilation fan wears a sign: RESPIRATORY EXPOSURE ADVISORY.
 
@@ -127,7 +127,7 @@ Current
 
 > Three empty chairs surround a fourth containing only your lap and torso. Your head is outside the frame.
 
-Proposed
+Approved replacement
 
 > Three empty chairs fill the picture. At the right edge, your shoes are plainly visible. Your head is not.
 
@@ -141,7 +141,7 @@ Current
 
 > The visitor eventually leaves the audience.
 
-Proposed
+Approved replacement
 
 > The audience now consists of one empty seat.
 
@@ -173,4 +173,4 @@ Source read includes all 133 nodes and 170 top-level text alternatives counting 
 
 Targeted tests covered 72 combinations of three kits × four pre-dose states × direct, read-then-use or pocket USE × two outcomes. Each dose was gone afterward. Success cleared both flags and failure preserved them. ED007 reproduced in end_public transcript after biological appeal with seed 112 clean and seeds 109, 89 and 86 after curing spore, thorn and dual infection respectively. Verify corrected prose at those boundaries. Hardware layout, Notes, reload and rendered presentation remain Claude checks.
 
-Record decisions here before moving to C. Review the 120 Grand Bellevue nodes and 181 security park nodes, FR23–27 and FR74. Carry forward every retained item and the seven dispatch states. No activation, publication or merge.
+Review the 120 Grand Bellevue nodes and 181 security park nodes, FR23–27 and FR74. Carry forward every retained item and the seven dispatch states. No activation, publication or merge.
