@@ -1,10 +1,10 @@
 # Whole-game reconciliation · December 30
 
-Nate approved ED031–038 in full at 77e364f1 and db2fc6c8. A–E now cover 38 approved editorial decisions and 30 approved release corrections. MANIFEST.json (72b84e8d) indexes 158 spans or dependencies across 128 source targets. Each entry points to its controlling batch. SOURCE paths are relative to InterstellarHarvest/CYOA-storyboard at cdc281f6. Status is documentation only. No live edits, publication or release approval.
+Nate approved ED031–038 in full at 77e364f1 and db2fc6c8. Nate approved ED039–046 without exceptions at a7580a97. A–F cover 46 editorial decisions and 30 release corrections. MANIFEST.json (a4b712d2) indexes 168 spans or dependencies across 137 source targets. Each entry points to its controlling batch. SOURCE paths are relative to InterstellarHarvest/CYOA-storyboard at cdc281f6. Status is documentation only. No live edits, publication or release approval.
 
-## Findings for Nate
+## Approved corrections
 
-CHANGES-F.json (47dea3bf) holds the complete baseline spans and replacement runs. ED039–046 await approval. Do not silently adopt them.
+CHANGES-F.json (a7580a97) holds the approved source spans, final wording and conditions for ED039–046.
 
 | ID | Why | Verification |
 |---|---|---|
@@ -29,6 +29,6 @@ CHANGES-F.json (47dea3bf) holds the complete baseline spans and replacement runs
 
 FR11 remains a comprehension question for uncoached players after FR36. FR21 is fixed. Review the generic inventory verb's clarity alongside the corresponding card, especially FR33. Route any proposed UI change to the Final Release PMO. Retain the separate taxi bill and pending bus charge. Keep the auction call across transitions unless the rendered transcript produces an accidental duplicate. Keep the keeper's plank route separate from the drainage-channel approach. Only the rear-service condition crosses the latter plank. Leave the hatch exchange and the deliberate service denials intact. Confirm any visible extra whitespace after the two delayed car replies before normalizing it. No additional puzzle, collectible, ending, difficulty or blanket spelling change is recommended.
 
-## Checkpoint
+## Final handoff
 
-Use the approved subset only until Nate rules on the eight F decisions. Then update CHANGES-F, append accepted entries to MANIFEST with BATCH-F as spec, record exceptions, replace pending status in REGISTER and the Claude prompt, verify all references and give the immutable package link to the Final Release PMO. Implementation, browser verification, release acceptance and deployment are distinct steps.
+All six batches approved. Apply ED039 on failed retrieval only. ED040 and ED041 are return variants. Keep the first visit and all unspent hazard cues. ED042 and ED044 change card labels only. ED043 and ED046 are prose. ED045 changes the paired choice and inventory results together. Use CLAUDE-HANDOFF.md for execution and verification. The Final Release PMO owns acceptance after Claude supplies both review commits and browser evidence.
