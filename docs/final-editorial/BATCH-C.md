@@ -20,7 +20,7 @@
 - FR27 P2 CHANGES-C lists all 13 lines across Chapters 4–8. Remove only generic closing runs or paragraphs. Check Notes, retained last beat, transition printer, chapter order and banner. Keep Chapter 9 intact.
 - FR74 P1 both bodies transcribed from REGISTER.md. Preserve titles, art, typography and controls. Verify clearance above controls in Chromium and Firefox, including keyboard navigation and accessibility. Retest all other deaths after integration.
 
-## ED015–022 · awaiting Nate
+## ED015–022 · approved in full by Nate on 30 December 2026 at the wording in fb747b99, queued for Claude
 
 Only ED020 needs conditional selection. Remaining changes are prose, dialogue runs, cards or popup copy. Each row inherits its source path from CHANGES-C.json. Check both engines, Notes and clipping for every affected surface. Preserve routing, existing inventory effects, flags, odds and retries.
 
@@ -44,7 +44,7 @@ Remove opening player run after spoken bride_ask_lavatory. Keep her directions.
 
 Current — ASK HOW TO REACH THE BRIDAL LAVATORY.
 
-Proposed — HOW DO I REACH THE BRIDAL DRESSING ROOM?
+Approved — HOW DO I REACH THE BRIDAL DRESSING ROOM?
 
 Make ring_groom_get_directions a direct spoken question like groom_ask_directions.
 
@@ -68,7 +68,7 @@ Cut duplicate movement already shown at hotel_stall_porter_protest. Keep the del
 
 Current — the stolen valve wheel
 
-Proposed — the brass shutoff wheel
+Approved — the brass shutoff wheel
 
 Bixby paid twelve. Check direct, receipt and dispute approaches.
 
@@ -76,7 +76,7 @@ Bixby paid twelve. Check direct, receipt and dispute approaches.
 
 Current — You pull down the MAIN lever.
 
-Proposed — You pull down the ENTIRE HOTEL lever.
+Approved — You pull down the ENTIRE HOTEL lever.
 
 Match the engraved label at hotel_isolator_panel.
 
@@ -84,7 +84,7 @@ Match the engraved label at hotel_isolator_panel.
 
 Current — One guest glances toward the disappearing toilet.
 
-Proposed — One guest looks up at the rising partitions.
+Approved — One guest looks up at the rising partitions.
 
 Walk-away route. Only the enclosure goes up. Compare stall, mezzanine and fatal drop.
 
@@ -92,7 +92,7 @@ Walk-away route. Only the enclosure goes up. Compare stall, mezzanine and fatal 
 
 Current — You point to the authorization for a service inspection. The porter reads it again.
 
-Proposed — You point to the department printed on the pass.
+Approved — You point to the department printed on the pass.
 
 The Pavilion pass carries no inspection authorization. Keep the porter’s acceptance and recognition.
 
@@ -100,7 +100,7 @@ The Pavilion pass carries no inspection authorization. Keep the porter’s accep
 
 Current — One service inspection. Doesn't say what sort.
 
-Proposed — Human Presentation. Well, we could use another human.
+Approved — Human Presentation. Well, we could use another human.
 
 Check the strap handoff and later recognition. No new pass or state.
 
@@ -108,7 +108,7 @@ Check the strap handoff and later recognition. No new pass or state.
 
 Current — TRY THE STAFF LAVATORY AGAIN.
 
-Proposed — TRY THE STAFF LAVATORY.
+Approved — TRY THE STAFF LAVATORY.
 
 Neutral across first and repeat approaches. Test direct wedding arrival and a previous staff lavatory visit. Keep provisional identity and fee.
 
@@ -116,7 +116,7 @@ Neutral across first and repeat approaches. Test direct wedding arrival and a pr
 
 Current — RETURN TO THE BOILER ROOM AND TRY ANOTHER TOILET.
 
-Proposed — TRY THE ENGINEERS’ LAVATORY.
+Approved — TRY THE ENGINEERS’ LAVATORY.
 
 Neutral across first and repeat approaches. Test direct wedding arrival and a previous staff lavatory visit. Keep provisional identity and fee.
 
@@ -124,7 +124,7 @@ Neutral across first and repeat approaches. Test direct wedding arrival and a pr
 
 Current — LEAVE THE PAPERWORK BEHIND AND RETURN TO THE BOILER ROOM.
 
-Proposed — LEAVE THE PAPERWORK AND HEAD FOR THE BOILER ROOM.
+Approved — LEAVE THE PAPERWORK AND HEAD FOR THE BOILER ROOM.
 
 Neutral across first and repeat approaches. Test direct wedding arrival and a previous staff lavatory visit. Keep provisional identity and fee.
 
@@ -132,7 +132,7 @@ Neutral across first and repeat approaches. Test direct wedding arrival and a pr
 
 Current — For the first time since entering the hotel, a bathroom door actually opens for you.
 
-Proposed — The door opens for the bride.
+Approved — The door opens for the bride.
 
 Neutral across first and repeat approaches. Test direct wedding arrival and a previous staff lavatory visit. Keep provisional identity and fee.
 
@@ -140,7 +140,7 @@ Neutral across first and repeat approaches. Test direct wedding arrival and a pr
 
 Current — The fence came up through the floor. Don't switch it back on.
 
-Proposed — The fence came up through the floor. I’d rather it didn’t come any farther.
+Approved — The fence came up through the floor. I’d rather it didn’t come any farther.
 
 Use replacement only when ch5_later_fence is active (pass or cable). Keep original after motor STOP. Verify old saves.
 
@@ -148,7 +148,7 @@ Use replacement only when ch5_later_fence is active (pass or cable). Keep origin
 
 Current — RETURN TO THE CONTROLS AND FIND A WAY TO LOWER THE FENCE.
 
-Proposed — FIND A WAY TO LOWER THE FENCE FROM THE SERVICE ROOM.
+Approved — FIND A WAY TO LOWER THE FENCE FROM THE SERVICE ROOM.
 
 Neutral card across local stop, reader and cable.
 
@@ -156,7 +156,7 @@ Neutral card across local stop, reader and cable.
 
 Current — Back in the service room, you find a handwheel beneath the control board.
 
-Proposed — In the service room, you find a handwheel beneath the control board.
+Approved — In the service room, you find a handwheel beneath the control board.
 
 No prior entry required. Keep manual retraction and clock punchline.
 
@@ -164,7 +164,7 @@ No prior entry required. Keep manual retraction and clock punchline.
 
 Current — Gate, left turn, rear door. I'll deal with this.
 
-Proposed — Gate, left turn, rear door. Leave the key on the hook. I'll deal with this.
+Approved — Gate, left turn, rear door. Leave the key on the hook. I'll deal with this.
 
 Staff-pass route. The later hook reference now has a spoken instruction. Keep key as prop.
 
@@ -172,7 +172,7 @@ Staff-pass route. The later hook reference now has a spoken instruction. Keep ke
 
 Current — The crust closes around your shoulders. THANK YOU FOR YOUR COOPERATION.
 
-Proposed — The path will reopen in ten minutes. Please allow twenty-four hours for the pedestrian to set.
+Approved — The path will reopen in ten minutes. Please allow twenty-four hours for the pedestrian to set.
 
 Popup body only, pending creative approval. Preserve the narration, title, controls and illustration. Check exported copy, line fit and controls in both browsers.
 
@@ -184,4 +184,4 @@ Local Node rules traversal used synthetic chapter starts, selected inventories a
 
 20 property cases passed with clean test fixtures. All deposited versus each of four retained identities, flat or folded ticket, intact or broken. Retained objects absent before redemption were never regenerated. Intact returned only deposits. Broken returned only fragments. Bin destruction removed the claim ticket. Check full carry routes, earlier surrender to the House, losses to machines, scroll beyond six slots, reload and Notes in integration. Preserve the key, chair stapler and borrowed cloth. Distinguish trading the ball, surrendering the ring, robot or shrub stapler loss, and one-shot foam consumption.
 
-Next record Nate’s decisions. D covers 174 + 181 nodes, FR28–35, FR61 and FR27 transitions. F should revisit the dropped ribbon after a slipped ring, repeated staff and boiler introductions, the hotel sale call across transitions and the pond approach to the keeper’s hatch. No extra scope approved.
+D covers 174 + 181 nodes, FR28–35, FR61 and FR27 transitions. F should revisit the dropped ribbon after a slipped ring, repeated staff and boiler introductions, the hotel sale call across transitions and the pond approach to the keeper’s hatch. No extra scope approved.
