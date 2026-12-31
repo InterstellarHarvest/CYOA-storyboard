@@ -23,7 +23,7 @@ Nineteen owner-approved artwork corrections are registered here and used by the 
 | FR48 | Pavilion, `attendant_honest` | New `quiet_printer` pose keeps the vest behind the desk. The next scene keeps the full pose |
 | FR50 | Grand Bellevue, bridal lavatory | Corrected shells |
 | FR51 to FR54 | Security Park | Cabinet, fence mechanism, storage cage and collection bay each get a picture of their own instead of a reused one |
-| FR59 | Scullery landing | New picture with an empty hook, shown once the handle is taken and until the handwasher is restored |
+| FR59 | Scullery landing | New picture with an empty catch shelf, shown once the handle is taken and until the handwasher is restored |
 | FR60 | Dinner voucher close-up | Stray line removed |
 | FR62 | Automobile approach | Corrected base. Three small regions show the waiting ball, the taken periscope and the hat left on the counter |
 | FR63 | Car convenience close-up | New Manual and Purge pictures match the selector in the wide view |
@@ -48,7 +48,7 @@ FR49 and FR55 were verification only. FR56 to FR58 are deferred. FR61 is a writi
 These steps need the merged commits and cannot be done on a review branch.
 
 1. Merge the storyboard branch into storyboard `main`.
-2. In the game, pull the story from that `main` commit, update the pin named in the chapter validators, and merge the game branch.
+2. In the game, pull the story from that `main` commit, update the pin named in the chapter validators, run the game's full QA gate in both browsers on the version combined with Batch 1 (owner decision, 2026-12-30: it was not run on the review branch), and merge the game branch.
 3. Run `tools/story-sync/sync.js publish` from game `main` into a storyboard checkout, so the report names `main`.
 4. Set the `REST ASSURED` record's `selectedSource.branch` to `main`, and the same value in `FINAL_RELEASE_ART_162.json`. Export the death presentations again.
 5. Set `integratedByGame` in the Chapter 6 inventory register to the commit the new report names.
