@@ -200,5 +200,22 @@ if (process.argv.includes('--write-map')) {
   fs.writeFileSync(R(MAP), lines.join('\n') + '\n');
   console.log('  wrote ' + MAP);
 }
+// 7. The hat left behind (FR62 and its owner-approved extension of 2026-12-31, docs/162). The fedora is caught by a card or
+// with USE on the boathook from the inventory, each with a check of its own. Every one of them shows the left hat on both
+// pictures (Lost Property, and the automobile approach beside it), with the same image at the same place, and nothing else does.
+{
+  const hat = 'ch7_brown_fedora', catches = [];
+  for (const n of Object.values(chapter.nodes)) for (const c of [...(n.choices || []), ...Object.values(n.use || {}), ...Object.values(n.show || {})]) {
+    if (c.check && JSON.stringify(c.pass?.effects ?? null).includes('"give":["' + hat + '"]')) catches.push(c.check.id);
+  }
+  const left = (list) => (list || []).filter((s) => s.if && s.if.lacks === hat);
+  const wide = left(readJson(R('docs/final-release/FINAL_RELEASE_ART_162.json')).conditional.states['scene:transportation/auto_approach']);
+  ok(catches.length === 3 && new Set(catches).size === 3, 'the fedora is caught by three checks, not ' + catches.join(', '));
+  for (const [name, list] of [['lost_property', left(P.states['scene:transportation/lost_property'])], ['auto_approach', wide]]) {
+    ok(JSON.stringify(list.map((s) => s.if.passed).sort()) === JSON.stringify([...catches].sort()), name + ': a left-hat state for each way of catching the fedora, and no other (has ' + list.map((s) => s.if.passed).join(', ') + ')');
+    ok(new Set(list.map((s) => s.ref + '|' + JSON.stringify(s.region) + '|' + JSON.stringify(s.at))).size === 1, name + ': the same image, place and nodes whichever way it was caught');
+    ok(list.every((s) => Object.keys(s.if).sort().join() === 'lacks,passed'), name + ': drawn only when it was caught and is no longer carried');
+  }
+}
 console.log('Chapter 7 artwork QA: ' + pass + ' passed, ' + fail + ' failed (' + entries.length + ' records, ' + refs.length + ' conditional references, ' + pairs + ' state pairs sharing a node proved disjoint, ' + composites + ' region composites checked)');
 process.exitCode = fail ? 1 : 0;
