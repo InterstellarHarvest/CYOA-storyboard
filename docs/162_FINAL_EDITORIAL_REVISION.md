@@ -1,6 +1,6 @@
 # Final editorial revision (review branch)
 
-**Branch:** `review/editorial-storyboard-20261230`, from `main` `cdc281f6ec6e58d0927509841bb89bc8958af78a`. Not merged, not published. The game branch `review/editorial-game-20261230` (game docs/120) pins **`62e8715892178d255feb85becd52d0485c98aa3f`**, the last commit here that changes `story/`. Later commits change documents only.
+**Branch:** `review/editorial-storyboard-20261230`, from `main` `cdc281f6ec6e58d0927509841bb89bc8958af78a`. Not merged, not published. The game branch `review/editorial-game-20261230` (game docs/122) pins **`62e8715892178d255feb85becd52d0485c98aa3f`**, the last commit here that changes `story/`. Later commits change documents only.
 
 **Authority:** the approved package, branch `docs/final-editorial-implementation-20261230` commit `0fb63ac64f62b8d629379fbc2e773506f872b617`, `docs/final-editorial/`: 46 editorial decisions (ED001 to ED046) and 30 release corrections, 76 in all, 168 manifest entries. The package was read, never merged, and no part of it is a runtime file. **Not authorized:** merge, publication, release, tag, deployment.
 
