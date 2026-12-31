@@ -20,6 +20,9 @@ const git = (...a) => execFileSync('git', ['-C', ROOT, ...a], { maxBuffer: 1 << 
 // Return copy: the hint a card leaves (chN_return_via) belongs to the decision that wrote the copy of the node it names.
 const VIA = /"(ch\d)_return_via":"([a-z_0-9]+)"/g;
 const EXTRA = { ch6_food_dinner_challenge: ['ch6_food_dinner_watch'], ch7_taxi_exception: ['ch7_taxi_home'], ch7_taxi_save_ticket: ['ch7_taxi_home'], ch7_mono_connections: ['ch7_mono_assembly'] };
+// FR17, extended by the owner on 2026-12-31 (docs/162): using the antidote straight from the open kit says what the inventory
+// action says, label read or not. The unread kit nodes have no manifest entry: the decision behind their change is named here.
+const EXTENDED = { public_kit_focus: ['FR17'], maintenance_kit_focus: ['FR17'], customs_kit_focus: ['FR17'] };
 
 if (process.argv.includes('--build')) {
   const base = arg('--base'), manifest = readJson(arg('--manifest')).entries, files = {};
@@ -40,6 +43,7 @@ if (process.argv.includes('--build')) {
         const to = [...(EXTRA[id] || []), ...[...text.matchAll(VIA)].map((m) => m[1] + '_' + m[2])];
         to.forEach((n) => own(n).forEach((i) => ids.add(i)));
       }
+      if (!ids.size) (EXTENDED[id] || []).forEach((i) => ids.add(i));
       if (!ids.size) throw Error(rel + ' ' + id + ': no approved decision');
       nodes[id] = [...ids].sort();
     }

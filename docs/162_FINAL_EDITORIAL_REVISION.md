@@ -19,7 +19,7 @@
 
 ## 2. What the record proves
 
-`docs/editorial/EDITORIAL_REVISION_162.json` holds every change: 12 files, 146 nodes, 203 line ranges, each node with the decisions that changed it, and the Git blob of each file before and after. `node tools/sync/editorial-record.mjs` checks it. The change can be undone exactly, so every earlier proof (Chapters 6 to 9 rebuild their approved narrative byte for byte) still runs, on the text as it was approved then.
+`docs/editorial/EDITORIAL_REVISION_162.json` holds every change: 12 files, 149 nodes, 221 line ranges (146 and 203 before the correction of section 3a), each node with the decisions that changed it, and the Git blob of each file before and after. `node tools/sync/editorial-record.mjs` checks it. The change can be undone exactly, so every earlier proof (Chapters 6 to 9 rebuild their approved narrative byte for byte) still runs, on the text as it was approved then.
 
 The graph has the same 954 nodes in the same order, 10 chapters and 42 fatalities. No node, card, item, check, roll, grant, fee or ending was removed or changed. What is new, besides wording:
 
@@ -37,7 +37,30 @@ The graph has the same 954 nodes in the same order, 10 chapters and 42 fatalitie
 5. **FR28.** The cabinet's first passage follows whether the handle has been retrieved. Restoring it needs the handle, so one condition covers both states.
 6. **Three handoffs with a paragraph break** (ED031, FR39, ED035) and the Chapter 6 auxiliary sign (FR28) use two line breaks, which is how the model separates a sign or a paragraph.
 7. **Four manifest nodes are deliberately unchanged:** three of FR23's seashell nodes and `ch5_bin_inspect` (FR26). Their entries are guards and dependencies, not wording.
-8. **FR17, one surface has no approved line.** Using the antidote straight from the open kit, before or after reading its label, has no authored result for any player, infected or not: the player returns to the exit, which shows its approved follow-up passage. The package asks for that feedback to be checked before anything is added, so no copy was written.
+8. **FR17, one surface has no approved line.** Using the antidote straight from the open kit, before or after reading its label, has no authored result for any player, infected or not: the player returns to the exit, which shows its approved follow-up passage. The package asks for that feedback to be checked before anything is added, so no copy was written. **Superseded on 2026-12-31 by the owner's correction in section 3a.**
+
+## 3a. Correction, 2026-12-31: using the antidote straight from the kit
+
+Owner-approved extension of FR17, on branch `agent/final-release-antidote-20261231`. The PMO accepted readings 1 to 7 as they stand, and replaced reading 8 with this.
+
+Using the antidote straight from an open kit rolled its check and returned the player to the exit without a word. The same antidote used from the inventory already said what happened. The six direct-use cards now say the same thing, in the same approved words:
+
+| Kit | Card, label unread | Card, label read |
+|---|---|---|
+| Public | `public_kit_focus` / `use_public_from_open_kit` | `public_kit_read_focus` / `use_public_after_read` |
+| Maintenance | `maintenance_kit_focus` / `use_maintenance_from_open_kit` | `maintenance_kit_read_focus` / `use_maintenance_after_read` |
+| Customs | `customs_kit_focus` / `use_customs_from_open_kit` | `customs_kit_read_focus` / `use_customs_after_read` |
+
+| Before the dose | The check passes | The check fails |
+|---|---|---|
+| Infected (spores, thorn or both) | The injector clicks and empties. The unsettling biological sensations fade. An indicator confirms complete reversal of botanical contamination. | The expired medicine has no effect. The troubling biological signs remain exactly as they were. |
+| Clean | The injector clicks. You feel exactly as you did before, only punctured. | The injector clicks. You feel exactly as you did before, only punctured. |
+
+- **No new wording.** Each card's two result lists were copied by program from the inventory action of the same kit (`public_exit_staging`, `maintenance_exit_staging`, `customs_exit`), and so were the two effects that note an infection before the dose.
+- **Order of effects.** A cured player has no infection flags left when the result is chosen. As for the inventory action, the card first sets `ch2_dosed_while_infected` if either infection flag is up, then rolls, then clears the flags on a pass, and the result reads that flag. A cured player therefore gets the cure line, not the clean one. No flag is new: FR17 introduced this one.
+- **Nothing else changes.** The checks (`ch2_*_kit_direct`, `ch2_*_kit_read_use`), their dice, needs and modifiers, the kit flags (`*_kit_handled`, `*_kit_spent`), the destinations and the exits' own passages are as they were. The inventory actions are untouched.
+- **Record.** The three unread kit nodes are new in the revision record, under FR17 (`tools/sync/editorial-record.mjs`, `EXTENDED`); the three read ones were already there. Rebuilt with the same base and manifest: 149 nodes, 221 line ranges, 76 decisions.
+- **Proof.** The game proves every route, label state, infection and outcome in its engine and in both browsers (game docs/122).
 
 ## 4. Disposition by decision
 
