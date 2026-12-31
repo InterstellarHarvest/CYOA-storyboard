@@ -418,9 +418,11 @@ export function restoreFinalReleaseArt(root, art) {
   }
   return art;
 }
-// The Chapter 3 narrative before the FR48 pose key (docs/162): the locked approved reboot, byte for byte.
+// The Chapter 3 narrative before the FR48 pose key (docs/162): the locked approved reboot, byte for byte. The editorial
+// revision sits on top of the artwork correction (docs/163), so it is undone first: what is left must be exactly the file
+// the artwork record names, and only then is the pose key undone.
 export function ch3NarrativeAsBound(root) {
   const gitBlobOf = (b) => crypto.createHash('sha1').update('blob ' + b.length + '\0').update(b).digest('hex');
-  const current = fs.readFileSync(path.join(root, 'story/chapters/chapter-03.reboot-candidate.json')), u = undoTextCorrections(root, 'chapter03', 'chapter-03', current, FINAL_RELEASE_ART_RECORD, 'final release artwork correction');
-  return { ...u, blob: gitBlobOf(Buffer.from(u.text, 'utf8')), currentBlob: gitBlobOf(current) };
+  const e = beforeEditorial(root, 'story/chapters/chapter-03.reboot-candidate.json'), current = e.raw, u = undoTextCorrections(root, 'chapter03', 'chapter-03', current, FINAL_RELEASE_ART_RECORD, 'final release artwork correction');
+  return { ...u, problems: [...e.problems, ...u.problems], blob: gitBlobOf(Buffer.from(u.text, 'utf8')), currentBlob: gitBlobOf(current) };
 }
