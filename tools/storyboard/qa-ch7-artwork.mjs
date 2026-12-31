@@ -137,7 +137,8 @@ for (const r of P.references) {
 }
 const usedRefs = new Set(Object.values(P.states).flat().map((s) => s.ref));
 for (const r of P.references) ok(r.unbound ? !usedRefs.has(r.id) : usedRefs.has(r.id), r.id + (r.unbound ? ' is unbound but used' : ' is bound but unused'));
-const textOf = (nid) => { const out = []; const t = chapter.nodes[nid].text; const each = (x) => { if (typeof x === 'string') out.push(x); else if (Array.isArray(x)) x.forEach(each); else if (x && typeof x === 'object') ['text', 'say', 'desc', 'act'].forEach((k) => typeof x[k] === 'string' && out.push(x[k])); }; each(t); return out; };
+// A first / return variant (docs/162) holds its paragraphs in `text`.
+const textOf = (nid) => { const out = []; const t = chapter.nodes[nid].text; const each = (x) => { if (typeof x === 'string') out.push(x); else if (Array.isArray(x)) x.forEach(each); else if (x && typeof x === 'object') { ['text', 'say', 'desc', 'act'].forEach((k) => typeof x[k] === 'string' && out.push(x[k])); if (Array.isArray(x.text)) each(x.text); } }; each(t); return out; };
 for (const [sk, list] of Object.entries(P.states)) for (const s of list) {
   for (const a of s.at) ok(chapter.nodes[a.split(':')[1]]?.scene === sk.replace('scene:', ''), sk + ' ' + s.id + ': at ' + a);
   condOk(s.if, sk + ' ' + s.id);

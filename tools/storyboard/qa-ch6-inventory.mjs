@@ -26,7 +26,7 @@
 // E  no duplication in play: after each pickup, revisiting its location offers no pickup card
 // F  selector handle: the keep card is never open before the pressure is restored (static over every card into the
 //    keep node); both retrieval methods unchanged; the cabinet text is consistent in every reachable combination
-//    (handle missing / installed / restored / kept): never "installed" or "back in place" once kept
+//    (handle missing / installed / restored / kept): never "installed" or "in place" once kept
 // G  voucher: each of the five registrations (ONE, TWO, FOUR, photo, ring) offers it; the registered reception
 //    machine offers it on a revisit, including a pre-enhancement save (registered, no voucher flag)
 // H  pre-enhancement saves: a state carrying only pre-enhancement flags at each pickup location offers the pickup
@@ -277,7 +277,8 @@ for (const A of ARRIVALS) for (const dep of DEPARTURES) {
     const t = shown({ flags: c.f, inv: [], checks: {} }).join(' ');
     const kept = !!c.f.ch6_selector_handle_taken, restored = !!c.f.ch6_handwasher_restored, retrieved = !!c.f.ch6_pressure_handle_retrieved;
     ok(/missing/.test(t) === !retrieved, 'cabinet (' + c.name + '): "missing" exactly while not retrieved');
-    ok(/back in place/.test(t) === (retrieved && !restored), 'cabinet (' + c.name + '): "back in place" only between retrieval and restoration');
+    ok(/The handle is in place\./.test(t) === (retrieved && !restored), 'cabinet (' + c.name + '): "in place" only between retrieval and restoration (docs/162, FR28)');
+    ok(/SHARED WATER SUPPLY/.test(t) === !retrieved, 'cabinet (' + c.name + '): the first-visit description only while the handle is missing (docs/162, FR28)');
     ok(/HANDWASHER PRIORITY/.test(t.replace(/two positions: DISHWASHER PRIORITY and HANDWASHER PRIORITY/, '')) === restored, 'cabinet (' + c.name + '): the HANDWASHER PRIORITY reading exactly when restored');
     ok(/socket is empty/.test(t) === kept, 'cabinet (' + c.name + '): the empty socket exactly when kept');
     ok(shown({ flags: c.f, inv: [], checks: {} }).filter((x) => /The selector is set to HANDWASHER PRIORITY/.test(x)).length === (restored ? 1 : 0), 'cabinet (' + c.name + '): one restored description at most');
@@ -285,7 +286,7 @@ for (const A of ARRIVALS) for (const dep of DEPARTURES) {
   // The real states: each case is reached in play (the kept case after the keep node).
   const s0 = find(start(ARRIVALS[0]), K);
   const back = s0 && find(s0, 'ch6_pressure_cabinet');
-  ok(back && back.flags.ch6_selector_handle_taken && back.inv.includes('ch6_detachable_selector_handle') && /socket is empty/.test(shown(back).join(' ')) && !/back in place/.test(shown(back).join(' ')),
+  ok(back && back.flags.ch6_selector_handle_taken && back.inv.includes('ch6_detachable_selector_handle') && /socket is empty/.test(shown(back).join(' ')) && !/The handle is in place/.test(shown(back).join(' ')),
     'in play: the cabinet revisited after keeping the handle describes the empty socket');
   ok(back && !actions(N.ch6_pressure_cabinet).some(({ c }) => holds(c.if, back) && ['ch6_pressure_handle_step', 'ch6_pressure_handle_hook', 'ch6_pressure_restore', 'ch6_pressure_leave', K].includes(c.to)),
     'in play: after keeping, the cabinet offers no retrieval, restoring, dishwasher priority or second handle');

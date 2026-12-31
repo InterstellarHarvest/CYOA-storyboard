@@ -18,7 +18,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
-import { readJson, artRecords, checkContract, ch8NarrativeAsBound, ch8UndoSignParagraphs, ch8UndoCh9Handoff, ch7NarrativeAsBound, beforeFinalReleaseArt, CH8_ACTIVATION_RECORD } from '../sync/lib.mjs';
+import { readJson, artRecords, checkContract, ch8NarrativeAsBound, ch8UndoSignParagraphs, ch8UndoCh9Handoff, beforeEditorial, ch7NarrativeAsBound, beforeFinalReleaseArt, gameIntegration, CH8_ACTIVATION_RECORD } from '../sync/lib.mjs';
 import { buildInstall, PROPOSAL } from '../sync/ch8-art-integration.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
@@ -143,13 +143,15 @@ ok(same(Object.fromEntries(Object.entries(values).map(([k, v]) => [k, [...v].sor
 
 // 4. Signs -----------------------------------------------------------------------------------------------------------------
 g = 'signs';
-const undone = ch8UndoSignParagraphs(ROOT, ch8UndoCh9Handoff(ROOT, fs.readFileSync(R('story/chapters/chapter-08.draft.json'))).raw);
+const undone = ch8UndoSignParagraphs(ROOT, ch8UndoCh9Handoff(ROOT, beforeEditorial(ROOT, 'story/chapters/chapter-08.draft.json').raw).raw);
 ok(undone.problems.length === 0 && undone.signs.length === 53, 'sign record: ' + undone.signs.length + ' ' + undone.problems.join('; '));
 const val = (r) => (typeof r === 'string' ? r : r.desc), isSign = (s) => /[A-Z]/.test(s) && !/[a-z]/.test(s);
-// Not signs: machine speech, in quotation marks, and the chapter-end line (as Chapter 7's).
-const notSign = (s) => s.startsWith('"') || s === 'END CHAPTER 8.';
+// Not signs: machine speech, in quotation marks.
+const notSign = (s) => s.startsWith('"');
 let signs = 0;
+// A first / return variant (docs/162) shows its own text alone: each is checked as a passage of its own.
 const passage = (a, at) => { if (!Array.isArray(a)) return;
+  if (a.some((r) => r.text !== undefined)) { a.forEach((r, i) => passage([].concat(r.text), at + ' variant ' + (i + 1))); return; }
   const cond = a.map((r, i) => (r.if ? i : -1)).filter((i) => i >= 0);
   a.forEach((r) => { if (isSign(val(r)) && !notSign(val(r))) signs++; });
   for (let m = 0; m < 1 << cond.length; m++) {
@@ -160,7 +162,8 @@ const passage = (a, at) => { if (!Array.isArray(a)) return;
   } };
 const results = (e, at) => { passage(e.result, at); for (const k of ['pass', 'fail']) if (e[k]) passage(e[k].result, at + ' ' + k); };
 for (const id of ids) { passage(N[id].text, id); for (const a of acts(N[id])) results(a.c, id + '/' + a.v + ' ' + a.k); }
-ok(signs === 54, 'standalone signs: ' + signs);
+// 54 bound signs less one the editorial revision joins to its lead-in, and three shown alone on returns (docs/162, FR39).
+ok(signs === 56, 'standalone signs: ' + signs);
 
 console.log('Chapter 8 QA: ' + (fail ? fail + ' FAILED; ' : '') + Object.entries(group).map(([k, v]) => k + ' ' + v).join(', ') + ' passed (39 approved files; ' + seen.size + ' distinct states, ' + used.size + ' cards and gestures, 10 checks; kit of ' + KIT.size + ' earlier items)');
 process.exitCode = fail ? 1 : 0;

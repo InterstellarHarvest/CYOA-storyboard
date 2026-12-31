@@ -127,6 +127,25 @@ export function checkContract(entry, buf) {
   return { problems, png, contract: c };
 }
 
+// The final editorial revision (storyboard docs/162) sits on top of every earlier activation, hand-off, sign and artwork
+// record: docs/editorial/EDITORIAL_REVISION_162.json undone first, byte for byte. The current file must be the record's
+// after-blob and the undone file its before-blob, so a later edit cannot hide behind it. A file the record does not name, or
+// a tree without the record: the file unchanged.
+export const EDITORIAL_RECORD = 'docs/editorial/EDITORIAL_REVISION_162.json';
+export const gitBlob = (b) => crypto.createHash('sha1').update('blob ' + b.length + '\0').update(b).digest('hex');
+export function undoEditorial(root, rel, raw) {
+  const file = path.join(root, EDITORIAL_RECORD), rec = fs.existsSync(file) ? readJson(file).files[rel] : null;
+  if (!rec) return { raw, problems: [] };
+  const problems = [], lines = raw.toString('utf8').split('\n');
+  if (rec.after?.gitBlob !== gitBlob(raw)) problems.push(rel + ' is ' + gitBlob(raw) + ', not the narrative ' + rec.after?.gitBlob + ' the editorial revision record names');
+  for (const h of [...(rec.hunks || [])].reverse()) lines.splice(h.line, h.count, ...h.before);
+  const before = Buffer.from(lines.join('\n'), 'utf8');
+  if (gitBlob(before) !== rec.before?.gitBlob) problems.push('undoing the editorial revision of ' + rel + ' gives ' + gitBlob(before) + ', not the recorded narrative ' + rec.before?.gitBlob);
+  return { raw: before, problems };
+}
+// The file as it stood before the editorial revision.
+export const beforeEditorial = (root, rel) => undoEditorial(root, rel, fs.readFileSync(path.join(root, rel)));
+
 // Chapter 6 gameplay activation (docs/156): the chapter file with the recorded activation corrections undone, in place
 // (docs/chapter-06/integration/CH6_ACTIVATION_156.json). The artwork was produced and bound for that narrative, so the
 // Chapter 6 art tools pin its git blob. Every recorded field must hold exactly its recorded value now, and the record's
@@ -137,8 +156,9 @@ export function ch6NarrativeAsBound(root) {
   const act = path.join(root, 'docs/chapter-06/integration/CH6_ACTIVATION_156.json');
   const problems = [];
   // The Chapter 6 -> 7 hand-off (docs/158) sits on top of everything: undo it first, then the inventory enhancement (docs/157).
-  const h7 = ch6UndoCh7Handoff(root, current);
-  problems.push(...h7.problems);
+  // The editorial revision (docs/162) sits above that.
+  const ed = undoEditorial(root, 'story/chapters/chapter-06.draft.json', current), h7 = ch6UndoCh7Handoff(root, ed.raw);
+  problems.push(...ed.problems, ...h7.problems);
   const enh = ch6UndoInventoryEnhancement(root, h7.raw);
   problems.push(...enh.problems);
   const raw = enh.raw;
@@ -207,7 +227,9 @@ export function ch7NarrativeAsBound(root) {
   const current = fs.readFileSync(path.join(root, 'story/chapters/chapter-07.draft.json'));
   const act = path.join(root, CH7_ACTIVATION_RECORD);
   // The Chapter 7 -> 8 hand-off (docs/159) sits on top of the activation: undo it first.
-  const h8 = undoTextCorrections(root, 'chapter07', 'chapter-07', current), raw = Buffer.from(h8.text, 'utf8');
+  // The editorial revision (docs/162) sits above that.
+  const ed = undoEditorial(root, 'story/chapters/chapter-07.draft.json', current), h8 = undoTextCorrections(root, 'chapter07', 'chapter-07', ed.raw), raw = Buffer.from(h8.text, 'utf8');
+  h8.problems.unshift(...ed.problems);
   if (!fs.existsSync(act)) return { blob: gitBlobOf(raw), currentBlob: gitBlobOf(current), problems: h8.problems, corrections: 0, popupCorrections: 0, text: h8.text };
   const rec = readJson(act).chapter07 || {}, problems = [...h8.problems], ch = JSON.parse(h8.text);
   if (rec.narrativeAfter?.gitBlob !== gitBlobOf(raw)) problems.push('chapter-07 is ' + gitBlobOf(raw) + ', not the activated narrative ' + rec.narrativeAfter?.gitBlob + ' the activation record names');
@@ -284,10 +306,12 @@ function undoTextCorrections(root, section, label, current, record = CH8_ACTIVAT
 // The Chapter 8 narrative its artwork was bound for (CH8_APPROVED_ART_BINDINGS.json chapterGitBlob).
 export function ch8NarrativeAsBound(root) {
   const gitBlobOf = (b) => crypto.createHash('sha1').update('blob ' + b.length + '\0').update(b).digest('hex');
-  // The Chapter 8 -> 9 hand-off (docs/161) sits on top of everything: undo it first, then the sign paragraphs, then the activation.
-  const current = fs.readFileSync(path.join(root, 'story/chapters/chapter-08.draft.json')), h9 = ch8UndoCh9Handoff(root, current);
+  // The editorial revision (docs/162) sits on top of everything: undo it first, then the Chapter 8 -> 9 hand-off (docs/161),
+  // then the sign paragraphs, then the activation.
+  const current = fs.readFileSync(path.join(root, 'story/chapters/chapter-08.draft.json'));
+  const ed = undoEditorial(root, 'story/chapters/chapter-08.draft.json', current), h9 = ch8UndoCh9Handoff(root, ed.raw);
   const p = ch8UndoSignParagraphs(root, h9.raw), u = undoTextCorrections(root, 'chapter08', 'chapter-08', p.raw);
-  return { ...u, problems: [...h9.problems, ...p.problems, ...u.problems], blob: gitBlobOf(Buffer.from(u.text, 'utf8')), currentBlob: gitBlobOf(current) };
+  return { ...u, problems: [...ed.problems, ...h9.problems, ...p.problems, ...u.problems], blob: gitBlobOf(Buffer.from(u.text, 'utf8')), currentBlob: gitBlobOf(current) };
 }
 // Chapter 9 gameplay activation (storyboard docs/161): CH9_ACTIVATION_161.json, in the form of the Chapter 8 record. Section
 // `chapter09` holds the activation of Chapter 9 itself, with the owner's two-word cylinder ruling and the six-second hold of
@@ -300,8 +324,9 @@ export function ch8UndoCh9Handoff(root, raw) {
 // The Chapter 9 narrative its artwork was bound for (CH9_APPROVED_ART_BINDINGS.json chapterGitBlob).
 export function ch9NarrativeAsBound(root) {
   const gitBlobOf = (b) => crypto.createHash('sha1').update('blob ' + b.length + '\0').update(b).digest('hex');
-  const current = fs.readFileSync(path.join(root, 'story/chapters/chapter-09.draft.json')), u = undoTextCorrections(root, 'chapter09', 'chapter-09', current, CH9_ACTIVATION_RECORD, 'Chapter 9 activation');
-  return { ...u, blob: gitBlobOf(Buffer.from(u.text, 'utf8')), currentBlob: gitBlobOf(current) };
+  const current = fs.readFileSync(path.join(root, 'story/chapters/chapter-09.draft.json')), ed = undoEditorial(root, 'story/chapters/chapter-09.draft.json', current);
+  const u = undoTextCorrections(root, 'chapter09', 'chapter-09', ed.raw, CH9_ACTIVATION_RECORD, 'Chapter 9 activation');
+  return { ...u, problems: [...ed.problems, ...u.problems], blob: gitBlobOf(Buffer.from(u.text, 'utf8')), currentBlob: gitBlobOf(current) };
 }
 // The sign paragraphs (docs/159 section 6): CH8_SIGN_PARAGRAPHS_159.json, on top of the activation, undone first. Each recorded
 // run must hold exactly its `after` text, which is its `before` text with blank lines at the edges and nothing else. The
