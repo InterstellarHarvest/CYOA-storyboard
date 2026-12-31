@@ -1767,6 +1767,23 @@
             "parent": "docs/chapter-07/artwork/review/batch-b2/environments-v02/B10_lost_property_v02_314x206.png"
           },
           "decision": "As fedora_left_reach, caught with the boathook (only one hat attempt can be made)."
+        },
+        {
+          "id": "fedora_left_boathook_use",
+          "ref": "lost_property_fedora",
+          "at": [
+            "ch7_lost_property",
+            "ch7_lost_hat",
+            "ch7_unclaimed"
+          ],
+          "if": {
+            "passed": "ch7_hat_retrieval_boathook_hat",
+            "lacks": "ch7_brown_fedora"
+          },
+          "layer": {
+            "parent": "docs/chapter-07/artwork/review/batch-b2/environments-v02/B10_lost_property_v02_314x206.png"
+          },
+          "decision": "As fedora_left_boathook, caught with USE on the boathook from the inventory, which is the same action with a check of its own (ch7_hat_retrieval_boathook_hat). Owner-approved extension of FR62, 2026-12-31 (docs/162): before it, a hat caught this way and left here was not drawn. The same approved image, at the same place."
         }
       ],
       "scene:transportation/car_interior": [
@@ -2843,7 +2860,8 @@
       "scene:transportation/lost_property": [
         [
           "fedora_left_reach",
-          "fedora_left_boathook"
+          "fedora_left_boathook",
+          "fedora_left_boathook_use"
         ]
       ],
       "scene:transportation/car_interior": [

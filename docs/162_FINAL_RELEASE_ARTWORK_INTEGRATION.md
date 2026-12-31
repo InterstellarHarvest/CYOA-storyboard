@@ -32,6 +32,28 @@ Nineteen owner-approved artwork corrections are registered here and used by the 
 
 FR49 and FR55 were verification only. FR56 to FR58 are deferred. FR61 is a writing matter and is not part of this work.
 
+## Correction, 2026-12-31: the hat caught with USE BOATHOOK
+
+Owner-approved extension of FR62, on branch `agent/final-release-hat-20261231`.
+
+The fedora on the Business sidewalk can be caught three ways, and each has a dice check of its own:
+
+| Way | Check |
+|---|---|
+| The REACH FOR THE HAT card | `ch7_hat_retrieval_reach` |
+| The USE BOATHOOK card | `ch7_hat_retrieval_boathook` |
+| USE on the boathook from the inventory | `ch7_hat_retrieval_boathook_hat` |
+
+The left hat was drawn for the first two only. A player who caught it the third way and left it at Lost Property saw an empty counter, in the close-up (which has been so since Chapter 7 was integrated) and in the new wide view of the automobile approach.
+
+Both pictures now have a third state, `fedora_left_boathook_use`, with the same approved image, the same rectangle and the same nodes as the other two. No image was added, changed or re-encoded.
+
+- Close-up: `docs/chapter-07/artwork/CH7_CANONICAL_BINDINGS_20261219.json`, and from it the proposal `CH7_CONDITIONAL_ART_PROPOSAL_20261219.json` (134 state entries, was 133), rebuilt with `tools/sync/ch7-art-integration.mjs --apply`.
+- Wide view: `docs/final-release/FINAL_RELEASE_ART_162.json`, and from it `FINAL_RELEASE_CONDITIONAL_ART_162.json`.
+- The hat is still drawn only when it was caught and is no longer carried. A failed attempt, a hat never tried for and a hat carried away draw nothing. The ball and periscope states are untouched.
+- `tools/storyboard/qa-ch7-artwork.mjs` now proves it from the story: every check that gives the fedora has its state on both pictures, and no other does. With the earlier records it fails; with these it passes (3,156 checks).
+- No narrative, choice, check, item or flag changed. The game installs both proposals as its conditional-art files, so its story content hash changes with them (game docs/121).
+
 ## How it is recorded
 
 - Every replaced image is kept, unchanged, under `docs/artwork-history/final-release-2026-12-30/`.
