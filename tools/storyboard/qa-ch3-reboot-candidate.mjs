@@ -5,6 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {createHash} from 'node:crypto';
 import {fileURLToPath} from 'node:url';
+import {ch3NarrativeAsBound} from '../sync/lib.mjs';
 
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const read=(relative)=>JSON.parse(fs.readFileSync(path.join(root,relative),'utf8'));
@@ -22,7 +23,10 @@ const nodes=candidate.nodes;
 assert.equal(manifest.chapters.find(ch=>ch.id==='chapter-03').status,'draft');
 assert.equal(manifest.chapters.find(ch=>ch.id==='chapter-03').file,'chapters/chapter-03.reboot-candidate.json');
 const gitBlob=(buf)=>createHash('sha1').update('blob '+buf.length+'\0').update(buf).digest('hex');
-assert.equal(gitBlob(fs.readFileSync(path.join(root,'story/chapters/chapter-03.reboot-candidate.json'))),
+// docs/162 (FR48) changes one pose key on top of it (attendant_honest quiet -> quiet_printer): undone, the file is 36a72dc.
+const bound=ch3NarrativeAsBound(root);
+assert.deepEqual(bound.problems,[],'the pose correction is exactly the recorded one');
+assert.equal(bound.blob,
   '36a72dc0065f5288444bc6b517931561798f1c55','active Chapter 3 is exactly the locked approved narrative');
 assert.ok(fs.readFileSync(path.join(root,'story/chapters/chapter-03.draft.json'))
   .equals(fs.readFileSync(path.join(root,'story/archives/chapter-03-pre-reboot-20261118.json'))),'legacy draft retained unchanged');

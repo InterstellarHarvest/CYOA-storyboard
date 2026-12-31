@@ -55,6 +55,8 @@ jobs:
         run: node tools/storyboard/qa-ch9.mjs
       - name: Chapter 9 authored graph, conditional endings and all authored routes
         run: node tools/storyboard/qa-ch9-narrative.mjs
+      - name: Final release artwork corrections (docs/162; 22 approved images byte-exact, every recorded change undone exactly, states mutually exclusive)
+        run: node tools/sync/final-release-art.mjs --check
       - name: Sync tool self-test (register-art refusals, status never lowered, regression detection)
         run: node tools/sync/qa-sync.mjs
       - name: Pages Batch D staging guard (23 approved-source references; only the recorded Paper Emergency v03 -> v04 replacement, with its preserved v03 copy)

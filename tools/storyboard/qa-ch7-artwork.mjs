@@ -16,7 +16,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
-import { readJson, artRecords, checkContract, ch7NarrativeAsBound, gameIntegration } from '../sync/lib.mjs';
+import { readJson, artRecords, checkContract, ch7NarrativeAsBound, beforeFinalReleaseArt } from '../sync/lib.mjs';
 import { buildInstall, rgba } from '../sync/ch7-art-integration.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
@@ -29,8 +29,10 @@ const ok = (cond, msg) => { if (cond) pass++; else { fail++; console.log('  x ' 
 const plan = buildInstall();
 ok(plan.problems.length === 0, 'installer problems: ' + plan.problems.join('; '));
 const { B, M, chapter, records, entries, refs, proposal } = plan;
-const art = readJson(R('story/artwork.draft.json'));
-const preview = readJson(R('story/artwork-preview.json')).images;
+// The final release corrections (docs/162) sit on top: this suite proves the pictures as approved before them, exactly.
+const FR = beforeFinalReleaseArt(ROOT);
+const art = FR.art, preview = FR.preview;
+ok(FR.problems.length === 0, 'final release artwork record: ' + FR.problems.join('; '));
 const bound = ch7NarrativeAsBound(ROOT);
 ok(bound.problems.length === 0 && bound.blob === B.narrativeBlob, 'narrative pin: ' + bound.blob + ' / ' + bound.problems.join('; '));
 
@@ -46,7 +48,7 @@ for (const [k, v] of Object.entries(preview)) if (k.includes('transportation/') 
 for (const r of refs) ok(!proofHashes.has(r.s.sha256), r.id + ' is a review proof');
 
 // 2. Records: approved (or integrated as the game report proves), previews byte-exact, contract holds.
-const integ = gameIntegration(ROOT);
+const integ = FR.integ;
 const byKey = new Map(artRecords(art).map((e) => [e.key, e]));
 for (const e of entries) {
   const live = byKey.get(e.key);
@@ -59,7 +61,7 @@ for (const e of entries) {
   const proved = live.record.assetPath === live.record.suggestedFilename && integ.byKey.get(e.key)?.path === live.record.assetPath && integ.byKey.get(e.key)?.sha256 === e.s.sha256;
   ok(st === 'approved' ? live.record.assetPath === null : st === 'reused' ? live.record.assetPath === null || proved : st === 'integrated' && proved, e.key + ' status ' + st + ' / path ' + live.record.assetPath);
   const pv = preview[e.key];
-  ok(pv && pv.sha256 === e.s.sha256 && fs.existsSync(R(pv.file)) && sha256(fs.readFileSync(R(pv.file))) === e.s.sha256, e.key + ' preview not byte-exact');
+  ok(pv && pv.sha256 === e.s.sha256 && fs.existsSync(R(pv.file)) && sha256(fs.readFileSync(R(FR.file(pv.file)))) === e.s.sha256, e.key + ' preview not byte-exact');
   const c = checkContract(live, e.s.buf);
   ok(c.problems.length === 0, e.key + ': ' + c.problems.join('; '));
   if (live.record.kind === 'portrait' || live.record.kind === 'item-slot') ok(c.png.partial === 0 && c.png.transparent > 0, e.key + ' must have binary alpha (' + c.png.partial + ' partial)');
