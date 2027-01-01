@@ -16,7 +16,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
-import { readJson, artRecords, checkContract, ch7NarrativeAsBound, gameIntegration } from '../sync/lib.mjs';
+import { readJson, artRecords, checkContract, ch7NarrativeAsBound, beforeFinalReleaseArt } from '../sync/lib.mjs';
 import { buildInstall, rgba } from '../sync/ch7-art-integration.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
@@ -29,8 +29,10 @@ const ok = (cond, msg) => { if (cond) pass++; else { fail++; console.log('  x ' 
 const plan = buildInstall();
 ok(plan.problems.length === 0, 'installer problems: ' + plan.problems.join('; '));
 const { B, M, chapter, records, entries, refs, proposal } = plan;
-const art = readJson(R('story/artwork.draft.json'));
-const preview = readJson(R('story/artwork-preview.json')).images;
+// The final release corrections (docs/162) sit on top: this suite proves the pictures as approved before them, exactly.
+const FR = beforeFinalReleaseArt(ROOT);
+const art = FR.art, preview = FR.preview;
+ok(FR.problems.length === 0, 'final release artwork record: ' + FR.problems.join('; '));
 const bound = ch7NarrativeAsBound(ROOT);
 ok(bound.problems.length === 0 && bound.blob === B.narrativeBlob, 'narrative pin: ' + bound.blob + ' / ' + bound.problems.join('; '));
 
@@ -46,7 +48,7 @@ for (const [k, v] of Object.entries(preview)) if (k.includes('transportation/') 
 for (const r of refs) ok(!proofHashes.has(r.s.sha256), r.id + ' is a review proof');
 
 // 2. Records: approved (or integrated as the game report proves), previews byte-exact, contract holds.
-const integ = gameIntegration(ROOT);
+const integ = FR.integ;
 const byKey = new Map(artRecords(art).map((e) => [e.key, e]));
 for (const e of entries) {
   const live = byKey.get(e.key);
@@ -59,7 +61,7 @@ for (const e of entries) {
   const proved = live.record.assetPath === live.record.suggestedFilename && integ.byKey.get(e.key)?.path === live.record.assetPath && integ.byKey.get(e.key)?.sha256 === e.s.sha256;
   ok(st === 'approved' ? live.record.assetPath === null : st === 'reused' ? live.record.assetPath === null || proved : st === 'integrated' && proved, e.key + ' status ' + st + ' / path ' + live.record.assetPath);
   const pv = preview[e.key];
-  ok(pv && pv.sha256 === e.s.sha256 && fs.existsSync(R(pv.file)) && sha256(fs.readFileSync(R(pv.file))) === e.s.sha256, e.key + ' preview not byte-exact');
+  ok(pv && pv.sha256 === e.s.sha256 && fs.existsSync(R(pv.file)) && sha256(fs.readFileSync(R(FR.file(pv.file)))) === e.s.sha256, e.key + ' preview not byte-exact');
   const c = checkContract(live, e.s.buf);
   ok(c.problems.length === 0, e.key + ': ' + c.problems.join('; '));
   if (live.record.kind === 'portrait' || live.record.kind === 'item-slot') ok(c.png.partial === 0 && c.png.transparent > 0, e.key + ' must have binary alpha (' + c.png.partial + ' partial)');
@@ -135,7 +137,8 @@ for (const r of P.references) {
 }
 const usedRefs = new Set(Object.values(P.states).flat().map((s) => s.ref));
 for (const r of P.references) ok(r.unbound ? !usedRefs.has(r.id) : usedRefs.has(r.id), r.id + (r.unbound ? ' is unbound but used' : ' is bound but unused'));
-const textOf = (nid) => { const out = []; const t = chapter.nodes[nid].text; const each = (x) => { if (typeof x === 'string') out.push(x); else if (Array.isArray(x)) x.forEach(each); else if (x && typeof x === 'object') ['text', 'say', 'desc', 'act'].forEach((k) => typeof x[k] === 'string' && out.push(x[k])); }; each(t); return out; };
+// A first / return variant (docs/162) holds its paragraphs in `text`.
+const textOf = (nid) => { const out = []; const t = chapter.nodes[nid].text; const each = (x) => { if (typeof x === 'string') out.push(x); else if (Array.isArray(x)) x.forEach(each); else if (x && typeof x === 'object') { ['text', 'say', 'desc', 'act'].forEach((k) => typeof x[k] === 'string' && out.push(x[k])); if (Array.isArray(x.text)) each(x.text); } }; each(t); return out; };
 for (const [sk, list] of Object.entries(P.states)) for (const s of list) {
   for (const a of s.at) ok(chapter.nodes[a.split(':')[1]]?.scene === sk.replace('scene:', ''), sk + ' ' + s.id + ': at ' + a);
   condOk(s.if, sk + ' ' + s.id);
@@ -197,6 +200,23 @@ if (process.argv.includes('--write-map')) {
   }
   fs.writeFileSync(R(MAP), lines.join('\n') + '\n');
   console.log('  wrote ' + MAP);
+}
+// 7. The hat left behind (FR62 and its owner-approved extension of 2026-12-31, docs/162). The fedora is caught by a card or
+// with USE on the boathook from the inventory, each with a check of its own. Every one of them shows the left hat on both
+// pictures (Lost Property, and the automobile approach beside it), with the same image at the same place, and nothing else does.
+{
+  const hat = 'ch7_brown_fedora', catches = [];
+  for (const n of Object.values(chapter.nodes)) for (const c of [...(n.choices || []), ...Object.values(n.use || {}), ...Object.values(n.show || {})]) {
+    if (c.check && JSON.stringify(c.pass?.effects ?? null).includes('"give":["' + hat + '"]')) catches.push(c.check.id);
+  }
+  const left = (list) => (list || []).filter((s) => s.if && s.if.lacks === hat);
+  const wide = left(readJson(R('docs/final-release/FINAL_RELEASE_ART_162.json')).conditional.states['scene:transportation/auto_approach']);
+  ok(catches.length === 3 && new Set(catches).size === 3, 'the fedora is caught by three checks, not ' + catches.join(', '));
+  for (const [name, list] of [['lost_property', left(P.states['scene:transportation/lost_property'])], ['auto_approach', wide]]) {
+    ok(JSON.stringify(list.map((s) => s.if.passed).sort()) === JSON.stringify([...catches].sort()), name + ': a left-hat state for each way of catching the fedora, and no other (has ' + list.map((s) => s.if.passed).join(', ') + ')');
+    ok(new Set(list.map((s) => s.ref + '|' + JSON.stringify(s.region) + '|' + JSON.stringify(s.at))).size === 1, name + ': the same image, place and nodes whichever way it was caught');
+    ok(list.every((s) => Object.keys(s.if).sort().join() === 'lacks,passed'), name + ': drawn only when it was caught and is no longer carried');
+  }
 }
 console.log('Chapter 7 artwork QA: ' + pass + ' passed, ' + fail + ' failed (' + entries.length + ' records, ' + refs.length + ' conditional references, ' + pairs + ' state pairs sharing a node proved disjoint, ' + composites + ' region composites checked)');
 process.exitCode = fail ? 1 : 0;

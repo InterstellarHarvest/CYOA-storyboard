@@ -22,10 +22,13 @@ function lifecycle(r,id){
   // the game binds the approved bytes by SHA-256 in its own provenance, not through this registry.
   if(r.status!=='integrated')assert.equal(r.assetPath,null,id+' no production path before integration reconciliation');
 }
-assert.deepEqual([m.chapters.find(c=>c.id==='chapter-03').status,m.chapters.find(c=>c.id==='chapter-03').file],['draft','chapters/chapter-03.reboot-candidate.json'],'Chapter 3 activates only as the approved reboot (gameplay integration)');
+assert.deepEqual([m.chapters.find(c=>c.id==='chapter-03').status,m.chapters.find(c=>c.id==='chapter-03').file],['approved','chapters/chapter-03.reboot-candidate.json'],'Chapter 3 activates only as the approved reboot (gameplay integration)');
 assert.equal(scenes.size,14);
 assert.equal(contexts.size,9);
-assert.equal(poses.size,7);
+// Seven reboot poses, and the one Nate's approved correction FR48 added (docs/162): the quiet attendant at the record printer.
+assert.deepEqual([...poses].sort(),['pavilion_attendant:alarmed','pavilion_attendant:idle','pavilion_attendant:quiet','pavilion_attendant:quiet_printer',
+  'pavilion_presenter:alarmed','pavilion_presenter:excited','pavilion_presenter:idle','pavilion_presenter:relieved'],'exactly the approved Chapter 3 poses');
+assert.deepEqual(Object.entries(n).filter(([,x])=>x.pose==='quiet_printer').map(([id])=>id),['attendant_honest'],'FR48 changes one node only');
 assert.ok([...scenes].every(x=>x.startsWith('pavilion_reboot/')),'no obsolete Pavilion scene in candidate');
 assert.equal(Object.keys(a.scenes).filter(x=>x.startsWith('pavilion_reboot/')).length,14);
 let backgrounds=0,portraits=0;
@@ -60,7 +63,7 @@ for(const id of poses){
   assert.ok(a.scenes[fg.portraitBackgroundScene].portraitBackground);
   portraits++;
 }
-assert.equal(portraits,7);
+assert.equal(portraits,8);
 let retired=0;
 function oldRecord(r,id){
   assert.equal(r.status,'not-started',id+' unexpected old production status');
@@ -71,11 +74,15 @@ for(const [id,r] of Object.entries(a.scenes))if(id.startsWith('pavilion/'))oldRe
 for(const [id,r] of Object.entries(a.focus))if(id.startsWith('pavilion/'))oldRecord(r,id);
 for(const [id,r] of Object.entries(a.deathScreens))if(id.startsWith('pavilion/'))oldRecord(r,id);
 for(const id of ['registrar:idle','original_witness:screened'])oldRecord(a.portraits[id],id);
-for(const [id,v] of Object.entries(a.items))if(id.startsWith('pavilion_')){
+// The Temporary Staff Pass left the retired records when Nate approved it for the reboot (2026-11-26, docs/153): both images in use.
+const STAFF_PASS='pavilion_temporary_staff_pass';
+assert.deepEqual(Object.entries(a.items[STAFF_PASS]).map(([variant,r])=>[variant,r.status,archiveNote.test(r.notes),/^OWNER APPROVED/.test(r.notes)]),
+  [['slot','integrated',false,true],['inspect','integrated',false,true]],'the approved Temporary Staff Pass is the one Pavilion item in use');
+for(const [id,v] of Object.entries(a.items))if(id.startsWith('pavilion_')&&id!==STAFF_PASS){
   for(const [variant,r] of Object.entries(v))oldRecord(r,id+':'+variant);
 }
-assert.equal(retired,65,'all legacy scene, focus, fatal, portrait, item art is quarantined');
+assert.equal(retired,63,'all legacy scene, focus, fatal, portrait, item art is quarantined');
 assert.equal(Object.keys(a.deathScreens).filter(id=>id.startsWith('pavilion_reboot/')).length,0,'no CH3 death art');
 assert.equal(Object.keys(a.items).filter(id=>id.startsWith('pavilion_reboot_')).length,0,'no new item art');
 assert.equal(Object.keys(a.focus).filter(id=>id.startsWith('pavilion_reboot/')).length,0,'no Focus A art');
-console.log('PASS CH3 artwork briefs: 14 scenes, 8 paired backgrounds, 7 foregrounds, 9 contexts; 65 historical calls archived; 0 death, new item or Focus A calls.');
+console.log('PASS CH3 artwork briefs: 14 scenes, 8 paired backgrounds, 8 foregrounds, 9 contexts; 63 historical calls archived; 0 death, new item or Focus A calls.');

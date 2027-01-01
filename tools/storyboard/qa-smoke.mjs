@@ -8,6 +8,7 @@ import vm from 'node:vm';
 import {createHash} from 'node:crypto';
 import {fileURLToPath} from 'node:url';
 import { artNow } from '../sync/art-layout.mjs';
+import { artRecords, beforeFinalReleaseArt, ch3NarrativeAsBound, beforeEditorial, readJson, FINAL_RELEASE_ART_RECORD } from '../sync/lib.mjs';
 
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const html=fs.readFileSync(path.join(root,'tools/storyboard/index.html'),'utf8');
@@ -23,13 +24,14 @@ assert.equal(manifest.artwork,'artwork.draft.json');
 assert.equal(artwork.scenes['workplace/corridor'].portraitBackground.dimensions,'564x278','corridor paired portrait background dimensions');
 assert.equal(artwork.scenes['workplace/corridor'].portraitBackground.status,'integrated','corridor paired portrait background integrated');
 assert.equal(artwork.scenes['exposition/reception'].portraitBackground.status,'reused','approved reception background reuse');
-const productionRecords=[
+const recordsOf=(artwork)=>[
   ...Object.values(artwork.scenes).flatMap(scene=>[scene,...(scene.portraitBackground?[scene.portraitBackground]:[])]),
   ...Object.values(artwork.portraits),
   ...Object.values(artwork.items).flatMap(variants=>Object.values(variants)),
   ...Object.values(artwork.focus||{}),
   ...Object.values(artwork.deathScreens||{})
 ];
+const productionRecords=recordsOf(artwork);
 // Baseline 171 (docs/106), plus the approved CH3 reboot's 14 scenes, 8 closer
 // portrait backgrounds and 7 foreground poses. The 65 retired records remain
 // present for history but must never count as active Chapter 3 production.
@@ -99,9 +101,16 @@ for(const record of productionRecords.filter(r=>r.status==='generated')){
 // Keep the original nine reused records intact while admitting those aliases;
 // check-canon and the B31/B32 art audits pin their exact selected sources.
 // Chapter 7 reuses three approved scenes under other scene ids (information desk, sidewalks, pneumatic receiving).
-assert.equal(productionRecords.filter(r=>r.status==='reused').length,9+17+3,'nine pre-Chapter 5 reuses, seventeen intentional Chapter 5 scene aliases and three Chapter 7 scene reuses');
+// The final release corrections (docs/162) sit on top, each recorded with its earlier value: the reuses and the original Rest
+// Assured selection are proved below them. Five reuses got a picture of their own: the facilities key slot and four park scenes.
+const finalRelease=beforeFinalReleaseArt(root),reusedKeys=(a)=>artRecords(a).filter((e)=>e.record.status==='reused').map((e)=>e.key);
+assert.deepEqual(finalRelease.problems,[],'final release artwork record');
+{const now=reusedKeys(artwork),was=reusedKeys(finalRelease.art);
+ assert.deepEqual(was.filter(k=>!now.includes(k)).sort(),['items:wc_key#slot','scenes:security_park/boathouse_collection_bay','scenes:security_park/boathouse_storage_cage','scenes:security_park/control_cabinet','scenes:security_park/fence_mechanism'],'exactly five reuses have a corrected picture of their own');
+ assert.deepEqual(now.filter(k=>!was.includes(k)),['scenes:house_of_tomorrow/public_exit#states:named_plant_pedestal'],'the one new reuse is the pedestal layer over the public exit');}
+assert.equal(recordsOf(finalRelease.art).filter(r=>r.status==='reused').length,9+17+3,'nine pre-Chapter 5 reuses, seventeen intentional Chapter 5 scene aliases and three Chapter 7 scene reuses');
 assert.deepEqual(Object.entries(artwork.scenes).filter(([id,r])=>id.startsWith('transportation/')&&r.status==='reused').map(([id])=>id).sort(),['transportation/information_desk','transportation/pneumatic_receiving','transportation/sidewalks'],'Chapter 7 has exactly three scene reuses');
-assert.equal(Object.entries(artwork.scenes).filter(([id,r])=>id.startsWith('security_park/')&&r.status==='reused').length,17,'Chapter 5 has exactly seventeen intentional scene aliases');
+assert.equal(Object.entries(finalRelease.art.scenes).filter(([id,r])=>id.startsWith('security_park/')&&r.status==='reused').length,17,'Chapter 5 has exactly seventeen intentional scene aliases');
 assert.deepEqual(['wedding_entry','refreshment_table','bridal_corridor','freight_lift'].map(k=>artwork.scenes['grand_bellevue/'+k]?.status),['reused','reused','reused','reused'],'Chapter 4 C3 reuse keys are registered reused');
 assert.equal(artwork.deathScreens['house_of_tomorrow/rest_assured_voluntary'],undefined,'one shared Rest Assured death record (owner ruling docs/104), no per-cause duplicate');
 assert.ok(['approved','integrated'].includes(artwork.deathScreens['house_of_tomorrow/rest_assured']?.status),'owner-approved Rest Assured death screen is selected, never pending');
@@ -155,7 +164,7 @@ assert.equal(Object.keys(artwork.deathScreens).filter(k=>!k.startsWith('grand_be
      &&used.length===1&&used[0].path===r.assetPath&&used[0].sha256===named,k+': the game integration report used exactly its approved bytes at that path');}}
 assert.deepEqual(Object.keys(artwork.deathScreens).filter(k=>k.startsWith('grand_bellevue/')).sort(),[...ch4DeathScreens].sort(),'Chapter 4 death art is exactly the four owner-approved fatal aftermaths');
 assert.ok(['approved','integrated'].includes(artwork.deathScreens['house_of_tomorrow/rest_assured'].status),'selected Rest Assured picture is already approved (integrated once the game reports it)');
-assert.equal(artwork.deathScreens['house_of_tomorrow/rest_assured'].selectedSource.sha256,
+assert.equal(finalRelease.art.deathScreens['house_of_tomorrow/rest_assured'].selectedSource.sha256,
   '7f469efa40548568af5dfe3c11602b9c6293282d9574caa5f36fc37113e72d9c','exact original owner-selected Rest Assured art SHA');
 for(const rec of Object.values(artwork.deathScreens))assert.equal(rec.dimensions,'314x206','all death-popup artworks share the approved A1 illustration format');
 
@@ -203,13 +212,19 @@ assert.equal(layoutSource.schema,'cyoa-storyboard-layout-v1');
 // The header lists exactly the manifest's chapters, in order; every chapter's art resolves through
 // the ONE shared artwork catalog (no per-chapter art catalogs).
 assert.deepEqual(manifest.chapters.map(c=>[c.id,c.title,c.status]),[
-  ['prologue-00','Prologue — The Last Good Day','draft'],['chapter-01','Chapter 1 — House of Tomorrow','draft'],['chapter-02','Chapter 2 — Biology Park','draft'],['chapter-03',"Chapter 3 — The People's Pavilion",'draft'],['chapter-04','Chapter 4 — Something Old, Something Sold','draft'],['chapter-05','Chapter 5 — For Your Protection','draft'],['chapter-06','Chapter 6 — At Your Service','draft'],['chapter-07','Chapter 7 — Going Nowhere','draft'],['chapter-08','Chapter 8 — There Goes the Neighborhood','draft'],['chapter-09','Chapter 9 — Home, Sweet Home','draft']],'manifest chapters and order, with Chapter 9 public narrative review (notForGameplay)');
+  ['prologue-00','Prologue — The Last Good Day','approved'],['chapter-01','Chapter 1 — House of Tomorrow','approved'],['chapter-02','Chapter 2 — Biology Park','approved'],['chapter-03',"Chapter 3 — The People's Pavilion",'approved'],['chapter-04','Chapter 4 — Something Old, Something Sold','approved'],['chapter-05','Chapter 5 — For Your Protection','approved'],['chapter-06','Chapter 6 — At Your Service','approved'],['chapter-07','Chapter 7 — Going Nowhere','approved'],['chapter-08','Chapter 8 — There Goes the Neighborhood','approved'],['chapter-09','Chapter 9 — Home, Sweet Home','approved']],'manifest chapters and order, with Chapter 9 public narrative review (notForGameplay)');
 // Chapter 3 gameplay integration: the manifest activates exactly the locked approved reboot. Blob 857ffdf until 2026-11-26;
 // d0591d6 adds only Nate's approved Temporary Staff Pass grant at unauthorized_presenter (docs/153). 36a72dc (game issue #27) replaces
 // only the seven endings' BEGIN AGAIN cards with the CONTINUE hand-off into Chapter 4 that records ch3_exit_route.
 assert.equal(manifest.chapters[3].file,'chapters/chapter-03.reboot-candidate.json','Chapter 3 reads the approved reboot file');
-{const raw=fs.readFileSync(path.join(root,'story',manifest.chapters[3].file));
- assert.equal(createHash('sha1').update('blob '+raw.length+'\0').update(raw).digest('hex'),'36a72dc0065f5288444bc6b517931561798f1c55','active Chapter 3 is the locked approved narrative');}
+// Two approved revisions sit on top of it (docs/162, both documents), each undone exactly, the later one first: the editorial
+// revision's recorded hunks give the file the artwork correction left; undoing FR48's one pose key (attendant_honest quiet ->
+// quiet_printer) then gives 36a72dc.
+{const {raw,problems}=beforeEditorial(root,'story/'+manifest.chapters[3].file);assert.deepEqual(problems,[],'the editorial revision of Chapter 3 is exactly the recorded one');
+ assert.equal(createHash('sha1').update('blob '+raw.length+'\0').update(raw).digest('hex'),readJson(path.join(root,FINAL_RELEASE_ART_RECORD)).chapter03.narrativeAfter.gitBlob,'with the editorial revision undone, Chapter 3 is the narrative the artwork correction recorded');
+ const c3=ch3NarrativeAsBound(root);
+ assert.deepEqual(c3.problems,[],'the Chapter 3 pose correction is exactly the recorded one');
+ assert.equal(c3.blob,'36a72dc0065f5288444bc6b517931561798f1c55','active Chapter 3 is the locked approved narrative plus the recorded pose correction and editorial revision');}
 const archivedChapter3=fs.readFileSync(path.join(root,'story/archives/chapter-03-pre-reboot-20261118.json'));
 assert.equal(createHash('sha256').update(archivedChapter3).digest('hex'),'02beb009b667f6930408850db91ca078262df6807ecc7236d044a3a4dc0dcbe1','legacy Chapter 3 narrative is preserved byte-for-byte in the reboot archive');
 const chapters=manifest.chapters.map(c=>JSON.parse(fs.readFileSync(path.join(root,'story',c.file),'utf8')));
@@ -580,7 +595,7 @@ assert.ok(String(findNode('reception_hallway').children[2].textContent).includes
 await switchTo(1);
 assert.equal(select.value,'1','selector shows Chapter 1');
 assert.equal(nodeIds().length,36,'Chapter 1 graph shows all 36 authored nodes');
-assert.match(document.getElementById('chapterTitle').textContent,/^Chapter 1 — House of Tomorrow · draft$/,'board heading names the chapter and its draft status');
+assert.match(document.getElementById('chapterTitle').textContent,/^Chapter 1 — House of Tomorrow · approved$/,'board heading names the chapter and its status');
 assert.ok(flatten(pane()).some(x=>x.textContent==='House Arrival'),'Chapter 1 inspector opens on its authored start node');
 assert.ok(flatten(pane()).some(x=>/plain ivory door with no nameplate/.test(String(x.textContent))),'House arrival narration (unmarked ivory door) appears in the inspector');
 assert.ok(!flatten(pane()).some(x=>/complete sign reads HOUSE OF TOMORROW/.test(String(x.textContent))),'superseded HOUSE OF TOMORROW signage prose is gone');
@@ -623,7 +638,7 @@ await new Promise(resolve=>setTimeout(resolve,20));
 // 4b. Chapter 2: its own graph, inspector, choices, art references and layout cache.
 assert.equal(select.value,'2','exit card opens Chapter 2 and the selector follows');
 assert.equal(nodeIds().length,99,'Chapter 2 graph shows all 99 authored nodes');
-assert.match(document.getElementById('chapterTitle').textContent,/^Chapter 2 — Biology Park · draft$/,'board heading names Chapter 2 and its draft status');
+assert.match(document.getElementById('chapterTitle').textContent,/^Chapter 2 — Biology Park · approved$/,'board heading names Chapter 2 and its status');
 assert.ok(flatten(pane()).some(x=>x.textContent==='Bureau Arrival'),'Chapter 2 inspector opens on its authored start node');
 assert.ok(flatten(pane()).some(x=>/scenes\/biology_park\/conveniences_bureau · (approved|integrated)/.test(String(x.textContent))),'Bureau artwork appears as selected (approved or integrated)');
 findNode('public_kit_focus').click();
@@ -664,12 +679,12 @@ assert.deepEqual(exported.chapters['prologue-00'].positions.drone_intercepts,pro
 assert.deepEqual(exported.chapters['prologue-00'].positions.reception_hallway,proB,'export holds Prologue B');
 assert.deepEqual(exported.chapters['chapter-01'].positions.house_arrival,ch1,'export holds Chapter 1');
 // A second viewer instance: fresh DOM, empty browser storage, committed layout file.
-async function freshViewer(seed={}){
+async function freshViewer(seed={},fetchFile=load){
   const els=new Map(),store=new Map(Object.entries(seed)),wl={};
   const doc={getElementById(id){if(!els.has(id))els.set(id,new Element('div',id));return els.get(id);},createElement(tag){return new Element(tag);},createElementNS(_ns,tag){return new Element(tag);},body:new Element('body')};
   const ls={getItem:k=>store.has(k)?store.get(k):null,setItem:(k,v)=>store.set(k,v),removeItem:k=>store.delete(k)};
   vm.runInNewContext(script,{document:doc,window:{addEventListener(n,f){wl[n]=f;},localStorage:ls},location:{href:'https://example.org/CYOA-storyboard/tools/storyboard/'},
-    fetch:load,URL:QAURL,Blob,JSON,Object,Math,Number,String,console,setTimeout(fn){fn();return 0;}});
+    fetch:fetchFile,URL:QAURL,Blob,JSON,Object,Math,Number,String,console,setTimeout(fn){fn();return 0;}});
   await new Promise(resolve=>setTimeout(resolve,20));
   return {doc,store,wl};
 }
@@ -1006,7 +1021,7 @@ await tSwitch(tv,4);
 const publishedCh4=snapshot(tv);
 assert.equal(publishedCh4.nodes.length,120,'normal main dropdown renders all Chapter 4 nodes');
 assert.ok(publishedCh4.nodes.every(n=>/\bnode tl\b/.test(n.cls)),'published Chapter 4 uses the approved timeline layout');
-assert.match(tv.doc.getElementById('chapterTitle').textContent,/Chapter 4 — Something Old, Something Sold.*draft/,'published Chapter 4 title reports its draft status (gameplay integration review, game issue #27)');
+assert.match(tv.doc.getElementById('chapterTitle').textContent,/^Chapter 4 — Something Old, Something Sold · approved$/,'published Chapter 4 title reports its status (gameplay integration review, game issue #27)');
 
 // Consolidated Chapter 7 shows response prose without separate continuation cards.
 await tSwitch(tv,7);
@@ -1029,18 +1044,36 @@ assert.ok(ch7Pane().some(x=>x.className==='choice-result'&&String(x.textContent)
 await tSwitch(tv,8);
 assert.equal(snapshot(tv).nodes.length,60,'public Chapter 8 renders all 60 nodes');
 assert.ok(snapshot(tv).nodes.every(n=>/\bnode tl\b/.test(n.cls)),'Chapter 8 timeline rendered');
-assert.match(tv.doc.getElementById('chapterTitle').textContent,/Chapter 8 — There Goes the Neighborhood.*draft/);
+assert.match(tv.doc.getElementById('chapterTitle').textContent,/^Chapter 8 — There Goes the Neighborhood · approved$/);
 await inspectCh7('ch8_front_door');
 assert.ok(ch7Pane().some(x=>String(x.textContent).includes('the next door you need to open is your own')),'Chapter 8 surviving ending text inspectable');
 
 await tSwitch(tv,9);
 assert.equal(snapshot(tv).nodes.length,40,'Chapter 9 renders all 40 nodes');
 assert.ok(snapshot(tv).nodes.every(n=>/\bnode tl\b/.test(n.cls)),'Chapter 9 timeline rendered');
-assert.match(tv.doc.getElementById('chapterTitle').textContent,/Chapter 9 — Home, Sweet Home.*draft/);
+assert.match(tv.doc.getElementById('chapterTitle').textContent,/^Chapter 9 — Home, Sweet Home · approved$/);
 await inspectCh7('ch9_ending_private');
 assert.ok(ch7Pane().some(x=>String(x.textContent).includes('Nobody applauds.')),'good ending text inspectable');
 await inspectCh7('ch9_ending_frustrated');
 assert.ok(ch7Pane().some(x=>String(x.textContent).includes('You no longer have a place of employment.')),'bad ending text inspectable');
+
+// Chapter status, on the real manifest and on an explicit fixture (1.0.0 approval, FR87). The ten chapters are approved, so the real
+// manifest can no longer show that a draft is still labelled as one. The fixture is a copy in memory: one chapter draft, one without a
+// status, the other eight approved. Nothing in story/ is written.
+for(const [i,entry] of manifest.chapters.entries()){
+ await tSwitch(tv,i);
+ assert.equal(tv.doc.getElementById('chapterTitle').textContent,entry.title+' · approved','board heading reports the approved status of '+entry.id);
+}
+{const manifestFile='story/storyboard-manifest.json',before=fs.readFileSync(path.join(root,manifestFile),'utf8');
+ const fixture=JSON.parse(before);fixture.chapters[4].status='draft';delete fixture.chapters[5].status;
+ let served=0;
+ const fv=await freshViewer({},async url=>String(url).includes('/storyboard-manifest.json')?(served++,{ok:true,json:async()=>structuredClone(fixture)}):load(url));
+ assert.ok(served>0,'the draft fixture replaces the manifest the viewer reads');
+ for(const [i,entry] of fixture.chapters.entries()){
+  await tSwitch(fv,i);
+  assert.equal(fv.doc.getElementById('chapterTitle').textContent,entry.title+' · '+(i===4?'draft':i===5?'unlisted':'approved'),'fixture: the heading reports the status of '+entry.id+', whatever the others are');
+ }
+ assert.equal(fs.readFileSync(path.join(root,manifestFile),'utf8'),before,'the fixture leaves the canonical manifest alone');}
 
 console.log(JSON.stringify({
  result:'PASS',nodes:Object.keys(chapter.nodes).length,chapters:manifest.chapters.map(c=>c.id),

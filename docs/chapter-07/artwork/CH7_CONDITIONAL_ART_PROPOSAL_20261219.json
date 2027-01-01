@@ -1516,6 +1516,25 @@
           18,
           14
         ]
+      },
+      {
+        "id": "fedora_left_boathook_use",
+        "ref": "lost_property_fedora",
+        "at": [
+          "chapter-07:ch7_lost_property",
+          "chapter-07:ch7_lost_hat",
+          "chapter-07:ch7_unclaimed"
+        ],
+        "if": {
+          "passed": "ch7_hat_retrieval_boathook_hat",
+          "lacks": "ch7_brown_fedora"
+        },
+        "region": [
+          219,
+          121,
+          18,
+          14
+        ]
       }
     ],
     "scene:transportation/monorail_interior": [

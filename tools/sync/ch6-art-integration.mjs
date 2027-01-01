@@ -24,10 +24,12 @@ import crypto from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { register, previewPath } from './register-art.mjs';
-import { artRecords, decodePng, readJson, writeJson, ch6NarrativeAsBound, gameIntegration } from './lib.mjs';
+import { artRecords, decodePng, readJson, writeJson, ch6NarrativeAsBound, beforeFinalReleaseArt, restoreFinalReleaseArt } from './lib.mjs';
 import { artNow } from './art-layout.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
+// The final release corrections (docs/162) sit on top: this tool proves, and rebuilds, the catalog as approved before them.
+const earlier = () => beforeFinalReleaseArt(ROOT);
 const R = (p) => path.join(ROOT, p);
 const BINDINGS = 'docs/chapter-06/artwork/CH6_CANONICAL_BINDINGS_20261209.json';
 const MANIFEST = 'docs/chapter-06/artwork/CH6_INSTALLATION_MANIFEST_20261209.json';
@@ -175,14 +177,14 @@ export function buildInstall() {
   // Reconciliation (docs/156 section 7; docs/105 step 4): a record the game build integration report proves (listed once, at
   // its suggestedFilename, with its approved SHA-256) is built at that production path; a death screen's selectedSource is then
   // the game's file (Chapters 2, 4 and 5 precedent). Every other record stays approved with no path.
-  const integ = gameIntegration(ROOT), reconciled = new Set();
+  const integ = earlier().integ, reconciled = new Set();
   const recAt = (key) => { const [g, rest] = [key.slice(0, key.indexOf(':')), key.slice(key.indexOf(':') + 1)], [id, v] = rest.split('#'), r = records[g]?.[id];
     if (!v) return r; if (v === 'portraitBackground') return r?.portraitBackground; return (r?.states || []).find((x) => 'states:' + x.id === v); };
   for (const e of entries) {
     const r = recAt(e.key), u = integ.byKey.get(e.key);
     if (!r || !u || u.path !== r.suggestedFilename || u.sha256 !== e.s.sha256) continue;
     r.assetPath = r.suggestedFilename;
-    if (r.kind === 'death-screen') r.selectedSource = { repository: integ.game.repo, branch: integ.game.branch, path: r.assetPath, gitBlob: e.s.blob, sha256: e.s.sha256, dimensions: '314x206' };
+    if (r.kind === 'death-screen') r.selectedSource = { repository: integ.game.repo, branch: 'main' /* game main holds this file; a review build changes nothing here (as Chapter 9) */, path: r.assetPath, gitBlob: e.s.blob, sha256: e.s.sha256, dimensions: '314x206' };
     reconciled.add(e.key);
   }
   const previewOf = (key) => { const r = recAt(key); return previewPath({ key, path: reconciled.has(key) ? r.assetPath : null }); };
@@ -205,7 +207,7 @@ function run(mode) {
   const plan = buildInstall();
   if (plan.problems.length) { plan.problems.forEach((p) => console.log('  x ' + p)); console.log('RESULT: REFUSED - ' + plan.problems.length + ' problem(s); nothing written.'); return 1; }
   const { B, records, entries, refs, reconciled, previewOf } = plan;
-  const art = readJson(R('story/artwork.draft.json'));
+  const art = earlier().art;
   mergeRecords(art, records);
   // A reconciled record's preview was registered by the game's publish (it cites that build): never re-register it.
   const batch = entries.filter((e) => !reconciled.has(e.key)).map((e) => ({ key: e.key, file: R(e.s.rel), status: 'approved', source: { repo: B.sourceRepo, ref: B.sourceRef, commit: e.s.commit, path: e.s.rel } }));
@@ -228,7 +230,7 @@ function run(mode) {
   };
   if (mode === 'dry') {
     console.log('  ' + entries.length + ' records to register, ' + refs.length + ' conditional references; register-art dry run:');
-    const tmp = readJson(R('story/artwork.draft.json'));
+    const tmp = earlier().art;
     const before = JSON.stringify(tmp);
     // register() reads the catalog from disk, so a dry run can only verify records that already exist.
     const known = new Set(artRecords(tmp).map((e) => e.key));
@@ -239,13 +241,13 @@ function run(mode) {
   }
   if (mode === 'check') {
     const errs = [];
-    const cur = readJson(R('story/artwork.draft.json'));
+    const cur = earlier().art;
     for (const g of Object.keys(records)) for (const [id, rec] of Object.entries(records[g])) {
       const want = JSON.parse(JSON.stringify(art[g][id])), have = cur[g][id];
       const norm = (x) => JSON.stringify(x, (k, v) => (k === 'status' ? undefined : v));
       if (!have) errs.push(g + ':' + id + ' missing'); else if (norm(want) !== norm(have)) errs.push(g + ':' + id + ' differs from a fresh build');
     }
-    const prev = readJson(R('story/artwork-preview.json')).images;
+    const prev = earlier().preview;
     for (const e of entries) { const p = prev[e.key]; if (!p || p.sha256 !== e.s.sha256 || p.file !== previewOf(e.key)) errs.push(e.key + ' preview missing or different'); }
     for (const r of refs) { if (!fs.existsSync(R(r.dest)) || sha256(fs.readFileSync(R(r.dest))) !== r.s.sha256) errs.push('reference ' + r.dest + ' missing or different'); }
     if (JSON.stringify(readJson(R(MANIFEST))) !== JSON.stringify(manifest)) errs.push(MANIFEST + ' differs from a fresh build');
@@ -255,7 +257,7 @@ function run(mode) {
     return errs.length ? 1 : 0;
   }
   // --apply
-  writeJson(R('story/artwork.draft.json'), art);
+  writeJson(R('story/artwork.draft.json'), restoreFinalReleaseArt(ROOT, art));
   const r = register(batch);
   r.log.forEach((l) => console.log('  ' + l));
   if (!r.ok) { r.errors.forEach((m) => console.log('  x ' + m)); console.log('RESULT: REGISTRATION REFUSED'); return 1; }

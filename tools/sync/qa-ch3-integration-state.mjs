@@ -16,7 +16,7 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { ch3IntegrationState, CH3_GAME_REPO } from './ch3-integration-state.mjs';
-import { artRecords } from './lib.mjs';
+import { artRecords, beforeFinalReleaseArt } from './lib.mjs';
 import { previewPath } from './register-art.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
@@ -25,8 +25,10 @@ const digest = (b) => createHash('sha256').update(b).digest('hex');
 const clone = (v) => JSON.parse(JSON.stringify(v));
 const results = [];
 const ok = (name) => results.push(name);
-const art = JSON.parse(R('story/artwork.draft.json'));
-const previews = JSON.parse(R('story/artwork-preview.json')).images;
+// The 29 selections as approved; the one pose added on top by the final release (docs/162, FR48) is proved by final-release-art.mjs.
+const before = beforeFinalReleaseArt(ROOT);
+assert.deepEqual(before.problems, [], 'final release artwork record');
+const art = before.art, previews = before.preview;
 const firstSha = (rec) => { const m = /SHA-256[^0-9a-f]{0,3}([0-9a-f]{64})/.exec(String(rec.notes || '')); return m && m[1]; };
 
 // The 29 Chapter 3 selections: every record whose production file belongs to the Pavilion reboot.

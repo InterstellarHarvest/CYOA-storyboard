@@ -18,7 +18,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
-import { readJson, artRecords, checkContract, ch8NarrativeAsBound, ch8UndoSignParagraphs, ch8UndoCh9Handoff, ch7NarrativeAsBound, gameIntegration, CH8_ACTIVATION_RECORD } from '../sync/lib.mjs';
+import { readJson, artRecords, checkContract, ch8NarrativeAsBound, ch8UndoSignParagraphs, ch8UndoCh9Handoff, beforeEditorial, ch7NarrativeAsBound, beforeFinalReleaseArt, gameIntegration, CH8_ACTIVATION_RECORD } from '../sync/lib.mjs';
 import { buildInstall, PROPOSAL } from '../sync/ch8-art-integration.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
@@ -27,7 +27,9 @@ const sha256 = (b) => crypto.createHash('sha256').update(b).digest('hex');
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 const group = {}; let g = '', fail = 0;
 const ok = (cond, msg) => { group[g] = (group[g] || 0) + (cond ? 1 : 0); if (!cond) { fail++; console.log('  x ' + g + ': ' + msg); } };
-const items = readJson(R('story/items.draft.json')), art = readJson(R('story/artwork.draft.json')), preview = readJson(R('story/artwork-preview.json')).images;
+// The final release corrections (docs/162) sit on top: this suite proves the pictures as approved before them, exactly.
+const FR = beforeFinalReleaseArt(ROOT);
+const items = readJson(R('story/items.draft.json')), art = FR.art, preview = FR.preview;
 const chapter = readJson(R('story/chapters/chapter-08.draft.json')), N = chapter.nodes, ids = Object.keys(N);
 const FATAL = ['ch8_f01', 'ch8_f02', 'ch8_f03', 'ch8_f04'], EXIT = 'ch8_front_door';
 
@@ -50,7 +52,7 @@ ok(same(receipt.popupCopy.map((p) => p.node), FATAL), 'the receipt approves the 
 
 // 2. Artwork ---------------------------------------------------------------------------------------------------------------
 g = 'artwork';
-const integ = gameIntegration(ROOT), byKey = new Map(artRecords(art).map((e) => [e.key, e]));
+const integ = FR.integ, byKey = new Map(artRecords(art).map((e) => [e.key, e]));
 ok(B.assets.length === 39 && entries.length === 38 && refs.length === 1, 'counts ' + [B.assets.length, entries.length, refs.length]);
 ok(new Set(B.assets.map((a) => a.sha256)).size === 39, 'the 39 approved files are distinct');
 for (const e of entries) {
@@ -58,7 +60,7 @@ for (const e of entries) {
   const r = live.record, u = integ.byKey.get(e.key), proved = r.assetPath === r.suggestedFilename && u?.path === r.assetPath && u?.sha256 === e.s.sha256;
   ok(r.status === 'approved' ? r.assetPath === null : r.status === 'integrated' && proved, e.key + ' status ' + r.status + ' / path ' + r.assetPath);
   const pv = preview[e.key];
-  ok(pv && pv.sha256 === e.s.sha256 && sha256(fs.readFileSync(R(pv.file))) === e.s.sha256, e.key + ' preview is not byte-exact');
+  ok(pv && pv.sha256 === e.s.sha256 && sha256(fs.readFileSync(R(FR.file(pv.file)))) === e.s.sha256, e.key + ' preview is not byte-exact');
   const c = checkContract(live, e.s.buf);
   ok(c.problems.length === 0, e.key + ': ' + c.problems.join('; '));
   if (r.kind === 'item-slot') ok(c.png.partial === 0 && c.png.transparent > 0, e.key + ' must have binary alpha');
@@ -141,13 +143,15 @@ ok(same(Object.fromEntries(Object.entries(values).map(([k, v]) => [k, [...v].sor
 
 // 4. Signs -----------------------------------------------------------------------------------------------------------------
 g = 'signs';
-const undone = ch8UndoSignParagraphs(ROOT, ch8UndoCh9Handoff(ROOT, fs.readFileSync(R('story/chapters/chapter-08.draft.json'))).raw);
+const undone = ch8UndoSignParagraphs(ROOT, ch8UndoCh9Handoff(ROOT, beforeEditorial(ROOT, 'story/chapters/chapter-08.draft.json').raw).raw);
 ok(undone.problems.length === 0 && undone.signs.length === 53, 'sign record: ' + undone.signs.length + ' ' + undone.problems.join('; '));
 const val = (r) => (typeof r === 'string' ? r : r.desc), isSign = (s) => /[A-Z]/.test(s) && !/[a-z]/.test(s);
-// Not signs: machine speech, in quotation marks, and the chapter-end line (as Chapter 7's).
-const notSign = (s) => s.startsWith('"') || s === 'END CHAPTER 8.';
+// Not signs: machine speech, in quotation marks.
+const notSign = (s) => s.startsWith('"');
 let signs = 0;
+// A first / return variant (docs/162) shows its own text alone: each is checked as a passage of its own.
 const passage = (a, at) => { if (!Array.isArray(a)) return;
+  if (a.some((r) => r.text !== undefined)) { a.forEach((r, i) => passage([].concat(r.text), at + ' variant ' + (i + 1))); return; }
   const cond = a.map((r, i) => (r.if ? i : -1)).filter((i) => i >= 0);
   a.forEach((r) => { if (isSign(val(r)) && !notSign(val(r))) signs++; });
   for (let m = 0; m < 1 << cond.length; m++) {
@@ -158,7 +162,8 @@ const passage = (a, at) => { if (!Array.isArray(a)) return;
   } };
 const results = (e, at) => { passage(e.result, at); for (const k of ['pass', 'fail']) if (e[k]) passage(e[k].result, at + ' ' + k); };
 for (const id of ids) { passage(N[id].text, id); for (const a of acts(N[id])) results(a.c, id + '/' + a.v + ' ' + a.k); }
-ok(signs === 54, 'standalone signs: ' + signs);
+// 54 bound signs less one the editorial revision joins to its lead-in, and three shown alone on returns (docs/162, FR39).
+ok(signs === 56, 'standalone signs: ' + signs);
 
 console.log('Chapter 8 QA: ' + (fail ? fail + ' FAILED; ' : '') + Object.entries(group).map(([k, v]) => k + ' ' + v).join(', ') + ' passed (39 approved files; ' + seen.size + ' distinct states, ' + used.size + ' cards and gestures, 10 checks; kit of ' + KIT.size + ' earlier items)');
 process.exitCode = fail ? 1 : 0;

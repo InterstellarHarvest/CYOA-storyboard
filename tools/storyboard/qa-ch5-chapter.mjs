@@ -313,7 +313,7 @@ for (const [id, n] of exits) {
   const fx = (Array.isArray(n.effects) ? n.effects : [n.effects || {}]);
   const r = fx.map((e) => e.set && e.set.ch5_exit_route).find(Boolean);
   ok(r, id + ': nonfatal ending records ch5_exit_route');
-  ok(/END CHAPTER 5\./.test(text(n)), id + ': nonfatal ending says END CHAPTER 5.');
+  ok(!/END CHAPTER|CHAPTER \d COMPLETE/.test(text(n)), id + ': nonfatal ending carries no chapter label (docs/162, FR27)');
   // docs/156 (owner authorization 2026-12-09; the Chapter 4 -> 5 precedent, docs/155): exactly one CONTINUE into chapter-06.
   ok(JSON.stringify(n.choices) === JSON.stringify([{ id: 'continue_to_chapter_06_' + id, kind: 'continue', text: 'CONTINUE', chapter: 'chapter-06' }]), id + ': hands off to Chapter 6 with exactly one CONTINUE');
   exitRoutes.set(r, [...(exitRoutes.get(r) || []), id]);

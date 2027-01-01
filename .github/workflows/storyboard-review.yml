@@ -25,6 +25,8 @@ jobs:
           node-version: "22"
       - name: Canonical drift check (chapters, routes, field contract, selected-art previews, status regression, game integration)
         run: node tools/sync/check-canon.mjs
+      - name: Final editorial revision record (every changed file rebuilt to its earlier bytes; every changed node names its approved decision; docs/162)
+        run: node tools/sync/editorial-record.mjs
       - name: Chapter 5 isolated later-section routes, inventory, state variants and preservation of earlier narrative
         run: python3 tools/storyboard/qa-ch5-later-section.py
       - name: Chapter 5 whole-chapter routes, audit-69 baseline, exhaustive state exploration and scenario fixtures
@@ -55,6 +57,8 @@ jobs:
         run: node tools/storyboard/qa-ch9.mjs
       - name: Chapter 9 authored graph, conditional endings and all authored routes
         run: node tools/storyboard/qa-ch9-narrative.mjs
+      - name: Final release artwork corrections (docs/162; 22 approved images byte-exact, every recorded change undone exactly, states mutually exclusive)
+        run: node tools/sync/final-release-art.mjs --check
       - name: Sync tool self-test (register-art refusals, status never lowered, regression detection)
         run: node tools/sync/qa-sync.mjs
       - name: Pages Batch D staging guard (23 approved-source references; only the recorded Paper Emergency v03 -> v04 replacement, with its preserved v03 copy)

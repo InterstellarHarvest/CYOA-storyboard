@@ -18,7 +18,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
-import { readJson, artRecords, checkContract, ch9NarrativeAsBound, ch8NarrativeAsBound, gameIntegration, CH9_ACTIVATION_RECORD } from '../sync/lib.mjs';
+import { readJson, artRecords, checkContract, ch9NarrativeAsBound, ch8NarrativeAsBound, beforeEditorial, gameIntegration, CH9_ACTIVATION_RECORD } from '../sync/lib.mjs';
 import { buildInstall, BINDINGS, approvedSha } from '../sync/ch9-art-integration.mjs';
 import { LAYOUT } from '../sync/art-layout.mjs';
 
@@ -46,7 +46,7 @@ ok(act.approvedBindings === BINDINGS && act.approvedBindingsSHA256 === sha256(fs
 ok(chapter.development.notForGameplay === false, 'Chapter 9 is consumed by the gameplay integration');
 ok(manifest.chapters.length === 10 && manifest.chapters[9].id === 'chapter-09' && manifest.chapters[9].title === 'Chapter 9 — Home, Sweet Home', 'Chapter 9 is the tenth and last manifest chapter');
 ok(same(Object.entries(ch8.nodes).filter(([, n]) => n.choices.some((c) => c.chapter)).map(([id, n]) => [id, n.choices]), [['ch8_front_door', [{ id: 'continue_to_chapter_09_ch8_front_door', kind: 'continue', text: 'CONTINUE', chapter: 'chapter-09' }]]]), 'only the front door leaves Chapter 8, with one CONTINUE');
-ok(ch8.nodes.ch8_front_door.end === true && ch8.nodes.ch8_front_door.text.at(-1) === 'END CHAPTER 8.', 'the front door keeps its narration and END CHAPTER 8.');
+ok(ch8.nodes.ch8_front_door.end === true && ch8.nodes.ch8_front_door.text.at(-1) === 'For the first time today, the next door you need to open is your own.', 'the front door keeps its narration, with no chapter label (docs/162, FR27)');
 ok(chapter.start === 'ch9_front_door' && N[chapter.start].scene === ch8.nodes.ch8_front_door.scene && chapter.scene === 'neighborhood/own_front_door', 'Chapter 9 opens at the same closed door');
 ok(ids.every((id) => N[id].choices.every((c) => !c.chapter)), 'a Chapter 9 card leaves the chapter (there is no Chapter 10)');
 ok(same(ids.filter((id) => N[id].end), [FATAL, GOOD, BAD]), 'the endings are the fatality and the two surviving endings');
@@ -58,10 +58,13 @@ for (const id of ids) for (const k of Object.keys(N[id])) ok(contract.runtimeFie
 
 // 2. Rulings (and, from the Chapter 8 typography ruling, one sign paragraph) ---------------------------------------------------------------------------------------------------------------
 g = 'rulings';
-const approved = JSON.parse(b9.text), now = JSON.parse(JSON.stringify(chapter));
+// The editorial revision (docs/162) sits on top and is undone first, byte for byte; `ruled` is the chapter under the rulings.
+const ed9 = beforeEditorial(ROOT, 'story/chapters/chapter-09.draft.json');
+ok(ed9.problems.length === 0, 'the editorial revision: ' + ed9.problems.join('; '));
+const approved = JSON.parse(b9.text), ruled = JSON.parse(ed9.raw), now = JSON.parse(ed9.raw);
 const WORDS = [['ch9_capsule', 3, 'lodges across the bowl', 'lodges upright in the bowl'], ['ch9_capsule_focus', 1, 'caught across the white porcelain', 'caught upright in the white porcelain']];
 for (const [id, i, was, is] of WORDS) {
-  const a = approved.nodes[id].text[i], n = N[id].text[i];
+  const a = approved.nodes[id].text[i], n = ruled.nodes[id].text[i];
   ok(typeof a === 'string' && a.split(was).length === 2 && n === a.replace(was, is), id + ' paragraph ' + (i + 1) + ' is not the approved line with "across" -> "upright in"');
   ok(!JSON.stringify(N[id].text).includes('across the bowl. You') && !/caught across/.test(JSON.stringify(N[id].text)), id + ' still says across');
   now.nodes[id].text[i] = a;
@@ -77,7 +80,7 @@ ok(contract.runtimeFields.node.at(-1) === 'hold' && act.contract.added === 'hold
   now.nodes.ch9_hall_notice.text[2] = a; }
 delete now.nodes[GOOD].hold; now.nodes[FATAL].deathPopup.status = 'draft';
 // The two importer-contract corrections: the USE gesture's own check id, and the redeem result inside both outcomes.
-{ const use = now.nodes.ch9_refill_focus.use.ch7_flathead_screwdriver, card = N.ch9_refill_focus.choices.find((c) => c.id === 'screw'), redeem = now.nodes.ch9_home_claim_offer.choices[0];
+{ const use = now.nodes.ch9_refill_focus.use.ch7_flathead_screwdriver, card = ruled.nodes.ch9_refill_focus.choices.find((c) => c.id === 'screw'), redeem = now.nodes.ch9_home_claim_offer.choices[0];
   ok(card.check.id === 'ch9_refill_screw_turn' && use.check.id === 'ch9_refill_screw_turn_use' && same({ ...use.check, id: card.check.id }, card.check) && same(card.effects, { set: { ch9_refill_screw_attempted: true } }) && same(use.effects, card.effects), 'the screwdriver card and its USE twin roll the same check under their own ids, once between them');
   use.check.id = 'ch9_refill_screw_turn';
   ok(redeem.id === 'redeem' && !redeem.result && same(redeem.pass.result, redeem.fail.result) && same(redeem.pass.result, approved.nodes.ch9_home_claim_offer.choices[0].result), 'the redeem result is the approved line, in both outcomes');
@@ -96,7 +99,9 @@ ok(same(B.assets.find((a) => a.state === 'capsule').nodes.map((n) => 'chapter-09
 
 // Every standalone sign (a run in capitals only) is its own paragraph, whichever conditional runs are shown (the Chapter 8 rule).
 { const val = (r) => (typeof r === 'string' ? r : r.desc), isSign = (s) => /[A-Z]/.test(s) && !/[a-z]/.test(s) && s.trim()[0] !== '"'; let signs = 0;
+  // A first / return variant (docs/162) shows its own text alone: each is checked as a passage of its own.
   const passage = (a, at) => { if (!Array.isArray(a)) return;
+    if (a.some((r) => r.text !== undefined)) { a.forEach((r, i) => passage([].concat(r.text), at + ' variant ' + (i + 1))); return; }
     const cond = a.map((r, i) => (r.if ? i : -1)).filter((i) => i >= 0);
     a.forEach((r) => { if (isSign(val(r))) signs++; });
     for (let m = 0; m < 1 << cond.length; m++) {
@@ -106,7 +111,8 @@ ok(same(B.assets.find((a) => a.state === 'capsule').nodes.map((n) => 'chapter-09
         ok(i === shown.length - 1 || /\n$/.test(s) || /^\n/.test(shown[i + 1]), at + ': "' + s.trim() + '" shares a paragraph with the text after it'); });
     } };
   for (const id of ids) { passage(N[id].text, id); for (const e of [...N[id].choices, ...Object.values(N[id].show || {}), ...Object.values(N[id].use || {})]) { passage(e.result, id + '/' + (e.id || 'gesture')); for (const k of ['pass', 'fail']) if (e[k]) passage(e[k].result, id + '/' + (e.id || 'gesture') + ' ' + k); } }
-  ok(signs === 32, 'standalone signs: ' + signs); }
+  // 32 bound signs, and the panel alone on a return to the clock (docs/162, FR39).
+  ok(signs === 33, 'standalone signs: ' + signs); }
 
 // 3. Endings ---------------------------------------------------------------------------------------------------------------
 g = 'endings';

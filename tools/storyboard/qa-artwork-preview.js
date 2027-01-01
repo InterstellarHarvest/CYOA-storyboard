@@ -140,13 +140,13 @@ async function run(name, base) {
     check(b, filter + ' filter lists exactly the ' + expected[filter].length + ' catalogue records it should, with matching status labels', exact && statusOk && (filter !== 'Archived' || seen[filter].length > 0),
       { extra: seen[filter].filter((k) => !expected[filter].includes(k)).slice(0, 3), missing: expected[filter].filter((k) => !seen[filter].includes(k)).slice(0, 3), n: seen[filter].length });
   }
-  // The 29 Chapter 3 selections (game docs/104): listed all together under the filter their canonical status names,
+  // The 30 Chapter 3 selections (the 29 of game docs/104 and FR48's quiet_printer pose, docs/162): listed all together under the filter their canonical status names,
   // Approved before the integration-status reconciliation, Integrated after it, never split and never both.
   const ch3Keys = CATALOG_REFS.filter((x) => /^art\/(scenes|portraits)\/Ch3_the_peoples_pavilion\//.test(x.record.suggestedFilename || '')).map((x) => x.key);
   const ch3Status = [...new Set(ch3Keys.map((k) => statusOf(CATALOG_REFS.find((x) => x.key === k).record)))];
   const ch3Filter = ch3Status.length === 1 && { integrated: 'Integrated', approved: 'Approved' }[ch3Status[0]];
-  check(b, 'the 29 Chapter 3 selections are listed together under ' + ch3Filter + ' (their canonical status) and under no other selected filter',
-    ch3Keys.length === 29 && !!ch3Filter && ch3Keys.every((k) => seen[ch3Filter].includes(k) && seen.Selected.includes(k)) && !ch3Keys.some((k) => seen[ch3Filter === 'Integrated' ? 'Approved' : 'Integrated'].includes(k)),
+  check(b, 'the 30 Chapter 3 selections are listed together under ' + ch3Filter + ' (their canonical status) and under no other selected filter',
+    ch3Keys.length === 30 && ch3Keys.some((k) => /quiet_printer/.test(k)) && !!ch3Filter && ch3Keys.every((k) => seen[ch3Filter].includes(k) && seen.Selected.includes(k)) && !ch3Keys.some((k) => seen[ch3Filter === 'Integrated' ? 'Approved' : 'Integrated'].includes(k)),
     { n: ch3Keys.length, status: ch3Status });
   const union = (...fs) => [...new Set(fs.flatMap((f) => seen[f]))].sort();
   const allKeys = (await rows('All')).map(keyOf).sort();

@@ -127,6 +127,25 @@ export function checkContract(entry, buf) {
   return { problems, png, contract: c };
 }
 
+// The final editorial revision (storyboard docs/162) sits on top of every earlier activation, hand-off, sign and artwork
+// record: docs/editorial/EDITORIAL_REVISION_162.json undone first, byte for byte. The current file must be the record's
+// after-blob and the undone file its before-blob, so a later edit cannot hide behind it. A file the record does not name, or
+// a tree without the record: the file unchanged.
+export const EDITORIAL_RECORD = 'docs/editorial/EDITORIAL_REVISION_162.json';
+export const gitBlob = (b) => crypto.createHash('sha1').update('blob ' + b.length + '\0').update(b).digest('hex');
+export function undoEditorial(root, rel, raw) {
+  const file = path.join(root, EDITORIAL_RECORD), rec = fs.existsSync(file) ? readJson(file).files[rel] : null;
+  if (!rec) return { raw, problems: [] };
+  const problems = [], lines = raw.toString('utf8').split('\n');
+  if (rec.after?.gitBlob !== gitBlob(raw)) problems.push(rel + ' is ' + gitBlob(raw) + ', not the narrative ' + rec.after?.gitBlob + ' the editorial revision record names');
+  for (const h of [...(rec.hunks || [])].reverse()) lines.splice(h.line, h.count, ...h.before);
+  const before = Buffer.from(lines.join('\n'), 'utf8');
+  if (gitBlob(before) !== rec.before?.gitBlob) problems.push('undoing the editorial revision of ' + rel + ' gives ' + gitBlob(before) + ', not the recorded narrative ' + rec.before?.gitBlob);
+  return { raw: before, problems };
+}
+// The file as it stood before the editorial revision.
+export const beforeEditorial = (root, rel) => undoEditorial(root, rel, fs.readFileSync(path.join(root, rel)));
+
 // Chapter 6 gameplay activation (docs/156): the chapter file with the recorded activation corrections undone, in place
 // (docs/chapter-06/integration/CH6_ACTIVATION_156.json). The artwork was produced and bound for that narrative, so the
 // Chapter 6 art tools pin its git blob. Every recorded field must hold exactly its recorded value now, and the record's
@@ -137,8 +156,9 @@ export function ch6NarrativeAsBound(root) {
   const act = path.join(root, 'docs/chapter-06/integration/CH6_ACTIVATION_156.json');
   const problems = [];
   // The Chapter 6 -> 7 hand-off (docs/158) sits on top of everything: undo it first, then the inventory enhancement (docs/157).
-  const h7 = ch6UndoCh7Handoff(root, current);
-  problems.push(...h7.problems);
+  // The editorial revision (docs/162) sits above that.
+  const ed = undoEditorial(root, 'story/chapters/chapter-06.draft.json', current), h7 = ch6UndoCh7Handoff(root, ed.raw);
+  problems.push(...ed.problems, ...h7.problems);
   const enh = ch6UndoInventoryEnhancement(root, h7.raw);
   problems.push(...enh.problems);
   const raw = enh.raw;
@@ -207,7 +227,9 @@ export function ch7NarrativeAsBound(root) {
   const current = fs.readFileSync(path.join(root, 'story/chapters/chapter-07.draft.json'));
   const act = path.join(root, CH7_ACTIVATION_RECORD);
   // The Chapter 7 -> 8 hand-off (docs/159) sits on top of the activation: undo it first.
-  const h8 = undoTextCorrections(root, 'chapter07', 'chapter-07', current), raw = Buffer.from(h8.text, 'utf8');
+  // The editorial revision (docs/162) sits above that.
+  const ed = undoEditorial(root, 'story/chapters/chapter-07.draft.json', current), h8 = undoTextCorrections(root, 'chapter07', 'chapter-07', ed.raw), raw = Buffer.from(h8.text, 'utf8');
+  h8.problems.unshift(...ed.problems);
   if (!fs.existsSync(act)) return { blob: gitBlobOf(raw), currentBlob: gitBlobOf(current), problems: h8.problems, corrections: 0, popupCorrections: 0, text: h8.text };
   const rec = readJson(act).chapter07 || {}, problems = [...h8.problems], ch = JSON.parse(h8.text);
   if (rec.narrativeAfter?.gitBlob !== gitBlobOf(raw)) problems.push('chapter-07 is ' + gitBlobOf(raw) + ', not the activated narrative ' + rec.narrativeAfter?.gitBlob + ' the activation record names');
@@ -284,10 +306,12 @@ function undoTextCorrections(root, section, label, current, record = CH8_ACTIVAT
 // The Chapter 8 narrative its artwork was bound for (CH8_APPROVED_ART_BINDINGS.json chapterGitBlob).
 export function ch8NarrativeAsBound(root) {
   const gitBlobOf = (b) => crypto.createHash('sha1').update('blob ' + b.length + '\0').update(b).digest('hex');
-  // The Chapter 8 -> 9 hand-off (docs/161) sits on top of everything: undo it first, then the sign paragraphs, then the activation.
-  const current = fs.readFileSync(path.join(root, 'story/chapters/chapter-08.draft.json')), h9 = ch8UndoCh9Handoff(root, current);
+  // The editorial revision (docs/162) sits on top of everything: undo it first, then the Chapter 8 -> 9 hand-off (docs/161),
+  // then the sign paragraphs, then the activation.
+  const current = fs.readFileSync(path.join(root, 'story/chapters/chapter-08.draft.json'));
+  const ed = undoEditorial(root, 'story/chapters/chapter-08.draft.json', current), h9 = ch8UndoCh9Handoff(root, ed.raw);
   const p = ch8UndoSignParagraphs(root, h9.raw), u = undoTextCorrections(root, 'chapter08', 'chapter-08', p.raw);
-  return { ...u, problems: [...h9.problems, ...p.problems, ...u.problems], blob: gitBlobOf(Buffer.from(u.text, 'utf8')), currentBlob: gitBlobOf(current) };
+  return { ...u, problems: [...ed.problems, ...h9.problems, ...p.problems, ...u.problems], blob: gitBlobOf(Buffer.from(u.text, 'utf8')), currentBlob: gitBlobOf(current) };
 }
 // Chapter 9 gameplay activation (storyboard docs/161): CH9_ACTIVATION_161.json, in the form of the Chapter 8 record. Section
 // `chapter09` holds the activation of Chapter 9 itself, with the owner's two-word cylinder ruling and the six-second hold of
@@ -300,8 +324,9 @@ export function ch8UndoCh9Handoff(root, raw) {
 // The Chapter 9 narrative its artwork was bound for (CH9_APPROVED_ART_BINDINGS.json chapterGitBlob).
 export function ch9NarrativeAsBound(root) {
   const gitBlobOf = (b) => crypto.createHash('sha1').update('blob ' + b.length + '\0').update(b).digest('hex');
-  const current = fs.readFileSync(path.join(root, 'story/chapters/chapter-09.draft.json')), u = undoTextCorrections(root, 'chapter09', 'chapter-09', current, CH9_ACTIVATION_RECORD, 'Chapter 9 activation');
-  return { ...u, blob: gitBlobOf(Buffer.from(u.text, 'utf8')), currentBlob: gitBlobOf(current) };
+  const current = fs.readFileSync(path.join(root, 'story/chapters/chapter-09.draft.json')), ed = undoEditorial(root, 'story/chapters/chapter-09.draft.json', current);
+  const u = undoTextCorrections(root, 'chapter09', 'chapter-09', ed.raw, CH9_ACTIVATION_RECORD, 'Chapter 9 activation');
+  return { ...u, problems: [...ed.problems, ...u.problems], blob: gitBlobOf(Buffer.from(u.text, 'utf8')), currentBlob: gitBlobOf(current) };
 }
 // The sign paragraphs (docs/159 section 6): CH8_SIGN_PARAGRAPHS_159.json, on top of the activation, undone first. Each recorded
 // run must hold exactly its `after` text, which is its `before` text with blank lines at the edges and nothing else. The
@@ -333,4 +358,71 @@ export function gameIntegration(root) {
   const rep = readJson(f), byKey = new Map();
   for (const i of rep.images || []) byKey.set(i.key, byKey.has(i.key) ? null : { path: i.path, sha256: i.sha256 });
   return { game: rep.game || null, byKey };
+}
+
+// The final release artwork corrections (storyboard docs/162): FINAL_RELEASE_ART_162.json records every change they made to the
+// artwork catalog (new approved bytes, three added records, one narrowed selection) and to Chapter 3 (one pose key).
+// beforeFinalReleaseArt gives the catalog, previews and game report as they stood before it, so the earlier chapter proofs keep
+// proving, unchanged, exactly the pictures that were approved then; `file(rel)` maps a superseded preview to its kept original.
+// Every recorded field must hold exactly its recorded value now, and every kept original its recorded bytes; the production
+// path, status and build follow the canonical pipeline (docs/105), so only those may move. Without the record: the files.
+export const FINAL_RELEASE_ART_RECORD = 'docs/final-release/FINAL_RELEASE_ART_162.json';
+export function beforeFinalReleaseArt(root) {
+  const S = (p) => path.join(root, p), same = (a, b) => JSON.stringify(a) === JSON.stringify(b), clone = (x) => JSON.parse(JSON.stringify(x));
+  const art = readJson(S('story/artwork.draft.json')), preview = readJson(S('story/artwork-preview.json')).images, integ = gameIntegration(root);
+  const kept = new Map(), file = (rel) => kept.get(rel) || rel, problems = [], live = clone(art);
+  if (!fs.existsSync(S(FINAL_RELEASE_ART_RECORD))) return { rec: null, art, live, preview, integ, file, problems, keys: new Set() };
+  const rec = readJson(S(FINAL_RELEASE_ART_RECORD)), byKey = () => new Map(artRecords(art).map((e) => [e.key, e]));
+  const at = byKey();
+  // A death screen's selectedSource names the build's branch, which moves from review to main; its bytes and path may not.
+  const norm = (c, v) => (c.field === 'selectedSource' ? { ...v, branch: null } : v);
+  for (const a of rec.additions) {
+    const e = at.get(a.key), p = preview[a.key], u = integ.byKey.get(a.key);
+    if (!e || !same({ ...e.record, status: null }, { ...a.record, status: null }) || !SELECTED.includes(e.record.status)) problems.push(a.key + ' is not its recorded addition');
+    if (!p || p.sha256 !== a.sha256 || sha256(fs.readFileSync(S(p.file))) !== a.sha256) problems.push(a.key + ': its preview is not the approved bytes');
+    if (u && (u.sha256 !== a.sha256 || u.path !== a.path)) problems.push(a.key + ': the game build uses other bytes or another path');
+    delete preview[a.key]; integ.byKey.delete(a.key);
+    const [group, rest] = [a.key.slice(0, a.key.indexOf(':')), a.key.slice(a.key.indexOf(':') + 1)], [id, v] = rest.split('#');
+    if (!v) delete art[group][id];
+    else { const host = art[group][id]; host.states = (host.states || []).filter((s) => 'states:' + s.id !== v); if (!host.states.length) delete host.states; }
+  }
+  for (const c of rec.selections) {
+    const r = at.get(c.key)?.record;
+    if (!r || !same(r[c.field], c.after)) problems.push(c.key + ' ' + c.field + ' is not its recorded value');
+    if (r) r[c.field] = c.before;
+  }
+  for (const x of rec.replacements) {
+    const r = at.get(x.key)?.record, p = preview[x.key], u = integ.byKey.get(x.key);
+    if (!r || !p) { problems.push(x.key + ': no such record or preview'); continue; }
+    if (r.assetPath !== x.path || !SELECTED.includes(r.status)) problems.push(x.key + ' is not selected at ' + x.path);
+    for (const c of x.changes) { if (!same(norm(c, r[c.field]), norm(c, c.after))) problems.push(x.key + ' ' + c.field + ' is not its recorded value'); if (c.before === null) delete r[c.field]; else r[c.field] = c.before; }
+    if (p.sha256 !== x.after.sha256 || sha256(fs.readFileSync(S(p.file))) !== x.after.sha256) problems.push(x.key + ': its preview is not the approved correction');
+    if (!fs.existsSync(S(x.before.file)) || sha256(fs.readFileSync(S(x.before.file))) !== x.before.sha256) problems.push(x.key + ': its superseded original is not kept at ' + x.before.file);
+    if (u && u.path !== x.path) problems.push(x.key + ': the game build uses it at another path');
+    r.status = x.before.status; p.sha256 = x.before.sha256; kept.set(p.file, x.before.file);
+    // Until a build uses the correction, its preview cites the approved package; before it, the build that used the original.
+    if (u && p.source.commit === x.after.source.commit) p.source = { repo: integ.game.repo, ref: integ.game.branch, commit: integ.game.commit, path: x.path };
+    if (u) integ.byKey.set(x.key, { path: x.path, sha256: x.before.sha256 });
+  }
+  return { rec, art, live, preview, integ, file, problems, keys: new Set([...rec.replacements, ...rec.additions, ...rec.selections].map((x) => x.key)) };
+}
+// Put the recorded corrections back on a catalog rebuilt from the earlier approvals: every recorded record keeps its live value.
+export function restoreFinalReleaseArt(root, art) {
+  const b = beforeFinalReleaseArt(root);
+  if (!b.rec) return art;
+  const live = new Map(artRecords(b.live).map((e) => [e.key, e.record])), now = new Map(artRecords(art).map((e) => [e.key, e.record]));
+  for (const x of [...b.rec.replacements, ...b.rec.selections]) { const r = now.get(x.key); for (const k of Object.keys(r)) delete r[k]; Object.assign(r, live.get(x.key)); }
+  for (const group of new Set(b.rec.additions.map((a) => a.key.slice(0, a.key.indexOf(':'))))) {
+    for (const [id, r] of Object.entries(b.live[group])) if (r.states && art[group][id]) art[group][id].states = r.states.map((s) => now.get(group + ':' + id + '#states:' + s.id) || s);
+    if (Object.keys(b.live[group]).some((id) => !art[group][id])) art[group] = Object.fromEntries([...Object.keys(b.live[group]), ...Object.keys(art[group]).filter((id) => !b.live[group][id])].map((id) => [id, art[group][id] || b.live[group][id]]));
+  }
+  return art;
+}
+// The Chapter 3 narrative before the FR48 pose key (docs/162): the locked approved reboot, byte for byte. The editorial
+// revision sits on top of the artwork correction (docs/163), so it is undone first: what is left must be exactly the file
+// the artwork record names, and only then is the pose key undone.
+export function ch3NarrativeAsBound(root) {
+  const gitBlobOf = (b) => crypto.createHash('sha1').update('blob ' + b.length + '\0').update(b).digest('hex');
+  const e = beforeEditorial(root, 'story/chapters/chapter-03.reboot-candidate.json'), current = e.raw, u = undoTextCorrections(root, 'chapter03', 'chapter-03', current, FINAL_RELEASE_ART_RECORD, 'final release artwork correction');
+  return { ...u, problems: [...e.problems, ...u.problems], blob: gitBlobOf(Buffer.from(u.text, 'utf8')), currentBlob: gitBlobOf(current) };
 }
