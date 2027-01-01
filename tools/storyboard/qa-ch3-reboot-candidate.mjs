@@ -1,5 +1,5 @@
 // Isolated story QA for the owner-approved Chapter 3 reboot candidate.
-// Since Chapter 3 gameplay integration the manifest activates it (draft); see the manifest checks.
+// Since Chapter 3 gameplay integration the manifest activates it (approved for 1.0.0); see the manifest checks.
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -19,8 +19,8 @@ const nodes=candidate.nodes;
 // Chapter 3 gameplay integration (2026-11-20): the manifest deliberately activates the approved
 // reboot file (locked blob 857ffdf; d0591d6 since 2026-11-26, which adds only Nate's approved Temporary Staff Pass
 // grant at unauthorized_presenter, docs/153; 36a72dc since game issue #27, which replaces only the seven endings' BEGIN AGAIN
-// cards with the CONTINUE hand-off into Chapter 4 recording ch3_exit_route) as a draft chapter; the legacy graph stays preserved.
-assert.equal(manifest.chapters.find(ch=>ch.id==='chapter-03').status,'draft');
+// cards with the CONTINUE hand-off into Chapter 4 recording ch3_exit_route), a draft chapter until the 1.0.0 approval; the legacy graph stays preserved.
+assert.equal(manifest.chapters.find(ch=>ch.id==='chapter-03').status,'approved');
 assert.equal(manifest.chapters.find(ch=>ch.id==='chapter-03').file,'chapters/chapter-03.reboot-candidate.json');
 const gitBlob=(buf)=>createHash('sha1').update('blob '+buf.length+'\0').update(buf).digest('hex');
 // Two approved revisions sit on top of it, and each is undone exactly, the later one first (docs/162, both documents):

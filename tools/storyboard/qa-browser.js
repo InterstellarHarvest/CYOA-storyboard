@@ -74,16 +74,16 @@ async function run(name, base) {
   await choose(page, 9, 40);
   const ch9Heading = await page.textContent('#chapterTitle');
   const ch9Ids = await page.evaluate(() => Array.from(document.querySelectorAll('#nodes .node')).map(n => n.firstChild.textContent));
-  check(b, 'Chapter 9 opens all 40 nodes, both surviving endings and fatality', ch9Heading.includes('Chapter 9') && ch9Heading.includes('draft') && ['ch9_ending_private','ch9_ending_frustrated','ch9_f01'].every(id=>ch9Ids.includes(id)), ch9Heading);
+  check(b, 'Chapter 9 opens all 40 nodes, both surviving endings and fatality', ch9Heading === 'Chapter 9 — Home, Sweet Home · approved' && ['ch9_ending_private','ch9_ending_frustrated','ch9_f01'].every(id=>ch9Ids.includes(id)), ch9Heading);
   await choose(page, 8, 60);
   const ch8Heading = await page.textContent('#chapterTitle');
-  check(b, 'Chapter 8 opens all 60 nodes including the front door', ch8Heading.includes('Chapter 8') && ch8Heading.includes('draft') && await page.evaluate(() => Array.from(document.querySelectorAll('#nodes .node')).some(n => n.firstChild.textContent === 'ch8_front_door')), ch8Heading);
+  check(b, 'Chapter 8 opens all 60 nodes including the front door', ch8Heading === 'Chapter 8 — There Goes the Neighborhood · approved' && await page.evaluate(() => Array.from(document.querySelectorAll('#nodes .node')).some(n => n.firstChild.textContent === 'ch8_front_door')), ch8Heading);
   await choose(page, 6, 174);
   const ch6Heading = await page.textContent('#chapterTitle');
-  check(b, 'Chapter 6 opens all 174 narrative draft nodes (170 + the four inventory-enhancement nodes, docs/157)', ch6Heading.includes('Chapter 6') && ch6Heading.includes('draft'), ch6Heading);
+  check(b, 'Chapter 6 opens all 174 narrative nodes, approved (170 + the four inventory-enhancement nodes, docs/157)', ch6Heading === 'Chapter 6 — At Your Service · approved', ch6Heading);
   await choose(page, 4, 120);
   const ch4Heading = await page.textContent('#chapterTitle');
-  check(b, 'main chapter dropdown opens all 120 Chapter 4 narrative nodes, as a draft chapter under gameplay integration (game issue #27)', ch4Heading.includes('Chapter 4') && ch4Heading.includes('draft'), ch4Heading);
+  check(b, 'main chapter dropdown opens all 120 Chapter 4 narrative nodes, as an approved chapter (game issue #27)', ch4Heading === 'Chapter 4 — Something Old, Something Sold · approved', ch4Heading);
   await choose(page, 0, 29);
   const a = await drag(page, 'drone_intercepts', 120, 70);
   const h = await drag(page, 'reception_hallway', -90, 80);
@@ -196,6 +196,25 @@ async function run(name, base) {
     && Object.keys(catalog.deathScreens).filter((k) => k.startsWith('grand_bellevue/')).sort().join() === ['folded_for_convenience', 'final_occupancy', 'made_to_measure', 'pressed_and_steamed'].map((x) => 'grand_bellevue/' + x).sort().join(), [items, missing, art.slice(0, 400)]);
   await p2.screenshot({ path: path.join(OUT, name + '_3_imported.png') });
   await ctx2.close();
+
+  // A draft is still labelled as one (1.0.0 approval, FR87). The ten real chapters are approved, so this page gets a copy of the
+  // manifest with Chapter 4 set back to draft. Nothing in story/ is written.
+  const ctx3 = await browser.newContext({ viewport: { width: 1500, height: 950 } });
+  const p3 = await ctx3.newPage();
+  watch(p3);
+  const fixture = JSON.parse(fs.readFileSync(path.join(ROOT, 'story/storyboard-manifest.json'), 'utf8'));
+  fixture.chapters[4].status = 'draft';
+  let served = 0;
+  await p3.route('**/storyboard-manifest.json*', (route) => { served++; return route.fulfill({ contentType: 'application/json', body: JSON.stringify(fixture) }); });
+  await p3.goto(url);
+  await ready(p3, 29);
+  const fixtureHeadings = [await p3.textContent('#chapterTitle')];
+  await choose(p3, 4, 120);
+  fixtureHeadings.push(await p3.textContent('#chapterTitle'));
+  await choose(p3, 8, 60);
+  fixtureHeadings.push(await p3.textContent('#chapterTitle'));
+  check(b, 'fixture with Chapter 4 as draft: only that heading says draft', served > 0 && JSON.stringify(fixtureHeadings) === JSON.stringify(['Prologue — The Last Good Day · approved', 'Chapter 4 — Something Old, Something Sold · draft', 'Chapter 8 — There Goes the Neighborhood · approved']), [served, fixtureHeadings]);
+  await ctx3.close();
   check(b, 'no console or page errors', !errors.length, errors);
   await browser.close();
 }
