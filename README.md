@@ -2,10 +2,11 @@
 
 This is the **public, JSON-backed Storyboard + Artwork Production viewer** for Out of Order. The site displays authored scenes, branching choices, inventory items, shared art prompts, asset references and production statuses. You can edit prompts and export updated JSON locally, but the live site never commits changes to GitHub.
 
-**Repository identity:** The public GitHub repository and Pages slug intentionally remain `CYOA-storyboard`; that is a URL, not the game title. The game itself is **Out of Order** at [InterstellarHarvest/out-of-order](https://github.com/InterstellarHarvest/out-of-order). Historical approved art prompts and `cyoa-*` schemas stay unchanged for provenance and compatibility.
+**Repository identity:** The public GitHub repository and Pages slug intentionally remain `CYOA-storyboard`; that is a URL, not the game title. The game itself is **Out of Order** at [InterstellarHarvest/out-of-order](https://github.com/InterstellarHarvest/out-of-order), which is public too. Version 1.0.0 was [released](https://github.com/InterstellarHarvest/out-of-order/releases/tag/1.0.0) on 1 January 2027 from storyboard `d4c8fd5f` ([docs/164](docs/164_RELEASE_1_0_0_CLOSEOUT.md)). Historical approved art prompts and `cyoa-*` schemas stay unchanged for provenance and compatibility.
 
+- **[Play Out of Order](https://interstellarharvest.github.io/out-of-order/)**
 - **[Open the storyboard](https://interstellarharvest.github.io/CYOA-storyboard/)**
-- **[Open the Prologue Artwork Lab](https://interstellarharvest.github.io/CYOA-storyboard/tools/prologue-art-lab/)** — public-safe visual review with approved M2 shell assets and 28 draft PNGs; no private game engine
+- **[Open the Prologue Artwork Lab](https://interstellarharvest.github.io/CYOA-storyboard/tools/prologue-art-lab/)** — public-safe visual review with approved M2 shell assets and 28 draft PNGs; it does not run the game engine
 - [Viewer](tools/storyboard/index.html) · [Chapter manifest](story/storyboard-manifest.json) · [Prologue draft](story/chapters/prologue-00.draft.json) · [Item records](story/items.draft.json) · [Shared art prompts](story/artwork.draft.json)
 
 > **Chapter 3 creative reboot (2026-11-18):** The old People's Pavilion graph is **archived, not active story canon**. The viewer retains it for historical inspection and labels it `archived`. Its old nodes, choices, endings, and Chapter 3-only artwork briefs must not be imported into the game or commissioned as new art. Read the [Chapter 3 reboot brief](docs/109_CH3_REBOOT_ONE_EXPERIENCE_PER_PERSON_20261118.md) and the [immutable legacy archive](story/archives/chapter-03-pre-reboot-20261118.json) before any new Chapter 3 work. Prologue, Chapter 1 and Chapter 2 remain unaffected.
@@ -16,10 +17,10 @@ This is the **public, JSON-backed Storyboard + Artwork Production viewer** for O
 
 - **Narrative, items, checks and art briefs** are edited here. Publish them after `node tools/sync/check-canon.mjs` passes. You do not need to wait for game integration.
 - **Art selection is approval.** Register the selected PNG with `node tools/sync/register-art.mjs`: it records the exact bytes, hash and source, sets `approved`, and makes the image visible on the site. **Never regenerate or re-approve selected art** unless the owner asks for a revision.
-- **The private game** (`InterstellarHarvest/out-of-order`) consumes a *pinned revision* of this repository as a generated, read-only projection (`tools/story-sync/sync.js` there). It publishes back only `story/game-integration.json`, the images a real build uses, which marks them `integrated`.
+- **The game** (`InterstellarHarvest/out-of-order`) consumes a *pinned revision* of this repository as a generated, read-only projection (`tools/story-sync/sync.js` there). It publishes back only `story/game-integration.json`, the images a real build uses, which marks them `integrated`.
 - **Drift is a CI failure.** Pages deploys only when `check-canon` passes. It fails on missing chapters, broken routes, undeclared fields, missing or altered selected-art previews, a selected image falling back to `generated` / `not-started`, and `integrated` claims a game build does not back.
 
-Everything here is **public**. The private engine, review worktrees and generation masters are never published. Only the curated `assets/selected/` package of selected images is, with provenance.
+Everything here is **public**. The game engine is in the game repository. Generation masters and local review copies are never published; of the images, only the curated `assets/selected/` package of selected ones is, with provenance.
 
 ## Viewing selected artwork
 
